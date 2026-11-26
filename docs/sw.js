@@ -1,10 +1,10 @@
-const CACHE_NAME = 'persona-companion-v657';
+const CACHE_NAME = 'persona-companion-v658';
 
 const PRECACHE_URLS = [
     './',
     './index.html',
-    './styles.css?v=657',
-    './app.js?v=657',
+    './styles.css?v=658',
+    './app.js?v=658',
     './manifest.json',
     './icon.webp'
 ];
