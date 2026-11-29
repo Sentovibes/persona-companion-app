@@ -30,10 +30,15 @@ android {
             keyPassword 'android'
         }
         release {
-            storeFile file('release.keystore')
-            storePassword 'android'
-            keyAlias 'persona-companion'
-            keyPassword 'android'
+            def ksFile = rootProject.file('keystore.properties')
+            if (ksFile.exists()) {
+                def ksProps = new Properties()
+                ksFile.withInputStream { ksProps.load(it) }
+                storeFile rootProject.file(ksProps.getProperty('storeFile'))
+                storePassword ksProps.getProperty('storePassword')
+                keyAlias ksProps.getProperty('keyAlias')
+                keyPassword ksProps.getProperty('keyPassword')
+            }
         }
     }
 
