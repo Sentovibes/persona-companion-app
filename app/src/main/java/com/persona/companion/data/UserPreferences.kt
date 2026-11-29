@@ -239,6 +239,9 @@ class UserPreferences(context: Context) {
             }
         }
         prefs.edit().putStringSet("maxed_social_links", current).apply()
+        if (!nowMaxed && getSocialLinkRanks()[key] == 10) {
+            setSocialLinkRank(key, 9)
+        }
         return nowMaxed
     }
 
@@ -253,6 +256,97 @@ class UserPreferences(context: Context) {
         trySend(getMaxedSocialLinks())
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == "maxed_social_links") trySend(getMaxedSocialLinks())
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
+    // Social Links / Confidants - Rank 1..10 tracking
+    fun getSocialLinkRanks(): Map<String, Int> {
+        val json = prefs.getString("social_link_ranks", "{}") ?: "{}"
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, Integer::class.java).type
+        return try {
+            gson.fromJson<Map<String, Int>>(json, type) ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun getSocialLinkRank(key: String): Int {
+        if (isSocialLinkMaxed(key)) return 10
+        return (getSocialLinkRanks()[key] ?: 0).coerceIn(0, 10)
+    }
+
+    fun setSocialLinkRank(key: String, rank: Int) {
+        val clamped = rank.coerceIn(0, 10)
+        val ranks = getSocialLinkRanks().toMutableMap()
+        if (clamped == 0) {
+            ranks.remove(key)
+        } else {
+            ranks[key] = clamped
+        }
+        prefs.edit().putString("social_link_ranks", gson.toJson(ranks)).apply()
+
+        val maxed = getMaxedSocialLinks().toMutableSet()
+        if (clamped == 10) {
+            if (maxed.add(key)) {
+                prefs.edit().putStringSet("maxed_social_links", maxed).apply()
+            }
+            val pinned = getPinnedSocialLinks().toMutableSet()
+            if (pinned.remove(key)) {
+                prefs.edit().putStringSet("pinned_social_links", pinned).apply()
+            }
+        } else if (maxed.remove(key)) {
+            prefs.edit().putStringSet("maxed_social_links", maxed).apply()
+        }
+    }
+
+    /** Restores a backed-up rank without lowering current progress. */
+    fun restoreSocialLinkRank(key: String, rank: Int) {
+        if (rank > getSocialLinkRank(key)) setSocialLinkRank(key, rank)
+    }
+
+    val socialLinkRanksFlow: Flow<Map<String, Int>> = callbackFlow {
+        trySend(getSocialLinkRanks())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "social_link_ranks" || key == "maxed_social_links") {
+                trySend(getSocialLinkRanks())
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
+    // Day-by-Day Guide - Completed Tasks tracking
+    fun getCompletedDayTasks(): Set<String> =
+        prefs.getStringSet("completed_day_tasks", emptySet())?.toSet() ?: emptySet()
+
+    fun isDayTaskCompleted(key: String): Boolean = getCompletedDayTasks().contains(key)
+
+    fun toggleDayTask(key: String): Boolean {
+        val current = getCompletedDayTasks().toMutableSet()
+        val nowCompleted = if (current.contains(key)) {
+            current.remove(key)
+            false
+        } else {
+            current.add(key)
+            true
+        }
+        prefs.edit().putStringSet("completed_day_tasks", current).apply()
+        return nowCompleted
+    }
+
+    fun addCompletedDayTask(key: String) {
+        val current = getCompletedDayTasks().toMutableSet()
+        if (current.add(key)) {
+            prefs.edit().putStringSet("completed_day_tasks", current).apply()
+        }
+    }
+
+    val completedDayTasksFlow: Flow<Set<String>> = callbackFlow {
+        trySend(getCompletedDayTasks())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "completed_day_tasks") trySend(getCompletedDayTasks())
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }

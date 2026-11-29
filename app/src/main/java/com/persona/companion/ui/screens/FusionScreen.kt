@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,10 +27,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.data.UserPreferences
 import com.persona.companion.fusion.ForwardFusionOption
 import com.persona.companion.fusion.FusionRecipe
+import com.persona.companion.fusion.FusionTreeNode
 import com.persona.companion.models.Persona
 import com.persona.companion.ui.theme.*
+import com.persona.companion.utils.ArcanaUnlockUtils
 import androidx.compose.foundation.lazy.LazyRow
 import com.persona.companion.ui.viewmodels.CalculatorMode
 import com.persona.companion.ui.viewmodels.ForwardSubTab
@@ -77,17 +81,22 @@ fun FusionScreen(
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.REVERSE,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.REVERSE) },
-                        text = { Text("Reverse Lookup", fontWeight = FontWeight.SemiBold) }
+                        text = { Text("Reverse", fontWeight = FontWeight.SemiBold, maxLines = 1) }
                     )
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.FORWARD,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.FORWARD) },
-                        text = { Text("Forward Fusion", fontWeight = FontWeight.SemiBold) }
+                        text = { Text("Forward", fontWeight = FontWeight.SemiBold, maxLines = 1) }
                     )
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.SKILL_ROUTES,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.SKILL_ROUTES) },
-                        text = { Text("Skill Routes", fontWeight = FontWeight.SemiBold) }
+                        text = { Text("Skills", fontWeight = FontWeight.SemiBold, maxLines = 1) }
+                    )
+                    Tab(
+                        selected = state.calculatorMode == CalculatorMode.FUSION_TREE,
+                        onClick = { viewModel.setCalculatorMode(CalculatorMode.FUSION_TREE) },
+                        text = { Text("Tree", fontWeight = FontWeight.SemiBold, maxLines = 1) }
                     )
                 }
             }
@@ -111,6 +120,15 @@ fun FusionScreen(
                             .align(Alignment.Center)
                             .padding(16.dp),
                         color = MaterialTheme.colorScheme.error
+                    )
+                }
+                state.calculatorMode == CalculatorMode.FUSION_TREE -> {
+                    FusionTreeView(
+                        state = state,
+                        viewModel = viewModel,
+                        seriesId = seriesId,
+                        gameId = gameId,
+                        onPersonaDetailClick = onPersonaClick
                     )
                 }
                 state.calculatorMode == CalculatorMode.SKILL_ROUTES -> {
@@ -1625,8 +1643,15 @@ fun FusionResultsView(
                         color = TextSecondary
                     )
                 }
-                TextButton(onClick = { viewModel.clearSelection() }) {
-                    Text("Change Persona")
+                Row {
+                    TextButton(onClick = {
+                        viewModel.selectTreeTarget(target, ownedPersonaIds, seriesId, gameId)
+                    }) {
+                        Text("Tree")
+                    }
+                    TextButton(onClick = { viewModel.clearSelection() }) {
+                        Text("Change")
+                    }
                 }
             }
         }
@@ -1918,4 +1943,213 @@ fun PersonaPickerDialog(
             }
         }
     )
+}
+
+// ---------------------------------------------------------------------------
+// Recursive Owned-Aware Fusion Tree View
+// ---------------------------------------------------------------------------
+
+private data class FlattenedTreeNode(
+    val node: FusionTreeNode,
+    val depth: Int
+)
+
+private fun flattenTree(node: FusionTreeNode, depth: Int = 0): List<FlattenedTreeNode> {
+    val result = mutableListOf(FlattenedTreeNode(node, depth))
+    node.children.forEach { child ->
+        result.addAll(flattenTree(child, depth + 1))
+    }
+    return result
+}
+
+@Composable
+fun FusionTreeView(
+    state: com.persona.companion.ui.viewmodels.FusionState,
+    viewModel: FusionViewModel,
+    seriesId: String,
+    gameId: String,
+    onPersonaDetailClick: (String) -> Unit
+) {
+    val context = LocalContext.current
+    val userPrefs = remember { UserPreferences(context) }
+    val ownedPersonaIds by userPrefs.ownedPersonasFlow.collectAsState(initial = userPrefs.getOwnedPersonas())
+    val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
+
+    LaunchedEffect(ownedPersonaIds, state.treeTarget) {
+        if (state.treeTarget != null) {
+            viewModel.rebuildFusionTree(ownedPersonaIds, seriesId, gameId)
+        }
+    }
+
+    val target = state.treeTarget
+    if (target == null) {
+        PersonaSelectionView(
+            personas = state.personas,
+            onPersonaSelected = { selected ->
+                viewModel.selectTreeTarget(selected, ownedPersonaIds, seriesId, gameId)
+            }
+        )
+        return
+    }
+
+    val root = state.fusionTreeRoot
+    val flattened = remember(root) { root?.let { flattenTree(it) } ?: emptyList() }
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(8.dp),
+                color = SurfaceCard,
+                border = BorderStroke(1.dp, Hairline)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Fusion Tree: ${target.name}",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = TextPrimary
+                        )
+                        val totalCost = root?.summonCost ?: 0
+                        Text(
+                            text = "Remaining Summon Cost: ¥ " + String.format("%,d", totalCost),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AccentBrass,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    TextButton(onClick = { viewModel.clearTreeTarget() }) {
+                        Text("Change")
+                    }
+                }
+            }
+        }
+
+        items(flattened) { entry ->
+            val node = entry.node
+            val requiredArcana = ArcanaUnlockUtils.getRequiredMaxArcana(node.persona)
+            val isUnlocked = ArcanaUnlockUtils.isArcanaUnlocked(node.persona, gameId, maxedLinks, userPrefs)
+            val lockColor = if (ArcanaUnlockUtils.isArcanaTrackable(node.persona, gameId)) AccentRed else TextSecondary
+            val indentDp = (entry.depth * 14).dp
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = indentDp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (entry.depth > 0) {
+                    Box(
+                        modifier = Modifier
+                            .width(2.dp)
+                            .height(44.dp)
+                            .background(if (node.isOwned) AccentGreen else MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
+
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onPersonaDetailClick(node.persona.name) },
+                    shape = RoundedCornerShape(8.dp),
+                    color = SurfaceCard,
+                    border = BorderStroke(
+                        1.dp,
+                        when {
+                            node.isOwned -> AccentGreen.copy(alpha = 0.45f)
+                            !isUnlocked -> lockColor.copy(alpha = 0.45f)
+                            else -> HairlineSoft
+                        }
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = node.persona.name,
+                                    color = TextPrimary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp
+                                )
+                                if (node.isOwned) {
+                                    Surface(
+                                        color = AccentGreen.copy(alpha = 0.16f),
+                                        shape = RoundedCornerShape(4.dp)
+                                    ) {
+                                        Text(
+                                            text = "Owned",
+                                            color = AccentGreen,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                        )
+                                    }
+                                } else if (!isUnlocked && requiredArcana != null) {
+                                    Surface(
+                                        color = lockColor.copy(alpha = 0.16f),
+                                        shape = RoundedCornerShape(4.dp)
+                                    ) {
+                                        Text(
+                                            text = "Max $requiredArcana",
+                                            color = lockColor,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                        )
+                                    }
+                                }
+                            }
+                            Text(
+                                text = "${node.persona.arcana ?: ""} · Lv. ${node.persona.level ?: 0}" +
+                                    if (!node.isOwned && node.children.isEmpty()) " · ¥ ${String.format("%,d", node.summonCost)}" else "",
+                                color = TextSecondary,
+                                fontSize = 12.sp
+                            )
+                        }
+
+                        if (!node.isOwned && node.totalRecipes > 1) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = SurfaceRaised,
+                                border = BorderStroke(1.dp, Hairline),
+                                modifier = Modifier.clickable {
+                                    viewModel.cycleTreeNodeRecipe(node.persona.name, ownedPersonaIds, seriesId, gameId)
+                                }
+                            ) {
+                                Text(
+                                    text = "Swap ${node.recipeIndex + 1}/${node.totalRecipes}",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

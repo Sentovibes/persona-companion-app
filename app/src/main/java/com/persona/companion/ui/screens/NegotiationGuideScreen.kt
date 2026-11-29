@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.ui.theme.*
-import com.persona.companion.utils.AppAnalytics
 import org.json.JSONObject
 
 data class ShadowEntry(
@@ -104,7 +103,6 @@ fun NegotiationGuideScreen(
     var dungeonGroups by remember { mutableStateOf<List<DungeonGroup>>(emptyList()) }
 
     LaunchedEffect(Unit) {
-        AppAnalytics.trackScreen("negotiation_guide_$seriesId")
         try {
             val jsonStr = context.assets.open("data/negotiation/negotiation_data.json").bufferedReader().use { it.readText() }
             val root = JSONObject(jsonStr)

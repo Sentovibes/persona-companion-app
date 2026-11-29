@@ -1,6 +1,6 @@
 # Privacy Policy for Persona Companion
 
-**Effective Date:** November 20, 2026  
+**Effective Date:** November 29, 2026  
 **Applies to:** Persona Companion (Android App & Web App)  
 **Developer:** Sentovibes  
 **Hosted URL:** [https://sentovibes.github.io/persona-companion-app/privacy.html](https://sentovibes.github.io/persona-companion-app/privacy.html)
@@ -16,7 +16,7 @@ All persona and enemy artwork ships inside the app package. The Android build re
 
 | Permission | Purpose |
 | --- | --- |
-| `INTERNET` | Runs the optional local Wi-Fi Cast server (HTTP/WebSocket on your local network to view guides on a TV or second screen), checks the public GitHub Releases API when you tap "Check for Updates" in Settings, and opens external links you tap (GitHub or Ko-fi). No personal data is sent. |
+| `INTERNET` | Runs the optional local Wi-Fi Cast server (HTTP/WebSocket on your local network to view guides on a TV or second screen), checks the public GitHub Releases API for a newer version, and opens external links you tap (GitHub or Ko-fi). The update check runs when the app opens, if the last successful check was at least 24 hours ago, and when you tap "Check for Updates" in Settings. The app adds no personal data to the request, but GitHub receives standard connection data such as your IP address. |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` | Keeps the local Wi-Fi Cast server active while the app is backgrounded and shows an ongoing notification so you can see and stop the active session. |
 | `WAKE_LOCK` | Prevents the device from suspending the local Wi-Fi Cast server while a casting session is running. |
 
@@ -32,11 +32,11 @@ Saved favorites, compendium checklists, completed requests, Social Link progress
 
 | Platform | Ads, analytics, and external requests |
 | --- | --- |
-| Android App | No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. |
+| Android App | No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. Checks the GitHub Releases API (`api.github.com`) for updates as described in section 3. |
 | Web App | No ads. Uses Umami Cloud (`cloud.umami.is`) for cookieless aggregate page-view counts without personal data or cross-site tracking, and loads web fonts from Google Fonts (`fonts.googleapis.com`). |
 
 ## 6. Children's Privacy
-Persona Companion does not knowingly collect personal information from children under 13. Because no personal data is collected or transmitted, the app complies with COPPA and Google Play Families Policy requirements.
+Persona Companion does not knowingly collect personal information from children under 13. Because the app does not collect personal data, it complies with COPPA and Google Play Families Policy requirements.
 
 ## 7. Disclaimer, Changes & Contact
 Persona Companion is a fan-made reference tool and is not affiliated with, endorsed by, or sponsored by ATLUS or SEGA. Persona, Persona 3, Persona 4, and Persona 5 are trademarks of ATLUS Co., Ltd. and SEGA Corporation.

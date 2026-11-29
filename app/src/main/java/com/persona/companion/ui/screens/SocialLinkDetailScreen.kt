@@ -35,8 +35,8 @@ import com.persona.companion.ui.viewmodels.SocialLinkViewModel
 
 enum class SocialLinkRouteFilter(val label: String) {
     ALL("All Ranks"),
-    ROMANCE("♥ Romance"),
-    PLATONIC("✦ Platonic")
+    ROMANCE("Romance"),
+    PLATONIC("Platonic")
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,9 +89,13 @@ fun SocialLinkDetailScreen(
     val noSpoilersMode by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
+    val socialLinkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
     val prefKey = remember(gameId, arcana) { userPrefs.getSocialLinkKey(gameId, arcana) }
     val isPinned = pinnedLinks.contains(prefKey)
     val isMaxed = maxedLinks.contains(prefKey)
+    val currentRank = remember(socialLinkRanks, maxedLinks, prefKey) {
+        if (isMaxed) 10 else (socialLinkRanks[prefKey] ?: 0).coerceIn(0, 10)
+    }
     var isManuallyRevealed by remember(arcana) { mutableStateOf(false) }
     val isSpoiler = com.persona.companion.utils.SpoilerUtils.isSpoilerSocialLink(arcana, characterName)
     val isConcealed = noSpoilersMode && isSpoiler && !isManuallyRevealed
@@ -169,7 +173,7 @@ fun SocialLinkDetailScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = "⚠️ Late-Game Storyline Spoilers",
+                                    text = "Late-Game Storyline Spoilers",
                                     color = Color(0xFFE57373),
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp
@@ -270,6 +274,60 @@ fun SocialLinkDetailScreen(
                                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                                         ) {
                                             Text("MAXED", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = AccentGreen)
+                                        }
+                                    }
+                                }
+
+                                // Rank 1..10 stepper
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 4.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(SurfaceRaised)
+                                        .border(1.dp, HairlineSoft, RoundedCornerShape(8.dp))
+                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = if (currentRank == 10) "Rank 10 / 10 (MAX)" else "Rank $currentRank / 10",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = if (currentRank == 10) AccentGreen else TextPrimary
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = SurfaceCard,
+                                            border = androidx.compose.foundation.BorderStroke(1.dp, Hairline),
+                                            modifier = Modifier.clickable(enabled = currentRank > 0) {
+                                                userPrefs.setSocialLinkRank(prefKey, currentRank - 1)
+                                            }
+                                        ) {
+                                            Text(
+                                                text = "-",
+                                                color = if (currentRank > 0) TextPrimary else TextDisabled,
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                            )
+                                        }
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = primaryColor.copy(alpha = 0.2f),
+                                            border = androidx.compose.foundation.BorderStroke(1.dp, primaryColor.copy(alpha = 0.5f)),
+                                            modifier = Modifier.clickable(enabled = currentRank < 10) {
+                                                userPrefs.setSocialLinkRank(prefKey, currentRank + 1)
+                                            }
+                                        ) {
+                                            Text(
+                                                text = "+",
+                                                color = if (currentRank < 10) primaryColor else TextDisabled,
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                            )
                                         }
                                     }
                                 }

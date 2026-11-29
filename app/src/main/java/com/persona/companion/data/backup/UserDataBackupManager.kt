@@ -30,6 +30,8 @@ data class BackupPayload(
     @SerializedName("pinnedSocialLinks") val pinnedSocialLinks: Set<String> = emptySet(),
     @SerializedName("maxedSocialLinks") val maxedSocialLinks: Set<String> = emptySet(),
     @SerializedName("ownedPersonas") val ownedPersonas: Set<String> = emptySet(),
+    @SerializedName("completedDayTasks") val completedDayTasks: Set<String> = emptySet(),
+    @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
     @SerializedName("preferences") val preferences: Map<String, String> = emptyMap()
 )
 
@@ -84,6 +86,8 @@ object UserDataBackupManager {
             pinnedSocialLinks = userPrefs.getPinnedSocialLinks(),
             maxedSocialLinks = userPrefs.getMaxedSocialLinks(),
             ownedPersonas = userPrefs.getOwnedPersonas(),
+            completedDayTasks = userPrefs.getCompletedDayTasks(),
+            socialLinkRanks = userPrefs.getSocialLinkRanks(),
             preferences = prefsMap
         )
     }
@@ -103,7 +107,9 @@ object UserDataBackupManager {
                     payload.completedRequests.size +
                     payload.pinnedSocialLinks.size +
                     payload.maxedSocialLinks.size +
-                    payload.ownedPersonas.size
+                    payload.ownedPersonas.size +
+                    payload.completedDayTasks.size +
+                    payload.socialLinkRanks.size
             )
         } catch (e: Exception) {
             Result.failure(e)
@@ -164,6 +170,23 @@ object UserDataBackupManager {
                 normalizeFavoriteId(elem)?.let {
                     userPrefs.addOwnedPersona(it)
                     restoredCount++
+                }
+            }
+
+            rootObj.getAsJsonArray("completedDayTasks")?.forEach { elem ->
+                if (elem.isJsonPrimitive && elem.asString.isNotBlank()) {
+                    userPrefs.addCompletedDayTask(elem.asString)
+                    restoredCount++
+                }
+            }
+
+            rootObj.getAsJsonObject("socialLinkRanks")?.entrySet()?.forEach { (key, value) ->
+                if (key.isNotBlank() && value.isJsonPrimitive) {
+                    val rank = runCatching { value.asInt }.getOrNull()
+                    if (rank != null && rank in 1..10) {
+                        userPrefs.restoreSocialLinkRank(key, rank)
+                        restoredCount++
+                    }
                 }
             }
 

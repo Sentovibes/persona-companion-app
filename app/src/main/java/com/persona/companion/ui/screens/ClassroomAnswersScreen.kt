@@ -1,6 +1,9 @@
 package com.persona.companion.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -9,19 +12,39 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.persona.companion.models.ClassroomQuestion
 import com.persona.companion.models.QuestionType
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.ClassroomAnswerViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+data class CrosswordSubClue(
+    val clue: String = "",
+    val answer: String = ""
+)
+
+data class CrosswordPuzzle(
+    val number: Int = 0,
+    val date: String = "",
+    val clue: String = "",
+    val answer: String = "",
+    val subClues: List<CrosswordSubClue> = emptyList()
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,32 +53,68 @@ fun ClassroomAnswersScreen(
     gameName: String,
     onBack: () -> Unit
 ) {
+    val context = LocalContext.current
     val viewModel: ClassroomAnswerViewModel = viewModel()
     val classroomData by viewModel.classroomData.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
-    
+    val supportsCrosswords = gameId == "p5" || gameId == "p5r"
+    var selectedTab by remember(gameId) { mutableIntStateOf(0) }
+    var crosswords by remember(gameId) { mutableStateOf<List<CrosswordPuzzle>>(emptyList()) }
+
     LaunchedEffect(gameId) {
         viewModel.loadClassroomAnswers(gameId)
+        if (supportsCrosswords) {
+            crosswords = withContext(Dispatchers.IO) {
+                try {
+                    val json = context.assets.open("data/classroom/p5_crossword_answers.json")
+                        .bufferedReader().use { it.readText() }
+                    val type = TypeToken.getParameterized(List::class.java, CrosswordPuzzle::class.java).type
+                    Gson().fromJson<List<CrosswordPuzzle>>(json, type) ?: emptyList()
+                } catch (_: Exception) {
+                    emptyList()
+                }
+            }
+        }
     }
-    
+
     Scaffold(
         containerColor = Background,
         topBar = {
-            TopAppBar(
-                title = { 
-                    Text(
-                        "Classroom Answers - $gameName",
-                        color = TextPrimary
-                    ) 
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
+            Column {
+                TopAppBar(
+                    title = {
+                        Text(
+                            "Classroom Answers - $gameName",
+                            color = TextPrimary
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                )
+                if (supportsCrosswords) {
+                    TabRow(
+                        selectedTabIndex = selectedTab,
+                        containerColor = Surface,
+                        contentColor = Persona5Red
+                    ) {
+                        Tab(
+                            selected = selectedTab == 0,
+                            onClick = { selectedTab = 0 },
+                            text = { Text("Classroom", fontWeight = FontWeight.SemiBold) }
+                        )
+                        Tab(
+                            selected = selectedTab == 1,
+                            onClick = { selectedTab = 1 },
+                            text = { Text("Crosswords (${crosswords.size})", fontWeight = FontWeight.SemiBold) }
+                        )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
-            )
+                }
+            }
         }
     ) { padding ->
         Box(
@@ -63,31 +122,201 @@ fun ClassroomAnswersScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            when {
-                isLoading -> {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.Center),
-                        color = AccentBlue
-                    )
-                }
-                error != null -> {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = error ?: "Unknown error",
-                            color = TextSecondary,
-                            style = MaterialTheme.typography.bodyLarge
+            if (supportsCrosswords && selectedTab == 1) {
+                CrosswordPuzzlesList(puzzles = crosswords)
+            } else {
+                when {
+                    isLoading -> {
+                        CircularProgressIndicator(
+                            modifier = Modifier.align(Alignment.Center),
+                            color = AccentBlue
+                        )
+                    }
+                    error != null -> {
+                        Column(
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = error ?: "Unknown error",
+                                color = TextSecondary,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
+                    }
+                    classroomData != null -> {
+                        ClassroomQuestionsList(
+                            questions = classroomData!!.questions
                         )
                     }
                 }
-                classroomData != null -> {
-                    ClassroomQuestionsList(
-                        questions = classroomData!!.questions
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
+    var searchQuery by remember { mutableStateOf("") }
+    val filtered = remember(puzzles, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) puzzles
+        else puzzles.filter { p ->
+            p.clue.contains(q, ignoreCase = true) ||
+            p.answer.contains(q, ignoreCase = true) ||
+            p.date.contains(q, ignoreCase = true) ||
+            "#${p.number}".contains(q) ||
+            p.subClues.any { sc ->
+                sc.clue.contains(q, ignoreCase = true) || sc.answer.contains(q, ignoreCase = true)
+            }
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            placeholder = { Text("Search crossword clue, answer, or date (e.g. 4/18)...", color = TextSecondary) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
+            trailingIcon = {
+                if (searchQuery.isNotEmpty()) {
+                    IconButton(onClick = { searchQuery = "" }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                    }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Persona5Red,
+                unfocusedBorderColor = Divider,
+                focusedTextColor = TextPrimary,
+                unfocusedTextColor = TextPrimary
+            )
+        )
+
+        if (filtered.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("No matching crossword puzzles.", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(filtered, key = { it.number }) { puzzle ->
+                    CrosswordPuzzleCard(puzzle = puzzle)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
+    var showHelpers by remember(puzzle.number) { mutableStateOf(false) }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        border = BorderStroke(1.dp, HairlineSoft),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "#${puzzle.number} · ${puzzle.date}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Persona5Red,
+                    fontWeight = FontWeight.Bold
+                )
+                Surface(
+                    shape = RoundedCornerShape(4.dp),
+                    color = Persona5Red.copy(alpha = 0.14f)
+                ) {
+                    Text(
+                        text = puzzle.answer.uppercase(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = TextPrimary,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = puzzle.clue,
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextPrimary,
+                fontWeight = FontWeight.Medium
+            )
+
+            if (puzzle.subClues.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { showHelpers = !showHelpers }
+                        .padding(vertical = 2.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Helper clues (${puzzle.subClues.size})",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextSecondary,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Icon(
+                        imageVector = if (showHelpers) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription = null,
+                        tint = TextSecondary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+
+                AnimatedVisibility(visible = showHelpers) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        puzzle.subClues.forEach { sub ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(SurfaceRaised, RoundedCornerShape(6.dp))
+                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = sub.clue,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = TextSecondary,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = sub.answer,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = TextPrimary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

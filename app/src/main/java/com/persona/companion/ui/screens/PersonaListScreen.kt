@@ -55,7 +55,8 @@ fun PersonaListScreen(
     val game    = SeriesData.findGame(seriesId, gameId) ?: return
     val state   by vm.state.collectAsState()
     val ownedPersonas by userPrefs.ownedPersonasFlow.collectAsState(initial = userPrefs.getOwnedPersonas())
-    var ownershipFilter by remember { mutableStateOf("ALL") } // "ALL", "OWNED", "MISSING"
+    val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
+    var ownershipFilter by remember { mutableStateOf("ALL") } // "ALL", "OWNED", "MISSING", "ULTIMATES"
     var showFilterSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(game.dataPath, game.aigisDataPath) {
@@ -107,7 +108,7 @@ fun PersonaListScreen(
                     ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
                 }
             }
-            val displayedPersonas = remember(state.filtered, ownershipFilter, ownedPersonas, seriesId, gameId) {
+            val displayedPersonas = remember(state.filtered, ownershipFilter, ownedPersonas, maxedLinks, seriesId, gameId) {
                 when (ownershipFilter) {
                     "OWNED" -> state.filtered.filter { p ->
                         ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
@@ -115,6 +116,19 @@ fun PersonaListScreen(
                     "MISSING" -> state.filtered.filter { p ->
                         !ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
                     }
+                    "ULTIMATES" -> state.filtered
+                        .filter { p -> com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(p) != null }
+                        .sortedWith(
+                            compareBy<Persona> { p ->
+                                val isOwned = ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
+                                val unlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(p, gameId, maxedLinks, userPrefs)
+                                when {
+                                    !isOwned && unlocked -> 0
+                                    !unlocked -> 1
+                                    else -> 2
+                                }
+                            }.thenBy { it.level ?: 0 }
+                        )
                     else -> state.filtered
                 }
             }
@@ -133,8 +147,8 @@ fun PersonaListScreen(
                         color = if (ownedCount == totalCount) Color(0xFF4CAF50) else TextSecondary,
                         fontWeight = FontWeight.SemiBold
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing").forEach { (key, label) ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing", "ULTIMATES" to "Ultimates").forEach { (key, label) ->
                             val selected = ownershipFilter == key
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
@@ -150,7 +164,7 @@ fun PersonaListScreen(
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (selected) series.color else TextSecondary,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
                                 )
                             }
                         }
@@ -198,11 +212,16 @@ fun PersonaListScreen(
                                     }
                                     itemsIndexed(personas, key = { index, persona -> "${arcana}_${persona.name}_$index" }) { _, persona ->
                                         val personaId = com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, persona)
+                                        val reqArcana = com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(persona)
+                                        val isArcanaUnlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(persona, gameId, maxedLinks, userPrefs)
                                         PersonaRow(
                                             persona     = persona,
                                             accentColor = series.color,
                                             gameId      = gameId,
                                             isOwned     = ownedPersonas.contains(personaId),
+                                            requiredMaxArcana = reqArcana,
+                                            isArcanaUnlocked = isArcanaUnlocked,
+                                            isArcanaTrackable = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaTrackable(persona, gameId),
                                             onToggleOwned = { userPrefs.toggleOwnedPersona(personaId) },
                                             onClick     = {
                                                 navController.navigate(
@@ -219,11 +238,16 @@ fun PersonaListScreen(
                                 // Flat list for level/name sorting
                                 itemsIndexed(displayedPersonas, key = { index, persona -> "${persona.name}_$index" }) { _, persona ->
                                     val personaId = com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, persona)
+                                    val reqArcana = com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(persona)
+                                    val isArcanaUnlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(persona, gameId, maxedLinks, userPrefs)
                                     PersonaRow(
                                         persona     = persona,
                                         accentColor = series.color,
                                         gameId      = gameId,
                                         isOwned     = ownedPersonas.contains(personaId),
+                                        requiredMaxArcana = reqArcana,
+                                        isArcanaUnlocked = isArcanaUnlocked,
+                                        isArcanaTrackable = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaTrackable(persona, gameId),
                                         onToggleOwned = { userPrefs.toggleOwnedPersona(personaId) },
                                         onClick     = {
                                             navController.navigate(
@@ -311,6 +335,9 @@ private fun PersonaRow(
     accentColor: Color,
     gameId: String = "",
     isOwned: Boolean = false,
+    requiredMaxArcana: String? = null,
+    isArcanaUnlocked: Boolean = true,
+    isArcanaTrackable: Boolean = true,
     onToggleOwned: () -> Unit = {},
     onClick: () -> Unit,
     isCompact: Boolean = false
@@ -366,11 +393,35 @@ private fun PersonaRow(
         Spacer(Modifier.width(if (isCompact) 10.dp else 14.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text  = persona.name,
-                style = if (isCompact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
-                color = TextPrimary
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text  = persona.name,
+                    style = if (isCompact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
+                    color = TextPrimary
+                )
+                if (requiredMaxArcana != null) {
+                    val badgeColor = when {
+                        isArcanaUnlocked -> AccentGreen
+                        isArcanaTrackable -> AccentRed
+                        else -> TextSecondary
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(4.dp),
+                        color = badgeColor.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = if (isArcanaUnlocked) "Unlocked" else "Max $requiredMaxArcana",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = badgeColor,
+                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                        )
+                    }
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (!isCompact) {
                     Text(

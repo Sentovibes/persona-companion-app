@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.persona.companion.data.AppPreferences
 import com.persona.companion.fusion.FusionCalculator
 import com.persona.companion.fusion.FusionRecipe
+import com.persona.companion.fusion.FusionTreeNode
 import com.persona.companion.models.FusionChart
 import com.persona.companion.models.Persona
 import com.persona.companion.utils.JsonLoader
@@ -25,7 +26,7 @@ enum class FusionType {
 }
 
 enum class CalculatorMode {
-    REVERSE, FORWARD, SKILL_ROUTES
+    REVERSE, FORWARD, SKILL_ROUTES, FUSION_TREE
 }
 
 enum class ForwardSubTab {
@@ -113,6 +114,10 @@ data class FusionState(
     val skillMultiTrees: List<MultiTreeRecipe> = emptyList(),
     val singleDirectRoutes: List<SingleDirectRoute> = emptyList(),
     val singleTwoStepRoutes: List<SingleTwoStepRoute> = emptyList(),
+    // Recursive Fusion Tree state
+    val treeTarget: Persona? = null,
+    val treeRecipeOverrides: Map<String, Int> = emptyMap(),
+    val fusionTreeRoot: FusionTreeNode? = null,
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
@@ -337,6 +342,60 @@ class FusionViewModel : ViewModel() {
             forwardSourcePersona = null,
             forwardOptions = emptyList(),
             forwardOptionQuery = ""
+        )
+    }
+
+    fun selectTreeTarget(
+        persona: Persona,
+        ownedPersonaIds: Set<String>,
+        seriesId: String,
+        gameId: String
+    ) {
+        _state.value = _state.value.copy(
+            calculatorMode = CalculatorMode.FUSION_TREE,
+            treeTarget = persona,
+            treeRecipeOverrides = emptyMap()
+        )
+        rebuildFusionTree(ownedPersonaIds, seriesId, gameId)
+    }
+
+    fun cycleTreeNodeRecipe(
+        personaName: String,
+        ownedPersonaIds: Set<String>,
+        seriesId: String,
+        gameId: String
+    ) {
+        val currentOverrides = _state.value.treeRecipeOverrides.toMutableMap()
+        currentOverrides[personaName] = (currentOverrides[personaName] ?: 0) + 1
+        _state.value = _state.value.copy(treeRecipeOverrides = currentOverrides)
+        rebuildFusionTree(ownedPersonaIds, seriesId, gameId)
+    }
+
+    fun rebuildFusionTree(
+        ownedPersonaIds: Set<String>,
+        seriesId: String,
+        gameId: String
+    ) {
+        val target = _state.value.treeTarget ?: return
+        val calculator = fusionCalculator ?: return
+        val overrides = _state.value.treeRecipeOverrides
+        viewModelScope.launch {
+            val root = withContext(Dispatchers.Default) {
+                calculator.buildFusionTree(
+                    target = target,
+                    ownedChecker = { p -> ownedPersonaIds.contains("${seriesId}_${gameId}_${p.name}") },
+                    recipeOverrides = overrides
+                )
+            }
+            _state.value = _state.value.copy(fusionTreeRoot = root)
+        }
+    }
+
+    fun clearTreeTarget() {
+        _state.value = _state.value.copy(
+            treeTarget = null,
+            treeRecipeOverrides = emptyMap(),
+            fusionTreeRoot = null
         )
     }
 

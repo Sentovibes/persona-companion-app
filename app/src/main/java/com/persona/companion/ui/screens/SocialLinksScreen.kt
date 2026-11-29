@@ -65,6 +65,7 @@ fun SocialLinksScreen(
     val noSpoilersMode by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
+    val socialLinkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
     val revealedSpoilers = remember { mutableStateMapOf<String, Boolean>() }
 
     val protagonist = if (gameId == "p3p") {
@@ -204,6 +205,7 @@ fun SocialLinksScreen(
                                 searchActive = searchQuery.isNotBlank(),
                                 pinnedLinks = pinnedLinks,
                                 maxedLinks = maxedLinks,
+                                socialLinkRanks = socialLinkRanks,
                                 getPrefKey = { arcana -> userPrefs.getSocialLinkKey(gameId, arcana) },
                                 onTogglePin = { arcana ->
                                     userPrefs.togglePinSocialLink(userPrefs.getSocialLinkKey(gameId, arcana))
@@ -233,6 +235,7 @@ private fun SocialLinksList(
     searchActive: Boolean,
     pinnedLinks: Set<String>,
     maxedLinks: Set<String>,
+    socialLinkRanks: Map<String, Int>,
     getPrefKey: (String) -> String,
     onTogglePin: (String) -> Unit,
     onToggleMax: (String) -> Unit,
@@ -287,6 +290,7 @@ private fun SocialLinksList(
                     themeColor = themeColor,
                     isPinned = true,
                     isMaxed = maxedLinks.contains(prefKey),
+                    currentRank = if (maxedLinks.contains(prefKey)) 10 else (socialLinkRanks[prefKey] ?: 0),
                     isConcealed = isConcealed,
                     onTogglePin = { onTogglePin(socialLink.arcana) },
                     onToggleMax = { onToggleMax(socialLink.arcana) },
@@ -314,11 +318,13 @@ private fun SocialLinksList(
                 val isRevealed = revealedSpoilers[socialLink.arcana] == true
                 val isConcealed = noSpoilersMode && isSpoiler && !isRevealed
 
+                val prefKey = getPrefKey(socialLink.arcana)
                 SocialLinkCard(
                     socialLink = socialLink,
                     themeColor = themeColor,
                     isPinned = false,
                     isMaxed = false,
+                    currentRank = socialLinkRanks[prefKey] ?: 0,
                     isConcealed = isConcealed,
                     onTogglePin = { onTogglePin(socialLink.arcana) },
                     onToggleMax = { onToggleMax(socialLink.arcana) },
@@ -424,6 +430,7 @@ private fun SocialLinkCard(
     themeColor: Color,
     isPinned: Boolean = false,
     isMaxed: Boolean = false,
+    currentRank: Int = 0,
     isConcealed: Boolean = false,
     onTogglePin: () -> Unit = {},
     onToggleMax: () -> Unit = {},
@@ -558,6 +565,21 @@ private fun SocialLinkCard(
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AccentGreen
+                            )
+                        }
+                    } else if (currentRank in 1..9) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(SurfaceRaised)
+                                .border(1.dp, Hairline, RoundedCornerShape(6.dp))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "Rank $currentRank/10",
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = TextSecondary
                             )
                         }
                     }

@@ -13,6 +13,15 @@ data class ForwardFusionOption(
     val isSpecial: Boolean = false
 )
 
+data class FusionTreeNode(
+    val persona: Persona,
+    val isOwned: Boolean,
+    val recipeIndex: Int,
+    val totalRecipes: Int,
+    val children: List<FusionTreeNode>,
+    val summonCost: Int
+)
+
 /**
  * Fission-based fusion calculator matching the megaten-fusion-tool algorithm.
  *
@@ -421,5 +430,68 @@ class FusionCalculator(
         }
 
         return null
+    }
+
+    /**
+     * Builds an owned-aware recursive fusion tree for [target], stopping at any Persona
+     * where [ownedChecker] returns true or when [maxDepth] is reached.
+     */
+    fun buildFusionTree(
+        target: Persona,
+        ownedChecker: (Persona) -> Boolean,
+        recipeOverrides: Map<String, Int> = emptyMap(),
+        depth: Int = 0,
+        maxDepth: Int = 4,
+        visited: Set<String> = emptySet()
+    ): FusionTreeNode {
+        val isOwned = ownedChecker(target)
+        if (isOwned || depth >= maxDepth || target.name in visited) {
+            return FusionTreeNode(
+                persona = target,
+                isOwned = isOwned,
+                recipeIndex = 0,
+                totalRecipes = 0,
+                children = emptyList(),
+                summonCost = if (isOwned) 0 else estimatePersonaCost(target.level ?: 0)
+            )
+        }
+
+        val recipes = calculateFusionsFor(target).sortedBy { recipe ->
+            recipe.personas.sumOf { p ->
+                if (ownedChecker(p)) 0 else estimatePersonaCost(p.level ?: 0)
+            }
+        }
+        if (recipes.isEmpty()) {
+            return FusionTreeNode(
+                persona = target,
+                isOwned = false,
+                recipeIndex = 0,
+                totalRecipes = 0,
+                children = emptyList(),
+                summonCost = estimatePersonaCost(target.level ?: 0)
+            )
+        }
+
+        val idx = (recipeOverrides[target.name] ?: 0).mod(recipes.size)
+        val chosen = recipes[idx]
+        val nextVisited = visited + target.name
+        val children = chosen.personas.map { ingredient ->
+            buildFusionTree(
+                target = ingredient,
+                ownedChecker = ownedChecker,
+                recipeOverrides = recipeOverrides,
+                depth = depth + 1,
+                maxDepth = maxDepth,
+                visited = nextVisited
+            )
+        }
+        return FusionTreeNode(
+            persona = target,
+            isOwned = false,
+            recipeIndex = idx,
+            totalRecipes = recipes.size,
+            children = children,
+            summonCost = children.sumOf { it.summonCost }
+        )
     }
 }
