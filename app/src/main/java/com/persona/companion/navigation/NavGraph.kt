@@ -498,6 +498,15 @@ fun NavGraph(navController: NavHostController) {
             DayByDayGuideScreen(
                 seriesId = seriesId,
                 gameId = gameId,
+                onOpenClassroom = {
+                    navController.navigate(Screen.ClassroomAnswers.createRoute(seriesId, gameId))
+                },
+                onOpenRequests = {
+                    navController.navigate(Screen.RequestList.createRoute(seriesId, gameId))
+                },
+                onOpenLink = { arcana ->
+                    navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
+                },
                 onBack = { navController.popBackStack() }
             )
         }

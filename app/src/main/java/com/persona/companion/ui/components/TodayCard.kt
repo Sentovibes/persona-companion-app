@@ -1,0 +1,435 @@
+package com.persona.companion.ui.components
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.persona.companion.models.QuestionType
+import com.persona.companion.models.RequestEntity
+import com.persona.companion.ui.theme.*
+import com.persona.companion.utils.DayPlanner
+import com.persona.companion.utils.LinkGroup
+import com.persona.companion.utils.LinkOption
+import com.persona.companion.utils.PlannedDay
+import java.time.DayOfWeek
+
+private const val MAX_REQUESTS = 4
+private const val DUE_SOON_DAYS = 7
+
+@Composable
+fun TodayCard(
+    day: PlannedDay,
+    timeline: List<PlannedDay>,
+    requests: List<RequestEntity>,
+    links: List<LinkOption>,
+    irregularLinks: Int,
+    linkWord: String,
+    weekday: DayOfWeek?,
+    accentColor: Color,
+    isSavedDay: Boolean,
+    hasSavedDay: Boolean,
+    isCompleted: Boolean,
+    isLastDay: Boolean,
+    hideStoryTitles: Boolean,
+    onPrevious: (() -> Unit)?,
+    onNext: (() -> Unit)?,
+    onSetToday: () -> Unit,
+    onBackToToday: () -> Unit,
+    onEndDay: () -> Unit,
+    onToggleRequest: (RequestEntity) -> Unit,
+    onOpenClassroom: () -> Unit,
+    onOpenRequests: () -> Unit,
+    onOpenLink: (String) -> Unit
+) {
+    val onAccent = if (accentColor.luminance() > 0.35f) Color.Black else Color.White
+
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = SurfaceCard,
+        border = BorderStroke(1.dp, if (isSavedDay) accentColor else HairlineStrong),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = { onPrevious?.invoke() }, enabled = onPrevious != null) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Previous day")
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "${day.month} ${day.date.substringAfter('/')}",
+                        color = TextPrimary,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    val status = when {
+                        isSavedDay -> "Today in your playthrough"
+                        hasSavedDay -> "Browsing"
+                        else -> "Find the day you are on"
+                    }
+                    val dayName = weekday?.name?.lowercase()?.replaceFirstChar { it.uppercase() }
+                    Text(
+                        text = if (dayName != null) "$dayName. $status" else status,
+                        color = TextSecondary,
+                        fontSize = 12.sp
+                    )
+                }
+                IconButton(onClick = { onNext?.invoke() }, enabled = onNext != null) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Next day")
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            AnimatedContent(
+                targetState = day.date,
+                transitionSpec = { fadeIn(tween(120)) togetherWith fadeOut(tween(100)) },
+                label = "day"
+            ) { shownDate ->
+                DayContent(
+                    day = timeline.find { it.date == shownDate } ?: day,
+                    links = if (shownDate == day.date) links else emptyList(),
+                    irregularLinks = if (shownDate == day.date) irregularLinks else 0,
+                    linkWord = linkWord,
+                    onOpenLink = onOpenLink,
+                    timeline = timeline,
+                    requests = requests,
+                    hideStoryTitles = hideStoryTitles,
+                    onToggleRequest = onToggleRequest,
+                    onOpenClassroom = onOpenClassroom,
+                    onOpenRequests = onOpenRequests
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            if (isSavedDay) {
+                val finished = isLastDay && isCompleted
+                Button(
+                    onClick = onEndDay,
+                    enabled = !finished,
+                    shape = RoundedCornerShape(6.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = accentColor, contentColor = onAccent),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = when {
+                            finished -> "Guide finished"
+                            isLastDay -> "Finish guide"
+                            else -> "End day"
+                        },
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onSetToday,
+                        shape = RoundedCornerShape(6.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = accentColor, contentColor = onAccent),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text("I'm on this day", fontWeight = FontWeight.Bold)
+                    }
+                    if (hasSavedDay) {
+                        OutlinedButton(
+                            onClick = onBackToToday,
+                            shape = RoundedCornerShape(6.dp),
+                            border = BorderStroke(1.dp, HairlineStrong),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Back to today", color = TextPrimary)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DayContent(
+    day: PlannedDay,
+    links: List<LinkOption>,
+    irregularLinks: Int,
+    linkWord: String,
+    onOpenLink: (String) -> Unit,
+    timeline: List<PlannedDay>,
+    requests: List<RequestEntity>,
+    hideStoryTitles: Boolean,
+    onToggleRequest: (RequestEntity) -> Unit,
+    onOpenClassroom: () -> Unit,
+    onOpenRequests: () -> Unit
+) {
+    val upcoming = remember(timeline, day.date) { DayPlanner.upcoming(timeline, day.date) }
+    val opening = remember(requests, day.date) {
+        requests.filter { DayPlanner.parseRequestDate(it.available)?.date == day.date }
+    }
+    val dueSoon = remember(requests, day.date) { requestsDueSoon(requests, day.date) }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        day.guide?.let { guide ->
+            Column {
+                Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(4.dp))
+                Text(guide.description, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+            }
+        }
+
+        if (upcoming.isNotEmpty()) {
+            Section("Coming up") {
+                upcoming.forEach { event ->
+                    val hidden = hideStoryTitles && event.category == "deadline"
+                    LabeledRow(
+                        label = if (hidden) "Story deadline" else event.title,
+                        detail = if (event.category == "deadline") "Deadline ${event.date}" else "Starts ${event.date}",
+                        value = daysLabel(event.daysAway),
+                        valueColor = if (event.daysAway <= 3) AccentRed else TextPrimary
+                    )
+                }
+            }
+        }
+
+        if (day.questions.isNotEmpty()) {
+            val exam = day.questions.any { it.type != QuestionType.CLASS }
+            Section(if (exam) "Exam answers" else "Class answer", "All answers", onOpenClassroom) {
+                day.questions.forEach { question -> AnswerBlock(question.question, question.answer) }
+            }
+        }
+
+        if (day.crosswords.isNotEmpty()) {
+            Section("Crossword", "All puzzles", onOpenClassroom) {
+                day.crosswords.forEach { puzzle -> AnswerBlock(puzzle.clue, puzzle.answer) }
+            }
+        }
+
+        if (links.isNotEmpty()) LinksSection(links, irregularLinks, linkWord, onOpenLink)
+
+        if (dueSoon.isNotEmpty()) {
+            Section("Requests due soon", "All requests", onOpenRequests) {
+                dueSoon.take(MAX_REQUESTS).forEach { (request, days) ->
+                    RequestRow(request, "Due ${request.deadline}, ${daysLabel(days).lowercase()}", onToggleRequest)
+                }
+            }
+        }
+
+        if (opening.isNotEmpty()) {
+            val title = if (opening.size == 1) "1 request from today" else "${opening.size} requests from today"
+            Section(title, "All requests", onOpenRequests) {
+                opening.take(MAX_REQUESTS).forEach { request ->
+                    val condition = DayPlanner.parseRequestDate(request.available)?.condition
+                    RequestRow(request, condition?.let { "Needs: $it" }, onToggleRequest)
+                }
+                if (opening.size > MAX_REQUESTS) {
+                    Text("${opening.size - MAX_REQUESTS} more in Requests", color = TextSecondary, fontSize = 12.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinksSection(
+    links: List<LinkOption>,
+    irregularLinks: Int,
+    linkWord: String,
+    onOpenLink: (String) -> Unit
+) {
+    var showOthers by rememberSaveable { mutableStateOf(false) }
+    val started = links.filter { it.group == LinkGroup.STARTED }
+    val others = links.filter { it.group != LinkGroup.STARTED }
+
+    Section("${linkWord}s usually free") {
+        if (started.isEmpty()) {
+            Text(
+                text = "None of the ${linkWord.lowercase()}s you track usually meet today. Set a rank or pin one to see it here.",
+                color = TextSecondary,
+                fontSize = 12.sp,
+                lineHeight = 16.sp
+            )
+        }
+        started.forEach { LinkRow(it, onOpenLink) }
+        if (irregularLinks > 0) {
+            Text(
+                text = "$irregularLinks more you track ${if (irregularLinks == 1) "has" else "have"} no fixed days. Check in game.",
+                color = TextSecondary,
+                fontSize = 12.sp
+            )
+        }
+        if (others.isNotEmpty()) {
+            Text(
+                text = if (showOthers) "Hide not started" else "Show ${others.size} not started",
+                color = TextPrimary,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { showOthers = !showOthers }
+                    .padding(vertical = 12.dp)
+            )
+            if (showOthers) others.forEach { LinkRow(it, onOpenLink) }
+        }
+    }
+}
+
+@Composable
+private fun LinkRow(link: LinkOption, onOpenLink: (String) -> Unit) {
+    Surface(
+        onClick = { onOpenLink(link.arcana) },
+        shape = RoundedCornerShape(6.dp),
+        color = SurfaceRaised,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = listOfNotNull(link.arcana, link.characterName?.takeIf { it != link.arcana }).joinToString(", "),
+                    color = TextPrimary,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = when {
+                        link.rank > 0 -> "Rank ${link.rank}"
+                        link.isPinned -> "Pinned"
+                        else -> "Not started"
+                    },
+                    color = TextSecondary,
+                    fontSize = 12.sp
+                )
+            }
+            val where = listOfNotNull(link.time.takeIf { it.isNotEmpty() }, link.location).joinToString(", ")
+            if (where.isNotEmpty()) Text(where, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
+            link.note?.let { Text(it, color = TextSecondary, fontSize = 12.sp) }
+            link.warning?.let { Text(it, color = AccentBrass, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+            link.requirement?.let { Text(it, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp) }
+        }
+    }
+}
+
+private fun requestsDueSoon(requests: List<RequestEntity>, date: String): List<Pair<RequestEntity, Int>> {
+    val today = DayPlanner.ordinal(date) ?: return emptyList()
+    return requests.mapNotNull { request ->
+        val due = request.deadline?.let { DayPlanner.ordinal(it) } ?: return@mapNotNull null
+        val opens = DayPlanner.parseRequestDate(request.available)?.let { DayPlanner.ordinal(it.date) }
+        val open = opens != null && opens <= today
+        val daysLeft = due - today
+        if (open && !request.isCompleted && daysLeft in 0..DUE_SOON_DAYS) request to daysLeft else null
+    }.sortedBy { it.second }
+}
+
+private fun daysLabel(days: Int): String = when (days) {
+    0 -> "Today"
+    1 -> "Tomorrow"
+    else -> "In $days days"
+}
+
+@Composable
+private fun Section(
+    title: String,
+    action: String? = null,
+    onAction: () -> Unit = {},
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            if (action != null) {
+                Text(
+                    text = action,
+                    color = TextSecondary,
+                    fontSize = 12.sp,
+                    modifier = Modifier
+                        .clickable(onClick = onAction)
+                        .padding(horizontal = 4.dp, vertical = 8.dp)
+                )
+            }
+        }
+        content()
+    }
+}
+
+@Composable
+private fun LabeledRow(label: String, detail: String, value: String, valueColor: Color) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(label, color = TextPrimary, fontSize = 14.sp)
+            Text(detail, color = TextSecondary, fontSize = 12.sp)
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(value, color = valueColor, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun AnswerBlock(question: String, answer: String) {
+    Surface(
+        shape = RoundedCornerShape(6.dp),
+        color = SurfaceRaised,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(question, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
+            Spacer(Modifier.height(4.dp))
+            Text(answer, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun RequestRow(request: RequestEntity, note: String?, onToggle: (RequestEntity) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onToggle(request) },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = if (request.isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+            contentDescription = if (request.isCompleted) "Completed" else "Not completed",
+            tint = if (request.isCompleted) AccentGreen else TextSecondary,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f).padding(vertical = 8.dp)) {
+            Text(request.name, color = TextPrimary, fontSize = 14.sp)
+            if (note != null) Text(note, color = TextSecondary, fontSize = 12.sp)
+        }
+    }
+}

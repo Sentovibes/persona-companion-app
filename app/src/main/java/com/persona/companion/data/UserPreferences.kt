@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.persona.companion.utils.DayPlanner
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -319,7 +320,9 @@ class UserPreferences(context: Context) {
 
     // Day-by-Day Guide - Completed Tasks tracking
     fun getCompletedDayTasks(): Set<String> =
-        prefs.getStringSet("completed_day_tasks", emptySet())?.toSet() ?: emptySet()
+        prefs.getStringSet("completed_day_tasks", emptySet()).orEmpty()
+            .map { DayPlanner.migrateDayKey(it) }
+            .toSet()
 
     fun isDayTaskCompleted(key: String): Boolean = getCompletedDayTasks().contains(key)
 
@@ -338,7 +341,7 @@ class UserPreferences(context: Context) {
 
     fun addCompletedDayTask(key: String) {
         val current = getCompletedDayTasks().toMutableSet()
-        if (current.add(key)) {
+        if (current.add(DayPlanner.migrateDayKey(key))) {
             prefs.edit().putStringSet("completed_day_tasks", current).apply()
         }
     }
@@ -347,6 +350,40 @@ class UserPreferences(context: Context) {
         trySend(getCompletedDayTasks())
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == "completed_day_tasks") trySend(getCompletedDayTasks())
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
+    // Day-by-Day Guide - the in-game date the player is on, per game
+    fun getCurrentDays(): Map<String, String> {
+        val json = prefs.getString("current_days", "{}") ?: "{}"
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, String::class.java).type
+        return try {
+            gson.fromJson<Map<String, String>>(json, type) ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun setCurrentDay(gameId: String, date: String) {
+        val normalized = DayPlanner.normalizeDate(date) ?: return
+        val days = getCurrentDays().toMutableMap()
+        days[gameId] = normalized
+        prefs.edit().putString("current_days", gson.toJson(days)).apply()
+    }
+
+    /** Restores a backed-up date without moving the player back. */
+    fun restoreCurrentDay(gameId: String, date: String) {
+        val restored = DayPlanner.ordinal(date) ?: return
+        val current = getCurrentDays()[gameId]?.let { DayPlanner.ordinal(it) }
+        if (current == null || restored > current) setCurrentDay(gameId, date)
+    }
+
+    val currentDaysFlow: Flow<Map<String, String>> = callbackFlow {
+        trySend(getCurrentDays())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "current_days") trySend(getCurrentDays())
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }

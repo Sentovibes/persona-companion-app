@@ -31,6 +31,7 @@ data class BackupPayload(
     @SerializedName("maxedSocialLinks") val maxedSocialLinks: Set<String> = emptySet(),
     @SerializedName("ownedPersonas") val ownedPersonas: Set<String> = emptySet(),
     @SerializedName("completedDayTasks") val completedDayTasks: Set<String> = emptySet(),
+    @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
     @SerializedName("preferences") val preferences: Map<String, String> = emptyMap()
 )
@@ -87,6 +88,7 @@ object UserDataBackupManager {
             maxedSocialLinks = userPrefs.getMaxedSocialLinks(),
             ownedPersonas = userPrefs.getOwnedPersonas(),
             completedDayTasks = userPrefs.getCompletedDayTasks(),
+            currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
             preferences = prefsMap
         )
@@ -109,6 +111,7 @@ object UserDataBackupManager {
                     payload.maxedSocialLinks.size +
                     payload.ownedPersonas.size +
                     payload.completedDayTasks.size +
+                    payload.currentDays.size +
                     payload.socialLinkRanks.size
             )
         } catch (e: Exception) {
@@ -176,6 +179,13 @@ object UserDataBackupManager {
             rootObj.getAsJsonArray("completedDayTasks")?.forEach { elem ->
                 if (elem.isJsonPrimitive && elem.asString.isNotBlank()) {
                     userPrefs.addCompletedDayTask(elem.asString)
+                    restoredCount++
+                }
+            }
+
+            rootObj.getAsJsonObject("currentDays")?.entrySet()?.forEach { (gameId, value) ->
+                if (gameId.isNotBlank() && value.isJsonPrimitive && value.asString.isNotBlank()) {
+                    userPrefs.restoreCurrentDay(gameId, value.asString)
                     restoredCount++
                 }
             }

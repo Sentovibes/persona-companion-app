@@ -24,27 +24,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.persona.companion.models.ClassroomQuestion
+import com.persona.companion.models.CrosswordPuzzle
 import com.persona.companion.models.QuestionType
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.ClassroomAnswerViewModel
+import com.persona.companion.utils.JsonLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-data class CrosswordSubClue(
-    val clue: String = "",
-    val answer: String = ""
-)
-
-data class CrosswordPuzzle(
-    val number: Int = 0,
-    val date: String = "",
-    val clue: String = "",
-    val answer: String = "",
-    val subClues: List<CrosswordSubClue> = emptyList()
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,14 +53,7 @@ fun ClassroomAnswersScreen(
         viewModel.loadClassroomAnswers(gameId)
         if (supportsCrosswords) {
             crosswords = withContext(Dispatchers.IO) {
-                try {
-                    val json = context.assets.open("data/classroom/p5_crossword_answers.json")
-                        .bufferedReader().use { it.readText() }
-                    val type = TypeToken.getParameterized(List::class.java, CrosswordPuzzle::class.java).type
-                    Gson().fromJson<List<CrosswordPuzzle>>(json, type) ?: emptyList()
-                } catch (_: Exception) {
-                    emptyList()
-                }
+                JsonLoader.loadCrosswords(context, gameId)
             }
         }
     }

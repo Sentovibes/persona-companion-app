@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -35,7 +37,23 @@ import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.models.DayGuideDay
 import com.persona.companion.ui.theme.*
+import com.persona.companion.data.ClassroomAnswerLoader
+import com.persona.companion.models.DayGuideMonth
+import com.persona.companion.ui.components.CalendarMarker
+import com.persona.companion.ui.components.MonthCalendar
+import com.persona.companion.ui.components.TodayCard
+import com.persona.companion.ui.viewmodels.RequestViewModel
+import com.persona.companion.data.SocialLinkLoader
+import com.persona.companion.models.SocialLink
+import com.persona.companion.utils.DayPlanner
 import com.persona.companion.utils.JsonLoader
+import com.persona.companion.utils.LinkAvailability
+import com.persona.companion.utils.PlannedDay
+import com.persona.companion.utils.SpoilerUtils
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private data class DayCategoryStyle(val label: String, val color: Color, val icon: ImageVector)
 
@@ -44,34 +62,106 @@ private fun categoryStyle(category: String, accent: Color): DayCategoryStyle =
         "deadline" -> DayCategoryStyle("Deadline", AccentRed, Icons.Default.Warning)
         "exam"     -> DayCategoryStyle("Exams", TagElec, Icons.Default.School)
         "unlock"   -> DayCategoryStyle("Unlock", AccentGreen, Icons.Default.LockOpen)
-        "event"    -> DayCategoryStyle("Event", TagPsychic, Icons.Default.CalendarMonth)
+        "event"    -> DayCategoryStyle("Event", AccentBlue, Icons.Default.CalendarMonth)
         "tip"      -> DayCategoryStyle("Tip", AccentBrass, Icons.Default.Lightbulb)
         "free"     -> DayCategoryStyle("Free Day", TagPhys, Icons.Default.WbSunny)
         else       -> DayCategoryStyle("Story", accent, Icons.AutoMirrored.Filled.MenuBook)
     }
+
+private val UNMARKED_CATEGORIES = setOf("free", "tip")
+
+private data class GuideContent(
+    val months: List<DayGuideMonth>,
+    val timeline: List<PlannedDay>,
+    val links: List<SocialLink>
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DayByDayGuideScreen(
     seriesId: String,
     gameId: String,
+    onOpenClassroom: () -> Unit,
+    onOpenRequests: () -> Unit,
+    onOpenLink: (String) -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
     val series = remember(seriesId) { SeriesData.findSeries(seriesId) }
     val accentColor = series?.color ?: Persona3Blue
 
-    val months = remember(gameId) {
-        JsonLoader.loadDayGuides(context, "data/guides/day_guides.json")
-            .find { it.gameId.equals(gameId, ignoreCase = true) }
-            ?.months ?: emptyList()
+    val content by produceState<GuideContent?>(initialValue = null, gameId) {
+        value = withContext(Dispatchers.IO) {
+            val loaded = JsonLoader.loadDayGuides(context, "data/guides/day_guides.json")
+                .find { it.gameId.equals(gameId, ignoreCase = true) }
+                ?.months.orEmpty()
+            val questions = ClassroomAnswerLoader.loadClassroomAnswers(context, gameId)?.questions.orEmpty()
+            val crosswords = JsonLoader.loadCrosswords(context, gameId)
+            val links = SocialLinkLoader.loadSocialLinks(context, gameId)?.socialLinks.orEmpty()
+            GuideContent(loaded, DayPlanner.buildTimeline(loaded, questions, crosswords), links)
+        }
+    }
+    val months = content?.months.orEmpty()
+    val timeline = content?.timeline.orEmpty()
+
+    val requestViewModel: RequestViewModel = viewModel()
+    val requests by requestViewModel.requests.collectAsState()
+    val game = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId) }
+    LaunchedEffect(gameId) {
+        requestViewModel.loadRequests(gameId, game?.requestPath, game?.aigisRequestPath)
     }
 
     val userPrefs = remember { UserPreferences(context) }
     val completedTasks by userPrefs.completedDayTasksFlow.collectAsState(initial = userPrefs.getCompletedDayTasks())
-    var selectedMonthIndex by remember { mutableIntStateOf(0) }
-    var hideCompleted by remember { mutableStateOf(false) }
+    val currentDays by userPrefs.currentDaysFlow.collectAsState(initial = userPrefs.getCurrentDays())
+    val linkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
+    val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
+    val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
+    val noSpoilers by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
+    val savedDate = currentDays[gameId]
+    var viewedDate by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
+    var pickedMonth by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
+    var hideCompleted by rememberSaveable(gameId) { mutableStateOf(false) }
+    var showList by rememberSaveable(gameId) { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    val viewedIndex = remember(timeline, viewedDate, savedDate) {
+        val wanted = DayPlanner.ordinal(viewedDate ?: savedDate ?: "") ?: 0
+        timeline.indexOfFirst { (DayPlanner.ordinal(it.date) ?: 0) >= wanted }
+            .let { if (it < 0) timeline.lastIndex else it }
+    }
+    val viewedDay = timeline.getOrNull(viewedIndex)
+    val selectedMonthIndex = months
+        .indexOfFirst { it.month == (pickedMonth ?: viewedDay?.month) }
+        .coerceAtLeast(0)
     val selectedMonth = months.getOrNull(selectedMonthIndex)
+
+    val rankOf: (String) -> Int = { arcana ->
+        val key = userPrefs.getSocialLinkKey(gameId, arcana)
+        if (key in maxedLinks) 10 else linkRanks[key] ?: 0
+    }
+    val visibleLinks = remember(content, noSpoilers, linkRanks, maxedLinks) {
+        content?.links.orEmpty().filterNot { link ->
+            noSpoilers && rankOf(link.arcana) == 0 &&
+                SpoilerUtils.isSpoilerSocialLink(link.arcana, link.characterName)
+        }
+    }
+    val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
+        viewedDay?.let { day ->
+            LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf) { arcana ->
+                userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks
+            }
+        }.orEmpty()
+    }
+    val irregularLinks = remember(viewedDay, visibleLinks, linkRanks, maxedLinks) {
+        viewedDay?.let { LinkAvailability.irregularCount(visibleLinks, it.date, rankOf) } ?: 0
+    }
+
+    fun viewDay(date: String?) {
+        viewedDate = date
+        pickedMonth = null
+    }
 
     Scaffold(
         containerColor = Background,
@@ -92,6 +182,17 @@ fun DayByDayGuideScreen(
             )
         }
     ) { padding ->
+        if (content == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = accentColor)
+            }
+            return@Scaffold
+        }
         if (months.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -123,7 +224,10 @@ fun DayByDayGuideScreen(
                         shape = RoundedCornerShape(6.dp),
                         color = if (selected) accentColor.copy(alpha = 0.2f) else SurfaceCard,
                         border = BorderStroke(1.dp, if (selected) accentColor else HairlineSoft),
-                        modifier = Modifier.clickable { selectedMonthIndex = index }
+                        modifier = Modifier.clickable {
+                            pickedMonth = month.month
+                            scope.launch { listState.scrollToItem(1) }
+                        }
                     ) {
                         Text(
                             text = month.month,
@@ -138,21 +242,71 @@ fun DayByDayGuideScreen(
 
             selectedMonth?.let { month ->
                 val dayKeys = remember(gameId, month) {
-                    month.days.associateWith { d -> "${gameId}_${month.month}_${d.date}_${d.title}" }
+                    month.days.associateWith { d -> DayPlanner.dayKey(gameId, d.date) }
                 }
                 val completedInMonth = month.days.count { completedTasks.contains(dayKeys[it]) }
                 val totalInMonth = month.days.size.coerceAtLeast(1)
+                val grid = remember(gameId, month, timeline) {
+                    DayPlanner.monthGrid(gameId, month.month, timeline)
+                }
+                val listShown = showList || grid.isEmpty()
+                val openDay: (String) -> Unit = { date ->
+                    viewDay(date)
+                    scope.launch { listState.scrollToItem(0) }
+                }
                 val visibleDays = remember(month, completedTasks, hideCompleted) {
                     if (hideCompleted) month.days.filterNot { completedTasks.contains(dayKeys[it]) }
                     else month.days
                 }
 
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    viewedDay?.let { day ->
+                        item(key = "today") {
+                            val key = DayPlanner.dayKey(gameId, day.date)
+                            TodayCard(
+                                day = day,
+                                timeline = timeline,
+                                requests = requests,
+                                links = linkOptions,
+                                irregularLinks = irregularLinks,
+                                linkWord = if (seriesId == "p5") "Confidant" else "Social Link",
+                                weekday = DayPlanner.weekday(gameId, day.date),
+                                accentColor = accentColor,
+                                isSavedDay = savedDate != null && day.date == savedDate,
+                                hasSavedDay = savedDate != null,
+                                isCompleted = completedTasks.contains(key),
+                                isLastDay = viewedIndex == timeline.lastIndex,
+                                hideStoryTitles = noSpoilers,
+                                onPrevious = timeline.getOrNull(viewedIndex - 1)?.let { { viewDay(it.date) } },
+                                onNext = timeline.getOrNull(viewedIndex + 1)?.let { { viewDay(it.date) } },
+                                onSetToday = {
+                                    userPrefs.setCurrentDay(gameId, day.date)
+                                    viewDay(null)
+                                },
+                                onBackToToday = { viewDay(null) },
+                                onEndDay = {
+                                    userPrefs.addCompletedDayTask(key)
+                                    timeline.getOrNull(viewedIndex + 1)?.let {
+                                        userPrefs.setCurrentDay(gameId, it.date)
+                                    }
+                                    viewDay(null)
+                                },
+                                onToggleRequest = { request ->
+                                    requestViewModel.toggleRequestCompletion(request.name, gameId, !request.isCompleted)
+                                },
+                                onOpenClassroom = onOpenClassroom,
+                                onOpenRequests = onOpenRequests,
+                                onOpenLink = onOpenLink
+                            )
+                        }
+                    }
+
                     // Month overview + progress
                     item {
                         Card(
@@ -173,19 +327,15 @@ fun DayByDayGuideScreen(
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold
                                     )
-                                    Surface(
-                                        shape = RoundedCornerShape(6.dp),
-                                        color = if (hideCompleted) accentColor.copy(alpha = 0.18f) else SurfaceRaised,
-                                        border = BorderStroke(1.dp, if (hideCompleted) accentColor else HairlineSoft),
-                                        modifier = Modifier.clickable { hideCompleted = !hideCompleted }
-                                    ) {
-                                        Text(
-                                            text = if (hideCompleted) "Show All" else "Hide Done",
-                                            color = if (hideCompleted) accentColor else TextSecondary,
-                                            fontSize = 11.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                        )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        if (listShown) {
+                                            MonthButton(if (hideCompleted) "Show All" else "Hide Done") {
+                                                hideCompleted = !hideCompleted
+                                            }
+                                        }
+                                        if (grid.isNotEmpty()) {
+                                            MonthButton(if (showList) "Calendar" else "List") { showList = !showList }
+                                        }
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
@@ -227,12 +377,35 @@ fun DayByDayGuideScreen(
                         }
                     }
 
-                    items(visibleDays) { day ->
-                        val key = dayKeys[day] ?: "${gameId}_${month.month}_${day.date}_${day.title}"
+                    if (!listShown) {
+                        item(key = "calendar") {
+                            MonthCalendar(
+                                month = month.month,
+                                cells = grid,
+                                accentColor = accentColor,
+                                todayDate = savedDate,
+                                viewedDate = viewedDay?.date,
+                                isCompleted = { completedTasks.contains(DayPlanner.dayKey(gameId, it)) },
+                                markerFor = { cell ->
+                                    cell.planned?.guide
+                                        ?.let { DayPlanner.displayCategory(it) }
+                                        ?.takeIf { it !in UNMARKED_CATEGORIES }
+                                        ?.let { categoryStyle(it, accentColor) }
+                                        ?.let { CalendarMarker(it.label, it.color, it.icon) }
+                                },
+                                onOpenDay = openDay
+                            )
+                        }
+                    }
+
+                    if (listShown) items(visibleDays) { day ->
+                        val key = dayKeys[day] ?: DayPlanner.dayKey(gameId, day.date)
                         DayGuideCard(
                             day = day,
                             accentColor = accentColor,
                             isCompleted = completedTasks.contains(key),
+                            isToday = day.date == savedDate,
+                            onOpen = { openDay(day.date) },
                             onToggleComplete = { userPrefs.toggleDayTask(key) }
                         )
                     }
@@ -245,22 +418,49 @@ fun DayByDayGuideScreen(
 }
 
 @Composable
+private fun MonthButton(label: String, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(6.dp),
+        color = SurfaceRaised,
+        border = BorderStroke(1.dp, HairlineStrong)
+    ) {
+        Text(
+            text = label,
+            color = TextPrimary,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        )
+    }
+}
+
+@Composable
 private fun DayGuideCard(
     day: DayGuideDay,
     accentColor: Color,
     isCompleted: Boolean,
+    isToday: Boolean,
+    onOpen: () -> Unit,
     onToggleComplete: () -> Unit
 ) {
-    val style = categoryStyle(day.category, accentColor)
+    val style = categoryStyle(DayPlanner.displayCategory(day), accentColor)
 
     Card(
         shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        border = BorderStroke(1.dp, if (isCompleted) AccentGreen.copy(alpha = 0.25f) else HairlineSoft),
+        border = BorderStroke(
+            1.dp,
+            when {
+                isToday -> accentColor
+                isCompleted -> AccentGreen.copy(alpha = 0.25f)
+                else -> HairlineSoft
+            }
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .alpha(if (isCompleted) 0.62f else 1f)
-            .clickable(onClick = onToggleComplete)
+            .clickable(onClick = onOpen)
     ) {
         Row(
             modifier = Modifier.padding(14.dp),
@@ -329,7 +529,7 @@ private fun DayGuideCard(
 
             IconButton(
                 onClick = onToggleComplete,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier.size(40.dp)
             ) {
                 Icon(
                     imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,

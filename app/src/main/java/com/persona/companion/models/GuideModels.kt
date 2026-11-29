@@ -58,3 +58,16 @@ data class DayGuideDay(
     val category: String,
     val description: String
 )
+
+data class CrosswordSubClue(
+    val clue: String = "",
+    val answer: String = ""
+)
+
+data class CrosswordPuzzle(
+    val number: Int = 0,
+    val date: String = "",
+    val clue: String = "",
+    val answer: String = "",
+    val subClues: List<CrosswordSubClue> = emptyList()
+)
