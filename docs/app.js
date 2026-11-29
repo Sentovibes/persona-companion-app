@@ -201,6 +201,7 @@ function currentHash() {
     if (S.screen === 'list' || S.screen === 'detail') part = S.listMode;
     else if (S.screen === 'sldetail') part = 'sociallinks';
     else if (['items','skills','requests','fusion','sociallinks','negotiation','guides'].includes(S.screen)) part = S.screen;
+    if (S.screen === 'guides' && S.guideTab === 'day') part = 'today';
     return S.series + '/' + S.game + (part ? '/' + part : '');
 }
 
@@ -233,7 +234,7 @@ function applyHash(h) {
             compendium:'personas', personas:'personas', enemies:'enemies',
             requests:'requests', fusion:'fusion', classroom:'classroom',
             items:'items', skills:'skills', social:'sociallinks',
-            sociallinks:'sociallinks', guides:'guides', negotiation:'negotiation'
+            sociallinks:'sociallinks', guides:'guides', today:'today', negotiation:'negotiation'
         };
         if (parts.length === 1 && SECTION_MAP[parts[0]]) {
             if (!S.game) { S.series = 'p5'; S.game = 'p5r'; }
@@ -245,6 +246,7 @@ function applyHash(h) {
             else if (sec === 'fusion')      { openFusion(); }
             else if (sec === 'sociallinks') { openSocialLinks(); }
             else if (sec === 'guides')      { openGuides(); }
+            else if (sec === 'today')       { openToday(); }
             else if (sec === 'negotiation') { openNegotiation(); }
             return;
         }
@@ -264,6 +266,7 @@ function applyHash(h) {
                     else if (sec === 'fusion')      { openFusion(); }
                     else if (sec === 'sociallinks') { openSocialLinks(); }
                     else if (sec === 'guides')      { openGuides(); }
+            else if (sec === 'today')       { openToday(); }
                     else if (sec === 'negotiation') { openNegotiation(); }
                     else navigate('category');
                     return;
@@ -285,6 +288,7 @@ function applyHash(h) {
         else if (sec === 'fusion')      { openFusion(); }
         else if (sec === 'sociallinks') { openSocialLinks(); }
         else if (sec === 'guides')      { openGuides(); }
+            else if (sec === 'today')       { openToday(); }
         else if (sec === 'negotiation') { openNegotiation(); }
         else navigate('category');
     } finally { window._applyingHash = false; }
@@ -387,6 +391,8 @@ function navigate(to, payload) {
     if (to==='saved')       buildSavedScreen();
     if (to==='settings')    buildSettingsScreen();
     updateRailState(to);
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) backToTop.style.display = 'none';
     syncHash();
 }
 
@@ -498,7 +504,7 @@ function updateRailState(screenName) {
 
 /* ── Home ──────────────────────────────────────────────────────────────────── */
 const GAME_SHORT = { p3fes:'FES', p3p:'Portable', p3r:'Reload', p4:'Original', p4g:'Golden', p5:'Original', p5r:'Royal' };
-const SECTION_LABELS = { personas:'Personas', enemies:'Enemies', classroom:'Classroom', items:'Items', skills:'Skills', requests:'Requests', fusion:'Fusion', sociallinks:'Social Links' };
+const SECTION_LABELS = { personas:'Personas', enemies:'Enemies', classroom:'Classroom', items:'Items', skills:'Skills', requests:'Requests', fusion:'Fusion', sociallinks:'Social Links', guides:'Guides', today:'Today', negotiation:'Negotiation' };
 
 function openFavoritesFromHome() {
     S.savedTab = 'favorites';
@@ -610,15 +616,19 @@ function buildCategoryScreen() {
         { label:'Requests & Quests',     available:true, action:()=>{ S.listMode='requests';  navigate('requests'); } },
     ];
 
-    document.getElementById('categoryList').innerHTML = categories.map(c => `
-        <div class="category-row ${c.available?'':'category-row--locked'}"
+    document.getElementById('categoryList').innerHTML = `
+        <button type="button" class="hub-today" style="--game:${color}" onclick="openToday()">
+            <span class="hub-today-main"><strong>Today</strong><span>${todaySummary()}</span></span>
+            ${CHEVRON_SVG}
+        </button>` + categories.map(c => `
+        <button type="button" class="category-row ${c.available?'':'category-row--locked'}"
              onclick="${c.available&&c.action ? 'categoryAction(\''+c.label+'\')' : ''}">
             <span class="category-icon">${CAT_ICONS[c.label]||''}</span>
             <span class="category-label" style="${c.available?'color:var(--text)':'color:var(--text3)'}">${c.label}</span>
             ${c.available
                 ? `<span class="category-chevron" style="color:${color}">${CHEVRON_SVG}</span>`
                 : `<span class="category-soon">Soon</span>`}
-        </div>`).join('');
+        </button>`).join('');
 
     // Store actions by label for onclick
     window._catActions = {};
@@ -630,6 +640,7 @@ function categoryAction(label) {
 }
 
 function openGuides() {
+    if (S.guideTab === 'day') S.guideTab = 'boss';
     navigate('guides');
 }
 
@@ -825,6 +836,7 @@ function renderPersonas(data, q, color, el) {
                     <button class="compendium-pill ${S.ownedFilter==='all'?'active':''}" onclick="setOwnedFilter('all')">All</button>
                     <button class="compendium-pill ${S.ownedFilter==='owned'?'active':''}" onclick="setOwnedFilter('owned')">Registered (${ownedCount})</button>
                     <button class="compendium-pill ${S.ownedFilter==='missing'?'active':''}" onclick="setOwnedFilter('missing')">Missing (${total - ownedCount})</button>
+                    <button class="compendium-pill ${S.ownedFilter==='ultimates'?'active':''}" onclick="setOwnedFilter('ultimates')">Ultimates</button>
                 </div>
             </div>
             <div class="req-progress-bar"><div class="req-progress-fill" style="width:${ownedPct}%;background:${color}"></div></div>
@@ -836,6 +848,7 @@ function renderPersonas(data, q, color, el) {
     if (S.favOnly) items = items.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
     if (S.ownedFilter === 'owned') items = items.filter(([name]) => isPersonaOwned(S.game, name));
     else if (S.ownedFilter === 'missing') items = items.filter(([name]) => !isPersonaOwned(S.game, name));
+    else if (S.ownedFilter === 'ultimates') items = sortUltimates(items.filter(([, p]) => requiredMaxArcana(p)));
 
     if (!items.length) {
         const emptyMsg = S.favOnly
@@ -850,7 +863,9 @@ function renderPersonas(data, q, color, el) {
     }
 
     let html = compendiumBarHtml + ((q || S.favOnly || S.ownedFilter !== 'all' || S.arcanaFilter) ? `<div class="result-count">${items.length} of ${total} shown</div>` : '');
-    if (S.sort==='arcana') {
+    if (S.ownedFilter === 'ultimates') {
+        items.forEach(([name,p]) => { html += personaRow(name,p,color); });
+    } else if (S.sort==='arcana') {
         const grouped = {};
         items.forEach(([name,p]) => {
             const a = p.arcana||p.race||'Unknown';
@@ -895,6 +910,7 @@ function personaRow(name, p, color) {
                 ${isFav?` <span class="fav-mark" style="color:${color}">&#x2665;</span>`:''}
                 <span class="arcana-tag" style="border-color:${color}44;color:${color};background:${color}15">${arcana}</span>
                 ${p.isDlc?`<span class="arcana-tag" style="border-color:#FFD70044;color:#FFD700;background:rgba(255,215,0,0.12);font-weight:700">DLC</span>`:''}
+                ${ultimateBadge(p)}
             </div>
             ${weakRow}
         </div>
@@ -939,7 +955,7 @@ function renderEnemies(data, q, color, el) {
     if (q) pool = pool.filter(([name,e])=>name.toLowerCase().includes(q)||(e.arcana||'').toLowerCase().includes(q)||(e.area||'').toLowerCase().includes(q));
     if (S.favOnly) pool = pool.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
     if (S.aigisOnly) pool = pool.filter(([,e])=>e.episodeAigis);
-    if (!pool.length) { showEmpty(S.favOnly ? 'No favorites yet — open an enemy and tap the heart' : (S.aigisOnly ? 'No Episode Aigis enemies found' : 'No enemies found')); return; }
+    if (!pool.length) { showEmpty(S.favOnly ? 'No favorites yet. Open an enemy and tap the heart.' : (S.aigisOnly ? 'No Episode Aigis enemies found' : 'No enemies found')); return; }
     const dir = S.enemySortDir;
     pool = pool.slice().sort((a,b)=>{
         if (S.enemySort==='name') return a[0].localeCompare(b[0])*dir;
@@ -1091,12 +1107,15 @@ function renderClassroom(data, q, el) {
         <div class="filter-scroll-row" style="padding:4px 0 10px">
             <button class="sort-chip ${curFilter==='all'?'active':''}" style="${curFilter==='all'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('all')">All (${all.length})</button>
             <button class="sort-chip ${curFilter==='exams'?'active':''}" style="${curFilter==='exams'?'color:#FF7043;background:#FF704322':''}" onclick="setClassroomFilter('exams')">Exams</button>
+            ${S.series === 'p5' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>` : ''}
             ${availableMonths.map(m => {
                 const key = 'm_' + m;
                 const active = curFilter === key;
                 return `<button class="sort-chip ${active?'active':''}" style="${active?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('${key}')">${MONTH_SHORT[m]||('M'+m)}</button>`;
             }).join('')}
         </div>`;
+
+    if (curFilter === 'crosswords' && S.series === 'p5') { renderCrosswords(q, el, filterBarHtml); return; }
 
     let items = all;
     if (curFilter === 'exams') {
@@ -1131,7 +1150,7 @@ function renderClassroom(data, q, el) {
                 ${isExam?`<span class="exam-badge">EXAM</span>`:''}
             </div>
             <div class="qa-question">${qa.Question||'Question not available'}</div>
-            <div class="qa-answer">${qa.Answer||'—'}</div>
+            <div class="qa-answer">${qa.Answer||'Not available'}</div>
         </div>`;
     });
     el.innerHTML = html;
@@ -1283,6 +1302,10 @@ function toggleMaxSl(arcana, ev) {
     const key = getSlPrefKey(S.game, arcana);
     if (S.maxedSl.has(key)) {
         S.maxedSl.delete(key);
+        if (S.slRanks[key] === 10) {
+            S.slRanks[key] = 9;
+            localStorage.setItem('sl_ranks', JSON.stringify(S.slRanks));
+        }
     } else {
         S.maxedSl.add(key);
         if (S.pinnedSl.has(key)) {
@@ -1331,11 +1354,11 @@ function renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX) {
     return `<div class="row-card" style="${borderStyle}" onclick="openSlDetail('${esc(arcana)}')">
         <div class="row-main">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <div class="row-name" style="font-size:1.02rem;font-weight:700">${charName ? esc(charName) : esc(arcana)}</div>
-                ${charName ? `<span class="skill-chip-tag" style="background:${color}22;color:${color};font-size:.75rem;padding:2px 7px;border-radius:4px;font-weight:700">${esc(arcana)}</span>` : ''}
-                ${isMaxed ? `<span style="background:rgba(76,175,80,0.16);color:#4CAF50;border:1px solid rgba(76,175,80,0.4);font-size:.65rem;padding:1px 6px;border-radius:4px;font-weight:700">MAX</span>` : ''}
+                <div class="row-name" style="font-size:1.02rem;font-weight:700">${escHtml(charName || arcana)}</div>
+                ${charName ? `<span class="skill-chip-tag" style="background:${color}22;color:${color};font-size:.75rem;padding:2px 7px;border-radius:4px;font-weight:700">${escHtml(arcana)}</span>` : ''}
+                ${isMaxed ? `<span style="background:rgba(76,175,80,0.16);color:#4CAF50;border:1px solid rgba(76,175,80,0.4);font-size:.65rem;padding:1px 6px;border-radius:4px;font-weight:700">MAX</span>` : slRankByKey(key) > 0 ? `<span class="rank-chip">Rank ${slRankByKey(key)}</span>` : ''}
             </div>
-            ${loc ? `<div class="row-sub" style="margin-top:3px"><span style="color:var(--text3)">${esc(loc)}</span></div>` : ''}
+            ${loc ? `<div class="row-sub" style="margin-top:3px"><span style="color:var(--text3)">${escHtml(loc)}</span></div>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:4px">
             <button class="icon-btn" title="${isPinned ? 'Unpin' : 'Pin to top'}" onclick="togglePinSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${pinSvg}</button>
@@ -1476,7 +1499,7 @@ function buildSlDetailScreen() {
         <button class="sort-chip ${isMaxed ? 'active' : ''}" onclick="toggleMaxSl('${esc(arcana)}', event)" style="${isMaxed ? 'color:#4CAF50;border-color:#4CAF50;background:rgba(76,175,80,0.12)' : ''};padding:6px 12px;border-radius:6px;font-weight:600">
             ${isMaxed ? 'Maxed Out' : 'Mark Maxed'}
         </button>
-    </div>`;
+    </div>` + renderRankStepper(arcana);
 
     // ── Details block (Schedule / Location / Trigger) ──────────────────────
     if (data.Details && typeof data.Details === 'object') {
@@ -1505,7 +1528,7 @@ function buildSlDetailScreen() {
             const bDesc = typeof rankVal.Benefit === 'object' ? (rankVal.Benefit.Description || '') : '';
             html += `<div class="benefit-card">
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:${bDesc ? '4px' : '0'}">
-                    <span class="perk-badge" style="background:${color}22;color:${color}">★ PERK</span>
+                    <span class="perk-badge" style="background:${color}22;color:${color}">Perk</span>
                     <span style="font-weight:700;font-size:.85rem;color:var(--text)">${bName}</span>
                 </div>
                 ${bDesc ? `<div style="font-size:.8rem;color:var(--text2);line-height:1.4">${bDesc}</div>` : ''}
@@ -1545,7 +1568,7 @@ function buildSlDetailScreen() {
                 const bDesc = typeof rankVal.Benefit === 'object' ? (rankVal.Benefit.Description || '') : '';
                 html += `<div class="benefit-card">
                     <div style="display:flex;align-items:center;gap:6px;margin-bottom:${bDesc ? '4px' : '0'}">
-                        <span class="perk-badge" style="background:${color}22;color:${color}">★ PERK</span>
+                        <span class="perk-badge" style="background:${color}22;color:${color}">Perk</span>
                         <span style="font-weight:700;font-size:.85rem;color:var(--text)">${bName}</span>
                     </div>
                     ${bDesc ? `<div style="font-size:.8rem;color:var(--text2);line-height:1.4">${bDesc}</div>` : ''}
@@ -2482,8 +2505,8 @@ async function exportWebBackup() {
 
     const backupData = {
         schemaVersion: 1,
-        appVersion: "8.2.0",
-        versionCode: 67,
+        appVersion: "8.3.0",
+        versionCode: 71,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -2493,6 +2516,7 @@ async function exportWebBackup() {
         completedRequests,
         pinnedSocialLinks: Array.from(S.pinnedSl || []),
         maxedSocialLinks: Array.from(S.maxedSl || []),
+        ...plannerBackupFields(),
         preferences: {
             p3p_protagonist: S.settings.p3pProtagonist || 'MALE',
             no_spoilers_mode: String(!!S.settings.noSpoilersMode),
@@ -2616,6 +2640,8 @@ function importWebBackup(event) {
                 data.maxedSocialLinks.forEach(k => { if (k) { S.maxedSl.add(k); restoredCount++; } });
                 localStorage.setItem('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
             }
+
+            restoredCount += restorePlannerBackup(data);
 
             if (data.preferences && typeof data.preferences === 'object') {
                 const p = data.preferences;
@@ -2851,7 +2877,7 @@ const NON_FUSABLE = new Set(['party','accident','special']);
     updateFusionTabUI();
     const searchWrap = document.querySelector('#screen-fusion .pane-list > .search-wrap');
     if (searchWrap) {
-        searchWrap.style.display = (S.fusion.mode === 'reverse') ? 'flex' : 'none';
+        searchWrap.style.display = (S.fusion.mode === 'reverse' || S.fusion.mode === 'tree') ? 'flex' : 'none';
     }
     const placeholder = document.getElementById('fusionDetailPlaceholder');
     const detailContent = document.getElementById('fusionDetailContent');
@@ -2864,6 +2890,8 @@ const NON_FUSABLE = new Set(['party','accident','special']);
         if (placeholder) placeholder.style.display = 'none';
         if (detailContent) detailContent.style.display = 'none';
         renderSkillRouteScreen(color);
+    } else if (S.fusion.mode === 'tree') {
+        renderFusionTree();
     } else {
         if (S.fusion.selected) {
             if (isTablet()) {
@@ -2886,6 +2914,7 @@ function updateFusionTabUI() {
     if (revBtn) revBtn.classList.toggle('active', S.fusion.mode === 'reverse');
     if (fwdBtn) fwdBtn.classList.toggle('active', S.fusion.mode === 'forward');
     if (routeBtn) routeBtn.classList.toggle('active', S.fusion.mode === 'skillRoute');
+    document.getElementById('fusionTabTree')?.classList.toggle('active', S.fusion.mode === 'tree');
 }
 
 function setFusionMode(mode) {
@@ -2895,7 +2924,7 @@ function setFusionMode(mode) {
     const color = series?.color||'#2196F3';
     const searchWrap = document.querySelector('#screen-fusion .pane-list > .search-wrap');
     if (searchWrap) {
-        searchWrap.style.display = (mode === 'reverse') ? 'flex' : 'none';
+        searchWrap.style.display = (mode === 'reverse' || mode === 'tree') ? 'flex' : 'none';
     }
     const placeholder = document.getElementById('fusionDetailPlaceholder');
     const detailContent = document.getElementById('fusionDetailContent');
@@ -2903,6 +2932,8 @@ function setFusionMode(mode) {
         renderForwardFusionScreen(color);
     } else if (mode === 'skillRoute') {
         renderSkillRouteScreen(color);
+    } else if (S.fusion.mode === 'tree') {
+        renderFusionTree();
     } else {
         if (S.fusion.selected) {
             if (isTablet()) {
@@ -2933,7 +2964,7 @@ function renderFusionPersonaList(color) {
 
     if (!items.length) { el.innerHTML = `<div class="empty-state">No personas found</div>`; return; }
 
-    el.innerHTML = `<div class="fusion-hint">Select a persona to see fusion recipes</div>` +
+    el.innerHTML = `<div class="fusion-hint">${S.fusion.mode === 'tree' ? 'Select a persona to build its fusion tree' : 'Select a persona to see fusion recipes'}</div>` +
         items.map(name => {
             const p = S.fusion.personaMap[name];
             const level = p.level??p.lvl??'?';
@@ -2964,6 +2995,7 @@ const TRIANGLE_GAMES = new Set(['p3fes','p3p','p3r','p4','p4g']);
 function selectFusionPersona(name) {
     const p = S.fusion.personaMap[name];
     if (!p) return;
+    if (S.fusion.mode === 'tree') { selectTreeTarget(name); return; }
     S.fusion.selected = { name, data: p };
     S.fusion.recipes  = calcFusionRecipes(name);
     S.fusion.isTriangle = false;
@@ -2990,7 +3022,7 @@ function toggleFusionOwnedOnly() {
 
 function renderFusionRecipesListHtml(recipes, color, isPane) {
     if (!recipes || !recipes.length) {
-        return `<div class="empty-state" style="${isPane?'':'margin-top:24px'}">No two-persona recipes exist — in-game this persona comes from triangle or conditional fusion${!S.settings.showDlc?' (DLC personas are also hidden)':''}</div>`;
+        return `<div class="empty-state" style="${isPane?'':'margin-top:24px'}">No two-persona recipes exist. In game, this persona comes from triangle or conditional fusion${!S.settings.showDlc?' (DLC personas are also hidden)':''}</div>`;
     }
     const ownedOnly = !!S.fusion.ownedOnly;
     const filtered = ownedOnly
@@ -3010,7 +3042,7 @@ function renderFusionRecipesListHtml(recipes, color, isPane) {
     return filterHeaderHtml + filtered.map((combo, idx) => {
         const cost = getRecipeTotalCost(combo);
         const isCheapest = idx === 0;
-        const cheapestBadge = isCheapest ? `<div style="font-size:10px;font-weight:bold;color:#4CAF50;margin-bottom:4px;width:100%">★ CHEAPEST OPTION</div>` : '';
+        const cheapestBadge = isCheapest ? `<div style="font-size:10px;font-weight:bold;color:#4CAF50;margin-bottom:4px;width:100%">Cheapest option</div>` : '';
         const costHtml = `<div class="fusion-cost" style="display:flex;justify-content:flex-end;width:100%;margin-top:6px;font-size:11px;font-weight:bold;color:${isCheapest?'#4CAF50':'#FFD700'}">Total Cost: ¥ ${cost.toLocaleString()}</div>`;
         const marginStyle = isPane ? 'margin:0 0 8px;' : '';
         if (combo.length === 2) {
@@ -3077,7 +3109,7 @@ function showFusionDetailPane(color) {
     const el = document.getElementById('fusionRecipeContent');
     const selectedImg = getPersonaImageFilename(selected.name);
 
-    let html = `<div class="fusion-selected-card" style="border-left:4px solid ${color};margin:0">
+    let html = `<div class="fusion-selected-card" style="border-color:${color};margin:0">
         <div class="fusion-ing-avatar-box">
             <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="${esc(selected.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
@@ -3085,6 +3117,7 @@ function showFusionDetailPane(color) {
             <div class="fusion-selected-name">${selected.name}</div>
             <div class="fusion-selected-sub" style="color:${color}">${arcana} · Lv. ${level}</div>
         </div>
+        <button class="compendium-pill" onclick="selectTreeTarget('${esc(selected.name)}')">Tree</button>
         <button class="compendium-pill" onclick="jumpToPersona('${esc(selected.name)}')">Persona Details</button>
     </div>`;
 
@@ -3110,7 +3143,7 @@ function renderFusionResults(color) {
     const arcana = p.arcana||p.race||'Unknown';
     const selectedImg = getPersonaImageFilename(selected.name);
 
-    let html = `<div class="fusion-selected-card" style="border-left:4px solid ${color}">
+    let html = `<div class="fusion-selected-card" style="border-color:${color}">
         <div class="fusion-ing-avatar-box">
             <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="${esc(selected.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
@@ -3118,8 +3151,9 @@ function renderFusionResults(color) {
             <div class="fusion-selected-name">${selected.name}</div>
             <div class="fusion-selected-sub" style="color:${color}">${arcana} · Lv. ${level}</div>
         </div>
+        <button class="compendium-pill" onclick="selectTreeTarget('${esc(selected.name)}')">Tree</button>
         <button class="compendium-pill" onclick="jumpToPersona('${esc(selected.name)}')">Details</button>
-        <button class="icon-btn" onclick="clearFusionSelection()" title="Clear">✕</button>
+        <button class="icon-btn" onclick="clearFusionSelection()" title="Clear" aria-label="Clear"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>`;
 
     if (p.unlock) {
@@ -3137,6 +3171,10 @@ function renderFusionResults(color) {
 function clearFusionSelection() {
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
+    if (S.fusion.mode === 'tree') {
+        clearTreeTarget();
+        return;
+    }
     if (S.fusion.mode === 'forward') {
         clearForwardSlots();
         return;
@@ -3167,7 +3205,7 @@ function clearFusionSelectionPane() {
 function onFusionSearch(val) {
     S.fusion.query = val;
     document.getElementById('fusionSearchClear').style.display = val?'block':'none';
-    if (S.fusion.selected) return;
+    if (S.fusion.mode !== 'tree' && S.fusion.selected) return;
     const series = SERIES.find(s=>s.id===S.series);
     debounceSearch(()=>renderFusionPersonaList(series?.color||'#2196F3'));
 }
@@ -3541,14 +3579,14 @@ function renderForwardFusionScreen(color) {
         <div class="forward-chamber-wrap">
             <div style="font-weight:700;font-size:1rem;color:var(--text)">Base Persona to Fuse:</div>
             ${sourceData ? `
-                <div class="forward-slot-card" style="border-left:4px solid ${color}">
+                <div class="forward-slot-card" style="border-color:${color}">
                     <div onclick="openForwardPicker('source')" style="flex:1;cursor:pointer">
                         <div style="font-weight:700;font-size:1.05rem;color:var(--text)">${sourceData.name || forwardSource}</div>
                         <div style="font-size:.85rem;color:${color}">${sourceData.arcana||sourceData.race||''} · Lv. ${sourceData.level??sourceData.lvl??'?'}</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:6px">
                         <button class="slot-action-btn" onclick="openForwardPicker('source')">Change</button>
-                        <button class="slot-clear-btn" onclick="clearForwardSource()" title="Remove">✕</button>
+                        <button class="slot-clear-btn" onclick="clearForwardSource()" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                     </div>
                 </div>
             ` : `
@@ -3677,7 +3715,7 @@ function renderForwardSlotCard(slotIndex, personaName, label, color) {
         </div>`;
     }
     return `
-    <div class="forward-slot-card" style="border-left:4px solid ${color}">
+    <div class="forward-slot-card" style="border-color:${color}">
         <div onclick="openForwardPicker(${slotIndex})" style="flex:1;cursor:pointer">
             <div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;font-weight:700">Ingredient ${slotIndex + 1}</div>
             <div style="font-weight:700;font-size:1.05rem;color:var(--text);margin-top:1px">${personaName}</div>
@@ -3685,7 +3723,7 @@ function renderForwardSlotCard(slotIndex, personaName, label, color) {
         </div>
         <div style="display:flex;align-items:center;gap:6px">
             <button class="slot-action-btn" onclick="openForwardPicker(${slotIndex})">Change</button>
-            <button class="slot-clear-btn" onclick="clearForwardSlot(${slotIndex})" title="Remove">✕</button>
+            <button class="slot-clear-btn" onclick="clearForwardSlot(${slotIndex})" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
     </div>`;
 }
@@ -3871,7 +3909,7 @@ function renderPersonaPickerModal() {
         <div class="picker-modal-sheet">
             <div class="picker-modal-header">
                 <div style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Persona</div>
-                <button class="icon-btn" onclick="closePersonaPicker()">✕</button>
+                <button class="icon-btn" onclick="closePersonaPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div style="padding:10px 16px 0">
                 <div class="search-wrap">
@@ -3938,7 +3976,7 @@ async function renderSkillPickerModal() {
         <div class="picker-modal-sheet">
             <div class="picker-modal-header">
                 <div style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Desired Skill</div>
-                <button class="icon-btn" onclick="closeSkillPicker()">✕</button>
+                <button class="icon-btn" onclick="closeSkillPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div style="padding:10px 16px 0">
                 <div class="search-wrap">
@@ -4279,14 +4317,14 @@ async function renderSkillRouteScreen(color) {
             <div>
                 <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:4px">Target Persona</div>
                 ${targetData ? `
-                    <div class="forward-slot-card" style="border-left:4px solid ${color};margin:0">
+                    <div class="forward-slot-card" style="border-color:${color};margin:0">
                         <div onclick="openSkillRouteTargetPicker()" style="flex:1;cursor:pointer">
                             <div style="font-weight:700;font-size:1.05rem;color:var(--text)">${skillRouteTarget}</div>
                             <div style="font-size:.82rem;color:${color}">${targetData.arcana||targetData.race||''} · Lv. ${targetData.level??targetData.lvl??'?'}</div>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px">
                             <button class="slot-action-btn" onclick="openSkillRouteTargetPicker()">Change</button>
-                            <button class="slot-clear-btn" onclick="clearSkillRouteTarget()" title="Remove">✕</button>
+                            <button class="slot-clear-btn" onclick="clearSkillRouteTarget()" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                         </div>
                     </div>
                 ` : `
@@ -4312,12 +4350,12 @@ async function renderSkillRouteScreen(color) {
                     ${skills.length ? `<button class="inline-btn" style="font-size:.75rem;color:#EF5350" onclick="clearSkillRouteSkills()">Clear All</button>` : ''}
                 </div>
                 ${skills.length ? `
-                    <div class="forward-slot-card" style="border-left:4px solid #FFD700;margin:0;flex-direction:column;align-items:stretch;gap:8px">
+                    <div class="forward-slot-card" style="border-color:#FFD700;margin:0;flex-direction:column;align-items:stretch;gap:8px">
                         <div class="selected-skills-wrap">
                             ${skills.map(sk => `
                                 <div class="skill-pill-chip">
                                     <span>${sk}</span>
-                                    <button class="skill-pill-chip-del" onclick="removeSkillRouteSkill('${esc(sk)}')" title="Remove skill">✕</button>
+                                    <button class="skill-pill-chip-del" onclick="removeSkillRouteSkill('${esc(sk)}')" title="Remove skill"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                                 </div>
                             `).join('')}
                         </div>
@@ -4538,7 +4576,7 @@ function renderSkillRouteResultsHtml(skillRouteTarget, skills, color) {
                         <div class="route-header">
                             <span class="route-step-badge" style="background:${color}22;color:${color}">Direct Recipe #${idx+1}</span>
                         </div>
-                        <div class="route-step-card" style="border-left:3px solid ${color}">
+                        <div class="route-step-card" style="border-color:${color}">
                             <div class="route-step-action">
                                 1. Train <strong style="color:${color}">${r.source.name}</strong> to <strong>${r.source.atLevel}</strong> (learns <strong>${neededSk}</strong>).
                             </div>
@@ -4673,7 +4711,7 @@ async function buildNegotiationScreen() {
     const tabBar = document.getElementById('negotiationTabBar');
 
     if (titleEl) {
-        titleEl.textContent = isP5 ? 'Shadow Negotiation Guide' : (isP3 ? 'Persona 3 — Shuffle Time & Major Arcana' : 'Persona 4 Golden — Shuffle Time & Sweep Guide');
+        titleEl.textContent = isP5 ? 'Shadow Negotiation Guide' : (isP3 ? 'Persona 3: Shuffle Time & Major Arcana' : 'Persona 4 Golden: Shuffle Time & Sweep Guide');
     }
 
     if (tabBar) {
@@ -4793,7 +4831,7 @@ function renderNegotiationMatrix(color) {
         <!-- 2x2 Matrix of Personalities -->
         <div class="nego-matrix-grid">
             <!-- Upbeat -->
-            <div class="nego-card" style="border-left:4px solid #FFB74D">
+            <div class="nego-card" style="border-color:#FFB74D">
                 <div class="nego-card-header">
                     <span class="nego-personality-title" style="color:#FFB74D">Upbeat</span>
                     <span class="route-step-badge" style="background:#FFB74D22;color:#FFB74D">Loves Jokes</span>
@@ -4809,7 +4847,7 @@ function renderNegotiationMatrix(color) {
             </div>
 
             <!-- Timid -->
-            <div class="nego-card" style="border-left:4px solid #81C784">
+            <div class="nego-card" style="border-color:#81C784">
                 <div class="nego-card-header">
                     <span class="nego-personality-title" style="color:#81C784">Timid</span>
                     <span class="route-step-badge" style="background:#81C78422;color:#81C784">Gentle / Kind</span>
@@ -4825,7 +4863,7 @@ function renderNegotiationMatrix(color) {
             </div>
 
             <!-- Gloomy -->
-            <div class="nego-card" style="border-left:4px solid #64B5F6">
+            <div class="nego-card" style="border-color:#64B5F6">
                 <div class="nego-card-header">
                     <span class="nego-personality-title" style="color:#64B5F6">Gloomy</span>
                     <span class="route-step-badge" style="background:#64B5F622;color:#64B5F6">Aloof / Vague</span>
@@ -4841,7 +4879,7 @@ function renderNegotiationMatrix(color) {
             </div>
 
             <!-- Irritable -->
-            <div class="nego-card" style="border-left:4px solid #E57373">
+            <div class="nego-card" style="border-color:#E57373">
                 <div class="nego-card-header">
                     <span class="nego-personality-title" style="color:#E57373">Irritable</span>
                     <span class="route-step-badge" style="background:#E5737322;color:#E57373">Serious / Direct</span>
@@ -4967,7 +5005,7 @@ function renderNegotiationLookupList(color) {
         const pColor = pColorMap[s.personality] || color;
         const bestResp = bestMap[s.personality] || 'Serious';
         return `
-        <div class="row-card" style="border-left:3px solid ${pColor};margin:0">
+        <div class="row-card" style="border-color:${pColor};margin:0">
             <div class="level-badge" style="background:${color}22;color:${color}">${s.level}</div>
             <div class="row-main">
                 <div class="row-name">${s.name} ${s.persona_name !== s.name ? `<span style="font-size:.85rem;color:var(--text3)">(${s.persona_name})</span>` : ''}</div>
@@ -5001,7 +5039,7 @@ function renderP5NegotiationPerks(color) {
                 <div class="section-title">Sun Confidant Negotiation Abilities</div>
                 <div style="display:flex;flex-direction:column;gap:10px">
                     ${perks.map(p => `
-                        <div class="row-card" style="border-left:3px solid #FFD700;margin:0">
+                        <div class="row-card" style="border-color:#FFD700;margin:0">
                             <div class="level-badge" style="background:#FFD70022;color:#FFD700">Rank ${p.rank}</div>
                             <div class="row-main">
                                 <div class="row-name" style="color:#FFD700">${p.name}</div>
@@ -5036,7 +5074,7 @@ function renderP3MajorArcanaGuide(color) {
         <div class="route-banner" style="border-color:${color}">
             <div class="route-banner-icon" style="color:${color};font-weight:800">[Deck]</div>
             <div>
-                <div class="route-banner-title">Persona 3 — Major Arcana Deck & Arcana Burst</div>
+                <div class="route-banner-title">Persona 3: Major Arcana Deck & Arcana Burst</div>
                 <div class="route-banner-desc">
                     Major Arcana cards are special Tarot cards drawn during Shuffle Time.
                     Collecting Major Arcana cards permanently upgrades your entire Tartarus exploration run until you return to the entrance!
@@ -5077,9 +5115,9 @@ function renderP3MinorArcanaGuide(color) {
             <div class="section-title">Card Suits & Rewards</div>
             <div class="guide-two-col-grid">
                 ${suits.map(s => `
-                    <div class="row-card" style="border-left:3px solid ${color};margin:0">
+                    <div class="row-card" style="border-color:${color};margin:0">
                         <div class="row-main">
-                            <div class="row-name" style="color:${color}">${s.suit} — ${s.title}</div>
+                            <div class="row-name" style="color:${color}">${s.suit}: ${s.title}</div>
                             <div class="row-sub" style="color:var(--text)">${s.desc}</div>
                         </div>
                     </div>
@@ -5115,7 +5153,7 @@ function renderP4SweepGuide(color) {
         <div class="route-banner" style="border-color:#FFD700">
             <div class="route-banner-icon" style="color:#FFD700;font-weight:800">[Sweep]</div>
             <div>
-                <div class="route-banner-title" style="color:#FFD700">Persona 4 Golden — All-Clear Sweep Bonus</div>
+                <div class="route-banner-title" style="color:#FFD700">Persona 4 Golden: All-Clear Sweep Bonus</div>
                 <div class="route-banner-desc">
                     Drawing all cards displayed during a Shuffle Time triggers the legendary <strong>Sweep Bonus</strong>!
                 </div>
@@ -5162,9 +5200,9 @@ function renderP4MinorArcanaGuide(color) {
             <div class="section-title">Minor Arcana Suits (P4G)</div>
             <div class="guide-two-col-grid">
                 ${suits.map(s => `
-                    <div class="row-card" style="border-left:3px solid ${color};margin:0">
+                    <div class="row-card" style="border-color:${color};margin:0">
                         <div class="row-main">
-                            <div class="row-name" style="color:${color}">${s.suit} — ${s.title}</div>
+                            <div class="row-name" style="color:${color}">${s.suit}: ${s.title}</div>
                             <div class="row-sub" style="color:var(--text)">${s.desc}</div>
                         </div>
                     </div>
@@ -5567,6 +5605,7 @@ async function buildGuidesScreen() {
 function setGuideTab(tab) {
     S.guideTab = tab;
     buildGuidesScreen();
+    syncHash();
 }
 
 /* ── Boss Prep Guides ──────────────────────────────────────────────────────── */
@@ -5656,7 +5695,7 @@ async function renderBossGuides(container, color) {
                             </div>
 
                             ${b.buildPrep ? `
-                                <div class="boss-section-block" style="border-left:3px solid ${color};margin-top:2px">
+                                <div class="boss-section-block" style="border-color:${color};margin-top:2px">
                                     <div class="boss-section-label" style="color:${color}">Build & Equipment Prep</div>
                                     <div class="boss-section-val">${b.buildPrep}</div>
                                 </div>
@@ -5863,127 +5902,8 @@ function setP3PProtagonist(mc) {
 }
 
 /* ── Day-by-Day Calendar ──────────────────────────────────────────────────── */
-async function renderDayGuides(container, color) {
-    if (!S.guidesData.day) {
-        try {
-            const r = await fetch('./data/guides/day_guides.json');
-            if (!r.ok) throw new Error(r.statusText);
-            S.guidesData.day = await r.json();
-        } catch (e) {
-            container.innerHTML = `<div class="empty-state">Failed to load day-by-day guides: ${e.message}</div>`;
-            return;
-        }
-    }
+/* renderDayGuides lives in planner.js */
 
-    const gameEntry = S.guidesData.day.find(g => g.gameId === S.game);
-    const months = gameEntry?.months || [];
-
-    if (!months.length) {
-        container.innerHTML = `<div class="empty-state">No calendar walkthroughs available for ${S.game}.</div>`;
-        return;
-    }
-
-    const monthNames = months.map(m => m.month || 'Month');
-    if (!S.guideMonthFilter || !monthNames.includes(S.guideMonthFilter)) {
-        S.guideMonthFilter = monthNames[0];
-    }
-
-    const activeMonth = months.find(m => m.month === S.guideMonthFilter) || months[0];
-    const days = activeMonth?.days || [];
-
-    const catBadgeClass = (cat) => {
-        const c = (cat || 'story').toLowerCase();
-        if (c === 'deadline') return 'badge-deadline';
-        if (c === 'exam') return 'badge-exam';
-        if (c === 'unlock') return 'badge-unlock';
-        if (c === 'event') return 'badge-event';
-        if (c === 'tip') return 'badge-tip';
-        if (c === 'free') return 'badge-free';
-        return 'badge-story';
-    };
-
-    const catLabel = (cat) => {
-        const c = (cat || 'story').toLowerCase();
-        if (c === 'deadline') return 'Deadline';
-        if (c === 'exam') return 'Exams';
-        if (c === 'unlock') return 'Unlock';
-        if (c === 'event') return 'Event';
-        if (c === 'tip') return 'Tip';
-        if (c === 'free') return 'Free Day';
-        return 'Story';
-    };
-
-    let html = `
-        <div class="guide-wide-layout">
-            <div class="sort-bar" style="margin-bottom:12px;overflow-x:auto">
-                ${monthNames.map(m => `
-                    <button class="sort-chip ${S.guideMonthFilter === m ? 'active' : ''}"
-                            style="${S.guideMonthFilter === m ? `color:${color};border-color:${color}` : ''}"
-                            onclick="setGuideMonthFilter('${esc(m)}')">
-                        ${m}
-                    </button>
-                `).join('')}
-            </div>
-
-            ${activeMonth.overview ? `
-                <div class="cal-overview-card" style="border-left:3px solid ${color}">
-                    <div class="cal-overview-title" style="color:${color}">${activeMonth.month} at a Glance</div>
-                    <div class="cal-overview-text">${activeMonth.overview}</div>
-                </div>
-            ` : ''}
-
-            <div class="calendar-days-wrap">
-                ${days.map(d => `
-                    <div class="cal-day-card">
-                        <div class="cal-day-header">
-                            <div style="display:flex;align-items:center;gap:10px">
-                                <div class="cal-date-badge" style="color:${color}">${d.date || 'Day'}</div>
-                                <span class="cal-category-badge ${catBadgeClass(d.category)}">${catLabel(d.category)}</span>
-                            </div>
-                            ${d.weather ? `<span style="font-size:.82rem;color:var(--text2)">${d.weather}</span>` : ''}
-                        </div>
-
-                        ${d.title ? `
-                            <div class="cal-day-title">${d.title}</div>
-                        ` : ''}
-
-                        ${d.description ? `
-                            <div class="cal-day-desc">${d.description}</div>
-                        ` : ''}
-
-                        ${d.daytime || d.afternoon ? `
-                            <div class="cal-event-block">
-                                <div class="cal-event-time">Daytime / Afternoon</div>
-                                <div class="cal-event-desc">${d.daytime || d.afternoon}</div>
-                            </div>
-                        ` : ''}
-
-                        ${d.evening || d.night ? `
-                            <div class="cal-event-block">
-                                <div class="cal-event-time">Evening / Night</div>
-                                <div class="cal-event-desc">${d.evening || d.night}</div>
-                            </div>
-                        ` : ''}
-
-                        ${d.classroom ? `
-                            <div class="cal-event-block" style="border-left:2px solid ${color}">
-                                <div class="cal-event-time" style="color:${color}">Classroom Question</div>
-                                <div class="cal-event-desc">${d.classroom}</div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('')}
-            </div>
-        </div>
-    `;
-
-    container.innerHTML = html;
-}
-
-function setGuideMonthFilter(month) {
-    S.guideMonthFilter = month;
-    buildGuidesScreen();
-}
 /* ── P5 Negotiation Handlers ───────────────────────────────────────────────── */
 function renderNegoCheatSheet(container, color) {
     const data = S.negoData?.p5?.personality_matrix || [];
@@ -6403,7 +6323,7 @@ function renderWeeklyClassroomOutlook(allQuestions, color) {
                         ${isExam ? `<span class="exam-badge">EXAM</span>` : ''}
                         <div class="weekly-day-q">${qa.Question || 'Classroom question'}</div>
                     </div>
-                    <div class="weekly-day-a">Answer: ${qa.Answer || '—'}</div>
+                    <div class="weekly-day-a">Answer: ${qa.Answer || 'not available'}</div>
                 `;
             });
         } else {
@@ -7145,7 +7065,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '657';
+const APP_BUILD_VERSION = '659';
 
 function initAutoUpdatingServiceWorker() {
     const hadController = !!navigator.serviceWorker.controller;

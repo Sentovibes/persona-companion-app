@@ -38,7 +38,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=658">
+    <link rel="stylesheet" href="styles.css?v=659">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.webp" type="image/webp">
     <link rel="apple-touch-icon" href="icon.webp">
@@ -368,6 +368,7 @@
                 <button class="fusion-tab-pill active" id="fusionTabReverse" onclick="setFusionMode('reverse')">Reverse (Recipes)</button>
                 <button class="fusion-tab-pill" id="fusionTabForward" onclick="setFusionMode('forward')">Forward (Fuse)</button>
                 <button class="fusion-tab-pill" id="fusionTabSkillRoute" onclick="setFusionMode('skillRoute')">Skill Routes</button>
+                <button class="fusion-tab-pill" id="fusionTabTree" onclick="setFusionMode('tree')">Tree</button>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
@@ -454,7 +455,7 @@
             <div class="fusion-tab-bar" id="guidesTabBar">
                 <button class="fusion-tab-pill active" id="guideTabBoss" onclick="setGuideTab('boss')">Boss Guides</button>
                 <button class="fusion-tab-pill" id="guideTabQuest" onclick="setGuideTab('quest')">Side-Quests & Requests</button>
-                <button class="fusion-tab-pill" id="guideTabDay" onclick="setGuideTab('day')">Day-by-Day Calendar</button>
+                <button class="fusion-tab-pill" id="guideTabDay" onclick="setGuideTab('day')">Day Planner</button>
             </div>
             <div class="detail-content" id="guidesContent" style="padding:14px 16px"></div>
         </div>
@@ -594,6 +595,7 @@
     </div>
 
     <!-- LIBS -->
-    <script src="app.js?v=658"></script>
+    <script src="app.js?v=659"></script>
+    <script src="planner.js?v=659"></script>
 </body>
 </html>

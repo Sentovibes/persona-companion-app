@@ -1,0 +1,694 @@
+[
+  {
+    "number": 1,
+    "date": "4/18",
+    "clue": "How school years are divided",
+    "answer": "Semesters",
+    "subClues": [
+      {
+        "clue": "The final result",
+        "answer": "Grade"
+      },
+      {
+        "clue": "A student's test",
+        "answer": "Exam"
+      },
+      {
+        "clue": "Impart knowledge",
+        "answer": "Teach"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "date": "4/27",
+    "clue": "Hanami: cherry (?) viewing",
+    "answer": "Blossom",
+    "subClues": [
+      {
+        "clue": "Flower-to-be",
+        "answer": "Bud"
+      },
+      {
+        "clue": "This has sprung",
+        "answer": "Spring"
+      },
+      {
+        "clue": "A prepared meal outdoors",
+        "answer": "Picnic"
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "date": "5/2",
+    "clue": "Time for a trip: (?) Week",
+    "answer": "Golden",
+    "subClues": [
+      {
+        "clue": "Duck, Duck, (?)",
+        "answer": "Goose"
+      },
+      {
+        "clue": "1 of 24",
+        "answer": "Hour"
+      },
+      {
+        "clue": "A hen's pride",
+        "answer": "Egg"
+      },
+      {
+        "clue": "Hinged barrier",
+        "answer": "Gate"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "date": "5/10",
+    "clue": "What are the May Blues?",
+    "answer": "Malaise",
+    "subClues": [
+      {
+        "clue": "Doom's partner",
+        "answer": "Gloom"
+      },
+      {
+        "clue": "Plant disease",
+        "answer": "Blight"
+      },
+      {
+        "clue": "Dull pain",
+        "answer": "Ache"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "date": "5/18",
+    "clue": "Where art is shown off and sold",
+    "answer": "Gallery",
+    "subClues": [
+      {
+        "clue": "Mustachioed surrealist",
+        "answer": "Dali"
+      },
+      {
+        "clue": "Paris museum",
+        "answer": "Louvre"
+      },
+      {
+        "clue": "Wall artwork",
+        "answer": "Mural"
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "date": "5/26",
+    "clue": "A type of outdoor allergy",
+    "answer": "Pollenosis",
+    "subClues": [
+      {
+        "clue": "Sign of a cold",
+        "answer": "Sneeze"
+      },
+      {
+        "clue": "Gets congested",
+        "answer": "Nose"
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "date": "5/31",
+    "clue": "Nihonga: (?) cultural artwork",
+    "answer": "Japanese",
+    "subClues": [
+      {
+        "clue": "Japanese floral art",
+        "answer": "Ikebana"
+      },
+      {
+        "clue": "Sushi wrapper",
+        "answer": "Nori"
+      },
+      {
+        "clue": "Kimono sash",
+        "answer": "Obi"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "date": "6/3",
+    "clue": "Label for an unparalleled artist",
+    "answer": "Master",
+    "subClues": [
+      {
+        "clue": "Rough drawing",
+        "answer": "Sketch"
+      },
+      {
+        "clue": "Dutch painter",
+        "answer": "Rembrandt"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "date": "6/7",
+    "clue": "Held to inform the public",
+    "answer": "Conference",
+    "subClues": [
+      {
+        "clue": "(?) of honor",
+        "answer": "Badge"
+      },
+      {
+        "clue": "Dog command",
+        "answer": "Speak"
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "date": "6/16",
+    "clue": "Changes with the season",
+    "answer": "Wardrobe",
+    "subClues": [
+      {
+        "clue": "Skeleton's hangout",
+        "answer": "Closet"
+      },
+      {
+        "clue": "Decorative pattern",
+        "answer": "Design"
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "date": "6/22",
+    "clue": "Exchanged all over the world",
+    "answer": "Currency",
+    "subClues": [
+      {
+        "clue": "Replaced the franc",
+        "answer": "Euro"
+      },
+      {
+        "clue": "Money holder",
+        "answer": "Wallet"
+      },
+      {
+        "clue": "Dispenses cash",
+        "answer": "ATM"
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "date": "6/30",
+    "clue": "A border between air masses",
+    "answer": "Front",
+    "subClues": [
+      {
+        "clue": "Cooled with cubes",
+        "answer": "Iced"
+      },
+      {
+        "clue": "Checked daily",
+        "answer": "Weather"
+      },
+      {
+        "clue": "Atmospheric disturbance",
+        "answer": "Storm"
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "date": "7/7",
+    "clue": "Medicine of varying legality",
+    "answer": "Narcotics",
+    "subClues": [
+      {
+        "clue": "Poppy product",
+        "answer": "Opium"
+      },
+      {
+        "clue": "Import illegally",
+        "answer": "Smuggle"
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "date": "7/12",
+    "clue": "Many students' greatest love",
+    "answer": "Vacation",
+    "subClues": [
+      {
+        "clue": "Go here and there",
+        "answer": "Travel"
+      },
+      {
+        "clue": "Sunny season",
+        "answer": "Summer"
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "date": "7/19",
+    "clue": "These gauge student knowledge",
+    "answer": "Finals",
+    "subClues": [
+      {
+        "clue": "Pull an all-nighter",
+        "answer": "Cram"
+      },
+      {
+        "clue": "Rat race result",
+        "answer": "Stress"
+      },
+      {
+        "clue": "Study aids",
+        "answer": "Notes"
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "date": "7/27",
+    "clue": "A seasonal skybound event",
+    "answer": "Fireworks",
+    "subClues": [
+      {
+        "clue": "Explosive sound",
+        "answer": "Boom"
+      },
+      {
+        "clue": "Burning metal stick",
+        "answer": "Sparkler"
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "date": "8/3",
+    "clue": "A stationary hotspot: heat (?)",
+    "answer": "Island",
+    "subClues": [
+      {
+        "clue": "Psychic's sensations",
+        "answer": "Vibes"
+      },
+      {
+        "clue": "Hawaiian garland",
+        "answer": "Lei"
+      },
+      {
+        "clue": "Palm fruit",
+        "answer": "Coconut"
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "date": "8/8",
+    "clue": "Necessary for dares",
+    "answer": "Courage",
+    "subClues": [
+      {
+        "clue": "Fable's lesson",
+        "answer": "Moral"
+      },
+      {
+        "clue": "Griffin half",
+        "answer": "Lion"
+      },
+      {
+        "clue": "Kind of climber",
+        "answer": "Social"
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "date": "8/17",
+    "clue": "A common skin injury",
+    "answer": "Sunburn",
+    "subClues": [
+      {
+        "clue": "Sunscreen letters",
+        "answer": "SPF"
+      },
+      {
+        "clue": "Involuntary pain alert",
+        "answer": "Ouch"
+      },
+      {
+        "clue": "Soothing cream",
+        "answer": "Lotion"
+      },
+      {
+        "clue": "In great demand",
+        "answer": "Hot"
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "date": "8/25",
+    "clue": "When it's too hot to sleep",
+    "answer": "Sweltering",
+    "subClues": [
+      {
+        "clue": "Parasol's benefit",
+        "answer": "Shade"
+      },
+      {
+        "clue": "The coolest acronym",
+        "answer": "AC"
+      },
+      {
+        "clue": "Frozen formation",
+        "answer": "Ice"
+      },
+      {
+        "clue": "Devoted follower",
+        "answer": "Fan"
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "date": "8/30",
+    "clue": "Techy term for e-infiltration",
+    "answer": "Hacking",
+    "subClues": [
+      {
+        "clue": "Gap in a wall",
+        "answer": "Breach"
+      },
+      {
+        "clue": "Computer threat",
+        "answer": "Virus"
+      },
+      {
+        "clue": "Transgressive act",
+        "answer": "Sin"
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "date": "9/2",
+    "clue": "Localized destructive storm",
+    "answer": "Typhoon",
+    "subClues": [
+      {
+        "clue": "Vane spinner",
+        "answer": "Gust"
+      },
+      {
+        "clue": "Void between objects",
+        "answer": "Gap"
+      },
+      {
+        "clue": "Not quite a warning",
+        "answer": "Advisory"
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "date": "9/19",
+    "clue": "Tsukini: lunar viewing (?)",
+    "answer": "Festival",
+    "subClues": [
+      {
+        "clue": "Buzzkill victim",
+        "answer": "Fun"
+      },
+      {
+        "clue": "Prayer site",
+        "answer": "Shrine"
+      },
+      {
+        "clue": "Many lack time for these",
+        "answer": "Games"
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "date": "9/28",
+    "clue": "Establishing order or worth",
+    "answer": "Ranking",
+    "subClues": [
+      {
+        "clue": "I.E., scholarly",
+        "answer": "Academic"
+      },
+      {
+        "clue": "Older in years",
+        "answer": "Senior"
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "date": "10/6",
+    "clue": "Absorbs the most light",
+    "answer": "Black",
+    "subClues": [
+      {
+        "clue": "Bottomless chasm",
+        "answer": "Abyss"
+      },
+      {
+        "clue": "Only dies in darkness",
+        "answer": "Shadow"
+      },
+      {
+        "clue": "Bereaved wife",
+        "answer": "Widow"
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "date": "10/10",
+    "clue": "Co-opted Celtic holiday",
+    "answer": "Halloween",
+    "subClues": [
+      {
+        "clue": "Rewards for tricks",
+        "answer": "Treats"
+      },
+      {
+        "clue": "Traditional magician",
+        "answer": "Witch"
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "date": "10/31",
+    "clue": "Lined up at school festivals",
+    "answer": "Stalls",
+    "subClues": [
+      {
+        "clue": "Grilled meat skewers",
+        "answer": "Yakitori"
+      },
+      {
+        "clue": "Summer kimono",
+        "answer": "Yukata"
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "date": "11/4",
+    "clue": "Tipster hotlines offer this",
+    "answer": "Reward",
+    "subClues": [
+      {
+        "clue": "Cold, hard payment",
+        "answer": "Cash"
+      },
+      {
+        "clue": "Wasn't just given",
+        "answer": "Earned"
+      },
+      {
+        "clue": "Buyer's proposal",
+        "answer": "Offer"
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "date": "11/14",
+    "clue": "Laying into someone",
+    "answer": "Bashing",
+    "subClues": [
+      {
+        "clue": "Related to words",
+        "answer": "Verbal"
+      },
+      {
+        "clue": "Health exam",
+        "answer": "Physical"
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "date": "11/28",
+    "clue": "Draws people to you",
+    "answer": "Charisma",
+    "subClues": [
+      {
+        "clue": "Watching paint dry",
+        "answer": "Boring"
+      },
+      {
+        "clue": "Walk arrogantly",
+        "answer": "Swagger"
+      }
+    ]
+  },
+  {
+    "number": 31,
+    "date": "12/2",
+    "clue": "A.K.A. sweating sickness",
+    "answer": "Influenza",
+    "subClues": [
+      {
+        "clue": "Extreme tiredness",
+        "answer": "Fatigue"
+      },
+      {
+        "clue": "\"Gesundheit!\" trigger",
+        "answer": "Achoo"
+      }
+    ]
+  },
+  {
+    "number": 32,
+    "date": "12/7",
+    "clue": "What lights do for store signage.",
+    "answer": "Illuminate",
+    "subClues": [
+      {
+        "clue": "Birthday cake topper",
+        "answer": "Candle"
+      },
+      {
+        "clue": "Lady Liberty's light",
+        "answer": "Torch"
+      }
+    ]
+  },
+  {
+    "number": 33,
+    "date": "12/12",
+    "clue": "Politicians thrive on this rating",
+    "answer": "Approval",
+    "subClues": [
+      {
+        "clue": "Election map",
+        "answer": "Poll"
+      },
+      {
+        "clue": "Test of opinion",
+        "answer": "Electoral"
+      }
+    ]
+  },
+  {
+    "number": 34,
+    "date": "12/19",
+    "clue": "Joyful holiday w/ an intruder",
+    "answer": "Christmas",
+    "subClues": [
+      {
+        "clue": "Smoke vent",
+        "answer": "Chimney"
+      },
+      {
+        "clue": "Winter hymn",
+        "answer": "Carol"
+      }
+    ]
+  },
+  {
+    "number": 35,
+    "date": "1/14",
+    "clue": "A type of wish: New Year's (?)",
+    "answer": "Resolution",
+    "subClues": [
+      {
+        "clue": "Hit the gym",
+        "answer": "Exercise"
+      },
+      {
+        "clue": "4-letter word for some",
+        "answer": "Diet"
+      }
+    ]
+  },
+  {
+    "number": 36,
+    "date": "1/19",
+    "clue": "Ancient god of theatre",
+    "answer": "Dionysus",
+    "subClues": [
+      {
+        "clue": "Bacchus's beverage",
+        "answer": "Wine"
+      },
+      {
+        "clue": "Joyful celebration",
+        "answer": "Festivity"
+      }
+    ]
+  },
+  {
+    "number": 37,
+    "date": "1/23",
+    "clue": "Ancient goddess of fate",
+    "answer": "Lachesis",
+    "subClues": [
+      {
+        "clue": "Longest prison term",
+        "answer": "Life"
+      },
+      {
+        "clue": "Foreordained",
+        "answer": "Destined"
+      }
+    ]
+  },
+  {
+    "number": 38,
+    "date": "1/27",
+    "clue": "Ancient legendary dragon",
+    "answer": "Orochi",
+    "subClues": [
+      {
+        "clue": "Hidden loot",
+        "answer": "Treasure"
+      },
+      {
+        "clue": "Japanese religion",
+        "answer": "Shinto"
+      }
+    ]
+  }
+]
