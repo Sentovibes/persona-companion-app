@@ -2,11 +2,11 @@
   <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWlpYTNqYzZra2cwc3oxM2czMjMxaXoyajY1YXkxcG45OHRkdDluOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/raGZMvPBIKclfNP4t0/giphy.gif" width="800" alt="Persona Series Transition" />
 </p>
 
-# Persona Companion App v8.2.0
+# Persona Companion App v9.0.0
 
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 [![Google Play](https://img.shields.io/badge/Google_Play-Persona_Companion-green?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.persona.companion)
-[![Version](https://img.shields.io/badge/Version-8.2.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-9.0.0-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![Support](https://img.shields.io/badge/Support-Ko--fi-red.svg)](https://ko-fi.com/sentovibes)
 
@@ -21,15 +21,30 @@ The Persona Companion App is a high-performance, native Android application buil
 | Game | Features | Theme Accent |
 | :--- | :--- | :--- |
 | Persona 3 Reload | Full Compendium, Episode Aigis, 101 Elizabeth Requests, Monad Doors | Indigo Blue |
-| Persona 5 Royal | Confidants, Itemization, DLC, 43 Quests, Palace Strategies | Rebellion Red |
-| Persona 4 Golden | Quests, Social Links, Fusion, Shuffle Time, Classroom | Investigation Yellow |
+| Persona 5 / 5 Royal | Confidants, Itemization, DLC, 43 Quests, Palace Strategies, Crosswords | Rebellion Red |
+| Persona 4 / 4 Golden | Quests, Social Links, Fusion, Shuffle Time, Classroom, Daidara Trades | Investigation Yellow |
 | Persona 3 FES / Portable | Both MC Routes (Elizabeth & Theodore), 80/99 Requests | Sea Blue |
+| Persona 4 Revival | Announced release dates, platforms, editions, and battle features (sourced facts) | Investigation Yellow |
 
 ---
 
 <p align="center">
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
+
+## v9.0.0: Playthroughs, Skill Planner & Corrected Data
+
+- **Playthroughs**: Keep several playthroughs per game, start New Game+ and undo a reset. Backups include them.
+- **Skill Planner**: Find fusion routes for up to four skills, ranked by the Personas you own and your level, following each game's inheritance rules.
+- **Today Planner**: Set your in-game date for answers, deadlines and available links, with warnings when links run out of time. Android adds a home screen widget and a daily reminder.
+- **Spoilers by Date**: Boss and link names stay concealed until your in-game date reaches them.
+- **Episode Aigis**: Persona 3 Reload has its own Episode Aigis Persona list and fusion calculator.
+- **Shops and Trades**: Every game's weapon shop or trade, such as Daidara Metalworks, with the materials each item needs and what each material unlocks.
+- **Filters**: Find Personas by affinity or skill type, enemies by affinity, and items by who can equip them and how to get them.
+- **Skills and Items Screens**: Grouped lists with full details, skill card sources, and direct links to the Skill Planner.
+- **Persona 4 Revival**: Announced facts and sourced updates in the app and on the web.
+- **Corrected Data**: Fusion, enemies, bosses, items, skills and classroom answers were rechecked for all seven games.
+- **Accessibility**: Better screen reader, keyboard, large text, contrast and TV remote support.
 
 ## v8.2.0: In-Game Affinity Matrix, Compendium Checklist & QoL
 
@@ -80,13 +95,13 @@ The v8.0 milestone introduces major utility, visual completion, and privacy tool
 - Favorites and History: Quick-access pins for Personas and Shadows.
 - OLED Dark Mode: True midnight black theme for night gaming sessions.
 - Smart Filtering: Search and filter by Arcana, Level, DLC, or Element.
-- In-App Update Checker: Automatic notifications when new data or app builds release.
+- In-App Update Checker: Direct APK update notifications for GitHub/sideload builds (Google Play installs update through Google Play only).
 
 ### Web Experience
-- **Universal Access**: Run the companion on any desktop or mobile browser.
+- **Universal Access**: Run the companion on any desktop or mobile browser, backed by 1,392 static reference pages.
 - **Responsive Layout**: Supports adaptive rail navigation and compact views.
 - **Quest Tracking**: Mark requests as completed directly in the web UI with local persistence.
-- **Offline Ready**: Local-first data architecture for fast, reliable reference.
+- **Offline Ready**: Local-first data architecture with one-tap persistent offline download (~26 MB) for all data and artwork.
 
 ---
 
@@ -129,6 +144,12 @@ git clone https://github.com/Sentovibes/persona-companion-app.git
 
 # Build the Android debug APK
 ./gradlew assembleDebug
+
+# Run Android unit tests
+./gradlew :app:testDebugUnitTest
+
+# Run web, data, and fusion tests
+node --test tests/*.test.mjs
 ```
 
 ---
@@ -147,6 +168,15 @@ If this app helped you save a Social Link or find that one rare drop, consider s
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/sentovibes)
 
 ---
+
+## Data sources
+
+Item, enemy and skill data draws on these projects. They are not affiliated with this app and do not endorse it.
+
+- [Megami Tensei Wiki](https://megamitensei.fandom.com/) on Fandom: enemy, item and skill data. Some descriptions and tables are adapted from its pages: shortened, reformatted or corrected. Wiki text, including the adapted versions here, is under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) and [megaten-database](https://github.com/aqiu384/megaten-database) by aqiu384: fusion, Persona, enemy and skill data.
+- [Amicitia](https://amicitia.miraheze.org/): game file tables for enemies, items and skills.
+- Compendium art: [persona-5-fusions](https://github.com/busydayhuh/persona-5-fusions) by busydayhuh (MIT), [persona3reload_compendium](https://github.com/boundlessend/persona3reload_compendium) by boundlessend, and [persona-4-game-script](https://github.com/jwayn/persona-4-game-script) by jwayn (MIT). The characters and original art belong to Atlus and SEGA.
 
 ## Legal
 This is a fan-made project and is **not** affiliated with, endorsed by, or connected to **Atlus** or **SEGA**. Made with care for the Persona community.

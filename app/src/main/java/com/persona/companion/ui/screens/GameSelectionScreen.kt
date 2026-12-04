@@ -15,13 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
-import com.persona.companion.models.Game
 import com.persona.companion.models.PersonaSeries
 import com.persona.companion.navigation.Screen
+import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -33,7 +34,7 @@ fun GameSelectionScreen(navController: NavController, seriesId: String) {
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text(series.title, color = TextPrimary) },
+                title = { Text(series.title, color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
@@ -60,39 +61,39 @@ fun GameSelectionScreen(navController: NavController, seriesId: String) {
             }
             items(series.games) { game ->
                 GameRow(
-                    game = game,
+                    title = game.title,
                     accentColor = series.color,
                     onClick = {
                         navController.navigate(Screen.Category.createRoute(seriesId, game.id))
                     }
                 )
             }
+            if (seriesId == "p4") {
+                item {
+                    GameRow(
+                        title = "Persona 4 Revival",
+                        accentColor = series.color,
+                        onClick = { navController.navigate(Screen.Revival.route) }
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun GameRow(game: Game, accentColor: Color, onClick: () -> Unit) {
+private fun GameRow(title: String, accentColor: Color, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Accent bar
-        Box(
-            modifier = Modifier
-                .width(4.dp)
-                .height(28.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .background(accentColor)
-        )
-        Spacer(modifier = Modifier.width(16.dp))
         Text(
-            text = game.title,
+            text = title,
             style = MaterialTheme.typography.titleMedium,
             color = TextPrimary,
             modifier = Modifier.weight(1f)
@@ -100,7 +101,7 @@ private fun GameRow(game: Game, accentColor: Color, onClick: () -> Unit) {
         Icon(
             imageVector = Icons.Default.ChevronRight,
             contentDescription = null,
-            tint = TextSecondary
+            tint = accentColor.readable()
         )
     }
 }

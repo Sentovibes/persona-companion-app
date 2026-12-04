@@ -29,5 +29,6 @@ data class Request(
     val difficulty: String? = null,
     val weakness: String? = null,
     val sortOrder: Int? = null,
-    val episodeAigis: Boolean? = false
+    val episodeAigis: Boolean? = false,
+    val royalOnly: Boolean? = false
 ) : Parcelable

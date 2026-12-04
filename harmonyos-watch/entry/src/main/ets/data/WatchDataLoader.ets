@@ -33,7 +33,11 @@ function getElementsForGame(gameId: string): string[] {
 
 export async function loadWatchClassroom(context: common.Context, gameId: string): Promise<WatchClassroomItem[]> {
   let file = 'data/classroom/p5_classroom_answers.json';
-  if (gameId.startsWith('p3')) {
+  if (gameId === 'p3fes' || gameId === 'p3p') {
+    file = 'data/classroom/p3fes_p3p_classroom_answers.json';
+  } else if (gameId === 'p5') {
+    file = 'data/classroom/p5_vanilla_classroom_answers.json';
+  } else if (gameId.startsWith('p3')) {
     file = 'data/classroom/p3_classroom_answers.json';
   } else if (gameId.startsWith('p4')) {
     file = 'data/classroom/p4_classroom_answers.json';

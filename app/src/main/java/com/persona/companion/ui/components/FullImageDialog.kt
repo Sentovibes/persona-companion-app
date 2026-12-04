@@ -59,13 +59,13 @@ fun FullImageDialog(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = 0.9f))
-                .clickable(onClick = onDismiss),
+                .clickable(onClickLabel = "Close image", onClick = onDismiss),
             contentAlignment = Alignment.Center
         ) {
             if (bitmap != null) {
                 Image(
                     bitmap = bitmap!!.asImageBitmap(),
-                    contentDescription = name,
+                    contentDescription = "Image of $name",
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(32.dp),

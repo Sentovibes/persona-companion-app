@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -23,15 +22,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.EpisodeSwitch
+import com.persona.companion.data.EpisodeMode
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.fusion.ForwardFusionOption
 import com.persona.companion.fusion.FusionRecipe
 import com.persona.companion.fusion.FusionTreeNode
 import com.persona.companion.models.Persona
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.isLargeText
+import com.persona.companion.ui.components.notSpoken
+import com.persona.companion.ui.components.spokenAs
+import com.persona.companion.ui.components.spokenStat
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.ArcanaUnlockUtils
 import androidx.compose.foundation.lazy.LazyRow
@@ -48,6 +62,7 @@ fun FusionScreen(
     gameId: String,
     dataPath: String,
     initialPersonaName: String? = null,
+    initialSkill: String? = null,
     onBack: () -> Unit,
     onPersonaClick: (String) -> Unit = {},
     viewModel: FusionViewModel = viewModel()
@@ -59,12 +74,22 @@ fun FusionScreen(
         viewModel.loadData(context, seriesId, gameId, dataPath, initialPersonaName)
     }
 
+    // Opened from a skill: start the skill planner with that skill, once
+    var skillHandled by androidx.compose.runtime.saveable.rememberSaveable(initialSkill) { mutableStateOf(initialSkill == null) }
+    LaunchedEffect(skillHandled, state.allAvailableSkills) {
+        if (!skillHandled && initialSkill != null && state.allAvailableSkills.isNotEmpty()) {
+            viewModel.setCalculatorMode(CalculatorMode.SKILL_ROUTES)
+            if (initialSkill in state.allAvailableSkills) viewModel.addSkillRouteSkill(initialSkill)
+            skillHandled = true
+        }
+    }
+
     Scaffold(
         containerColor = Background,
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text("Fusion Calculator", color = TextPrimary) },
+                    title = { Text("Fusion Calculator", color = TextPrimary, modifier = Modifier.asHeading()) },
                     navigationIcon = {
                         IconButton(onClick = onBack) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = TextPrimary)
@@ -73,30 +98,44 @@ fun FusionScreen(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
                 )
 
-                TabRow(
-                    selectedTabIndex = state.calculatorMode.ordinal,
-                    containerColor = Surface,
-                    contentColor = MaterialTheme.colorScheme.primary
-                ) {
+                EpisodeSwitch(gameId, com.persona.companion.data.SeriesData.findSeries(seriesId)?.color ?: AccentBrass)
+
+                val tabs: @Composable () -> Unit = {
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.REVERSE,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.REVERSE) },
-                        text = { Text("Reverse", fontWeight = FontWeight.SemiBold, maxLines = 1) }
+                        text = { Text("Reverse", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.FORWARD,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.FORWARD) },
-                        text = { Text("Forward", fontWeight = FontWeight.SemiBold, maxLines = 1) }
+                        text = { Text("Forward", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.SKILL_ROUTES,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.SKILL_ROUTES) },
-                        text = { Text("Skills", fontWeight = FontWeight.SemiBold, maxLines = 1) }
+                        text = { Text("Skills", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.FUSION_TREE,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.FUSION_TREE) },
-                        text = { Text("Tree", fontWeight = FontWeight.SemiBold, maxLines = 1) }
+                        text = { Text("Tree", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    )
+                }
+                if (isLargeText()) {
+                    ScrollableTabRow(
+                        selectedTabIndex = state.calculatorMode.ordinal,
+                        containerColor = Surface,
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        edgePadding = 0.dp,
+                        tabs = tabs
+                    )
+                } else {
+                    TabRow(
+                        selectedTabIndex = state.calculatorMode.ordinal,
+                        containerColor = Surface,
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        tabs = tabs
                     )
                 }
             }
@@ -135,6 +174,8 @@ fun FusionScreen(
                     SkillRoutesView(
                         state = state,
                         viewModel = viewModel,
+                        seriesId = seriesId,
+                        gameId = gameId,
                         onPersonaDetailClick = onPersonaClick
                     )
                 }
@@ -182,8 +223,25 @@ fun FusionScreen(
 fun SkillRoutesView(
     state: com.persona.companion.ui.viewmodels.FusionState,
     viewModel: FusionViewModel,
+    seriesId: String,
+    gameId: String,
     onPersonaDetailClick: (String) -> Unit
 ) {
+    val context = LocalContext.current
+    val userPrefs = remember { UserPreferences(context) }
+    val ownedPersonaIds by userPrefs.ownedPersonasFlow.collectAsState(initial = userPrefs.getOwnedPersonas())
+    val levelKey = EpisodeMode.levelKey(gameId)
+    var myLevel by remember(levelKey) { mutableStateOf(userPrefs.getSkillPlannerLevel(levelKey)) }
+    var routesShown by remember(state.skillPlan, state.skillOwnedOnly) { mutableStateOf(SKILL_ROUTE_PAGE) }
+    val skillAccent = MaterialTheme.colorScheme.primary
+    val prefix = EpisodeMode.ownedPrefix(seriesId, gameId)
+    val ownedNames = remember(ownedPersonaIds, prefix) {
+        ownedPersonaIds.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }.toSet()
+    }
+    LaunchedEffect(ownedNames, myLevel) {
+        viewModel.setSkillPlannerInputs(ownedNames, myLevel)
+    }
+
     var showTargetPicker by remember { mutableStateOf(false) }
     var skillSearchQuery by remember { mutableStateOf("") }
     var showSkillSuggestions by remember { mutableStateOf(false) }
@@ -205,15 +263,16 @@ fun SkillRoutesView(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // 1. Target Persona (Optional)
         item {
             Text(
                 text = "Target Persona (Optional):",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary
+                fontWeight = FontWeight.SemiBold,
+                color = TextPrimary,
+                modifier = Modifier.asHeading()
             )
         }
 
@@ -222,7 +281,8 @@ fun SkillRoutesView(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { showTargetPicker = true },
+                    .dpadEnter()
+                    .clickable(onClickLabel = "Choose Persona", role = Role.Button) { showTargetPicker = true },
                 colors = CardDefaults.cardColors(containerColor = SurfaceCard),
                 shape = RoundedCornerShape(12.dp),
                 border = androidx.compose.foundation.BorderStroke(
@@ -233,21 +293,21 @@ fun SkillRoutesView(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(14.dp),
+                        .padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (target != null) {
-                        Column {
-                            Text(target.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                            Text("${target.arcana} • Lv. ${target.level}", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(target.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                            Text("${target.arcana}, Lv. ${target.level}", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(onClick = { showTargetPicker = true }) {
                                 Text("Change")
                             }
                             IconButton(onClick = { viewModel.setSkillRouteTarget(null) }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                Icon(Icons.Default.Close, contentDescription = "Clear ${target.name}", tint = TextSecondary)
                             }
                         }
                     } else {
@@ -260,13 +320,27 @@ fun SkillRoutesView(
             }
         }
 
+        item {
+            SkillPlannerControls(
+                gameId = levelKey,
+                level = myLevel,
+                onLevelChange = {
+                    myLevel = it
+                    userPrefs.setSkillPlannerLevel(levelKey, it)
+                },
+                ownedOnly = state.skillOwnedOnly,
+                onOwnedOnlyChange = { viewModel.setSkillOwnedOnly(it) }
+            )
+        }
+
         // 2. Target Skills Selection
         item {
             Text(
                 text = "Target Skills:",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary
+                fontWeight = FontWeight.SemiBold,
+                color = TextPrimary,
+                modifier = Modifier.asHeading()
             )
         }
 
@@ -281,9 +355,9 @@ fun SkillRoutesView(
                         InputChip(
                             selected = true,
                             onClick = { viewModel.removeSkillRouteSkill(skill) },
-                            label = { Text(skill, fontWeight = FontWeight.Bold) },
+                            label = { Text(skill, fontWeight = FontWeight.SemiBold) },
                             trailingIcon = {
-                                Icon(Icons.Default.Close, contentDescription = "Remove", modifier = Modifier.size(16.dp))
+                                Icon(Icons.Default.Close, contentDescription = "remove", modifier = Modifier.size(16.dp))
                             },
                             colors = InputChipDefaults.inputChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
@@ -307,7 +381,7 @@ fun SkillRoutesView(
                     showSkillSuggestions = it.isNotBlank()
                 },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Search & add a skill...", color = TextSecondary.copy(alpha = 0.6f)) },
+                placeholder = { Text("Add a skill", color = TextSecondary) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                 trailingIcon = {
                     if (skillSearchQuery.isNotEmpty()) {
@@ -315,7 +389,7 @@ fun SkillRoutesView(
                             skillSearchQuery = ""
                             showSkillSuggestions = false
                         }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                            Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                         }
                     }
                 },
@@ -325,7 +399,7 @@ fun SkillRoutesView(
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = HairlineStrong
                 ),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(8.dp),
                 singleLine = true
             )
         }
@@ -336,24 +410,25 @@ fun SkillRoutesView(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = SurfaceRaised),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(8.dp)
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         matchingSkills.forEach { sk ->
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable {
+                                    .heightIn(min = 48.dp)
+                                    .clickable(onClickLabel = "Add skill", role = Role.Button) {
                                         viewModel.addSkillRouteSkill(sk)
                                         skillSearchQuery = ""
                                         showSkillSuggestions = false
                                     }
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    .padding(horizontal = 12.dp, vertical = 12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(sk, color = TextPrimary, fontWeight = FontWeight.SemiBold)
-                                Text("+ Add", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
+                                Text("Add", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
                             }
                         }
                     }
@@ -364,18 +439,19 @@ fun SkillRoutesView(
         // Quick Suggestions Bar
         item {
             Column {
-                Text("Popular Skills:", style = MaterialTheme.typography.labelSmall, color = TextSecondary, modifier = Modifier.padding(bottom = 6.dp))
+                Text("Popular Skills:", style = MaterialTheme.typography.labelSmall, color = TextSecondary, modifier = Modifier.asHeading().padding(bottom = 8.dp))
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    popularSkills.forEach { sk ->
+                    popularSkills.filter { it in state.allAvailableSkills }.forEach { sk ->
                         val isAdded = state.skillRouteSkills.contains(sk)
                         AssistChip(
                             onClick = {
                                 if (isAdded) viewModel.removeSkillRouteSkill(sk)
-                                else viewModel.addSkillRouteSkill(sk)
+                                    else viewModel.addSkillRouteSkill(sk)
                             },
+                                modifier = Modifier.semantics { selected = isAdded },
                             label = { Text(sk, fontSize = 12.sp) },
                             leadingIcon = if (isAdded) {
                                 { Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(14.dp)) }
@@ -400,7 +476,7 @@ fun SkillRoutesView(
                 ) {
                     Box(modifier = Modifier.padding(28.dp), contentAlignment = Alignment.Center) {
                         Text(
-                            "Select 1 or more target skills above to compute inheritance fusion routes and direct learners.",
+                            "Select 1 or more target skills above to compute inheritance fusion routes and direct learners",
                             color = TextSecondary,
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -408,28 +484,42 @@ fun SkillRoutesView(
                 }
             }
         } else {
+            // Ranked fusion routes
+            state.skillPlan?.let { plan ->
+                skillRouteResults(
+                    plan = plan,
+                    personas = state.personas,
+                    ownedOnly = state.skillOwnedOnly,
+                    shown = routesShown,
+                    accent = skillAccent,
+                    onShowMore = { routesShown += SKILL_ROUTE_PAGE },
+                    onPersonaClick = onPersonaDetailClick
+                )
+            }
+
             // Section A: Direct Learners
             item {
                 Text(
                     text = "Direct Learners (${state.skillLearners.size})",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = TextPrimary
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
+                    modifier = Modifier.asHeading()
                 )
             }
 
             if (state.skillLearners.isEmpty()) {
                 item {
-                    Text("No personas naturally learn these skills.", color = TextSecondary, fontSize = 13.sp)
+                    Text("No personas naturally learn these skills", color = TextSecondary, fontSize = 13.sp)
                 }
             } else {
                 items(state.skillLearners) { learner ->
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(learner.personaName) },
+                            .clickable(role = Role.Button) { onPersonaDetailClick(learner.personaName) },
                         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
                     ) {
                         Row(
@@ -439,18 +529,18 @@ fun SkillRoutesView(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
-                                Text(learner.personaName, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                Text("${learner.arcana} • Base Lv. ${learner.level}", color = TextSecondary, fontSize = 12.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(learner.personaName, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                                Text("${learner.arcana}, Base Lv. ${learner.level}", color = TextSecondary, fontSize = 12.sp)
                             }
                             Surface(
                                 color = Color(0xFF81C784).copy(alpha = 0.15f),
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
-                                    text = if (learner.skillLevel < 1) "${learner.skillName} (Innate)" else "${learner.skillName} (Lv. ${learner.skillLevel})",
+                                    text = "${learner.skillName} (${learnLevelText(learner.skillLevel.toDouble())})",
                                     color = Color(0xFF81C784),
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 12.sp,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
@@ -467,8 +557,9 @@ fun SkillRoutesView(
                     Text(
                         text = "Electric Chair / Itemization (${state.skillItemizers.size})",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextPrimary,
+                        modifier = Modifier.asHeading()
                     )
                 }
 
@@ -476,9 +567,9 @@ fun SkillRoutesView(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(itemizer.personaName) },
+                            .clickable(role = Role.Button) { onPersonaDetailClick(itemizer.personaName) },
                         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
                     ) {
                         Row(
@@ -488,18 +579,18 @@ fun SkillRoutesView(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
-                                Text(itemizer.personaName, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                Text("${itemizer.arcana} • Base Lv. ${itemizer.level}", color = TextSecondary, fontSize = 12.sp)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(itemizer.personaName, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                                Text("${itemizer.arcana}, Base Lv. ${itemizer.level}", color = TextSecondary, fontSize = 12.sp)
                             }
                             Surface(
-                                color = Color(0xFFFFD700).copy(alpha = 0.15f),
+                                color = AccentBrass.copy(alpha = 0.15f),
                                 shape = RoundedCornerShape(6.dp)
                             ) {
                                 Text(
                                     text = itemizer.itemDescription,
-                                    color = Color(0xFFFFD700),
-                                    fontWeight = FontWeight.Bold,
+                                    color = AccentBrass,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 12.sp,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
@@ -509,162 +600,6 @@ fun SkillRoutesView(
                 }
             }
 
-            // Section C: Multi-Tree Fusion Recipes
-            if (state.skillMultiTrees.isNotEmpty()) {
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Multi-Skill Fusion Trees (${state.skillMultiTrees.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary
-                    )
-                }
-
-                items(state.skillMultiTrees) { tree ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(tree.targetPersona) },
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Text(
-                                text = "Branch A: ${tree.parentA} [learns ${tree.parentASkill}]",
-                                color = Color(0xFF81C784),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp
-                            )
-                            Text(
-                                text = "+ Branch B: ${tree.parentB} [learns ${tree.parentBSkill}]",
-                                color = Color(0xFF64B5F6),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "=> Result: ${tree.targetPersona} (Inherits both skills!)",
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 14.sp
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Section D: Single Direct Routes
-            if (state.singleDirectRoutes.isNotEmpty()) {
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Direct Inheritance Recipes (${state.singleDirectRoutes.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary
-                    )
-                }
-                items(state.singleDirectRoutes) { route ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(route.targetName) },
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                shape = RoundedCornerShape(4.dp)
-                            ) {
-                                Text(
-                                    text = if (route.type == "special_direct") "Special Recipe" else "2-Persona Recipe",
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            if (route.type == "special_direct") {
-                                Text("Ingredient: ${route.sourcePersona} [learns ${route.skill}]", color = Color(0xFF81C784), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                Text("With: ${route.allIngredients?.filter { it != route.sourcePersona }?.joinToString(", ")}", color = TextSecondary, fontSize = 12.sp)
-                            } else {
-                                Text("Ingredient: ${route.sourcePersona} [learns ${route.skill}]", color = Color(0xFF81C784), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                Text("+ Partner: ${route.partner}", color = Color(0xFF64B5F6), fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            }
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text("=> Result: ${route.targetName} (Inherits skill!)", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                        }
-                    }
-                }
-            }
-
-            // Section E: Single Two-Step Routes
-            if (state.singleTwoStepRoutes.isNotEmpty()) {
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Multi-Step Fusion Pathways (${state.singleTwoStepRoutes.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary
-                    )
-                }
-                itemsIndexed(state.singleTwoStepRoutes) { index, route ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(route.step2Result) },
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                                    shape = RoundedCornerShape(4.dp)
-                                ) {
-                                    Text("Pathway #${index + 1}", color = MaterialTheme.colorScheme.primary, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                                }
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("2 Steps", color = TextSecondary, fontSize = 12.sp)
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            
-                            // Step 1
-                            Surface(color = Background, shape = RoundedCornerShape(6.dp)) {
-                                Column(modifier = Modifier.padding(8.dp).fillMaxWidth()) {
-                                    Text("Step 1: Learn ${route.skill}", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text("${route.step1P1} [learns] + ${route.step1P2}", color = Color(0xFF81C784), fontSize = 12.sp)
-                                    Text("=> Result: ${route.step1Result}", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                }
-                            }
-                            
-                            Icon(imageVector = Icons.Default.ArrowDownward, contentDescription = "Next Step", tint = TextSecondary, modifier = Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp).size(16.dp))
-                            
-                            // Step 2
-                            Surface(color = Background, shape = RoundedCornerShape(6.dp)) {
-                                Column(modifier = Modifier.padding(8.dp).fillMaxWidth()) {
-                                    Text("Step 2: Final Fusion", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    if (route.type == "2step_special") {
-                                        Text("Special Recipe: ${route.step2SpecialRecipe?.joinToString(", ")}", color = Color(0xFF64B5F6), fontSize = 12.sp)
-                                    } else {
-                                        Text("${route.step2P1} [from Step 1] + ${route.step2P2}", color = Color(0xFF64B5F6), fontSize = 12.sp)
-                                    }
-                                    Text("=> Target: ${route.step2Result} (Inherits!)", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
         }
     }
 
@@ -795,8 +730,9 @@ fun ForwardCalculatorTab(
                 Text(
                     text = "Select Ingredients:",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = TextPrimary
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
+                    modifier = Modifier.asHeading()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(
@@ -840,7 +776,7 @@ fun ForwardCalculatorTab(
         // Slot 3 (Optional)
         item {
             IngredientSlotCard(
-                label = "3rd Ingredient (Optional / Triangle)",
+                label = if (state.supportsTriangle) "3rd Ingredient (Optional / Triangle)" else "3rd Ingredient (Special Recipes Only)",
                 persona = state.selectedIngredients.getOrNull(2),
                 isRequired = false,
                 onSelectClick = { onOpenPicker(2) },
@@ -850,10 +786,20 @@ fun ForwardCalculatorTab(
 
         item {
             Spacer(modifier = Modifier.height(8.dp))
+            val chosen = state.selectedIngredients.filterNotNull().size
+            val spoken = when {
+                chosen < 2 -> "Fusion result"
+                state.forwardResult != null -> "Fusion result, ${state.forwardResult.name}, level ${state.forwardResult.level ?: 0}"
+                else -> "Fusion result, invalid combination"
+            }
             Text(
                 text = "Fusion Result (Compendium Profile)",
+                modifier = Modifier
+                    .semantics { contentDescription = spoken }
+                    .asHeading()
+                    .announceChanges(),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = TextPrimary
             )
         }
@@ -885,17 +831,17 @@ fun ForwardCalculatorTab(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onPersonaDetailClick(result.name) },
+                            .clickable(onClickLabel = "Open compendium entry", role = Role.Button) { onPersonaDetailClick(result.name) },
                         colors = CardDefaults.cardColors(
                             containerColor = SurfaceCard
                         ),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(12.dp),
                         border = androidx.compose.foundation.BorderStroke(
-                            1.5.dp,
+                            1.dp,
                             MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
                         )
                     ) {
-                        Column(modifier = Modifier.padding(18.dp)) {
+                        Column(modifier = Modifier.padding(16.dp)) {
                             // 1. Hero Header
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -910,18 +856,18 @@ fun ForwardCalculatorTab(
                                             modifier = Modifier.padding(bottom = 4.dp)
                                         ) {
                                             Text(
-                                                text = "★ SPECIAL FUSION",
+                                                text = "Special fusion",
                                                 style = MaterialTheme.typography.labelSmall,
-                                                fontWeight = FontWeight.Bold,
+                                                fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.tertiary,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                             )
                                         }
                                     }
                                     Text(
                                         text = result.name,
                                         style = MaterialTheme.typography.headlineSmall,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = TextPrimary
                                     )
                                     Text(
@@ -946,16 +892,16 @@ fun ForwardCalculatorTab(
                                     Text(
                                         text = "Lv. ${result.level ?: 0}",
                                         style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                                     )
                                 }
                             }
 
                             // 2. Lore / Description
                             if (!result.description.isNullOrBlank()) {
-                                Spacer(modifier = Modifier.height(10.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
                                 Text(
                                     text = result.description,
                                     style = MaterialTheme.typography.bodySmall,
@@ -965,18 +911,18 @@ fun ForwardCalculatorTab(
 
                             // 3. Itemization / Transmutes
                             if (!result.item.isNullOrBlank() || !result.itemr.isNullOrBlank()) {
-                                Spacer(modifier = Modifier.height(10.dp))
+                                Spacer(modifier = Modifier.height(12.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     if (!result.item.isNullOrBlank()) {
                                         Row {
                                             Text("Electric Chair: ", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
-                                            Text(result.item, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFD700), fontWeight = FontWeight.Bold)
+                                            Text(result.item, style = MaterialTheme.typography.labelSmall, color = AccentBrass, fontWeight = FontWeight.SemiBold)
                                         }
                                     }
                                     if (!result.itemr.isNullOrBlank()) {
                                         Row {
                                             Text("Fusion Alarm: ", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
-                                            Text(result.itemr, style = MaterialTheme.typography.labelSmall, color = Color(0xFFFFB74D), fontWeight = FontWeight.Bold)
+                                            Text(result.itemr, style = MaterialTheme.typography.labelSmall, color = AccentBrass, fontWeight = FontWeight.SemiBold)
                                         }
                                     }
                                 }
@@ -985,39 +931,42 @@ fun ForwardCalculatorTab(
                             // 4. Base Stats Bars
                             if (result.stats != null && result.stats.size >= 5) {
                                 Spacer(modifier = Modifier.height(12.dp))
-                                Text("Base Stats", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Text("Base Stats", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                                Spacer(modifier = Modifier.height(8.dp))
                                 val statLabels = listOf("STR", "MAG", "END", "AGI", "LUK")
                                 val maxStat = result.stats.maxOrNull()?.coerceAtLeast(1) ?: 1
                                 statLabels.forEachIndexed { i, label ->
                                     val v = result.stats[i]
-                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
-                                        Text(label, style = MaterialTheme.typography.labelSmall, color = TextSecondary, modifier = Modifier.width(32.dp))
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.spokenAs("${spokenStat(label)} $v").padding(vertical = 2.dp)
+                                    ) {
+                                        Text(label, style = MaterialTheme.typography.labelSmall, color = TextSecondary, modifier = Modifier.widthIn(min = 32.dp))
                                         LinearProgressIndicator(
                                             progress = { v.toFloat() / maxStat.toFloat() },
                                             modifier = Modifier
                                                 .weight(1f)
-                                                .height(6.dp)
-                                                .clip(RoundedCornerShape(3.dp)),
+                                                .height(8.dp)
+                                                .clip(RoundedCornerShape(4.dp)),
                                             color = MaterialTheme.colorScheme.primary,
                                             trackColor = SurfaceRaised
                                         )
-                                        Text("$v", style = MaterialTheme.typography.labelSmall, color = TextPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp).width(20.dp))
+                                        Text("$v", style = MaterialTheme.typography.labelSmall, color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp).widthIn(min = 20.dp))
                                     }
                                 }
                             }
 
                             // 5. Affinities
                             Spacer(modifier = Modifier.height(12.dp))
-                            Text("Affinities", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Text("Affinities", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                            Spacer(modifier = Modifier.height(8.dp))
                             PersonaResistancesRow(persona = result)
 
                             // 6. Skills Table
                             if (!result.skills.isNullOrEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
-                                Text("Skills (${result.skills.size})", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Text("Skills (${result.skills.size})", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     result.skills.forEach { (skName, skLvl) ->
                                         Row(
@@ -1025,7 +974,7 @@ fun ForwardCalculatorTab(
                                                 .fillMaxWidth()
                                                 .clip(RoundedCornerShape(6.dp))
                                                 .background(SurfaceRaised)
-                                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                                                .padding(horizontal = 12.dp, vertical = 8.dp),
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
@@ -1037,10 +986,10 @@ fun ForwardCalculatorTab(
                                             }
                                             val badgeColor = when {
                                                 skLvl < 1.0 -> Color(0xFF81C784)
-                                                skLvl >= 100.0 -> Color(0xFFFFD700)
+                                                skLvl >= 100.0 -> AccentBrass
                                                 else -> TextSecondary
                                             }
-                                            Text(badge, style = MaterialTheme.typography.labelSmall, color = badgeColor, fontWeight = FontWeight.Bold)
+                                            Text(badge, style = MaterialTheme.typography.labelSmall, color = badgeColor.readable(), fontWeight = FontWeight.SemiBold)
                                         }
                                     }
                                 }
@@ -1048,7 +997,7 @@ fun ForwardCalculatorTab(
 
                             // 7. Estimated Summon Cost
                             val cost = viewModel.getPersonaCost(result)
-                            Spacer(modifier = Modifier.height(14.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1062,13 +1011,13 @@ fun ForwardCalculatorTab(
                                 Text(
                                     text = "¥ " + String.format("%,d", cost),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFFFD700)
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = AccentBrass
                                 )
                             }
 
                             // 8. Action button
-                            Spacer(modifier = Modifier.height(14.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
                             Button(
                                 onClick = { onPersonaDetailClick(result.name) },
                                 modifier = Modifier.fillMaxWidth(),
@@ -1096,7 +1045,7 @@ fun ForwardCalculatorTab(
                                 text = "Invalid Fusion Combination",
                                 color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -1136,8 +1085,9 @@ fun ForwardFromPersonaTab(
             Text(
                 text = "Source Persona:",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary
+                fontWeight = FontWeight.SemiBold,
+                color = TextPrimary,
+                modifier = Modifier.asHeading()
             )
         }
 
@@ -1146,7 +1096,7 @@ fun ForwardFromPersonaTab(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onOpenPicker() },
+                        .clickable(onClickLabel = "Choose Persona", role = Role.Button) { onOpenPicker() },
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
                     shape = RoundedCornerShape(12.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
@@ -1154,7 +1104,7 @@ fun ForwardFromPersonaTab(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(18.dp),
+                            .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1162,7 +1112,7 @@ fun ForwardFromPersonaTab(
                             Text(
                                 text = "+ Select Source Persona",
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
@@ -1184,7 +1134,7 @@ fun ForwardFromPersonaTab(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(14.dp),
+                            .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1192,21 +1142,21 @@ fun ForwardFromPersonaTab(
                             Text(
                                 text = source.name,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = TextPrimary
                             )
                             Text(
-                                text = "${source.arcana} • Lv. ${source.level}",
+                                text = "${source.arcana}, Lv. ${source.level}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextSecondary
                             )
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(onClick = { onOpenPicker() }) {
                                 Text("Change")
                             }
                             IconButton(onClick = { viewModel.setForwardSourcePersona(null) }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                Icon(Icons.Default.Close, contentDescription = "Clear ${source.name}", tint = TextSecondary)
                             }
                         }
                     }
@@ -1220,12 +1170,12 @@ fun ForwardFromPersonaTab(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Filter results by name or arcana...", color = TextSecondary.copy(alpha = 0.6f)) },
+                    placeholder = { Text("Filter results", color = TextSecondary) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                             }
                         }
                     },
@@ -1235,7 +1185,7 @@ fun ForwardFromPersonaTab(
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
                         unfocusedBorderColor = HairlineStrong
                     ),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(8.dp),
                     singleLine = true
                 )
             }
@@ -1244,8 +1194,9 @@ fun ForwardFromPersonaTab(
                 Text(
                     text = "Possible Fusion Outputs (${filteredOptions.size})",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = TextPrimary
+                    fontWeight = FontWeight.SemiBold,
+                    color = TextPrimary,
+                    modifier = Modifier.asHeading()
                 )
             }
 
@@ -1267,15 +1218,15 @@ fun ForwardOptionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onPersonaClick() },
+            .clickable(role = Role.Button) { onPersonaClick() },
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(8.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1284,35 +1235,35 @@ fun ForwardOptionCard(
                     Text(
                         text = option.result.name,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
                     )
                     if (option.isSpecial) {
                         Surface(
                             color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.2f),
                             shape = RoundedCornerShape(4.dp),
-                            modifier = Modifier.padding(start = 6.dp)
+                            modifier = Modifier.padding(start = 8.dp)
                         ) {
                             Text(
-                                text = "SPECIAL",
+                                text = "Special",
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.tertiary,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                             )
                         }
                     }
                 }
                 Text(
-                    text = "${option.result.arcana} • Lv. ${option.result.level}",
+                    text = "${option.result.arcana}, Lv. ${option.result.level}",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "+ Fuse with: ${option.otherIngredient.name} (${option.otherIngredient.arcana} Lv. ${option.otherIngredient.level})",
+                    text = "Fuse with: ${option.otherIngredient.name} (${option.otherIngredient.arcana} Lv. ${option.otherIngredient.level})",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF64B5F6)
+                    color = TextSecondary
                 )
             }
             Icon(Icons.Default.ChevronRight, contentDescription = null, tint = TextSecondary)
@@ -1331,7 +1282,8 @@ fun IngredientSlotCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onSelectClick() },
+            .dpadEnter()
+            .clickable(onClickLabel = "Choose Persona", role = Role.Button) { onSelectClick() },
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(
@@ -1342,12 +1294,12 @@ fun IngredientSlotCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (persona != null) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelSmall,
@@ -1356,25 +1308,25 @@ fun IngredientSlotCard(
                     Text(
                         text = persona.name,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextPrimary
                     )
                     Text(
-                        text = "${persona.arcana} • Lv. ${persona.level}",
+                        text = "${persona.arcana}, Lv. ${persona.level}",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = onSelectClick) {
-                        Text("Change")
+                        Text("Change", modifier = Modifier.spokenAs("Change $label"))
                     }
                     IconButton(onClick = onClearClick) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                        Icon(Icons.Default.Close, contentDescription = "Clear ${persona.name}", tint = TextSecondary)
                     }
                 }
             } else {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelSmall,
@@ -1387,7 +1339,7 @@ fun IngredientSlotCard(
                     )
                 }
                 TextButton(onClick = onSelectClick) {
-                    Text("Browse")
+                    Text("Browse", modifier = Modifier.spokenAs("Browse $label"))
                 }
             }
         }
@@ -1425,9 +1377,20 @@ fun PersonaResistancesRow(persona: Persona) {
                 else -> TextDisabled
             }
 
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            val spoken = when {
+                isWeak -> "weak"
+                isResist -> "resists"
+                isNull -> "nullifies"
+                isRepel -> "repels"
+                isDrain -> "drains"
+                else -> "normal"
+            }
+            Column(
+                modifier = Modifier.spokenAs("$elem, $spoken"),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 Text(elem, style = MaterialTheme.typography.labelSmall, color = TextSecondary, fontSize = 10.sp)
-                Text(label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Bold)
+                Text(label, style = MaterialTheme.typography.labelSmall, color = color.readable(), fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -1468,12 +1431,12 @@ fun PersonaSelectionView(
             value = searchQuery,
             onValueChange = { searchQuery = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Search Persona to find recipes...", color = TextSecondary.copy(alpha = 0.6f)) },
+            placeholder = { Text("Search", color = TextSecondary) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                     }
                 }
             },
@@ -1483,14 +1446,14 @@ fun PersonaSelectionView(
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
                 unfocusedBorderColor = HairlineStrong
             ),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(8.dp),
             singleLine = true
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         androidx.compose.foundation.lazy.LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             items(allArcana) { arcana ->
@@ -1513,20 +1476,20 @@ fun PersonaSelectionView(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onPersonaSelected(persona) },
+                        .clickable(role = Role.Button) { onPersonaSelected(persona) },
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(14.dp),
+                            .padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column {
-                            Text(persona.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
+                            Text(persona.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                             Text("${persona.arcana}", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
                         }
                         Surface(
@@ -1536,7 +1499,7 @@ fun PersonaSelectionView(
                             Text(
                                 "Lv. ${persona.level ?: 0}",
                                 style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
@@ -1564,34 +1527,34 @@ fun FusionTypeSelectionView(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
             }
-            Text("Fusion Recipes for ${persona.name}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = TextPrimary)
+            Text("Fusion Recipes for ${persona.name}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = TextPrimary, modifier = Modifier.asHeading())
         }
 
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onTypeSelected(FusionType.NORMAL) },
+                .clickable(role = Role.Button) { onTypeSelected(FusionType.NORMAL) },
             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
             shape = RoundedCornerShape(12.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
-                Text("Normal 2-Way Fusion", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                Text("Find all 2-Persona recipe combinations to fuse ${persona.name}.", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                Text("Normal 2-Way Fusion", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Text("Find all 2-Persona recipe combinations to fuse ${persona.name}", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
             }
         }
 
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onTypeSelected(FusionType.TRIPLE) },
+                .clickable(role = Role.Button) { onTypeSelected(FusionType.TRIPLE) },
             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
             shape = RoundedCornerShape(12.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
-                Text("Triangle / Triple Fusion", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
-                Text("Find 3-Persona triangle fusion recipes.", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+                Text("Triangle / Triple Fusion", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                Text("Find 3-Persona triangle fusion recipes", style = MaterialTheme.typography.bodySmall, color = TextSecondary)
             }
         }
     }
@@ -1618,7 +1581,7 @@ fun FusionResultsView(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
             Row(
@@ -1630,8 +1593,9 @@ fun FusionResultsView(
                     Text(
                         text = "Recipes for ${target.name}",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextPrimary,
+                        modifier = Modifier.asHeading()
                     )
                     Text(
                         text = if (displayedRecipes.size == totalCount) {
@@ -1640,7 +1604,8 @@ fun FusionResultsView(
                             "Showing ${displayedRecipes.size} of $totalCount combinations"
                         },
                         style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary
+                        color = TextSecondary,
+                        modifier = Modifier.announceChanges()
                     )
                 }
                 Row {
@@ -1661,17 +1626,17 @@ fun FusionResultsView(
                 OutlinedTextField(
                     value = state.recipeSearchQuery,
                     onValueChange = { viewModel.setRecipeSearchQuery(it) },
-                    placeholder = { Text("Filter by ingredient...", color = TextSecondary) },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = TextSecondary) },
+                    placeholder = { Text("Filter by ingredient", color = TextSecondary) },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                     trailingIcon = {
                         if (state.recipeSearchQuery.isNotEmpty()) {
                             IconButton(onClick = { viewModel.setRecipeSearchQuery("") }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                             }
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth(),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -1694,13 +1659,13 @@ fun FusionResultsView(
                             label = {
                                 Text(
                                     "Owned Only",
-                                    fontWeight = if (state.ownedOnlyFilter) FontWeight.Bold else FontWeight.Normal,
+                                    fontWeight = if (state.ownedOnlyFilter) FontWeight.SemiBold else FontWeight.Normal,
                                     fontSize = 12.sp
                                 )
                             },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Color(0xFF4CAF50).copy(alpha = 0.2f),
-                                selectedLabelColor = Color(0xFF4CAF50)
+                                selectedContainerColor = AccentGreen.copy(alpha = 0.2f),
+                                selectedLabelColor = AccentGreen.readable()
                             )
                         )
                     }
@@ -1712,7 +1677,7 @@ fun FusionResultsView(
                             label = {
                                 Text(
                                     order.label,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                     fontSize = 12.sp
                                 )
                             },
@@ -1736,9 +1701,9 @@ fun FusionResultsView(
                     Box(modifier = Modifier.padding(28.dp), contentAlignment = Alignment.Center) {
                         Text(
                             text = when {
-                                totalCount == 0 -> "No fusion combinations available."
-                                state.ownedOnlyFilter -> "No recipes using only your registered Compendium personas."
-                                else -> "No recipes match \"${state.recipeSearchQuery}\"."
+                                totalCount == 0 -> "No fusion combinations available"
+                                state.ownedOnlyFilter -> "No recipes using only your registered Compendium personas"
+                                else -> "No recipes match \"${state.recipeSearchQuery}\""
                             },
                             color = TextSecondary,
                             style = MaterialTheme.typography.bodyMedium
@@ -1776,61 +1741,61 @@ fun FusionRecipeCard(
     val cost = viewModel.getRecipeCost(recipe)
     Card(
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(8.dp),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            if (isCheapest) Color(0xFF4CAF50).copy(alpha = 0.7f) else Hairline
+            if (isCheapest) AccentGreen.copy(alpha = 0.7f) else Hairline
         ),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             if (isCheapest) {
                 Surface(
-                    color = Color(0xFF4CAF50).copy(alpha = 0.15f),
+                    color = AccentGreen.copy(alpha = 0.15f),
                     shape = RoundedCornerShape(4.dp),
                     modifier = Modifier.padding(bottom = 8.dp)
                 ) {
                     Text(
-                        text = "★ CHEAPEST OPTION",
-                        color = Color(0xFF4CAF50),
+                        text = "Cheapest option",
+                        color = AccentGreen.readable(),
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                     )
                 }
             }
             recipe.personas.forEachIndexed { i, p ->
                 if (i > 0) {
-                    Text("+", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 2.dp))
+                    Text("+", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold, modifier = Modifier.notSpoken().padding(vertical = 2.dp))
                 }
                 val isOwned = seriesId.isNotBlank() && gameId.isNotBlank() &&
-                    ownedPersonaIds.contains("${seriesId}_${gameId}_${p.name}")
+                    ownedPersonaIds.contains(EpisodeMode.ownedId(seriesId, gameId, p.name))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(6.dp))
-                        .clickable { onPersonaClick(p.name) }
-                        .padding(vertical = 3.dp, horizontal = 2.dp),
+                        .clickable(role = Role.Button) { onPersonaClick(p.name) }
+                        .padding(vertical = 4.dp, horizontal = 2.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(p.name, fontWeight = FontWeight.Bold, color = TextPrimary)
+                        Text(p.name, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                         if (isOwned) {
                             Surface(
-                                color = Color(0xFF4CAF50).copy(alpha = 0.16f),
+                                color = AccentGreen.copy(alpha = 0.16f),
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
                                     text = "Owned",
-                                    color = Color(0xFF4CAF50),
+                                    color = AccentGreen.readable(),
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                                 )
                             }
                         }
@@ -1839,7 +1804,7 @@ fun FusionRecipeCard(
                         Text("${p.arcana} Lv. ${p.level}", color = TextSecondary, fontSize = 12.sp)
                         Icon(
                             Icons.Default.ChevronRight,
-                            contentDescription = "View ${p.name}",
+                            contentDescription = null,
                             tint = TextSecondary,
                             modifier = Modifier.size(16.dp)
                         )
@@ -1853,9 +1818,9 @@ fun FusionRecipeCard(
             ) {
                 Text(
                     text = "Total Cost: ¥ " + String.format("%,d", cost),
-                    color = if (isCheapest) Color(0xFF4CAF50) else Color(0xFFFFD700),
+                    color = if (isCheapest) AccentGreen.readable() else AccentBrass,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -1885,52 +1850,52 @@ fun PersonaPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title, color = TextPrimary, fontWeight = FontWeight.Bold) },
+        title = { Text(title, color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) },
         text = {
             Column(modifier = Modifier.height(400.dp)) {
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Search by name or arcana...") },
+                    placeholder = { Text("Search") },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear")
+                                Icon(Icons.Default.Close, contentDescription = "Clear search")
                             }
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(8.dp)
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(filtered) { persona ->
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { onPersonaSelected(persona) },
+                                .clickable(role = Role.Button) { onPersonaSelected(persona) },
                             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
                             shape = RoundedCornerShape(8.dp)
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(10.dp),
+                                    .padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column {
-                                    Text(persona.name, color = TextPrimary, fontWeight = FontWeight.Bold)
+                                    Text(persona.name, color = TextPrimary, fontWeight = FontWeight.SemiBold)
                                     Text("${persona.arcana}", color = TextSecondary, fontSize = 12.sp)
                                 }
-                                Text("Lv. ${persona.level ?: 0}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                Text("Lv. ${persona.level ?: 0}", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -2011,7 +1976,7 @@ fun FusionTreeView(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(14.dp),
+                        .padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -2019,15 +1984,17 @@ fun FusionTreeView(
                         Text(
                             text = "Fusion Tree: ${target.name}",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = TextPrimary
+                            fontWeight = FontWeight.SemiBold,
+                            color = TextPrimary,
+                            modifier = Modifier.asHeading()
                         )
                         val totalCost = root?.summonCost ?: 0
                         Text(
                             text = "Remaining Summon Cost: ¥ " + String.format("%,d", totalCost),
                             style = MaterialTheme.typography.bodySmall,
                             color = AccentBrass,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.announceChanges()
                         )
                     }
                     TextButton(onClick = { viewModel.clearTreeTarget() }) {
@@ -2047,14 +2014,16 @@ fun FusionTreeView(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = indentDp),
+                    .padding(start = indentDp)
+                    .height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (entry.depth > 0) {
                     Box(
                         modifier = Modifier
                             .width(2.dp)
-                            .height(44.dp)
+                            .heightIn(min = 44.dp)
+                            .fillMaxHeight()
                             .background(if (node.isOwned) AccentGreen else MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                     )
                     Spacer(Modifier.width(8.dp))
@@ -2063,7 +2032,9 @@ fun FusionTreeView(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clickable { onPersonaDetailClick(node.persona.name) },
+                        .dpadEnter()
+                        .clickable(role = Role.Button) { onPersonaDetailClick(node.persona.name) }
+                        .semantics { if (entry.depth > 0) stateDescription = "Ingredient, step ${entry.depth} below the target" },
                     shape = RoundedCornerShape(8.dp),
                     color = SurfaceCard,
                     border = BorderStroke(
@@ -2078,19 +2049,19 @@ fun FusionTreeView(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                            .padding(horizontal = 12.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Text(
                                     text = node.persona.name,
                                     color = TextPrimary,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 14.sp
                                 )
                                 if (node.isOwned) {
@@ -2100,10 +2071,10 @@ fun FusionTreeView(
                                     ) {
                                         Text(
                                             text = "Owned",
-                                            color = AccentGreen,
+                                            color = AccentGreen.readable(),
                                             fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                                         )
                                     }
                                 } else if (!isUnlocked && requiredArcana != null) {
@@ -2113,17 +2084,17 @@ fun FusionTreeView(
                                     ) {
                                         Text(
                                             text = "Max $requiredArcana",
-                                            color = lockColor,
+                                            color = lockColor.readable(),
                                             fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                                         )
                                     }
                                 }
                             }
                             Text(
-                                text = "${node.persona.arcana ?: ""} · Lv. ${node.persona.level ?: 0}" +
-                                    if (!node.isOwned && node.children.isEmpty()) " · ¥ ${String.format("%,d", node.summonCost)}" else "",
+                                text = "${node.persona.arcana ?: ""}, Lv. ${node.persona.level ?: 0}" +
+                                    if (!node.isOwned && node.children.isEmpty()) ", ¥ ${String.format("%,d", node.summonCost)}" else "",
                                 color = TextSecondary,
                                 fontSize = 12.sp
                             )
@@ -2134,16 +2105,18 @@ fun FusionTreeView(
                                 shape = RoundedCornerShape(6.dp),
                                 color = SurfaceRaised,
                                 border = BorderStroke(1.dp, Hairline),
-                                modifier = Modifier.clickable {
-                                    viewModel.cycleTreeNodeRecipe(node.persona.name, ownedPersonaIds, seriesId, gameId)
-                                }
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .clickable(onClickLabel = "Use another recipe", role = Role.Button) {
+                                        viewModel.cycleTreeNodeRecipe(node.persona.name, ownedPersonaIds, seriesId, gameId)
+                                    }
                             ) {
                                 Text(
                                     text = "Swap ${node.recipeIndex + 1}/${node.totalRecipes}",
                                     color = MaterialTheme.colorScheme.primary,
                                     fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.spokenAs("Swap recipe for ${node.persona.name}, ${node.recipeIndex + 1} of ${node.totalRecipes}").padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
                         }

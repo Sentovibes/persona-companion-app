@@ -93,6 +93,11 @@ class EnemyListViewModel(application: Application) : AndroidViewModel(applicatio
         _state.update { it.copy(favorites = userPrefs.getFavoriteEnemies()) }
     }
     
+    /** How many enemies these filters would show, for the filter sheet's button. */
+    fun countWith(filters: EnemyFilters): Int = _state.value.let {
+        applyFiltersAndSort(it.enemies, filters, it.favorites, it.gameId, it.seriesId).size
+    }
+
     private fun applyFiltersAndSort(
         enemies: List<Enemy>,
         filters: EnemyFilters,

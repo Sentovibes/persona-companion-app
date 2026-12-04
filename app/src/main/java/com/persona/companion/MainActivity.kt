@@ -22,13 +22,28 @@ import com.persona.companion.debug.DebugErrorHandler
 import com.persona.companion.debug.DebugLogger
 import com.persona.companion.debug.DebugOverlay
 import com.persona.companion.navigation.NavGraph
+import com.persona.companion.navigation.Screen
+import com.persona.companion.today.TodayIntents
+import com.persona.companion.today.TodayUpdates
 import com.persona.companion.ui.theme.PersonaCompanionTheme
 import com.persona.companion.utils.UpdateChecker
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    /** Game whose Today screen the widget or reminder asked for, until it has been opened. */
+    private val requestedTodayGame = mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        com.persona.companion.data.EpisodeMode.load(this)
+        try {
+            com.persona.companion.data.PlaythroughStore(this).recover()
+        } catch (_: Exception) {
+            // Storage is full. The next change or start tries again.
+        }
+        TodayUpdates.start(this)
+        if (savedInstanceState == null) requestedTodayGame.value = TodayIntents.gameId(intent)
+        addOnNewIntentListener { requestedTodayGame.value = TodayIntents.gameId(it) }
         
         // Initialize debug error handler
         if (BuildConfig.ENABLE_DEBUG_FEATURES) {
@@ -68,7 +83,7 @@ class MainActivity : ComponentActivity() {
                         
                         LaunchedEffect(Unit) {
                             val prefs = AppPreferences(this@MainActivity)
-                            if (prefs.shouldCheckForUpdates()) {
+                            if (!UpdateChecker.isPlayInstall(this@MainActivity) && prefs.shouldCheckForUpdates()) {
                                 scope.launch {
                                     val result = UpdateChecker.checkForUpdates()
                                     result.onSuccess { info ->
@@ -91,6 +106,16 @@ class MainActivity : ComponentActivity() {
                         }
                         
                         NavGraph(navController = navController)
+
+                        val todayGame = requestedTodayGame.value
+                        LaunchedEffect(todayGame) {
+                            val route = todayGame?.let { TodayIntents.route(it) } ?: return@LaunchedEffect
+                            val current = navController.currentBackStackEntry
+                            val alreadyOpen = current?.destination?.route == Screen.DayGuide.route &&
+                                current.arguments?.getString("gameId") == todayGame
+                            if (!alreadyOpen) navController.navigate(route)
+                            requestedTodayGame.value = null
+                        }
                         
                         if (showUpdateDialog && updateInfo != null) {
                             AlertDialog(
@@ -100,8 +125,7 @@ class MainActivity : ComponentActivity() {
                                 confirmButton = {
                                     TextButton(
                                         onClick = {
-                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(updateInfo!!.downloadUrl))
-                                            startActivity(intent)
+                                            UpdateChecker.openLink(this@MainActivity, updateInfo!!.downloadUrl)
                                             showUpdateDialog = false
                                         }
                                     ) {

@@ -1,11 +1,21 @@
-const CACHE_NAME = 'persona-companion-v659';
+const CACHE_NAME = 'persona-companion-v681';
+
+// Filled by the Download for offline button, kept across app updates
+const OFFLINE_CACHE = 'persona-offline';
 
 const PRECACHE_URLS = [
     './',
     './index.html',
-    './styles.css?v=659',
-    './app.js?v=659',
-    './planner.js?v=659',
+    './styles.css?v=681',
+    './app.js?v=681',
+    './spoilers.js?v=681',
+    './data/guides/spoiler_dates.json',
+    './planner.js?v=681',
+    './playthroughs.js?v=681',
+    './skill-planner.js?v=681',
+    './shops.js?v=681',
+    './filters.js?v=681',
+    './a11y.js?v=681',
     './manifest.json',
     './icon.webp'
 ];
@@ -28,23 +38,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
         const keys = await caches.keys();
-        const oldKeys = keys.filter((key) => key !== CACHE_NAME);
-        const hadOldCaches = oldKeys.some((key) => key.startsWith('persona-companion-'));
+        const oldKeys = keys.filter((key) => key !== CACHE_NAME && key !== OFFLINE_CACHE);
         await Promise.all(oldKeys.map((key) => caches.delete(key)));
         await self.clients.claim();
-
-        // Force-refresh all open tabs that were still running an older cached build
-        if (hadOldCaches) {
-            const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-            await Promise.all(
-                windowClients.map((client) => {
-                    if (client && 'navigate' in client) {
-                        return client.navigate(client.url).catch(() => {});
-                    }
-                    return Promise.resolve();
-                })
-            );
-        }
     })());
 });
 
@@ -100,7 +96,7 @@ self.addEventListener('fetch', (event) => {
                 const netFetch = fetch(req).then((res) => {
                     if (res && res.ok) cache.put(req, res.clone());
                     return res;
-                }).catch(() => cached);
+                }).catch(() => cached || caches.match(req));
                 return cached || netFetch;
             })
         )

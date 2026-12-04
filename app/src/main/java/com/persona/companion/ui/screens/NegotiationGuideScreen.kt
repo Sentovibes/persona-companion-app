@@ -2,7 +2,6 @@ package com.persona.companion.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,6 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.dpadStop
+import com.persona.companion.ui.components.readAsOne
 import com.persona.companion.ui.theme.*
 import org.json.JSONObject
 
@@ -325,7 +328,7 @@ fun NegotiationGuideScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(pageTitle, color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                        Text(pageTitle, color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -342,7 +345,7 @@ fun NegotiationGuideScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (seriesId == "p5") {
@@ -352,7 +355,8 @@ fun NegotiationGuideScreen(
                         "Personality Response Matrix",
                         color = TextPrimary,
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.asHeading()
                     )
                 }
 
@@ -371,34 +375,34 @@ fun NegotiationGuideScreen(
                             "Sun Confidant (Yoshida) Negotiation Perks",
                             color = TextPrimary,
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(top = 8.dp)
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.asHeading().padding(top = 8.dp)
                         )
                     }
                     item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.border(1.dp, Color(0xFFFFD700).copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+                            modifier = Modifier.border(1.dp, AccentBrass.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                         ) {
-                            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 sunPerks.forEach { perk ->
                                     Row(verticalAlignment = Alignment.Top) {
                                         Surface(
-                                            color = Color(0xFFFFD700).copy(alpha = 0.15f),
+                                            color = AccentBrass.copy(alpha = 0.15f),
                                             shape = RoundedCornerShape(6.dp),
                                             modifier = Modifier.padding(end = 8.dp)
                                         ) {
                                             Text(
                                                 "Rank ${perk.rank}",
-                                                color = Color(0xFFFFD700),
+                                                color = AccentBrass,
                                                 fontSize = 11.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                             )
                                         }
                                         Column {
-                                            Text(perk.name, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                            Text(perk.name, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                             Text(perk.effect, color = TextSecondary, fontSize = 12.sp)
                                         }
                                     }
@@ -413,8 +417,8 @@ fun NegotiationGuideScreen(
                         "Shadow Personality Database",
                         color = TextPrimary,
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(top = 8.dp)
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.asHeading().padding(top = 8.dp)
                     )
                 }
 
@@ -423,12 +427,12 @@ fun NegotiationGuideScreen(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("Search by Shadow name or Persona...", color = TextSecondary.copy(alpha = 0.6f)) },
+                        placeholder = { Text("Search", color = TextSecondary) },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                    Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                                 }
                             }
                         },
@@ -438,7 +442,7 @@ fun NegotiationGuideScreen(
                             focusedBorderColor = accentColor,
                             unfocusedBorderColor = HairlineStrong
                         ),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         singleLine = true
                     )
                 }
@@ -446,10 +450,12 @@ fun NegotiationGuideScreen(
                 items(filteredShadows) { shadow ->
                     Card(
                         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, Hairline, RoundedCornerShape(10.dp))
+                            .dpadStop()
+                            .readAsOne()
+                            .border(1.dp, Hairline, RoundedCornerShape(8.dp))
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Row(
@@ -458,7 +464,7 @@ fun NegotiationGuideScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column {
-                                    Text(shadow.name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                    Text(shadow.name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                     Text("${shadow.personaName} (${shadow.arcana})", color = TextSecondary, fontSize = 12.sp)
                                 }
                                 Surface(
@@ -467,20 +473,20 @@ fun NegotiationGuideScreen(
                                 ) {
                                     Text(
                                         shadow.personality,
-                                        color = shadow.color,
+                                        color = shadow.color.readable(),
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                     )
                                 }
                             }
                             Spacer(modifier = Modifier.height(8.dp))
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Best [Likes]: ${shadow.best}", color = Color(0xFF81C784), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                Text("Best [Likes]: ${shadow.best}", color = Color(0xFF81C784), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                                 Text("Neutral [OK]: ${shadow.ok}", color = Color(0xFFFFB74D), fontSize = 11.sp)
                             }
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text("Worst [Hates]: ${shadow.bad}", color = Color(0xFFE57373), fontSize = 11.sp)
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text("Worst [Hates]: ${shadow.bad}", color = Color(0xFFE57373).readable(), fontSize = 11.sp)
                         }
                     }
                 }
@@ -501,7 +507,8 @@ fun NegotiationGuideScreen(
                             leadingIcon = { Icon(Icons.Default.MilitaryTech, contentDescription = null, modifier = Modifier.size(16.dp)) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = accentColor,
-                                selectedLabelColor = Color.White,
+                                selectedLabelColor = accentColor.onColor(),
+                                selectedLeadingIconColor = accentColor.onColor(),
                                 containerColor = SurfaceCard,
                                 labelColor = TextSecondary
                             )
@@ -513,7 +520,8 @@ fun NegotiationGuideScreen(
                             leadingIcon = { Icon(Icons.Default.Explore, contentDescription = null, modifier = Modifier.size(16.dp)) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = accentColor,
-                                selectedLabelColor = Color.White,
+                                selectedLabelColor = accentColor.onColor(),
+                                selectedLeadingIconColor = accentColor.onColor(),
                                 containerColor = SurfaceCard,
                                 labelColor = TextSecondary
                             )
@@ -525,7 +533,8 @@ fun NegotiationGuideScreen(
                             leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp)) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = accentColor,
-                                selectedLabelColor = Color.White,
+                                selectedLabelColor = accentColor.onColor(),
+                                selectedLeadingIconColor = accentColor.onColor(),
                                 containerColor = SurfaceCard,
                                 labelColor = TextSecondary
                             )
@@ -539,12 +548,12 @@ fun NegotiationGuideScreen(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("Search skills, personas, floors, arcana...", color = TextSecondary.copy(alpha = 0.6f)) },
+                        placeholder = { Text("Search", color = TextSecondary) },
                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                                    Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                                 }
                             }
                         },
@@ -554,7 +563,7 @@ fun NegotiationGuideScreen(
                             focusedBorderColor = accentColor,
                             unfocusedBorderColor = HairlineStrong
                         ),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         singleLine = true
                     )
                 }
@@ -566,7 +575,8 @@ fun NegotiationGuideScreen(
                             "Select Arcana Rank / Level:",
                             color = TextPrimary,
                             fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.asHeading()
                         )
                     }
 
@@ -579,8 +589,9 @@ fun NegotiationGuideScreen(
                                 val isSelected = r.rank == selectedRank
                                 Surface(
                                     modifier = Modifier
+                                        .minimumInteractiveComponentSize()
                                         .clip(RoundedCornerShape(8.dp))
-                                        .clickable { selectedRank = r.rank }
+                                        .choice(isSelected) { selectedRank = r.rank }
                                         .border(
                                             1.dp,
                                             if (isSelected) accentColor else Hairline,
@@ -596,9 +607,9 @@ fun NegotiationGuideScreen(
                                     }
                                     Text(
                                         text = rankText,
-                                        color = if (isSelected) Color.White else TextPrimary,
+                                        color = if (isSelected) accentColor.onColor() else TextPrimary,
                                         fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                                     )
                                 }
@@ -614,9 +625,10 @@ fun NegotiationGuideScreen(
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .dpadStop()
                                     .border(1.dp, accentColor.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                             ) {
-                                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -624,10 +636,10 @@ fun NegotiationGuideScreen(
                                     ) {
                                         Text(
                                             currentRankDetail.levelLabel,
-                                            color = accentColor,
+                                            color = accentColor.readable(),
                                             fontSize = 15.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.weight(1f).padding(end = 8.dp)
+                                            fontWeight = FontWeight.SemiBold,
+                                            modifier = Modifier.asHeading().weight(1f).padding(end = 8.dp)
                                         )
                                         val rankBadge = when (currentRankDetail.rank) {
                                             11 -> "Rank J"
@@ -641,10 +653,10 @@ fun NegotiationGuideScreen(
                                         ) {
                                             Text(
                                                 rankBadge,
-                                                color = accentColor,
+                                                color = accentColor.readable(),
                                                 fontSize = 12.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                             )
                                         }
                                     }
@@ -653,26 +665,26 @@ fun NegotiationGuideScreen(
 
                                     // Wands (EXP)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Wands (EXP): ", color = Color(0xFF64B5F6), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                        Text("Wands (EXP): ", color = Color(0xFF64B5F6), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                         Text(currentRankDetail.expBonus, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
 
                                     // Coins (Money)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Coins (Money): ", color = Color(0xFFFFD700), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                        Text("Coins (Money): ", color = AccentBrass, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                         Text(currentRankDetail.moneyBonus, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
 
                                     // Cups (HP/SP Recovery)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Cups (Recovery): ", color = Color(0xFF81C784), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                        Text("Cups (Recovery): ", color = Color(0xFF81C784), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                         Text(currentRankDetail.cupRecovery, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     }
 
                                     HorizontalDivider(color = Hairline)
 
                                     // Swords (Skill Cards)
-                                    Text("Swords (Skill Cards & Skills Obtainable):", color = Color(0xFFE57373), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                    Text("Swords (Skill Cards & Skills Obtainable):", color = Color(0xFFE57373).readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                                     
                                     val filteredSkills = if (searchQuery.isBlank()) currentRankDetail.swordSkills
                                     else currentRankDetail.swordSkills.filter { it.lowercase().contains(searchQuery.lowercase()) }
@@ -685,10 +697,10 @@ fun NegotiationGuideScreen(
                                                 modifier = Modifier.fillMaxWidth()
                                             ) {
                                                 Text(
-                                                    "• $skill",
+                                                    skill,
                                                     color = TextPrimary,
                                                     fontSize = 12.sp,
-                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                                                 )
                                             }
                                         }
@@ -704,7 +716,8 @@ fun NegotiationGuideScreen(
                             "Select Dungeon / Tartarus Block:",
                             color = TextPrimary,
                             fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.asHeading()
                         )
                     }
 
@@ -718,8 +731,9 @@ fun NegotiationGuideScreen(
                                 val isSelected = idx == selectedDungeonIndex
                                 Surface(
                                     modifier = Modifier
+                                        .minimumInteractiveComponentSize()
                                         .clip(RoundedCornerShape(8.dp))
-                                        .clickable { selectedDungeonIndex = idx }
+                                        .choice(isSelected) { selectedDungeonIndex = idx }
                                         .border(
                                             1.dp,
                                             if (isSelected) accentColor else Hairline,
@@ -729,10 +743,10 @@ fun NegotiationGuideScreen(
                                 ) {
                                     Text(
                                         text = dg.dungeon.substringBefore("(").trim(),
-                                        color = if (isSelected) Color.White else TextPrimary,
+                                        color = if (isSelected) accentColor.onColor() else TextPrimary,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                                     )
                                 }
                             }
@@ -747,7 +761,7 @@ fun NegotiationGuideScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(currentDungeon.dungeon, color = accentColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(currentDungeon.dungeon, color = accentColor.readable(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                                 Text("Rec. ${currentDungeon.recommendedLevel}", color = TextSecondary, fontSize = 12.sp)
                             }
                         }
@@ -766,8 +780,10 @@ fun NegotiationGuideScreen(
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .dpadStop()
+                                    .readAsOne()
                                     .border(1.dp, Hairline, RoundedCornerShape(8.dp))
-                            ) {
+                                    ) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -778,17 +794,17 @@ fun NegotiationGuideScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Text(p.name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                        Text(p.name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                         Surface(
                                             color = accentColor.copy(alpha = 0.15f),
                                             shape = RoundedCornerShape(4.dp)
                                         ) {
                                             Text(
                                                 "Lv ${p.level}",
-                                                color = accentColor,
+                                                color = accentColor.readable(),
                                                 fontSize = 12.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                             )
                                         }
                                     }
@@ -804,20 +820,20 @@ fun NegotiationGuideScreen(
                                         }
                                     }
                                     if (p.floor.isNotBlank()) {
-                                        Spacer(modifier = Modifier.height(3.dp))
-                                        Text("Floors / Conditions: ${p.floor}", color = TextSecondary.copy(alpha = 0.85f), fontSize = 11.sp)
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text("Floors / Conditions: ${p.floor}", color = TextSecondary, fontSize = 11.sp)
                                     }
                                     if (p.note.isNotBlank()) {
-                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Spacer(modifier = Modifier.height(8.dp))
                                         Surface(
-                                            color = Color(0xFFFFD700).copy(alpha = 0.12f),
+                                            color = AccentBrass.copy(alpha = 0.12f),
                                             shape = RoundedCornerShape(4.dp)
                                         ) {
                                             Text(
                                                 p.note,
-                                                color = Color(0xFFFFD700),
+                                                color = AccentBrass,
                                                 fontSize = 11.sp,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                             )
                                         }
                                     }
@@ -830,24 +846,26 @@ fun NegotiationGuideScreen(
                     items(filteredMajorCards) { card ->
                         Card(
                             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .border(1.dp, Hairline, RoundedCornerShape(10.dp))
-                        ) {
+                                .dpadStop()
+                                .readAsOne()
+                                .border(1.dp, Hairline, RoundedCornerShape(8.dp))
+                                ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text("${card.num}. ${card.name}", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                    Text("${card.num}. ${card.name}", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                                 }
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(card.effect, color = TextSecondary, fontSize = 12.sp)
                                 if (!card.burst.isNullOrBlank()) {
                                     Spacer(modifier = Modifier.height(4.dp))
-                                    Text("Arcana Burst: ${card.burst}", color = Color(0xFFFFD700), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                    Text("Arcana Burst: ${card.burst}", color = AccentBrass, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                 }
                             }
                         }
@@ -868,10 +886,12 @@ private fun PersonalityCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, color.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+            .dpadStop()
+            .readAsOne()
+            .border(1.dp, color.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(
@@ -879,18 +899,18 @@ private fun PersonalityCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(personality, color = color, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Text(personality, color = color.readable(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 Surface(
                     color = color.copy(alpha = 0.15f),
                     shape = RoundedCornerShape(4.dp)
                 ) {
-                    Text("Target Style", color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                    Text("Target Style", color = color.readable(), fontSize = 10.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
                 }
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text("Best Response [Likes]: $best", color = Color(0xFF81C784), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             Text("Neutral [OK]: $ok", color = Color(0xFFFFB74D), fontSize = 12.sp)
-            Text("Worst [Hates]: $bad", color = Color(0xFFE57373), fontSize = 12.sp)
+            Text("Worst [Hates]: $bad", color = Color(0xFFE57373).readable(), fontSize = 12.sp)
         }
     }
 }

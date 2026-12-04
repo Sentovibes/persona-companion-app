@@ -1602,7 +1602,7 @@
   "51": {
     "name": "Megido",
     "element": "Almighty",
-    "cost": 18,
+    "cost": 15,
     "costType": "SP",
     "target": "All foes",
     "rank": 3.5,
@@ -1617,7 +1617,7 @@
     ],
     "b": [
       3.5,
-      1018,
+      1015,
       120,
       1,
       1,
@@ -1634,7 +1634,7 @@
   "52": {
     "name": "Megidola",
     "element": "Almighty",
-    "cost": 32,
+    "cost": 24,
     "costType": "SP",
     "target": "All foes",
     "rank": 6.5,
@@ -1649,7 +1649,7 @@
     ],
     "b": [
       6.5,
-      1032,
+      1024,
       180,
       1,
       1,
@@ -1666,7 +1666,7 @@
   "53": {
     "name": "Megidolaon",
     "element": "Almighty",
-    "cost": 60,
+    "cost": 38,
     "costType": "SP",
     "target": "All foes",
     "rank": 8,
@@ -1681,7 +1681,7 @@
     ],
     "b": [
       8,
-      1060,
+      1038,
       210,
       1,
       1,
@@ -1730,11 +1730,11 @@
   "55": {
     "name": "Black Viper",
     "element": "Almighty",
-    "cost": 64,
+    "cost": 48,
     "costType": "SP",
     "target": "1 foe",
     "rank": 0,
-    "power": 220,
+    "power": 230,
     "accuracy": 98,
     "effect": "Deals massive Almighty damage to 1 foe.",
     "description": "Deals massive Almighty damage to 1 foe.",
@@ -1745,8 +1745,8 @@
     ],
     "b": [
       0,
-      1064,
-      220,
+      1048,
+      230,
       1,
       1,
       98,
@@ -1762,11 +1762,11 @@
   "56": {
     "name": "Morning Star",
     "element": "Almighty",
-    "cost": 72,
+    "cost": 55,
     "costType": "SP",
     "target": "All foes",
     "rank": 0,
-    "power": 220,
+    "power": 230,
     "accuracy": 95,
     "effect": "Deals massive Almighty damage to all foes.",
     "description": "Deals massive Almighty damage to all foes.",
@@ -1777,8 +1777,8 @@
     ],
     "b": [
       0,
-      1072,
-      220,
+      1055,
+      230,
       1,
       1,
       95,

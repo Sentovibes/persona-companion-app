@@ -20,6 +20,7 @@ import com.persona.companion.ui.screens.HomeScreen
 import com.persona.companion.ui.screens.PersonaDetailScreen
 import com.persona.companion.ui.screens.PersonaListScreen
 import com.persona.companion.ui.screens.RecentlyViewedScreen
+import com.persona.companion.ui.screens.RevivalScreen
 import com.persona.companion.ui.screens.SettingsScreen
 import com.persona.companion.ui.screens.SocialLinkDetailScreen
 import com.persona.companion.ui.screens.SocialLinksScreen
@@ -50,6 +51,8 @@ sealed class Screen(val route: String) {
 
     object Search : Screen("search")
 
+    object Revival : Screen("persona_4_revival")
+
     object GameSelection : Screen("game_selection/{seriesId}") {
         fun createRoute(seriesId: String) = "game_selection/$seriesId"
     }
@@ -69,14 +72,13 @@ sealed class Screen(val route: String) {
         }
     }
     
-    object Fusion : Screen("fusion/{seriesId}/{gameId}?targetPersona={targetPersona}") {
-        fun createRoute(seriesId: String, gameId: String, targetPersona: String? = null): String {
-            return if (targetPersona.isNullOrBlank()) {
-                "fusion/$seriesId/$gameId"
-            } else {
-                val safeName = java.net.URLEncoder.encode(targetPersona, "UTF-8")
-                "fusion/$seriesId/$gameId?targetPersona=$safeName"
-            }
+    object Fusion : Screen("fusion/{seriesId}/{gameId}?targetPersona={targetPersona}&skill={skill}") {
+        fun createRoute(seriesId: String, gameId: String, targetPersona: String? = null, skill: String? = null): String {
+            val query = listOfNotNull(
+                targetPersona?.takeIf { it.isNotBlank() }?.let { "targetPersona=" + java.net.URLEncoder.encode(it, "UTF-8") },
+                skill?.takeIf { it.isNotBlank() }?.let { "skill=" + java.net.URLEncoder.encode(it, "UTF-8") }
+            )
+            return "fusion/$seriesId/$gameId" + if (query.isEmpty()) "" else query.joinToString("&", prefix = "?")
         }
     }
     
@@ -200,6 +202,10 @@ fun NavGraph(navController: NavHostController) {
             GlobalSearchScreen(navController)
         }
 
+        composable(Screen.Revival.route) {
+            RevivalScreen(onBack = { navController.popBackStack() })
+        }
+
         composable(
             route = Screen.GameSelection.route,
             arguments = listOf(navArgument("seriesId") { type = NavType.StringType })
@@ -256,6 +262,11 @@ fun NavGraph(navController: NavHostController) {
                     type = NavType.StringType
                     nullable = true
                     defaultValue = null
+                },
+                navArgument("skill") {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
                 }
             )
         ) { back ->
@@ -263,6 +274,7 @@ fun NavGraph(navController: NavHostController) {
             val gameId   = back.arguments?.getString("gameId")   ?: return@composable
             val targetPersonaRaw = back.arguments?.getString("targetPersona")
             val targetPersona = targetPersonaRaw?.let { java.net.URLDecoder.decode(it, "UTF-8") }
+            val skill = back.arguments?.getString("skill")?.let { java.net.URLDecoder.decode(it, "UTF-8") }
             
             // Get the data path for this game
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
@@ -273,6 +285,7 @@ fun NavGraph(navController: NavHostController) {
                 gameId = gameId,
                 dataPath = dataPath,
                 initialPersonaName = targetPersona,
+                initialSkill = skill,
                 onBack = { navController.popBackStack() },
                 onPersonaClick = { name ->
                     navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, name))
@@ -409,9 +422,13 @@ fun NavGraph(navController: NavHostController) {
                 gameName = game?.title ?: "",
                 skillPath = game?.skillPath,
                 personaPath = game?.dataPath,
+                itemPath = game?.itemPath,
                 onBack = { navController.popBackStack() },
                 onPersonaClick = { personaName ->
                     navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, personaName))
+                },
+                onFindRoute = { skillName ->
+                    navController.navigate(Screen.Fusion.createRoute(seriesId, gameId, skill = skillName))
                 }
             )
         }

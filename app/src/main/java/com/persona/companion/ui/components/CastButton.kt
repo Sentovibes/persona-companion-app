@@ -6,6 +6,8 @@ import android.graphics.Bitmap
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -80,7 +82,7 @@ fun CastButton() {
     IconButton(onClick = { showDialog = true }) {
         Icon(
             imageVector = if (isConnected) Icons.Default.CastConnected else Icons.Default.Cast,
-            contentDescription = "Cast",
+            contentDescription = if (isConnected) "Cast to TV, connected" else "Cast to TV",
             tint = if (isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
         )
     }
@@ -138,16 +140,19 @@ private fun CastDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(12.dp)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "Cast to TV",
                     style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.asHeading()
                 )
                 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -164,7 +169,7 @@ private fun CastDialog(
                             text = error,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onErrorContainer,
-                            modifier = Modifier.padding(16.dp),
+                            modifier = Modifier.announceChanges().padding(16.dp),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -183,7 +188,8 @@ private fun CastDialog(
                     
                     Button(
                         onClick = onStartCasting,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp)
                     ) {
                         Icon(Icons.Default.Cast, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
@@ -193,15 +199,17 @@ private fun CastDialog(
                     // Server running
                     if (isConnected) {
                         Text(
-                            text = "✓ TV Connected",
+                            text = "TV connected",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.announceChanges()
                         )
                     } else {
                         Text(
-                            text = "Waiting for TV to connect...",
-                            style = MaterialTheme.typography.bodyMedium
+                            text = "Waiting for TV to connect",
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.announceChanges()
                         )
                     }
                     
@@ -228,7 +236,7 @@ private fun CastDialog(
                                 Text(
                                     text = url,
                                     style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     textAlign = TextAlign.Center,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -254,7 +262,7 @@ private fun CastDialog(
                         ) {
                             Image(
                                 bitmap = bitmap.asImageBitmap(),
-                                contentDescription = "QR Code",
+                                contentDescription = "QR code for the cast address",
                                 modifier = Modifier.fillMaxSize()
                             )
                         }
@@ -265,6 +273,7 @@ private fun CastDialog(
                     Button(
                         onClick = onStopCasting,
                         modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.error
                         )

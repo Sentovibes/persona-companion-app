@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -23,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,17 +32,24 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.persona.companion.ui.components.EpisodeSwitch
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.Persona
 import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.components.PersonaFilterSheet
 import com.persona.companion.ui.components.WeaknessRow
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.spokenAs
+import com.persona.companion.ui.components.ArcanaHeading
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.PersonaListViewModel
 import com.persona.companion.utils.personaImage
 import com.persona.companion.utils.rememberShouldLoadImages
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun PersonaListScreen(
     navController: NavController,
@@ -67,16 +76,14 @@ fun PersonaListScreen(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("Personas — ${game.title}", color = TextPrimary) },
+                title = { Text("${game.title} Personas", color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
                     }
                 },
                 actions = {
-                    IconButton(onClick = { showFilterSheet = true }) {
-                        Icon(Icons.Default.FilterList, contentDescription = "Filter", tint = series.color)
-                    }
+                    com.persona.companion.ui.components.FilterButton(state.filters.activeCount) { showFilterSheet = true }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
             )
@@ -94,9 +101,12 @@ fun PersonaListScreen(
                 accentColor   = series.color
             )
 
+            EpisodeSwitch(gameId, series.color)
+
             // Sort options
             SortBar(
                 currentSort = state.sortBy,
+                statSort = state.statSort,
                 onSortChange = vm::setSortOption,
                 accentColor = series.color
             )
@@ -105,22 +115,25 @@ fun PersonaListScreen(
             val totalCount = state.personas.size
             val ownedCount = remember(state.personas, ownedPersonas, seriesId, gameId) {
                 state.personas.count { p ->
-                    ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
+                    ownedPersonas.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name))
                 }
             }
-            val displayedPersonas = remember(state.filtered, ownershipFilter, ownedPersonas, maxedLinks, seriesId, gameId) {
-                when (ownershipFilter) {
+            // Episode Aigis has no Social Links, so it has no ultimates.
+            val isAigis = gameId == "p3r" && com.persona.companion.data.EpisodeMode.isAigis
+            val activeFilter = if (isAigis && ownershipFilter == "ULTIMATES") "ALL" else ownershipFilter
+            val displayedPersonas = remember(state.filtered, activeFilter, ownedPersonas, maxedLinks, seriesId, gameId) {
+                when (activeFilter) {
                     "OWNED" -> state.filtered.filter { p ->
-                        ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
+                        ownedPersonas.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name))
                     }
                     "MISSING" -> state.filtered.filter { p ->
-                        !ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
+                        !ownedPersonas.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name))
                     }
                     "ULTIMATES" -> state.filtered
                         .filter { p -> com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(p) != null }
                         .sortedWith(
                             compareBy<Persona> { p ->
-                                val isOwned = ownedPersonas.contains(com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, p))
+                                val isOwned = ownedPersonas.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name))
                                 val unlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(p, gameId, maxedLinks, userPrefs)
                                 when {
                                     !isOwned && unlocked -> 0
@@ -134,22 +147,26 @@ fun PersonaListScreen(
             }
 
             if (totalCount > 0 && !state.isLoading) {
-                Row(
+                FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
                         text = "$ownedCount / $totalCount Registered",
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (ownedCount == totalCount) Color(0xFF4CAF50) else TextSecondary,
-                        fontWeight = FontWeight.SemiBold
+                        color = if (ownedCount == totalCount) AccentGreen.readable() else TextSecondary,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.align(Alignment.CenterVertically).announceChanges()
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing", "ULTIMATES" to "Ultimates").forEach { (key, label) ->
-                            val selected = ownershipFilter == key
+                    FlowRow(
+                        modifier = Modifier.selectableGroup(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing", "ULTIMATES" to "Ultimates")
+                            .filter { !isAigis || it.first != "ULTIMATES" }.forEach { (key, label) ->
+                            val selected = activeFilter == key
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
                                 color = if (selected) series.color.copy(alpha = 0.2f) else SurfaceCard,
@@ -157,14 +174,16 @@ fun PersonaListScreen(
                                     1.dp,
                                     if (selected) series.color.copy(alpha = 0.6f) else HairlineSoft
                                 ),
-                                modifier = Modifier.clickable { ownershipFilter = key }
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .choice(selected) { ownershipFilter = key }
                             ) {
                                 Text(
                                     text = label,
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (selected) series.color else TextSecondary,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp)
+                                    color = if (selected) series.color.readable() else TextSecondary,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
                         }
@@ -181,14 +200,20 @@ fun PersonaListScreen(
                 displayedPersonas.isEmpty() -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(16.dp)) {
-                            Text("No personas found", color = TextSecondary)
+                            Text(
+                                text = when {
+                                    state.filtered.isEmpty() -> "No Personas found"
+                                    activeFilter == "OWNED" -> "No Personas registered yet"
+                                    activeFilter == "MISSING" -> "Every Persona here is registered"
+                                    else -> "No Personas found"
+                                },
+                                color = TextSecondary
+                            )
                             val errorMsg = state.errorMessage
                             if (errorMsg != null) {
                                 Spacer(Modifier.height(8.dp))
-                                Text(errorMsg, color = Color.Red, style = MaterialTheme.typography.bodySmall)
+                                Text(errorMsg, color = AccentRed.readable(), style = MaterialTheme.typography.bodySmall)
                             }
-                            Spacer(Modifier.height(16.dp))
-                            Text(state.debugInfo, color = TextDisabled, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -202,27 +227,27 @@ fun PersonaListScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(vertical = 12.dp)
                     ) {
-                        when (state.sortBy) {
+                        when (if (state.statSort) com.persona.companion.ui.viewmodels.SortOption.LEVEL else state.sortBy) {
                             com.persona.companion.ui.viewmodels.SortOption.ARCANA -> {
                                 // Group by arcana
                                 val grouped = displayedPersonas.groupBy { it.arcana ?: "Unknown" }.entries.sortedBy { it.key }
                                 grouped.forEach { (arcana, personas) ->
                                     item {
-                                        ArcanaHeader(arcana, series.color)
+                                        ArcanaHeading(arcana)
                                     }
                                     itemsIndexed(personas, key = { index, persona -> "${arcana}_${persona.name}_$index" }) { _, persona ->
-                                        val personaId = com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, persona)
+                                        val ownedId = com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, persona.name)
                                         val reqArcana = com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(persona)
                                         val isArcanaUnlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(persona, gameId, maxedLinks, userPrefs)
                                         PersonaRow(
                                             persona     = persona,
                                             accentColor = series.color,
                                             gameId      = gameId,
-                                            isOwned     = ownedPersonas.contains(personaId),
+                                            isOwned     = ownedPersonas.contains(ownedId),
                                             requiredMaxArcana = reqArcana,
                                             isArcanaUnlocked = isArcanaUnlocked,
                                             isArcanaTrackable = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaTrackable(persona, gameId),
-                                            onToggleOwned = { userPrefs.toggleOwnedPersona(personaId) },
+                                            onToggleOwned = { userPrefs.toggleOwnedPersona(ownedId) },
                                             onClick     = {
                                                 navController.navigate(
                                                     Screen.PersonaDetail.createRoute(seriesId, gameId, persona.name)
@@ -237,18 +262,18 @@ fun PersonaListScreen(
                             else -> {
                                 // Flat list for level/name sorting
                                 itemsIndexed(displayedPersonas, key = { index, persona -> "${persona.name}_$index" }) { _, persona ->
-                                    val personaId = com.persona.companion.utils.FilterUtils.getPersonaId(seriesId, gameId, persona)
+                                    val ownedId = com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, persona.name)
                                     val reqArcana = com.persona.companion.utils.ArcanaUnlockUtils.getRequiredMaxArcana(persona)
                                     val isArcanaUnlocked = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaUnlocked(persona, gameId, maxedLinks, userPrefs)
                                     PersonaRow(
                                         persona     = persona,
                                         accentColor = series.color,
                                         gameId      = gameId,
-                                        isOwned     = ownedPersonas.contains(personaId),
+                                        isOwned     = ownedPersonas.contains(ownedId),
                                         requiredMaxArcana = reqArcana,
                                         isArcanaUnlocked = isArcanaUnlocked,
                                         isArcanaTrackable = com.persona.companion.utils.ArcanaUnlockUtils.isArcanaTrackable(persona, gameId),
-                                        onToggleOwned = { userPrefs.toggleOwnedPersona(personaId) },
+                                        onToggleOwned = { userPrefs.toggleOwnedPersona(ownedId) },
                                         onClick     = {
                                             navController.navigate(
                                                 Screen.PersonaDetail.createRoute(seriesId, gameId, persona.name)
@@ -268,6 +293,11 @@ fun PersonaListScreen(
         if (showFilterSheet) {
             PersonaFilterSheet(
                 filters = state.filters,
+                gameId = gameId,
+                skillElements = remember(state.skillElements) { vm.skillElementChoices() },
+                currentSort = state.sortBy,
+                countWith = vm::countWith,
+                onSortBarChange = vm::setSortOption,
                 onFiltersChanged = { filters ->
                     vm.setFilters(filters)
                 },
@@ -285,17 +315,17 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit, accentColo
         modifier      = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        placeholder   = { Text("Search by name or arcana…", color = TextDisabled) },
+        placeholder   = { Text("Search", color = TextDisabled) },
         leadingIcon   = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
         trailingIcon  = {
             if (query.isNotBlank()) {
                 IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                    Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                 }
             }
         },
         singleLine    = true,
-        shape         = RoundedCornerShape(12.dp),
+        shape         = RoundedCornerShape(8.dp),
         colors        = OutlinedTextFieldDefaults.colors(
             focusedBorderColor   = accentColor,
             unfocusedBorderColor = Divider,
@@ -304,29 +334,6 @@ private fun SearchBar(query: String, onQueryChange: (String) -> Unit, accentColo
             cursorColor          = accentColor
         )
     )
-}
-
-@Composable
-private fun ArcanaHeader(arcana: String, accentColor: Color) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp, bottom = 4.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 3.dp, height = 16.dp)
-                .background(accentColor)
-        )
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text  = arcana,
-            style = MaterialTheme.typography.labelLarge,
-            color = accentColor,
-            fontWeight = FontWeight.Bold
-        )
-    }
 }
 
 @Composable
@@ -347,15 +354,16 @@ private fun PersonaRow(
     
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(if (isCompact) 8.dp else 10.dp),
+        shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, HairlineSoft)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
-                .padding(horizontal = if (isCompact) 12.dp else 16.dp, vertical = if (isCompact) 10.dp else 14.dp),
+                .dpadEnter()
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = if (isCompact) 12.dp else 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
         // Persona image thumbnail (only if images are available)
@@ -365,7 +373,7 @@ private fun PersonaRow(
                     .personaImage(context, gameId, persona.name)
                     .crossfade(true)
                     .build(),
-                contentDescription = persona.name,
+                contentDescription = null,
                 modifier = Modifier
                     .size(if (isCompact) 36.dp else 48.dp)
                     .clip(CircleShape)
@@ -373,7 +381,7 @@ private fun PersonaRow(
                 contentScale = ContentScale.Crop
             )
             
-            Spacer(Modifier.width(if (isCompact) 10.dp else 12.dp))
+            Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
         }
         
         // Level badge
@@ -384,23 +392,24 @@ private fun PersonaRow(
             Text(
                 text  = "${persona.level}",
                 style = if (isCompact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-                color = accentColor,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = if (isCompact) 8.dp else 10.dp, vertical = if (isCompact) 4.dp else 6.dp)
+                color = accentColor.readable(),
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.spokenAs("Level ${persona.level}").padding(horizontal = if (isCompact) 8.dp else 12.dp, vertical = if (isCompact) 4.dp else 8.dp)
             )
         }
 
-        Spacer(Modifier.width(if (isCompact) 10.dp else 14.dp))
+        Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
                     text  = persona.name,
                     style = if (isCompact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
-                    color = TextPrimary
+                    color = TextPrimary,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 if (requiredMaxArcana != null) {
                     val badgeColor = when {
@@ -415,9 +424,9 @@ private fun PersonaRow(
                         Text(
                             text = if (isArcanaUnlocked) "Unlocked" else "Max $requiredMaxArcana",
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = badgeColor,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                            fontWeight = FontWeight.SemiBold,
+                            color = badgeColor.readable(),
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                         )
                     }
                 }
@@ -447,14 +456,15 @@ private fun PersonaRow(
                 Spacer(Modifier.width(4.dp))
             }
         }
-        IconButton(
-            onClick = onToggleOwned,
-            modifier = Modifier.size(32.dp)
+        IconToggleButton(
+            checked = isOwned,
+            onCheckedChange = { onToggleOwned() },
+            modifier = Modifier.minimumInteractiveComponentSize().size(32.dp)
         ) {
             Icon(
                 imageVector = if (isOwned) Icons.Default.CheckCircle else Icons.Outlined.CheckCircle,
-                contentDescription = if (isOwned) "Registered in Compendium" else "Mark as Registered",
-                tint = if (isOwned) Color(0xFF4CAF50) else TextDisabled.copy(alpha = 0.5f),
+                contentDescription = "${persona.name} registered in Compendium",
+                tint = if (isOwned) AccentGreen else TextDisabled,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -466,22 +476,25 @@ private fun PersonaRow(
 @Composable
 private fun SortBar(
     currentSort: com.persona.companion.ui.viewmodels.SortOption,
+    statSort: Boolean,
     onSortChange: (com.persona.companion.ui.viewmodels.SortOption) -> Unit,
     accentColor: Color
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp)
+            .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
+        ) {
         com.persona.companion.ui.viewmodels.SortOption.values().forEach { option ->
-            val isSelected = currentSort == option
+            val isSelected = currentSort == option && !statSort
             Surface(
                 modifier = Modifier
                     .weight(1f)
+                    .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable { onSortChange(option) },
+                    .choice(isSelected) { onSortChange(option) },
                 color = if (isSelected) accentColor.copy(alpha = 0.2f) else SurfaceCard,
                 shape = RoundedCornerShape(8.dp)
             ) {
@@ -492,9 +505,9 @@ private fun SortBar(
                         com.persona.companion.ui.viewmodels.SortOption.NAME -> "Name"
                     },
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (isSelected) accentColor else TextSecondary,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 12.dp)
+                    color = if (isSelected) accentColor.readable() else TextSecondary,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 12.dp)
                 )
             }
         }

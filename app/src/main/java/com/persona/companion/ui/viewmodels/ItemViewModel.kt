@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.persona.companion.data.repositories.ItemRepository
+import com.persona.companion.data.repositories.SkillRepository
+import com.persona.companion.models.Skill
 import com.persona.companion.data.PersonaRepository
 import com.persona.companion.models.Item
 import com.persona.companion.models.Persona
@@ -19,6 +21,7 @@ class ItemViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = ItemRepository(application)
     private val personaRepository = PersonaRepository(application)
     private val prefs = AppPreferences(application)
+    private val skillRepository = SkillRepository(application)
 
     private val _items = MutableStateFlow<List<Item>>(emptyList())
     
@@ -43,6 +46,27 @@ class ItemViewModel(application: Application) : AndroidViewModel(application) {
             _isLoading.value = true
             _items.value = repository.getItems(gameId, itemPath, aigisItemPath)
             _isLoading.value = false
+        }
+    }
+
+    // The game's skills by lowercase name, for the Skill Card detail. Loaded once per skill file.
+    private val _skillsByName = MutableStateFlow<Map<String, Skill>>(emptyMap())
+    val skillsByName: StateFlow<Map<String, Skill>> = _skillsByName
+    private var loadedSkillPath: String? = null
+
+    fun loadSkills(skillPath: String?) {
+        if (skillPath == null) {
+            loadedSkillPath = null
+            _skillsByName.value = emptyMap()
+            return
+        }
+        if (skillPath == loadedSkillPath) return
+        loadedSkillPath = skillPath
+        viewModelScope.launch {
+            val skills = skillRepository.getSkills(skillPath)
+            if (loadedSkillPath == skillPath) {
+                _skillsByName.value = skills.associateBy { it.name.lowercase() }
+            }
         }
     }
 

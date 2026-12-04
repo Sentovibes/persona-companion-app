@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
@@ -25,7 +26,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.notSpoken
+import com.persona.companion.ui.components.readAsOne
+import com.persona.companion.ui.components.spokenAs
 import com.persona.companion.ui.viewmodels.CategoryViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
 import com.persona.companion.navigation.Screen
+import com.persona.companion.ui.components.PlaythroughsCard
 import com.persona.companion.ui.theme.*
 
 data class CategoryItem(
@@ -62,6 +69,12 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
 
     val categories = mutableListOf<CategoryItem>()
     categories.addAll(listOf(
+        CategoryItem(
+            label     = "Today",
+            icon      = Icons.Default.Event,
+            available = true,
+            route     = Screen.DayGuide.createRoute(seriesId, gameId)
+        ),
         CategoryItem(
             label     = "Personas",
             icon      = Icons.AutoMirrored.Filled.MenuBook,
@@ -131,7 +144,7 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text(game.title, color = TextPrimary) },
+                title = { Text(game.title, color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
@@ -146,7 +159,7 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (totalCount > 0) {
                 item {
@@ -157,6 +170,8 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
                     )
                 }
             }
+
+            item { PlaythroughsCard(gameId, game.title) }
 
             item {
                 Text(
@@ -199,15 +214,15 @@ private fun CategoryRow(
         modifier = Modifier
             .fillMaxWidth()
             .alpha(alpha),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, HairlineSoft)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(enabled = item.available, onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 18.dp),
+                .clickable(enabled = item.available, role = Role.Button, onClick = onClick)
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
         Icon(
@@ -249,15 +264,15 @@ private fun CategoryRow(
         } else {
             if (badgeText != null) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(6.dp),
                     color = accentColor.copy(alpha = 0.15f),
                     modifier = Modifier.padding(end = 8.dp)
                 ) {
                     Text(
                         text = badgeText,
                         style = MaterialTheme.typography.labelMedium,
-                        color = accentColor,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        color = accentColor.readable(),
+                        modifier = Modifier.spokenAs(badgeText.replace("/", " of ") + " done").padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
             }
@@ -282,7 +297,7 @@ fun CampaignProgressCard(
     val percentage = (progress * 100).toInt()
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         modifier = modifier
             .fillMaxWidth()
@@ -290,6 +305,7 @@ fun CampaignProgressCard(
     ) {
         Column(
             modifier = Modifier
+                .readAsOne()
                 .padding(20.dp)
         ) {
             Row(
@@ -301,7 +317,8 @@ fun CampaignProgressCard(
                     Text(
                         text = "Campaign Progress",
                         style = MaterialTheme.typography.titleMedium,
-                        color = TextPrimary
+                        color = TextPrimary,
+                        modifier = Modifier.asHeading()
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -314,7 +331,7 @@ fun CampaignProgressCard(
                 Text(
                     text = "$percentage%",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = accentColor
+                    color = accentColor.readable()
                 )
             }
 
@@ -325,7 +342,8 @@ fun CampaignProgressCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp)),
+                    .clip(RoundedCornerShape(4.dp))
+                    .notSpoken(),
                 color = accentColor,
                 trackColor = SurfaceRaised
             )

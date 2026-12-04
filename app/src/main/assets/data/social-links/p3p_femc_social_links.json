@@ -378,7 +378,7 @@
         ],
         "Benefit": {
           "Name": "Ultimate Persona",
-          "Description": "Unlocks the fusion of Futsunushi, the ultimate Persona of the Magician Arcana."
+          "Description": "Unlocks the fusion of Surt, the ultimate Persona of the Magician Arcana."
         },
         "Unlocks": [
           "Handmade Guitar Pick"
@@ -519,7 +519,7 @@
         "Points": 10
       }
     ],
-    "UltimatePersona": "Futsunushi"
+    "UltimatePersona": "Surt"
   },
   "Priestess": {
     "Details": {
@@ -4022,7 +4022,7 @@
         "Next Pts": "Auto",
         "Benefit": {
           "Name": "Ultimate Persona",
-          "Description": "Unlocks the fusion of Lakshmi, the ultimate Persona of the Fortune Arcana."
+          "Description": "Unlocks the fusion of Norn, the ultimate Persona of the Fortune Arcana."
         }
       },
       "Rank 8 Lovers": {
@@ -4093,11 +4093,11 @@
         "Next Pts": "Auto",
         "Benefit": {
           "Name": "Ultimate Persona",
-          "Description": "Unlocks the fusion of Lakshmi, the ultimate Persona of the Fortune Arcana."
+          "Description": "Unlocks the fusion of Norn, the ultimate Persona of the Fortune Arcana."
         }
       }
     },
-    "UltimatePersona": "Lakshmi"
+    "UltimatePersona": "Norn"
   },
   "Strength": {
     "Details": {

@@ -143,7 +143,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                             items.add(
                                 SearchResultItem(
                                     title = e.name,
-                                    subtitle = "Lv ${e.level} • $typeLabel • ${e.area}",
+                                    subtitle = "Lv ${e.level}, $typeLabel, ${e.area}",
                                     category = SearchCategory.ENEMY,
                                     seriesId = series.id,
                                     gameId = game.id,
@@ -165,7 +165,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                             items.add(
                                 SearchResultItem(
                                     title = s.name,
-                                    subtitle = "${s.element} • ${s.effect}",
+                                    subtitle = "${s.element}, ${s.effect}",
                                     category = SearchCategory.SKILL,
                                     seriesId = series.id,
                                     gameId = game.id,
@@ -187,7 +187,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                             items.add(
                                 SearchResultItem(
                                     title = itm.name,
-                                    subtitle = "${itm.category ?: "Item"} • ${itm.effect ?: itm.description ?: ""}",
+                                    subtitle = "${itm.category ?: "Item"}, ${itm.effect ?: itm.description ?: ""}",
                                     category = SearchCategory.ITEM,
                                     seriesId = series.id,
                                     gameId = game.id,
@@ -211,7 +211,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                         items.add(
                             SearchResultItem(
                                 title = title,
-                                subtitle = "Social Link / Confidant • ${sl.ranks.size} ranks",
+                                subtitle = "Social Link / Confidant, ${sl.ranks.size} ranks",
                                 category = SearchCategory.SOCIAL_LINK,
                                 seriesId = series.id,
                                 gameId = game.id,
@@ -232,7 +232,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                             items.add(
                                 SearchResultItem(
                                     title = rq.name,
-                                    subtitle = "Request • Reward: ${rq.reward}",
+                                    subtitle = "Request, reward: ${rq.reward}",
                                     category = SearchCategory.QUEST,
                                     seriesId = series.id,
                                     gameId = game.id,

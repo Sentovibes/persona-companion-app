@@ -770,7 +770,7 @@
   "50": {
     "name": "Hama",
     "element": "Bless",
-    "cost": 8,
+    "cost": 6,
     "costType": "SP",
     "target": "1 foe",
     "rank": 2,
@@ -785,7 +785,7 @@
     ],
     "b": [
       2,
-      1008,
+      1006,
       0,
       1,
       1,
@@ -802,7 +802,7 @@
   "51": {
     "name": "Hamaon",
     "element": "Bless",
-    "cost": 15,
+    "cost": 12,
     "costType": "SP",
     "target": "1 foe",
     "rank": 5,
@@ -817,7 +817,7 @@
     ],
     "b": [
       5,
-      1015,
+      1012,
       0,
       1,
       1,
@@ -834,7 +834,7 @@
   "52": {
     "name": "Mahama",
     "element": "Bless",
-    "cost": 18,
+    "cost": 14,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -849,7 +849,7 @@
     ],
     "b": [
       3,
-      1018,
+      1014,
       0,
       1,
       1,
@@ -866,7 +866,7 @@
   "53": {
     "name": "Mahamaon",
     "element": "Bless",
-    "cost": 34,
+    "cost": 26,
     "costType": "SP",
     "target": "All foes",
     "rank": 6,
@@ -881,7 +881,7 @@
     ],
     "b": [
       6,
-      1034,
+      1026,
       0,
       1,
       1,
@@ -1090,7 +1090,7 @@
   "60": {
     "name": "Mudo",
     "element": "Curse",
-    "cost": 8,
+    "cost": 6,
     "costType": "SP",
     "target": "1 foe",
     "rank": 2,
@@ -1105,7 +1105,7 @@
     ],
     "b": [
       2,
-      1008,
+      1006,
       0,
       1,
       1,
@@ -1122,7 +1122,7 @@
   "61": {
     "name": "Mudoon",
     "element": "Curse",
-    "cost": 15,
+    "cost": 12,
     "costType": "SP",
     "target": "1 foe",
     "rank": 5,
@@ -1137,7 +1137,7 @@
     ],
     "b": [
       5,
-      1015,
+      1012,
       0,
       1,
       1,
@@ -1186,7 +1186,7 @@
   "63": {
     "name": "Mamudoon",
     "element": "Curse",
-    "cost": 34,
+    "cost": 26,
     "costType": "SP",
     "target": "All foes",
     "rank": 6,
@@ -1201,7 +1201,7 @@
     ],
     "b": [
       6,
-      1034,
+      1026,
       0,
       1,
       1,
@@ -1698,7 +1698,7 @@
   "80": {
     "name": "Dazzler",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -1713,7 +1713,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -1730,7 +1730,7 @@
   "81": {
     "name": "Nocturnal Flash",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -1745,7 +1745,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -1762,7 +1762,7 @@
   "82": {
     "name": "Pulinpa",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -1777,7 +1777,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -1794,7 +1794,7 @@
   "83": {
     "name": "Tentarafoo",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -1809,7 +1809,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -1826,7 +1826,7 @@
   "84": {
     "name": "Evil Touch",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -1841,7 +1841,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -1858,7 +1858,7 @@
   "85": {
     "name": "Evil Smile",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -1873,7 +1873,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -1888,7 +1888,7 @@
     ]
   },
   "86": {
-    "name": "Makajam",
+    "name": "Makajama",
     "element": "Ailment",
     "cost": 5,
     "costType": "SP",
@@ -1899,7 +1899,7 @@
     "effect": "Inflict Forget (high odds) to 1 foe.",
     "description": "Inflict Forget (high odds) to 1 foe.",
     "a": [
-      "Makajam",
+      "Makajama",
       "ail",
       "1 foe"
     ],
@@ -1922,7 +1922,7 @@
   "87": {
     "name": "Makajamaon",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -1937,7 +1937,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -1986,7 +1986,7 @@
   "90": {
     "name": "Dormina",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -2001,7 +2001,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -2018,7 +2018,7 @@
   "91": {
     "name": "Lullaby",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -2033,7 +2033,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -2050,7 +2050,7 @@
   "92": {
     "name": "Taunt",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -2065,7 +2065,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -2082,7 +2082,7 @@
   "93": {
     "name": "Wage War",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -2097,7 +2097,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -2114,7 +2114,7 @@
   "94": {
     "name": "Ominous Words",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -2129,7 +2129,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -2146,7 +2146,7 @@
   "95": {
     "name": "Abysmal Surge",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -2161,7 +2161,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -2178,7 +2178,7 @@
   "96": {
     "name": "Marin Karin",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -2193,7 +2193,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -2210,7 +2210,7 @@
   "97": {
     "name": "Brain Jack",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -2225,7 +2225,7 @@
     ],
     "b": [
       3,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -2786,7 +2786,7 @@
   "160": {
     "name": "Divine Judgement",
     "element": "Bless",
-    "cost": 48,
+    "cost": 38,
     "costType": "SP",
     "target": "1 foe",
     "rank": 7,
@@ -2801,7 +2801,7 @@
     ],
     "b": [
       7,
-      1048,
+      1038,
       0,
       1,
       1,
@@ -2818,7 +2818,7 @@
   "161": {
     "name": "Samsara",
     "element": "Bless",
-    "cost": 44,
+    "cost": 40,
     "costType": "SP",
     "target": "All foes",
     "rank": 99,
@@ -2833,7 +2833,7 @@
     ],
     "b": [
       99,
-      1044,
+      1040,
       0,
       1,
       1,
@@ -2850,7 +2850,7 @@
   "170": {
     "name": "Demonic Decree",
     "element": "Curse",
-    "cost": 48,
+    "cost": 38,
     "costType": "SP",
     "target": "1 foe",
     "rank": 7,
@@ -2865,7 +2865,7 @@
     ],
     "b": [
       7,
-      1048,
+      1038,
       0,
       1,
       1,
@@ -2882,7 +2882,7 @@
   "171": {
     "name": "Die For Me!",
     "element": "Curse",
-    "cost": 44,
+    "cost": 40,
     "costType": "SP",
     "target": "All foes",
     "rank": 99,
@@ -2897,7 +2897,7 @@
     ],
     "b": [
       99,
-      1044,
+      1040,
       0,
       1,
       1,
@@ -3334,7 +3334,7 @@
     "costType": "HP",
     "target": "1 foe",
     "rank": 5,
-    "power": 120,
+    "power": 130,
     "accuracy": 90,
     "effect": "Deal heavy Phys damage to 1 foe.",
     "description": "Deal heavy Phys damage to 1 foe.",
@@ -3346,7 +3346,7 @@
     "b": [
       5,
       13,
-      120,
+      130,
       1,
       1,
       90,
@@ -4102,7 +4102,7 @@
     "costType": "HP",
     "target": "All foes",
     "rank": 5,
-    "power": 30,
+    "power": 20,
     "accuracy": 70,
     "effect": "Deal miniscule Phys damage to all foes 2-4 times.",
     "description": "Deal miniscule Phys damage to all foes 2-4 times.",
@@ -4114,7 +4114,7 @@
     "b": [
       5,
       17,
-      30,
+      20,
       3,
       4,
       70,
@@ -4134,7 +4134,7 @@
     "costType": "HP",
     "target": "All foes",
     "rank": 7,
-    "power": 95,
+    "power": 100,
     "accuracy": 80,
     "effect": "Deal medium Phys damage to all foes 1 to 2 times.",
     "description": "Deal medium Phys damage to all foes 1 to 2 times.",
@@ -4146,7 +4146,7 @@
     "b": [
       7,
       22,
-      95,
+      100,
       1,
       2,
       80,
@@ -6082,7 +6082,7 @@
   "370": {
     "name": "Tetrakarn",
     "element": "Support",
-    "cost": 36,
+    "cost": 24,
     "costType": "SP",
     "target": "1 ally",
     "rank": 7,
@@ -6097,7 +6097,7 @@
     ],
     "b": [
       7,
-      1036,
+      1024,
       0,
       1,
       1,
@@ -6114,7 +6114,7 @@
   "371": {
     "name": "Makarakarn",
     "element": "Support",
-    "cost": 36,
+    "cost": 24,
     "costType": "SP",
     "target": "1 ally",
     "rank": 7,
@@ -6129,7 +6129,7 @@
     ],
     "b": [
       7,
-      1036,
+      1024,
       0,
       1,
       1,
@@ -6178,7 +6178,7 @@
   "375": {
     "name": "Tetra Break",
     "element": "Support",
-    "cost": 18,
+    "cost": 9,
     "costType": "SP",
     "target": "All foes",
     "rank": 7,
@@ -6193,7 +6193,7 @@
     ],
     "b": [
       7,
-      1018,
+      1009,
       0,
       1,
       1,
@@ -6210,7 +6210,7 @@
   "376": {
     "name": "Makara Break",
     "element": "Support",
-    "cost": 18,
+    "cost": 9,
     "costType": "SP",
     "target": "All foes",
     "rank": 7,
@@ -6225,7 +6225,7 @@
     ],
     "b": [
       7,
-      1018,
+      1009,
       0,
       1,
       1,
@@ -6370,7 +6370,7 @@
   "385": {
     "name": "Fire Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6385,7 +6385,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -6402,7 +6402,7 @@
   "386": {
     "name": "Ice Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6417,7 +6417,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -6434,7 +6434,7 @@
   "387": {
     "name": "Wind Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6449,7 +6449,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -6466,7 +6466,7 @@
   "388": {
     "name": "Elec Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6481,7 +6481,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -6562,7 +6562,7 @@
   "395": {
     "name": "Nuke Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6577,7 +6577,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -6594,7 +6594,7 @@
   "396": {
     "name": "Psy Break",
     "element": "Support",
-    "cost": 15,
+    "cost": 6,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -6609,7 +6609,7 @@
     ],
     "b": [
       3,
-      1015,
+      1006,
       0,
       1,
       1,
@@ -13506,7 +13506,7 @@
   "3001": {
     "name": "Taunting Aura",
     "element": "Passive",
-    "cost": 0,
+    "cost": 4,
     "costType": "",
     "target": "Self",
     "rank": 1,
@@ -13521,7 +13521,7 @@
     ],
     "b": [
       1,
-      0,
+      1004,
       0,
       0,
       0,
@@ -13538,7 +13538,7 @@
   "3002": {
     "name": "Concealment",
     "element": "Passive",
-    "cost": 0,
+    "cost": 4,
     "costType": "",
     "target": "Self",
     "rank": 1,
@@ -13553,7 +13553,7 @@
     ],
     "b": [
       1,
-      0,
+      1004,
       0,
       0,
       0,
@@ -13631,294 +13631,6 @@
       "Raging Wristband"
     ]
   },
-  "3005": {
-    "name": "Champion's Cup",
-    "element": "Support",
-    "cost": 10,
-    "costType": "SP",
-    "target": "1 ally",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Diarama and Tarukaja on 1 ally.",
-    "description": "Cast Diarama and Tarukaja on 1 ally.",
-    "a": [
-      "Champion's Cup",
-      "sup",
-      "1 ally"
-    ],
-    "b": [
-      1,
-      1010,
-      0,
-      0,
-      0,
-      0,
-      0,
-      10
-    ],
-    "c": [
-      "Cast Diarama and Tarukaja on 1 ally.",
-      "-",
-      "Ring of Lust"
-    ]
-  },
-  "3006": {
-    "name": "Tyrant's Will",
-    "element": "Support",
-    "cost": 12,
-    "costType": "SP",
-    "target": "All allies",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Nullify next affinity weakness attack for all allies.",
-    "description": "Nullify next affinity weakness attack for all allies.",
-    "a": [
-      "Tyrant's Will",
-      "sup",
-      "All allies"
-    ],
-    "b": [
-      1,
-      1012,
-      0,
-      0,
-      0,
-      0,
-      0,
-      12
-    ],
-    "c": [
-      "Nullify next affinity weakness attack for all allies.",
-      "-",
-      "Ring of Vanity"
-    ]
-  },
-  "3007": {
-    "name": "President's Path",
-    "element": "Support",
-    "cost": 18,
-    "costType": "SP",
-    "target": "All allies",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Marakukaja and auto-Tetrakarn on the user.",
-    "description": "Cast Marakukaja and auto-Tetrakarn on the user.",
-    "a": [
-      "President's Path",
-      "sup",
-      "All allies"
-    ],
-    "b": [
-      1,
-      1018,
-      0,
-      0,
-      0,
-      0,
-      0,
-      18
-    ],
-    "c": [
-      "Cast Marakukaja and auto-Tetrakarn on the user.",
-      "-",
-      "Ring of Gluttony"
-    ]
-  },
-  "3008": {
-    "name": "Gluttony's Snare",
-    "element": "Support",
-    "cost": 14,
-    "costType": "SP",
-    "target": "1 ally",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Tetrakarn and Makarakarn on 1 ally.",
-    "description": "Cast Tetrakarn and Makarakarn on 1 ally.",
-    "a": [
-      "Gluttony's Snare",
-      "sup",
-      "1 ally"
-    ],
-    "b": [
-      1,
-      1014,
-      0,
-      0,
-      0,
-      0,
-      0,
-      14
-    ],
-    "c": [
-      "Cast Tetrakarn and Makarakarn on 1 ally.",
-      "-",
-      "Ring of Gluttony"
-    ]
-  },
-  "3009": {
-    "name": "Greed's Pride",
-    "element": "Support",
-    "cost": 15,
-    "costType": "SP",
-    "target": "1 ally",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Concentrate and Sukukaja on 1 ally.",
-    "description": "Cast Concentrate and Sukukaja on 1 ally.",
-    "a": [
-      "Greed's Pride",
-      "sup",
-      "1 ally"
-    ],
-    "b": [
-      1,
-      1015,
-      0,
-      0,
-      0,
-      0,
-      0,
-      15
-    ],
-    "c": [
-      "Cast Concentrate and Sukukaja on 1 ally.",
-      "-",
-      "Ring of Greed"
-    ]
-  },
-  "3010": {
-    "name": "Envy's Flare",
-    "element": "Support",
-    "cost": 15,
-    "costType": "SP",
-    "target": "1 ally",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Charge and auto-Concentrate on 1 ally.",
-    "description": "Cast Charge and auto-Concentrate on 1 ally.",
-    "a": [
-      "Envy's Flare",
-      "sup",
-      "1 ally"
-    ],
-    "b": [
-      1,
-      1015,
-      0,
-      0,
-      0,
-      0,
-      0,
-      15
-    ],
-    "c": [
-      "Cast Charge and auto-Concentrate on 1 ally.",
-      "-",
-      "Ring of Envy"
-    ]
-  },
-  "3011": {
-    "name": "Gambler's Pride",
-    "element": "Support",
-    "cost": 15,
-    "costType": "SP",
-    "target": "1 ally",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Charge and Tarukaja on 1 ally.",
-    "description": "Cast Charge and Tarukaja on 1 ally.",
-    "a": [
-      "Gambler's Pride",
-      "sup",
-      "1 ally"
-    ],
-    "b": [
-      1,
-      1015,
-      0,
-      0,
-      0,
-      0,
-      0,
-      15
-    ],
-    "c": [
-      "Cast Charge and Tarukaja on 1 ally.",
-      "-",
-      "Ring of Pride"
-    ]
-  },
-  "3012": {
-    "name": "Proud Presence",
-    "element": "Support",
-    "cost": 16,
-    "costType": "SP",
-    "target": "All allies",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Mediarama and Masukukaja for all allies.",
-    "description": "Cast Mediarama and Masukukaja for all allies.",
-    "a": [
-      "Proud Presence",
-      "sup",
-      "All allies"
-    ],
-    "b": [
-      1,
-      1016,
-      0,
-      0,
-      0,
-      0,
-      0,
-      16
-    ],
-    "c": [
-      "Cast Mediarama and Masukukaja for all allies.",
-      "-",
-      "Ring of Sorrow"
-    ]
-  },
-  "3013": {
-    "name": "Bleeding Fury",
-    "element": "Support",
-    "cost": 20,
-    "costType": "SP",
-    "target": "All allies",
-    "rank": 1,
-    "power": 0,
-    "accuracy": 0,
-    "effect": "Cast Marakukaja and Matarukaja for all allies.",
-    "description": "Cast Marakukaja and Matarukaja for all allies.",
-    "a": [
-      "Bleeding Fury",
-      "sup",
-      "All allies"
-    ],
-    "b": [
-      1,
-      1020,
-      0,
-      0,
-      0,
-      0,
-      0,
-      20
-    ],
-    "c": [
-      "Cast Marakukaja and Matarukaja for all allies.",
-      "-",
-      "Ring of Wrath"
-    ]
-  },
   "3014": {
     "name": "Checkmate",
     "element": "Support",
@@ -13949,6 +13661,262 @@
       "Cast Debilitate on all foes.",
       "-",
       "Ring of Jealousy"
+    ]
+  },
+  "1249": {
+    "name": "Champion's Cup",
+    "element": "Support",
+    "cost": 10,
+    "costType": "SP",
+    "target": "1 ally",
+    "rank": 4,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Restore medium HP and increase Attack power for 3 turns.",
+    "description": "Restore medium HP and increase Attack power for 3 turns.",
+    "a": [
+      "Champion's Cup",
+      "sup",
+      "1 ally"
+    ],
+    "b": [
+      4,
+      1010,
+      0,
+      1,
+      1,
+      100,
+      0,
+      10
+    ],
+    "c": [
+      "Restore medium HP and increase Attack power for 3 turns.",
+      "-",
+      "Ring of Lust accessory"
+    ]
+  },
+  "1250": {
+    "name": "Bleeding Dry Brush",
+    "element": "Support",
+    "cost": 22,
+    "costType": "SP",
+    "target": "1 ally",
+    "rank": 6,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Form a barrier that absorbs 1 non-Almighty attack.",
+    "description": "Form a barrier that absorbs 1 non-Almighty attack.",
+    "a": [
+      "Bleeding Dry Brush",
+      "sup",
+      "1 ally"
+    ],
+    "b": [
+      6,
+      1022,
+      0,
+      1,
+      1,
+      100,
+      0,
+      22
+    ],
+    "c": [
+      "Form a barrier that absorbs 1 non-Almighty attack.",
+      "-",
+      "Ring of Vanity accessory"
+    ]
+  },
+  "1251": {
+    "name": "Vault Guardian",
+    "element": "Support",
+    "cost": 24,
+    "costType": "SP",
+    "target": "All allies",
+    "rank": 6,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Increase Defense for all allies for 3 turns.",
+    "description": "Increase Defense for all allies for 3 turns.",
+    "a": [
+      "Vault Guardian",
+      "sup",
+      "All allies"
+    ],
+    "b": [
+      6,
+      1024,
+      0,
+      1,
+      1,
+      100,
+      0,
+      24
+    ],
+    "c": [
+      "Increase Defense for all allies for 3 turns.",
+      "-",
+      "Ring of Gluttony accessory"
+    ]
+  },
+  "1252": {
+    "name": "Wings of Wisdom",
+    "element": "Recovery",
+    "cost": 18,
+    "costType": "SP",
+    "target": "All allies",
+    "rank": 6,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Cure all non-special ailments for all allies.",
+    "description": "Cure all non-special ailments for all allies.",
+    "a": [
+      "Wings of Wisdom",
+      "rec",
+      "All allies"
+    ],
+    "b": [
+      6,
+      1018,
+      0,
+      1,
+      1,
+      100,
+      0,
+      18
+    ],
+    "c": [
+      "Cure all non-special ailments for all allies.",
+      "-",
+      "Ring of Wrath accessory"
+    ]
+  },
+  "1253": {
+    "name": "President's Insight",
+    "element": "Support",
+    "cost": 15,
+    "costType": "SP",
+    "target": "1 ally",
+    "rank": 7,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Next magical attack deals 2.5x damage for 1 ally.",
+    "description": "Next magical attack deals 2.5x damage for 1 ally.",
+    "a": [
+      "President's Insight",
+      "sup",
+      "1 ally"
+    ],
+    "b": [
+      7,
+      1015,
+      0,
+      1,
+      1,
+      100,
+      0,
+      15
+    ],
+    "c": [
+      "Next magical attack deals 2.5x damage for 1 ally.",
+      "-",
+      "Ring of Greed accessory"
+    ]
+  },
+  "1254": {
+    "name": "Gambler's Foresight",
+    "element": "Support",
+    "cost": 20,
+    "costType": "SP",
+    "target": "All allies",
+    "rank": 7,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Increase Hit/Evasion rate for all allies for 3 turns.",
+    "description": "Increase Hit/Evasion rate for all allies for 3 turns.",
+    "a": [
+      "Gambler's Foresight",
+      "sup",
+      "All allies"
+    ],
+    "b": [
+      7,
+      1020,
+      0,
+      1,
+      1,
+      100,
+      0,
+      20
+    ],
+    "c": [
+      "Increase Hit/Evasion rate for all allies for 3 turns.",
+      "-",
+      "Ring of Envy accessory"
+    ]
+  },
+  "1255": {
+    "name": "Tyrant's Will",
+    "element": "Support",
+    "cost": 15,
+    "costType": "SP",
+    "target": "1 ally",
+    "rank": 8,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "Next physical or gun attack deals 2.5x damage for 1 ally.",
+    "description": "Next physical or gun attack deals 2.5x damage for 1 ally.",
+    "a": [
+      "Tyrant's Will",
+      "sup",
+      "1 ally"
+    ],
+    "b": [
+      8,
+      1015,
+      0,
+      1,
+      1,
+      100,
+      0,
+      15
+    ],
+    "c": [
+      "Next physical or gun attack deals 2.5x damage for 1 ally.",
+      "-",
+      "Ring of Pride accessory"
+    ]
+  },
+  "1256": {
+    "name": "Guiding Tendril",
+    "element": "Support",
+    "cost": 18,
+    "costType": "SP",
+    "target": "All foes",
+    "rank": 8,
+    "power": 0,
+    "accuracy": 100,
+    "effect": "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
+    "description": "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
+    "a": [
+      "Guiding Tendril",
+      "sup",
+      "All foes"
+    ],
+    "b": [
+      8,
+      1018,
+      0,
+      1,
+      1,
+      100,
+      0,
+      18
+    ],
+    "c": [
+      "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
+      "-",
+      "Ring of Sorrow accessory"
     ]
   }
 }

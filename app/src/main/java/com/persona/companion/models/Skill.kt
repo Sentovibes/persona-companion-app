@@ -7,5 +7,7 @@ data class Skill(
     val costType: String = "",
     val effect: String,
     val target: String = "",
-    val rank: Int = 0
+    val rank: Int = 0,
+    val power: Int = 0,
+    val accuracy: Int = 0
 )

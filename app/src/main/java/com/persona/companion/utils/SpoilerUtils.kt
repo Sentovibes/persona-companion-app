@@ -1,5 +1,7 @@
 package com.persona.companion.utils
 
+import com.persona.companion.models.SpoilerDates
+
 /**
  * Utility to identify sensitive late-game storyline spoilers
  * for No-Spoilers Mode (Bosses, Personas, Social Links, and Quests).
@@ -60,4 +62,59 @@ object SpoilerUtils {
         }
         return false
     }
+
+    /**
+     * [matched] means the name lists above call it a spoiler. A date decides only when both dates
+     * are known. Mirrors isSpoilerNow in docs/spoilers.js.
+     */
+    fun isSpoilerNow(enabled: Boolean, matched: Boolean, spoilerDate: String?, currentDate: String?): Boolean {
+        if (!enabled) return false
+        val today = DayPlanner.ordinal(currentDate.orEmpty())
+        val at = DayPlanner.ordinal(spoilerDate.orEmpty())
+        if (today == null || at == null) return matched
+        return at > today
+    }
+
+    private val POSSESSIVE = Regex("""['\u2019]s\b""")
+    private val NOT_WORD = Regex("""[^\p{L}\p{N}]+""")
+    private val NAME_BREAK = Regex("""[&,/]""")
+
+    private fun words(text: String): List<String> =
+        text.lowercase().replace(POSSESSIVE, "").split(NOT_WORD).filter { it.isNotEmpty() }
+
+    /** Boss guides use longer titles than the enemy list, so match on words and keep the latest date. */
+    fun guideSpoilerDate(title: String, bosses: Map<String, String>): String? {
+        val all = words(title).toSet()
+        val parts = title.substringBefore('(').split(NAME_BREAK).map { words(it) }.filter { it.isNotEmpty() }
+        return bosses.entries
+            .filter { (name, _) ->
+                val own = words(name)
+                all.containsAll(own) || parts.any { own.containsAll(it) }
+            }
+            .maxByOrNull { DayPlanner.ordinal(it.value) ?: 0 }
+            ?.value
+    }
+}
+
+/** What No Spoilers Mode hides right now, given each game's saved in-game date. */
+class SpoilerGuard(
+    val enabled: Boolean,
+    private val dates: Map<String, SpoilerDates>,
+    private val currentDays: Map<String, String>
+) {
+    fun hidesBoss(gameId: String, name: String): Boolean =
+        SpoilerUtils.isSpoilerNow(enabled, SpoilerUtils.isSpoilerBoss(name), dates[gameId]?.bosses?.get(name), currentDays[gameId])
+
+    fun hidesBossGuide(gameId: String, title: String): Boolean =
+        SpoilerUtils.isSpoilerNow(
+            enabled,
+            SpoilerUtils.isSpoilerBoss(title),
+            SpoilerUtils.guideSpoilerDate(title, dates[gameId]?.bosses.orEmpty()),
+            currentDays[gameId]
+        )
+
+    /** Only links the name lists match are ever hidden. */
+    fun hidesLink(gameId: String, arcana: String, characterName: String? = null): Boolean =
+        SpoilerUtils.isSpoilerSocialLink(arcana, characterName) &&
+            SpoilerUtils.isSpoilerNow(enabled, true, dates[gameId]?.links?.get(arcana), currentDays[gameId])
 }

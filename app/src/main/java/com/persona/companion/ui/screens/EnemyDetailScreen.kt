@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.style.TextAlign
 import com.persona.companion.data.SeriesData
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadStop
+import com.persona.companion.ui.components.readAsOne
 import com.persona.companion.utils.JsonLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -65,19 +69,32 @@ fun EnemyDetailScreen(
 ) {
     val context = LocalContext.current
     var enemy by remember { mutableStateOf<Enemy?>(null) }
+    var notFound by remember { mutableStateOf(false) }
 
     LaunchedEffect(seriesId, gameId, enemyName, enemyArea) {
         enemy = withContext(Dispatchers.IO) {
             val game = SeriesData.findGame(seriesId, gameId)
-            val enemies = if (game?.enemyPath != null)
-                JsonLoader.loadEnemies(context, game.enemyPath)
-            else emptyList()
+            val enemies = listOfNotNull(game?.enemyPath, game?.aigisEnemyPath)
+                .flatMap { JsonLoader.loadEnemies(context, it) }
             enemies.find { it.name == enemyName && it.area == enemyArea } ?: enemies.find { it.name == enemyName }
         }
+        notFound = enemy == null
     }
 
     if (enemy != null) {
         EnemyDetailScreen(enemy = enemy!!, gameId = gameId, onBack = onBack)
+    } else if (notFound) {
+        Column(
+            modifier = androidx.compose.ui.Modifier.fillMaxSize().padding(24.dp),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text("No data for $enemyName", color = TextPrimary, style = MaterialTheme.typography.titleMedium)
+            Spacer(androidx.compose.ui.Modifier.height(16.dp))
+            OutlinedButton(onClick = onBack, shape = RoundedCornerShape(8.dp)) {
+                Text("Go back", color = TextPrimary)
+            }
+        }
     } else {
         // Loading state
         Box(modifier = androidx.compose.ui.Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
@@ -157,7 +174,8 @@ fun EnemyDetailScreen(
                     Text(
                         enemy.name, 
                         color = TextPrimary,
-                        style = MaterialTheme.typography.titleLarge
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.asHeading()
                     ) 
                 },
                 navigationIcon = {
@@ -183,7 +201,7 @@ fun EnemyDetailScreen(
                             tint = TextSecondary
                         )
                     }
-                    IconButton(onClick = {
+                    IconToggleButton(checked = isFavorite, onCheckedChange = {
                         if (isFavorite) {
                             userPrefs.removeFavoriteEnemy(enemyId)
                         } else {
@@ -193,8 +211,8 @@ fun EnemyDetailScreen(
                     }) {
                         Icon(
                             imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                            tint = if (isFavorite) Color(0xFFE91E63) else TextSecondary
+                            contentDescription = "Favorite",
+                            tint = if (isFavorite) AccentRed else TextSecondary
                         )
                     }
                 },
@@ -243,7 +261,7 @@ private fun EnemyStatsContent(
     
     // Basic Info with profile image on phone
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().dpadStop(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard)
     ) {
         Row(
@@ -345,7 +363,7 @@ private fun EnemyStatsContent(
         SectionCard(title = "Skills", textScale = textScale) {
             enemy.skills.forEach { skill ->
                 Text(
-                    text = "• $skill",
+                    text = skill,
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary,
                     modifier = Modifier.padding(vertical = 2.dp)
@@ -366,9 +384,9 @@ private fun EnemyStatsContent(
                 Text(
                     text = "Affinities & Resistances",
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextSecondary,
-                    modifier = Modifier.padding(bottom = 6.dp)
+                    modifier = Modifier.asHeading().padding(bottom = 8.dp)
                 )
                 val phaseGrouped = remember(phase.resists, gameId) {
                     ResistanceUtils.formatResistancesGrouped(phase.resists, gameId)
@@ -384,13 +402,13 @@ private fun EnemyStatsContent(
                     Text(
                         text = "Skills",
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextSecondary,
-                        modifier = Modifier.padding(bottom = 4.dp)
+                        modifier = Modifier.asHeading().padding(bottom = 4.dp)
                     )
                     phase.skills.forEach { skill ->
                         Text(
-                            text = "• $skill",
+                            text = skill,
                             style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = MaterialTheme.typography.bodySmall.fontSize,                            ),
                             color = TextPrimary,
@@ -405,9 +423,9 @@ private fun EnemyStatsContent(
                     Text(
                         text = "Parts",
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextSecondary,
-                        modifier = Modifier.padding(bottom = 4.dp)
+                        modifier = Modifier.asHeading().padding(bottom = 4.dp)
                     )
                     phase.parts.forEach { part ->
                         Column(
@@ -421,7 +439,7 @@ private fun EnemyStatsContent(
                             Text(
                                 text = part.name,
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = TextPrimary
                             )
                             Text(
@@ -450,9 +468,9 @@ private fun EnemyStatsContent(
                 Text(
                     text = "Affinities & Resistances",
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextSecondary,
-                    modifier = Modifier.padding(bottom = 6.dp)
+                    modifier = Modifier.asHeading().padding(bottom = 8.dp)
                 )
                 val partGrouped = remember(part.resists, gameId) {
                     ResistanceUtils.formatResistancesGrouped(part.resists, gameId)
@@ -468,13 +486,13 @@ private fun EnemyStatsContent(
                     Text(
                         text = "Skills",
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextSecondary,
-                        modifier = Modifier.padding(bottom = 4.dp)
+                        modifier = Modifier.asHeading().padding(bottom = 4.dp)
                     )
                     part.skills.forEach { skill ->
                         Text(
-                            text = "• $skill",
+                            text = skill,
                             style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = MaterialTheme.typography.bodySmall.fontSize,                            ),
                             color = TextPrimary,
@@ -527,7 +545,7 @@ private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: 
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceCard),
                 contentAlignment = Alignment.Center
             ) {
@@ -549,7 +567,7 @@ private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: 
                 if (bitmap != null) {
                     Image(
                         bitmap = bitmap!!.asImageBitmap(),
-                        contentDescription = enemy.name,
+                        contentDescription = "Image of ${enemy.name}",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -558,7 +576,7 @@ private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: 
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(SurfaceCard),
                         contentAlignment = Alignment.Center
                     ) {
@@ -568,7 +586,7 @@ private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: 
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Person,
-                                contentDescription = "No image",
+                                contentDescription = null,
                                 tint = TextSecondary.copy(alpha = 0.3f),
                                 modifier = Modifier.size(120.dp)
                             )
@@ -595,6 +613,7 @@ fun SectionCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .dpadStop()
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
             .padding(16.dp)
@@ -602,9 +621,9 @@ fun SectionCard(
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = TextPrimary,
-            modifier = Modifier.padding(bottom = 12.dp)
+            modifier = Modifier.asHeading().padding(bottom = 12.dp)
         )
         content()
     }
@@ -615,6 +634,7 @@ fun StatRow(label: String, value: Int, textScale: Float = 1.0f) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .readAsOne()
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -626,7 +646,7 @@ fun StatRow(label: String, value: Int, textScale: Float = 1.0f) {
         Text(
             text = value.toString(),
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = TextPrimary
         )
     }
@@ -637,6 +657,7 @@ fun InfoRow(label: String, value: String, textScale: Float = 1.0f) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .readAsOne()
             .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -648,7 +669,9 @@ fun InfoRow(label: String, value: String, textScale: Float = 1.0f) {
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
-            color = TextPrimary
+            color = TextPrimary,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f).padding(start = 16.dp)
         )
     }
 }

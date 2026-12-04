@@ -50,8 +50,7 @@ object SeriesData {
                     itemPath = "data/items/p3r_items.json",
                     socialLinkPath = "data/social-links/p3r_social_links.json",
                     requestPath = "data/requests/p3r_requests.json",
-                    aigisRequestPath = "data/requests/aigis_requests.json",
-                    aigisItemPath = "data/items/p3fes_items.json"
+                    aigisRequestPath = "data/requests/aigis_requests.json"
                 )
             )
         ),
@@ -116,5 +115,7 @@ object SeriesData {
     fun findSeries(seriesId: String): PersonaSeries? = allSeries.find { it.id == seriesId }
 
     fun findGame(seriesId: String, gameId: String): Game? =
-        findSeries(seriesId)?.games?.find { it.id == gameId }
+        findSeries(seriesId)?.games?.find { it.id == gameId }?.let { game ->
+            if (gameId == "p3r" && EpisodeMode.isAigis) game.copy(dataPath = EpisodeMode.AIGIS_PERSONAS) else game
+        }
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -29,6 +30,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -36,6 +40,11 @@ import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.models.DayGuideDay
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.notSpoken
 import com.persona.companion.ui.theme.*
 import com.persona.companion.data.ClassroomAnswerLoader
 import com.persona.companion.models.DayGuideMonth
@@ -44,12 +53,14 @@ import com.persona.companion.ui.components.MonthCalendar
 import com.persona.companion.ui.components.TodayCard
 import com.persona.companion.ui.viewmodels.RequestViewModel
 import com.persona.companion.data.SocialLinkLoader
+import com.persona.companion.models.LinkRules
 import com.persona.companion.models.SocialLink
 import com.persona.companion.utils.DayPlanner
 import com.persona.companion.utils.JsonLoader
 import com.persona.companion.utils.LinkAvailability
+import com.persona.companion.utils.LinkForecast
 import com.persona.companion.utils.PlannedDay
-import com.persona.companion.utils.SpoilerUtils
+import com.persona.companion.utils.TodaySummaryBuilder
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,7 +84,8 @@ private val UNMARKED_CATEGORIES = setOf("free", "tip")
 private data class GuideContent(
     val months: List<DayGuideMonth>,
     val timeline: List<PlannedDay>,
-    val links: List<SocialLink>
+    val links: List<SocialLink>,
+    val linkRules: LinkRules?
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,7 +110,12 @@ fun DayByDayGuideScreen(
             val questions = ClassroomAnswerLoader.loadClassroomAnswers(context, gameId)?.questions.orEmpty()
             val crosswords = JsonLoader.loadCrosswords(context, gameId)
             val links = SocialLinkLoader.loadSocialLinks(context, gameId)?.socialLinks.orEmpty()
-            GuideContent(loaded, DayPlanner.buildTimeline(loaded, questions, crosswords), links)
+            GuideContent(
+                loaded,
+                DayPlanner.buildTimeline(loaded, questions, crosswords),
+                links,
+                JsonLoader.loadLinkRules(context, gameId)
+            )
         }
     }
     val months = content?.months.orEmpty()
@@ -127,9 +144,7 @@ fun DayByDayGuideScreen(
     val scope = rememberCoroutineScope()
 
     val viewedIndex = remember(timeline, viewedDate, savedDate) {
-        val wanted = DayPlanner.ordinal(viewedDate ?: savedDate ?: "") ?: 0
-        timeline.indexOfFirst { (DayPlanner.ordinal(it.date) ?: 0) >= wanted }
-            .let { if (it < 0) timeline.lastIndex else it }
+        TodaySummaryBuilder.dayIndex(timeline, viewedDate ?: savedDate)
     }
     val viewedDay = timeline.getOrNull(viewedIndex)
     val selectedMonthIndex = months
@@ -141,11 +156,10 @@ fun DayByDayGuideScreen(
         val key = userPrefs.getSocialLinkKey(gameId, arcana)
         if (key in maxedLinks) 10 else linkRanks[key] ?: 0
     }
-    val visibleLinks = remember(content, noSpoilers, linkRanks, maxedLinks) {
-        content?.links.orEmpty().filterNot { link ->
-            noSpoilers && rankOf(link.arcana) == 0 &&
-                SpoilerUtils.isSpoilerSocialLink(link.arcana, link.characterName)
-        }
+    // Uses the saved day, not the day being viewed.
+    val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
+    val visibleLinks = remember(content, spoilerGuard, linkRanks, maxedLinks) {
+        TodaySummaryBuilder.visibleLinks(gameId, content?.links.orEmpty(), spoilerGuard, rankOf)
     }
     val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
         viewedDay?.let { day ->
@@ -156,6 +170,16 @@ fun DayByDayGuideScreen(
     }
     val irregularLinks = remember(viewedDay, visibleLinks, linkRanks, maxedLinks) {
         viewedDay?.let { LinkAvailability.irregularCount(visibleLinks, it.date, rankOf) } ?: 0
+    }
+
+    val forecast = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
+        viewedDay?.let { day ->
+            LinkForecast.forDay(
+                gameId, day.date, timeline, visibleLinks, rankOf,
+                { arcana -> userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks },
+                content?.linkRules, userPrefs.getP3PProtagonist().name
+            )
+        }.orEmpty()
     }
 
     fun viewDay(date: String?) {
@@ -169,7 +193,7 @@ fun DayByDayGuideScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Day-by-Day Guide", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("Day-by-Day Guide", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(SeriesData.findGame(seriesId, gameId)?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -200,7 +224,7 @@ fun DayByDayGuideScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No calendar guide available for this game yet.", color = TextSecondary, fontSize = 15.sp)
+                Text("No calendar guide available for this game yet", color = TextSecondary, fontSize = 15.sp)
             }
             return@Scaffold
         }
@@ -215,7 +239,8 @@ fun DayByDayGuideScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .selectableGroup()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 months.forEachIndexed { index, month ->
@@ -224,17 +249,19 @@ fun DayByDayGuideScreen(
                         shape = RoundedCornerShape(6.dp),
                         color = if (selected) accentColor.copy(alpha = 0.2f) else SurfaceCard,
                         border = BorderStroke(1.dp, if (selected) accentColor else HairlineSoft),
-                        modifier = Modifier.clickable {
-                            pickedMonth = month.month
-                            scope.launch { listState.scrollToItem(1) }
-                        }
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .choice(selected) {
+                                pickedMonth = month.month
+                                scope.launch { listState.scrollToItem(1) }
+                            }
                     ) {
                         Text(
                             text = month.month,
-                            color = if (selected) accentColor else TextSecondary,
+                            color = if (selected) accentColor.readable() else TextSecondary,
                             fontSize = 13.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                         )
                     }
                 }
@@ -264,7 +291,7 @@ fun DayByDayGuideScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     viewedDay?.let { day ->
                         item(key = "today") {
@@ -274,6 +301,7 @@ fun DayByDayGuideScreen(
                                 timeline = timeline,
                                 requests = requests,
                                 links = linkOptions,
+                                forecast = forecast,
                                 irregularLinks = irregularLinks,
                                 linkWord = if (seriesId == "p5") "Confidant" else "Social Link",
                                 weekday = DayPlanner.weekday(gameId, day.date),
@@ -298,7 +326,7 @@ fun DayByDayGuideScreen(
                                     viewDay(null)
                                 },
                                 onToggleRequest = { request ->
-                                    requestViewModel.toggleRequestCompletion(request.name, gameId, !request.isCompleted)
+                                    requestViewModel.toggleRequestCompletion(request, !request.isCompleted)
                                 },
                                 onOpenClassroom = onOpenClassroom,
                                 onOpenRequests = onOpenRequests,
@@ -323,9 +351,10 @@ fun DayByDayGuideScreen(
                                 ) {
                                     Text(
                                         text = "${month.month} at a glance",
-                                        color = accentColor,
+                                        color = accentColor.readable(),
                                         fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.asHeading()
                                     )
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         if (listShown) {
@@ -338,7 +367,7 @@ fun DayByDayGuideScreen(
                                         }
                                     }
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = month.overview,
                                     color = TextPrimary,
@@ -353,23 +382,26 @@ fun DayByDayGuideScreen(
                                 ) {
                                     Text(
                                         text = "$completedInMonth / ${month.days.size} Completed",
-                                        color = if (completedInMonth == month.days.size && month.days.isNotEmpty()) AccentGreen else TextSecondary,
+                                        color = if (completedInMonth == month.days.size && month.days.isNotEmpty()) AccentGreen.readable() else TextSecondary,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.announceChanges()
                                     )
                                     Text(
                                         text = "${(completedInMonth * 100) / totalInMonth}%",
                                         color = TextSecondary,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.notSpoken()
                                     )
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 LinearProgressIndicator(
                                     progress = { completedInMonth.toFloat() / totalInMonth.toFloat() },
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(6.dp),
+                                        .height(8.dp)
+                                        .notSpoken(),
                                     color = if (completedInMonth == month.days.size) AccentGreen else accentColor,
                                     trackColor = SurfaceRaised
                                 )
@@ -421,6 +453,7 @@ fun DayByDayGuideScreen(
 private fun MonthButton(label: String, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
+        modifier = Modifier.semantics { role = Role.Button },
         shape = RoundedCornerShape(6.dp),
         color = SurfaceRaised,
         border = BorderStroke(1.dp, HairlineStrong)
@@ -459,18 +492,19 @@ private fun DayGuideCard(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .alpha(if (isCompleted) 0.62f else 1f)
-            .clickable(onClick = onOpen)
+            .alpha(if (isCompleted) 0.82f else 1f)
+            .dpadEnter()
+            .clickable(onClickLabel = "Open day", role = Role.Button, onClick = onOpen)
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.Top
         ) {
             // Date badge
             Surface(
                 shape = RoundedCornerShape(6.dp),
                 color = style.color.copy(alpha = 0.14f),
-                modifier = Modifier.width(56.dp)
+                modifier = Modifier.widthIn(min = 56.dp)
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -485,9 +519,9 @@ private fun DayGuideCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = day.date,
-                        color = style.color,
+                        color = style.color.readable(),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -500,7 +534,7 @@ private fun DayGuideCard(
                         text = day.title,
                         color = TextPrimary,
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         textDecoration = if (isCompleted) TextDecoration.LineThrough else TextDecoration.None,
                         modifier = Modifier.weight(1f, fill = false)
                     )
@@ -510,11 +544,11 @@ private fun DayGuideCard(
                         color = style.color.copy(alpha = 0.14f)
                     ) {
                         Text(
-                            text = style.label.uppercase(),
-                            color = style.color,
+                            text = style.label,
+                            color = style.color.readable(),
                             fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                         )
                     }
                 }
@@ -527,13 +561,14 @@ private fun DayGuideCard(
                 )
             }
 
-            IconButton(
-                onClick = onToggleComplete,
-                modifier = Modifier.size(40.dp)
+            IconToggleButton(
+                checked = isCompleted,
+                onCheckedChange = { onToggleComplete() },
+                modifier = Modifier.minimumInteractiveComponentSize().size(40.dp)
             ) {
                 Icon(
                     imageVector = if (isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                    contentDescription = if (isCompleted) "Mark incomplete" else "Mark completed",
+                    contentDescription = "${day.date} done",
                     tint = if (isCompleted) AccentGreen else TextDisabled,
                     modifier = Modifier.size(20.dp)
                 )

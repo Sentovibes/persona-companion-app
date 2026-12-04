@@ -3,7 +3,6 @@ package com.persona.companion.ui.screens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,6 +35,7 @@ import com.persona.companion.R
 import com.persona.companion.data.PersonaRepository
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
+import com.persona.companion.fusion.SkillRouteRanker
 import com.persona.companion.data.repositories.SkillRepository
 import com.persona.companion.models.Persona
 import com.persona.companion.models.PersonaSeries
@@ -45,8 +45,15 @@ import com.persona.companion.ui.components.AdaptiveDetailLayout
 import com.persona.companion.ui.components.AffinityElementMatrix
 import com.persona.companion.ui.components.FullImageDialog
 import com.persona.companion.ui.components.ProfileImage
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadStop
 import com.persona.companion.ui.components.elementIconRes
 import com.persona.companion.ui.components.elementIconTint
+import com.persona.companion.ui.components.expandable
+import com.persona.companion.ui.components.spokenAs
+import com.persona.companion.ui.components.spokenStat
+import com.persona.companion.ui.components.ExpandEnter
+import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DeviceType
 import com.persona.companion.utils.FilterUtils
@@ -88,7 +95,8 @@ fun PersonaDetailScreen(
 
     val personaId = persona?.let { FilterUtils.getPersonaId(seriesId, gameId, it) } ?: ""
     var isFavorite by remember(personaId) { mutableStateOf(personaId.isNotEmpty() && userPrefs.isFavoritePersona(personaId)) }
-    var isOwned by remember(personaId) { mutableStateOf(personaId.isNotEmpty() && userPrefs.isPersonaOwned(personaId)) }
+    val ownedId = persona?.let { com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, it.name) } ?: ""
+    var isOwned by remember(ownedId) { mutableStateOf(ownedId.isNotEmpty() && userPrefs.isPersonaOwned(ownedId)) }
     var showFullImage by remember { mutableStateOf(false) }
     
     // Track view in history
@@ -102,7 +110,7 @@ fun PersonaDetailScreen(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text(persona?.name ?: "Persona", color = TextPrimary) },
+                title = { Text(persona?.name ?: "Persona", color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
@@ -118,19 +126,19 @@ fun PersonaDetailScreen(
                         ) {
                             Text(
                                 text = "Fuse",
-                                color = series.color,
-                                fontWeight = FontWeight.Bold
+                                color = series.color.readable(),
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
-                        IconButton(onClick = {
-                            if (personaId.isNotEmpty()) {
-                                isOwned = userPrefs.toggleOwnedPersona(personaId)
+                        IconToggleButton(checked = isOwned, onCheckedChange = {
+                            if (ownedId.isNotEmpty()) {
+                                isOwned = userPrefs.toggleOwnedPersona(ownedId)
                             }
                         }) {
                             Icon(
                                 imageVector = if (isOwned) Icons.Default.CheckCircle else Icons.Outlined.CheckCircle,
-                                contentDescription = if (isOwned) "Registered in Compendium" else "Mark as Registered",
-                                tint = if (isOwned) Color(0xFF4CAF50) else TextSecondary
+                                contentDescription = "Registered in Compendium",
+                                tint = if (isOwned) AccentGreen else TextSecondary
                             )
                         }
                         IconButton(onClick = {
@@ -146,7 +154,7 @@ fun PersonaDetailScreen(
                                 tint = TextSecondary
                             )
                         }
-                        IconButton(onClick = {
+                        IconToggleButton(checked = isFavorite, onCheckedChange = {
                             if (isFavorite) {
                                 userPrefs.removeFavoritePersona(personaId)
                             } else {
@@ -156,7 +164,7 @@ fun PersonaDetailScreen(
                         }) {
                             Icon(
                                 imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+                                contentDescription = "Favorite",
                                 tint = if (isFavorite) series.color else TextSecondary
                             )
                         }
@@ -231,7 +239,7 @@ private fun PersonaStatsContent(
     Spacer(modifier = Modifier.height(16.dp))
 
     if (!persona.inherits.isNullOrBlank()) {
-        InheritanceSection(persona.inherits)
+        InheritanceSection(gameId, persona.inherits)
         Spacer(modifier = Modifier.height(16.dp))
     }
 
@@ -268,7 +276,7 @@ private fun PersonaImageDisplay(persona: Persona, deviceType: DeviceType, gameId
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceCard),
                 contentAlignment = Alignment.Center
             ) {
@@ -279,7 +287,7 @@ private fun PersonaImageDisplay(persona: Persona, deviceType: DeviceType, gameId
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 AsyncImage(
                     model = model,
-                    contentDescription = persona.name,
+                    contentDescription = "Image of ${persona.name}",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Fit,
                     error = androidx.compose.ui.res.painterResource(R.drawable.placeholder_persona)
@@ -295,7 +303,7 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
     val shouldLoadImages = rememberShouldLoadImages()
     
     Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(SurfaceCard).padding(20.dp),
+        modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Show profile image on phone only
@@ -310,11 +318,11 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
             Spacer(Modifier.width(16.dp))
         }
         
-        Surface(shape = RoundedCornerShape(12.dp), color = accentColor.copy(alpha = 0.2f), modifier = Modifier.size(64.dp)) {
+        Surface(shape = RoundedCornerShape(8.dp), color = accentColor.copy(alpha = 0.2f), modifier = Modifier.sizeIn(minWidth = 64.dp, minHeight = 64.dp).spokenAs("Level ${persona.level}")) {
             Box(contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = "Lv.", style = MaterialTheme.typography.labelSmall, color = accentColor)
-                    Text(text = "${persona.level}", style = MaterialTheme.typography.headlineMedium, color = accentColor, fontWeight = FontWeight.ExtraBold)
+                    Text(text = "Lv.", style = MaterialTheme.typography.labelSmall, color = accentColor.readable())
+                    Text(text = "${persona.level}", style = MaterialTheme.typography.headlineMedium, color = accentColor.readable(), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -323,7 +331,7 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
             Text(text = persona.name, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
             Text(text = "${persona.arcana ?: "Unknown"} Arcana", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
             if (persona.trait != null) {
-                Text(text = "Trait: ${persona.trait}", style = MaterialTheme.typography.labelSmall, color = accentColor)
+                Text(text = "Trait: ${persona.trait}", style = MaterialTheme.typography.labelSmall, color = accentColor.readable())
             }
         }
     }
@@ -331,7 +339,7 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
 
 @Composable
 private fun DescriptionSection(description: String) {
-    Box(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
+    Box(modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
         Text(text = description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
     }
 }
@@ -340,7 +348,7 @@ private fun DescriptionSection(description: String) {
 private fun StatsSection(persona: Persona, accentColor: Color) {
     val statsList = persona.stats
     if (statsList == null || statsList.size < 5) return
-    Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
         SectionHeader("Base Stats")
         Spacer(Modifier.height(12.dp))
         val labels = listOf("STR", "MAG", "END", "AGI", "LUK")
@@ -354,10 +362,10 @@ private fun StatsSection(persona: Persona, accentColor: Color) {
 
 @Composable
 private fun StatBar(label: String, value: Int, maxValue: Int, accentColor: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text = label, style = MaterialTheme.typography.labelLarge, color = TextSecondary, modifier = Modifier.width(36.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.spokenAs("${spokenStat(label)} $value")) {
+        Text(text = label, style = MaterialTheme.typography.labelLarge, color = TextSecondary, modifier = Modifier.widthIn(min = 36.dp))
         LinearProgressIndicator(progress = { value.toFloat() / maxValue.toFloat() }, modifier = Modifier.weight(1f).height(8.dp).clip(RoundedCornerShape(4.dp)), color = accentColor, trackColor = SurfaceRaised)
-        Text(text = "$value", style = MaterialTheme.typography.labelLarge, color = TextPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp).width(24.dp))
+        Text(text = "$value", style = MaterialTheme.typography.labelLarge, color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp).widthIn(min = 24.dp))
     }
 }
 
@@ -376,7 +384,7 @@ private fun SkillRow(
     }
     val labelColor = when {
         level < 1.0 -> accentColor
-        level >= 100 -> Color(0xFFFFD700)
+        level >= 100 -> AccentBrass
         else -> TextSecondary
     }
     val elemIcon = skillInfo?.let { elementIconRes(it.element) }
@@ -387,9 +395,9 @@ private fun SkillRow(
             .clip(RoundedCornerShape(8.dp))
             .background(SurfaceCard)
             .let { mod ->
-                if (skillInfo != null) mod.clickable { expanded = !expanded } else mod
+                if (skillInfo != null) mod.expandable(expanded) { expanded = !expanded } else mod
             }
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .padding(horizontal = 16.dp, vertical = 16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -402,7 +410,7 @@ private fun SkillRow(
                     tint = elementIconTint(skillInfo.element),
                     modifier = Modifier.size(16.dp)
                 )
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(12.dp))
             }
             Text(
                 text = name,
@@ -414,14 +422,14 @@ private fun SkillRow(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
-                color = labelColor,
+                color = labelColor.readable(),
                 fontWeight = FontWeight.SemiBold
             )
             if (skillInfo != null) {
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(8.dp))
                 Icon(
                     imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Collapse skill details" else "Expand skill details",
+                    contentDescription = null,
                     tint = TextSecondary,
                     modifier = Modifier.size(18.dp)
                 )
@@ -429,8 +437,8 @@ private fun SkillRow(
         }
 
         if (skillInfo != null) {
-            AnimatedVisibility(visible = expanded) {
-                Column(modifier = Modifier.padding(top = 10.dp)) {
+            AnimatedVisibility(visible = expanded, enter = ExpandEnter, exit = ExpandExit) {
+                Column(modifier = Modifier.padding(top = 12.dp)) {
                     HorizontalDivider(color = Divider.copy(alpha = 0.4f))
                     Spacer(Modifier.height(8.dp))
                     Row(
@@ -444,23 +452,23 @@ private fun SkillRow(
                             Text(
                                 text = skillInfo.element,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = accentColor,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                color = accentColor.readable(),
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
                         if (skillInfo.cost > 0 && skillInfo.costType.isNotBlank()) {
-                            val costColor = if (skillInfo.costType == "SP") Color(0xFF00CEC9) else Color(0xFFFF6B6B)
+                            val costColor = if (skillInfo.costType == "SP") TextSecondary else AccentRed
                             Text(
                                 text = "${skillInfo.cost} ${skillInfo.costType}",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = costColor,
-                                fontWeight = FontWeight.Bold
+                                color = costColor.readable(),
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
                     if (skillInfo.effect.isNotBlank()) {
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(8.dp))
                         Text(
                             text = skillInfo.effect,
                             style = MaterialTheme.typography.bodySmall,
@@ -488,10 +496,11 @@ private fun AffinitiesSection(persona: Persona, gameId: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .dpadStop()
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         SectionHeader("Affinities")
         AffinityElementMatrix(gameId = gameId, grouped = grouped)
@@ -500,7 +509,7 @@ private fun AffinitiesSection(persona: Persona, gameId: String) {
 
 @Composable
 private fun SectionHeader(title: String) {
-    Text(text = title, style = MaterialTheme.typography.titleMedium, color = TextPrimary, fontWeight = FontWeight.Bold)
+    Text(text = title, style = MaterialTheme.typography.titleMedium, color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
 }
 
 
@@ -509,15 +518,16 @@ private fun UnlockSection(unlock: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .dpadStop()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF2A2A3E))
+            .background(SurfaceRaised)
             .padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 imageVector = Icons.Default.Lock,
                 contentDescription = null,
-                tint = Color(0xFFFFD700),
+                tint = AccentBrass,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(12.dp))
@@ -525,7 +535,7 @@ private fun UnlockSection(unlock: String) {
                 Text(
                     text = "Unlock Requirement",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFFFFD700)
+                    color = AccentBrass
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -539,31 +549,18 @@ private fun UnlockSection(unlock: String) {
 }
 
 @Composable
-private fun InheritanceSection(inheritsType: String) {
-    val type = inheritsType.trim().lowercase()
-    val restrictions = when (type) {
-        "fire" -> listOf("Cannot inherit: Ice skills")
-        "ice" -> listOf("Cannot inherit: Fire skills")
-        "elec" -> listOf("Cannot inherit: Wind skills")
-        "wind" -> listOf("Cannot inherit: Elec skills")
-        "bless", "light" -> listOf("Cannot inherit: Curse/Dark, Ailment, Physical skills")
-        "curse", "dark" -> listOf("Cannot inherit: Bless/Light, Healing/Recovery skills")
-        "phys", "physical" -> listOf("Cannot inherit: Magic attack skills")
-        "ailment" -> listOf("Cannot inherit: Bless/Light, Healing skills")
-        "recovery", "healing" -> listOf("Cannot inherit: Curse/Dark, Physical attack skills")
-        "almighty" -> listOf("Can inherit all skill affinities")
-        else -> emptyList()
-    }
+private fun InheritanceSection(gameId: String, inheritsType: String) {
+    val (label, rule) = remember(gameId, inheritsType) { SkillRouteRanker.inheritanceText(gameId, inheritsType) }
 
     SectionHeader("Skill Inheritance")
     Spacer(modifier = Modifier.height(8.dp))
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(10.dp),
+        modifier = Modifier.fillMaxWidth().dpadStop(),
+        shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, Hairline)
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -571,7 +568,7 @@ private fun InheritanceSection(inheritsType: String) {
             ) {
                 Text(
                     text = "Inheritance Affinity",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = TextPrimary
                 )
                 Surface(
@@ -580,22 +577,20 @@ private fun InheritanceSection(inheritsType: String) {
                     border = BorderStroke(1.dp, HairlineSoft)
                 ) {
                     Text(
-                        text = inheritsType.replaceFirstChar { it.uppercase() },
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = AccentBrass,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
             }
-            if (restrictions.isNotEmpty()) {
+            if (rule.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
-                restrictions.forEach { restriction ->
-                    Text(
-                        text = restriction,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary
-                    )
-                }
+                Text(
+                    text = rule,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary
+                )
             }
         }
     }

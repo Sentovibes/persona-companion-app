@@ -22,7 +22,7 @@ val Divider      = Color(0xFF262632)
 // ── Text ─────────────────────────────────────────────────────────────────────
 val TextPrimary   = Color(0xFFECECF1)
 val TextSecondary = Color(0xFF9C9CAD)
-val TextDisabled  = Color(0xFF5A5A6B)
+val TextDisabled  = Color(0xFF8A8A9B)
 
 // ── Semantic ─────────────────────────────────────────────────────────────────
 val TagFire      = Color(0xFFE64A19)
@@ -39,7 +39,7 @@ val TagAlmighty  = Color(0xFFFF6D00)
 // ── Accent colors for UI elements ────────────────────────────────────────────
 val AccentBlue   = Color(0xFF2196F3)
 val AccentGreen  = Color(0xFF4CAF50)
-val AccentRed    = Color(0xFFF44336)
+val AccentRed    = Color(0xFFF6564B)
 val AccentBrass  = Color(0xFFC9A45C)  // Velvet Room brass — app-level chrome accent
 
 // ── Hairline borders (Midnight Compendium: findable, never shouting) ─────────

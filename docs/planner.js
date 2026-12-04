@@ -234,6 +234,59 @@ const LinkAvailability = (() => {
     return { scheduledDays, startOrdinal, forDay, irregularCount };
 })();
 
+/* ── Can a link still be finished? ─────────────────────────────────────────── */
+/* Counts every day that could work, so "not enough" is only said when even that falls short.
+   Mirrors LinkForecast.kt. */
+const LinkForecast = (() => {
+    const CLOSED = new Set(['story', 'exam']);
+    const SHOW_TARGET_DAYS = 45;
+    const MISSED_DAYS = 7;
+
+    function forDay(gameId, date, timeline, links, rankOf, isPinned, rules, protagonist) {
+        const today = DayPlanner.ordinal(date);
+        if (today === null || !rules) return [];
+        const open = timeline.filter(d => d.guide && !CLOSED.has((d.guide.category || 'story').toLowerCase()))
+            .map(d => ({ date: d.date, at: DayPlanner.ordinal(d.date), weekday: DayPlanner.weekday(gameId, d.date) }));
+        const found = [];
+        links.forEach(([arcana, data]) => {
+            const details = data.Details;
+            if (!details || /any ?time/i.test(details['Time of Day'] || '')) return;
+            const rank = rankOf(arcana);
+            if (rank >= 10) return;
+            const tracked = rank > 0 || isPinned(arcana);
+            const target = rules.targets.find(t => t.arcana === arcana && (!t.protagonist || t.protagonist === protagonist) && rank < t.rank);
+            const goal = target ? target.rank : 10;
+            const by = target ? target.by : rules.lastDay;
+            const end = DayPlanner.ordinal(by);
+            if (!target && !tracked) return;
+            if (today > end) {
+                if (target && today - end <= MISSED_DAYS) found.push({ arcana, status: 'missed', rank, goal, by, days: 0, needed: goal - rank, why: target.why });
+                return;
+            }
+            const start = rank === 0 ? LinkAvailability.startOrdinal(details.Trigger) : null;
+            const days = open.filter(d => {
+                if (d.at < today || d.at > end || (start !== null && d.at < start)) return false;
+                const meets = LinkAvailability.scheduledDays(details.Schedule, d.date);
+                return !meets || d.weekday === null || meets.has(d.weekday);
+            }).length;
+            const needed = goal - rank;
+            const status = days < needed ? 'out' : days < needed * 2 ? 'tight' : 'ok';
+            if (status === 'ok' && !(target && end - today <= SHOW_TARGET_DAYS)) return;
+            found.push({ arcana, status, rank, goal, by, days, needed, why: target ? target.why : '' });
+        });
+        return found.sort((a, b) => DayPlanner.ordinal(a.by) - DayPlanner.ordinal(b.by) || (a.days - a.needed) - (b.days - b.needed) || a.arcana.localeCompare(b.arcana));
+    }
+
+    function describe(f) {
+        const days = `${f.days} day${f.days === 1 ? '' : 's'}`;
+        const ranks = `${f.needed} rank${f.needed === 1 ? '' : 's'}`;
+        if (f.status === 'missed') return `Rank ${f.goal} was due by ${f.by}`;
+        return `${f.status === 'out' ? 'Not enough days: ' : ''}${days} left for ${ranks}, by ${f.by}`;
+    }
+
+    return { forDay, describe };
+})();
+
 /* ── Saved progress ────────────────────────────────────────────────────────── */
 const PLANNER_GAMES = ['p3fes', 'p3p', 'p3r', 'p4', 'p4g', 'p5', 'p5r'];
 const readJson = (key, fallback) => {
@@ -313,7 +366,7 @@ function restorePlannerBackup(data) {
     let restored = 0;
     if (Array.isArray(data.completedDayTasks)) {
         data.completedDayTasks.forEach(key => {
-            if (typeof key !== 'string' || !key.trim()) return;
+            if (!isPlainText(key)) return;
             S.completedDays.add(DayPlanner.migrateDayKey(key));
             restored++;
         });
@@ -328,7 +381,7 @@ function restorePlannerBackup(data) {
     });
     Object.entries(data.socialLinkRanks || {}).forEach(([key, value]) => {
         const rank = Number(value);
-        if (!key || !Number.isInteger(rank) || rank < 1 || rank > 10) return;
+        if (!isPlainText(key) || !Number.isInteger(rank) || rank < 1 || rank > 10) return;
         if (rank > slRankByKey(key)) setSlRankByKey(key, rank);
         restored++;
     });
@@ -375,12 +428,13 @@ async function loadPlan() {
     const game = S.game;
     const protagonist = S.settings.p3pProtagonist;
     if (S.plan.data && S.plan.game === game && S.plan.protagonist === protagonist) return S.plan.data;
-    const [guides, classroom, crosswords, links, requests] = await Promise.all([
+    const [guides, classroom, crosswords, links, requests, deadlines] = await Promise.all([
         S.guidesData.day || plannerFetch('./data/guides/day_guides.json'),
         S.rawData[`classroom_${game}`] || plannerFetch(CLASSROOM_PATHS[game]),
         loadCrosswords(),
         plannerFetch(linkPath()),
-        plannerFetch(REQUEST_PATHS[game])
+        plannerFetch(REQUEST_PATHS[game]),
+        plannerFetch('./data/guides/link_deadlines.json').catch(() => ({}))
     ]);
     S.guidesData.day = guides;
     const expanded = game === 'p5r' || game === 'p4g';
@@ -391,7 +445,8 @@ async function loadPlan() {
         timeline: DayPlanner.buildTimeline(months, questions, crosswords),
         links: Object.entries(links).filter(([arcana, d]) => !arcana.startsWith('EXTRA:') &&
             !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4')),
-        requests: normalizeListData(requests, 'requests')
+        requests: requestsForGame(normalizeListData(requests, 'requests'), game),
+        rules: deadlines[game] || null
     };
     if (S.game !== game) return data;
     const sameGame = S.plan.game === game;
@@ -467,7 +522,6 @@ function paintPlanner(container, data, color) {
 }
 
 const daysLabel = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`;
-const requestKey = r => `${S.game}_req_${r.id || r.name}`;
 
 function plannerSection(title, body, action) {
     return `<section class="today-section">
@@ -506,6 +560,7 @@ function renderTodayCard(data, day, index) {
         sections.push(plannerSection('Crossword', day.crosswords.map(c => answer(c.clue, c.answer)).join(''), go('crosswords', 'All puzzles')));
     }
 
+    sections.push(renderForecastSection(data, day));
     sections.push(renderLinksSection(data, day));
 
     const today = DayPlanner.ordinal(day.date);
@@ -513,7 +568,7 @@ function renderTodayCard(data, day, index) {
         const at = DayPlanner.ordinal(r.deadline);
         const open = DayPlanner.parseRequestDate(r.available);
         const left = at === null ? -1 : at - today;
-        return open && DayPlanner.ordinal(open.date) <= today && left >= 0 && left <= 7 && !S.completedRequests.has(requestKey(r)) ? { r, left } : null;
+        return open && DayPlanner.ordinal(open.date) <= today && left >= 0 && left <= 7 && !S.completedRequests.has(requestKey(S.game, r)) ? { r, left } : null;
     }).filter(Boolean).sort((a, b) => a.left - b.left);
     if (due.length) {
         sections.push(plannerSection('Requests due soon', due.slice(0, 4).map(({ r, left }) => requestRow(r, `Due ${r.deadline}, ${daysLabel(left).toLowerCase()}`)).join(''), go('requests', 'All requests')));
@@ -545,18 +600,36 @@ function renderTodayCard(data, day, index) {
 }
 
 function requestRow(request, note) {
-    const done = S.completedRequests.has(requestKey(request));
-    return `<button type="button" class="check-row" data-plan="request" data-v="${escHtml(requestKey(request))}" data-k="r-${escHtml(requestKey(request))}" aria-pressed="${done}">
+    const done = S.completedRequests.has(requestKey(S.game, request));
+    return `<button type="button" class="check-row" data-plan="request" data-v="${escHtml(requestKey(S.game, request))}" data-k="r-${escHtml(requestKey(S.game, request))}" aria-pressed="${done}">
         <span class="check-box">${done ? ICONS.check : ''}</span>
         <span><span class="check-title">${escHtml(request.name)}</span>${note ? `<span class="check-note">${escHtml(note)}</span>` : ''}</span>
     </button>`;
 }
 
-const PLANNER_SPOILERS = /jester|hunger|councillor|faith|judgment|judgement|akechi|maruki|adachi|kasumi|sumire|nyx|pharos|ryoji/i;
+/* Uses the saved day, not the day being viewed. */
+function visibleLinks(data) {
+    return data.links.filter(([arcana]) => !(slRank(arcana) === 0 && hidesLink(S.game, arcana)));
+}
+
+function renderForecastSection(data, day) {
+    const pinned = arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana));
+    const found = LinkForecast.forDay(S.game, day.date, data.timeline, visibleLinks(data), slRank, pinned, data.rules, S.settings.p3pProtagonist);
+    if (!found.length) return '';
+    const row = f => {
+        const name = getSlCharacterName(S.game, f.arcana);
+        return `<button type="button" class="link-row" data-plan="link" data-v="${escHtml(f.arcana)}" data-k="f-${escHtml(f.arcana)}">
+            <span class="link-top"><strong>${escHtml(name ? `${name}, ${f.arcana}` : f.arcana)}</strong><span>Rank ${f.rank} of ${f.goal}</span></span>
+            <span class="link-line ${f.status === 'ok' || f.status === 'tight' ? '' : 'warn'}">${escHtml(LinkForecast.describe(f))}</span>
+            ${f.why && !S.settings.noSpoilersMode ? `<span class="link-line">${escHtml(f.why)}</span>` : ''}
+        </button>`;
+    };
+    const more = found.length > 5 ? `<button type="button" class="link-btn" data-plan="forecast" data-k="forecast" aria-expanded="${!!S.plan.forecast}">${S.plan.forecast ? 'Show fewer' : `Show ${found.length - 5} more`}</button>` : '';
+    return plannerSection('Running out of time', found.slice(0, S.plan.forecast ? found.length : 5).map(row).join('') + more);
+}
 
 function renderLinksSection(data, day) {
-    const visible = data.links.filter(([arcana]) => !(S.settings.noSpoilersMode && slRank(arcana) === 0 &&
-        (PLANNER_SPOILERS.test(arcana) || PLANNER_SPOILERS.test(getSlCharacterName(S.game, arcana) || ''))));
+    const visible = visibleLinks(data);
     const options = LinkAvailability.forDay(S.game, day, data.timeline, visible, slRank, arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana)));
     if (!options.length) return '';
     const word = S.series === 'p5' ? 'Confidant' : 'Social Link';
@@ -650,6 +723,7 @@ document.addEventListener('click', event => {
     switch (el.dataset.plan) {
         case 'month': S.plan.month = value; repaintPlanner(); break;
         case 'layout': S.plan.list = !S.plan.list; repaintPlanner(); break;
+        case 'forecast': S.plan.forecast = !S.plan.forecast; repaintPlanner(); break;
         case 'others': S.plan.others = !S.plan.others; repaintPlanner(); break;
         case 'view': S.plan.date = value; S.plan.month = null; repaintPlanner(true); break;
         case 'back': S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
@@ -825,26 +899,3 @@ function renderFusionTree() {
         document.getElementById('fusionContent').innerHTML = html;
     }
 }
-
-/* ── Keyboard access for rows that are clickable divs ──────────────────────── */
-const KEY_ROWS = '.row-card[onclick], .series-card[onclick], .continue-card[onclick], .setting-row[onclick], .fusion-ingredient[onclick], .fusion-ingredient-v[onclick]';
-
-function enableRowKeys(root) {
-    const rows = root.matches?.(KEY_ROWS) ? [root] : [];
-    [...rows, ...root.querySelectorAll(KEY_ROWS)].forEach(el => { if (!el.hasAttribute('tabindex')) el.tabIndex = 0; });
-}
-
-document.addEventListener('keydown', event => {
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches?.(KEY_ROWS)) {
-        event.preventDefault();
-        event.target.click();
-    }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-    enableRowKeys(document.body);
-    new MutationObserver(changes => changes.forEach(c => c.addedNodes.forEach(n => { if (n.nodeType === 1) enableRowKeys(n); })))
-        .observe(document.getElementById('content-area'), { childList: true, subtree: true });
-    document.querySelectorAll('.back-btn:not([aria-label])').forEach(b => b.setAttribute('aria-label', 'Back'));
-    document.querySelectorAll('.search-clear:not([aria-label])').forEach(b => b.setAttribute('aria-label', 'Clear search'));
-});

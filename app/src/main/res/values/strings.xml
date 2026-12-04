@@ -19,4 +19,24 @@
     <string name="weaknesses">Weaknesses</string>
     <string name="resistances">Resistances</string>
     <string name="back">Back</string>
+
+    <!-- Today widget and daily reminder -->
+    <string name="today_widget_name">Today</string>
+    <string name="today_widget_description">Class answer, next deadline and who is usually free on your in-game day</string>
+    <string name="today_set_day">Set your day</string>
+    <string name="today_set_day_hint">Open the Day-by-Day Guide and pick the day you are on.</string>
+    <string name="today_pick_game">Open the app and set a day for your game.</string>
+    <string name="today_nothing">No answer, deadline or tracked link for this day.</string>
+    <string name="today_answer">Class</string>
+    <string name="today_exam">Exam</string>
+    <string name="today_deadline">Deadline</string>
+    <string name="today_usually_free">Usually free</string>
+    <string name="today_story_deadline">Story deadline</string>
+    <string name="today_due_today">Today</string>
+    <plurals name="today_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string name="today_channel">Daily reminder</string>
+    <string name="today_channel_description">One notification a day with your in-game day</string>
 </resources>

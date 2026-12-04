@@ -14,7 +14,7 @@
       },
       {
         "name": "Empress & Emperor (Arcana Bosses)",
-        "level": 16,
+        "level": 18,
         "location": "Shirakawa Blvd (6/8 Full Moon)",
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "Empress: Slash/Strike/Pierce | Emperor: Fire/Ice/Elec/Wind (Alternates via Paradigm Shift)",
@@ -24,7 +24,7 @@
       },
       {
         "name": "Hierophant (Arcana Boss)",
-        "level": 24,
+        "level": 25,
         "location": "Hotel Shirakawa (7/7 Full Moon - Room 206)",
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
@@ -34,7 +34,7 @@
       },
       {
         "name": "Lovers (Arcana Boss)",
-        "level": 25,
+        "level": 26,
         "location": "Hotel Shirakawa (7/7 Full Moon - Mirror Room)",
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
@@ -44,7 +44,7 @@
       },
       {
         "name": "Chariot & Justice (Arcana Bosses)",
-        "level": 31,
+        "level": 34,
         "location": "Paulownia Mall Underground (8/6 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Mitsuru / Aigis",
         "weaknesses": "Chariot: None | Justice: None (Weakness shifts when separated)",
@@ -54,7 +54,7 @@
       },
       {
         "name": "Hermit (Arcana Boss)",
-        "level": 38,
+        "level": 41,
         "location": "Club Escapade Underground (9/5 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
         "weaknesses": "None",
@@ -64,7 +64,7 @@
       },
       {
         "name": "Fortune & Strength (Arcana Bosses)",
-        "level": 46,
+        "level": 48,
         "location": "Iwatodai Strip Mall (10/4 Full Moon)",
         "party": "Protagonist, Akihiko, Ken, Shinjiro / Aigis",
         "weaknesses": "None",
@@ -74,7 +74,7 @@
       },
       {
         "name": "Hanged Man & Devious/Dependent Maya",
-        "level": 54,
+        "level": 57,
         "location": "Moonlight Bridge (11/3 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "Maya: Fire | Hanged Man: None",
@@ -114,7 +114,7 @@
       },
       {
         "name": "Nyx Avatar (Final Boss - 14 Arcana Phases)",
-        "level": 76,
+        "level": 81,
         "location": "Tartarus Top (1/31 Final Full Moon)",
         "party": "Protagonist, Yukari (Healer), Akihiko (Debuffer/DPS), Aigis (Buffer/Physical)",
         "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
@@ -274,7 +274,7 @@
       },
       {
         "name": "The Reaper (Death)",
-        "level": 99,
+        "level": 90,
         "location": "Tartarus (Any floor after lingering for 5+ minutes)",
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
@@ -299,7 +299,7 @@
     "bosses": [
       {
         "name": "Priestess (Arcana Boss)",
-        "level": 11,
+        "level": 10,
         "location": "Monorail (5/9 Full Moon)",
         "party": "Protagonist, Yukari, Junpei",
         "weaknesses": "None",
@@ -349,7 +349,7 @@
       },
       {
         "name": "Hermit (Arcana Boss)",
-        "level": 38,
+        "level": 39,
         "location": "Club Escapade Underground (9/5 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
         "weaknesses": "None",
@@ -459,7 +459,7 @@
       },
       {
         "name": "Change Relic",
-        "level": 19,
+        "level": 17,
         "location": "Tartarus - Arqa Floor 36",
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
@@ -599,7 +599,7 @@
       },
       {
         "name": "Erebus (Final Boss of The Answer)",
-        "level": 78,
+        "level": 80,
         "location": "Abyss of Time - Core (True End)",
         "party": "Aigis, Metis, Yukari, Akihiko",
         "weaknesses": "None",
@@ -614,7 +614,7 @@
     "bosses": [
       {
         "name": "Priestess (Arcana Boss)",
-        "level": 11,
+        "level": 10,
         "location": "Monorail (5/9 Full Moon)",
         "party": "Protagonist, Yukari, Junpei",
         "weaknesses": "None",
@@ -664,7 +664,7 @@
       },
       {
         "name": "Hermit (Arcana Boss)",
-        "level": 38,
+        "level": 39,
         "location": "Club Escapade Underground (9/5 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
         "weaknesses": "None",
@@ -774,7 +774,7 @@
       },
       {
         "name": "Change Relic",
-        "level": 19,
+        "level": 17,
         "location": "Tartarus - Arqa Floor 36",
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
@@ -969,7 +969,7 @@
       },
       {
         "name": "Contrarian King (Optional Dungeon Boss)",
-        "level": 35,
+        "level": 17,
         "location": "Yukiko's Castle 8F (Revisit)",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
@@ -979,7 +979,7 @@
       },
       {
         "name": "Daring Gigas (Mini-Boss)",
-        "level": 21,
+        "level": 24,
         "location": "Steamy Bathhouse 7F",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
@@ -999,7 +999,7 @@
       },
       {
         "name": "Intolerant Officer (Optional Dungeon Boss)",
-        "level": 40,
+        "level": 27,
         "location": "Steamy Bathhouse 11F (Revisit)",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "Elec (Weak)",
@@ -1039,7 +1039,7 @@
       },
       {
         "name": "Momentary Child (Optional Dungeon Boss)",
-        "level": 54,
+        "level": 37,
         "location": "Marukyu Striptease 11F (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "Ice (Weak)",
@@ -1049,7 +1049,7 @@
       },
       {
         "name": "Killing Hand (Mini-Boss)",
-        "level": 43,
+        "level": 42,
         "location": "Void Quest 7F",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1069,7 +1069,7 @@
       },
       {
         "name": "Escapist Soldier (Optional Dungeon Boss)",
-        "level": 55,
+        "level": 47,
         "location": "Void Quest 10F (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "Wind (Weak)",
@@ -1079,7 +1079,7 @@
       },
       {
         "name": "Dominating Machine (Optional Dungeon Boss)",
-        "level": 65,
+        "level": 53,
         "location": "Secret Laboratory B8 (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1139,7 +1139,7 @@
       },
       {
         "name": "Izanami",
-        "level": 80,
+        "level": 90,
         "location": "Yomotsu Hirasaka 9F (True Ending Route - 3/20)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1169,7 +1169,7 @@
       },
       {
         "name": "Margaret (Ultimate Superboss)",
-        "level": 98,
+        "level": 96,
         "location": "Heaven 10F (NG+ True End Route - 3/20)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1179,7 +1179,7 @@
       },
       {
         "name": "Kusumi-no-Okami (Marie's Hollow Forest Boss)",
-        "level": 75,
+        "level": 77,
         "location": "Hollow Forest - Memories of Meeting (2/13)",
         "party": "Yu, Yosuke, Yukiko, Kanji / Teddie",
         "weaknesses": "None",
@@ -1234,7 +1234,7 @@
       },
       {
         "name": "Contrarian King (Optional Dungeon Boss)",
-        "level": 35,
+        "level": 17,
         "location": "Yukiko's Castle 8F (Revisit)",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
@@ -1244,7 +1244,7 @@
       },
       {
         "name": "Daring Gigas (Mini-Boss)",
-        "level": 21,
+        "level": 24,
         "location": "Steamy Bathhouse 7F",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
@@ -1264,7 +1264,7 @@
       },
       {
         "name": "Intolerant Officer (Optional Dungeon Boss)",
-        "level": 40,
+        "level": 27,
         "location": "Steamy Bathhouse 11F (Revisit)",
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "Elec (Weak)",
@@ -1304,7 +1304,7 @@
       },
       {
         "name": "Momentary Child (Optional Dungeon Boss)",
-        "level": 54,
+        "level": 37,
         "location": "Marukyu Striptease 11F (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "Ice (Weak)",
@@ -1314,7 +1314,7 @@
       },
       {
         "name": "Killing Hand (Mini-Boss)",
-        "level": 43,
+        "level": 42,
         "location": "Void Quest 7F",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1334,7 +1334,7 @@
       },
       {
         "name": "Escapist Soldier (Optional Dungeon Boss)",
-        "level": 55,
+        "level": 47,
         "location": "Void Quest 10F (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "Wind (Weak)",
@@ -1344,7 +1344,7 @@
       },
       {
         "name": "Dominating Machine (Optional Dungeon Boss)",
-        "level": 65,
+        "level": 53,
         "location": "Secret Laboratory B8 (Revisit)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1404,7 +1404,7 @@
       },
       {
         "name": "Izanami",
-        "level": 80,
+        "level": 90,
         "location": "Yomotsu Hirasaka 9F (True Ending Route - 3/20)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1434,7 +1434,7 @@
       },
       {
         "name": "Margaret (Ultimate Superboss)",
-        "level": 98,
+        "level": 96,
         "location": "Heaven 10F (NG+ True End Route - 3/20)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
@@ -1489,7 +1489,7 @@
       },
       {
         "name": "Shadow Okumura (Mammon) & Corporate Waves",
-        "level": 43,
+        "level": 45,
         "location": "Okumura's Palace - Production Facility",
         "party": "Joker, Haru, Morgana, Makoto",
         "weaknesses": "Wave 1 (Blue): Fire/Wind | Wave 2 (Yellow): Psy/Ice | Wave 3 (Red): Elec/Nuclear | Wave 4 (Blue Corp): Wind/Bless | Wave 5 (Green Execs): Psy/Curse",
@@ -1539,7 +1539,7 @@
       },
       {
         "name": "Caroline & Justine (The Twins Superboss)",
-        "level": 80,
+        "level": 99,
         "location": "Mementos Entrance (NG+ Velvet Room Challenge)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
@@ -1579,7 +1579,7 @@
       },
       {
         "name": "Jose (Mementos Superboss)",
-        "level": 80,
+        "level": 90,
         "location": "Mementos - Cognition Control Core",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
@@ -1684,7 +1684,7 @@
       },
       {
         "name": "Caroline & Justine (The Twins Superboss)",
-        "level": 80,
+        "level": 99,
         "location": "Mementos Entrance (NG+ Velvet Room Challenge)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",

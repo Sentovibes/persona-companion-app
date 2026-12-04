@@ -28,13 +28,17 @@ data class PersonaListState(
     val query: String = "",
     val isLoading: Boolean = true,
     val errorMessage: String? = null,
-    val debugInfo: String = "",
     val sortBy: SortOption = SortOption.ARCANA,
     val filters: PersonaFilters = PersonaFilters(),
     val favorites: Set<String> = emptySet(),
     val seriesId: String = "",
-    val gameId: String = ""
-)
+    val gameId: String = "",
+    /** Skill name to element, for the "Learns a skill" filter. */
+    val skillElements: Map<String, String> = emptyMap()
+) {
+    /** A stat sort chosen in the filter sheet replaces the sort bar. */
+    val statSort: Boolean get() = filters.sortOption.ordinal > com.persona.companion.models.PersonaSortOption.NAME_ASC.ordinal
+}
 
 class PersonaListViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -53,7 +57,6 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
             personas = emptyList(), 
             filtered = emptyList(), 
             errorMessage = null, 
-            debugInfo = "Loading from: $dataPath",
             favorites = userPrefs.getFavoritePersonas(),
             seriesId = seriesId,
             gameId = gameId
@@ -78,22 +81,24 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
                 }
                 
                 // Apply filters based on settings
+                val skillElements = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)?.skillPath
+                    ?.let { path -> runCatching { com.persona.companion.data.repositories.SkillRepository(getApplication()).getSkills(path) }.getOrNull() }
+                    ?.associate { it.name to it.element }.orEmpty()
+                _state.update { it.copy(skillElements = skillElements) }
                 val filtered = all.filter { persona ->
                     val includeDlc = settings.showDlc || persona.isDlc != true
                     val includeAigis = settings.showEpisodeAigis || persona.episodeAigis != true
                     includeDlc && includeAigis
                 }
                 
-                val debug = "Path: $dataPath\nAigis Path: $aigisDataPath\nLoaded: ${all.size} personas\nFiltered: ${filtered.size} personas\nFirst 3: ${filtered.take(3).map { it.name }}"
                 _state.update { it.copy(
                     personas = filtered, 
                     filtered = applyFiltersAndSort(filtered, it.filters, it.favorites, it.query, it.seriesId, it.gameId, it.sortBy), 
-                    isLoading = false, 
-                    debugInfo = debug
+                    isLoading = false
                 ) }
             } catch (e: Exception) {
                 Log.e(TAG, "Error loading personas", e)
-                _state.update { it.copy(isLoading = false, errorMessage = "Error: ${e.message}", debugInfo = "Path: $dataPath\nError: ${e.stackTraceToString()}") }
+                _state.update { it.copy(isLoading = false, errorMessage = "Could not load Personas. Go back and try again.") }
             }
         }
     }
@@ -109,8 +114,23 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
 
     fun setSortOption(sortBy: SortOption) {
         _state.update { current ->
-            current.copy(sortBy = sortBy, filtered = applyFiltersAndSort(current.personas, current.filters, current.favorites, current.query, current.seriesId, current.gameId, sortBy))
+            // Choosing from the sort bar ends a stat sort picked in the filter sheet
+            val filters = current.filters.copy(sortOption = com.persona.companion.models.PersonaSortOption.LEVEL_ASC)
+            current.copy(sortBy = sortBy, filters = filters, filtered = applyFiltersAndSort(current.personas, filters, current.favorites, current.query, current.seriesId, current.gameId, sortBy))
         }
+    }
+
+    /** How many Personas these filters would show, for the filter sheet's button. */
+    fun countWith(filters: PersonaFilters): Int = _state.value.let {
+        applyFiltersAndSort(it.personas, filters, it.favorites, it.query, it.seriesId, it.gameId).size
+    }
+
+    /** Elements of the skills Personas in this game learn, in the game's own order. */
+    fun skillElementChoices(): List<String> {
+        val present = _state.value.skillElements.values.toSet()
+        val order = listOf("Slash", "Strike", "Pierce", "Phys", "Gun", "Fire", "Ice", "Elec", "Wind", "Psy", "Nuclear",
+            "Light", "Bless", "Dark", "Curse", "Almighty", "Ailment", "Recovery", "Support", "Passive")
+        return order.filter { it in present } + (present - order.toSet()).sorted()
     }
     
     fun setFilters(filters: PersonaFilters) {
@@ -151,8 +171,9 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
             }
         }
         
-        // Map ViewModel SortOption → PersonaSortOption so the sort bar chips work
-        val sortedFilters = filters.copy(
+        // The sort bar decides the order unless the filter sheet picked a stat
+        val statSort = filters.sortOption.ordinal > com.persona.companion.models.PersonaSortOption.NAME_ASC.ordinal
+        val sortedFilters = if (statSort) filters else filters.copy(
             sortOption = when (sortBy) {
                 SortOption.LEVEL  -> com.persona.companion.models.PersonaSortOption.LEVEL_ASC
                 SortOption.NAME   -> com.persona.companion.models.PersonaSortOption.NAME_ASC
@@ -160,7 +181,7 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
             }
         )
 
-        filtered = FilterUtils.filterAndSortPersonas(filtered, sortedFilters, favorites, seriesId, gameId)
+        filtered = FilterUtils.filterAndSortPersonas(filtered, sortedFilters, favorites, seriesId, gameId, skillElements = _state.value.skillElements)
         
         return filtered
     }

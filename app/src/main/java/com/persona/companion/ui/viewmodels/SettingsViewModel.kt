@@ -50,7 +50,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 val legacyPrefs = getApplication<Application>().getSharedPreferences("image_download_prefs", 0)
                 legacyPrefs.edit().clear().apply()
                 _legacyImagesStatus.value = scanLegacyImagesDir()
-                _statusMessage.value = "Legacy image cache cleared."
+                _statusMessage.value = "Legacy image cache cleared"
             } catch (e: Exception) {
                 _statusMessage.value = e.message ?: "Failed to clear legacy image cache"
             }
@@ -68,6 +68,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun toggleEpisodeAigis(show: Boolean) {
         prefs.setShowEpisodeAigis(show)
+        com.persona.companion.data.EpisodeMode.load(getApplication())
         _settings.update { it.copy(showEpisodeAigis = show) }
     }
 

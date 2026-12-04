@@ -45,13 +45,15 @@ object ClassroomAnswerLoader {
     
     /**
      * Get the filename for a game's classroom answers
-     * All P3 games share one file, all P4 games share one file, all P5 games share one file
+     * Reload and Royal rewrote the questions, so FES/Portable and the original P5 have their own files
      */
     private fun getClassroomAnswerFilename(gameId: String): String? {
         return when (gameId) {
-            "p3fes", "p3p", "p3r" -> "data/classroom/p3_classroom_answers.json"
+            "p3fes", "p3p" -> "data/classroom/p3fes_p3p_classroom_answers.json"
+            "p3r" -> "data/classroom/p3_classroom_answers.json"
             "p4", "p4g" -> "data/classroom/p4_classroom_answers.json"
-            "p5", "p5r" -> "data/classroom/p5_classroom_answers.json"
+            "p5" -> "data/classroom/p5_vanilla_classroom_answers.json"
+            "p5r" -> "data/classroom/p5_classroom_answers.json"
             else -> {
                 Log.w(TAG, "No classroom answers available for gameId: $gameId")
                 null

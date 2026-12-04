@@ -222,7 +222,7 @@
       "agility": 2,
       "luck": 3
     },
-    "resists": "---sw-w---",
+    "resists": "---rw-w---",
     "skills": [
       "Strike Attack",
       "Agi",
@@ -250,7 +250,7 @@
       "agility": 3,
       "luck": 2
     },
-    "resists": "---ws-----",
+    "resists": "---wr-----",
     "skills": [
       "Strike Attack",
       "Bufu",
@@ -278,7 +278,7 @@
       "agility": 7,
       "luck": 5
     },
-    "resists": "----w-s---",
+    "resists": "----w-r---",
     "skills": [
       "Pierce Attack",
       "Garu",
@@ -294,7 +294,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Venus Eagle B",
+    "name": "Venus Eagle",
     "arcana": "Empress P",
     "level": 5,
     "hp": 150,
@@ -317,7 +317,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Trance Twins",
@@ -332,7 +332,7 @@
       "agility": 4,
       "luck": 4
     },
-    "resists": "---wws----",
+    "resists": "---wwr----",
     "skills": [
       "Strike Attack",
       "Zio",
@@ -349,7 +349,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Dancing Hand B",
+    "name": "Dancing Hand",
     "arcana": "Magician P",
     "level": 7,
     "hp": 220,
@@ -372,7 +372,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Grave Beetle",
@@ -387,7 +387,7 @@
       "agility": 4,
       "luck": 2
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Pierce Attack",
       "Bash"
@@ -414,7 +414,7 @@
       "agility": 1,
       "luck": 1
     },
-    "resists": "nrnr---nn-",
+    "resists": "npnr---nn-",
     "skills": [
       "Pierce Attack",
       "Assault Dive",
@@ -443,7 +443,7 @@
       "agility": 11,
       "luck": 4
     },
-    "resists": "---n-ws---",
+    "resists": "---n-wr---",
     "skills": [
       "Pierce Attack",
       "Agi",
@@ -502,7 +502,7 @@
       "agility": 6,
       "luck": 5
     },
-    "resists": "---ssww---",
+    "resists": "---rrww---",
     "skills": [
       "Pierce Attack",
       "Agi",
@@ -532,7 +532,7 @@
       "agility": 5,
       "luck": 2
     },
-    "resists": "--s----ww-",
+    "resists": "--r----ww-",
     "skills": [
       "Strike Attack",
       "Sonic Punch",
@@ -560,7 +560,7 @@
       "agility": 12,
       "luck": 7
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Slash Attack",
       "Zio",
@@ -588,7 +588,7 @@
       "agility": 5,
       "luck": 3
     },
-    "resists": "--swn-----",
+    "resists": "--rwn-----",
     "skills": [
       "Strike Attack",
       "Bufu",
@@ -647,7 +647,7 @@
       "agility": 7,
       "luck": 5
     },
-    "resists": "---s---wn-",
+    "resists": "---r---wn-",
     "skills": [
       "Slash Attack",
       "Agi",
@@ -692,7 +692,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Crying Table B",
+    "name": "Crying Table",
     "arcana": "Magician P",
     "level": 14,
     "hp": 260,
@@ -715,7 +715,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Venus Eagle",
@@ -730,7 +730,7 @@
       "agility": 15,
       "luck": 7
     },
-    "resists": "---sw-s---",
+    "resists": "---rw-r---",
     "skills": [
       "Slash Attack",
       "Magaru",
@@ -749,21 +749,31 @@
   {
     "name": "Priestess",
     "arcana": "Priestess",
-    "level": 14,
-    "hp": 1500,
-    "sp": 999,
-    "resists": "----d--nn-",
+    "level": 10,
+    "hp": 300,
+    "sp": 200,
+    "resists": "----p--nn-",
     "skills": [
+      "Pierce Attack",
+      "Assault Dive",
       "Bufu",
       "Mabufu",
-      "Summon Mutating Maya",
-      "Ice Break"
+      "Pulinpa",
+      "Marin Karin",
+      "Summon"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 10,
+      "magic": 10,
+      "endurance": 10,
+      "agility": 10,
+      "luck": 10
+    }
   },
   {
     "name": "Bestial Wheel",
@@ -778,7 +788,7 @@
       "agility": 10,
       "luck": 10
     },
-    "resists": "s-s--ww---",
+    "resists": "r-r--ww---",
     "skills": [
       "Strike Attack",
       "Assault Dive",
@@ -837,25 +847,28 @@
     "parts": [
       {
         "name": "Emperor",
-        "hp": 800,
-        "sp": 999,
+        "hp": 600,
+        "sp": 600,
         "resists": "nnnwwwwnn-",
         "skills": [
+          "Slash Attack",
           "Swift Strike",
           "Fatal End",
-          "Tarukaja",
           "Paradigm Shift"
         ]
       },
       {
         "name": "Empress",
-        "hp": 800,
-        "sp": 999,
+        "hp": 500,
+        "sp": 500,
         "resists": "wwwnnnnnn-",
         "skills": [
+          "Strike Attack",
           "Magaru",
-          "Mabufu",
-          "Rakunda",
+          "Magarula",
+          "Evil Touch",
+          "Bewilder",
+          "Marin Karin",
           "Paradigm Shift"
         ]
       }
@@ -937,7 +950,7 @@
       "agility": 11,
       "luck": 10
     },
-    "resists": "---wwrr---",
+    "resists": "---wwpp---",
     "skills": [
       "Pierce Attack",
       "Zionga",
@@ -994,7 +1007,7 @@
       "agility": 19,
       "luck": 10
     },
-    "resists": "---dw-s---",
+    "resists": "---dw-r---",
     "skills": [
       "Pierce Attack",
       "Garula",
@@ -1022,7 +1035,7 @@
       "agility": 11,
       "luck": 10
     },
-    "resists": "s-n--w----",
+    "resists": "r-n--w----",
     "skills": [
       "Pierce Attack",
       "Kill Rush",
@@ -1038,7 +1051,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Golden Beetle B",
+    "name": "Golden Beetle",
     "arcana": "Emperor P",
     "level": 19,
     "hp": 240,
@@ -1061,7 +1074,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Steel Gigas",
@@ -1076,7 +1089,7 @@
       "agility": 16,
       "luck": 11
     },
-    "resists": "-s---w-w--",
+    "resists": "-r---w-w--",
     "skills": [
       "Strike Attack",
       "Sonic Punch",
@@ -1106,7 +1119,7 @@
       "agility": 12,
       "luck": 7
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Slash Attack",
       "Zio"
@@ -1222,7 +1235,7 @@
       "agility": 14,
       "luck": 13
     },
-    "resists": "---wn---s-",
+    "resists": "---wn---r-",
     "skills": [
       "Strike Attack",
       "Bufula",
@@ -1302,39 +1315,62 @@
     "name": "Hierophant",
     "arcana": "Hierophant",
     "level": 24,
-    "hp": 2500,
-    "sp": 999,
-    "resists": "-----d-nn-",
+    "hp": 1500,
+    "sp": 1500,
+    "resists": "-----p-nn-",
     "skills": [
-      "Zionga",
+      "Strike Attack",
+      "Swift Strike",
       "Mazio",
-      "Prophecy of Ruin",
-      "Dekunda"
+      "Zionga",
+      "Mazionga",
+      "Sukunda",
+      "Dekaja",
+      "Prophecy of Ruin"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 14,
+      "magic": 16,
+      "endurance": 16,
+      "agility": 15,
+      "luck": 18
+    }
   },
   {
     "name": "Lovers",
     "arcana": "Lovers",
     "level": 25,
-    "hp": 3000,
-    "sp": 999,
+    "hp": 1500,
+    "sp": 1500,
     "resists": "-------nn-",
     "skills": [
-      "Marin Karin",
-      "Heartbreaker",
+      "Strike Attack",
       "Holy Arrow",
-      "Life Drain"
+      "Maragion",
+      "Life Drain",
+      "Spirit Drain",
+      "Pulinpa",
+      "Marin Karin",
+      "Sexy Dance",
+      "Heartbreaker"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 15,
+      "magic": 16,
+      "endurance": 17,
+      "agility": 15,
+      "luck": 19
+    }
   },
   {
     "name": "Creation Relic",
@@ -1349,7 +1385,7 @@
       "agility": 9,
       "luck": 12
     },
-    "resists": "------rnw-",
+    "resists": "------pnw-",
     "skills": [
       "Pierce Attack",
       "Magarula",
@@ -1380,7 +1416,7 @@
       "agility": 15,
       "luck": 16
     },
-    "resists": "--w--s----",
+    "resists": "--w--r----",
     "skills": [
       "Slash Attack",
       "Mazio",
@@ -1527,7 +1563,7 @@
       "agility": 16,
       "luck": 21
     },
-    "resists": "---wd-s---",
+    "resists": "---wd-r---",
     "skills": [
       "Pierce Attack",
       "Mamudo",
@@ -1602,7 +1638,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Furious Gigas B",
+    "name": "Furious Gigas",
     "arcana": "Strength P",
     "level": 29,
     "hp": 500,
@@ -1625,7 +1661,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Golden Beetle",
@@ -1699,7 +1735,7 @@
       "agility": 14,
       "luck": 23
     },
-    "resists": "-s------w-",
+    "resists": "-r------w-",
     "skills": [
       "Pierce Attack",
       "Double Fangs",
@@ -1761,27 +1797,48 @@
     "isMiniBoss": false,
     "parts": [
       {
-        "name": "Chariot",
+        "name": "Tank-Form Shadow",
         "hp": 1500,
-        "sp": 999,
-        "resists": "rrr----nn-",
+        "sp": 1000,
+        "resists": "-------nn-",
         "skills": [
+          "Pierce Attack",
           "Kill Rush",
           "Tentarafoo",
-          "Power Charge",
+          "Poison Mist",
           "Separate"
+        ]
+      },
+      {
+        "name": "Chariot",
+        "hp": 1500,
+        "sp": 1000,
+        "resists": "-------nn-",
+        "skills": [
+          "Strike Attack",
+          "Kill Rush",
+          "Torrent Shot",
+          "Swift Strike",
+          "Evil Smile",
+          "Tentarafoo",
+          "Power Charge",
+          "Samarecarm"
         ]
       },
       {
         "name": "Justice",
         "hp": 1500,
-        "sp": 999,
-        "resists": "---rrrrnn-",
+        "sp": 1000,
+        "resists": "-------nn-",
         "skills": [
+          "Pierce Attack",
           "Twin Shot",
-          "Hamaon",
-          "Tarukaja",
-          "Separate"
+          "Torrent Shot",
+          "Myriad Arrows",
+          "Vile Assault",
+          "Hama",
+          "Samarecarm",
+          "Unite"
         ]
       }
     ]
@@ -1799,7 +1856,7 @@
       "agility": 19,
       "luck": 25
     },
-    "resists": "----w-s---",
+    "resists": "----w-r---",
     "skills": [
       "Slash Attack",
       "Eerie Sound",
@@ -1828,7 +1885,7 @@
       "agility": 14,
       "luck": 22
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Slash Attack",
       "Mighty Swing",
@@ -1856,7 +1913,7 @@
       "agility": 33,
       "luck": 16
     },
-    "resists": "---ws-s---",
+    "resists": "---wr-r---",
     "skills": [
       "Pierce Attack",
       "Kill Rush",
@@ -1885,7 +1942,7 @@
       "agility": 26,
       "luck": 29
     },
-    "resists": "---ssws---",
+    "resists": "---rrwr---",
     "skills": [
       "Slash Attack",
       "Pulinpa",
@@ -1945,7 +2002,7 @@
       "agility": 25,
       "luck": 20
     },
-    "resists": "r-rrrr-nn-",
+    "resists": "r-rppp-nn-",
     "skills": [
       "Pierce Attack",
       "Zionga",
@@ -1979,7 +2036,7 @@
       "agility": 26,
       "luck": 8
     },
-    "resists": "sss--w----",
+    "resists": "rrr--w----",
     "skills": [
       "Slash Attack",
       "Kill Rush",
@@ -2038,7 +2095,7 @@
       "agility": 24,
       "luck": 21
     },
-    "resists": "-s-s-sww--",
+    "resists": "-r-r-rww--",
     "skills": [
       "Strike Attack",
       "Kill Rush",
@@ -2067,7 +2124,7 @@
       "agility": 24,
       "luck": 17
     },
-    "resists": "---n---wr-",
+    "resists": "---n---wp-",
     "skills": [
       "Slash Attack",
       "Mamudo",
@@ -2097,7 +2154,7 @@
       "agility": 14,
       "luck": 14
     },
-    "resists": "---ws-----",
+    "resists": "---wr-----",
     "skills": [
       "Pierce Attack",
       "Mabufula",
@@ -2128,7 +2185,7 @@
       "agility": 13,
       "luck": 15
     },
-    "resists": "----d--s--",
+    "resists": "----d--r--",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -2147,7 +2204,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Magical Magus B",
+    "name": "Magical Magus",
     "arcana": "Magician P",
     "level": 38,
     "hp": 700,
@@ -2170,7 +2227,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Constancy Relic",
@@ -2215,7 +2272,7 @@
       "agility": 19,
       "luck": 22
     },
-    "resists": "-s---ww---",
+    "resists": "-r---ww---",
     "skills": [
       "Slash Attack",
       "Assault Dive",
@@ -2234,20 +2291,31 @@
     "name": "Hermit",
     "arcana": "Hermit",
     "level": 39,
-    "hp": 4500,
-    "sp": 999,
-    "resists": "-----drnn-",
+    "hp": 3500,
+    "sp": 3500,
+    "resists": "-----d-nn-",
     "skills": [
-      "Giga Spark",
+      "Pierce Attack",
       "Zionga",
+      "Mazionga",
+      "Ziodyne",
+      "Mind Charge",
+      "Poison Mist",
       "Charge",
-      "Tarukaja"
+      "Giga Spark"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 25,
+      "magic": 30,
+      "endurance": 30,
+      "agility": 25,
+      "luck": 20
+    }
   },
   {
     "name": "Blue Sigil",
@@ -2291,7 +2359,7 @@
       "agility": 22,
       "luck": 16
     },
-    "resists": "sss--dw---",
+    "resists": "rrr--dw---",
     "skills": [
       "Pierce Attack",
       "Heat Wave",
@@ -2341,7 +2409,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Arcane Turret B",
+    "name": "Arcane Turret",
     "arcana": "Chariot P",
     "level": 41,
     "hp": 1000,
@@ -2379,7 +2447,7 @@
       "agility": 31,
       "luck": 12
     },
-    "resists": "-r-----w--",
+    "resists": "-p-----w--",
     "skills": [
       "Slash Attack",
       "Gigantic Fist",
@@ -2408,7 +2476,7 @@
       "agility": 18,
       "luck": 24
     },
-    "resists": "---n---rw-",
+    "resists": "---n---pw-",
     "skills": [
       "Pierce Attack",
       "Twin Shot",
@@ -2438,7 +2506,7 @@
       "agility": 23,
       "luck": 24
     },
-    "resists": "-w---d-r--",
+    "resists": "-w---d-p--",
     "skills": [
       "Strike Attack",
       "Zionga",
@@ -2497,7 +2565,7 @@
       "agility": 18,
       "luck": 21
     },
-    "resists": "----swn-w-",
+    "resists": "----rwn-w-",
     "skills": [
       "Strike Attack",
       "Media",
@@ -2616,24 +2684,30 @@
       {
         "name": "Fortune",
         "hp": 3000,
-        "sp": 999,
+        "sp": 3000,
         "resists": "-------nn-",
         "skills": [
-          "Wheel of Fortune",
-          "Garula",
-          "Magarula"
+          "Strike Attack",
+          "Torrent Shot",
+          "Arrow Rain",
+          "Garudyne",
+          "Magarudyne",
+          "Wheel of Fortune"
         ]
       },
       {
         "name": "Strength",
-        "hp": 3000,
-        "sp": 999,
+        "hp": 4000,
+        "sp": 4000,
         "resists": "-------nn-",
         "skills": [
-          "Vajra Blast",
-          "Deathbound",
+          "Pierce Attack",
           "Heat Wave",
-          "Rakunda"
+          "Vile Assault",
+          "Tempest Slash",
+          "Gigantic Fist",
+          "Eerie Sound",
+          "Sexy Dance"
         ]
       }
     ]
@@ -2651,7 +2725,7 @@
       "agility": 24,
       "luck": 30
     },
-    "resists": "---nw-r---",
+    "resists": "---nw-p---",
     "skills": [
       "Pierce Attack",
       "Garudyne",
@@ -2710,7 +2784,7 @@
       "agility": 23,
       "luck": 26
     },
-    "resists": "wwwrrrr---",
+    "resists": "wwwpppp---",
     "skills": [
       "Slash Attack",
       "Magarula",
@@ -2727,7 +2801,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Hell Knight B",
+    "name": "Hell Knight",
     "arcana": "Emperor P",
     "level": 48,
     "hp": 1200,
@@ -2750,7 +2824,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Order Giant",
@@ -2765,7 +2839,7 @@
       "agility": 9,
       "luck": 15
     },
-    "resists": "sss-wr----",
+    "resists": "rrr-wp----",
     "skills": [
       "Slash Attack",
       "Heat Wave",
@@ -2793,7 +2867,7 @@
       "agility": 55,
       "luck": 18
     },
-    "resists": "---n---wr-",
+    "resists": "---n---wp-",
     "skills": [
       "Strike Attack",
       "Maragion",
@@ -2882,7 +2956,7 @@
       "agility": 30,
       "luck": 35
     },
-    "resists": "rrnd---nn-",
+    "resists": "rpnd---nn-",
     "skills": [
       "Strike Attack",
       "High Counter",
@@ -2946,7 +3020,7 @@
       "agility": 24,
       "luck": 32
     },
-    "resists": "s-s---w---",
+    "resists": "r-r---w---",
     "skills": [
       "Slash Attack",
       "Marakunda",
@@ -2975,7 +3049,7 @@
       "agility": 20,
       "luck": 28
     },
-    "resists": "---wr--nw-",
+    "resists": "---wp--nw-",
     "skills": [
       "Strike Attack",
       "Bufula",
@@ -3057,7 +3131,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Judgement Sword B",
+    "name": "Judgement Sword",
     "arcana": "Justice P",
     "level": 54,
     "hp": 1300,
@@ -3080,7 +3154,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Hanged Man",
@@ -3097,32 +3171,46 @@
     "isMiniBoss": false,
     "parts": [
       {
-        "name": "Hanged Man (Main Body)",
+        "name": "Hanged Man",
         "hp": 5500,
-        "sp": 999,
+        "sp": 5500,
         "resists": "-------nn-",
         "skills": [
-          "Akasha Arts",
+          "Strike Attack",
           "God's Hand",
-          "Megidola"
+          "Akasha Arts",
+          "Summon",
+          "Armed & Ready"
         ]
       },
       {
-        "name": "Left Wing",
-        "hp": 800,
-        "sp": 999,
-        "resists": "-------nn-",
+        "name": "Left Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "---n---nn-",
         "skills": [
-          "Summon Devious Maya"
+          "Slash Attack",
+          "Agilao"
         ]
       },
       {
-        "name": "Right Wing",
-        "hp": 800,
-        "sp": 999,
-        "resists": "-------nn-",
+        "name": "Middle Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "----n--nn-",
         "skills": [
-          "Summon Devious Maya"
+          "Slash Attack",
+          "Bufula"
+        ]
+      },
+      {
+        "name": "Right Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "-----n-nn-",
+        "skills": [
+          "Slash Attack",
+          "Zionga"
         ]
       }
     ]
@@ -3171,7 +3259,7 @@
       "agility": 27,
       "luck": 14
     },
-    "resists": "-n--r-----",
+    "resists": "-n--p-----",
     "skills": [
       "Pierce Attack",
       "Bufudyne",
@@ -3201,7 +3289,7 @@
       "agility": 33,
       "luck": 33
     },
-    "resists": "---wsd----",
+    "resists": "---wrd----",
     "skills": [
       "Pierce Attack",
       "Mazionga",
@@ -3231,7 +3319,7 @@
       "agility": 33,
       "luck": 34
     },
-    "resists": "---w-r-nw-",
+    "resists": "---w-p-nw-",
     "skills": [
       "Strike Attack",
       "Ziodyne",
@@ -3286,21 +3374,38 @@
     "name": "Chidori Yoshino",
     "arcana": "Hanged Man",
     "level": 56,
-    "hp": 4000,
-    "sp": 999,
+    "hp": 1200,
+    "sp": 1200,
     "resists": "---d---nn-",
     "skills": [
+      "Slash Attack",
+      "Agilao",
       "Agidyne",
       "Maragidyne",
-      "Spring of Life",
+      "Mudoon",
+      "Mamudoon",
+      "Poisma",
+      "Marin Karin",
+      "Sexy Dance",
+      "Matarunda",
+      "Marakunda",
+      "Masukunda",
       "Mind Charge",
-      "Tentarafoo"
+      "Tetrakarn",
+      "Spring of Life"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 35,
+      "magic": 35,
+      "endurance": 35,
+      "agility": 35,
+      "luck": 35
+    }
   },
   {
     "name": "Kaiden Musha",
@@ -3315,7 +3420,7 @@
       "agility": 45,
       "luck": 22
     },
-    "resists": "sss----w--",
+    "resists": "rrr----w--",
     "skills": [
       "Slash Attack",
       "Blade of Fury",
@@ -3346,7 +3451,7 @@
       "agility": 33,
       "luck": 29
     },
-    "resists": "-------wr-",
+    "resists": "-------wp-",
     "skills": [
       "Strike Attack",
       "Mudoon",
@@ -3375,7 +3480,7 @@
       "agility": 35,
       "luck": 25
     },
-    "resists": "-rrrrrrrn-",
+    "resists": "-rrrrrrpn-",
     "skills": [
       "Slash Attack",
       "Sharp Student",
@@ -3438,7 +3543,7 @@
       "agility": 18,
       "luck": 24
     },
-    "resists": "rn-s-w----",
+    "resists": "pn-r-w----",
     "skills": [
       "Strike Attack",
       "Arrow Rain",
@@ -3456,7 +3561,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Stasis Giant B",
+    "name": "Stasis Giant",
     "arcana": "Justice P",
     "level": 58,
     "hp": 1400,
@@ -3479,7 +3584,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Battle Wheel",
@@ -3553,7 +3658,7 @@
       "agility": 33,
       "luck": 31
     },
-    "resists": "n-n--rw---",
+    "resists": "n-n--pw---",
     "skills": [
       "Pierce Attack",
       "Vile Assault",
@@ -3642,7 +3747,7 @@
       "agility": 18,
       "luck": 23
     },
-    "resists": "---s-nw---",
+    "resists": "---r-nw---",
     "skills": [
       "Strike Attack",
       "Maragion",
@@ -3689,7 +3794,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Royal Dancer B",
+    "name": "Royal Dancer",
     "arcana": "Lovers P",
     "level": 61,
     "hp": 1500,
@@ -3712,7 +3817,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Curse Dice",
@@ -3727,7 +3832,7 @@
       "agility": 39,
       "luck": 44
     },
-    "resists": "sss---w-n-",
+    "resists": "rrr---w-n-",
     "skills": [
       "Slash Attack",
       "Arrow Rain",
@@ -3755,7 +3860,7 @@
       "agility": 59,
       "luck": 21
     },
-    "resists": "--wnnnnwr-",
+    "resists": "--wnnnnwp-",
     "skills": [
       "Strike Attack",
       "Mamudo",
@@ -3784,7 +3889,7 @@
       "agility": 40,
       "luck": 33
     },
-    "resists": "---nnnnrn-",
+    "resists": "---nnnnpn-",
     "skills": [
       "Slash Attack",
       "Sharp Student",
@@ -3804,7 +3909,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Noble Seeker B",
+    "name": "Noble Seeker",
     "arcana": "Hermit P",
     "level": 63,
     "hp": 1700,
@@ -3827,7 +3932,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Pistil Mother",
@@ -3842,7 +3947,7 @@
       "agility": 28,
       "luck": 32
     },
-    "resists": "----rwr---",
+    "resists": "----pwp---",
     "skills": [
       "Strike Attack",
       "Garudyne",
@@ -3871,7 +3976,7 @@
       "agility": 31,
       "luck": 37
     },
-    "resists": "---dw--wr-",
+    "resists": "---dw--wp-",
     "skills": [
       "Pierce Attack",
       "Mudo",
@@ -3901,7 +4006,7 @@
       "agility": 17,
       "luck": 26
     },
-    "resists": "sss--w----",
+    "resists": "rrr--w----",
     "skills": [
       "Strike Attack",
       "Twin Shot",
@@ -3930,7 +4035,7 @@
       "agility": 26,
       "luck": 34
     },
-    "resists": "s------nw-",
+    "resists": "r------nw-",
     "skills": [
       "Slash Attack",
       "Heat Wave",
@@ -3959,7 +4064,7 @@
       "agility": 65,
       "luck": 37
     },
-    "resists": "---r-ws---",
+    "resists": "---p-wr---",
     "skills": [
       "Pierce Attack",
       "Evil Smile",
@@ -3988,7 +4093,7 @@
       "agility": 24,
       "luck": 34
     },
-    "resists": "---w-s----",
+    "resists": "---w-r----",
     "skills": [
       "Slash Attack",
       "Ziodyne",
@@ -4075,7 +4180,7 @@
       "agility": 45,
       "luck": 50
     },
-    "resists": "---nw-rss-",
+    "resists": "---nw-prr-",
     "skills": [
       "Slash Attack",
       "Hamaon",
@@ -4133,7 +4238,7 @@
       "agility": 24,
       "luck": 25
     },
-    "resists": "---sn--w--",
+    "resists": "---rn--w--",
     "skills": [
       "Slash Attack",
       "Agidyne",
@@ -4193,7 +4298,7 @@
       "agility": 14,
       "luck": 21
     },
-    "resists": "ss--wnn---",
+    "resists": "rr--wnn---",
     "skills": [
       "Slash Attack",
       "Gigantic Fist",
@@ -4210,7 +4315,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Carnal Snake B",
+    "name": "Carnal Snake",
     "arcana": "Lovers P",
     "level": 67,
     "hp": 1600,
@@ -4233,7 +4338,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Green Sigil",
@@ -4248,7 +4353,7 @@
       "agility": 36,
       "luck": 30
     },
-    "resists": "---w-d-r--",
+    "resists": "---w-d-p--",
     "skills": [
       "Slash Attack",
       "Megidola",
@@ -4308,7 +4413,7 @@
       "agility": 22,
       "luck": 27
     },
-    "resists": "----ndwrr-",
+    "resists": "----ndwpp-",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -4339,7 +4444,7 @@
       "agility": 40,
       "luck": 42
     },
-    "resists": "s----wsnn-",
+    "resists": "r----wrnn-",
     "skills": [
       "Pierce Attack",
       "Magarula",
@@ -4369,7 +4474,7 @@
       "agility": 34,
       "luck": 46
     },
-    "resists": "s---wr----",
+    "resists": "r---wp----",
     "skills": [
       "Slash Attack",
       "Mazionga",
@@ -4399,7 +4504,7 @@
       "agility": 35,
       "luck": 48
     },
-    "resists": "------rnn-",
+    "resists": "------pnn-",
     "skills": [
       "Pierce Attack",
       "Myriad Arrows",
@@ -4429,7 +4534,7 @@
       "agility": 44,
       "luck": 41
     },
-    "resists": "sss---w---",
+    "resists": "rrr---w---",
     "skills": [
       "Strike Attack",
       "Akasha Arts",
@@ -4505,7 +4610,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Fierce Cyclops B",
+    "name": "Fierce Cyclops",
     "arcana": "Hanged P",
     "level": 71,
     "hp": 1700,
@@ -4543,7 +4648,7 @@
       "agility": 36,
       "luck": 41
     },
-    "resists": "---nw-r---",
+    "resists": "---nw-p---",
     "skills": [
       "Slash Attack",
       "Megido",
@@ -4574,7 +4679,7 @@
       "agility": 34,
       "luck": 19
     },
-    "resists": "sss-n---w-",
+    "resists": "rrr-n---w-",
     "skills": [
       "Pierce Attack",
       "Myriad Arrows",
@@ -4639,7 +4744,7 @@
       "agility": 43,
       "luck": 47
     },
-    "resists": "---wr-d---",
+    "resists": "---wp-d---",
     "skills": [
       "Pierce Attack",
       "Magarudyne",
@@ -4733,7 +4838,7 @@
       "agility": 40,
       "luck": 52
     },
-    "resists": "sssnnwn---",
+    "resists": "rrrnnwn---",
     "skills": [
       "Strike Attack",
       "Tempest Slash",
@@ -4752,21 +4857,48 @@
   {
     "name": "Jin Shirato",
     "arcana": "Hermit",
-    "level": 73,
-    "hp": 5500,
-    "sp": 999,
-    "resists": "---r---nn-",
+    "level": 74,
+    "hp": 5000,
+    "sp": 5000,
+    "resists": "---p---np-",
     "skills": [
-      "Maragidyne",
+      "Fire Attack",
+      "Fatal End",
+      "Blade of Fury",
+      "Gigantic Fist",
+      "Swift Strike",
+      "Torrent Shot",
+      "Arrow Rain",
+      "Agidyne",
+      "Maragion",
+      "Bufudyne",
+      "Mabufula",
+      "Ziodyne",
+      "Mazionga",
+      "Garudyne",
+      "Magarula",
+      "Hamaon",
+      "Mahama",
       "Mudoon",
+      "Mamudo",
+      "Megido",
+      "Stagnant Air",
       "Poison Mist",
-      "Flashbomb"
+      "Sexy Dance",
+      "Infuriate"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 45,
+      "magic": 50,
+      "endurance": 45,
+      "agility": 45,
+      "luck": 45
+    }
   },
   {
     "name": "Eternal Eagle",
@@ -4781,7 +4913,7 @@
       "agility": 58,
       "luck": 43
     },
-    "resists": "-----ddrw-",
+    "resists": "-----ddpw-",
     "skills": [
       "Slash Attack",
       "Garudyne",
@@ -4811,7 +4943,7 @@
       "agility": 36,
       "luck": 13
     },
-    "resists": "sssw---rw-",
+    "resists": "rrrw---pw-",
     "skills": [
       "Pierce Attack",
       "Primal Force",
@@ -4831,21 +4963,35 @@
   {
     "name": "Takaya Sakaki",
     "arcana": "Fortune",
-    "level": 74,
-    "hp": 6500,
-    "sp": 999,
-    "resists": "-------dd-",
+    "level": 75,
+    "hp": 7000,
+    "sp": 7000,
+    "resists": "-------pn-",
     "skills": [
-      "Megidolaon",
-      "Kougaon",
-      "Eigaon",
-      "Mind Charge"
+      "Pierce Attack",
+      "Agidyne",
+      "Bufudyne",
+      "Ziodyne",
+      "Garudyne",
+      "Megidola",
+      "Mind Charge",
+      "Fire Amp",
+      "Ice Amp",
+      "Elec Amp",
+      "Wind Amp"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 45,
+      "magic": 60,
+      "endurance": 45,
+      "agility": 45,
+      "luck": 50
+    }
   },
   {
     "name": "Carnal Snake",
@@ -4894,7 +5040,7 @@
       "agility": 23,
       "luck": 28
     },
-    "resists": "rrrs-w----",
+    "resists": "pppr-w----",
     "skills": [
       "Strike Attack",
       "Power Charge",
@@ -4954,7 +5100,7 @@
       "agility": 70,
       "luck": 32
     },
-    "resists": "---r--wrr-",
+    "resists": "---p--wpp-",
     "skills": [
       "Strike Attack",
       "Mudoon",
@@ -4987,142 +5133,253 @@
     "phases": [
       {
         "name": "Fool Phase",
-        "hp": 1500,
-        "sp": 999,
+        "hp": 1200,
+        "sp": 2000,
         "resists": "-------nn-",
         "skills": [
-          "Almighty Attack"
+          "Arcana Shift"
         ]
       },
       {
         "name": "Magician Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "---d---nn-",
         "skills": [
+          "Agi",
+          "Maragi",
+          "Agilao",
+          "Maragion",
           "Agidyne",
-          "Maragidyne"
+          "Maragidyne",
+          "Fire Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Priestess Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "----d--nn-",
         "skills": [
+          "Bufu",
+          "Mabufu",
+          "Bufula",
+          "Mabufula",
           "Bufudyne",
-          "Mabufudyne"
+          "Mabufudyne",
+          "Ice Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Empress Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "------dnn-",
+        "sp": 2000,
+        "resists": "------nnn-",
         "skills": [
+          "Garu",
+          "Magaru",
+          "Garula",
+          "Magarula",
           "Garudyne",
-          "Magarudyne"
+          "Magarudyne",
+          "Wind Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Emperor Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-----d-nn-",
+        "sp": 2000,
+        "resists": "-----n-nn-",
         "skills": [
+          "Zio",
+          "Mazio",
+          "Zionga",
+          "Mazionga",
           "Ziodyne",
-          "Maziodyne"
+          "Maziodyne",
+          "Elec Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hierophant Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-n-----nn-",
+        "sp": 2000,
+        "resists": "-n-----pp-",
         "skills": [
-          "God's Hand",
-          "Revolution"
+          "Fatal End",
+          "Cruel Attack",
+          "Vile Assault",
+          "Rebellion",
+          "Revolution",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Lovers Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "------nnn-",
         "skills": [
+          "Holy Arrow",
+          "Pulinpa",
+          "Tentarafoo",
           "Marin Karin",
-          "Holy Arrow"
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Chariot Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "nnn----nn-",
         "skills": [
+          "Heat Wave",
           "God's Hand",
-          "Power Charge"
+          "Power Charge",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Justice Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-------nn-",
+        "sp": 2000,
+        "resists": "---nn--pn-",
         "skills": [
+          "Mahama",
           "Hamaon",
-          "Mahamaon"
+          "Tarukaja",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hermit Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-----nnnn-",
+        "sp": 2000,
+        "resists": "------nnn-",
         "skills": [
-          "Thunder Reign",
-          "Tetrakarn"
+          "Mamudo",
+          "Mudoon",
+          "Mamudoon",
+          "Tetrakarn",
+          "Makarakarn",
+          "Tentarafoo",
+          "Poisma",
+          "Foul Breath",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Fortune Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "---nnnnnn-",
         "skills": [
-          "Megidolaon"
+          "Agi",
+          "Maragi",
+          "Agilao",
+          "Maragion",
+          "Agidyne",
+          "Maragidyne",
+          "Bufu",
+          "Mabufu",
+          "Bufula",
+          "Mabufula",
+          "Bufudyne",
+          "Mabufudyne",
+          "Zio",
+          "Mazio",
+          "Zionga",
+          "Mazionga",
+          "Ziodyne",
+          "Maziodyne",
+          "Garu",
+          "Magaru",
+          "Garula",
+          "Magarula",
+          "Garudyne",
+          "Magarudyne",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Strength Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "nnn----nn-",
         "skills": [
+          "Tempest Slash",
           "Deathbound",
-          "Rakunda"
+          "Rakunda",
+          "Power Charge",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hanged Man Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "rrn----nn-",
+        "sp": 2000,
+        "resists": "-------nn-",
         "skills": [
-          "Akasha Arts",
-          "Mudoon"
+          "Mudo",
+          "Mudoon",
+          "Mind Charge",
+          "Evil Touch",
+          "Megidola",
+          "Ghastly Wail",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Death Phase (True Form)",
         "hp": 6000,
-        "sp": 9999,
+        "sp": 20000,
         "resists": "-------nn-",
         "skills": [
-          "Night Queen",
-          "Almighty Attack",
+          "Agidyne",
+          "Maragidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne",
+          "Maziodyne",
+          "Garudyne",
+          "Magarudyne",
+          "Tarukaja",
+          "Matarunda",
+          "Rakukaja",
+          "Marakunda",
+          "Sukukaja",
+          "Masukunda",
+          "Dekaja",
+          "Dekunda",
+          "Power Charge",
+          "Mind Charge",
+          "Fire Break",
+          "Ice Break",
+          "Elec Break",
+          "Wind Break",
+          "Evil Smile",
+          "Tentarafoo",
           "Poison Mist",
-          "Megidolaon"
+          "Megidola",
+          "Almighty Attack",
+          "Moonless Gown",
+          "Night Queen"
         ]
       }
     ]
@@ -5140,7 +5397,7 @@
       "agility": 26,
       "luck": 33
     },
-    "resists": "-nr-wrr---",
+    "resists": "-np-wpp---",
     "skills": [
       "Slash Attack",
       "Magarudyne",
@@ -5169,7 +5426,7 @@
       "agility": 23,
       "luck": 21
     },
-    "resists": "wwwrrrrrr-",
+    "resists": "wwwpppppp-",
     "skills": [
       "Strike Attack",
       "Hamaon",
@@ -5241,6 +5498,383 @@
     "exp": 0,
     "version": "Secret Boss (FES & Portable)",
     "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Acheron Seeker",
+    "arcana": "Hermit",
+    "level": 96,
+    "hp": 478,
+    "sp": 235,
+    "stats": {
+      "strength": 47,
+      "magic": 73,
+      "endurance": 49,
+      "agility": 90,
+      "luck": 36
+    },
+    "resists": "---dddd---",
+    "skills": [
+      "Strike Attack",
+      "Maragidyne",
+      "Mabufudyne",
+      "Maziodyne",
+      "Magarudyne",
+      "Infuriate",
+      "Tetrakarn"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2900,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Amorous Snake",
+    "arcana": "Lovers",
+    "level": 93,
+    "hp": 470,
+    "sp": 230,
+    "stats": {
+      "strength": 60,
+      "magic": 71,
+      "endurance": 49,
+      "agility": 47,
+      "luck": 59
+    },
+    "resists": "rrrdw--pw-",
+    "skills": [
+      "Pierce Attack",
+      "Agidyne",
+      "Mahama",
+      "Sexy Dance",
+      "Virus Breath",
+      "Re Patra",
+      "Mediarahan"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1950,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Chaos Cyclops",
+    "arcana": "Hanged",
+    "level": 98,
+    "hp": 487,
+    "sp": 239,
+    "stats": {
+      "strength": 98,
+      "magic": 81,
+      "endurance": 66,
+      "agility": 28,
+      "luck": 31
+    },
+    "resists": "----d--nn-",
+    "skills": [
+      "Slash Attack",
+      "Bufudyne",
+      "Megidolaon",
+      "Marakukaja",
+      "God's Hand",
+      "Primal Force",
+      "Diarahan"
+    ],
+    "area": "Monad Depths 996-999",
+    "exp": 3500,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Divine Mother",
+    "arcana": "Empress",
+    "level": 90,
+    "hp": 438,
+    "sp": 249,
+    "stats": {
+      "strength": 61,
+      "magic": 67,
+      "endurance": 53,
+      "agility": 46,
+      "luck": 50
+    },
+    "resists": "----wn-pw-",
+    "skills": [
+      "Strike Attack",
+      "Mahama",
+      "Mahamaon",
+      "Matarunda",
+      "Infuriate"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1800,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Eternal Sand",
+    "arcana": "Fortune",
+    "level": 97,
+    "hp": 481,
+    "sp": 236,
+    "stats": {
+      "strength": 54,
+      "magic": 78,
+      "endurance": 62,
+      "agility": 53,
+      "luck": 51
+    },
+    "resists": "ww-nnnd---",
+    "skills": [
+      "Slash Attack",
+      "Magarudyne",
+      "Garudyne",
+      "Masukunda",
+      "Wind Break",
+      "Eerie Sound",
+      "Tentarafoo"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2250,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Grand Magus",
+    "arcana": "Magician",
+    "level": 88,
+    "hp": 432,
+    "sp": 246,
+    "stats": {
+      "strength": 42,
+      "magic": 85,
+      "endurance": 51,
+      "agility": 52,
+      "luck": 41
+    },
+    "resists": "-n-wp--pp-",
+    "skills": [
+      "Strike Attack",
+      "Maragidyne",
+      "Agidyne",
+      "Mind Charge",
+      "Tentarafoo",
+      "Megidolaon"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1500,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Hallowed Turret",
+    "arcana": "Chariot",
+    "level": 94,
+    "hp": 520,
+    "sp": 220,
+    "stats": {
+      "strength": 95,
+      "magic": 26,
+      "endurance": 94,
+      "agility": 30,
+      "luck": 44
+    },
+    "resists": "ppp--w-rr-",
+    "skills": [
+      "Strike Attack",
+      "Primal Force",
+      "Vile Assault",
+      "Power Charge",
+      "Marakunda"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2025,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "King Castle",
+    "arcana": "Emperor",
+    "level": 92,
+    "hp": 464,
+    "sp": 228,
+    "stats": {
+      "strength": 71,
+      "magic": 69,
+      "endurance": 81,
+      "agility": 27,
+      "luck": 32
+    },
+    "resists": "-p---dwrr-",
+    "skills": [
+      "Strike Attack",
+      "Ziodyne",
+      "Maziodyne",
+      "God's Hand",
+      "Poison Mist",
+      "Power Charge",
+      "Elec Break"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1800,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Tenjin Musha",
+    "arcana": "Strength",
+    "level": 95,
+    "hp": 524,
+    "sp": 221,
+    "stats": {
+      "strength": 98,
+      "magic": 37,
+      "endurance": 62,
+      "agility": 63,
+      "luck": 32
+    },
+    "resists": "-----wd---",
+    "skills": [
+      "Slash Attack",
+      "Vorpal Blade",
+      "Myriad Arrows",
+      "Power Charge",
+      "Matarukaja",
+      "Evade Slash",
+      "Evade Strike",
+      "Evade Pierce"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2100,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Vehement Idol",
+    "arcana": "Priestess",
+    "level": 89,
+    "hp": 435,
+    "sp": 247,
+    "stats": {
+      "strength": 52,
+      "magic": 83,
+      "endurance": 45,
+      "agility": 44,
+      "luck": 50
+    },
+    "resists": "--pp--nwp-",
+    "skills": [
+      "Pierce Attack",
+      "Bufudyne",
+      "Mabufudyne",
+      "Mudoon",
+      "Mamudoon"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1650,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Void Giant",
+    "arcana": "Justice",
+    "level": 98,
+    "hp": 484,
+    "sp": 237,
+    "stats": {
+      "strength": 90,
+      "magic": 76,
+      "endurance": 72,
+      "agility": 28,
+      "luck": 35
+    },
+    "resists": "ddd----pp-",
+    "skills": [
+      "Slash Attack",
+      "Mahamaon",
+      "Hamaon",
+      "Mamudoon",
+      "Mudoon",
+      "Myriad Arrows",
+      "Deathbound"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2400,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "White Sigil",
+    "arcana": "Hierophant",
+    "level": 92,
+    "hp": 444,
+    "sp": 252,
+    "stats": {
+      "strength": 56,
+      "magic": 88,
+      "endurance": 59,
+      "agility": 31,
+      "luck": 49
+    },
+    "resists": "p--wd--p--",
+    "skills": [
+      "Slash Attack",
+      "Megidolaon",
+      "Mabufudyne",
+      "Mamudoon",
+      "Mind Charge",
+      "Virus Breath"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1875,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
     "isMiniBoss": false
   }
 ]

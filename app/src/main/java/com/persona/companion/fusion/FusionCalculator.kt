@@ -1,6 +1,7 @@
 package com.persona.companion.fusion
 
 import com.persona.companion.models.FusionChart
+import com.persona.companion.models.GemChart
 import com.persona.companion.models.Persona
 
 data class FusionRecipe(
@@ -23,413 +24,209 @@ data class FusionTreeNode(
 )
 
 /**
- * Fission-based fusion calculator matching the megaten-fusion-tool algorithm.
+ * Forward rules are the single source of truth: reverse lookups are built by fusing every
+ * pair, so a recipe list can never contradict the forward calculator.
  *
- * Cross-arcana: splitWithDiffRace (smt-nonelem-fissions.ts)
- *   lvlModifier = 0.5
- *   minResultLvl = 2*(prevTargetLvl - 0.5) = 2*prevTargetLvl - 1
- *   maxResultLvl = 2*(targetLvl - 0.5)     = 2*targetLvl - 1
- *   condition: minLvlB < lvlB <= maxLvlB  (raceA != raceB only)
+ * Two personas:   special recipe, then treasure demon, then same or cross arcana.
+ * Three personas: the two lowest use the two-way chart, then that arcana and the highest
+ *                 level persona use the three-way chart (lower half of square charts).
  *
- * Same-arcana: splitWithSameRace (per-nonelem-fissions.ts)
- *   lvlModifier = 1
- *   minResultLvl = 2*(targetLvl - 1)
- *   maxResultLvl = 2*(nextTargetLvl - 1)
- *   condition: minResultLvl <= lvl1+lvl2 < maxResultLvl
- *
- * Fission table built via loadFissionTableJson logic:
- *   for each cell table[r][c] = raceR: fissionTable[raceR][raceA].add(raceB)
- *   (one direction only — no symmetric reverse)
+ * docs/app.js mirrors this class. Change both together.
  */
 class FusionCalculator(
     private val chart: FusionChart,
     private val allPersonas: List<Persona>,
     private val specialFusions: Map<String, List<List<String>>>,
-    private val isTriangular: Boolean = false
+    private val isTriangular: Boolean = false,
+    private val gemChart: GemChart? = null
 ) {
+    /** Only square charts carry the three-way half, so only those games have triangle fusion. */
+    val supportsTriangle: Boolean = !isTriangular
+
     private val personaMap: Map<String, Persona> = allPersonas.associateBy { it.name }
 
-    // Only fusable personas grouped by arcana, sorted by level ascending
-    // Element demons (empty special list) are excluded from ingredient pool
-    private val elementDemonNames: Set<String> = specialFusions
-        .filter { (_, v) -> v.isEmpty() }
-        .keys
+    // Treasure demons are listed with no recipe: they can be ingredients but never results.
+    private val gemNames: Set<String> = specialFusions.filterValues { it.isEmpty() }.keys
 
     private val byArcana: Map<String, List<Persona>> = allPersonas
-        .filter { it.fusion != "party" && it.fusion != "accident" && it.fusion != "special" && it.name !in elementDemonNames }
+        .filter { it.name !in gemNames }
         .groupBy { it.arcana ?: "" }
         .mapValues { (_, list) -> list.sortedBy { it.level ?: 0 } }
 
-    // Fission table: resultArcana -> { arcanaA -> [arcanaB, ...] }
-    // Mirrors megaten tool's loadFissionTableJson — one direction per cell only
-    private val fissionTable: Map<String, Map<String, List<String>>> by lazy { buildFissionTable() }
+    // Normal fusion never produces special-recipe personas
+    private val resultsByArcana: Map<String, List<Persona>> = byArcana
+        .mapValues { (_, list) -> list.filter { it.name !in specialFusions } }
 
-    private fun buildFissionTable(): Map<String, Map<String, List<String>>> {
-        val races = chart.races
-        val table = chart.table
-        val result = mutableMapOf<String, MutableMap<String, MutableList<String>>>()
+    private val raceOrder: Map<String, Int> = chart.races.withIndex().associate { (i, r) -> r to i }
 
-        if (isTriangular) {
-            // Triangular chart: row i has i+1 columns, raceB = races[c]
-            for (idxA in races.indices) {
-                val raceA = races[idxA]
-                val row = table.getOrNull(idxA) ?: continue
-                for (c in row.indices) {
-                    if (c == idxA) continue // skip diagonal
-                    val raceR = row.getOrNull(c) ?: continue
-                    if (raceR.isBlank() || raceR == "-") continue
-                    val raceB = races.getOrNull(c) ?: continue
-                    result.getOrPut(raceR) { mutableMapOf() }
-                        .getOrPut(raceA) { mutableListOf() }
-                        .also { if (!it.contains(raceB)) it.add(raceB) }
-                }
-            }
-        } else {
-            // Square chart: upper triangle only (j >= i, skip diagonal)
-            for (idxA in races.indices) {
-                val raceA = races[idxA]
-                val row = table.getOrNull(idxA) ?: continue
-                for (idxB in idxA until races.size) {
-                    if (idxB == idxA) continue // skip diagonal
-                    val raceB = races.getOrNull(idxB) ?: continue
-                    val raceR = row.getOrNull(idxB) ?: continue
-                    if (raceR.isBlank() || raceR == "-") continue
-                    result.getOrPut(raceR) { mutableMapOf() }
-                        .getOrPut(raceA) { mutableListOf() }
-                        .also { if (!it.contains(raceB)) it.add(raceB) }
-                }
+    private val specialByIngredients: Map<Set<String>, String> = buildMap {
+        for ((result, recipes) in specialFusions) {
+            for (recipe in recipes) put(recipe.toSet(), result)
+        }
+    }
+
+    private val recipesByResult: Map<String, List<FusionRecipe>> by lazy {
+        val found = mutableMapOf<String, MutableList<FusionRecipe>>()
+        for (i in allPersonas.indices) {
+            for (j in i + 1 until allPersonas.size) {
+                val result = fusePair(allPersonas[i], allPersonas[j]) ?: continue
+                if (result.name in specialFusions) continue
+                found.getOrPut(result.name) { mutableListOf() }
+                    .add(FusionRecipe(listOf(allPersonas[i], allPersonas[j])))
             }
         }
-        return result
+        found
     }
 
-    fun isSpecialFusion(name: String): Boolean {
-        return specialFusions.containsKey(name)
-    }
+    fun isSpecialFusion(name: String): Boolean = specialFusions.containsKey(name)
 
-    /** Returns all 2-persona combos that produce [target]. */
+    /** Returns all 2-persona combos, or the special recipes, that produce [target]. */
     fun calculateFusionsFor(target: Persona): List<FusionRecipe> {
-        val recipes = mutableListOf<FusionRecipe>()
-
-        // Special fusions — return early
         val special = specialFusions[target.name]
-        if (!special.isNullOrEmpty()) {
-            for (ingredients in special) {
-                val personas = ingredients.mapNotNull { personaMap[it] }
-                if (personas.size == ingredients.size) {
-                    recipes.add(FusionRecipe(personas))
-                }
-            }
-            return recipes
-        }
-
-        val targetArcana = target.arcana ?: return recipes
-        val targetLvl = target.level ?: return recipes
-
-        // resultLvls excludes special-recipe personas (mirrors getResultDemonLvls)
-        val specialNames = specialFusions.keys.toSet()
-        val resultLvls = (byArcana[targetArcana] ?: emptyList())
-            .filter { it.name !in specialNames }
-            .map { it.level ?: 0 }
-            .sorted()
-
-        val targetLvlIndex = resultLvls.indexOf(targetLvl)
-        if (targetLvlIndex < 0) return recipes
-
-        // ── Same-arcana (per-nonelem-fissions.ts: splitWithSameRace) ──
-        // minResultLvl = 2*(targetLvl - 1),  maxResultLvl = 2*(nextLvl - 1)
-        val sameMinLvl = 2 * (targetLvl - 1)
-        val sameMaxLvl = if (targetLvlIndex + 1 < resultLvls.size)
-            2 * (resultLvls[targetLvlIndex + 1] - 1) else 200
-        val sameNextLvl = if (targetLvlIndex + 2 < resultLvls.size)
-            2 * (resultLvls[targetLvlIndex + 2] - 1) else 200
-
-        // ingLvls = all arcana levels except target (mirrors getIngredientDemonLvls)
-        val ingLvls = (byArcana[targetArcana] ?: emptyList())
-            .map { it.level ?: 0 }
-            .filter { it != targetLvl }
-            .sorted()
-
-        // Extra recipe: ingLvlM x ingLvl2 (per-nonelem-fissions.ts lines 22-28)
-        val ingLvlM = sameMaxLvl / 2 + 1  // maxResultLvl/2 + lvlModifier(1)
-        for (lvl2 in ingLvls) {
-            if (ingLvlM < lvl2 && ingLvlM + lvl2 < sameNextLvl) {
-                val pM = byArcana[targetArcana]?.firstOrNull { it.level == ingLvlM } ?: continue
-                val p2 = byArcana[targetArcana]?.firstOrNull { it.level == lvl2 } ?: continue
-                recipes.add(FusionRecipe(listOf(pM, p2)))
+        if (special != null) {
+            return special.mapNotNull { names ->
+                val personas = names.mapNotNull { personaMap[it] }
+                if (personas.size == names.size) FusionRecipe(personas) else null
             }
         }
-
-        // Normal same-arcana pairs
-        for (i in ingLvls.indices) {
-            val lvl1 = ingLvls[i]
-            for (j in i + 1 until ingLvls.size) {
-                val lvl2 = ingLvls[j]
-                val sum = lvl1 + lvl2
-                if (sum in sameMinLvl until sameMaxLvl) {
-                    val p1 = byArcana[targetArcana]?.firstOrNull { it.level == lvl1 } ?: continue
-                    val p2 = byArcana[targetArcana]?.firstOrNull { it.level == lvl2 } ?: continue
-                    recipes.add(FusionRecipe(listOf(p1, p2)))
-                }
-            }
-        }
-
-        // ── Cross-arcana (smt-nonelem-fissions.ts: splitWithDiffRace) ──
-        // prevTargetLvl = resultLvls[targetLvlIndex - 1]
-        // minResultLvl = 2*(prevTargetLvl - 0.5)  (or 0)
-        // maxResultLvl = 2*(targetLvl - 0.5)  only if next result exists, else 200
-        val prevTargetLvl = if (targetLvlIndex > 0) resultLvls[targetLvlIndex - 1] else null
-        val nextTargetLvl = if (targetLvlIndex + 1 < resultLvls.size) resultLvls[targetLvlIndex + 1] else null
-        val crossMinLvl = if (prevTargetLvl != null) 2 * prevTargetLvl - 1 else 0
-        val crossMaxLvl = if (nextTargetLvl != null) 2 * targetLvl - 1 else 200
-
-        val fissions = fissionTable[targetArcana] ?: emptyMap()
-        val seen = mutableSetOf<Pair<String, String>>()
-
-        for ((raceA, raceBsList) in fissions) {
-            val lvlsA = (byArcana[raceA] ?: emptyList()).map { it.level ?: 0 }
-            for (lvlA in lvlsA) {
-                val minLvlB = crossMinLvl - lvlA
-                val maxLvlB = crossMaxLvl - lvlA
-                for (raceB in raceBsList) {
-                    if (raceA == raceB) continue // same-arcana handled above
-                    val lvlsB = (byArcana[raceB] ?: emptyList()).map { it.level ?: 0 }
-                    for (lvlB in lvlsB) {
-                        if (lvlB > minLvlB && lvlB <= maxLvlB && (raceA != raceB || lvlA < lvlB)) {
-                            val nameA = byArcana[raceA]?.firstOrNull { it.level == lvlA }?.name ?: continue
-                            val nameB = byArcana[raceB]?.firstOrNull { it.level == lvlB }?.name ?: continue
-                            if (nameA == target.name || nameB == target.name) continue
-                            val key = if (nameA <= nameB) Pair(nameA, nameB) else Pair(nameB, nameA)
-                            if (seen.add(key)) {
-                                val p1 = personaMap[nameA] ?: continue
-                                val p2 = personaMap[nameB] ?: continue
-                                recipes.add(FusionRecipe(listOf(p1, p2)))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Sort recipes by total cost ascending (cheapest first)
-        recipes.sortBy { recipe ->
-            recipe.personas.sumOf { estimatePersonaCost(it.level ?: 0) }
-        }
-        return recipes
+        return recipesByResult[target.name].orEmpty().sortedBy { recipeCost(it) }
     }
 
+    /** Two-way chart: upper half of square charts, the only half of triangular ones. */
     fun getResultArcana(arcanaA: String, arcanaB: String): String? {
         if (arcanaA == arcanaB) return arcanaA
-        val races = chart.races
-        val idxA = races.indexOf(arcanaA)
-        val idxB = races.indexOf(arcanaB)
-        if (idxA < 0 || idxB < 0) return null
-
-        return if (isTriangular) {
-            val r = maxOf(idxA, idxB)
-            val c = minOf(idxA, idxB)
-            chart.table.getOrNull(r)?.getOrNull(c)
-        } else {
-            val r = minOf(idxA, idxB)
-            val c = maxOf(idxA, idxB)
-            chart.table.getOrNull(r)?.getOrNull(c)
-        }
+        val idxA = raceOrder[arcanaA] ?: return null
+        val idxB = raceOrder[arcanaB] ?: return null
+        val low = minOf(idxA, idxB)
+        val high = maxOf(idxA, idxB)
+        val cell = if (isTriangular) chart.table.getOrNull(high)?.getOrNull(low)
+        else chart.table.getOrNull(low)?.getOrNull(high)
+        return cell?.takeIf { it.isNotBlank() && it != "-" }
     }
+
+    /** Three-way chart: lower half of square charts, diagonal included. */
+    private fun getTripleArcana(arcanaA: String, arcanaB: String): String? {
+        if (isTriangular) return null
+        val idxA = raceOrder[arcanaA] ?: return null
+        val idxB = raceOrder[arcanaB] ?: return null
+        return chart.table.getOrNull(maxOf(idxA, idxB))?.getOrNull(minOf(idxA, idxB))
+            ?.takeIf { it.isNotBlank() && it != "-" }
+    }
+
+    private fun tripleOrder(): Comparator<Persona> =
+        compareByDescending<Persona> { it.level ?: 0 }
+            .thenBy { raceOrder[it.arcana] ?: Int.MAX_VALUE }
 
     fun fuseTriangle(p1: Persona, p2: Persona, p3: Persona): Persona? {
         if (p1.name == p2.name || p2.name == p3.name || p1.name == p3.name) return null
+        // Highest level is the third ingredient, ties go to the earlier arcana
+        val (third, first, second) = listOf(p1, p2, p3).sortedWith(tripleOrder())
+        val middle = getResultArcana(first.arcana ?: return null, second.arcana ?: return null) ?: return null
+        val arcana = getTripleArcana(middle, third.arcana ?: return null) ?: return null
+        return tripleResult(arcana, p1, p2, p3)
+    }
 
-        val sorted = listOf(p1, p2, p3).sortedWith(compareBy({ it.level ?: 0 }, { it.name }))
-        val low1 = sorted[0]
-        val low2 = sorted[1]
-        val high = sorted[2]
-
-        val arcana1 = low1.arcana ?: return null
-        val arcana2 = low2.arcana ?: return null
-        val arcana3 = high.arcana ?: return null
-
-        val tempArc = getResultArcana(arcana1, arcana2) ?: return null
-        if (tempArc.isBlank() || tempArc == "-") return null
-
-        val finalArc = getResultArcana(tempArc, arcana3) ?: return null
-        if (finalArc.isBlank() || finalArc == "-") return null
-
-        val targetList = byArcana[finalArc] ?: return null
-        val calcLvl = ((low1.level ?: 0) + (low2.level ?: 0) + (high.level ?: 0)) / 3 + 5
-
-        val specialNames = specialFusions.keys.toSet()
-        val candidates = targetList.filter {
-            it.name != low1.name && it.name != low2.name && it.name != high.name &&
-            it.name !in specialNames && it.fusion != "party" && it.fusion != "accident" && it.fusion != "special" &&
-            (it.level ?: 0) >= calcLvl
+    private fun tripleResult(arcana: String, p1: Persona, p2: Persona, p3: Persona): Persona? {
+        val level = ((p1.level ?: 0) + (p2.level ?: 0) + (p3.level ?: 0)) / 3 + 5
+        return resultsByArcana[arcana]?.firstOrNull {
+            (it.level ?: 0) >= level && it.name != p1.name && it.name != p2.name && it.name != p3.name
         }
-
-        return candidates.firstOrNull() ?: targetList.filter {
-            it.name != low1.name && it.name != low2.name && it.name != high.name &&
-            it.name !in specialNames && it.fusion != "party" && it.fusion != "accident" && it.fusion != "special"
-        }.lastOrNull()
     }
 
     fun calculateTripleFusionsFor(target: Persona): List<FusionRecipe> {
+        if (!supportsTriangle || target.name in specialFusions) return emptyList()
+        val targetArcana = target.arcana ?: return emptyList()
         val recipes = mutableListOf<FusionRecipe>()
-        val targetArcana = target.arcana ?: return recipes
-        val targetLvl = target.level ?: return recipes
 
-        val specialNames = specialFusions.keys.toSet()
-        if (target.name in specialNames || target.fusion == "party" || target.fusion == "accident" || target.fusion == "special") {
-            return recipes // Specials don't come from normal triangle fusions
-        }
+        // Sorted so the third ingredient always comes first
+        val pool = allPersonas
+            .filter { it.name !in gemNames && it.name != target.name }
+            .sortedWith(tripleOrder())
 
-        val targetList = (byArcana[targetArcana] ?: emptyList())
-            .filter { it.name !in specialNames }
-            .sortedBy { it.level ?: 0 }
-        val targetIdx = targetList.indexOfFirst { it.name == target.name }
-        if (targetIdx < 0) return recipes
-
-        val minCalcLvl = if (targetIdx > 0) (targetList[targetIdx - 1].level ?: 0) + 1 else 0
-        val maxCalcLvl = if (targetIdx < targetList.size - 1) targetLvl else 200
-
-        val minSum = 3 * (minCalcLvl - 5)
-        val maxSum = 3 * (maxCalcLvl - 4) - 1
-
-        val seen = mutableSetOf<Triple<String, String, String>>()
-
-        // Filter and sort ingredients strictly by level, then name
-        val fusablePersonas = allPersonas
-            .filter { it.name !in specialNames && it.fusion != "party" && it.fusion != "accident" && it.fusion != "special" && it.name !in elementDemonNames }
-            .sortedWith(compareBy({ it.level ?: 0 }, { it.name }))
-
-        for (i in fusablePersonas.indices) {
-            val p1 = fusablePersonas[i]
-            val lvl1 = p1.level ?: continue
-            val arc1 = p1.arcana ?: continue
-
-            for (j in i + 1 until fusablePersonas.size) {
-                val p2 = fusablePersonas[j]
-                val lvl2 = p2.level ?: continue
-                val arc2 = p2.arcana ?: continue
-
-                val tempArc = getResultArcana(arc1, arc2) ?: continue
-                if (tempArc.isBlank() || tempArc == "-") continue
-
-                for (k in j + 1 until fusablePersonas.size) {
-                    val p3 = fusablePersonas[k]
-                    val lvl3 = p3.level ?: continue
-                    val arc3 = p3.arcana ?: continue
-
-                    val sum = lvl1 + lvl2 + lvl3
-                    if (sum < minSum || sum > maxSum) continue
-
-                    val finalArc = getResultArcana(tempArc, arc3) ?: continue
-                    if (finalArc != targetArcana) continue
-
-                    val result = fuseTriangle(p1, p2, p3)
-                    if (result?.name == target.name) {
-                        val key = Triple(p1.name, p2.name, p3.name)
-                        if (seen.add(key)) {
-                            recipes.add(FusionRecipe(listOf(p1, p2, p3)))
-                        }
+        for (i in pool.indices) {
+            val third = pool[i]
+            val thirdArcana = third.arcana ?: continue
+            for (j in i + 1 until pool.size) {
+                val first = pool[j]
+                val firstArcana = first.arcana ?: continue
+                for (k in j + 1 until pool.size) {
+                    val second = pool[k]
+                    val middle = getResultArcana(firstArcana, second.arcana ?: continue) ?: continue
+                    if (getTripleArcana(middle, thirdArcana) != targetArcana) continue
+                    if (tripleResult(targetArcana, third, first, second)?.name == target.name) {
+                        recipes.add(FusionRecipe(listOf(second, first, third)))
                     }
                 }
             }
         }
-
-        // Sort by total cost ascending so the cheapest recipes are first!
-        recipes.sortBy { recipe ->
-            recipe.personas.sumOf { estimatePersonaCost(it.level ?: 0) }
-        }
-
-        return recipes
+        return recipes.sortedBy { recipeCost(it) }
     }
 
     fun estimatePersonaCost(level: Int): Int {
         return 27 * level * level + 120 * level + 2000
     }
 
+    private fun recipeCost(recipe: FusionRecipe): Int =
+        recipe.personas.sumOf { estimatePersonaCost(it.level ?: 0) }
+
     fun findSpecialFusion(ingredients: List<Persona>): Persona? {
         val names = ingredients.map { it.name }.toSet()
-        for ((resultName, recipes) in specialFusions) {
-            for (recipe in recipes) {
-                if (recipe.size == ingredients.size && recipe.toSet() == names) {
-                    return personaMap[resultName]
-                }
-            }
-        }
-        return null
+        if (names.size != ingredients.size) return null
+        return specialByIngredients[names]?.let { personaMap[it] }
     }
 
     fun calculateForwardFusionsFrom(source: Persona): List<ForwardFusionOption> {
-        val results = mutableListOf<ForwardFusionOption>()
-        val specialNames = specialFusions.keys.toSet()
-
-        // 1. Check 2-way special fusions where source is an ingredient
-        for ((specialResultName, recipes) in specialFusions) {
-            val resultPersona = personaMap[specialResultName] ?: continue
-            for (recipe in recipes) {
-                if (recipe.contains(source.name) && recipe.size == 2) {
-                    val otherName = recipe.firstOrNull { it != source.name } ?: source.name
-                    val otherPersona = personaMap[otherName] ?: continue
-                    results.add(ForwardFusionOption(otherPersona, resultPersona, isSpecial = true))
-                }
-            }
-        }
-
-        // 2. Normal 2-way fusions
-        val fusablePersonas = allPersonas.filter {
-            it.name != source.name &&
-            it.fusion != "party" && it.fusion != "accident" && it.fusion != "special" &&
-            it.name !in elementDemonNames
-        }
-
-        val seen = mutableSetOf<String>()
-        for (other in fusablePersonas) {
-            val result = fuse(listOf(source, other)) ?: continue
-            val key = "${other.name}->${result.name}"
-            if (seen.add(key)) {
-                results.add(ForwardFusionOption(other, result, isSpecial = isSpecialFusion(result.name)))
-            }
-        }
-
-        return results.sortedWith(
+        return allPersonas.mapNotNull { other ->
+            val result = fusePair(source, other) ?: return@mapNotNull null
+            ForwardFusionOption(other, result, isSpecial = isSpecialFusion(result.name))
+        }.sortedWith(
             compareBy<ForwardFusionOption> { it.result.arcana ?: "" }
                 .thenBy { it.result.level ?: 0 }
                 .thenBy { it.otherIngredient.name }
         )
     }
 
-    fun fuse(ingredients: List<Persona>): Persona? {
-        if (ingredients.isEmpty()) return null
+    fun fuse(ingredients: List<Persona>): Persona? = when (ingredients.size) {
+        2 -> fusePair(ingredients[0], ingredients[1])
+        3 -> findSpecialFusion(ingredients)
+            ?: fuseTriangle(ingredients[0], ingredients[1], ingredients[2])
+        else -> null
+    }
 
-        val special = findSpecialFusion(ingredients)
-        if (special != null) return special
+    private fun fusePair(p1: Persona, p2: Persona): Persona? {
+        if (p1.name == p2.name) return null
+        findSpecialFusion(listOf(p1, p2))?.let { return it }
 
-        val specialNames = specialFusions.keys.toSet()
-
-        if (ingredients.size == 2) {
-            val p1 = ingredients[0]
-            val p2 = ingredients[1]
-            if (p1.name == p2.name) return null
-            val arcana1 = p1.arcana ?: return null
-            val arcana2 = p2.arcana ?: return null
-
-            if (arcana1 == arcana2) {
-                val list = (byArcana[arcana1] ?: return null).filter { it.name !in specialNames }
-                val avgLvl = ((p1.level ?: 0) + (p2.level ?: 0)) / 2.0
-                val candidates = list.filter { it.name != p1.name && it.name != p2.name && (it.level ?: 0) < avgLvl }
-                return candidates.lastOrNull()
-            } else {
-                val resArcana = getResultArcana(arcana1, arcana2) ?: return null
-                if (resArcana.isBlank() || resArcana == "-") return null
-                val list = (byArcana[resArcana] ?: return null).filter { it.name !in specialNames }
-                val avgLvl = ((p1.level ?: 0) + (p2.level ?: 0)) / 2 + 1
-                val candidates = list.filter { it.name != p1.name && it.name != p2.name && (it.level ?: 0) >= avgLvl }
-                return candidates.firstOrNull() ?: list.lastOrNull()
-            }
-        } else if (ingredients.size == 3) {
-            return fuseTriangle(ingredients[0], ingredients[1], ingredients[2])
+        val isGem1 = p1.name in gemNames
+        val isGem2 = p2.name in gemNames
+        if (isGem1 != isGem2) {
+            return if (isGem1) fuseWithGem(p1, p2) else fuseWithGem(p2, p1)
         }
 
-        return null
+        val arcana1 = p1.arcana ?: return null
+        val arcana2 = p2.arcana ?: return null
+        val level = ((p1.level ?: 0) + (p2.level ?: 0)) / 2 + 1
+        val arcana = getResultArcana(arcana1, arcana2) ?: return null
+        val pool = resultsByArcana[arcana].orEmpty().filter { it.name != p1.name && it.name != p2.name }
+
+        // Same arcana ranks down from the target level, different arcanas rank up to it
+        return if (arcana1 == arcana2) pool.lastOrNull { (it.level ?: 0) <= level }
+        else pool.firstOrNull { (it.level ?: 0) >= level }
+            // Past the top of an arcana the result is its highest persona, unless that is an ingredient
+            ?: resultsByArcana[arcana]?.lastOrNull()?.takeIf { it.name != p1.name && it.name != p2.name }
+    }
+
+    /** A treasure demon moves the other persona up or down by ranks within its own arcana. */
+    private fun fuseWithGem(gem: Persona, other: Persona): Persona? {
+        val table = gemChart ?: return null
+        val arcana = other.arcana ?: return null
+        val offset = table.table.getOrNull(table.races.indexOf(arcana))
+            ?.getOrNull(table.gems.indexOf(gem.name)) ?: return null
+        val results = resultsByArcana[arcana].orEmpty()
+        // A special-recipe persona is not a result, so slot it into the ladder by level
+        val ladder = if (results.any { it.name == other.name }) results
+        else (results + other).sortedBy { it.level ?: 0 }
+        return ladder.getOrNull(ladder.indexOfFirst { it.name == other.name } + offset)
     }
 
     /**

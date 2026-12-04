@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.border
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Favorite
@@ -19,11 +20,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,9 @@ import com.persona.companion.models.PersonaSeries
 import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.components.AdaptiveSeriesLayout
 import com.persona.companion.ui.components.CastButton
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.spokenAs
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DeviceType
 import com.persona.companion.utils.JsonLoader
@@ -81,6 +85,7 @@ fun HomeScreen(navController: NavController) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
     LaunchedEffect(refreshTrigger) {
         val favs = userPrefs.getFavoritePersonas().size + userPrefs.getFavoriteEnemies().size
         val recPersonas = userPrefs.getRecentPersonas()
@@ -145,15 +150,16 @@ fun HomeScreen(navController: NavController) {
                 text = "PERSONA",
                 style = MaterialTheme.typography.headlineLarge.copy(
                     fontSize = 42.sp,
-                    letterSpacing = 6.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    letterSpacing = 2.sp,
+                    fontWeight = FontWeight.SemiBold
                 ),
-                color = TextPrimary
+                color = TextPrimary,
+                modifier = Modifier.asHeading()
             )
             Text(
                 text = "COMPANION",
                 style = MaterialTheme.typography.labelLarge.copy(
-                    letterSpacing = 10.sp
+                    letterSpacing = 4.sp
                 ),
                 color = TextSecondary
             )
@@ -163,7 +169,7 @@ fun HomeScreen(navController: NavController) {
             // Quick access buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 QuickAccessButton(
                     icon = Icons.Default.Search,
@@ -190,19 +196,22 @@ fun HomeScreen(navController: NavController) {
             val continueData = latestContinue
             if (continueData != null) {
                 val (recentItem, isEnemy, enemyArea) = continueData
-                val seriesColor = SeriesData.findSeries(recentItem.seriesId)?.color ?: AccentBlue
+                val seriesColor = SeriesData.findSeries(recentItem.seriesId)?.color ?: AccentBrass
+                val hideName = isEnemy && spoilerGuard.hidesBoss(recentItem.gameId, recentItem.name)
+                val shownName = if (hideName) "Concealed Boss" else recentItem.name
                 if (!isEnemy || !enemyArea.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(8.dp),
                         color = SurfaceCard,
                         border = BorderStroke(1.dp, seriesColor.copy(alpha = 0.4f))
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable {
+                                .heightIn(min = 48.dp)
+                                .clickable(role = Role.Button) {
                                     if (isEnemy && !enemyArea.isNullOrBlank()) {
                                         navController.navigate(
                                             Screen.EnemyDetail.createRoute(
@@ -222,7 +231,7 @@ fun HomeScreen(navController: NavController) {
                                         )
                                     }
                                 }
-                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
@@ -231,17 +240,16 @@ fun HomeScreen(navController: NavController) {
                                 tint = seriesColor,
                                 modifier = Modifier.size(20.dp)
                             )
-                            Spacer(modifier = Modifier.width(10.dp))
+                            Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "CONTINUE",
+                                    text = "Continue",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = seriesColor,
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 0.8.sp
+                                    color = seriesColor.readable(),
+                                    fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = "${recentItem.name} · ${getGameShortTitle(recentItem.gameId)}",
+                                    text = "$shownName, ${getGameShortTitle(recentItem.gameId)}",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextPrimary,
                                     fontWeight = FontWeight.SemiBold,
@@ -251,7 +259,7 @@ fun HomeScreen(navController: NavController) {
                             }
                             Icon(
                                 imageVector = Icons.Default.ChevronRight,
-                                contentDescription = "Resume",
+                                contentDescription = null,
                                 tint = TextSecondary,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -280,10 +288,10 @@ fun HomeScreen(navController: NavController) {
                             }
                         },
                         onGameClick = { gameId ->
-                            if (gameId == "__picker__") {
-                                navController.navigate(Screen.GameSelection.createRoute(series.id))
-                            } else {
-                                navController.navigate(Screen.Category.createRoute(series.id, gameId))
+                            when (gameId) {
+                                "__picker__" -> navController.navigate(Screen.GameSelection.createRoute(series.id))
+                                "__revival__" -> navController.navigate(Screen.Revival.route)
+                                else -> navController.navigate(Screen.Category.createRoute(series.id, gameId))
                             }
                         },
                         modifier = when (deviceType) {
@@ -298,7 +306,7 @@ fun HomeScreen(navController: NavController) {
             Spacer(modifier = Modifier.height(if (deviceType == DeviceType.TV) 40.dp else 24.dp))
 
             Text(
-                text = "Community-driven • Open source",
+                text = "Community-driven, open source",
                 style = MaterialTheme.typography.labelSmall,
                 color = TextDisabled
             )
@@ -317,6 +325,7 @@ fun HomeScreen(navController: NavController) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SeriesCard(
     series: PersonaSeries,
@@ -325,14 +334,10 @@ private fun SeriesCard(
     onGameClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val gradient = Brush.horizontalGradient(
-        colors = listOf(series.color, series.color.copy(alpha = 0.65f))
-    )
-    
     val cardHeight = when (deviceType) {
         DeviceType.PHONE -> 124.dp
         DeviceType.TABLET -> 140.dp
-        DeviceType.TV, DeviceType.CAST -> 165.dp
+        DeviceType.TV, DeviceType.CAST -> 164.dp
     }
 
     val logoRes = when (series.id) {
@@ -344,37 +349,14 @@ private fun SeriesCard(
 
     Box(
         modifier = modifier
-            .height(cardHeight)
-            .clip(RoundedCornerShape(16.dp))
-            .background(brush = gradient)
-            .clickable(onClick = onSeriesClick),
+            .heightIn(min = cardHeight)
+            .clip(RoundedCornerShape(12.dp))
+            .background(seriesFill(series))
+            .border(1.dp, Hairline, RoundedCornerShape(12.dp))
+            .dpadEnter(if (deviceType == DeviceType.PHONE) Key.DirectionRight else Key.DirectionDown)
+            .clickable(role = Role.Button, onClick = onSeriesClick),
         contentAlignment = Alignment.CenterStart
     ) {
-        // P5 Star decoration in top left
-        if (series.id == "p5") {
-            Text(
-                text = "★",
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(start = 12.dp, top = 6.dp)
-                    .rotate(-14f),
-                fontSize = 16.sp,
-                color = Color.White.copy(alpha = 0.85f),
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        // Decorative number in background
-        Text(
-            text = series.id.removePrefix("p"),
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .padding(end = 28.dp),
-            fontSize = if (deviceType == DeviceType.PHONE) 76.sp else 92.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = Color.White.copy(alpha = 0.14f)
-        )
-
         // Chevron icon on right edge
         Icon(
             imageVector = Icons.Default.ChevronRight,
@@ -388,8 +370,8 @@ private fun SeriesCard(
 
         Column(
             modifier = Modifier
-                .fillMaxHeight()
-                .padding(start = 18.dp, top = 12.dp, bottom = 12.dp, end = 48.dp),
+                .heightIn(min = cardHeight)
+                .padding(start = 16.dp, top = 12.dp, end = 48.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Official Logo Image or Title fallback
@@ -400,7 +382,7 @@ private fun SeriesCard(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.CenterStart,
                     modifier = Modifier
-                        .height(if (deviceType == DeviceType.PHONE) 46.dp else 54.dp)
+                        .height(if (deviceType == DeviceType.PHONE) 48.dp else 56.dp)
                         .fillMaxWidth(0.72f)
                 )
             } else {
@@ -408,28 +390,30 @@ private fun SeriesCard(
                     text = series.title,
                     style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
 
             // Quick-launch game chips
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 4.dp)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                series.games.forEach { game ->
+                val chips = series.games.map { Triple(it.id, getGameShortTitle(it.id), it.title) } +
+                    if (series.id == "p4") listOf(Triple("__revival__", "Revival", "Persona 4 Revival")) else emptyList()
+                chips.forEach { (id, label, title) ->
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = Color.Black.copy(alpha = 0.30f),
+                        color = Color.Black.copy(alpha = 0.45f),
                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
-                        modifier = Modifier.clickable {
-                            onGameClick(game.id)
-                        }
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .clickable(role = Role.Button) {
+                                onGameClick(id)
+                            }
                     ) {
                         Text(
-                            text = getGameShortTitle(game.id),
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                            text = label,
+                            modifier = Modifier.spokenAs(title).padding(horizontal = 8.dp, vertical = 4.dp),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 11.sp,
@@ -441,17 +425,19 @@ private fun SeriesCard(
                 // 'All' button to pick other game editions
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color.White.copy(alpha = 0.20f),
+                    color = Color.Black.copy(alpha = 0.45f),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.40f)),
-                    modifier = Modifier.clickable {
-                        onGameClick("__picker__")
-                    }
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .clickable(role = Role.Button) {
+                            onGameClick("__picker__")
+                        }
                 ) {
                     Text(
-                        text = "All...",
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        text = "All",
+                        modifier = Modifier.spokenAs("All ${series.title} games").padding(horizontal = 8.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             fontSize = 11.sp,
                             color = Color.White
                         )
@@ -460,6 +446,14 @@ private fun SeriesCard(
             }
         }
     }
+}
+
+/** Quiet, dark versions of the series colors, for the cards only. */
+private fun seriesFill(series: PersonaSeries): Color = when (series.id) {
+    "p3" -> Color(0xFF16324F)
+    "p4" -> Color(0xFF4A3A0C)
+    "p5" -> Color(0xFF4A1216)
+    else -> SurfaceCard
 }
 
 private fun getGameShortTitle(gameId: String): String = when (gameId) {
@@ -484,15 +478,16 @@ private fun QuickAccessButton(
     val textScale = rememberTextScaleFactor()
     
     Surface(
-        modifier = modifier.height(56.dp),
-        shape = RoundedCornerShape(10.dp),
+        modifier = modifier,
+        shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, HairlineSoft)
     ) {
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .clickable(onClick = onClick),
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clickable(role = Role.Button, onClick = onClick),
             contentAlignment = Alignment.Center
         ) {
             Row(
@@ -501,19 +496,20 @@ private fun QuickAccessButton(
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = label,
+                    contentDescription = null,
                     tint = TextPrimary,
                     modifier = Modifier.size(18.dp)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = label,
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary,
-                    fontWeight = FontWeight.Medium
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 if (badgeCount > 0) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Surface(
                         shape = RoundedCornerShape(4.dp),
                         color = SurfaceRaised
@@ -522,8 +518,8 @@ private fun QuickAccessButton(
                             text = if (badgeCount > 99) "99+" else "$badgeCount",
                             style = MaterialTheme.typography.labelSmall,
                             color = TextSecondary,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.spokenAs("$badgeCount items").padding(horizontal = 4.dp, vertical = 2.dp)
                         )
                     }
                 }

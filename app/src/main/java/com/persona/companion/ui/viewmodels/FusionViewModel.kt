@@ -4,10 +4,15 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.persona.companion.data.AppPreferences
+import com.persona.companion.data.SeriesData
 import com.persona.companion.fusion.FusionCalculator
 import com.persona.companion.fusion.FusionRecipe
 import com.persona.companion.fusion.FusionTreeNode
+import com.persona.companion.fusion.SkillInfo
+import com.persona.companion.fusion.SkillPlan
+import com.persona.companion.fusion.SkillRouteRanker
 import com.persona.companion.models.FusionChart
+import com.persona.companion.models.GemChart
 import com.persona.companion.models.Persona
 import com.persona.companion.utils.JsonLoader
 import com.google.gson.Gson
@@ -49,37 +54,13 @@ data class ItemizerEntry(
     val itemDescription: String
 )
 
-data class MultiTreeRecipe(
-    val targetPersona: String,
-    val parentA: String,
-    val parentASkill: String,
-    val parentB: String,
-    val parentBSkill: String,
-    val description: String
-)
-
-data class SingleDirectRoute(
-    val type: String, // "special_direct", "direct_2p"
-    val sourcePersona: String,
-    val partner: String?, // For direct_2p
-    val allIngredients: List<String>?, // For special_direct
-    val skill: String,
-    val targetName: String
-)
-
-data class SingleTwoStepRoute(
-    val type: String, // "2step_special", "2step_2p"
-    val sourcePersona: String,
-    val skill: String,
-    // Step 1:
-    val step1P1: String, // source
-    val step1P2: String, // other
-    val step1Result: String,
-    // Step 2:
-    val step2P1: String?, // pA
-    val step2P2: String?, // pB
-    val step2SpecialRecipe: List<String>?,
-    val step2Result: String // target
+/** Everything a skill plan depends on. [path] tells the main P3R compendium from Episode Aigis. */
+private data class SkillPlanKey(
+    val path: String?,
+    val target: String,
+    val skills: List<String>,
+    val owned: Set<String>,
+    val level: Int
 )
 
 enum class RecipeSortOrder(val label: String) {
@@ -111,13 +92,13 @@ data class FusionState(
     val allAvailableSkills: List<String> = emptyList(),
     val skillLearners: List<DirectLearner> = emptyList(),
     val skillItemizers: List<ItemizerEntry> = emptyList(),
-    val skillMultiTrees: List<MultiTreeRecipe> = emptyList(),
-    val singleDirectRoutes: List<SingleDirectRoute> = emptyList(),
-    val singleTwoStepRoutes: List<SingleTwoStepRoute> = emptyList(),
+    val skillPlan: SkillPlan? = null,
+    val skillOwnedOnly: Boolean = false,
     // Recursive Fusion Tree state
     val treeTarget: Persona? = null,
     val treeRecipeOverrides: Map<String, Int> = emptyMap(),
     val fusionTreeRoot: FusionTreeNode? = null,
+    val supportsTriangle: Boolean = false,
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
@@ -128,6 +109,14 @@ class FusionViewModel : ViewModel() {
     val state: StateFlow<FusionState> = _state.asStateFlow()
 
     private var fusionCalculator: FusionCalculator? = null
+    private var loadedPath: String? = null
+    private var loadedGame: String = ""
+
+    // Skill planner inputs, and the plans already worked out for the loaded compendium
+    private var skillInfo: Map<String, SkillInfo> = emptyMap()
+    private var plannerOwned: Set<String> = emptySet()
+    private var plannerLevel: Int = 0
+    private val skillPlans = LinkedHashMap<SkillPlanKey, SkillPlan>()
 
     fun loadData(
         context: Context,
@@ -136,6 +125,12 @@ class FusionViewModel : ViewModel() {
         dataPath: String,
         initialPersonaName: String? = null
     ) {
+        // Choices made with one compendium do not belong to the other
+        if (loadedPath != null && loadedPath != dataPath) {
+            skillRouteJob?.cancel()
+            _state.value = FusionState(calculatorMode = _state.value.calculatorMode)
+        }
+        loadedPath = dataPath
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, errorMessage = null)
 
@@ -241,19 +236,35 @@ class FusionViewModel : ViewModel() {
                 // P3R/P5/P5R use a triangular matrix
                 val isTriangular = gameId in listOf("p3r", "p5", "p5r")
 
+                val gemChart = if (gameId == "p5" || gameId == "p5r") {
+                    withContext(Dispatchers.IO) {
+                        loadGemChart(context, "data/fusion-charts/$gameId-gem-chart.json")
+                    }
+                } else null
+
+                val skills = withContext(Dispatchers.IO) {
+                    loadSkillInfo(context, SeriesData.findGame(seriesId, gameId)?.skillPath)
+                }
+                skillRouteJob?.cancel()
+                skillInfo = skills
+                loadedGame = gameId
+                skillPlans.clear()
                 fusionCalculator = FusionCalculator(
                     chart = chart,
                     allPersonas = personas,
                     specialFusions = specialFusions,
-                    isTriangular = isTriangular
+                    isTriangular = isTriangular,
+                    gemChart = gemChart
                 )
 
                 val sortedPersonas = personas.sortedBy { it.name }
                 _state.value = _state.value.copy(
                     personas = sortedPersonas,
                     allAvailableSkills = allSkills,
+                    supportsTriangle = fusionCalculator?.supportsTriangle == true,
                     isLoading = false
                 )
+                if (_state.value.skillRouteSkills.isNotEmpty()) calculateSkillRoutes()
                 if (!initialPersonaName.isNullOrBlank() && _state.value.selectedPersona == null) {
                     sortedPersonas.find { it.name.equals(initialPersonaName, ignoreCase = true) }?.let {
                         selectPersona(it)
@@ -276,7 +287,7 @@ class FusionViewModel : ViewModel() {
         val calculator = fusionCalculator
         val isSpecial = calculator?.isSpecialFusion(persona.name) == true
 
-        if (isSpecial) {
+        if (isSpecial || calculator?.supportsTriangle == false) {
             _state.value = _state.value.copy(
                 selectedPersona = persona,
                 fusionType = FusionType.NORMAL,
@@ -383,7 +394,7 @@ class FusionViewModel : ViewModel() {
             val root = withContext(Dispatchers.Default) {
                 calculator.buildFusionTree(
                     target = target,
-                    ownedChecker = { p -> ownedPersonaIds.contains("${seriesId}_${gameId}_${p.name}") },
+                    ownedChecker = { p -> ownedPersonaIds.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name)) },
                     recipeOverrides = overrides
                 )
             }
@@ -497,218 +508,86 @@ class FusionViewModel : ViewModel() {
 
     private var skillRouteJob: Job? = null
 
+    /** [owned] holds the names registered in this game and [level] 0 means no limit. */
+    fun setSkillPlannerInputs(owned: Set<String>, level: Int) {
+        if (owned == plannerOwned && level == plannerLevel) return
+        plannerOwned = owned
+        plannerLevel = level
+        calculateSkillRoutes()
+    }
+
+    fun setSkillOwnedOnly(enabled: Boolean) {
+        _state.value = _state.value.copy(skillOwnedOnly = enabled)
+    }
+
     private fun calculateSkillRoutes() {
         skillRouteJob?.cancel()
-        skillRouteJob = viewModelScope.launch(Dispatchers.Default) {
-            val target = _state.value.skillRouteTarget
-            val skills = _state.value.skillRouteSkills
-            val personas = _state.value.personas
-            val calculator = fusionCalculator
+        val target = _state.value.skillRouteTarget
+        val skills = _state.value.skillRouteSkills
+        val personas = _state.value.personas
+        val calculator = fusionCalculator
+        val game = loadedGame
+        val info = skillInfo
 
-            if (skills.isEmpty()) {
-                withContext(Dispatchers.Main) {
-                    _state.value = _state.value.copy(
-                        skillLearners = emptyList(),
-                        skillItemizers = emptyList(),
-                        skillMultiTrees = emptyList(),
-                        singleDirectRoutes = emptyList(),
-                        singleTwoStepRoutes = emptyList()
-                    )
-                }
-                return@launch
-            }
-
-        val learners = mutableListOf<DirectLearner>()
-        val itemizers = mutableListOf<ItemizerEntry>()
-
-        skills.forEach { sk ->
-            personas.forEach { p ->
-                val lvl = p.skills?.get(sk)
-                if (lvl != null) {
-                    learners.add(
-                        DirectLearner(
-                            personaName = p.name,
-                            arcana = p.arcana ?: "",
-                            level = p.level ?: 0,
-                            skillName = sk,
-                            skillLevel = lvl.toInt()
-                        )
-                    )
-                }
-                if (p.item?.contains(sk, ignoreCase = true) == true || p.itemr?.contains(sk, ignoreCase = true) == true) {
-                    itemizers.add(
-                        ItemizerEntry(
-                            personaName = p.name,
-                            arcana = p.arcana ?: "",
-                            level = p.level ?: 0,
-                            skillName = sk,
-                            itemDescription = p.item ?: p.itemr ?: ""
-                        )
-                    )
-                }
-            }
-        }
-
-        val multiTrees = mutableListOf<MultiTreeRecipe>()
-        if (target != null && calculator != null && skills.size >= 2) {
-            val recipes = calculator.calculateFusionsFor(target)
-            val s1 = skills[0]
-            val s2 = skills[1]
-            for (rec in recipes) {
-                if (rec.personas.size == 2) {
-                    val pA = rec.personas[0]
-                    val pB = rec.personas[1]
-                    val pALearnsS1 = pA.skills?.containsKey(s1) == true
-                    val pBLearnsS2 = pB.skills?.containsKey(s2) == true
-                    val pALearnsS2 = pA.skills?.containsKey(s2) == true
-                    val pBLearnsS1 = pB.skills?.containsKey(s1) == true
-
-                    if (pALearnsS1 && pBLearnsS2) {
-                        multiTrees.add(
-                            MultiTreeRecipe(
-                                targetPersona = target.name,
-                                parentA = pA.name,
-                                parentASkill = s1,
-                                parentB = pB.name,
-                                parentBSkill = s2,
-                                description = "${pA.name} [learns $s1] + ${pB.name} [learns $s2] => ${target.name}"
-                            )
-                        )
-                    } else if (pALearnsS2 && pBLearnsS1) {
-                        multiTrees.add(
-                            MultiTreeRecipe(
-                                targetPersona = target.name,
-                                parentA = pA.name,
-                                parentASkill = s2,
-                                parentB = pB.name,
-                                parentBSkill = s1,
-                                description = "${pA.name} [learns $s2] + ${pB.name} [learns $s1] => ${target.name}"
-                            )
-                        )
-                    }
-                }
-            }
-        }
-
-        val singleDirectRoutes = mutableListOf<SingleDirectRoute>()
-        val singleTwoStepRoutes = mutableListOf<SingleTwoStepRoute>()
-
-        if (target != null && calculator != null && skills.size == 1) {
-            val sk = skills[0]
-            val sources = learners.map { it.personaName }
-
-            val targetRecipes = calculator.calculateFusionsFor(target)
-
-            for (rec in targetRecipes) {
-                if (rec.personas.size > 2) {
-                    val ings = rec.personas.map { it.name }
-                    for (ing in ings) {
-                        if (sources.contains(ing)) {
-                            singleDirectRoutes.add(
-                                SingleDirectRoute("special_direct", ing, null, ings, sk, target.name)
-                            )
-                        }
-                    }
-                } else if (rec.personas.size == 2) {
-                    val pA = rec.personas[0].name
-                    val pB = rec.personas[1].name
-                    if (sources.contains(pA)) {
-                        singleDirectRoutes.add(SingleDirectRoute("direct_2p", pA, pB, null, sk, target.name))
-                    } else if (sources.contains(pB)) {
-                        singleDirectRoutes.add(SingleDirectRoute("direct_2p", pB, pA, null, sk, target.name))
-                    }
-                }
-                if (singleDirectRoutes.size >= 10) break
-            }
-
-            val topSources = sources.take(10)
-            val seenChains = mutableSetOf<String>()
-
-            for (rec in targetRecipes) {
-                if (rec.personas.size > 2) {
-                    val ings = rec.personas.map { it.name }
-                    for (ing in ings) {
-                        for (src in topSources) {
-                            if (src == ing) continue
-                            for (other in personas) {
-                                if (other.name == src) continue
-                                val srcPersona = personas.find { it.name == src }
-                                if (srcPersona != null) {
-                                    val bridge = calculator.fuse(listOf(srcPersona, other))
-                                    if (bridge?.name == ing) {
-                                        val key = "$src+${other.name}=>$ing"
-                                        if (!seenChains.contains(key)) {
-                                            seenChains.add(key)
-                                            singleTwoStepRoutes.add(
-                                                SingleTwoStepRoute(
-                                                    "2step_special", src, sk,
-                                                    src, other.name, ing,
-                                                    null, null, ings, target.name
-                                                )
-                                            )
-                                        }
-                                    }
-                                }
-                                if (singleTwoStepRoutes.size >= 8) break
-                            }
-                            if (singleTwoStepRoutes.size >= 8) break
-                        }
-                        if (singleTwoStepRoutes.size >= 8) break
-                    }
-                } else if (rec.personas.size == 2) {
-                    val pA = rec.personas[0].name
-                    val pB = rec.personas[1].name
-                    for (src in topSources) {
-                        if (src == pA || src == pB) continue
-                        for (other in personas) {
-                            if (other.name == src) continue
-                            val srcPersona = personas.find { it.name == src }
-                            if (srcPersona != null) {
-                                val bridge = calculator.fuse(listOf(srcPersona, other))
-                                if (bridge?.name == pA) {
-                                    val key = "$src+${other.name}=>$pA+$pB"
-                                    if (!seenChains.contains(key)) {
-                                        seenChains.add(key)
-                                        singleTwoStepRoutes.add(
-                                            SingleTwoStepRoute(
-                                                "2step_2p", src, sk,
-                                                src, other.name, pA,
-                                                pA, pB, null, target.name
-                                            )
-                                        )
-                                    }
-                                } else if (bridge?.name == pB) {
-                                    val key = "$src+${other.name}=>$pB+$pA"
-                                    if (!seenChains.contains(key)) {
-                                        seenChains.add(key)
-                                        singleTwoStepRoutes.add(
-                                            SingleTwoStepRoute(
-                                                "2step_2p", src, sk,
-                                                src, other.name, pB,
-                                                pB, pA, null, target.name
-                                            )
-                                        )
-                                    }
-                                }
-                            }
-                            if (singleTwoStepRoutes.size >= 8) break
-                        }
-                        if (singleTwoStepRoutes.size >= 8) break
-                    }
-                }
-                if (singleTwoStepRoutes.size >= 8) break
-            }
-        }
-
-        withContext(Dispatchers.Main) {
+        if (skills.isEmpty()) {
             _state.value = _state.value.copy(
-                skillLearners = learners.sortedWith(compareBy({ it.skillName }, { it.level })),
-                skillItemizers = itemizers,
-                skillMultiTrees = multiTrees,
-                singleDirectRoutes = singleDirectRoutes,
-                singleTwoStepRoutes = singleTwoStepRoutes
+                skillLearners = emptyList(),
+                skillItemizers = emptyList(),
+                skillPlan = null
             )
+            return
         }
+
+        val key = target?.let { SkillPlanKey(loadedPath, it.name, skills, plannerOwned, plannerLevel) }
+        val known = key?.let { skillPlans[it] }
+        skillRouteJob = viewModelScope.launch(Dispatchers.Default) {
+            val learners = mutableListOf<DirectLearner>()
+            val itemizers = mutableListOf<ItemizerEntry>()
+
+            skills.forEach { sk ->
+                personas.forEach { p ->
+                    val lvl = p.skills?.get(sk)
+                    if (lvl != null) {
+                        learners.add(
+                            DirectLearner(
+                                personaName = p.name,
+                                arcana = p.arcana ?: "",
+                                level = p.level ?: 0,
+                                skillName = sk,
+                                skillLevel = lvl.toInt()
+                            )
+                        )
+                    }
+                    val card = listOf(p.item, p.itemr).firstOrNull { it.equals(sk, ignoreCase = true) }
+                    if (card != null) {
+                        itemizers.add(
+                            ItemizerEntry(
+                                personaName = p.name,
+                                arcana = p.arcana ?: "",
+                                level = p.level ?: 0,
+                                skillName = sk,
+                                itemDescription = if (p.item.equals(sk, ignoreCase = true)) card else "$card (Fusion Alarm)"
+                            )
+                        )
+                    }
+                }
+            }
+
+            val plan = known ?: if (target != null && key != null && calculator != null) {
+                SkillRouteRanker.plan(game, personas, calculator, info, target, skills, key.owned, key.level)
+            } else null
+
+            withContext(Dispatchers.Main) {
+                if (key != null && plan != null && known == null) {
+                    if (skillPlans.size >= 2) skillPlans.remove(skillPlans.keys.first())
+                    skillPlans[key] = plan
+                }
+                _state.value = _state.value.copy(
+                    skillLearners = learners.sortedWith(compareBy({ it.skillName }, { it.level })),
+                    skillItemizers = itemizers,
+                    skillPlan = plan
+                )
+            }
         }
     }
 
@@ -754,7 +633,7 @@ class FusionViewModel : ViewModel() {
         val filtered = if (_state.value.ownedOnlyFilter && seriesId.isNotBlank() && gameId.isNotBlank()) {
             queryFiltered.filter { recipe ->
                 recipe.personas.all { p ->
-                    ownedPersonaIds.contains("${seriesId}_${gameId}_${p.name}")
+                    ownedPersonaIds.contains(com.persona.companion.data.EpisodeMode.ownedId(seriesId, gameId, p.name))
                 }
             }
         } else {
@@ -792,6 +671,24 @@ class FusionViewModel : ViewModel() {
             Gson().fromJson(json, FusionChart::class.java)
         } catch (e: Exception) {
             null
+        }
+    }
+
+    private fun loadGemChart(context: Context, path: String): GemChart? {
+        return try {
+            val json = context.assets.open(path).bufferedReader().use { it.readText() }
+            Gson().fromJson(json, GemChart::class.java)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun loadSkillInfo(context: Context, path: String?): Map<String, SkillInfo> {
+        if (path == null) return emptyMap()
+        return try {
+            SkillRouteRanker.parseSkillInfo(context.assets.open(path).bufferedReader().use { it.readText() })
+        } catch (e: Exception) {
+            emptyMap()
         }
     }
 

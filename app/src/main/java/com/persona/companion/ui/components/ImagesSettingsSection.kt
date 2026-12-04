@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Collections
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,6 +22,9 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
     val statusMessage by vm.statusMessage.collectAsState()
     var showDeleteConfirmation by remember { mutableStateOf(false) }
 
+    // Only older installs have anything to show here.
+    if (!legacyStatus.exists && statusMessage.isNullOrBlank()) return
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -30,37 +32,8 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
             .background(SurfaceCard)
             .padding(16.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(
-                imageVector = Icons.Default.Collections,
-                contentDescription = null,
-                tint = AccentBrass,
-                modifier = Modifier.size(24.dp)
-            )
-            Spacer(Modifier.width(16.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Bundled Artwork Catalog",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = TextPrimary
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "All Persona, Shadow, and Boss artworks are built in for offline use (WebP catalog).",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary
-                )
-            }
-        }
-
         if (legacyStatus.exists) {
             val mb = ((legacyStatus.storageSizeBytes / 1_000_000L).coerceAtLeast(1L))
-            Spacer(Modifier.height(12.dp))
-            HorizontalDivider(color = HairlineSoft)
-            Spacer(Modifier.height(12.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
@@ -73,7 +46,7 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = "${legacyStatus.fileCount} extracted files (${mb} MB) from an older install can be safely removed.",
+                        text = "${legacyStatus.fileCount} extracted files (${mb} MB) from an older install can be safely removed",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondary
                     )
@@ -84,17 +57,17 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
                     shape = RoundedCornerShape(6.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text("Clear")
                 }
             }
         }
 
         if (!statusMessage.isNullOrBlank()) {
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
@@ -103,7 +76,7 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
                     text = statusMessage!!,
                     style = MaterialTheme.typography.bodySmall,
                     color = AccentBrass,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.announceChanges().weight(1f)
                 )
                 TextButton(onClick = { vm.clearStatusMessage() }) {
                     Text("Dismiss")

@@ -50,25 +50,20 @@
     "arcana": "Vanity",
     "level": 18,
     "hp": 1800,
-    "sp": 1000,
+    "sp": 1800,
     "stats": {
-      "strength": 12,
-      "magic": 14,
-      "endurance": 11,
-      "agility": 15,
-      "luck": 10
+      "strength": 5,
+      "magic": 5,
+      "endurance": 9,
+      "agility": 5,
+      "luck": 5
     },
     "resists": "----------",
     "skills": [
-      "The Artist's Grace",
-      "Bite",
-      "Flame Dance",
-      "Wild Dance",
-      "True Fake",
-      "Restore"
+      "Madara-Megido"
     ],
     "area": "Madarame's Palace -- Courtyard",
-    "exp": 800,
+    "exp": 1200,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -76,13 +71,27 @@
     "version": "Vanilla",
     "parts": [
       {
-        "name": "Painter's Eye",
+        "name": "Painter's Left Eye",
         "hp": 300,
         "sp": 0,
         "resists": "--dddd----",
         "skills": [
-          "Flame Dance",
-          "Wild Dance"
+          "Tarukaja",
+          "Rakunda",
+          "The Artist's Grace",
+          "Restore"
+        ]
+      },
+      {
+        "name": "Painter's Right Eye",
+        "hp": 300,
+        "sp": 0,
+        "resists": "--dddd----",
+        "skills": [
+          "Tarukaja",
+          "Rakunda",
+          "The Artist's Grace",
+          "Restore"
         ]
       },
       {
@@ -91,8 +100,12 @@
         "sp": 0,
         "resists": "------dddd",
         "skills": [
-          "Mow Down",
-          "Bite"
+          "Flame Dance",
+          "Silent Snowscape",
+          "Thunderclap",
+          "Maelstrom",
+          "The Artist's Grace",
+          "Restore"
         ]
       },
       {
@@ -101,16 +114,9 @@
         "sp": 0,
         "resists": "dd--------",
         "skills": [
-          "Bite"
-        ]
-      },
-      {
-        "name": "Painter's Mouth",
-        "hp": 300,
-        "sp": 0,
-        "resists": "dd--------",
-        "skills": [
-          "Bite"
+          "Bite",
+          "The Artist's Grace",
+          "Restore"
         ]
       }
     ],
@@ -122,25 +128,23 @@
     "persona_name": "Bael",
     "arcana": "Gluttony",
     "level": 25,
-    "hp": 3000,
-    "sp": 1000,
+    "hp": 1200,
+    "sp": 600,
     "stats": {
-      "strength": 16,
-      "magic": 15,
+      "strength": 15,
+      "magic": 10,
       "endurance": 18,
-      "agility": 14,
-      "luck": 17
+      "agility": 17,
+      "luck": 18
     },
     "resists": "----------",
     "skills": [
-      "Gold Breath",
-      "Lullaby",
-      "Make It Rain",
-      "Fear Gas",
-      "Finger Snap"
+      "Evil Touch",
+      "Eiga",
+      "Maeiga"
     ],
     "area": "Kaneshiro's Palace -- Vault Center",
-    "exp": 1200,
+    "exp": 2600,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -150,13 +154,15 @@
       {
         "name": "Piggytron",
         "hp": 2500,
-        "sp": 0,
+        "sp": 1800,
         "resists": "----------",
         "skills": [
           "Ocular Vulcan",
+          "Metabolic Wave",
           "Missile Party",
-          "March of the Piggy",
-          "Super VIP Form"
+          "Fear Gas",
+          "Super VIP Form",
+          "March of the Piggy"
         ]
       }
     ],
@@ -168,25 +174,26 @@
     "persona_name": "Sphinx",
     "arcana": "Wrath",
     "level": 34,
-    "hp": 4000,
+    "hp": 11000,
     "sp": 1000,
     "stats": {
-      "strength": 22,
-      "magic": 25,
-      "endurance": 20,
-      "agility": 24,
-      "luck": 18
+      "strength": 38,
+      "magic": 28,
+      "endurance": 23,
+      "agility": 21,
+      "luck": 20
     },
     "resists": "----------",
     "skills": [
+      "Slam",
       "Wing Blast",
-      "Rapid Ascent",
-      "Sphinx Dive",
+      "Sphinx Swipe",
       "Dreadful Scream",
-      "Despair Slam"
+      "Rapid Ascent",
+      "Sphinx Dive"
     ],
     "area": "Futaba's Palace -- Chamber of Emptiness",
-    "exp": 2500,
+    "exp": 4600,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -200,25 +207,27 @@
     "persona_name": "Mammon",
     "arcana": "Greed",
     "level": 43,
-    "hp": 5000,
-    "sp": 1000,
+    "hp": 200,
+    "sp": 100,
     "stats": {
-      "strength": 25,
-      "magic": 30,
-      "endurance": 25,
-      "agility": 28,
-      "luck": 24
+      "strength": 21,
+      "magic": 22,
+      "endurance": 15,
+      "agility": 24,
+      "luck": 10
     },
     "resists": "----------",
     "skills": [
-      "Sacrifice Order",
       "Work Order",
+      "Sacrifice Order",
+      "Rakunda",
+      "Tarunda",
+      "Dekaja",
       "Famine's Breath",
-      "Famine's Scream",
-      "Triple Down"
+      "Famine's Scream"
     ],
     "area": "Okumura's Palace -- Weapon Maintenance",
-    "exp": 4000,
+    "exp": 7500,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -227,63 +236,78 @@
     "parts": [
       {
         "name": "Corporobo MDL-WKR",
-        "hp": 300,
-        "sp": 0,
-        "resists": "--w--w----",
+        "hp": 250,
+        "sp": 80,
+        "resists": "rrwrrwrrrr",
         "skills": [
-          "Assault Order",
-          "Slap"
+          "Triple Down",
+          "Assault Dive",
+          "Recarmdra"
         ]
       },
       {
         "name": "Corporobo MDL-CH",
-        "hp": 450,
-        "sp": 0,
-        "resists": "----w-w---",
+        "hp": 300,
+        "sp": 80,
+        "resists": "rrrwrrwrrr",
         "skills": [
-          "Gatling Gun",
-          "Megaton Order"
+          "Masukunda",
+          "Matarunda",
+          "Tarunda"
         ]
       },
       {
         "name": "Corporobo MDL-AM",
-        "hp": 600,
-        "sp": 0,
-        "resists": "--w---w---",
+        "hp": 350,
+        "sp": 80,
+        "resists": "rrrrwrrwrr",
         "skills": [
-          "Mabufu",
-          "Bufudyne"
+          "Agilao",
+          "Bufula",
+          "Zionga",
+          "Garula",
+          "Bufudyne",
+          "Agidyne",
+          "Ziodyne",
+          "Psio",
+          "Freila",
+          "Maziodyne"
         ]
       },
       {
         "name": "Corporobo MDL-DM",
-        "hp": 800,
-        "sp": 0,
-        "resists": "---w---w--",
+        "hp": 500,
+        "sp": 80,
+        "resists": "rrrrrwrrwr",
         "skills": [
-          "Agidyne",
-          "Maragidyne"
+          "Famine's Breath",
+          "Selfless Devotion"
         ]
       },
       {
         "name": "Corporobo MDL-GM",
-        "hp": 1100,
-        "sp": 0,
-        "resists": "-------w-w",
+        "hp": 550,
+        "sp": 80,
+        "resists": "rrrrrrwrrw",
         "skills": [
-          "Freidyne",
-          "Curse Order"
+          "Megaton Raid",
+          "Swift Strike",
+          "Rakukaja",
+          "Matarunda",
+          "Selfless Devotion"
         ]
       },
       {
         "name": "Execurobo MDL-ED",
-        "hp": 3500,
-        "sp": 0,
+        "hp": 2800,
+        "sp": 999,
         "resists": "----------",
         "skills": [
+          "Executive Punch",
+          "Makarakarn",
           "Big Bang Order",
           "Big Bang Challenge",
-          "Megaton Raid"
+          "Heat Riser"
         ]
       }
     ],
@@ -295,27 +319,32 @@
     "persona_name": "Leviathan",
     "arcana": "Envy",
     "level": 53,
-    "hp": 6500,
+    "hp": 8000,
     "sp": 2000,
     "stats": {
-      "strength": 35,
-      "magic": 36,
-      "endurance": 34,
-      "agility": 38,
+      "strength": 56,
+      "magic": 34,
+      "endurance": 30,
+      "agility": 34,
       "luck": 30
     },
     "resists": "----------",
     "skills": [
-      "Roulette Time",
+      "Roulette Time 2",
       "Penalty",
+      "Dekaja",
+      "Megidola",
       "Severing Slash",
       "Gatling Gun",
       "Hundred Slaps",
       "Heat Riser",
-      "Megidolaon"
+      "Desperation",
+      "Berserker Dance",
+      "Makarakarn",
+      "Tarukaja"
     ],
     "area": "Niijima's Palace -- Manager's Area",
-    "exp": 6500,
+    "exp": 11500,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -328,28 +357,47 @@
     "name": "Goro Akechi",
     "persona_name": "Robin Hood / Loki",
     "arcana": "Justice",
-    "level": 60,
-    "hp": 8000,
-    "sp": 2000,
+    "level": 61,
+    "hp": 0,
+    "sp": 999,
     "stats": {
-      "strength": 45,
-      "magic": 45,
-      "endurance": 42,
-      "agility": 46,
-      "luck": 38
+      "strength": 60,
+      "magic": 60,
+      "endurance": 36,
+      "agility": 50,
+      "luck": 36
     },
-    "resists": "--------rn",
+    "resists": "----------",
     "skills": [
       "Kougaon",
       "Eigaon",
+      "Megaton Raid",
       "Megidolaon",
+      "Charge",
+      "Bless Boost",
+      "Bless Amp",
+      "Curse Boost",
+      "Curse Amp",
+      "Almighty Boost",
+      "Negative Pile",
+      "Brave Blade",
+      "Deathbound",
+      "Maragion",
+      "Maeiga",
       "Laevateinn",
+      "Dekaja",
+      "Dekunda",
+      "Heat Riser",
       "Debilitate",
       "Tetrakarn",
-      "Makarakarn"
+      "Makarakarn",
+      "Desperation",
+      "Fire Boost",
+      "Almighty Amp",
+      "Ailment Boost"
     ],
     "area": "Shido's Palace -- Engine Room",
-    "exp": 8000,
+    "exp": 5700,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -357,62 +405,50 @@
     "version": "Vanilla",
     "phases": [
       {
-        "name": "Phase 1: Berserk Shadows",
-        "hp": 3000,
-        "sp": 0,
+        "name": "Phase 1",
+        "hp": 2200,
+        "sp": 999,
         "resists": "----------",
         "skills": [
-          "Assault Dive",
-          "Agidyne"
-        ],
-        "parts": [
-          {
-            "name": "Berserk Cu Chulainn",
-            "hp": 1500,
-            "sp": 0,
-            "resists": "-rn-r-----",
-            "skills": [
-              "Matarukaja",
-              "Charge",
-              "Vajra Blast"
-            ]
-          },
-          {
-            "name": "Berserk Cerberus",
-            "hp": 1500,
-            "sp": 0,
-            "resists": "---d-w----",
-            "skills": [
-              "Maragidyne",
-              "Agidyne",
-              "High Counter"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Phase 2: Robin Hood",
-        "hp": 2500,
-        "sp": 1000,
-        "resists": "--------nn",
-        "skills": [
           "Kougaon",
-          "Makougaon",
-          "Megidola",
-          "Tarukaja"
+          "Eigaon",
+          "Megaton Raid",
+          "Megidolaon",
+          "Charge",
+          "Bless Boost",
+          "Bless Amp",
+          "Curse Boost",
+          "Curse Amp",
+          "Almighty Boost"
         ]
       },
       {
-        "name": "Phase 3: Loki",
-        "hp": 2500,
-        "sp": 1000,
-        "resists": "--------nn",
+        "name": "Phase 2 (Loki)",
+        "hp": 5000,
+        "sp": 999,
+        "resists": "--------rr",
         "skills": [
+          "Negative Pile",
+          "Brave Blade",
+          "Deathbound",
+          "Maragion",
           "Eigaon",
-          "Maeigaon",
-          "Megidolaon",
+          "Maeiga",
           "Laevateinn",
-          "Debilitate"
+          "Megidolaon",
+          "Dekaja",
+          "Dekunda",
+          "Heat Riser",
+          "Debilitate",
+          "Tetrakarn",
+          "Makarakarn",
+          "Desperation",
+          "Fire Boost",
+          "Curse Boost",
+          "Curse Amp",
+          "Almighty Boost",
+          "Almighty Amp",
+          "Ailment Boost"
         ]
       }
     ],
@@ -424,31 +460,68 @@
     "persona_name": "Samael",
     "arcana": "Pride",
     "level": 63,
-    "hp": 10000,
-    "sp": 2000,
+    "hp": 0,
+    "sp": 999,
     "stats": {
-      "strength": 50,
-      "magic": 52,
-      "endurance": 48,
-      "agility": 48,
-      "luck": 40
+      "strength": 80,
+      "magic": 40,
+      "endurance": 40,
+      "agility": 38,
+      "luck": 15
     },
     "resists": "----------",
     "skills": [
-      "Wrath of God",
-      "Divine Punishment",
-      "Megidolaon",
+      "Wage War",
+      "Tarukaja",
+      "Dekaja",
+      "Dekunda",
+      "Masukunda",
+      "Makarakarn",
+      "Tetra Break",
+      "Beast King's Wrath",
+      "Arm of Destruction",
+      "Agidyne",
+      "Bufudyne",
+      "Ziodyne",
+      "Garudyne",
+      "Psiodyne",
+      "Freidyne",
+      "Kougaon",
+      "Eigaon",
+      "Royal Wing Beam",
+      "Cannon Fire",
+      "Unholy Convergence",
+      "Pyramid Blast",
+      "Tyrant's Fist",
+      "Deathbound",
+      "Evil Touch",
+      "Megidola",
+      "Heat Riser",
       "Maragidyne",
       "Mabufudyne",
       "Maziodyne",
       "Magarudyne",
       "Mapsiodyne",
       "Mafreidyne",
-      "Kougaon",
-      "Eigaon"
+      "Makougaon",
+      "Maeigaon",
+      "Hamaon",
+      "Mudoon",
+      "Foul Breath",
+      "Tyrant's Glare",
+      "Sukukaja",
+      "Tyrant's Wave",
+      "Inferno",
+      "Diamond Dust",
+      "Thunder Reign",
+      "Panta Rhei",
+      "Psycho Force",
+      "Atomic Flare",
+      "Rebellion",
+      "Debilitate"
     ],
     "area": "Shido's Palace -- Assembly Hall",
-    "exp": 12000,
+    "exp": 7600,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -457,47 +530,99 @@
     "phases": [
       {
         "name": "Phase 1: Beast of Human Sacrifice",
-        "hp": 2500,
-        "sp": 0,
-        "resists": "----n--n--",
+        "hp": 10000,
+        "sp": 999,
+        "resists": "pp--------",
         "skills": [
+          "Wage War",
+          "Tarukaja",
+          "Dekaja",
+          "Dekunda",
+          "Masukunda",
+          "Makarakarn",
+          "Tetra Break",
           "Beast King's Wrath",
-          "Arm of Carnage",
-          "War Cry"
+          "Arm of Destruction"
         ]
       },
       {
-        "name": "Phase 2: Chariot of Human Sacrifice",
-        "hp": 2500,
-        "sp": 0,
-        "resists": "rr--------",
+        "name": "Phase 2: Wings of Human Sacrifice",
+        "hp": 10000,
+        "sp": 999,
+        "resists": "--rrrrrrrr",
         "skills": [
-          "Cannon Attack",
-          "Megidolaon",
+          "Agidyne",
+          "Bufudyne",
+          "Ziodyne",
+          "Garudyne",
+          "Psiodyne",
+          "Freidyne",
+          "Kougaon",
+          "Eigaon",
+          "Royal Wing Beam"
+        ]
+      },
+      {
+        "name": "Phase 3: Tomb of Human Sacrifice",
+        "hp": 10000,
+        "sp": 999,
+        "resists": "----------",
+        "skills": [
+          "Cannon Fire",
+          "Unholy Convergence",
+          "Pyramid Blast"
+        ]
+      },
+      {
+        "name": "Phase 4: Samael",
+        "hp": 4000,
+        "sp": 999,
+        "resists": "----------",
+        "skills": [
+          "Tyrant's Fist",
+          "Deathbound",
+          "Evil Touch",
+          "Megidola",
+          "Heat Riser",
           "Dekaja"
         ]
       },
       {
-        "name": "Phase 3: Masayoshi Samael Shido",
-        "hp": 2500,
-        "sp": 1000,
-        "resists": "----------",
-        "skills": [
-          "Wrath of God",
-          "Divine Punishment",
-          "Tyrant's Wave"
-        ]
-      },
-      {
-        "name": "Phase 4: True Masayoshi Samael Shido",
-        "hp": 2500,
-        "sp": 1000,
+        "name": "Phase 5: True Samael",
+        "hp": 5800,
+        "sp": 999,
         "resists": "----------",
         "skills": [
           "Tyrant's Fist",
+          "Deathbound",
+          "Dekaja",
+          "Dekunda",
+          "Maragidyne",
+          "Mabufudyne",
+          "Maziodyne",
+          "Magarudyne",
+          "Mapsiodyne",
+          "Mafreidyne",
+          "Makougaon",
+          "Maeigaon",
+          "Megidola",
+          "Hamaon",
+          "Mudoon",
+          "Foul Breath",
           "Tyrant's Glare",
-          "Megidolaon",
-          "Charge"
+          "Tarukaja",
+          "Sukukaja",
+          "Masukunda",
+          "Tyrant's Wave",
+          "Inferno",
+          "Diamond Dust",
+          "Thunder Reign",
+          "Panta Rhei",
+          "Psycho Force",
+          "Atomic Flare",
+          "Evil Touch",
+          "Rebellion",
+          "Debilitate"
         ]
       }
     ],
@@ -507,25 +632,27 @@
   {
     "name": "Holy Grail",
     "arcana": "World",
-    "level": 70,
-    "hp": 5000,
-    "sp": 2000,
+    "level": 75,
+    "hp": 10000,
+    "sp": 999,
     "stats": {
-      "strength": 55,
-      "magic": 60,
-      "endurance": 55,
-      "agility": 45,
-      "luck": 45
+      "strength": 28,
+      "magic": 85,
+      "endurance": 23,
+      "agility": 72,
+      "luck": 41
     },
     "resists": "----------",
     "skills": [
-      "Light of the Grail",
       "Will of the People",
       "Arrow of Light",
-      "Diffraction Arrow"
+      "Diffraction Arrow",
+      "Light Edge",
+      "Gathering Light",
+      "Eternal Light"
     ],
     "area": "Depths of Mementos / Qliphoth World",
-    "exp": 10000,
+    "exp": 10970,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -538,27 +665,29 @@
     "name": "God of Control, Yaldabaoth",
     "arcana": "World",
     "level": 75,
-    "hp": 12000,
-    "sp": 5000,
+    "hp": 15000,
+    "sp": 999,
     "stats": {
-      "strength": 65,
-      "magic": 70,
-      "endurance": 65,
-      "agility": 55,
-      "luck": 50
+      "strength": 28,
+      "magic": 90,
+      "endurance": 46,
+      "agility": 72,
+      "luck": 41
     },
     "resists": "----------",
     "skills": [
-      "Rays of Control",
       "Arrow of Light",
-      "Manifestation",
-      "Distorted Gluttony",
-      "Distorted Lust",
-      "Distorted Wrath",
-      "Apex of Control"
+      "Manifest Gun",
+      "Manifest Bell",
+      "Manifest Sword",
+      "Manifest Book",
+      "Dekaja",
+      "Dekunda",
+      "Divine Apex",
+      "Rays of Control"
     ],
     "area": "Qliphoth World -- Shrine",
-    "exp": 18000,
+    "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -568,30 +697,33 @@
       {
         "name": "Gun of Execution",
         "hp": 1500,
-        "sp": 0,
-        "resists": "-r-p----r-",
+        "sp": 200,
+        "resists": "-p---p----",
         "skills": [
           "Distorted Lust",
+          "Distorted Avarice",
           "Capital Punishment",
-          "Shoot"
+          "Shoot Up"
         ]
       },
       {
-        "name": "Bell of Proclamation",
+        "name": "Bell of Declaration",
         "hp": 1500,
-        "sp": 0,
-        "resists": "-r--p-p---",
+        "sp": 200,
+        "resists": "--p---p---",
         "skills": [
           "Distorted Vanity",
           "Distorted Envy",
-          "Gospel"
+          "Gospel",
+          "Frail Law",
+          "Tough Law"
         ]
       },
       {
         "name": "Sword of Conviction",
         "hp": 1500,
-        "sp": 0,
-        "resists": "pp--p-----",
+        "sp": 200,
+        "resists": "p---p-----",
         "skills": [
           "Distorted Gluttony",
           "Sword of Judgment",
@@ -601,12 +733,17 @@
       {
         "name": "Book of Commandments",
         "hp": 1500,
-        "sp": 0,
+        "sp": 200,
         "resists": "---p---p--",
         "skills": [
           "Distorted Wrath",
           "Distorted Pride",
-          "Wrath of God"
+          "Wrath of God",
+          "Divine Punishment",
+          "Agidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne"
         ]
       }
     ],
@@ -616,96 +753,182 @@
   {
     "name": "Caroline & Justine",
     "arcana": "Strength",
-    "level": 80,
+    "level": 99,
     "hp": 16000,
-    "sp": 9999,
+    "sp": 999,
     "stats": {
-      "strength": 80,
-      "magic": 80,
-      "endurance": 80,
-      "agility": 80,
-      "luck": 80
+      "strength": 99,
+      "magic": 99,
+      "endurance": 99,
+      "agility": 99,
+      "luck": 99
     },
     "resists": "----------",
     "skills": [
-      "Riot Gun",
-      "One-shot Kill",
+      "Miracle Punch",
+      "Vajra Blast",
+      "Deathbound",
+      "God's Hand",
+      "Agidyne",
       "Maragidyne",
-      "Mabufudyne",
+      "Inferno",
+      "Blazing Hell",
+      "Ziodyne",
       "Maziodyne",
-      "Magarudyne",
+      "Thunder Reign",
+      "Wild Thunder",
+      "Psiodyne",
       "Mapsiodyne",
-      "Mafreidyne",
+      "Psycho Force",
+      "Psycho Blast",
       "Kougaon",
-      "Maeigaon",
-      "Megidolaon",
+      "Makougaon",
+      "Divine Judgement",
+      "Dekaja",
+      "Dekunda",
+      "Recarm",
       "Diarahan",
-      "Recarm"
+      "Triple Down",
+      "One-shot Kill",
+      "Riot Gun",
+      "Bufudyne",
+      "Mabufudyne",
+      "Diamond Dust",
+      "Ice Age",
+      "Garudyne",
+      "Magarudyne",
+      "Panta Rhei",
+      "Vacuum Wave",
+      "Freidyne",
+      "Mafreidyne",
+      "Atomic Flare",
+      "Cosmic Flare",
+      "Eigaon",
+      "Maeigaon",
+      "Demonic Decree"
     ],
     "area": "Velvet Room / Mementos Entrance",
-    "exp": 25000,
+    "exp": 15000,
     "drops": {
       "gem": "-",
       "item": "Omnipotent Orb"
     },
     "version": "Vanilla",
-    "phases": [
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
       {
         "name": "Caroline",
         "hp": 8000,
-        "sp": 9999,
+        "sp": 999,
         "resists": "----------",
         "skills": [
-          "Heavy Assault",
-          "Twin Attack",
+          "Miracle Punch",
+          "Vajra Blast",
+          "Deathbound",
+          "God's Hand",
+          "Agidyne",
+          "Maragidyne",
+          "Inferno",
+          "Blazing Hell",
+          "Ziodyne",
+          "Maziodyne",
+          "Thunder Reign",
+          "Wild Thunder",
+          "Psiodyne",
+          "Mapsiodyne",
+          "Psycho Force",
+          "Psycho Blast",
+          "Kougaon",
+          "Makougaon",
+          "Divine Judgement",
+          "Dekaja",
+          "Dekunda",
+          "Recarm",
           "Diarahan"
         ]
       },
       {
         "name": "Justine",
         "hp": 8000,
-        "sp": 9999,
+        "sp": 999,
         "resists": "----------",
         "skills": [
-          "Gatling Gun",
-          "All-Out Attack",
-          "Recarm"
+          "Triple Down",
+          "One-shot Kill",
+          "Riot Gun",
+          "Bufudyne",
+          "Mabufudyne",
+          "Diamond Dust",
+          "Ice Age",
+          "Garudyne",
+          "Magarudyne",
+          "Panta Rhei",
+          "Vacuum Wave",
+          "Freidyne",
+          "Mafreidyne",
+          "Atomic Flare",
+          "Cosmic Flare",
+          "Eigaon",
+          "Maeigaon",
+          "Demonic Decree",
+          "Dekaja",
+          "Dekunda",
+          "Recarm",
+          "Diarahan"
         ]
       }
-    ],
-    "isBoss": true,
-    "isMiniBoss": false
+    ]
   },
   {
     "name": "The Reaper",
     "arcana": "Death",
     "level": 85,
     "hp": 5000,
-    "sp": 9999,
+    "sp": 12000,
     "stats": {
-      "strength": 75,
-      "magic": 75,
-      "endurance": 75,
+      "strength": 99,
+      "magic": 80,
+      "endurance": 80,
       "agility": 75,
-      "luck": 75
+      "luck": 80
     },
     "resists": "----------",
     "skills": [
-      "Megidolaon",
-      "Concentrate",
-      "Heat Riser",
-      "Mudoon",
-      "Mahamaon",
+      "Vorpal Blade",
+      "One-shot Kill",
+      "Riot Gun",
       "Agidyne",
+      "Maragidyne",
       "Bufudyne",
+      "Mabufudyne",
       "Ziodyne",
-      "Garudyne"
+      "Maziodyne",
+      "Garudyne",
+      "Magarudyne",
+      "Psiodyne",
+      "Mapsiodyne",
+      "Freidyne",
+      "Mafreidyne",
+      "Hamaon",
+      "Mahamaon",
+      "Mudoon",
+      "Mamudoon",
+      "Megidola",
+      "Megidolaon",
+      "Life Leech",
+      "Spirit Leech",
+      "Concentrate",
+      "Fire Break",
+      "Ice Break",
+      "Elec Break",
+      "Wind Break"
     ],
     "area": "Mementos (Idle Encounter)",
-    "exp": 15000,
+    "exp": 65500,
     "drops": {
       "gem": "-",
-      "item": "-"
+      "item": "Divine Pillar"
     },
     "version": "Vanilla",
     "isBoss": true,
@@ -716,27 +939,22 @@
     "persona_name": null,
     "arcana": "Hanged",
     "level": 60,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 310,
+    "sp": 288,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 45,
+      "magic": 26,
+      "endurance": 46,
+      "agility": 50,
+      "luck": 47
     },
-    "resists": "--rwrrd--n",
+    "resists": "----wn--r-",
     "skills": [
-      "Psiodyne",
-      "Stagnant Air",
-      "Evil Smile",
       "Agidyne",
-      "Ghastly Wail",
-      "Drain Fire",
-      "Nuke Amp"
+      "Fire Amp"
     ],
     "area": "Tutorial",
-    "exp": 500,
+    "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -749,27 +967,22 @@
     "name": "Eligor Bicorn x2",
     "persona_name": "Eligor",
     "arcana": "Emperor",
-    "level": 16,
-    "hp": 1200,
-    "sp": 250,
+    "level": 3,
+    "hp": 180,
+    "sp": 45,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 3,
+      "magic": 2,
+      "endurance": 5,
+      "agility": 5,
+      "luck": 1
     },
-    "resists": "-rr-w----r",
+    "resists": "-rr------r",
     "skills": [
-      "Maragi",
-      "Sharp Student",
-      "Tarukaja",
-      "Double Fangs",
-      "Sukunda",
-      "Memory Blow"
+      "Cleave"
     ],
     "area": "Kamoshida's Palace -- Ryuji's Awakening",
-    "exp": 500,
+    "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -782,27 +995,24 @@
     "name": "Belphegor",
     "persona_name": null,
     "arcana": "Tower",
-    "level": 37,
-    "hp": 1200,
-    "sp": 250,
+    "level": 5,
+    "hp": 420,
+    "sp": 300,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 7,
+      "magic": 7,
+      "endurance": 6,
+      "agility": 5,
+      "luck": 4
     },
-    "resists": "--wrr--r-r",
+    "resists": "r-w-rr----",
     "skills": [
-      "Bufula",
-      "Dodge Fire",
-      "Null Rage",
-      "Ice Break",
-      "Mabufula",
-      "Concentrate"
+      "Garu",
+      "Magaru",
+      "Dia"
     ],
     "area": "Kamoshida's Palace -- Ann's Awakening",
-    "exp": 500,
+    "exp": 25,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -815,27 +1025,24 @@
     "name": "Archangel",
     "persona_name": null,
     "arcana": "Justice",
-    "level": 16,
-    "hp": 1200,
-    "sp": 250,
+    "level": 9,
+    "hp": 645,
+    "sp": 120,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 8,
+      "magic": 8,
+      "endurance": 7,
+      "agility": 6,
+      "luck": 5
     },
-    "resists": "----w---nw",
+    "resists": "--rrr---r-",
     "skills": [
-      "Hama",
-      "Dazzler",
-      "Psi",
-      "Rebellion",
-      "Makouha",
-      "Vajra Blast"
+      "Cleave",
+      "Vajra Blast",
+      "Charge"
     ],
     "area": "Kamoshida's Palace",
-    "exp": 500,
+    "exp": 105,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -847,27 +1054,24 @@
   {
     "name": "Slime Mara",
     "persona_name": "Slime",
-    "arcana": "Chariot",
-    "level": 10,
-    "hp": 1200,
-    "sp": 250,
+    "arcana": "Tower",
+    "level": 12,
+    "hp": 400,
+    "sp": 99,
     "stats": {
-      "strength": 15,
-      "magic": 15,
+      "strength": 19,
+      "magic": 11,
       "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "agility": 9,
+      "luck": 2
     },
-    "resists": "r-w--w----",
+    "resists": "--rrrrrrrr",
     "skills": [
-      "Lunge",
-      "Evil Touch",
-      "Eiha",
-      "Fire Wall",
-      "Headbutt"
+      "Assault Dive",
+      "Dia"
     ],
     "area": "Kamoshida's Palace",
-    "exp": 500,
+    "exp": 135,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -880,28 +1084,23 @@
     "name": "Nue",
     "persona_name": null,
     "arcana": "Moon",
-    "level": 20,
-    "hp": 1200,
-    "sp": 250,
+    "level": 15,
+    "hp": 318,
+    "sp": 111,
     "stats": {
-      "strength": 15,
-      "magic": 15,
+      "strength": 11,
+      "magic": 12,
       "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "agility": 17,
+      "luck": 3
     },
-    "resists": "--wr-----n",
+    "resists": "--wr-----r",
     "skills": [
       "Maeiha",
-      "Skull Cracker",
-      "Mudo",
-      "Pulinpa",
-      "Mamudo",
-      "Assault Dive",
-      "Curse Boost"
+      "Skull Cracker"
     ],
     "area": "Madarame's Palace -- Ryuji and protagonist only",
-    "exp": 500,
+    "exp": 205,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -914,27 +1113,22 @@
     "name": "Ippon-Datara Koppa Tengu x4",
     "persona_name": "Ippon-Datara",
     "arcana": "Hermit",
-    "level": 13,
-    "hp": 1200,
-    "sp": 250,
+    "level": 15,
+    "hp": 540,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
+      "strength": 39,
+      "magic": 9,
       "endurance": 15,
       "agility": 15,
-      "luck": 15
+      "luck": 11
     },
-    "resists": "--rw-r--rr",
+    "resists": "--r--p--rr",
     "skills": [
-      "Sledgehammer",
-      "Tarukaja",
-      "Resist Dizzy",
-      "Rampage",
-      "Sharp Student",
-      "Counter"
+      "Sledgehammer"
     ],
     "area": "Madarame's Palace -- Yusuke's Awakening",
-    "exp": 500,
+    "exp": 272,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -947,28 +1141,24 @@
     "name": "Shiki-Ouji",
     "persona_name": null,
     "arcana": "Chariot",
-    "level": 21,
-    "hp": 1200,
+    "level": 16,
+    "hp": 738,
     "sp": 250,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 17,
+      "magic": 13,
+      "endurance": 12,
+      "agility": 13,
+      "luck": 11
     },
-    "resists": "nn-----w-n",
+    "resists": "nn-----wnn",
     "skills": [
-      "Tarukaja",
       "Taunt",
       "Snap",
-      "Mapsi",
-      "Dekaja",
-      "Psio",
-      "Oni Kagura"
+      "Tarukaja"
     ],
     "area": "Madarame's Palace",
-    "exp": 500,
+    "exp": 444,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -981,28 +1171,25 @@
     "name": "Sui-Ki Oni x 2",
     "persona_name": "Sui-Ki",
     "arcana": "Moon",
-    "level": 24,
-    "hp": 1200,
-    "sp": 250,
+    "level": 21,
+    "hp": 950,
+    "sp": 123,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 25,
+      "magic": 10,
+      "endurance": 5,
+      "agility": 16,
+      "luck": 30
     },
     "resists": "---dr--w--",
     "skills": [
-      "Mabufu",
-      "Headbutt",
+      "Freeze Boost",
       "Bufula",
-      "Null Nuke",
-      "Wage War",
       "Mabufula",
-      "Dodge Fire"
+      "Sledgehammer"
     ],
     "area": "Kaneshiro's Palace -- Makoto's Awakening",
-    "exp": 500,
+    "exp": 428,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1015,27 +1202,24 @@
     "name": "Fuu-Ki",
     "persona_name": null,
     "arcana": "Star",
-    "level": 23,
-    "hp": 1200,
-    "sp": 250,
+    "level": 26,
+    "hp": 350,
+    "sp": 168,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 20,
+      "magic": 20,
+      "endurance": 25,
+      "agility": 22,
+      "luck": 20
     },
     "resists": "----wd----",
     "skills": [
-      "Tetra Break",
-      "Tarukaja",
       "Garula",
-      "Wind Boost",
-      "Dodge Wind",
-      "Resist Psy"
+      "Magarula",
+      "Tarukaja"
     ],
     "area": "Kaneshiro's Palace",
-    "exp": 500,
+    "exp": 468,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1048,28 +1232,25 @@
     "name": "Sui-Ki",
     "persona_name": null,
     "arcana": "Moon",
-    "level": 24,
-    "hp": 1200,
-    "sp": 250,
+    "level": 21,
+    "hp": 950,
+    "sp": 123,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 25,
+      "magic": 10,
+      "endurance": 5,
+      "agility": 16,
+      "luck": 30
     },
     "resists": "---dr--w--",
     "skills": [
-      "Mabufu",
-      "Headbutt",
+      "Freeze Boost",
       "Bufula",
-      "Null Nuke",
-      "Wage War",
       "Mabufula",
-      "Dodge Fire"
+      "Sledgehammer"
     ],
     "area": "Kaneshiro's Palace",
-    "exp": 500,
+    "exp": 428,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1082,60 +1263,87 @@
     "name": "Fuu-Ki Sui-Ki Kin-Ki",
     "persona_name": "Fuu-Ki",
     "arcana": "Star",
-    "level": 23,
-    "hp": 1200,
-    "sp": 250,
+    "level": 26,
+    "hp": 350,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 20,
+      "magic": 20,
+      "endurance": 25,
+      "agility": 22,
+      "luck": 20
     },
     "resists": "----wd----",
     "skills": [
-      "Tetra Break",
-      "Tarukaja",
       "Garula",
-      "Wind Boost",
-      "Dodge Wind",
-      "Resist Psy"
+      "Magarula",
+      "Tarukaja"
     ],
     "area": "Kaneshiro's Palace",
-    "exp": 500,
+    "exp": 1536,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Fuu-Ki",
+        "hp": 350,
+        "sp": 80,
+        "resists": "----wd----",
+        "skills": [
+          "Garula",
+          "Magarula",
+          "Tarukaja"
+        ]
+      },
+      {
+        "name": "Sui-Ki",
+        "hp": 950,
+        "sp": 123,
+        "resists": "---dr--w--",
+        "skills": [
+          "Freeze Boost",
+          "Bufula",
+          "Mabufula",
+          "Sledgehammer"
+        ]
+      },
+      {
+        "name": "Kin-Ki",
+        "hp": 600,
+        "sp": 156,
+        "resists": "rr----w---",
+        "skills": [
+          "Vajra Blast"
+        ]
+      }
+    ]
   },
   {
     "name": "Take-Minakata Oni x 2",
     "persona_name": "Take-Minakata",
     "arcana": "Hanged",
     "level": 29,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 520,
+    "sp": 153,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
+      "strength": 13,
+      "magic": 12,
+      "endurance": 12,
       "agility": 15,
-      "luck": 15
+      "luck": 11
     },
-    "resists": "----r-w--r",
+    "resists": "----p-w--r",
     "skills": [
-      "Zionga",
       "Assault Dive",
-      "Elec Break",
-      "Mazionga",
-      "Defense Master",
-      "Elec Boost"
+      "Mazionga"
     ],
     "area": "Kaneshiro's Palace",
-    "exp": 500,
+    "exp": 193,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1148,28 +1356,25 @@
     "name": "Garuda",
     "persona_name": null,
     "arcana": "Star",
-    "level": 52,
-    "hp": 1200,
-    "sp": 250,
+    "level": 29,
+    "hp": 815,
+    "sp": 237,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 20,
+      "magic": 40,
+      "endurance": 22,
+      "agility": 25,
+      "luck": 16
     },
-    "resists": "-w---r--r-",
+    "resists": "-w---p----",
     "skills": [
       "Garudyne",
-      "Heat Wave",
-      "Amrita Shower",
-      "Masukukaja",
-      "Evade Elec",
       "Magarudyne",
-      "Wind Amp"
+      "Brain Shake",
+      "Ominous Words"
     ],
     "area": "Futaba's Palace -- Outskirts",
-    "exp": 500,
+    "exp": 860,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1182,27 +1387,24 @@
     "name": "Mot Lamia Naga",
     "persona_name": "Mot",
     "arcana": "Death",
-    "level": 72,
-    "hp": 1200,
-    "sp": 250,
+    "level": 38,
+    "hp": 1080,
+    "sp": 450,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 18,
+      "magic": 45,
+      "endurance": 29,
+      "agility": 29,
+      "luck": 16
     },
-    "resists": "-r--dw---r",
+    "resists": "-----w--nd",
     "skills": [
-      "Megidola",
-      "Matarukaja",
-      "Maziodyne",
-      "Concentrate",
-      "Megidolaon",
-      "Repel Elec"
+      "Megido",
+      "Trapped Rat",
+      "Summon"
     ],
     "area": "Futaba's Palace",
-    "exp": 500,
+    "exp": 1020,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1215,172 +1417,295 @@
     "name": "Cognitive Haru's Fiance",
     "persona_name": null,
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 38,
+    "hp": 1379,
+    "sp": 650,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 51,
+      "magic": 18,
+      "endurance": 22,
+      "agility": 22,
+      "luck": 19
     },
-    "resists": "----------",
+    "resists": "------w---",
     "skills": [
-      "Attack",
-      "Megido"
+      "Brain Shake",
+      "Rakukaja",
+      "Dekaja",
+      "Dekunda"
     ],
     "area": "Okumura's Palace -- Haru's Awakening",
-    "exp": 500,
+    "exp": 3000,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Haru's Fiance",
+        "hp": 1379,
+        "sp": 650,
+        "resists": "------w---",
+        "skills": [
+          "Brain Shake",
+          "Rakukaja",
+          "Dekaja",
+          "Dekunda"
+        ]
+      },
+      {
+        "name": "Corporobo MDL-WKR x2",
+        "hp": 250,
+        "sp": 80,
+        "resists": "rrwrrwrrrr",
+        "skills": [
+          "Triple Down",
+          "Assault Dive",
+          "Recarmdra"
+        ]
+      }
+    ]
   },
   {
     "name": "Corporobo MDL-AM and Corporobo MDL-WKR x2",
     "persona_name": "Corporobo MDL-AM and Corporobo MDL-WKR",
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 43,
+    "hp": 350,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 35,
+      "magic": 35,
+      "endurance": 29,
+      "agility": 27,
+      "luck": 28
     },
-    "resists": "----------",
+    "resists": "rrrrwrrwrr",
     "skills": [
-      "Attack",
-      "Megido"
+      "Agidyne",
+      "Maragidyne",
+      "Bufudyne",
+      "Mabufudyne",
+      "Ziodyne",
+      "Maziodyne",
+      "Garudyne",
+      "Magarudyne"
     ],
     "area": "Okumura's Palace",
-    "exp": 500,
+    "exp": 400,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Corporobo MDL-AM",
+        "hp": 350,
+        "sp": 80,
+        "resists": "rrrrwrrwrr",
+        "skills": [
+          "Agidyne",
+          "Maragidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne",
+          "Maziodyne",
+          "Garudyne",
+          "Magarudyne"
+        ]
+      },
+      {
+        "name": "Corporobo MDL-WKR x2",
+        "hp": 250,
+        "sp": 80,
+        "resists": "rrwrrwrrrr",
+        "skills": [
+          "Triple Down",
+          "Assault Dive",
+          "Recarmdra"
+        ]
+      }
+    ]
   },
   {
     "name": "Corporobo MDL-DM and Corporobo MDL-WKR x3",
     "persona_name": "Corporobo MDL-DM and Corporobo MDL-WKR",
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 43,
+    "hp": 500,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 35,
+      "magic": 35,
+      "endurance": 30,
+      "agility": 29,
+      "luck": 27
     },
-    "resists": "----------",
+    "resists": "rrrrrwrrwr",
     "skills": [
-      "Attack",
-      "Megido"
+      "Famine's Breath",
+      "Famine's Scream"
     ],
     "area": "Okumura's Palace",
-    "exp": 500,
+    "exp": 600,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Corporobo MDL-DM",
+        "hp": 500,
+        "sp": 80,
+        "resists": "rrrrrwrrwr",
+        "skills": [
+          "Famine's Breath",
+          "Famine's Scream"
+        ]
+      },
+      {
+        "name": "Corporobo MDL-WKR x3",
+        "hp": 250,
+        "sp": 80,
+        "resists": "rrwrrwrrrr",
+        "skills": [
+          "Triple Down",
+          "Assault Dive",
+          "Recarmdra"
+        ]
+      }
+    ]
   },
   {
-    "name": "Corporobo MDL-GM and[Corporobo MDL-WKR x4",
-    "persona_name": "Corporobo MDL-GM and[Corporobo MDL-WKR",
+    "name": "Corporobo MDL-GM and Corporobo MDL-WKR x4",
+    "persona_name": "Corporobo MDL-GM and Corporobo MDL-WKR",
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 43,
+    "hp": 550,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 35,
+      "magic": 35,
+      "endurance": 32,
+      "agility": 31,
+      "luck": 28
     },
-    "resists": "----------",
+    "resists": "rrrrrrwrrw",
     "skills": [
-      "Attack",
-      "Megido"
+      "Megaton Raid",
+      "Swift Strike",
+      "Rakukaja",
+      "Matarunda"
     ],
     "area": "Okumura's Palace",
-    "exp": 500,
+    "exp": 800,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Corporobo MDL-GM",
+        "hp": 550,
+        "sp": 80,
+        "resists": "rrrrrrwrrw",
+        "skills": [
+          "Megaton Raid",
+          "Swift Strike",
+          "Rakukaja",
+          "Matarunda"
+        ]
+      },
+      {
+        "name": "Corporobo MDL-WKR x4",
+        "hp": 250,
+        "sp": 80,
+        "resists": "rrwrrwrrrr",
+        "skills": [
+          "Triple Down",
+          "Assault Dive",
+          "Recarmdra"
+        ]
+      }
+    ]
   },
   {
     "name": "Corporobo MDL-CH x 15",
     "persona_name": "Corporobo MDL-CH",
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 43,
+    "hp": 300,
+    "sp": 80,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 35,
+      "magic": 35,
+      "endurance": 28,
+      "agility": 29,
+      "luck": 27
     },
-    "resists": "----------",
+    "resists": "rrrwrrwrrr",
     "skills": [
-      "Attack",
-      "Megido"
+      "Masukunda",
+      "Matarunda"
     ],
     "area": "Okumura's Palace",
-    "exp": 500,
+    "exp": 2250,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Corporobo MDL-CH x15",
+        "hp": 300,
+        "sp": 80,
+        "resists": "rrrwrrwrrr",
+        "skills": [
+          "Masukunda",
+          "Matarunda"
+        ]
+      }
+    ]
   },
   {
     "name": "Ose",
     "persona_name": null,
     "arcana": "Fool",
-    "level": 42,
-    "hp": 1200,
-    "sp": 250,
+    "level": 45,
+    "hp": 393,
+    "sp": 825,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 70,
+      "magic": 28,
+      "endurance": 26,
+      "agility": 28,
+      "luck": 24
     },
-    "resists": "--r-----wn",
+    "resists": "rrrrrrrr-n",
     "skills": [
       "Oni Kagura",
-      "Counterstrike",
-      "Taunt",
+      "Rebellion",
       "Tempest Slash",
-      "Matarukaja",
-      "Heat Wave"
+      "Charge",
+      "Deathbound"
     ],
     "area": "Niijima's Palace -- Akechi's Awakening",
-    "exp": 500,
+    "exp": 393,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1393,28 +1718,26 @@
     "name": "Nebiros",
     "persona_name": null,
     "arcana": "Devil",
-    "level": 62,
-    "hp": 1200,
-    "sp": 250,
+    "level": 54,
+    "hp": 1450,
+    "sp": 350,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 28,
+      "magic": 48,
+      "endurance": 20,
+      "agility": 32,
+      "luck": 25
     },
-    "resists": "------r-wr",
+    "resists": "-----wr-wp",
     "skills": [
-      "Marin Karin",
       "Eigaon",
-      "Mamudoon",
-      "Maeigaon",
-      "Curse Amp",
-      "Evade Bless",
-      "Megidolaon"
+      "Maragion",
+      "Mapsio",
+      "Maeiga",
+      "Brain Jack"
     ],
     "area": "Niijima's Palace",
-    "exp": 500,
+    "exp": 7550,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1428,27 +1751,24 @@
     "persona_name": null,
     "arcana": "Fortune",
     "level": 52,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 609,
+    "sp": 330,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 30,
+      "magic": 48,
+      "endurance": 32,
+      "agility": 36,
+      "luck": 30
     },
     "resists": "---r-d----",
     "skills": [
-      "Ziodyne",
       "Garudyne",
-      "Nocturnal Flash",
+      "Ziodyne",
       "Diarahan",
-      "Amrita Drop",
-      "Tetraja",
-      "Samarecarm"
+      "Rakukaja"
     ],
     "area": "Niijima's Palace",
-    "exp": 500,
+    "exp": 609,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1462,27 +1782,24 @@
     "persona_name": null,
     "arcana": "Temperance",
     "level": 55,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 2030,
+    "sp": 435,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 60,
+      "magic": 80,
+      "endurance": 33,
+      "agility": 35,
+      "luck": 40
     },
     "resists": "----n-----",
     "skills": [
       "Ziodyne",
-      "Elec Break",
-      "Tentarafoo",
-      "Shock Boost",
-      "Makarakarn",
-      "Maziodyne",
-      "Evade Wind"
+      "Mazionga",
+      "Concentrate",
+      "Shock Boost"
     ],
     "area": "Niijima's Palace",
-    "exp": 500,
+    "exp": 7990,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1495,52 +1812,95 @@
     "name": "Battle Arena ( Ganesha x2, Rangda x3, Thor x1)",
     "persona_name": "Battle Arena",
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 52,
+    "hp": 632,
+    "sp": 3081,
     "stats": {
-      "strength": 15,
-      "magic": 15,
+      "strength": 30,
+      "magic": 30,
       "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "agility": 25,
+      "luck": 20
     },
-    "resists": "----------",
+    "resists": "r----dw---",
     "skills": [
-      "Attack",
-      "Megido"
+      "Cleave",
+      "Charge",
+      "Tarukaja",
+      "Rakunda"
     ],
     "area": "Niijima's Palace",
-    "exp": 500,
+    "exp": 4260,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "version": "Vanilla",
     "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": true,
+    "parts": [
+      {
+        "name": "Ganesha x2",
+        "hp": 632,
+        "sp": 3081,
+        "resists": "r----dw---",
+        "skills": [
+          "Cleave",
+          "Charge",
+          "Tarukaja",
+          "Rakunda"
+        ]
+      },
+      {
+        "name": "Rangda x3",
+        "hp": 200,
+        "sp": 711,
+        "resists": "ppn-w---wn",
+        "skills": [
+          "Eigaon",
+          "Swift Strike"
+        ]
+      },
+      {
+        "name": "Thor",
+        "hp": 700,
+        "sp": 400,
+        "resists": "----d-----",
+        "skills": [
+          "Megaton Raid",
+          "Ziodyne",
+          "Charge",
+          "Concentrate"
+        ]
+      }
+    ]
   },
   {
     "name": "Yamata no Orochi",
     "persona_name": null,
     "arcana": "Shadow",
-    "level": 25,
-    "hp": 1500,
-    "sp": 300,
+    "level": 56,
+    "hp": 3000,
+    "sp": 630,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 39,
+      "magic": 80,
+      "endurance": 30,
+      "agility": 40,
+      "luck": 40
     },
-    "resists": "----------",
+    "resists": "---d--w---",
     "skills": [
-      "Attack",
-      "Megido"
+      "Concentrate",
+      "Tarukaja",
+      "Ice Boost",
+      "Ice Amp",
+      "Bufudyne",
+      "Rakunda",
+      "Diarahan"
     ],
     "area": "Shido's Palace -- Politician Ooe",
-    "exp": 500,
+    "exp": 3800,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1553,28 +1913,31 @@
     "name": "Forneus",
     "persona_name": null,
     "arcana": "Hierophant",
-    "level": 63,
-    "hp": 1200,
-    "sp": 250,
+    "level": 57,
+    "hp": 3500,
+    "sp": 800,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 38,
+      "magic": 80,
+      "endurance": 25,
+      "agility": 41,
+      "luck": 26
     },
     "resists": "---dw-n---",
     "skills": [
       "Psiodyne",
-      "Masukunda",
-      "Marin Karin",
-      "Survival Trick",
-      "Stagnant Air",
       "Mapsiodyne",
-      "Evade Psy"
+      "Marin Karin",
+      "Pulinpa",
+      "Stagnant Air",
+      "Tarukaja",
+      "Concentrate",
+      "Psy Boost",
+      "Psy Amp",
+      "Fast Heal"
     ],
     "area": "Shido's Palace -- Former Noble",
-    "exp": 500,
+    "exp": 4100,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1588,27 +1951,26 @@
     "persona_name": "Baphomet",
     "arcana": "Devil",
     "level": 58,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 666,
+    "sp": 680,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 34,
+      "magic": 80,
+      "endurance": 36,
+      "agility": 47,
+      "luck": 38
     },
     "resists": "--r-----wn",
     "skills": [
       "Agidyne",
-      "Evade Fire",
-      "Burn Boost",
       "Bufudyne",
       "Ziodyne",
-      "Shock Boost",
-      "Freeze Boost"
+      "Burn Boost",
+      "Freeze Boost",
+      "Shock Boost"
     ],
     "area": "Shido's Palace",
-    "exp": 500,
+    "exp": 447,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1621,27 +1983,29 @@
     "name": "Hanuman Garuda x2",
     "persona_name": "Hanuman",
     "arcana": "Star",
-    "level": 64,
-    "hp": 1200,
-    "sp": 250,
+    "level": 58,
+    "hp": 2600,
+    "sp": 780,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 61,
+      "magic": 32,
+      "endurance": 35,
+      "agility": 50,
+      "luck": 50
     },
-    "resists": "---w--r-r-",
+    "resists": "--dw------",
     "skills": [
+      "Evade Ice",
       "Tempest Slash",
-      "Matarunda",
-      "Revolution",
-      "Deathbound",
-      "Tetra Break",
-      "Regenerate 3"
+      "Miracle Punch",
+      "Mazionga",
+      "Charge",
+      "Taunt",
+      "Reverse Rub",
+      "Swift Strike"
     ],
     "area": "Shido's Palace -- TV Station President",
-    "exp": 500,
+    "exp": 1900,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1654,29 +2018,27 @@
     "name": "Oberon Titania x2",
     "persona_name": "Oberon",
     "arcana": "Emperor",
-    "level": 66,
-    "hp": 1200,
-    "sp": 250,
+    "level": 59,
+    "hp": 3500,
+    "sp": 560,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 37,
+      "magic": 52,
+      "endurance": 30,
+      "agility": 60,
+      "luck": 34
     },
-    "resists": "----r-nw--",
+    "resists": "------nw--",
     "skills": [
-      "Ziodyne",
-      "Brain Jack",
-      "Heat Wave",
-      "Matarukaja",
       "Maziodyne",
-      "Psy Wall",
-      "Samarecarm",
-      "Elec Amp"
+      "Brave Blade",
+      "Hama Boost",
+      "Hamaon",
+      "Nocturnal Flash",
+      "Summon"
     ],
     "area": "Shido's Palace -- IT Company President",
-    "exp": 500,
+    "exp": 5000,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1689,28 +2051,32 @@
     "name": "Ongyo-Ki",
     "persona_name": null,
     "arcana": "Hermit",
-    "level": 75,
-    "hp": 1200,
-    "sp": 250,
+    "level": 60,
+    "hp": 5000,
+    "sp": 450,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 80,
+      "magic": 80,
+      "endurance": 44,
+      "agility": 50,
+      "luck": 41
     },
-    "resists": "rr------rr",
+    "resists": "----------",
     "skills": [
+      "Tempest Slash",
       "Myriad Slashes",
-      "Makajamaon",
-      "Pressing Stance",
-      "Arms Master",
-      "Regenerate 3",
-      "Firm Stance",
-      "Agneyastra"
+      "Curse Amp",
+      "Maeigaon",
+      "Rakunda",
+      "Foul Breath",
+      "Mudoon",
+      "Tarukaja",
+      "Marakunda",
+      "Heat Riser",
+      "Stagnant Air"
     ],
     "area": "Shido's Palace -- Yakuza Cleaner",
-    "exp": 500,
+    "exp": 6080,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1724,27 +2090,25 @@
     "persona_name": "Melchizedek",
     "arcana": "Justice",
     "level": 60,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 900,
+    "sp": 327,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 75,
+      "magic": 39,
+      "endurance": 40,
+      "agility": 60,
+      "luck": 50
     },
     "resists": "-----wr-dn",
     "skills": [
-      "Megaton Raid",
       "Hamaon",
-      "Hama Boost",
+      "Masukukaja",
       "Revolution",
-      "Mahamaon",
-      "Amrita Drop",
-      "God's Hand"
+      "God's Hand",
+      "Evade Curse"
     ],
     "area": "Depths of Mementos",
-    "exp": 500,
+    "exp": 1338,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1758,27 +2122,22 @@
     "persona_name": null,
     "arcana": "Judgement",
     "level": 74,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 3000,
+    "sp": 387,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 99,
+      "magic": 45,
+      "endurance": 5,
+      "agility": 40,
+      "luck": 99
     },
     "resists": "dd----ww-d",
     "skills": [
-      "Deathbound",
-      "Makarakarn",
-      "Spirit Drain",
-      "Survival Trick",
-      "Maeigaon",
-      "Drain Phys",
+      "Megaton Raid",
       "Gigantomachia"
     ],
     "area": "Depths of Mementos",
-    "exp": 500,
+    "exp": 2803,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1792,27 +2151,26 @@
     "persona_name": "Belial",
     "arcana": "Devil",
     "level": 68,
-    "hp": 1200,
-    "sp": 250,
+    "hp": 810,
+    "sp": 444,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 60,
+      "magic": 70,
+      "endurance": 41,
+      "agility": 50,
+      "luck": 42
     },
     "resists": "---------n",
     "skills": [
-      "Agidyne",
-      "Mamudoon",
-      "Matarunda",
-      "Survival Trick",
       "Maragidyne",
-      "Heat Up",
-      "Myriad Slashes"
+      "Myriad Slashes",
+      "Charge",
+      "Mafreidyne",
+      "Agidyne",
+      "Demonic Decree"
     ],
     "area": "Depths of Mementos",
-    "exp": 500,
+    "exp": 4555,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1825,28 +2183,27 @@
     "name": "Uriel and Angel x2",
     "persona_name": "Uriel",
     "arcana": "Justice",
-    "level": 81,
-    "hp": 1200,
-    "sp": 250,
+    "level": 72,
+    "hp": 2000,
+    "sp": 1930,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 58,
+      "magic": 58,
+      "endurance": 44,
+      "agility": 42,
+      "luck": 39
     },
-    "resists": "--n----dr-",
+    "resists": "--------n-",
     "skills": [
       "Deathbound",
-      "Myriad Slashes",
       "Bloodbath",
-      "Repel Nuke",
-      "Megidolaon",
-      "Angelic Grace",
-      "Spell Master"
+      "Myriad Slashes",
+      "Megidola",
+      "Summon",
+      "Tempest Slash"
     ],
     "area": "Qliphoth World",
-    "exp": 500,
+    "exp": 4970,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1859,28 +2216,25 @@
     "name": "Raphael",
     "persona_name": null,
     "arcana": "Lovers",
-    "level": 78,
-    "hp": 1200,
-    "sp": 250,
+    "level": 73,
+    "hp": 2600,
+    "sp": 2270,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 75,
+      "magic": 33,
+      "endurance": 51,
+      "agility": 50,
+      "luck": 36
     },
-    "resists": "---d--n-n-",
+    "resists": "--------n-",
     "skills": [
-      "Sword Dance",
-      "Charge",
-      "Dekaja",
       "Heat Riser",
-      "Growth 3",
-      "Adverse Resolve",
-      "Arms Master"
+      "Charge",
+      "Sword Dance",
+      "Dekaja"
     ],
     "area": "Qliphoth World",
-    "exp": 500,
+    "exp": 5510,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1893,29 +2247,25 @@
     "name": "Gabriel",
     "persona_name": null,
     "arcana": "Temperance",
-    "level": 77,
-    "hp": 1200,
-    "sp": 250,
+    "level": 74,
+    "hp": 3500,
+    "sp": 460,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 37,
+      "magic": 80,
+      "endurance": 49,
+      "agility": 49,
+      "luck": 29
     },
-    "resists": "------n-d-",
+    "resists": "--------n-",
     "skills": [
+      "Divine Judgement",
       "Maziodyne",
       "Mabufudyne",
-      "Divine Judgement",
-      "Ali Dance",
-      "Evade Curse",
-      "Touch n' Go",
-      "Ice Amp",
-      "Salvation"
+      "Cosmic Flare"
     ],
     "area": "Qliphoth World",
-    "exp": 500,
+    "exp": 6050,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -1928,28 +2278,36 @@
     "name": "Michael and Angel x2",
     "persona_name": "Michael",
     "arcana": "Judgement",
-    "level": 87,
-    "hp": 1200,
-    "sp": 250,
+    "level": 75,
+    "hp": 5600,
+    "sp": 3720,
     "stats": {
-      "strength": 15,
-      "magic": 15,
-      "endurance": 15,
-      "agility": 15,
-      "luck": 15
+      "strength": 68,
+      "magic": 38,
+      "endurance": 51,
+      "agility": 49,
+      "luck": 29
     },
-    "resists": "-r------rn",
+    "resists": "--------d-",
     "skills": [
-      "Divine Judgement",
-      "Mabufudyne",
-      "Debilitate",
+      "Summon",
+      "Charge",
       "Sword Dance",
-      "Mahamaon",
+      "Divine Judgement",
+      "Maziodyne",
+      "Mabufudyne",
+      "Cosmic Flare",
+      "Dekunda",
+      "Debilitate",
       "Megidolaon",
-      "Cosmic Flare"
+      "Ice Amp",
+      "Elec Amp",
+      "Nuke Amp",
+      "Almighty Boost",
+      "Almighty Amp"
     ],
     "area": "Qliphoth World",
-    "exp": 500,
+    "exp": 6600,
     "drops": {
       "gem": "-",
       "item": "-"
@@ -2013,8 +2371,8 @@
       "Maragidyne",
       "Tarukaja",
       "Attack Master",
-      "Sharp Student",
-      "Charge"
+      "Charge",
+      "Apt Pupil"
     ],
     "area": "Mementos -- Sheriruth II 14",
     "exp": 5600,
@@ -2045,9 +2403,9 @@
       "Psiodyne",
       "Eigaon",
       "Mudoon",
-      "Mapsi",
       "Brain Jack",
-      "Psy Boost"
+      "Mapsio",
+      "Curse Boost"
     ],
     "area": "Mementos -- Kaitul 3",
     "exp": 1430,
@@ -2073,7 +2431,7 @@
       "agility": 24,
       "luck": 19
     },
-    "resists": "----dwnn-n",
+    "resists": "----dwnnnn",
     "skills": [
       "Megidola",
       "Flash Bomb",
@@ -2241,7 +2599,7 @@
       "Spirit Leech"
     ],
     "area": "Mementos -- Adyeshach 3",
-    "exp": 0,
+    "exp": 1450,
     "drops": {
       "gem": "-",
       "item": "Growth 3"
@@ -2266,14 +2624,14 @@
     },
     "resists": "--w-------",
     "skills": [
-      "Life Drain",
       "One-shot Kill",
       "Dream Needle",
       "Maeiga",
-      "Attack Master"
+      "Attack Master",
+      "Life Leech"
     ],
     "area": "Mementos -- Adyeshach 3",
-    "exp": 1450,
+    "exp": 0,
     "drops": {
       "gem": "-",
       "item": "Infinite Yen"
@@ -2525,7 +2883,8 @@
       "Mazio",
       "Tarukaja",
       "Megido",
-      "Concentrate"
+      "Concentrate",
+      "Diarahan"
     ],
     "area": "Mementos -- Chemdah 2",
     "exp": 850,
@@ -2557,7 +2916,7 @@
       "Mamudo"
     ],
     "area": "Mementos -- Aiyatsbus 5",
-    "exp": 300,
+    "exp": 535,
     "drops": {
       "gem": "-",
       "item": "Evil Snow Crystal"
@@ -2746,7 +3105,7 @@
       "agility": 23,
       "luck": 20
     },
-    "resists": "--w-----wr",
+    "resists": "--w-----wp",
     "skills": [
       "Flash Bomb",
       "Mudo",
@@ -2807,7 +3166,7 @@
       "agility": 22,
       "luck": 18
     },
-    "resists": "rr---dw--r",
+    "resists": "rr---dw-rr",
     "skills": [
       "Swift Strike",
       "Rampage",
@@ -2899,7 +3258,7 @@
       "agility": 25,
       "luck": 28
     },
-    "resists": "--wrr--r-r",
+    "resists": "--wrr--r-p",
     "skills": [
       "Concentrate",
       "Mabufula",
@@ -3018,7 +3377,7 @@
       "agility": 22,
       "luck": 20
     },
-    "resists": "rr----wwrr",
+    "resists": "pp----wwrr",
     "skills": [
       "Makarakarn",
       "Abysmal Surge"
@@ -3340,7 +3699,7 @@
       "agility": 49,
       "luck": 45
     },
-    "resists": "-r--dw---r",
+    "resists": "-r--dw---p",
     "skills": [
       "Megido",
       "Megidolaon",
@@ -3369,7 +3728,7 @@
       "magic": 12,
       "endurance": 7,
       "agility": 11,
-      "luck": 33
+      "luck": 35
     },
     "resists": "-wr-----wn",
     "skills": [
@@ -3488,7 +3847,7 @@
       "agility": 50,
       "luck": 40
     },
-    "resists": "rnrrrrrr-r",
+    "resists": "rnpppppp-p",
     "skills": [],
     "area": "Path of Sheriruth II 7-9,11-13",
     "exp": 3500,
@@ -3545,7 +3904,7 @@
       "agility": 32,
       "luck": 26
     },
-    "resists": "rrn-w---wn",
+    "resists": "ppn-w---wn",
     "skills": [
       "Eigaon",
       "Swift Strike"
@@ -3604,7 +3963,7 @@
       "agility": 15,
       "luck": 11
     },
-    "resists": "----r-w--r",
+    "resists": "----p-w--r",
     "skills": [
       "Assault Dive",
       "Mazionga"
@@ -3663,7 +4022,7 @@
       "agility": 42,
       "luck": 32
     },
-    "resists": "---r--r-rw",
+    "resists": "---p--r-rw",
     "skills": [
       "Diarama",
       "Psiodyne",
@@ -3782,7 +4141,7 @@
       "agility": 15,
       "luck": 11
     },
-    "resists": "--rw-r--rr",
+    "resists": "--rw-p--rr",
     "skills": [
       "Sledgehammer"
     ],
@@ -3810,7 +4169,7 @@
       "agility": 35,
       "luck": 30
     },
-    "resists": "rn-d-dddnn",
+    "resists": "rn-dddddnn",
     "skills": [],
     "area": "Shido's Palace / Path of Sheriruth II 7-9,11-13",
     "exp": 2500,
@@ -4128,7 +4487,7 @@
       "agility": 8,
       "luck": 14
     },
-    "resists": "-wrw------",
+    "resists": "-wpw------",
     "skills": [
       "Agi"
     ],
@@ -4218,7 +4577,7 @@
       "agility": 49,
       "luck": 44
     },
-    "resists": "--wr-----n",
+    "resists": "--wp-----n",
     "skills": [
       "Bufudyne",
       "Mabufudyne",
@@ -4282,7 +4641,7 @@
       "agility": 45,
       "luck": 40
     },
-    "resists": "----r---rr",
+    "resists": "----p---rr",
     "skills": [
       "Debilitate",
       "Maziodyne",
@@ -4347,7 +4706,7 @@
       "agility": 50,
       "luck": 40
     },
-    "resists": "rnrrr-rrrr",
+    "resists": "rnppp-pppp",
     "skills": [],
     "area": "Path of Sheriruth II 7-9,11-13",
     "exp": 3000,
@@ -4486,7 +4845,7 @@
       "agility": 35,
       "luck": 25
     },
-    "resists": "-------wr-",
+    "resists": "-------wp-",
     "skills": [
       "Mabufula",
       "Matarukaja",
@@ -4631,7 +4990,7 @@
       "agility": 43,
       "luck": 46
     },
-    "resists": "-w-----rnr",
+    "resists": "-w-----pnr",
     "skills": [
       "Hamaon",
       "Makougaon",
@@ -4783,7 +5142,7 @@
       "agility": 46,
       "luck": 38
     },
-    "resists": "---w-r--rr",
+    "resists": "---w-p--rr",
     "skills": [
       "Garudyne",
       "Masukunda",
@@ -4932,7 +5291,7 @@
       "agility": 16,
       "luck": 14
     },
-    "resists": "---w-r-w--",
+    "resists": "---w-p-w--",
     "skills": [
       "Mapsi",
       "Concentrate"
@@ -5137,7 +5496,7 @@
       "agility": 26,
       "luck": 30
     },
-    "resists": "---r-----n",
+    "resists": "---p-----n",
     "skills": [
       "Bufudyne",
       "Evil Smile",
@@ -5193,7 +5552,7 @@
       "agility": 53,
       "luck": 36
     },
-    "resists": "-w---r--r-",
+    "resists": "-w---r--p-",
     "skills": [
       "Garudyne",
       "Magarudyne",
@@ -5224,7 +5583,7 @@
       "agility": 24,
       "luck": 22
     },
-    "resists": "rrrr----wn",
+    "resists": "ppr-----wn",
     "skills": [
       "Deathbound",
       "Mudoon"
@@ -5271,7 +5630,7 @@
     "arcana": "Emperor",
     "level": 75,
     "hp": 1520,
-    "sp": 522,
+    "sp": 552,
     "stats": {
       "strength": 57,
       "magic": 99,
@@ -5342,7 +5701,7 @@
       "agility": 49,
       "luck": 44
     },
-    "resists": "--rwrrd--n",
+    "resists": "--pwrrd--n",
     "skills": [
       "Psiodyne",
       "Maragion",
@@ -5584,7 +5943,7 @@
       "agility": 44,
       "luck": 35
     },
-    "resists": "--n---r--r",
+    "resists": "--n---p--r",
     "skills": [
       "Psiodyne",
       "Tentarafoo",
@@ -5616,7 +5975,7 @@
       "agility": 29,
       "luck": 25
     },
-    "resists": "---r-----n",
+    "resists": "---p-----n",
     "skills": [
       "Tempest Slash",
       "Maragion",
@@ -5676,7 +6035,7 @@
       "agility": 42,
       "luck": 40
     },
-    "resists": "-nd-----rr",
+    "resists": "-nd-----rp",
     "skills": [
       "Maragion",
       "Maeigaon",
@@ -5909,9 +6268,9 @@
     "name": "Vampire Moth",
     "persona_name": "Mothman",
     "arcana": "Moon",
-    "level": 10,
+    "level": 33,
     "hp": 340,
-    "sp": 455,
+    "sp": 204,
     "stats": {
       "strength": 22,
       "magic": 25,
@@ -5949,7 +6308,7 @@
       "agility": 24,
       "luck": 20
     },
-    "resists": "w-r----r-r",
+    "resists": "w-p----r-r",
     "skills": [
       "Tetrakarn",
       "Megidola",
@@ -6008,7 +6367,7 @@
       "agility": 40,
       "luck": 35
     },
-    "resists": "------r-wr",
+    "resists": "------r-wp",
     "skills": [
       "Mudoon",
       "Mamudoon",
@@ -6104,7 +6463,7 @@
     "resists": "-n----nw--",
     "skills": [
       "Psiodyne",
-      "Makajam"
+      "Makajama"
     ],
     "area": "Okumura's Palace / Path of Adyeshach 10-12",
     "exp": 319,
@@ -6166,7 +6525,7 @@
       "Self-destruct"
     ],
     "area": "Kaneshiro's Palace / Path of Kaitul 1-4",
-    "exp": 31,
+    "exp": 78,
     "drops": {
       "gem": "-",
       "item": "Life Stone"

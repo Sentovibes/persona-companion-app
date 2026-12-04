@@ -1888,7 +1888,7 @@
     ]
   },
   "86": {
-    "name": "Makajam",
+    "name": "Makajama",
     "element": "Ailment",
     "cost": 5,
     "costType": "SP",
@@ -1899,7 +1899,7 @@
     "effect": "Inflict Forget (high odds) to 1 foe.",
     "description": "Inflict Forget (high odds) to 1 foe.",
     "a": [
-      "Makajam",
+      "Makajama",
       "ail",
       "1 foe"
     ],

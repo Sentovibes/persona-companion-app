@@ -27,11 +27,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.models.SocialLink
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.expandable
+import com.persona.companion.ui.components.isLargeText
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.SocialLinkViewModel
 
@@ -62,7 +68,7 @@ fun SocialLinksScreen(
 
     // Re-load when gameId changes OR when protagonist preference changes (for P3P)
     val userPrefs = remember { com.persona.companion.data.UserPreferences(context) }
-    val noSpoilersMode by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
+    val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
     val socialLinkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
@@ -87,8 +93,9 @@ fun SocialLinksScreen(
                         Text(
                             text = titlePrefix,
                             color = TextPrimary,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 18.sp,
+                            modifier = Modifier.asHeading()
                         )
                         Text(
                             text = gameName,
@@ -120,23 +127,23 @@ fun SocialLinksScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 placeholder = {
                     Text(
-                        if (isP5) "Search confidant or arcana..." else "Search character or arcana...",
+                        "Search",
                         color = TextSecondary,
                         fontSize = 14.sp
                     )
                 },
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = "Search", tint = TextSecondary)
+                    Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary)
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear", tint = TextSecondary)
+                            Icon(Icons.Default.Clear, contentDescription = "Clear search", tint = TextSecondary)
                         }
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(8.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = SurfaceCard,
                     unfocusedContainerColor = SurfaceCard,
@@ -201,7 +208,7 @@ fun SocialLinksScreen(
                                 isP5 = isP5,
                                 socialLinks = filteredLinks,
                                 themeColor = themeColor,
-                                noSpoilersMode = noSpoilersMode,
+                                spoilerGuard = spoilerGuard,
                                 searchActive = searchQuery.isNotBlank(),
                                 pinnedLinks = pinnedLinks,
                                 maxedLinks = maxedLinks,
@@ -231,7 +238,7 @@ private fun SocialLinksList(
     isP5: Boolean,
     socialLinks: List<SocialLink>,
     themeColor: Color,
-    noSpoilersMode: Boolean,
+    spoilerGuard: com.persona.companion.utils.SpoilerGuard,
     searchActive: Boolean,
     pinnedLinks: Set<String>,
     maxedLinks: Set<String>,
@@ -266,24 +273,20 @@ private fun SocialLinksList(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (pinnedList.isNotEmpty()) {
             item(key = "header_pinned") {
                 SocialLinkSectionHeader(
-                    title = "PINNED",
+                    title = "Pinned",
                     count = pinnedList.size,
                     accentColor = AccentBrass
                 )
             }
             items(pinnedList, key = { "pinned_${it.arcana}" }) { socialLink ->
                 val prefKey = getPrefKey(socialLink.arcana)
-                val isSpoiler = com.persona.companion.utils.SpoilerUtils.isSpoilerSocialLink(
-                    socialLink.arcana,
-                    socialLink.characterName
-                )
                 val isRevealed = revealedSpoilers[socialLink.arcana] == true
-                val isConcealed = noSpoilersMode && isSpoiler && !isRevealed
+                val isConcealed = !isRevealed && spoilerGuard.hidesLink(gameId, socialLink.arcana, socialLink.characterName)
 
                 SocialLinkCard(
                     socialLink = socialLink,
@@ -304,19 +307,15 @@ private fun SocialLinksList(
             if (hasGroups) {
                 item(key = "header_active") {
                     SocialLinkSectionHeader(
-                        title = if (isP5) "CONFIDANTS" else "SOCIAL LINKS",
+                        title = if (isP5) "Confidants" else "Social links",
                         count = activeList.size,
                         accentColor = themeColor
                     )
                 }
             }
             items(activeList, key = { "active_${it.arcana}" }) { socialLink ->
-                val isSpoiler = com.persona.companion.utils.SpoilerUtils.isSpoilerSocialLink(
-                    socialLink.arcana,
-                    socialLink.characterName
-                )
                 val isRevealed = revealedSpoilers[socialLink.arcana] == true
-                val isConcealed = noSpoilersMode && isSpoiler && !isRevealed
+                val isConcealed = !isRevealed && spoilerGuard.hidesLink(gameId, socialLink.arcana, socialLink.characterName)
 
                 val prefKey = getPrefKey(socialLink.arcana)
                 SocialLinkCard(
@@ -340,7 +339,8 @@ private fun SocialLinksList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable { showMaxedSection = !showMaxedSection }
+                        .heightIn(min = 48.dp)
+                        .expandable(showMaxedSection || searchActive) { showMaxedSection = !showMaxedSection }
                         .padding(top = 8.dp, bottom = 2.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
@@ -349,22 +349,16 @@ private fun SocialLinksList(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(width = 3.dp, height = 14.dp)
-                                .background(AccentGreen, RoundedCornerShape(2.dp))
-                        )
                         Text(
-                            text = "MAXED (${maxedList.size})",
+                            text = "Maxed (${maxedList.size})",
                             style = MaterialTheme.typography.labelLarge,
-                            color = AccentGreen,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.6.sp
+                            color = AccentGreen.readable(),
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                     Icon(
                         imageVector = if (showMaxedSection || searchActive) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                        contentDescription = if (showMaxedSection) "Collapse maxed" else "Expand maxed",
+                        contentDescription = null,
                         tint = TextSecondary,
                         modifier = Modifier.size(18.dp)
                     )
@@ -372,12 +366,8 @@ private fun SocialLinksList(
             }
             if (showMaxedSection || searchActive) {
                 items(maxedList, key = { "maxed_${it.arcana}" }) { socialLink ->
-                    val isSpoiler = com.persona.companion.utils.SpoilerUtils.isSpoilerSocialLink(
-                        socialLink.arcana,
-                        socialLink.characterName
-                    )
                     val isRevealed = revealedSpoilers[socialLink.arcana] == true
-                    val isConcealed = noSpoilersMode && isSpoiler && !isRevealed
+                    val isConcealed = !isRevealed && spoilerGuard.hidesLink(gameId, socialLink.arcana, socialLink.characterName)
 
                     SocialLinkCard(
                         socialLink = socialLink,
@@ -405,25 +395,21 @@ private fun SocialLinkSectionHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 6.dp, bottom = 2.dp),
+            .padding(top = 8.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(width = 3.dp, height = 14.dp)
-                .background(accentColor, RoundedCornerShape(2.dp))
-        )
         Text(
             text = "$title ($count)",
             style = MaterialTheme.typography.labelLarge,
-            color = accentColor,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.6.sp
+            color = accentColor.readable(),
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.asHeading()
         )
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SocialLinkCard(
     socialLink: SocialLink,
@@ -439,20 +425,21 @@ private fun SocialLinkCard(
 ) {
     val charName = socialLink.characterName
     val hasCharName = !charName.isNullOrBlank()
+    val shownName = if (hasCharName) charName!! else socialLink.arcana
 
     if (isConcealed) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onReveal),
+                .clickable(onClickLabel = "Reveal spoiler", role = Role.Button, onClick = onReveal),
             colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(8.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(14.dp),
+                    .padding(16.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -464,8 +451,8 @@ private fun SocialLinkCard(
                         Text(
                             text = "Concealed Confidant (Spoiler)",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFE57373),
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFFE57373).readable(),
                             fontSize = 15.sp
                         )
                         Box(
@@ -473,19 +460,19 @@ private fun SocialLinkCard(
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color(0xFFE57373).copy(alpha = 0.15f))
                                 .border(1.dp, Color(0xFFE57373).copy(alpha = 0.35f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 7.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = "SPOILER",
+                                text = "Spoiler",
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFFE57373)
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFFE57373).readable()
                             )
                         }
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "Plot-critical confidant hidden · Tap to reveal",
+                        text = "Plot-critical confidant hidden, tap to reveal",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextDisabled,
                         fontSize = 12.sp
@@ -493,7 +480,7 @@ private fun SocialLinkCard(
                 }
 
                 TextButton(onClick = onReveal) {
-                    Text("Reveal", color = Color(0xFFE57373), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Reveal", color = Color(0xFFE57373).readable(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -509,28 +496,29 @@ private fun SocialLinkCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .alpha(if (isMaxed && !isPinned) 0.72f else 1f)
-            .clickable(onClick = onClick),
+            .alpha(if (isMaxed && !isPinned) 0.82f else 1f)
+            .dpadEnter()
+            .clickable(role = Role.Button, onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(8.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, borderColor)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
+                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = if (hasCharName) charName!! else socialLink.arcana,
+                        text = shownName,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         color = TextPrimary,
                         fontSize = 16.sp
                     )
@@ -538,16 +526,17 @@ private fun SocialLinkCard(
                     if (hasCharName) {
                         Box(
                             modifier = Modifier
+                                .align(Alignment.CenterVertically)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(themeColor.copy(alpha = 0.15f))
                                 .border(1.dp, themeColor.copy(alpha = 0.35f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 7.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = socialLink.arcana.uppercase(),
+                                text = socialLink.arcana,
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = themeColor
+                                fontWeight = FontWeight.SemiBold,
+                                color = themeColor.readable()
                             )
                         }
                     }
@@ -555,30 +544,32 @@ private fun SocialLinkCard(
                     if (isMaxed) {
                         Box(
                             modifier = Modifier
+                                .align(Alignment.CenterVertically)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(AccentGreen.copy(alpha = 0.15f))
                                 .border(1.dp, AccentGreen.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                text = "MAX",
+                                text = "Max",
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = AccentGreen
+                                fontWeight = FontWeight.SemiBold,
+                                color = AccentGreen.readable()
                             )
                         }
                     } else if (currentRank in 1..9) {
                         Box(
                             modifier = Modifier
+                                .align(Alignment.CenterVertically)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(SurfaceRaised)
                                 .border(1.dp, Hairline, RoundedCornerShape(6.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = "Rank $currentRank/10",
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = TextSecondary
                             )
                         }
@@ -587,7 +578,7 @@ private fun SocialLinkCard(
 
                 val subtitleText = socialLink.details?.location ?: socialLink.details?.schedule
                 if (!subtitleText.isNullOrBlank()) {
-                    Spacer(Modifier.height(3.dp))
+                    Spacer(Modifier.height(4.dp))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -605,7 +596,8 @@ private fun SocialLinkCard(
                             style = MaterialTheme.typography.bodySmall,
                             color = TextSecondary,
                             fontSize = 12.sp,
-                            maxLines = 1
+                            maxLines = if (isLargeText()) 3 else 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -614,27 +606,29 @@ private fun SocialLinkCard(
             // Pin, Max, and Chevron controls
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp)
+                horizontalArrangement = Arrangement.spacedBy(0.dp)
             ) {
-                IconButton(
-                    onClick = onTogglePin,
-                    modifier = Modifier.size(36.dp)
+                IconToggleButton(
+                    checked = isPinned,
+                    onCheckedChange = { onTogglePin() },
+                    modifier = Modifier.minimumInteractiveComponentSize().size(36.dp)
                 ) {
                     Icon(
                         imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
-                        contentDescription = if (isPinned) "Unpin" else "Pin to top",
+                        contentDescription = "$shownName pinned",
                         tint = if (isPinned) AccentBrass else TextDisabled,
                         modifier = Modifier.size(18.dp)
                     )
                 }
 
-                IconButton(
-                    onClick = onToggleMax,
-                    modifier = Modifier.size(36.dp)
+                IconToggleButton(
+                    checked = isMaxed,
+                    onCheckedChange = { onToggleMax() },
+                    modifier = Modifier.minimumInteractiveComponentSize().size(36.dp)
                 ) {
                     Icon(
                         imageVector = if (isMaxed) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                        contentDescription = if (isMaxed) "Unmark maxed" else "Mark maxed",
+                        contentDescription = "$shownName maxed",
                         tint = if (isMaxed) AccentGreen else TextDisabled,
                         modifier = Modifier.size(18.dp)
                     )
@@ -642,7 +636,7 @@ private fun SocialLinkCard(
 
                 Icon(
                     imageVector = Icons.Default.ChevronRight,
-                    contentDescription = "View",
+                    contentDescription = null,
                     tint = TextSecondary.copy(alpha = 0.5f),
                     modifier = Modifier.size(20.dp)
                 )

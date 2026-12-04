@@ -1,6 +1,6 @@
 package com.persona.companion.ui.screens
 
-import androidx.compose.animation.*
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,12 +15,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.RequestEntity
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.expandedState
+import com.persona.companion.ui.components.readAsOne
+import com.persona.companion.ui.components.ExpandEnter
+import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.RequestViewModel
 
@@ -36,7 +46,7 @@ fun RequestListScreen(
     onEnemyClick: (String) -> Unit
 ) {
     val series = remember(seriesId) { SeriesData.findSeries(seriesId) }
-    val accentColor = series?.color ?: AccentBlue
+    val accentColor = series?.color ?: AccentBrass
     
     val viewModel: RequestViewModel = viewModel()
     val requests by viewModel.requests.collectAsState()
@@ -51,7 +61,7 @@ fun RequestListScreen(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("Requests - $gameTitle", color = TextPrimary, style = MaterialTheme.typography.titleMedium) },
+                title = { Text("Requests - $gameTitle", color = TextPrimary, style = MaterialTheme.typography.titleMedium, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
@@ -70,7 +80,7 @@ fun RequestListScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { viewModel.onSearchQueryChanged(it) },
-                placeholder = { Text("Search quests / rewards...", color = TextSecondary) },
+                placeholder = { Text("Search", color = TextSecondary) },
                 leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -82,7 +92,7 @@ fun RequestListScreen(
                     unfocusedTextColor = TextPrimary,
                     cursorColor = accentColor
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(8.dp),
                 singleLine = true
             )
 
@@ -99,20 +109,20 @@ fun RequestListScreen(
                     text = "${requests.size} requests available",
                     style = MaterialTheme.typography.labelSmall,
                     color = TextSecondary,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    modifier = Modifier.announceChanges().padding(horizontal = 16.dp, vertical = 4.dp)
                 )
                 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(requests, key = { "${it.id ?: ""}_${it.episodeAigis == true}_${it.name}" }) { request ->
                         RequestCard(
                             request = request,
                             accentColor = accentColor,
                             onToggleCompletion = { completed ->
-                                viewModel.toggleRequestCompletion(request.name, gameId, completed)
+                                viewModel.toggleRequestCompletion(request, completed)
                             },
                             onEnemyClick = onEnemyClick
                         )
@@ -134,7 +144,9 @@ private fun RequestCard(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .expandedState(expanded)
+            .dpadEnter(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp),
         onClick = { expanded = !expanded }
@@ -155,8 +167,8 @@ private fun RequestCard(
                         Text(
                             text = request.id,
                             style = MaterialTheme.typography.labelMedium,
-                            color = accentColor,
-                            fontWeight = FontWeight.Bold,
+                            color = accentColor.readable(),
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                         )
                     }
@@ -164,7 +176,7 @@ private fun RequestCard(
                 Text(
                     text = request.name,
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = if (request.isCompleted) TextSecondary else TextPrimary,
                     textDecoration = if (request.isCompleted) androidx.compose.ui.text.style.TextDecoration.LineThrough else null,
                     modifier = Modifier.weight(1f)
@@ -173,10 +185,11 @@ private fun RequestCard(
                 Checkbox(
                     checked = request.isCompleted,
                     onCheckedChange = { onToggleCompletion(it) },
+                    modifier = Modifier.semantics { contentDescription = "${request.name} done" },
                     colors = CheckboxDefaults.colors(
                         checkedColor = accentColor,
                         uncheckedColor = TextSecondary,
-                        checkmarkColor = Color.White
+                        checkmarkColor = accentColor.onColor()
                     )
                 )
 
@@ -201,50 +214,51 @@ private fun RequestCard(
                 color = TextSecondary
             )
 
-            AnimatedVisibility(visible = expanded) {
+            AnimatedVisibility(visible = expanded, enter = ExpandEnter, exit = ExpandExit) {
             Column {
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = Divider.copy(alpha = 0.5f))
                 Spacer(modifier = Modifier.height(12.dp))
 
                 // Rewards
-                RequestInfoRow(Icons.Default.CardGiftcard, "REWARD", request.reward, accentColor)
+                RequestInfoRow(Icons.Default.CardGiftcard, "Reward", request.reward, accentColor)
 
                 // Common Details
                 val giver = request.giver ?: request.quest_giver
                 if (!giver.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.Person, "GIVER", giver, accentColor)
+                    RequestInfoRow(Icons.Default.Person, "Giver", giver, accentColor)
                 }
 
                 if (!request.location.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.LocationOn, "LOCATION", request.location, accentColor)
+                    RequestInfoRow(Icons.Default.LocationOn, "Location", request.location, accentColor)
                 }
 
                 if (!request.deadline.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.Event, "DEADLINE", request.deadline, accentColor)
+                    RequestInfoRow(Icons.Default.Event, "Deadline", request.deadline, accentColor)
                 }
 
                 if (!request.category.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.Category, "CATEGORY", request.category, accentColor)
+                    RequestInfoRow(Icons.Default.Category, "Category", request.category, accentColor)
                 }
 
                 if (!request.target_name.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.AdsClick, "TARGET", request.target_name, accentColor)
+                    RequestInfoRow(Icons.Default.AdsClick, "Target", request.target_name, accentColor)
                 }
 
-                if (!request.target_enemy.isNullOrBlank()) {
+                // Some requests have two targets, separated by |
+                request.target_enemy?.split("|")?.filter { it.isNotBlank() }?.forEach { enemyName ->
                     RequestInfoRow(
-                        Icons.Default.Shield, 
-                        "ENEMY DATA", 
-                        request.target_enemy, 
+                        Icons.Default.Shield,
+                        "Enemy data",
+                        enemyName,
                         accentColor,
                         isClickable = true,
-                        onClick = { onEnemyClick(request.target_enemy) }
+                        onClick = { onEnemyClick(enemyName) }
                     )
                 }
 
                 if (!request.difficulty.isNullOrBlank()) {
-                    RequestInfoRow(Icons.Default.Star, "DIFFICULTY", request.difficulty, accentColor)
+                    RequestInfoRow(Icons.Default.Star, "Difficulty", request.difficulty, accentColor)
                 }
 
                 if (!request.remarks.isNullOrBlank()) {
@@ -252,8 +266,7 @@ private fun RequestCard(
                     Text(
                         text = "Notes: ${request.remarks}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondary,
-                        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                        color = TextSecondary
                     )
                 }
             }
@@ -274,7 +287,15 @@ private fun RequestInfoRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = isClickable, onClick = onClick)
+            .then(
+                if (isClickable) {
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(onClickLabel = "Open enemy", role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier.readAsOne()
+                }
+            )
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.Top
     ) {
@@ -290,14 +311,14 @@ private fun RequestInfoRow(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 color = TextSecondary,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 fontSize = 10.sp
             )
             Text(
                 text = value,
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (isClickable) accentColor else TextPrimary,
-                fontWeight = if (isClickable) FontWeight.Bold else FontWeight.Normal
+                color = if (isClickable) accentColor.readable() else TextPrimary,
+                fontWeight = if (isClickable) FontWeight.SemiBold else FontWeight.Normal
             )
         }
     }

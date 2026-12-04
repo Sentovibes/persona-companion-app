@@ -5,18 +5,23 @@
     "level": 3,
     "hp": 300,
     "sp": 200,
-    "resists": "-r-wrnn-",
+    "resists": "r--w-nn-",
     "skills": [
       "Wind of Oblivion",
-      "Power Slash",
-      "Dekaja",
-      "Guard"
+      "Power Charge"
     ],
     "area": "Twisted Shopping District (Boss)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 3,
+      "magic": 4,
+      "endurance": 5,
+      "agility": 5,
+      "luck": 3
+    }
   },
   {
     "name": "Shadow Chie",
@@ -24,7 +29,7 @@
     "level": 6,
     "hp": 1000,
     "sp": 500,
-    "resists": "r-r-wnn-",
+    "resists": "r---wnn-",
     "skills": [
       "Mazio",
       "Bufu",
@@ -35,7 +40,14 @@
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 4,
+      "magic": 3,
+      "endurance": 2,
+      "agility": 5,
+      "luck": 4
+    }
   },
   {
     "name": "Shadow Yukiko",
@@ -53,29 +65,17 @@
     "parts": [
       {
         "name": "Shadow Yukiko",
-        "hp": 1000,
-        "sp": 500,
-        "resists": "-dw--nn-",
-        "skills": [
-          "Agi",
-          "Burn to Ashes",
-          "Double Fangs",
-          "White Wall",
-          "Terror Voice"
-        ]
+        "hp": 1050,
+        "sp": 800,
+        "resists": "-d---nn-",
+        "skills": []
       },
       {
         "name": "Charming Prince",
         "hp": 850,
         "sp": 450,
         "resists": "--w-rnn-",
-        "skills": [
-          "Diarama",
-          "Makajam",
-          "Dekunda",
-          "Sukukaja",
-          "Prince Dance"
-        ]
+        "skills": []
       }
     ]
   },
@@ -96,37 +96,41 @@
       {
         "name": "Shadow Kanji",
         "hp": 2000,
-        "sp": 600,
-        "resists": "---d-nn-",
+        "sp": 1000,
+        "resists": "-----nn-",
         "skills": [
-          "Fanatic Arts",
-          "Swift Strike",
           "Fatal End",
+          "Swift Strike",
+          "Fanatical Spark",
+          "Life Drain",
+          "Tetrakarn",
+          "Power Charge",
           "Roar of Wrath",
-          "Guiding Tendril"
+          "Forbidden Murmur"
         ]
       },
       {
         "name": "Nice Guy",
         "hp": 800,
-        "sp": 999,
-        "resists": "--w--nn-",
+        "sp": 700,
+        "resists": "rrd--nn-",
         "skills": [
+          "Dia",
           "Diarama",
+          "Tarukaja",
           "Heat Riser",
-          "Rebellious Song"
+          "Dekunda"
         ]
       },
       {
         "name": "Tough Guy",
         "hp": 800,
-        "sp": 999,
-        "resists": "-w---nn-",
+        "sp": 700,
+        "resists": "dd---nn-",
         "skills": [
           "Kill Rush",
-          "Sonic Punch",
-          "Tarukaja",
-          "Rampage"
+          "Rampage",
+          "Dekaja"
         ]
       }
     ]
@@ -139,44 +143,68 @@
     "sp": 800,
     "resists": "-----nn-",
     "skills": [
-      "Supreme Insight",
-      "Fire Break",
-      "Agilao",
+      "Mind Slice",
+      "Agi",
       "Maragi",
+      "Agilao",
+      "Maragion",
       "Bufu",
       "Mabufu",
+      "Bufula",
+      "Mabufula",
       "Zio",
       "Mazio",
-      "Mind Slice",
-      "Spirit Drain"
+      "Fire Break",
+      "Ice Break",
+      "Spirit Drain",
+      "Supreme Insight"
     ],
     "area": "Marukyu Striptease (Floor 11)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 12,
+      "magic": 30,
+      "endurance": 22,
+      "agility": 22,
+      "luck": 22
+    }
   },
   {
     "name": "Shadow Teddie",
     "arcana": "Star",
     "level": 35,
     "hp": 5000,
-    "sp": 800,
-    "resists": "--dw-nn-",
+    "sp": 1500,
+    "resists": "--d--nnr",
     "skills": [
-      "Mind Charge",
-      "Mabufudyne",
+      "Heat Wave",
+      "Bufudyne",
+      "Mabufula",
+      "Nihil Hand",
+      "Nullity Guidance",
       "Foolish Whisper",
-      "Ultra Charge",
-      "Nullity Curl",
+      "Marakunda",
       "Dekaja",
-      "Heat Wave"
+      "Dekunda",
+      "Mind Charge",
+      "Ice Break",
+      "Ultra Charge"
     ],
     "area": "Marukyu Striptease (Floor 11)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 29,
+      "magic": 20,
+      "endurance": 30,
+      "agility": 15,
+      "luck": 20
+    }
   },
   {
     "name": "Shadow Mitsuo",
@@ -194,34 +222,47 @@
     "phases": [
       {
         "name": "Mitsuo the Hero (Outer Shell)",
-        "hp": 1500,
-        "sp": 999,
-        "resists": "-----nn-",
+        "hp": 1400,
+        "sp": 1000,
+        "resists": "r----nn-",
         "skills": [
           "Command",
-          "Attack",
-          "Bomb",
-          "Spell",
-          "Gigadyne"
+          "Fight",
+          "Item",
+          "Spell"
         ]
       },
       {
         "name": "Shadow Mitsuo (True Form)",
         "hp": 4000,
-        "sp": 999,
-        "resists": "-----nn-",
+        "sp": 1000,
+        "resists": "r----nnr",
         "skills": [
+          "Character Setup",
           "Whisper",
           "Chant",
           "Prayer",
-          "Megidola",
-          "Devil's Smile",
+          "Dekunda",
+          "Dekaja",
+          "White Wall",
+          "Red Wall",
+          "Blue Wall",
+          "Green Wall",
+          "Stagnant Air",
+          "Agilao",
+          "Maragion",
+          "Bufula",
+          "Mabufula",
+          "Zionga",
+          "Mazionga",
+          "Garula",
+          "Magarula",
           "Ghastly Wail",
-          "Agidyne",
-          "Bufudyne",
-          "Ziodyne",
-          "Garudyne",
-          "Dekaja"
+          "Megidola",
+          "Evil Touch",
+          "Evil Smile",
+          "Arm Chopper",
+          "Atom Smasher"
         ]
       }
     ]
@@ -230,26 +271,42 @@
     "name": "Shadow Naoto",
     "arcana": "Fortune",
     "level": 55,
-    "hp": 6000,
-    "sp": 999,
-    "resists": "r----nn-",
+    "hp": 5500,
+    "sp": 1800,
+    "resists": "-r---nn-",
     "skills": [
-      "Mute Ray",
-      "Element Zero",
       "Brave Blade",
-      "Heat Riser",
-      "Galgalim Eyes",
       "Agidyne",
+      "Maragidyne",
       "Bufudyne",
+      "Mabufudyne",
       "Ziodyne",
+      "Maziodyne",
       "Garudyne",
-      "Dekaja"
+      "Magarudyne",
+      "Mind Charge",
+      "Heat Riser",
+      "Debilitate",
+      "Tetrakarn",
+      "Makarakarn",
+      "Dekaja",
+      "Dekunda",
+      "Element Zero",
+      "Mute Ray",
+      "Galgalim Eyes"
     ],
     "area": "Secret Laboratory (Floor B9)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 26,
+      "magic": 34,
+      "endurance": 34,
+      "agility": 25,
+      "luck": 15
+    }
   },
   {
     "name": "Kunino-sagiri",
@@ -257,87 +314,127 @@
     "level": 65,
     "hp": 8500,
     "sp": 2000,
-    "resists": "-rrrrnn-",
+    "resists": "-----nn-",
     "skills": [
-      "Quad Converge",
-      "Control",
-      "Unnerving Justice",
       "Agidyne",
-      "Bufudyne",
-      "Ziodyne",
-      "Garudyne",
       "Maragidyne",
+      "Bufudyne",
       "Mabufudyne",
+      "Ziodyne",
       "Maziodyne",
+      "Garudyne",
       "Magarudyne",
       "Fire Break",
       "Ice Break",
       "Elec Break",
       "Wind Break",
+      "God's Judgment",
+      "Quad Converge",
+      "Control",
+      "Unerring Justice",
+      "Makara Break",
+      "Tetra Break",
+      "Dekunda",
       "Dekaja",
-      "Dekunda"
+      "Life Leech",
+      "Spirit Leech"
     ],
     "area": "Heaven (Floor 10)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 60,
+      "magic": 67,
+      "endurance": 55,
+      "agility": 72,
+      "luck": 55
+    }
   },
   {
     "name": "Tohru Adachi",
     "arcana": "Jester",
     "level": 73,
-    "hp": 4500,
-    "sp": 999,
+    "hp": 4200,
+    "sp": 2200,
     "resists": "r----nn-",
     "skills": [
+      "Atom Smasher",
       "Vorpal Blade",
-      "Heat Riser",
       "Ziodyne",
       "Maziodyne",
+      "Garudyne",
+      "Magarudyne",
       "Mudoon",
+      "Power Charge",
+      "Heat Riser",
       "Dekaja",
+      "Dekunda",
       "Evil Smile",
-      "Ghastly Wail"
+      "Ghastly Wail",
+      "Foolish Whisper"
     ],
     "area": "Magatsu Inaba (Floor 3)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 65,
+      "magic": 55,
+      "endurance": 66,
+      "agility": 45,
+      "luck": 45
+    }
   },
   {
     "name": "Ameno-sagiri",
     "arcana": "Jester",
     "level": 75,
-    "hp": 9000,
-    "sp": 999,
+    "hp": 8000,
+    "sp": 2500,
     "resists": "-----nn-",
     "skills": [
-      "Nebula Oculus",
-      "Bewildering Fog",
       "Agneyastra",
-      "Quake",
-      "God's Judgement",
       "Agidyne",
-      "Bufudyne",
-      "Ziodyne",
-      "Garudyne",
       "Maragidyne",
+      "Bufudyne",
       "Mabufudyne",
+      "Ziodyne",
       "Maziodyne",
+      "Garudyne",
       "Magarudyne",
+      "God's Judgment",
+      "Megidola",
+      "Quake",
+      "Nebula Oculus",
       "Mind Charge",
       "Tarukaja",
       "Rakukaja",
       "Sukukaja",
-      "Dekaja"
+      "Matarunda",
+      "Marakunda",
+      "Masukunda",
+      "Debilitate",
+      "Dekaja",
+      "Dekunda",
+      "Foolish Whisper",
+      "Bewildering Fog",
+      "Galgalim Eyes"
     ],
     "area": "Magatsu Inaba (Floor 3)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 58,
+      "magic": 66,
+      "endurance": 64,
+      "agility": 72,
+      "luck": 46
+    }
   },
   {
     "name": "Izanami",
@@ -355,38 +452,61 @@
     "phases": [
       {
         "name": "Izanami",
-        "hp": 4500,
-        "sp": 999,
-        "resists": "r----nd-",
+        "hp": 3500,
+        "sp": 3000,
+        "resists": "r----nn-",
         "skills": [
           "Megidolaon",
-          "Mind Charge",
-          "Mabufudyne",
+          "God's Judgment",
+          "Foolish Whisper",
+          "Stagnant Air",
+          "Poison Mist",
+          "Agidyne",
           "Maragidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne",
           "Maziodyne",
+          "Garudyne",
           "Magarudyne",
+          "Hamaon",
+          "Dekunda",
           "Dekaja",
-          "Fool's Whisper"
+          "Mind Charge"
         ]
       },
       {
         "name": "Izanami-no-Okami",
         "hp": 8000,
-        "sp": 999,
-        "resists": "---d-nn-",
+        "sp": 3500,
+        "resists": "r--d-nn-",
         "skills": [
-          "Thousand Curses",
-          "Summons to Yomi",
-          "Ohoikazuchi",
-          "Kuro Ikazuchi",
-          "Fury of Yasogami",
-          "End of the World",
-          "Galgalim Eyes",
-          "Megidolaon",
+          "Agidyne",
+          "Maragidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne",
+          "Maziodyne",
+          "Garudyne",
+          "Magarudyne",
+          "Marakunda",
+          "Masukunda",
+          "Dekunda",
+          "Dekaja",
+          "Hell's Judgment",
           "Agneyastra",
-          "Debilitate",
+          "Megidolaon",
+          "Power Charge",
           "Mind Charge",
-          "Power Charge"
+          "Debilitate",
+          "Stagnant Air",
+          "Galgalim Eyes",
+          "World's End",
+          "Summons to Yomi",
+          "Fury of Yasogami",
+          "Kuro Ikazuchi",
+          "Thousand Curses",
+          "Oho Ikazuchi"
         ]
       }
     ]
@@ -423,331 +543,38 @@
   {
     "name": "Margaret",
     "arcana": "Empress",
-    "level": 99,
+    "level": 96,
     "hp": 15000,
-    "sp": 9999,
-    "resists": "rrrrrnn-",
+    "sp": 90000,
+    "resists": "-----nn-",
     "skills": [
+      "Ragnarok",
+      "Meltdown",
+      "Niflheim",
+      "Cocytus Pain",
+      "Thunder Reign",
+      "Narukami",
+      "Panta Rhei",
+      "Divine Wind",
+      "Power Charge",
+      "Mind Charge",
+      "Diarahan",
       "Megidolaon",
       "Morning Star",
-      "Hassou Tobi",
-      "Mind Charge",
-      "Power Charge",
-      "Maragidyne",
-      "Mabufudyne",
-      "Maziodyne",
-      "Magarudyne",
-      "Diarahan"
+      "Hassou Tobi"
     ],
     "area": "Heaven (Floor 10 - NG+ Secret Boss)",
     "exp": 0,
     "version": "Secret Boss",
     "isBoss": true,
-    "isMiniBoss": false
-  },
-  {
-    "name": "Avenger Knight",
-    "arcana": "Chariot",
-    "level": 11,
-    "hp": 800,
-    "sp": 500,
-    "resists": "--w--nn-",
-    "skills": [
-      "Power Slash",
-      "Bash",
-      "Tarukaja"
-    ],
-    "area": "Yukiko's Castle (Floor 5)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Contrarian King",
-    "arcana": "Emperor",
-    "level": 17,
-    "hp": 2500,
-    "sp": 999,
-    "resists": "-dwnnnn-",
-    "skills": [
-      "Rampage",
-      "Maragion",
-      "Red Wall",
-      "Brain Shake"
-    ],
-    "area": "Yukiko's Castle (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Daring Gigas",
-    "arcana": "Chariot",
-    "level": 19,
-    "hp": 1300,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Power Slash",
-      "Single Shot",
-      "Tarukaja",
-      "Rebellion"
-    ],
-    "area": "Steamy Bathhouse (Floor 7)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Intolerant Officer",
-    "arcana": "Hanged",
-    "level": 27,
-    "hp": 3000,
-    "sp": 999,
-    "resists": "---w-nn-",
-    "skills": [
-      "Torrent Shot",
-      "Bufula",
-      "Garula",
-      "Poison Mist"
-    ],
-    "area": "Steamy Bathhouse (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Amorous Snake",
-    "arcana": "Lovers",
-    "level": 33,
-    "hp": 2500,
-    "sp": 999,
-    "resists": "-w---nn-",
-    "skills": [
-      "Fire Break",
-      "Zionga",
-      "Virus Breath",
-      "Mind Slice"
-    ],
-    "area": "Marukyu Striptease (Floor 7)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Momentary Child",
-    "arcana": "Hermit",
-    "level": 40,
-    "hp": 4000,
-    "sp": 999,
-    "resists": "--w--nn-",
-    "skills": [
-      "Herculean Strike",
-      "Deathbound",
-      "Stagnant Air",
-      "Anger Voice"
-    ],
-    "area": "Marukyu Striptease (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Killing Hand",
-    "arcana": "Strength",
-    "level": 41,
-    "hp": 2800,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Fatal End",
-      "Deathbound",
-      "White Wall",
-      "Summon Almighty Hand"
-    ],
-    "area": "Void Quest (Floor 7)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Escapist Soldier",
-    "arcana": "Chariot",
-    "level": 46,
-    "hp": 4500,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Brave Blade",
-      "Mudoon",
-      "Vicious Strike",
-      "Evil Smile"
-    ],
-    "area": "Void Quest (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Dominating Machine",
-    "arcana": "Star",
-    "level": 53,
-    "hp": 4000,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Power Charge",
-      "Herculean Strike",
-      "God's Hand"
-    ],
-    "area": "Secret Laboratory (Floor B6)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Extreme Vessel",
-    "arcana": "Justice",
-    "level": 58,
-    "hp": 5500,
-    "sp": 999,
-    "resists": "----wnn-",
-    "skills": [
-      "Power Charge",
-      "God's Hand",
-      "Gigantic Fist",
-      "Virus Breath"
-    ],
-    "area": "Secret Laboratory (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "World Balance",
-    "arcana": "Justice",
-    "level": 64,
-    "hp": 5000,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Mind Charge",
-      "Agidyne",
-      "Bufudyne",
-      "Ziodyne",
-      "Garudyne"
-    ],
-    "area": "Heaven (Floor 7)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Lost Okina",
-    "arcana": "Magician",
-    "level": 69,
-    "hp": 6500,
-    "sp": 999,
-    "resists": "n-n--nn-",
-    "skills": [
-      "Ziodyne",
-      "Garudyne",
-      "Mabufudyne",
-      "Megidola",
-      "Brave Blade"
-    ],
-    "area": "Heaven (Optional Boss)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Chaos Fuzz",
-    "arcana": "Fool",
-    "level": 71,
-    "hp": 1500,
-    "sp": 999,
-    "resists": "-----nn-",
-    "skills": [
-      "Summon",
-      "Mudoon",
-      "Agidyne",
-      "Hamano"
-    ],
-    "area": "Magatsu Inaba (Floor 3)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Envious Giant",
-    "arcana": "Magician",
-    "level": 74,
-    "hp": 3000,
-    "sp": 999,
-    "resists": "---d-nn-",
-    "skills": [
-      "Megidolaon",
-      "High Counter",
-      "Tentarafoo"
-    ],
-    "area": "Magatsu Inaba (Floor 6)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Neo Minotaur",
-    "arcana": "Hanged",
-    "level": 82,
-    "hp": 5000,
-    "sp": 999,
-    "resists": "r----nn-",
-    "skills": [
-      "Brave Blade",
-      "Gigantic Fist",
-      "High Counter",
-      "Power Charge"
-    ],
-    "area": "Yomotsu Hirasaka (Floor 3)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
-  },
-  {
-    "name": "Sleeping Table",
-    "arcana": "Death",
-    "level": 84,
-    "hp": 4500,
-    "sp": 999,
-    "resists": "-n---nn-",
-    "skills": [
-      "Megidolaon",
-      "Maragidyne",
-      "Evil Smile",
-      "Ghastly Wail",
-      "Mind Charge"
-    ],
-    "area": "Yomotsu Hirasaka (Floor 6)",
-    "exp": 0,
-    "version": "Vanilla & Golden",
-    "isBoss": false,
-    "isMiniBoss": true
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 99,
+      "magic": 99,
+      "endurance": 99,
+      "agility": 99,
+      "luck": 99
+    }
   },
   {
     "name": "Lying Hablerie",
@@ -955,7 +782,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Avenger Knight B",
+    "name": "Avenger Knight",
     "arcana": "Emperor P",
     "level": 11,
     "hp": 430,
@@ -972,14 +799,15 @@
       "Skewer",
       "Poison Skewer"
     ],
-    "area": "Yukiko's Castle 5",
+    "area": "Yukiko's Castle (Floor 5)",
     "exp": 900,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Positive King",
@@ -994,7 +822,7 @@
       "agility": 5,
       "luck": 8
     },
-    "resists": "rw-r----",
+    "resists": "rw-p----",
     "skills": [
       "Summon"
     ],
@@ -1020,7 +848,7 @@
       "agility": 6,
       "luck": 9
     },
-    "resists": "r-w-----",
+    "resists": "p-w-----",
     "skills": [
       "Bash"
     ],
@@ -1103,7 +931,7 @@
       "agility": 2,
       "luck": 14
     },
-    "resists": "-rrrr---",
+    "resists": "-pppp---",
     "skills": [
       "Agi",
       "Bufu"
@@ -1180,7 +1008,7 @@
       "agility": 10,
       "luck": 4
     },
-    "resists": "--------",
+    "resists": "------w-",
     "skills": [
       "Single Shot"
     ],
@@ -1194,7 +1022,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Contrarian King B",
+    "name": "Contrarian King",
     "arcana": "Emperor P",
     "level": 17,
     "hp": 1600,
@@ -1214,14 +1042,15 @@
       "Red Wall",
       "Marakunda"
     ],
-    "area": "Yukiko's Castle 8",
+    "area": "Yukiko's Castle (Optional Boss)",
     "exp": 1800,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Cloudgirl Pot",
@@ -1317,7 +1146,7 @@
       "agility": 13,
       "luck": 12
     },
-    "resists": "--r-----",
+    "resists": "--p--w--",
     "skills": [
       "Evil Touch",
       "Summon"
@@ -1373,7 +1202,7 @@
       "agility": 10,
       "luck": 14
     },
-    "resists": "----w-n-",
+    "resists": "----wwn-",
     "skills": [
       "Ghastly Wail"
     ],
@@ -1506,7 +1335,7 @@
       "agility": 8,
       "luck": 12
     },
-    "resists": "-wwww--r",
+    "resists": "-wwwwwwr",
     "skills": [
       "Zionga",
       "Null Dizzy"
@@ -1561,7 +1390,7 @@
       "agility": 15,
       "luck": 11
     },
-    "resists": "---dwrr-",
+    "resists": "---dwpp-",
     "skills": [
       "Mazio",
       "Twin Shot",
@@ -1605,7 +1434,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Daring Gigas B",
+    "name": "Daring Gigas",
     "arcana": "Strength P",
     "level": 24,
     "hp": 928,
@@ -1626,14 +1455,15 @@
       "Counter",
       "Sharp Student"
     ],
-    "area": "Steamy Bathhouse 7",
+    "area": "Steamy Bathhouse (Floor 7)",
     "exp": 2800,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Killer Twins",
@@ -1648,7 +1478,7 @@
       "agility": 17,
       "luck": 16
     },
-    "resists": "rw-r----",
+    "resists": "rw-p----",
     "skills": [
       "Red Wall",
       "Heat Wave",
@@ -1745,7 +1575,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Intolerant Officer B",
+    "name": "Intolerant Officer",
     "arcana": "Hierophant P",
     "level": 27,
     "hp": 3000,
@@ -1764,14 +1594,15 @@
       "Bufula",
       "Garula"
     ],
-    "area": "Steamy Bathhouse 11",
+    "area": "Steamy Bathhouse (Optional Boss)",
     "exp": 4650,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Miss Gene",
@@ -1917,7 +1748,7 @@
       "agility": 19,
       "luck": 15
     },
-    "resists": "-rrrrrr-",
+    "resists": "-pppppp-",
     "skills": [],
     "area": "Marukyu Striptease 3,4",
     "exp": 420,
@@ -1989,7 +1820,7 @@
       "agility": 24,
       "luck": 17
     },
-    "resists": "rwrrrrr-",
+    "resists": "pwppppp-",
     "skills": [
       "Garula",
       "Zionga"
@@ -2066,7 +1897,7 @@
       "agility": 23,
       "luck": 20
     },
-    "resists": "-nw-r---",
+    "resists": "-nw-p---",
     "skills": [
       "Balzac",
       "Valiant Dance"
@@ -2119,7 +1950,7 @@
       "agility": 22,
       "luck": 16
     },
-    "resists": "--w-----",
+    "resists": "--w---w-",
     "skills": [
       "Hama"
     ],
@@ -2198,7 +2029,7 @@
       "agility": 22,
       "luck": 21
     },
-    "resists": "r-------",
+    "resists": "p-------",
     "skills": [
       "Bash",
       "Swift Strike",
@@ -2214,7 +2045,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Amorous Snake B",
+    "name": "Amorous Snake",
     "arcana": "Lovers P",
     "level": 33,
     "hp": 1012,
@@ -2234,14 +2065,15 @@
       "Life Drain",
       "Sharp Student"
     ],
-    "area": "Marukyu Striptease 7",
+    "area": "Marukyu Striptease (Floor 7)",
     "exp": 6300,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Blooming Bambino",
@@ -2443,7 +2275,7 @@
       "agility": 10,
       "luck": 21
     },
-    "resists": "r-------",
+    "resists": "r----ww-",
     "skills": [],
     "area": "Void Quest 1,2",
     "exp": 315,
@@ -2509,7 +2341,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Momentary Child B",
+    "name": "Momentary Child",
     "arcana": "Empress P",
     "level": 37,
     "hp": 4500,
@@ -2530,14 +2362,15 @@
       "Tarukaja",
       "Rebellion"
     ],
-    "area": "Marukyu Striptease 11",
+    "area": "Marukyu Striptease (Optional Boss)",
     "exp": 8200,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Rainy Castle",
@@ -2742,7 +2575,7 @@
       "agility": 26,
       "luck": 28
     },
-    "resists": "rrrwr---",
+    "resists": "pppwp---",
     "skills": [
       "Bufula",
       "Mabufula"
@@ -2769,7 +2602,7 @@
       "agility": 27,
       "luck": 16
     },
-    "resists": "-rrrrr--",
+    "resists": "-pppppw-",
     "skills": [
       "Garudyne"
     ],
@@ -2943,7 +2776,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Killing Hand B",
+    "name": "Killing Hand",
     "arcana": "Magician P",
     "level": 42,
     "hp": 885,
@@ -2960,14 +2793,15 @@
       "Summon",
       "Deathbound"
     ],
-    "area": "Void Quest 7",
+    "area": "Void Quest (Floor 7)",
     "exp": 8060,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Rain End Musha",
@@ -2982,7 +2816,7 @@
       "agility": 30,
       "luck": 21
     },
-    "resists": "rrrrr---",
+    "resists": "rpppp---",
     "skills": [
       "Vicious Strike",
       "Power Charge",
@@ -3063,7 +2897,7 @@
       "agility": 29,
       "luck": 29
     },
-    "resists": "rrwrr---",
+    "resists": "ppwpp---",
     "skills": [
       "Agilao",
       "Maragion"
@@ -3245,7 +3079,7 @@
       "agility": 29,
       "luck": 25
     },
-    "resists": "r-------",
+    "resists": "r----w--",
     "skills": [
       "Valiant Dance"
     ],
@@ -3298,7 +3132,7 @@
       "agility": 31,
       "luck": 30
     },
-    "resists": "rw--r---",
+    "resists": "pw--p---",
     "skills": [
       "Garudyne",
       "Anima Freeze",
@@ -3369,7 +3203,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Escapist Soldier B",
+    "name": "Escapist Soldier",
     "arcana": "Justice P",
     "level": 47,
     "hp": 3800,
@@ -3391,14 +3225,15 @@
       "Foul Breath",
       "Stagnant Air"
     ],
-    "area": "Void Quest 10",
+    "area": "Void Quest (Optional Boss)",
     "exp": 10500,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Flattering Hablerie",
@@ -3413,7 +3248,7 @@
       "agility": 32,
       "luck": 25
     },
-    "resists": "-rw--rr-",
+    "resists": "-pw--rr-",
     "skills": [
       "Agidyne",
       "Re Patra"
@@ -3440,7 +3275,7 @@
       "agility": 33,
       "luck": 30
     },
-    "resists": "-rrrr---",
+    "resists": "-pppp---",
     "skills": [
       "Valiant Dance",
       "Agidyne",
@@ -3468,7 +3303,7 @@
       "agility": 32,
       "luck": 26
     },
-    "resists": "-wrn----",
+    "resists": "-wpn----",
     "skills": [
       "Tentarafoo",
       "Makajam",
@@ -3524,7 +3359,7 @@
       "agility": 26,
       "luck": 25
     },
-    "resists": "r--wr---",
+    "resists": "r--wp---",
     "skills": [
       "Power Charge",
       "Aeon Rain",
@@ -3552,7 +3387,7 @@
       "agility": 35,
       "luck": 30
     },
-    "resists": "-r-r----",
+    "resists": "-p-p----",
     "skills": [
       "Ziodyne",
       "Poison Mist",
@@ -3580,7 +3415,7 @@
       "agility": 36,
       "luck": 27
     },
-    "resists": "--wd-r--",
+    "resists": "--wd-p--",
     "skills": [
       "Stagnant Air",
       "Mind Slice",
@@ -3637,7 +3472,7 @@
       "agility": 32,
       "luck": 32
     },
-    "resists": "---w-rn-",
+    "resists": "---w-pn-",
     "skills": [
       "Garula",
       "Magarula",
@@ -3665,7 +3500,7 @@
       "agility": 35,
       "luck": 28
     },
-    "resists": "-r-r----",
+    "resists": "-p-p----",
     "skills": [
       "Rebellion",
       "Akasha Arts",
@@ -3694,7 +3529,7 @@
       "agility": 26,
       "luck": 26
     },
-    "resists": "r-w---r-",
+    "resists": "p-w--wp-",
     "skills": [
       "Crazy Chain",
       "Fatal End"
@@ -3777,7 +3612,7 @@
       "agility": 37,
       "luck": 27
     },
-    "resists": "n-rw----",
+    "resists": "n-pw----",
     "skills": [
       "Matarukaja",
       "Kill Rush",
@@ -3833,7 +3668,7 @@
       "agility": 33,
       "luck": 32
     },
-    "resists": "----n---",
+    "resists": "----nww-",
     "skills": [
       "Life Leech",
       "Spirit Drain",
@@ -3877,7 +3712,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Dominating Machine B",
+    "name": "Dominating Machine",
     "arcana": "Justice P",
     "level": 53,
     "hp": 3070,
@@ -3895,14 +3730,15 @@
       "Power Charge",
       "Last Resort"
     ],
-    "area": "Secret Lab 4",
+    "area": "Secret Laboratory (Floor B6)",
     "exp": 12400,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Fierce Cyclops",
@@ -3943,7 +3779,7 @@
       "agility": 40,
       "luck": 40
     },
-    "resists": "-rrrr---",
+    "resists": "-rrrrww-",
     "skills": [
       "Agidyne",
       "Garudyne",
@@ -3973,7 +3809,7 @@
       "agility": 34,
       "luck": 27
     },
-    "resists": "r-wr----",
+    "resists": "r-wp----",
     "skills": [
       "Mighty Swing",
       "Hamaon",
@@ -4001,7 +3837,7 @@
       "agility": 41,
       "luck": 36
     },
-    "resists": "-wd---n-",
+    "resists": "-wd--wn-",
     "skills": [
       "Fatal End"
     ],
@@ -4055,7 +3891,7 @@
       "agility": 36,
       "luck": 31
     },
-    "resists": "--r-n---",
+    "resists": "--r-n-w-",
     "skills": [
       "Magarula",
       "Mabufula",
@@ -4084,7 +3920,7 @@
       "agility": 33,
       "luck": 27
     },
-    "resists": "r-dw----",
+    "resists": "p-dw----",
     "skills": [
       "God's Hand"
     ],
@@ -4110,7 +3946,7 @@
       "agility": 34,
       "luck": 24
     },
-    "resists": "rr-nw---",
+    "resists": "pr-nw---",
     "skills": [
       "Zionga",
       "Agilao",
@@ -4281,7 +4117,7 @@
       "agility": 40,
       "luck": 28
     },
-    "resists": "-d------",
+    "resists": "-d----w-",
     "skills": [
       "Matarukaja",
       "Gigantic Fist",
@@ -4323,7 +4159,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Extreme Vessel B",
+    "name": "Extreme Vessel",
     "arcana": "Chariot P",
     "level": 57,
     "hp": 4800,
@@ -4353,14 +4189,15 @@
       "Mind Charge",
       "Rebellion"
     ],
-    "area": "Secret Lab 9",
+    "area": "Secret Laboratory (Optional Boss)",
     "exp": 15000,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Mythical Gigas",
@@ -4568,7 +4405,7 @@
       "agility": 25,
       "luck": 25
     },
-    "resists": "rrrrr---",
+    "resists": "rppppww-",
     "skills": [
       "Last Resort"
     ],
@@ -4674,7 +4511,7 @@
       "agility": 44,
       "luck": 46
     },
-    "resists": "--dwd-n-",
+    "resists": "--dwdwn-",
     "skills": [
       "Mabufula",
       "Mudoon"
@@ -4701,7 +4538,7 @@
       "agility": 42,
       "luck": 34
     },
-    "resists": "------n-",
+    "resists": "-----wn-",
     "skills": [
       "Garudyne",
       "Magarula",
@@ -4730,7 +4567,7 @@
       "agility": 40,
       "luck": 41
     },
-    "resists": "rrrrw---",
+    "resists": "ppppw---",
     "skills": [
       "Maragion",
       "Mabufula",
@@ -4816,7 +4653,7 @@
       "agility": 42,
       "luck": 33
     },
-    "resists": "--wr----",
+    "resists": "--wp----",
     "skills": [
       "Makarakarn",
       "Power Charge",
@@ -4845,7 +4682,7 @@
       "agility": 42,
       "luck": 34
     },
-    "resists": "---r-nn-",
+    "resists": "---p-nn-",
     "skills": [
       "Ziodyne",
       "Maziodyne"
@@ -4872,7 +4709,7 @@
       "agility": 43,
       "luck": 37
     },
-    "resists": "---d----",
+    "resists": "---d-ww-",
     "skills": [
       "Megidolaon"
     ],
@@ -4898,7 +4735,7 @@
       "agility": 44,
       "luck": 44
     },
-    "resists": "--r-----",
+    "resists": "--r--w--",
     "skills": [
       "Diarama",
       "Mind Slice"
@@ -4941,7 +4778,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "World Balance B",
+    "name": "World Balance",
     "arcana": "Justice P",
     "level": 63,
     "hp": 1200,
@@ -4961,14 +4798,15 @@
       "Garudyne",
       "Mind Charge"
     ],
-    "area": "Heaven 7",
+    "area": "Heaven (Floor 7)",
     "exp": 22980,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Conviction Sword",
@@ -5066,7 +4904,7 @@
       "agility": 44,
       "luck": 29
     },
-    "resists": "-d-w----",
+    "resists": "-d-w--w-",
     "skills": [
       "Maragion",
       "Megidola",
@@ -5095,7 +4933,7 @@
       "agility": 46,
       "luck": 33
     },
-    "resists": "rrdrd---",
+    "resists": "rpdpd---",
     "skills": [
       "Power Charge",
       "Dodge Physical",
@@ -5177,7 +5015,7 @@
       "agility": 29,
       "luck": 27
     },
-    "resists": "r-w---rr",
+    "resists": "p-w--wrr",
     "skills": [
       "Auto-Mataru",
       "Seal Bomb",
@@ -5302,7 +5140,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Lost Okina B",
+    "name": "Lost Okina",
     "arcana": "Hermit P",
     "level": 67,
     "hp": 4000,
@@ -5331,14 +5169,15 @@
       "Spirit Leech",
       "Stagnant Air"
     ],
-    "area": "Heaven 10",
+    "area": "Heaven (Optional Boss)",
     "exp": 23000,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Great King",
@@ -5353,7 +5192,7 @@
       "agility": 46,
       "luck": 39
     },
-    "resists": "r---wrr-",
+    "resists": "r---wpp-",
     "skills": [
       "Valiant Dance",
       "Summon"
@@ -5380,7 +5219,7 @@
       "agility": 43,
       "luck": 42
     },
-    "resists": "-w---n--",
+    "resists": "-w---nw-",
     "skills": [
       "Bufudyne",
       "Mabufudyne",
@@ -5437,7 +5276,7 @@
       "agility": 47,
       "luck": 41
     },
-    "resists": "n-------",
+    "resists": "n----ww-",
     "skills": [
       "Rainy Death",
       "Myriad Arrows"
@@ -5464,7 +5303,7 @@
       "agility": 47,
       "luck": 39
     },
-    "resists": "--rw----",
+    "resists": "--pw----",
     "skills": [
       "Garudyne",
       "Bufudyne",
@@ -5483,7 +5322,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Chaos Fuzz B",
+    "name": "Chaos Fuzz",
     "arcana": "Magician P",
     "level": 70,
     "hp": 600,
@@ -5499,14 +5338,15 @@
     "skills": [
       "Summon"
     ],
-    "area": "Magatsu Mandala 3",
+    "area": "Magatsu Inaba (Floor 3)",
     "exp": 1820,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Glorious Hand",
@@ -5572,7 +5412,7 @@
       "agility": 43,
       "luck": 37
     },
-    "resists": "-d----r-",
+    "resists": "-d---wp-",
     "skills": [
       "Atom Smasher",
       "Ghastly Wail",
@@ -5600,7 +5440,7 @@
       "agility": 47,
       "luck": 32
     },
-    "resists": "-n-w-r--",
+    "resists": "-n-w-pw-",
     "skills": [
       "Mudoon",
       "Maragidyne"
@@ -5627,7 +5467,7 @@
       "agility": 47,
       "luck": 39
     },
-    "resists": "r----n--",
+    "resists": "r----nw-",
     "skills": [
       "Deathbound",
       "Brave Blade"
@@ -5798,7 +5638,7 @@
       "agility": 50,
       "luck": 46
     },
-    "resists": "--------",
+    "resists": "-----ww-",
     "skills": [
       "Galgalim Eyes",
       "Valiant Dance",
@@ -5856,7 +5696,7 @@
       "agility": 47,
       "luck": 33
     },
-    "resists": "rr---n--",
+    "resists": "rp---nw-",
     "skills": [
       "Akasha Arts",
       "God's Hand",
@@ -5884,7 +5724,7 @@
       "agility": 40,
       "luck": 34
     },
-    "resists": "-nrrnnn-",
+    "resists": "-nppnnn-",
     "skills": [
       "Bufudyne",
       "Mabufudyne",
@@ -5912,7 +5752,7 @@
       "agility": 48,
       "luck": 45
     },
-    "resists": "-wr-r---",
+    "resists": "-wp-p---",
     "skills": [
       "Ziodyne",
       "Maziodyne",
@@ -5971,7 +5811,7 @@
       "agility": 52,
       "luck": 70
     },
-    "resists": "--------",
+    "resists": "-----ww-",
     "skills": [
       "Evil Smile",
       "Megido",
@@ -6000,7 +5840,7 @@
       "agility": 46,
       "luck": 36
     },
-    "resists": "nr--w---",
+    "resists": "np--w---",
     "skills": [
       "Agidyne",
       "Maziodyne",
@@ -6071,7 +5911,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Envious Giant B",
+    "name": "Envious Giant",
     "arcana": "Magician P",
     "level": 75,
     "hp": 3333,
@@ -6089,14 +5929,15 @@
       "Tentarafoo",
       "High Counter"
     ],
-    "area": "Magatsu Mandala 6",
+    "area": "Magatsu Inaba (Floor 6)",
     "exp": 52370,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Minotaur III",
@@ -6111,7 +5952,7 @@
       "agility": 52,
       "luck": 29
     },
-    "resists": "-r-dw---",
+    "resists": "-p-dw---",
     "skills": [
       "Sukukaja",
       "Valiant Dance",
@@ -6140,7 +5981,7 @@
       "agility": 48,
       "luck": 40
     },
-    "resists": "------n-",
+    "resists": "-----wn-",
     "skills": [
       "Maragidyne",
       "Agidyne",
@@ -6197,7 +6038,7 @@
       "agility": 49,
       "luck": 44
     },
-    "resists": "dw----n-",
+    "resists": "dw---wn-",
     "skills": [
       "Heat Wave",
       "Seal Bomb",
@@ -6255,7 +6096,7 @@
       "agility": 50,
       "luck": 26
     },
-    "resists": "rd-wd---",
+    "resists": "pd-wd---",
     "skills": [
       "Agidyne",
       "Mind Charge",
@@ -6312,7 +6153,7 @@
       "agility": 52,
       "luck": 43
     },
-    "resists": "-----rr-",
+    "resists": "-----pp-",
     "skills": [
       "Tetrakarn",
       "Makarakarn",
@@ -6394,7 +6235,7 @@
       "agility": 37,
       "luck": 43
     },
-    "resists": "----r---",
+    "resists": "----p---",
     "skills": [
       "High Counter",
       "Golden Right",
@@ -6422,7 +6263,7 @@
       "agility": 48,
       "luck": 24
     },
-    "resists": "-w-rd---",
+    "resists": "-w-pd---",
     "skills": [
       "Power Charge"
     ],
@@ -6530,7 +6371,7 @@
       "agility": 57,
       "luck": 43
     },
-    "resists": "rwwwwrr-",
+    "resists": "pwwwwpp-",
     "skills": [
       "Life Leech",
       "Spirit Leech"
@@ -6545,7 +6386,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Neo Minotaur B",
+    "name": "Neo Minotaur",
     "arcana": "Magician P",
     "level": 78,
     "hp": 4240,
@@ -6561,14 +6402,15 @@
     "skills": [
       "Rampage"
     ],
-    "area": "Yomotsu Hirasaka 3",
+    "area": "Yomotsu Hirasaka (Floor 3)",
     "exp": 23220,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Phantom Hero",
@@ -6583,7 +6425,7 @@
       "agility": 50,
       "luck": 58
     },
-    "resists": "-w---r--",
+    "resists": "-w---pw-",
     "skills": [
       "Hamaon",
       "Mahamaon",
@@ -6612,7 +6454,7 @@
       "agility": 51,
       "luck": 42
     },
-    "resists": "-r---nn-",
+    "resists": "-p---nn-",
     "skills": [
       "Vorpal Blade",
       "Sharp Student",
@@ -6640,7 +6482,7 @@
       "agility": 54,
       "luck": 44
     },
-    "resists": "-dddd---",
+    "resists": "-ddddw--",
     "skills": [
       "Maragidyne",
       "Magarudyne",
@@ -6670,7 +6512,7 @@
       "agility": 52,
       "luck": 48
     },
-    "resists": "--w--n--",
+    "resists": "--w--nw-",
     "skills": [
       "Tempest Slash",
       "Blade of Fury",
@@ -6757,7 +6599,7 @@
       "agility": 55,
       "luck": 49
     },
-    "resists": "rrwrw---",
+    "resists": "rrwrw-w-",
     "skills": [
       "Agidyne",
       "Maragidyne",
@@ -6817,7 +6659,7 @@
       "agility": 54,
       "luck": 52
     },
-    "resists": "r---w-n-",
+    "resists": "r---wwn-",
     "skills": [
       "Garudyne",
       "Magarudyne",
@@ -6845,7 +6687,7 @@
       "agility": 53,
       "luck": 46
     },
-    "resists": "r-rw----",
+    "resists": "r-pw----",
     "skills": [
       "Old One",
       "Galgalim Eyes"
@@ -7067,7 +6909,7 @@
       "agility": 50,
       "luck": 50
     },
-    "resists": "-rrrr---",
+    "resists": "-pppp---",
     "skills": [
       "Last Resort"
     ],
@@ -7081,7 +6923,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Sleeping Table B",
+    "name": "Sleeping Table",
     "arcana": "Magician P",
     "level": 82,
     "hp": 2000,
@@ -7101,14 +6943,15 @@
       "Evil Smile",
       "Ghastly Wail"
     ],
-    "area": "Yomotsu Hirasaka 6",
+    "area": "Yomotsu Hirasaka (Floor 6)",
     "exp": 24570,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true,
+    "version": "Vanilla & Golden"
   },
   {
     "name": "Successful Junecy",
@@ -7194,6 +7037,251 @@
     "drops": {
       "gem": "-",
       "item": "Pyroxene Fiber"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Avenger Knight",
+    "arcana": "Emperor",
+    "level": 15,
+    "hp": 180,
+    "sp": 87,
+    "stats": {
+      "strength": 12,
+      "magic": 8,
+      "endurance": 11,
+      "agility": 6,
+      "luck": 7
+    },
+    "resists": "r----w--",
+    "skills": [
+      "Power Charge"
+    ],
+    "area": "Yukiko's Castle 6,7",
+    "exp": 418,
+    "drops": {
+      "gem": "-",
+      "item": "Bronze Reins"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Daring Gigas",
+    "arcana": "Strength",
+    "level": 19,
+    "hp": 225,
+    "sp": 46,
+    "stats": {
+      "strength": 23,
+      "magic": 6,
+      "endurance": 15,
+      "agility": 15,
+      "luck": 4
+    },
+    "resists": "r---w---",
+    "skills": [
+      "Sonic Punch"
+    ],
+    "area": "Steamy Bathhouse 3-8",
+    "exp": 250,
+    "drops": {
+      "gem": "-",
+      "item": "Proof of Spirit"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Amorous Snake",
+    "arcana": "Lovers",
+    "level": 69,
+    "hp": 268,
+    "sp": 183,
+    "stats": {
+      "strength": 48,
+      "magic": 45,
+      "endurance": 26,
+      "agility": 48,
+      "luck": 39
+    },
+    "resists": "--w--pw-",
+    "skills": [
+      "Poison Mist",
+      "Stagnant Air",
+      "Life Leech"
+    ],
+    "area": "Magatsu Mandala 1-3,6",
+    "exp": 4210,
+    "drops": {
+      "gem": "-",
+      "item": "Scaly Lump"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Killing Hand",
+    "arcana": "Magician",
+    "level": 32,
+    "hp": 208,
+    "sp": 179,
+    "stats": {
+      "strength": 14,
+      "magic": 20,
+      "endurance": 13,
+      "agility": 27,
+      "luck": 21
+    },
+    "resists": "----wwr-",
+    "skills": [
+      "Rebellion",
+      "Red Wall",
+      "Tetrakarn",
+      "Balzac",
+      "Recarmdra"
+    ],
+    "area": "Marukyu Striptease 5-10",
+    "exp": 510,
+    "drops": {
+      "gem": "-",
+      "item": "Glossy Clasp"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Dominating Machine",
+    "arcana": "Justice",
+    "level": 57,
+    "hp": 3500,
+    "sp": 112,
+    "stats": {
+      "strength": 43,
+      "magic": 31,
+      "endurance": 0,
+      "agility": 40,
+      "luck": 34
+    },
+    "resists": "-----nn-",
+    "skills": [
+      "Power Charge",
+      "Cruel Attack"
+    ],
+    "area": "Secret Lab 7,8",
+    "exp": 5190,
+    "drops": {
+      "gem": "-",
+      "item": "Damascus"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "World Balance",
+    "arcana": "Justice",
+    "level": 52,
+    "hp": 210,
+    "sp": 576,
+    "stats": {
+      "strength": 11,
+      "magic": 55,
+      "endurance": 21,
+      "agility": 35,
+      "luck": 34
+    },
+    "resists": "rrrrrww-",
+    "skills": [
+      "Ziodyne"
+    ],
+    "area": "Secret Lab 5,6",
+    "exp": 2450,
+    "drops": {
+      "gem": "-",
+      "item": "Shining Dish"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Chaos Fuzz",
+    "arcana": "Hierophant",
+    "level": 51,
+    "hp": 341,
+    "sp": 133,
+    "stats": {
+      "strength": 33,
+      "magic": 30,
+      "endurance": 10,
+      "agility": 30,
+      "luck": 29
+    },
+    "resists": "-pppppp-",
+    "skills": [
+      "Foolish Whisper",
+      "Rampage"
+    ],
+    "area": "Secret Lab 5,6",
+    "exp": 1490,
+    "drops": {
+      "gem": "-",
+      "item": "Platinum Lump"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Neo Minotaur",
+    "arcana": "Hanged",
+    "level": 82,
+    "hp": 5100,
+    "sp": 379,
+    "stats": {
+      "strength": 63,
+      "magic": 50,
+      "endurance": 59,
+      "agility": 54,
+      "luck": 31
+    },
+    "resists": "rw------",
+    "skills": [
+      "Akasha Arts",
+      "Vile Assault",
+      "Null Dizzy"
+    ],
+    "area": "Yomotsu Hirasaka 8",
+    "exp": 3120,
+    "drops": {
+      "gem": "-",
+      "item": "Tyrannical Hide"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Sleeping Table",
+    "arcana": "Magician",
+    "level": 71,
+    "hp": 255,
+    "sp": 60,
+    "stats": {
+      "strength": 34,
+      "magic": 56,
+      "endurance": 30,
+      "agility": 50,
+      "luck": 42
+    },
+    "resists": "pw---nn-",
+    "skills": [
+      "Megidola",
+      "Anima Freeze"
+    ],
+    "area": "Magatsu Mandala 2,3",
+    "exp": 5120,
+    "drops": {
+      "gem": "-",
+      "item": "Thought Cross"
     },
     "isBoss": false,
     "isMiniBoss": false

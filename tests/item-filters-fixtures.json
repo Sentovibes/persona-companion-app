@@ -1,0 +1,291 @@
+{
+ "p3fes": {
+  "equip": [
+   "Unisex",
+   "Aigis",
+   "Metis",
+   "Males",
+   "Koromaru",
+   "Females",
+   "Mitsuru",
+   "Yukari",
+   "Akihiko",
+   "Junpei",
+   "Protagonist",
+   "Ken",
+   "Fuuka",
+   "Shinjiro"
+  ],
+  "sources": {
+   "drop": 72,
+   "chest": 309,
+   "request": 125,
+   "trade": 42,
+   "shuffle": 136,
+   "fusion": 20,
+   "shop": 283
+  },
+  "topAttack": [
+   "Corpse Rod",
+   "Deus Xiphos",
+   "Evil Gloves"
+  ],
+  "topDefense": [
+   "Armor of Light",
+   "Aigis Armor v.100",
+   "Meseauzer"
+  ],
+  "cheapest": [
+   "Crab Bread",
+   "Fried Bread",
+   "Apple Strudel"
+  ],
+  "firstEquip": 49
+ },
+ "p3p": {
+  "equip": [
+   "Unisex",
+   "Aigis",
+   "Junpei",
+   "Female protagonist",
+   "Akihiko",
+   "Mitsuru",
+   "Yukari",
+   "Koromaru",
+   "Ken",
+   "Male protagonist",
+   "Shinjiro",
+   "Females",
+   "Males",
+   "Fuuka"
+  ],
+  "sources": {
+   "drop": 64,
+   "chest": 267,
+   "request": 150,
+   "trade": 73,
+   "shuffle": 97,
+   "fusion": 174,
+   "shop": 316
+  },
+  "topAttack": [
+   "Corpse Rod",
+   "Deus Xiphos",
+   "Evil Gloves"
+  ],
+  "topDefense": [
+   "Armor of Light",
+   "Hallowed Plate",
+   "Aura Dog Suit"
+  ],
+  "cheapest": [
+   "Crab Bread",
+   "Fried Bread",
+   "Apple Strudel"
+  ],
+  "firstEquip": 48
+ },
+ "p3r": {
+  "equip": [
+   "Unisex",
+   "Aigis",
+   "Koromaru",
+   "Protagonist",
+   "Yukari",
+   "Akihiko",
+   "Junpei",
+   "Mitsuru",
+   "Ken",
+   "Males",
+   "Females",
+   "Shinjiro",
+   "Metis",
+   "Fuuka"
+  ],
+  "sources": {
+   "drop": 195,
+   "chest": 214,
+   "request": 95,
+   "trade": 216,
+   "shuffle": 233,
+   "fusion": 43,
+   "shop": 382
+  },
+  "topAttack": [
+   "Corpse Rod",
+   "Metatronius",
+   "Masakado's Katana"
+  ],
+  "topDefense": [
+   "Armor of Light",
+   "Soul of Athena",
+   "Aura Dog Suit"
+  ],
+  "cheapest": [
+   "Apple Strudel",
+   "Crab Bread",
+   "Fried Bread"
+  ],
+  "firstEquip": 79
+ },
+ "p4": {
+  "equip": [
+   "Males",
+   "Protagonist",
+   "Females",
+   "Yosuke",
+   "Chie",
+   "Yukiko",
+   "Kanji",
+   "Teddie",
+   "Naoto",
+   "Unisex"
+  ],
+  "sources": {
+   "drop": 223,
+   "chest": 181,
+   "request": 58,
+   "trade": 279,
+   "shop": 316
+  },
+  "topAttack": [
+   "Perun Plate",
+   "Moses Sandals",
+   "Blade of Totsuka"
+  ],
+  "topDefense": [
+   "Godly Robe",
+   "Haten Robe",
+   "Full Jin-Baori"
+  ],
+  "cheapest": [
+   "Super Croquette",
+   "Dr. Salt NEO",
+   "Orange Smash"
+  ],
+  "firstEquip": 37
+ },
+ "p4g": {
+  "equip": [
+   "Protagonist",
+   "Yosuke",
+   "Yukiko",
+   "Chie",
+   "Kanji",
+   "Male",
+   "Teddie",
+   "Female",
+   "Naoto",
+   "Unisex"
+  ],
+  "sources": {
+   "drop": 242,
+   "chest": 182,
+   "request": 71,
+   "trade": 314,
+   "shuffle": 215,
+   "shop": 592
+  },
+  "topAttack": [
+   "Perun Plate",
+   "Moses Sandals",
+   "Blade of Totsuka"
+  ],
+  "topDefense": [
+   "Godly Robe",
+   "Haten Robe",
+   "Full Jin-Baori"
+  ],
+  "cheapest": [
+   "Super Croquette",
+   "Dr. Salt NEO",
+   "Orange Smash"
+  ],
+  "firstEquip": 51
+ },
+ "p5": {
+  "equip": [
+   "Morgana",
+   "Ann",
+   "Protagonist",
+   "Ryuji",
+   "Unisex",
+   "Yusuke",
+   "Makoto",
+   "Males",
+   "Females",
+   "Cats",
+   "Haru",
+   "Akechi",
+   "Futaba"
+  ],
+  "sources": {
+   "drop": 13,
+   "chest": 161,
+   "request": 23,
+   "trade": 26,
+   "negotiation": 130,
+   "fusion": 205,
+   "shop": 657
+  },
+  "topAttack": [
+   "Tyrant Pistol",
+   "Wild Hunt",
+   "Judge of the Dead"
+  ],
+  "topDefense": [
+   "Demon's Jacket+",
+   "Immortal Vest",
+   "Nekomata Coat+"
+  ],
+  "cheapest": [
+   "Fried Bread",
+   "Arginade",
+   "Odd Morsel"
+  ],
+  "firstEquip": 64
+ },
+ "p5r": {
+  "equip": [
+   "Males",
+   "Females",
+   "Morgana",
+   "Cats",
+   "Ann",
+   "Protagonist",
+   "Ryuji",
+   "Makoto",
+   "Yusuke",
+   "Haru",
+   "Unisex",
+   "Akechi",
+   "Sumire",
+   "Futaba"
+  ],
+  "sources": {
+   "drop": 3,
+   "chest": 131,
+   "request": 32,
+   "trade": 26,
+   "negotiation": 192,
+   "fusion": 436,
+   "shop": 642
+  },
+  "topAttack": [
+   "Megido Blaster",
+   "Tyrant Pistol EX",
+   "Sword of Sinai II"
+  ],
+  "topDefense": [
+   "Tantric Oath R",
+   "Death's Black Tights",
+   "Starry Wisdom Vest"
+  ],
+  "cheapest": [
+   "Fried Bread",
+   "Arginade",
+   "Muscle Drink"
+  ],
+  "firstEquip": 64
+ }
+}

@@ -1,0 +1,364 @@
+{
+  "April": {
+    "Classroom": {
+      "4/8": [
+        {
+          "Question": "Who did I say was my favorite author?",
+          "Answer": "Utsubo Kubota."
+        }
+      ],
+      "4/18": [
+        {
+          "Question": "What was the style of houses in the Jomon period called?",
+          "Answer": "Mud huts."
+        }
+      ],
+      "4/27": [
+        {
+          "Question": "Do you know when numbers were invented?",
+          "Answer": "6,000 years ago."
+        }
+      ]
+    }
+  },
+  "May": {
+    "Classroom": {
+      "5/6": [
+        {
+          "Question": "What do you call water without much calcium and magnesium?",
+          "Answer": "Soft water."
+        }
+      ],
+      "5/13": [
+        {
+          "Question": "How fast would you say the Earth rotates near the equator?",
+          "Answer": "About 1,700 km/hour."
+        }
+      ],
+      "5/15": [
+        {
+          "Question": "One of the items on the menu for the family is \"pan.\" How would you translate this to English?",
+          "Answer": "Bread."
+        }
+      ]
+    },
+    "Exam": {
+      "5/19": [
+        {
+          "Question": "How would you translate \"pan\" in English?",
+          "Answer": "Bread."
+        }
+      ],
+      "5/20": [
+        {
+          "Question": "How fast does the Earth rotate near the equator?",
+          "Answer": "Faster than sound."
+        }
+      ],
+      "5/21": [
+        {
+          "Question": "What's the name for water high in calcium and magnesium?",
+          "Answer": "Hard water."
+        }
+      ],
+      "5/22": [
+        {
+          "Question": "Where is the Kitora Tomb located?",
+          "Answer": "Nara."
+        }
+      ]
+    }
+  },
+  "June": {
+    "Classroom": {
+      "6/15": [
+        {
+          "Question": "Fill in the blank with the appropriate conjunction: \"It rained all last week, _____ it'll rain again today.\"",
+          "Answer": "And..."
+        }
+      ],
+      "6/17": [
+        {
+          "Question": "What formed the origins of magic?",
+          "Answer": "Shamanism."
+        }
+      ],
+      "6/22": [
+        {
+          "Question": "Of manta rays, squid, and jellyfish... Which of these is NOT known as a \"devilfish\"?",
+          "Answer": "Jellyfish."
+        }
+      ],
+      "6/25": [
+        {
+          "Question": "Which form of natural magic was used to look for water sources?",
+          "Answer": "Dowsing."
+        }
+      ],
+      "6/29": [
+        {
+          "Question": "When you drain the water in the tub, it swirls down the drain. Which way does the swirl go in the northern hemisphere?",
+          "Answer": "It can go either way."
+        }
+      ]
+    }
+  },
+  "July": {
+    "Classroom": {
+      "7/3": [
+        {
+          "Question": "But there's one thing you might not know about Murasaki Shikibu... And that's the way in which her achievement is recognized worldwide. Does anyone know? Junpei?",
+          "Answer": "The Global Heritage Pavilion."
+        }
+      ],
+      "7/8": [
+        {
+          "Question": "Which of these phrases is incorrect?",
+          "Answer": "I failed, it's over now."
+        }
+      ],
+      "7/9": [
+        {
+          "Question": "What law served as a foundation for the development of feudalism?",
+          "Answer": "The Konden Einen Shizaihou."
+        }
+      ],
+      "7/10": [
+        {
+          "Question": "What is the mystical study of Jewish texts?",
+          "Answer": "Kabbalah."
+        }
+      ],
+      "7/11": [
+        {
+          "Question": "What title did Taira No Masakado claim for himself?",
+          "Answer": "Imperial Prince."
+        }
+      ]
+    },
+    "Exam": {
+      "7/14": [
+        {
+          "Question": "What form of natural magic was used to find water sources?",
+          "Answer": "Dowsing."
+        }
+      ],
+      "7/15": [
+        {
+          "Question": "Which creature do some Europeans call \"devilfish\" and refuse to eat?",
+          "Answer": "Octopus."
+        }
+      ],
+      "7/16": [
+        {
+          "Question": "Who established the Kamakura Shogunate?",
+          "Answer": "Minamoto no Yoritomo."
+        }
+      ],
+      "7/17": [
+        {
+          "Question": "Which is an example of a comma splice?",
+          "Answer": "I went, I learned."
+        }
+      ]
+    }
+  },
+  "September": {
+    "Classroom": {
+      "9/1": [
+        {
+          "Question": "What do you call the phenomenon when electrical resistance is zero?",
+          "Answer": "Superconductivity."
+        }
+      ],
+      "9/10": [
+        {
+          "Question": "Etiquette demands that we say a specific phrase both before we eat and after we eat. What do we say after we eat?",
+          "Answer": "Gochisou-sama."
+        }
+      ],
+      "9/11": [
+        {
+          "Question": "Which book helped further the art of magic during the Renaissance?",
+          "Answer": "The Hermetica."
+        }
+      ],
+      "9/14": [
+        {
+          "Question": "Which of these is NOT one of Japan's prohibitions on nuclear weapons?",
+          "Answer": "Can't let others produce."
+        }
+      ],
+      "9/26": [
+        {
+          "Question": "What is the collective name for the four holy numbers in numerology?",
+          "Answer": "The Tetractys."
+        }
+      ]
+    }
+  },
+  "October": {
+    "Classroom": {
+      "10/7": [
+        {
+          "Question": "Okay, new question. Do you know why a matador's capote is red?",
+          "Answer": "To excite the audience."
+        }
+      ],
+      "10/19": [
+        {
+          "Question": "How many calendar patterns are there?",
+          "Answer": "Fourteen."
+        }
+      ],
+      "10/22": [
+        {
+          "Question": "Natto comes from soybeans, too, but how is it made?",
+          "Answer": "By fermenting them."
+        }
+      ],
+      "10/23": [
+        {
+          "Question": "Who was the founder of Theosophy, which gave rise to many magical societies?",
+          "Answer": "Madam Blavatsky."
+        }
+      ],
+      "10/26": [
+        {
+          "Question": "But which one of these things is NOT Arabic?",
+          "Answer": "Wristwatches."
+        }
+      ],
+      "10/29": [
+        {
+          "Question": "Consider milk, which contains lactic acid. One type of enzyme's function is to break lactic acid into glucose and galactose... What is that enzyme called?",
+          "Answer": "Lactase."
+        }
+      ]
+    },
+    "Exam": {
+      "10/13": [
+        {
+          "Question": "What is the number one source of stress for women?",
+          "Answer": "Husbands."
+        }
+      ],
+      "10/14": [
+        {
+          "Question": "Who founded numerology?",
+          "Answer": "Moses."
+        }
+      ],
+      "10/15": [
+        {
+          "Question": "What is superconductivity?",
+          "Answer": "Zero electrical resistance."
+        }
+      ],
+      "10/16": [
+        {
+          "Question": "The Ohnin War was one of two incidents that triggered the Sengoku era. Which was the other?",
+          "Answer": "Coup of Meiou."
+        }
+      ]
+    }
+  },
+  "November": {
+    "Classroom": {
+      "11/7": [
+        {
+          "Question": "As Sei Shounagon once said, \"Fuyu wa tsutomete...\" I'm sure you know what that means, <protagonist>.",
+          "Answer": "Winter mornings are pleasant."
+        }
+      ],
+      "11/12": [
+        {
+          "Question": "What is the ancient Indian magical text I mentioned today?",
+          "Answer": "The Upanishads."
+        }
+      ],
+      "11/30": [
+        {
+          "Question": "The chief criteria for Heian beauty was the length of a woman's hair, though cosmetics were important too. They used white makeup, plucked their eyebrows in favor of drawn on ones, and colored their teeth with limonite. But do you think the men did these things?",
+          "Answer": "They did both."
+        }
+      ]
+    }
+  },
+  "December": {
+    "Classroom": {
+      "12/7": [
+        {
+          "Question": "Which allotrope is formed by three oxygen atoms?",
+          "Answer": "Ozone."
+        }
+      ],
+      "12/11": [
+        {
+          "Question": "Do you know which of the following is correct?",
+          "Answer": "Cacti."
+        }
+      ],
+      "12/21": [
+        {
+          "Question": "What sorcery was Himiko said to have used?",
+          "Answer": "Kido."
+        }
+      ],
+      "12/22": [
+        {
+          "Question": "What is the feeling of happiness in a near-death experience called?",
+          "Answer": "Euphoria."
+        }
+      ]
+    },
+    "Exam": {
+      "12/14": [
+        {
+          "Question": "What year did the Battle of Dan-no-ura begin?",
+          "Answer": "1185."
+        }
+      ],
+      "12/15": [
+        {
+          "Question": "Which element is found in the ozone?",
+          "Answer": "Oxygen."
+        }
+      ],
+      "12/16": [
+        {
+          "Question": "Which rule relates to Lorentz force?",
+          "Answer": "Left-hand rule."
+        }
+      ],
+      "12/17": [
+        {
+          "Question": "Translate the following: \"Fuyu wa tsutomete.\"",
+          "Answer": "Winter mornings are pleasant."
+        }
+      ],
+      "12/18": [
+        {
+          "Question": "Which plural is formed correctly?",
+          "Answer": "Cacti."
+        }
+      ]
+    }
+  },
+  "January": {
+    "Classroom": {
+      "1/8": [
+        {
+          "Question": "Of the three phrases I've written on the blackboard, tell me... Which one is correct?",
+          "Answer": "It's wrong."
+        }
+      ],
+      "1/18": [
+        {
+          "Question": "I mentioned two Greek sorceresses. One was Medea; who was the other?",
+          "Answer": "Circe."
+        }
+      ]
+    }
+  }
+}

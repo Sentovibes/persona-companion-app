@@ -21,6 +21,7 @@ const PERSONA_PATHS = {
     p4g:'./data/persona4/golden_personas.json', p5:'./data/persona5/personas.json',
     p5r:'./data/persona5/royal_personas.json'
 };
+const P3R_PERSONAS = { main: PERSONA_PATHS.p3r, aigis: './data/persona3/aigis_personas.json' };
 const ENEMY_PATHS = {
     p3fes:'./data/enemies/p3fes_enemies.json', p3p:'./data/enemies/p3p_enemies.json',
     p3r:'./data/enemies/p3r_enemies.json', p4:'./data/enemies/p4_enemies.json',
@@ -28,9 +29,9 @@ const ENEMY_PATHS = {
     p5r:'./data/enemies/p5r_enemies.json'
 };
 const CLASSROOM_PATHS = {
-    p3fes:'./data/classroom/p3_classroom_answers.json', p3p:'./data/classroom/p3_classroom_answers.json',
+    p3fes:'./data/classroom/p3fes_p3p_classroom_answers.json', p3p:'./data/classroom/p3fes_p3p_classroom_answers.json',
     p3r:'./data/classroom/p3_classroom_answers.json', p4:'./data/classroom/p4_classroom_answers.json',
-    p4g:'./data/classroom/p4_classroom_answers.json', p5:'./data/classroom/p5_classroom_answers.json',
+    p4g:'./data/classroom/p4_classroom_answers.json', p5:'./data/classroom/p5_vanilla_classroom_answers.json',
     p5r:'./data/classroom/p5_classroom_answers.json'
 };
 const SL_PATHS = {
@@ -82,6 +83,8 @@ const CAT_ICONS = {
     'Shuffle Time & Negotiation': `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>`
 };
 
+const DEFAULT_SETTINGS = { showDlc:true, showEpisodeAigis:true, noSpoilersMode:false, defaultGame_p3:'p3r', defaultGame_p4:'p4g', defaultGame_p5:'p5r', p3pProtagonist:'MALE', vhUrl:'http://localhost:7770', vhAutoSync:false };
+
 function normalizeListData(raw, type) {
     if (!raw) return [];
     if (Array.isArray(raw)) return raw;
@@ -99,7 +102,7 @@ function normalizeListData(raw, type) {
             const element = item.element || ELEM_MAP[parts[1]] || parts[1] || 'Other';
             const target = item.target || parts[2] || '-';
             const cost = (item.cost !== undefined && item.cost !== null && item.cost > 0)
-                ? (item.costType ? `${item.cost} ${item.costType}` : `${item.cost} SP`)
+                ? (item.costType ? `${item.cost}${item.costType.startsWith('%') ? '' : ' '}${item.costType}` : `${item.cost} SP`)
                 : (costs[7] ? (costs[1] >= 1000 ? `${costs[7]} SP` : `${costs[7]}% HP`) : (costs[2] ? `${costs[2]} HP` : ''));
             const effect = item.effect || item.description || effects[0] || '';
             const note = item.note || effects[2] || '';
@@ -128,7 +131,7 @@ const S = {
     sort:'arcana', enemyTab:'enemies', query:'',
     enemySort:'level', enemySortDir:1, favOnly:false, ownedFilter:'all', aigisOnly:false, hideCompletedReq:false,
     classroomFilter:'all',
-    itemQuery:'', skillQuery:'', requestQuery:'',
+    itemQuery:'', itemView:'items', skillQuery:'', requestQuery:'',
     guideTab:'boss', guideQuery:'', guideBossFilter:'all', guideGiverFilter:'all', guideMonthFilter:'all',
     guidesData:{ boss:null, quest:null, day:null },
     negoTab:'matrix', negoQuery:'', negoFilter:'all', negoData:null,
@@ -144,9 +147,9 @@ const S = {
         mode:'reverse', forwardSubTab:'chamber', forwardSlots:[null, null, null],
         forwardSource:null, forwardQuery:'', activePickerSlot:null,
         skillRouteTarget:null, skillRouteSkill:null, skillRouteSkills:[], skillsList:null,
-        personaMap:{}, chart:null, byArcana:{}, specialData:{}, fissionTable:{}
+        personaMap:{}, chart:null, byArcana:{}, specialData:{}, game:null
     },
-    settings:{ showDlc:true, showEpisodeAigis:true, noSpoilersMode:false, defaultGame_p3:'p3r', defaultGame_p4:'p4g', defaultGame_p5:'p5r', p3pProtagonist:'MALE', vhUrl:'http://localhost:7770', vhAutoSync:false },
+    settings:{ ...DEFAULT_SETTINGS },
     velvetHex:{
         connected: false,
         timer: null,
@@ -156,24 +159,27 @@ const S = {
 
 /* ── Boot ──────────────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
-    S.favorites = new Set(JSON.parse(localStorage.getItem('favs')||'[]'));
-    S.ownedPersonas = new Set(JSON.parse(localStorage.getItem('owned_personas')||'[]'));
-    S.completedRequests = new Set(JSON.parse(localStorage.getItem('completed_requests')||'[]'));
-    S.pinnedSl = new Set(JSON.parse(localStorage.getItem('pinned_sl')||'[]'));
-    S.maxedSl = new Set(JSON.parse(localStorage.getItem('maxed_sl')||'[]'));
+    const readStore = key => {
+        try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; }
+    };
+    S.favorites = plainTextSet(readStore('favs'));
+    S.ownedPersonas = plainTextSet(readStore('owned_personas'));
+    S.completedRequests = plainTextSet(readStore('completed_requests'));
+    S.pinnedSl = plainTextSet(readStore('pinned_sl'));
+    S.maxedSl = plainTextSet(readStore('maxed_sl'));
     try {
         const rec = JSON.parse(localStorage.getItem('recent_items')||'null');
         if (rec && typeof rec === 'object') {
             S.recents = {
-                personas: Array.isArray(rec.personas) ? rec.personas : [],
-                enemies: Array.isArray(rec.enemies) ? rec.enemies : []
+                personas: cleanRecents(rec.personas),
+                enemies: cleanRecents(rec.enemies)
             };
         }
     } catch (_) {
         S.recents = { personas:[], enemies:[] };
     }
-    const saved = localStorage.getItem('settings');
-    if (saved) S.settings = {...S.settings, ...JSON.parse(saved)};
+    S.settings = { ...DEFAULT_SETTINGS, ...cleanSettings(readStore('settings')) };
+    if (localStorage.getItem('p3r_aigis') === '1') setAigisMode(true, false);
     if (S.settings.vhAutoSync) {
         startVhSync();
     }
@@ -203,6 +209,15 @@ function currentHash() {
     else if (['items','skills','requests','fusion','sociallinks','negotiation','guides'].includes(S.screen)) part = S.screen;
     if (S.screen === 'guides' && S.guideTab === 'day') part = 'today';
     return S.series + '/' + S.game + (part ? '/' + part : '');
+}
+
+// Links from the static pages, such as #p5r/fusion/Arsene
+function openPersonaLink(sec, raw) {
+    let name;
+    try { name = decodeURIComponent(raw); } catch (_) { return false; }
+    if (sec === 'fusion') { openFusionForPersona(name); return true; }
+    if (sec === 'personas') { jumpToPersona(name); return true; }
+    return false;
 }
 
 function applyHash(h) {
@@ -259,6 +274,7 @@ function applyHash(h) {
                     S.series = s.id; S.game = g.id;
                     const sec = parts[1];
                     if (!sec) { navigate('category'); return; }
+                    if (parts[2] && openPersonaLink(sec, parts[2])) return;
                     if (['personas','enemies','classroom'].includes(sec)) { S.listMode = sec; navigate('list'); }
                     else if (sec === 'items')       { S.listMode = 'items';    navigate('items'); }
                     else if (sec === 'skills')      { S.listMode = 'skills';   navigate('skills'); }
@@ -348,7 +364,7 @@ function initBackToTop() {
         btn.style.display = el.scrollTop > 400 ? 'flex' : 'none';
     }, true);
     btn.addEventListener('click', () => {
-        if (window._scrollEl) window._scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window._scrollEl) window._scrollEl.scrollTo({ top: 0, behavior: A11y.motion() });
         btn.style.display = 'none';
     });
 }
@@ -363,11 +379,14 @@ function openMobilePane(paneId) {
 
 function closeMobilePane(paneId) {
     const pane = document.getElementById(paneId);
-    if (pane) pane.classList.remove('mobile-open');
+    if (!pane) return;
+    pane.classList.remove('mobile-open');
+    A11y.paneClosed();
 }
 
 function navigate(to, payload) {
     document.querySelectorAll('.pane-detail.mobile-open').forEach(p => p.classList.remove('mobile-open'));
+    if (to !== 'game' && S.game) S.series = inferSeriesForGame(S.game);
     if (to === 'search' && S.screen !== 'search') {
         S.prevScreen = S.screen || 'home';
     }
@@ -381,7 +400,7 @@ function navigate(to, payload) {
     if (to==='detail')      buildDetailScreen();
     if (to==='sociallinks') buildSocialLinksScreen();
     if (to==='sldetail')    buildSlDetailScreen();
-    if (to==='fusion')      buildFusionScreen();
+    if (to==='fusion')      return finishNavigation(to, buildFusionScreen());
     if (to==='items')       buildItemsScreen();
     if (to==='skills')      buildSkillsScreen();
     if (to==='requests')    buildRequestsScreen();
@@ -390,10 +409,16 @@ function navigate(to, payload) {
     if (to==='search')      buildGlobalSearchScreen();
     if (to==='saved')       buildSavedScreen();
     if (to==='settings')    buildSettingsScreen();
+    finishNavigation(to);
+}
+
+function finishNavigation(to, ready) {
     updateRailState(to);
     const backToTop = document.getElementById('backToTop');
     if (backToTop) backToTop.style.display = 'none';
     syncHash();
+    A11y.screenChanged(to);
+    return ready;
 }
 
 /* ── Image Helpers ───────────────────────────────────────────────────────── */
@@ -548,7 +573,7 @@ function buildHome() {
 
     document.getElementById('seriesList').innerHTML = SERIES.map(s => {
         const defaultGame = S.settings['defaultGame_' + s.id] || 'none';
-        const cardAction = (defaultGame && defaultGame !== 'none') ? `selectGame('${s.id}','${defaultGame}')` : `openGameScreen('${s.id}')`;
+        const cardAction = (defaultGame && defaultGame !== 'none') ? `selectGame('${s.id}','${defaultGame}')` : `navigate('game','${s.id}')`;
         return `
         <div class="series-card series-card--${s.id}" onclick="${cardAction}">
             <div class="series-card-gradient"></div>
@@ -559,7 +584,7 @@ function buildHome() {
                      onerror="this.outerHTML='<div class=&quot;series-card-title&quot;>${s.title}</div>'">
                 <div class="series-card-sub">${s.games.length} games available</div>
                 <div class="series-card-games">
-                    ${s.games.map(g => `<button class="series-game-chip" onclick="event.stopPropagation(); selectGame('${s.id}','${g.id}')">${GAME_SHORT[g.id]||g.title}</button>`).join('')}
+                    ${s.games.map(g => `<button class="series-game-chip" onclick="event.stopPropagation(); selectGame('${s.id}','${g.id}')">${GAME_SHORT[g.id]||g.title}</button>`).join('')}${s.id === 'p4' ? `<a class="series-game-chip" href="persona-4-revival.html" onclick="event.stopPropagation()">Revival</a>` : ''}
                 </div>
             </div>
             <div class="series-card-arrow">${CHEVRON_SVG}</div>
@@ -578,13 +603,18 @@ function buildGameScreen(seriesId) {
             <span class="game-btn-dot" style="background:${series.color}"></span>
             ${g.title}
             <span class="game-btn-arrow">${CHEVRON_SVG}</span>
-        </button>`).join('');
+        </button>`).join('') + (S.series === 'p4' ? `
+        <a class="game-btn" href="persona-4-revival.html">
+            <span class="game-btn-dot" style="background:${series.color}"></span>
+            Persona 4 Revival
+            <span class="game-btn-arrow">${CHEVRON_SVG}</span>
+        </a>` : '');
 }
 
 function selectGame(seriesId, gameId) {
     S.series = seriesId; S.game = gameId;
-    S.query=''; S.sort='arcana'; S.enemyTab='enemies';
-    S.enemySort='level'; S.enemySortDir=1; S.favOnly=false; S.ownedFilter='all'; S.classroomFilter='all'; S.hideCompletedReq=false;
+    S.query=''; S.sort='arcana'; S.enemyTab='enemies'; S.itemView='items'; S.itemFilter=null;
+    S.enemySort='level'; S.enemySortDir=1; resetListFilters(); S.favOnly=false; S.ownedFilter='all'; S.classroomFilter='all'; S.hideCompletedReq=false;
     S.fusion = { personas:null, query:'', selected:null, recipes:null, ownedOnly:false, mode:'reverse', forwardSubTab:'chamber', forwardSlots:[null,null,null], forwardSource:null, forwardQuery:'', activePickerSlot:null, skillRouteTarget:null, skillRouteSkill:null, skillRouteSkills:[], skillsList:null }; // reset on game change
     navigate('category');
 }
@@ -620,7 +650,7 @@ function buildCategoryScreen() {
         <button type="button" class="hub-today" style="--game:${color}" onclick="openToday()">
             <span class="hub-today-main"><strong>Today</strong><span>${todaySummary()}</span></span>
             ${CHEVRON_SVG}
-        </button>` + categories.map(c => `
+        </button>` + playthroughEntry() + categories.map(c => `
         <button type="button" class="category-row ${c.available?'':'category-row--locked'}"
              onclick="${c.available&&c.action ? 'categoryAction(\''+c.label+'\')' : ''}">
             <span class="category-icon">${CAT_ICONS[c.label]||''}</span>
@@ -661,7 +691,7 @@ function openSocialLinks() {
 }
 
 function openFusion() {
-    navigate('fusion');
+    return navigate('fusion');
 }
 
 /* ── List Screen ───────────────────────────────────────────────────────────── */
@@ -671,25 +701,27 @@ function buildListScreen(mode) {
     const color  = series?.color||'#2196F3';
     const titles = { personas:'Personas', enemies:'Enemies', classroom:'Classroom Answers' };
     document.getElementById('listScreenTitle').textContent = titles[S.listMode]||'';
+    renderEpisodeSwitch('listEpisodes', S.listMode === 'personas');
 
     // Sort bar (personas and enemies)
     const sortBar = document.getElementById('sortBar');
     const favChip = `<button class="sort-chip fav-chip ${S.favOnly?'active':''}"
             style="flex:0 0 auto;${S.favOnly?`color:${color};background:${color}22`:''}"
-            onclick="toggleFavOnly()" title="Favorites only">&#x2665;</button>`;
+            onclick="toggleFavOnly()" title="Favorites only" aria-label="Favorites only">&#x2665;</button>`;
     if (S.listMode==='personas') {
         sortBar.style.display='flex';
-        const arcanas = ['All Arcanas', 'Fool', 'Magician', 'Priestess', 'Empress', 'Emperor', 'Hierophant', 'Lovers', 'Chariot', 'Justice', 'Hermit', 'Fortune', 'Strength', 'Hanged Man', 'Death', 'Temperance', 'Devil', 'Tower', 'Star', 'Moon', 'Sun', 'Judgement', 'Faith', 'Councillor', 'World'];
+        const arcanas = [...ARCANA, ...(EXTRA_ARCANA[S.game] || [])];
         const arcanaSelect = `
-            <select id="arcanaFilter" class="sort-chip arcana-select" aria-label="Arcana Filter" onchange="onArcanaFilter(this.value)" style="background:#1E1E1E;color:#fff;border:1px solid #333;border-radius:16px;padding:4px 10px;font-size:12px;outline:none;cursor:pointer;">
-                ${arcanas.map(a => `<option value="${a==='All Arcanas'?'':a}" ${S.arcanaFilter===(a==='All Arcanas'?'':a)?'selected':''}>${a}</option>`).join('')}
+            <select id="arcanaFilter" class="sort-chip arcana-select" aria-label="Arcana filter" onchange="onArcanaFilter(this.value)" style="background:#1E1E1E;color:#fff;border:1px solid #333;border-radius:16px;padding:4px 10px;font-size:.75rem;cursor:pointer;">
+                <option value="">All Arcanas</option>
+                ${arcanas.map(a => `<option value="${a}" ${S.arcanaFilter===a?'selected':''}>${a === 'Hanged' ? 'Hanged Man' : a}</option>`).join('')}
             </select>`;
         sortBar.innerHTML = ['arcana','level','name'].map(opt=>`
-            <button class="sort-chip ${S.sort===opt?'active':''}"
-                    style="${S.sort===opt?`color:${color};background:${color}22`:''}"
+            <button class="sort-chip ${S.sort===opt&&!listFilters('personas').stat?'active':''}"
+                    style="${S.sort===opt&&!listFilters('personas').stat?`color:${color};background:${color}22`:''}"
                     onclick="setSort('${opt}','${color}')">
                 ${opt[0].toUpperCase()+opt.slice(1)}
-            </button>`).join('') + arcanaSelect + favChip;
+            </button>`).join('') + arcanaSelect + filterButtonHtml('personas', color) + favChip;
     } else if (S.listMode==='enemies') {
         sortBar.style.display='flex';
         const aigisChip = (S.game === 'p3r' && S.settings.showEpisodeAigis) ? `
@@ -700,8 +732,8 @@ function buildListScreen(mode) {
             <button class="sort-chip ${S.enemySort===opt?'active':''}"
                     style="${S.enemySort===opt?`color:${color};background:${color}22`:''}"
                     onclick="setEnemySort('${opt}')">
-                ${label} ${S.enemySort===opt?(S.enemySortDir===1?'&#x25B2;':'&#x25BC;'):''}
-            </button>`).join('') + aigisChip + favChip;
+                ${label} ${S.enemySort===opt?`<span aria-hidden="true">${S.enemySortDir===1?'&#x25B2;':'&#x25BC;'}</span><span class="sr-only">${S.enemySortDir===1?'ascending':'descending'}</span>`:''}
+            </button>`).join('') + aigisChip + filterButtonHtml('enemies', color) + favChip;
     } else { sortBar.style.display='none'; }
 
     // Tab bar (enemies only)
@@ -735,7 +767,9 @@ async function loadAndRender(color) {
             if (!path) { showEmpty('No data available'); return; }
             const r = await fetch(path);
             if (!r.ok) throw new Error(r.statusText);
-            S.rawData[key] = await r.json();
+            const loaded = await r.json();
+            if (paths[S.listMode]?.[S.game] !== path) return;
+            S.rawData[key] = loaded;
         } catch(e) { showEmpty('Failed to load: '+e.message); return; }
     }
     renderList(S.rawData[key], color);
@@ -780,9 +814,16 @@ function isDlcPersona(gameId, name, p) {
 }
 
 /* ── Personas & Compendium Registration ────────────────────────────────────── */
+/* Episode Aigis has its own compendium, so its registered Personas are kept apart from the main story. */
+const ownedName = (gameId, name) => gameId === 'p3r' && isAigisMode() ? `aigis:${name}` : name;
+
+const ARCANA = ['Fool', 'Magician', 'Priestess', 'Empress', 'Emperor', 'Hierophant', 'Lovers', 'Chariot', 'Justice', 'Hermit', 'Fortune', 'Strength', 'Hanged', 'Death', 'Temperance', 'Devil', 'Tower', 'Star', 'Moon', 'Sun', 'Judgement'];
+const EXTRA_ARCANA = { p3fes: ['Aeon'], p3p: ['Aeon'], p3r: ['Aeon'], p4: ['World'], p4g: ['Jester', 'Aeon', 'World'], p5r: ['Faith', 'Councillor', 'World'] };
+
 function isPersonaOwned(gameId, name) {
     if (!S.ownedPersonas || !gameId || !name) return false;
     const seriesId = inferSeriesForGame(gameId);
+    name = ownedName(gameId, name);
     return S.ownedPersonas.has(`${gameId}_${name}`) || S.ownedPersonas.has(`${seriesId}_${gameId}_${name}`);
 }
 
@@ -790,8 +831,8 @@ function toggleOwnedPersona(name, ev) {
     if (ev) ev.stopPropagation();
     if (!S.game || !name) return;
     const seriesId = S.series || inferSeriesForGame(S.game);
-    const shortKey = `${S.game}_${name}`;
-    const canonicalKey = `${seriesId}_${S.game}_${name}`;
+    const shortKey = `${S.game}_${ownedName(S.game, name)}`;
+    const canonicalKey = `${seriesId}_${shortKey}`;
     const currentlyOwned = isPersonaOwned(S.game, name);
     if (currentlyOwned) {
         S.ownedPersonas.delete(shortKey);
@@ -819,6 +860,9 @@ function setOwnedFilter(mode) {
 }
 
 function renderPersonas(data, q, color, el) {
+    // Episode Aigis has no Social Links, so it has no ultimates
+    const noUltimates = S.game === 'p3r' && isAigisMode();
+    if (noUltimates && S.ownedFilter === 'ultimates') S.ownedFilter = 'all';
     const allEntries = Object.entries(data).filter(([name, p]) => {
         if (!S.settings.showDlc && isDlcPersona(S.game, name, p)) return false;
         if (!S.settings.showEpisodeAigis && p.episodeAigis) return false;
@@ -836,7 +880,7 @@ function renderPersonas(data, q, color, el) {
                     <button class="compendium-pill ${S.ownedFilter==='all'?'active':''}" onclick="setOwnedFilter('all')">All</button>
                     <button class="compendium-pill ${S.ownedFilter==='owned'?'active':''}" onclick="setOwnedFilter('owned')">Registered (${ownedCount})</button>
                     <button class="compendium-pill ${S.ownedFilter==='missing'?'active':''}" onclick="setOwnedFilter('missing')">Missing (${total - ownedCount})</button>
-                    <button class="compendium-pill ${S.ownedFilter==='ultimates'?'active':''}" onclick="setOwnedFilter('ultimates')">Ultimates</button>
+                    ${noUltimates ? '' : `<button class="compendium-pill ${S.ownedFilter==='ultimates'?'active':''}" onclick="setOwnedFilter('ultimates')">Ultimates</button>`}
                 </div>
             </div>
             <div class="req-progress-bar"><div class="req-progress-fill" style="width:${ownedPct}%;background:${color}"></div></div>
@@ -846,6 +890,7 @@ function renderPersonas(data, q, color, el) {
         !q || name.toLowerCase().includes(q) || (p.arcana||p.race||'').toLowerCase().includes(q));
     if (S.arcanaFilter) items = items.filter(([name, p]) => (p.arcana||p.race||'').toLowerCase() === S.arcanaFilter.toLowerCase());
     if (S.favOnly) items = items.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
+    items = items.filter(([name, p]) => personaPassesFilters(name, p));
     if (S.ownedFilter === 'owned') items = items.filter(([name]) => isPersonaOwned(S.game, name));
     else if (S.ownedFilter === 'missing') items = items.filter(([name]) => !isPersonaOwned(S.game, name));
     else if (S.ownedFilter === 'ultimates') items = sortUltimates(items.filter(([, p]) => requiredMaxArcana(p)));
@@ -862,8 +907,12 @@ function renderPersonas(data, q, color, el) {
         return;
     }
 
-    let html = compendiumBarHtml + ((q || S.favOnly || S.ownedFilter !== 'all' || S.arcanaFilter) ? `<div class="result-count">${items.length} of ${total} shown</div>` : '');
+    let html = compendiumBarHtml + ((q || S.favOnly || S.ownedFilter !== 'all' || S.arcanaFilter || activeFilterCount('personas')) ? `<div class="result-count">${items.length} of ${total} shown</div>` : '');
     if (S.ownedFilter === 'ultimates') {
+        items.forEach(([name,p]) => { html += personaRow(name,p,color); });
+    } else if (listFilters('personas').stat) {
+        const stat = listFilters('personas').stat;
+        items.sort((a, b) => statSortValue(b[1], stat) - statSortValue(a[1], stat) || a[0].localeCompare(b[0]));
         items.forEach(([name,p]) => { html += personaRow(name,p,color); });
     } else if (S.sort==='arcana') {
         const grouped = {};
@@ -896,18 +945,18 @@ function personaRow(name, p, color) {
     const imgUrl = getPersonaImageFilename(name);
     return `<div class="row-card persona-row-card" onclick="openPersona('${esc(name)}')">
         <div class="persona-avatar-box">
-            <img src="${imgUrl}" class="persona-avatar-img" alt="${esc(name)}" loading="lazy"
+            <img src="${imgUrl}" class="persona-avatar-img" alt="" loading="lazy"
                  onload="this.classList.add('loaded')"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
             <div class="persona-avatar-fallback" style="display:none;background:${color}22;color:${color}">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
             </div>
-            <div class="level-badge-pill" style="background:${color};color:#000">${level}</div>
+            <div class="level-badge-pill" style="background:${color};color:${S.series==='p4'?'#000':'#fff'}"><span class="sr-only">Level </span>${level}</div>
         </div>
         <div class="row-main">
             <div class="row-name-line">
                 <span class="row-name">${name}</span>
-                ${isFav?` <span class="fav-mark" style="color:${color}">&#x2665;</span>`:''}
+                ${isFav?` <span class="fav-mark" style="color:${color}"><span aria-hidden="true">&#x2665;</span><span class="sr-only">Favorite</span></span>`:''}
                 <span class="arcana-tag" style="border-color:${color}44;color:${color};background:${color}15">${arcana}</span>
                 ${p.isDlc?`<span class="arcana-tag" style="border-color:#FFD70044;color:#FFD700;background:rgba(255,215,0,0.12);font-weight:700">DLC</span>`:''}
                 ${ultimateBadge(p)}
@@ -916,7 +965,7 @@ function personaRow(name, p, color) {
         </div>
         <div class="row-meta">
             ${skills?`<div class="row-hint">${skills} skills</div>`:''}
-            <button class="reg-check-btn ${isOwned?'registered':''}" onclick="toggleOwnedPersona('${esc(name)}', event)" title="${isOwned?'Registered in Compendium':'Mark Registered in Compendium'}" aria-label="${isOwned?'Registered in Compendium':'Mark Registered in Compendium'}">
+            <button class="reg-check-btn ${isOwned?'registered':''}" onclick="toggleOwnedPersona('${esc(name)}', event)" title="${isOwned?'Registered in Compendium':'Mark Registered in Compendium'}" aria-label="Registered, ${escHtml(name)}" aria-pressed="${isOwned}">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             </button>
             <div class="row-chevron" style="color:${color}">${CHEVRON_SVG}</div>
@@ -930,13 +979,30 @@ function renderWeaknessRow(p, gameId) {
     const res = aff.resist || [];
     if (!weak.length && !res.length) return '';
     let html = '<div class="weakness-row">';
-    weak.slice(0, 4).forEach(e => html += `<span class="weak-label">${e.slice(0,2)}</span>`);
-    res.slice(0, 2).forEach(e => html += `<span class="resist-label">${e.slice(0,2)}</span>`);
+    html += affinityBadges('weak', 'Wk', 'Weak', weak, 4) + affinityBadges('resist', 'Rs', 'Resists', res, 2);
     html += '</div>';
     return html;
 }
 
+// The code in front keeps the meaning clear without the badge color
+function affinityBadges(cls, code, label, list, max) {
+    if (!list.length) return '';
+    return `<span class="aff-group"><span class="sr-only">${label}: ${list.join(', ')}. </span><span class="aff-tag" aria-hidden="true">${code}</span>`
+        + list.slice(0, max).map(e => `<span class="${cls}-label" aria-hidden="true">${e.slice(0,2)}</span>`).join('') + '</span>';
+}
+
 /* ── Enemies ───────────────────────────────────────────────────────────────── */
+// Multi-part bosses store HP on their phases or parts. Unknown HP shows as ??
+function revealSpoiler(name) {
+    window['revealed_' + name] = true;
+    buildListScreen();
+}
+
+function enemyHp(e) {
+    const sum = list => (list || []).reduce((t, x) => t + (x.hp || 0), 0);
+    return e.hp || sum(e.phases) || sum(e.parts) || '??';
+}
+
 function renderEnemies(data, q, color, el) {
     const rawAll = Array.isArray(data) ? data.map(e=>[e.name,e]) : Object.entries(data);
     const all = rawAll.filter(([,e]) => {
@@ -955,25 +1021,25 @@ function renderEnemies(data, q, color, el) {
     if (q) pool = pool.filter(([name,e])=>name.toLowerCase().includes(q)||(e.arcana||'').toLowerCase().includes(q)||(e.area||'').toLowerCase().includes(q));
     if (S.favOnly) pool = pool.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
     if (S.aigisOnly) pool = pool.filter(([,e])=>e.episodeAigis);
+    pool = pool.filter(([, e]) => enemyPassesFilters(e));
     if (!pool.length) { showEmpty(S.favOnly ? 'No favorites yet. Open an enemy and tap the heart.' : (S.aigisOnly ? 'No Episode Aigis enemies found' : 'No enemies found')); return; }
     const dir = S.enemySortDir;
     pool = pool.slice().sort((a,b)=>{
         if (S.enemySort==='name') return a[0].localeCompare(b[0])*dir;
-        if (S.enemySort==='hp')   return ((a[1].hp||0)-(b[1].hp||0))*dir;
+        if (S.enemySort==='hp')   return ((Number(enemyHp(a[1]))||0)-(Number(enemyHp(b[1]))||0))*dir;
         return ((a[1].level||0)-(b[1].level||0))*dir;
     });
-    const countLine = (q || S.favOnly || S.aigisOnly) ? `<div class="result-count">${pool.length} of ${total} shown</div>` : '';
+    const countLine = (q || S.favOnly || S.aigisOnly || activeFilterCount('enemies')) ? `<div class="result-count">${pool.length} of ${total} shown</div>` : '';
     el.innerHTML = countLine + pool.map(([name,e])=>{
         const elems = ELEMENTS[S.series]||ELEMENTS.p5;
         const resists = e.resists ? parseResistSummary(e.resists, elems) : '';
         const isFav = S.favorites.has(`${S.game}_${name}`);
         const imgUrl = getEnemyImageFilename(e.persona_name || name, S.game);
-        const isSpoiler = (e.isBoss || e.isMiniBoss) && SPOILER_BOSS_REGEX.test(name);
-        const isConcealed = S.settings.noSpoilersMode && isSpoiler && !window['revealed_' + name];
+        const isConcealed = (e.isBoss || e.isMiniBoss) && hidesBoss(S.game, name) && !window['revealed_' + name];
 
         if (isConcealed) {
             return `
-            <div class="row-card enemy-row-card" style="opacity:0.85" onclick="event.stopPropagation(); window['revealed_${esc(name)}']=true; renderEnemies(data,q,color,el);">
+            <div class="row-card enemy-row-card" onclick="event.stopPropagation(); revealSpoiler('${esc(name)}')">
                 <div class="enemy-avatar-box">
                     <div class="enemy-avatar-fallback" style="display:flex;background:#2a1515;color:#E57373">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
@@ -982,7 +1048,7 @@ function renderEnemies(data, q, color, el) {
                 <div class="row-main">
                     <div class="row-name-line">
                         <span class="row-name" style="color:#E57373">Concealed Boss (Spoiler)</span>
-                        <span class="sort-chip" style="font-size:0.65rem;padding:2px 6px;margin-left:6px;background:rgba(229,115,115,0.2);color:#E57373">Reveal</span>
+                        <span class="sort-chip" style="font-size:0.65rem;padding:2px 6px;margin-left:6px;background:rgba(229,115,115,0.2);color:#FF9E9E">Reveal</span>
                     </div>
                     <div class="row-sub" style="color:var(--text3)">Late-game story boss hidden · Tap to view</div>
                 </div>
@@ -992,18 +1058,18 @@ function renderEnemies(data, q, color, el) {
         return `
         <div class="row-card enemy-row-card" onclick="openEnemy('${esc(name)}', '${esc(e.area||'')}')">
             <div class="enemy-avatar-box">
-                <img src="${imgUrl}" class="enemy-avatar-img" alt="${esc(name)}" loading="lazy"
+                <img src="${imgUrl}" class="enemy-avatar-img" alt="" loading="lazy"
                      onload="this.classList.add('loaded')"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                 <div class="enemy-avatar-fallback" style="display:none;background:${color}22;color:${color}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
                 </div>
-                <div class="level-badge-pill" style="background:${color};color:#000">${e.level||'?'}</div>
+                <div class="level-badge-pill" aria-hidden="true" style="background:${color};color:${S.series==='p4'?'#000':'#fff'}">${e.level||'?'}</div>
             </div>
             <div class="row-main">
                 <div class="row-name-line">
                     <span class="row-name">${name}</span>
-                    ${isFav?` <span class="fav-mark" style="color:${color}">&#x2665;</span>`:''}
+                    ${isFav?` <span class="fav-mark" style="color:${color}"><span aria-hidden="true">&#x2665;</span><span class="sr-only">Favorite</span></span>`:''}
                     ${e.episodeAigis ? `<span class="arcana-tag" style="border-color:#38BDF844;color:#38BDF8;background:rgba(2,132,199,0.12);font-size:.7rem;margin-left:4px">Episode Aigis</span>` : ''}
                 </div>
                 <div class="row-sub">${e.arcana||'Shadow'} · Lv. ${e.level||'?'}</div>
@@ -1011,7 +1077,7 @@ function renderEnemies(data, q, color, el) {
                 ${e.area&&e.area!=='Unknown'?`<div class="row-hint" style="font-size:.75rem;color:var(--text3);margin-top:2px">${e.area}</div>`:''}
             </div>
             <div class="row-right">
-                <div class="row-hp">${e.hp||''} HP</div>
+                <div class="row-hp">${enemyHp(e)} HP</div>
                 <div class="row-exp">${e.exp||''} EXP</div>
             </div>
         </div>`}).join('');
@@ -1031,11 +1097,8 @@ function parseResistSummary(str, elems) {
     });
     if(!weak.length && !res.length && !nul.length && !rep.length && !abs.length) return '';
     let html = '<div class="weakness-row">';
-    weak.slice(0,4).forEach(e => html += `<span class="weak-label">${e.slice(0,2)}</span>`);
-    res.slice(0,2).forEach(e => html += `<span class="resist-label">${e.slice(0,2)}</span>`);
-    nul.slice(0,2).forEach(e => html += `<span class="null-label">${e.slice(0,2)}</span>`);
-    rep.slice(0,2).forEach(e => html += `<span class="repel-label">${e.slice(0,2)}</span>`);
-    abs.slice(0,2).forEach(e => html += `<span class="drain-label">${e.slice(0,2)}</span>`);
+    html += affinityBadges('weak', 'Wk', 'Weak', weak, 4) + affinityBadges('resist', 'Rs', 'Resists', res, 2)
+        + affinityBadges('null', 'Nu', 'Nulls', nul, 2) + affinityBadges('repel', 'Rp', 'Repels', rep, 2) + affinityBadges('drain', 'Dr', 'Drains', abs, 2);
     html += '</div>';
     return html;
 }
@@ -1324,19 +1387,18 @@ function toggleMaxedSlSection(color) {
     renderSlList(color);
 }
 
-function renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX) {
+function renderSlRowHtml(arcana, data, color) {
     const charName = getSlCharacterName(S.game, arcana);
     const loc = data.Details?.Location || '';
-    const isSpoiler = SPOILER_SL_REGEX.test(arcana) || (charName && SPOILER_SL_REGEX.test(charName));
-    const isConcealed = S.settings.noSpoilersMode && isSpoiler && !window['revealed_sl_' + arcana];
+    const isConcealed = hidesLink(S.game, arcana) && !window['revealed_sl_' + arcana];
 
     if (isConcealed) {
         return `
-        <div class="row-card" style="opacity:0.85" onclick="event.stopPropagation(); window['revealed_sl_${esc(arcana)}']=true; renderSlList('${color}');">
+        <div class="row-card" onclick="event.stopPropagation(); window['revealed_sl_${esc(arcana)}']=true; renderSlList('${color}');">
             <div class="row-main">
                 <div style="display:flex;align-items:center;gap:8px">
                     <span class="row-name" style="color:#E57373;font-size:1.02rem;font-weight:700">Concealed Confidant (Spoiler)</span>
-                    <span class="sort-chip" style="font-size:0.65rem;padding:2px 6px;background:rgba(229,115,115,0.2);color:#E57373">Reveal</span>
+                    <span class="sort-chip" style="font-size:0.65rem;padding:2px 6px;background:rgba(229,115,115,0.2);color:#FF9E9E">Reveal</span>
                 </div>
                 <div class="row-sub" style="margin-top:3px;color:var(--text3)">Plot-critical confidant hidden · Tap to view</div>
             </div>
@@ -1346,7 +1408,7 @@ function renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX) {
     const key = getSlPrefKey(S.game, arcana);
     const isPinned = S.pinnedSl.has(key);
     const isMaxed = S.maxedSl.has(key);
-    const borderStyle = isPinned ? 'border-color:rgba(201,164,92,0.5);' : (isMaxed ? 'opacity:0.74;border-color:rgba(76,175,80,0.28);' : '');
+    const borderStyle = isPinned ? 'border-color:rgba(201,164,92,0.5);' : (isMaxed ? 'border-color:rgba(76,175,80,0.28);' : '');
 
     const pinSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="${isPinned ? '#C9A45C' : 'none'}" stroke="${isPinned ? '#C9A45C' : 'var(--text3)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
     const checkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="${isMaxed ? '#4CAF50' : 'var(--text3)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`;
@@ -1361,8 +1423,8 @@ function renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX) {
             ${loc ? `<div class="row-sub" style="margin-top:3px"><span style="color:var(--text3)">${escHtml(loc)}</span></div>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:4px">
-            <button class="icon-btn" title="${isPinned ? 'Unpin' : 'Pin to top'}" onclick="togglePinSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${pinSvg}</button>
-            <button class="icon-btn" title="${isMaxed ? 'Unmark maxed' : 'Mark maxed'}" onclick="toggleMaxSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${checkSvg}</button>
+            <button class="icon-btn" title="${isPinned ? 'Unpin' : 'Pin to top'}" aria-label="Pinned, ${escHtml(charName || arcana)}" aria-pressed="${isPinned}" onclick="togglePinSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${pinSvg}</button>
+            <button class="icon-btn" title="${isMaxed ? 'Unmark maxed' : 'Mark maxed'}" aria-label="Maxed, ${escHtml(charName || arcana)}" aria-pressed="${isMaxed}" onclick="toggleMaxSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${checkSvg}</button>
             <div class="row-chevron" style="color:var(--text3)">${CHEVRON_SVG}</div>
         </div>
     </div>`;
@@ -1393,8 +1455,6 @@ function renderSlList(color) {
             </button>
         </div>` : '';
 
-    const SPOILER_SL_REGEX = /jester|hunger|councillor|faith|judgment|judgement|akechi|maruki|adachi|kasumi|sumire|nyx|pharos|ryoji/i;
-
     if (!items.length) { document.getElementById('slContent').innerHTML = p3pHtml + `<div class="empty-state">No results</div>`; return; }
 
     const pinnedItems = items.filter(([arcana]) => S.pinnedSl.has(getSlPrefKey(S.game, arcana)));
@@ -1413,19 +1473,19 @@ function renderSlList(color) {
 
     if (pinnedItems.length > 0) {
         html += `<div class="arcana-header" style="margin-top:4px;margin-bottom:6px"><div class="arcana-bar" style="background:#C9A45C"></div><span style="color:#C9A45C;font-weight:700;font-size:.78rem;letter-spacing:.05em">PINNED (${pinnedItems.length})</span></div>`;
-        html += pinnedItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX)).join('');
+        html += pinnedItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color)).join('');
     }
 
     if (activeItems.length > 0) {
         if (hasGroups) {
             html += `<div class="arcana-header" style="margin-top:12px;margin-bottom:6px"><div class="arcana-bar" style="background:${color}"></div><span style="color:${color};font-weight:700;font-size:.78rem;letter-spacing:.05em">${isP5 ? 'CONFIDANTS' : 'SOCIAL LINKS'} (${activeItems.length})</span></div>`;
         }
-        html += activeItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX)).join('');
+        html += activeItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color)).join('');
     }
 
     if (maxedItems.length > 0) {
         const expanded = S.showMaxedSl || !!q;
-        html += `<div class="arcana-header" onclick="toggleMaxedSlSection('${color}')" style="margin-top:12px;margin-bottom:6px;cursor:pointer;justify-content:space-between">
+        html += `<div class="arcana-header" role="button" tabindex="0" aria-expanded="${expanded}" onclick="toggleMaxedSlSection('${color}')" style="margin-top:12px;margin-bottom:6px;cursor:pointer;justify-content:space-between">
             <div style="display:flex;align-items:center;gap:8px">
                 <div class="arcana-bar" style="background:#4CAF50"></div>
                 <span style="color:#4CAF50;font-weight:700;font-size:.78rem;letter-spacing:.05em">MAXED (${maxedItems.length})</span>
@@ -1433,7 +1493,7 @@ function renderSlList(color) {
             <span style="font-size:.75rem;color:var(--text3)">${expanded ? 'Hide' : 'Show'}</span>
         </div>`;
         if (expanded) {
-            html += maxedItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color, SPOILER_SL_REGEX)).join('');
+            html += maxedItems.map(([arcana, data]) => renderSlRowHtml(arcana, data, color)).join('');
         }
     }
 
@@ -1470,6 +1530,7 @@ function showSlDetailPane() {
     paneContent.style.display = 'flex';
     document.getElementById('slDetailTitle').textContent = S.slDetail;
     buildSlDetailScreen(); // writes to #slDetailContent
+    A11y.paneOpened('slDetailTitle');
 }
 
 function renderSlDetailInPane() {} // no-op, kept for compat
@@ -1803,6 +1864,7 @@ function showListDetailPane() {
     document.getElementById('favBtn').style.color = isFav ? color : '';
     if (S.detail.type==='persona') renderPersonaDetail(S.detail.name, S.detail.data, color);
     else renderEnemyDetail(S.detail.name, S.detail.data, color);
+    A11y.paneOpened('listDetailTitle');
 }
 
 function renderDetailInPane() {} // no-op, kept for compat
@@ -1826,9 +1888,11 @@ function selectPersona(name) {
     openPersona(name);
 }
 
-function openFusionForPersona(name) {
-    openFusion();
-    selectFusionPersona(name);
+async function openFusionForPersona(name) {
+    const gameId = S.game;
+    S.fusion.mode = 'reverse';
+    await openFusion();
+    if (S.screen === 'fusion' && S.game === gameId) selectFusionPersona(name);
 }
 
 function renderPersonaDetailHtml(name, p, color) {
@@ -1853,11 +1917,11 @@ function renderPersonaDetailHtml(name, p, color) {
                     <div class="detail-hero-name">${name}</div>
                     <div class="detail-hero-arcana">${arcana} Arcana ${p.isDlc ? `<span class="arcana-tag" style="border-color:#FFD70044;color:#FFD700;background:rgba(255,215,0,0.12);font-weight:700;margin-left:6px">DLC</span>` : ''}</div>
                     ${p.trait?`<div class="detail-hero-trait" style="color:${color}">Trait: ${p.trait}</div>`:''}
-                    ${p.inherits?`<div style="font-size:.8rem;color:var(--text3);margin-top:2px">Inherits: <strong style="color:var(--text2)">${p.inherits}</strong></div>`:''}
+                    ${p.inherits?`<div style="font-size:.8rem;color:var(--text3);margin-top:2px">Inherits: <strong style="color:var(--text2)">${escHtml(inheritanceText(S.game, p.inherits).label)}</strong></div>`:''}
                 </div>
             </div>
             <div class="detail-hero-art-container">
-                <img src="${imgUrl}" class="detail-hero-photo" alt="${name}" onerror="this.parentElement.style.display='none'">
+                <img src="${imgUrl}" class="detail-hero-photo" alt="" onerror="this.parentElement.style.display='none'">
             </div>
         </div>
         <div class="detail-hero-actions" style="flex-wrap:wrap">
@@ -1909,7 +1973,7 @@ function renderPersonaDetailHtml(name, p, color) {
     }
 
     if (p.inherits) {
-        html += renderInheritanceSection(p.inherits);
+        html += renderInheritanceSection(S.game, p.inherits);
     }
 
     if (p.skills&&Object.keys(p.skills).length) {
@@ -1955,11 +2019,11 @@ function renderEnemyDetail(name, e, color, containerId) {
     // Hero Section
     if (isBoss) {
         html += `<div class="boss-hero" style="background:${color}11">
-            <img src="${imgUrl}" class="boss-image" alt="${name}" onerror="this.style.display='none'">
+            <img src="${imgUrl}" class="boss-image" alt="" onerror="this.style.display='none'">
             <div class="boss-name" style="color:${color}">${name}</div>
             <div style="font-size:1rem;color:var(--text2);margin-top:4px">${e.arcana||'Shadow'} · Level ${e.level||'?'}${e.episodeAigis ? ' · <span style="color:#38BDF8;font-weight:700">Episode Aigis</span>' : ''}</div>
             <div class="boss-stats-grid">
-                <div class="boss-stat-box"><div class="boss-stat-val">${e.hp||'???'}</div><div class="boss-stat-label">HP</div></div>
+                <div class="boss-stat-box"><div class="boss-stat-val">${enemyHp(e)}</div><div class="boss-stat-label">HP</div></div>
                 <div class="boss-stat-box"><div class="boss-stat-val">${e.sp||'???'}</div><div class="boss-stat-label">SP</div></div>
             </div>
         </div>`;
@@ -1971,12 +2035,12 @@ function renderEnemyDetail(name, e, color, containerId) {
                     <div style="font-size:1.125rem;color:var(--text);margin-top:2px">Level ${e.level||'?'}</div>
                 </div>
                 <div style="text-align:right">
-                    <div style="font-size:1.125rem;color:var(--text)">${e.hp||0} HP</div>
+                    <div style="font-size:1.125rem;color:var(--text)">${enemyHp(e)} HP</div>
                     <div style="font-size:.875rem;color:var(--text2)">${e.sp||0} SP</div>
                 </div>
             </div>
             <div style="margin-top:16px;text-align:center">
-                <img src="${imgUrl}" style="max-width:100%;max-height:200px;border-radius:8px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.6))" onerror="this.parentElement.style.display='none'">
+                <img src="${imgUrl}" alt="" style="max-width:100%;max-height:200px;border-radius:8px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.6))" onerror="this.parentElement.style.display='none'">
             </div>
         </div>`;
     }
@@ -2092,11 +2156,11 @@ function parsePersonaAffinities(p, gameId) {
     else if (resistStr.length===8) elems=['Phys','Fire','Ice','Elec','Wind','Light','Dark','Almighty'];
     else elems=['Phys','Gun','Fire','Ice','Elec','Wind','Psy','Nuke','Bless','Curse'];
     const result={weak:[],resist:[],null_:[],repel:[],absorb:[]};
-    // 'R' means Repel while lowercase 'r' means Resist; other uppercase codes are case typos
-    const map={w:'weak',s:'resist',r:'resist',n:'null_','_':'null_',p:'repel',d:'absorb',a:'absorb'};
+    // Persona data uses 'r' for Repel and 's' for Resist (enemy data uses 'p' and 'r')
+    const map={w:'weak',s:'resist',r:'repel',n:'null_','_':'null_',p:'repel',d:'absorb',a:'absorb'};
     resistStr.split('').forEach((c,i)=>{
         if(i>=elems.length) return;
-        const key = c==='R' ? 'repel' : map[c.toLowerCase()];
+        const key = map[c.toLowerCase()];
         if(key) result[key].push(elems[i]);
     });
     return result;
@@ -2137,7 +2201,7 @@ function renderAffinityMatrixCellsHtml(elems, statusByElem) {
             const m = meta[st] || meta.norm;
             return `<div class="affinity-cell" title="${elName}: ${m.title}">
                 <div class="affinity-elem-head">${elName}</div>
-                <div class="affinity-val ${m.cls}">${m.code}</div>
+                <div class="affinity-val ${m.cls}"><span aria-hidden="true">${m.code}</span><span class="sr-only">${m.title}</span></div>
             </div>`;
         }).join('') +
         `</div>`;
@@ -2227,35 +2291,36 @@ function buildSettingsScreen() {
     document.getElementById('settingsContent').innerHTML = `
     <div class="section-card">
         <div class="section-title">Persona 3 Portable</div>
-        <div class="setting-row" onclick="setP3PProtagonist('MALE')">
+        <div class="setting-row" role="button" tabindex="0" onclick="setP3PProtagonist('MALE')">
             <div class="setting-info"><div class="setting-label">Male MC</div></div>
             <div class="toggle ${S.settings.p3pProtagonist==='MALE'?'on':''}" id="tog-male"></div>
         </div>
-        <div class="setting-row" onclick="setP3PProtagonist('FEMC')">
+        <div class="setting-row" role="button" tabindex="0" onclick="setP3PProtagonist('FEMC')">
             <div class="setting-info"><div class="setting-label">FeMC</div></div>
             <div class="toggle ${S.settings.p3pProtagonist==='FEMC'?'on':''}" id="tog-femc"></div>
         </div>
     </div>
     <div class="section-card" style="margin-top:12px">
         <div class="section-title">Content Filters</div>
-        <div class="setting-row" onclick="toggleSetting('showDlc')">
+        <div class="setting-row" role="switch" tabindex="0" onclick="toggleSetting('showDlc')">
             <div class="setting-info">
                 <div class="setting-label">Show DLC Personas</div>
                 <div class="setting-desc">Include DLC personas in lists and fusion</div>
             </div>
             <div class="toggle ${S.settings.showDlc?'on':''}" id="toggle-showDlc"></div>
         </div>
-        <div class="setting-row" onclick="toggleSetting('showEpisodeAigis')">
+        <div class="setting-row" role="switch" tabindex="0" onclick="toggleSetting('showEpisodeAigis')">
             <div class="setting-info">
                 <div class="setting-label">Show Episode Aigis Data</div>
                 <div class="setting-desc">Include Episode Aigis personas, enemies, and requests (P3R)</div>
             </div>
             <div class="toggle ${S.settings.showEpisodeAigis?'on':''}" id="toggle-showEpisodeAigis"></div>
         </div>
-        <div class="setting-row" onclick="toggleSetting('noSpoilersMode')">
+        <div class="setting-row" role="switch" tabindex="0" onclick="toggleSetting('noSpoilersMode')">
             <div class="setting-info">
                 <div class="setting-label">No Spoilers Mode</div>
-                <div class="setting-desc">Conceal late-game boss identities and story plot twists</div>
+                <div class="setting-desc">Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped.</div>
+                <div class="setting-desc" id="spoilerHint" ${spoilerHint() ? '' : 'hidden'}>${spoilerHint()}</div>
             </div>
             <div class="toggle ${S.settings.noSpoilersMode?'on':''}" id="toggle-noSpoilersMode"></div>
         </div>
@@ -2297,7 +2362,7 @@ function buildSettingsScreen() {
         <div class="setting-row" onclick="openVhModal()">
             <div class="setting-info">
                 <div class="setting-label">Sync Configuration</div>
-                <div class="setting-desc" id="settingsVhDesc">${S.velvetHex.connected ? 'Connected to ' + S.settings.vhUrl : 'Disconnected. Tap to pair.'}</div>
+                <div class="setting-desc" id="settingsVhDesc">${S.velvetHex.connected ? 'Connected to ' + escHtml(S.settings.vhUrl) : 'Disconnected. Tap to pair.'}</div>
             </div>
             <div class="velvethex-status-badge ${S.velvetHex.connected?'connected':'disconnected'}">
                 <span class="velvethex-dot"></span>
@@ -2306,12 +2371,16 @@ function buildSettingsScreen() {
         </div>
     </div>
     <div class="section-card" style="margin-top:12px">
-        <div class="section-title">Offline &amp; Artwork Cache</div>
+        <div class="section-title">Offline use</div>
         <div style="font-size:0.82rem;color:var(--text2);line-height:1.45;margin-bottom:10px">
-            All Persona and Shadow artworks use bundled WebP sprites. Compendium JSONs and sprites cache automatically for offline access.
+            Screens you open are saved automatically. Download everything to use the whole app without a connection. On iPhone, add this page to your Home Screen first.
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span id="offlineStatus" role="status" style="font-size:0.82rem;color:var(--text)">All data and pictures, about 26 MB</span>
+            <button type="button" class="action-btn" id="offlineBtn" onclick="toggleOfflineDownload()" style="padding:8px 12px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.82rem;cursor:pointer">Download</button>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-            <span id="swStatusLabel" style="font-size:0.78rem;color:var(--text3)">Checking offline worker...</span>
+            <span id="swStatusLabel" role="status" style="font-size:0.78rem;color:var(--text3)">Checking offline worker...</span>
             <button class="action-btn" onclick="refreshOfflineCache()" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.82rem;cursor:pointer">
                 <span>Refresh Offline Cache</span>
             </button>
@@ -2319,7 +2388,7 @@ function buildSettingsScreen() {
     </div>
     <div class="section-card" style="margin-top:12px">
         <div class="section-title">Data &amp; Backup</div>
-        <div style="font-size:0.8rem;color:var(--text3);margin-bottom:12px">Export your favorites, registered compendium checklist, recent history, completed requests, social links, and settings to JSON, or restore from a backup. Compatible with the Android Companion App (v8.2+).</div>
+        <div style="font-size:0.8rem;color:var(--text3);margin-bottom:12px">Export your favorites, registered compendium checklist, recent history, completed requests, social links, and settings to JSON, or restore from a backup. Compatible with the Android app.</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="action-btn" onclick="exportWebBackup()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.85rem;cursor:pointer">
                 <span>Export Backup (JSON)</span>
@@ -2327,14 +2396,14 @@ function buildSettingsScreen() {
             <button class="action-btn" onclick="document.getElementById('webBackupInput').click()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.85rem;cursor:pointer">
                 <span>Restore Backup (JSON)</span>
             </button>
-            <input type="file" id="webBackupInput" accept=".json,application/json" style="display:none" onchange="importWebBackup(event)">
+            <input type="file" id="webBackupInput" aria-label="Backup file" accept=".json,application/json" style="display:none" onchange="importWebBackup(event)">
         </div>
         <div id="backupStatusMsg" style="font-size:0.8rem;margin-top:8px;color:var(--brass);display:none"></div>
     </div>
     <div class="section-card" style="margin-top:12px">
         <div class="section-title">About &amp; Legal</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div style="font-size:0.82rem;color:var(--text2)">Persona Companion Web v8.2.0 · Offline-first reference tool</div>
+            <div style="font-size:0.82rem;color:var(--text2)">Persona Companion Web v9.0.0 · Offline-first reference tool</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <a href="privacy.html" style="font-size:0.82rem;font-weight:600;color:var(--brass);text-decoration:none">Privacy Policy</a>
                 <a href="https://github.com/Sentovibes/persona-companion-app" target="_blank" rel="noopener" style="font-size:0.82rem;font-weight:600;color:var(--text2);text-decoration:none">GitHub</a>
@@ -2342,6 +2411,45 @@ function buildSettingsScreen() {
         </div>
     </div>`;
     updateSwStatusLabel();
+    showOfflineStatus();
+}
+
+/* P3R has two compendiums: the main story and Episode Aigis */
+function isAigisMode() { return PERSONA_PATHS.p3r === P3R_PERSONAS.aigis; }
+
+function setAigisMode(on, rebuild = true) {
+    const path = on && S.settings.showEpisodeAigis ? P3R_PERSONAS.aigis : P3R_PERSONAS.main;
+    if (path !== PERSONA_PATHS.p3r) {
+        PERSONA_PATHS.p3r = path;
+        delete S.rawData.personas_p3r;
+        if (S.game === 'p3r') {
+            S.fusion = { ...S.fusion, personas: null, game: null, selected: null, recipes: null, forwardSlots: [null, null, null], forwardSource: null, activePickerSlot: null, skillRouteTarget: null, skillRouteSkill: null, skillRouteSkills: [], skillsList: null, treeTarget: null };
+            if (S.detail?.type === 'persona') S.detail = null;
+        }
+        if (S.globalSearch) S.globalSearch.indexedKey = '';
+    }
+    if (rebuild) {
+        try { localStorage.setItem('p3r_aigis', on ? '1' : '0'); } catch (_) {}
+        if (S.screen === 'fusion') {
+            const placeholder = document.getElementById('fusionDetailPlaceholder'), content = document.getElementById('fusionDetailContent');
+            if (placeholder) placeholder.style.display = 'flex';
+            if (content) content.style.display = 'none';
+            buildFusionScreen();
+        } else if (S.screen === 'list') {
+            const placeholder = document.getElementById('listDetailPlaceholder'), content = document.getElementById('listDetailContent');
+            if (placeholder && content && !S.detail) { placeholder.style.display = 'flex'; content.style.display = 'none'; }
+            buildListScreen();
+        }
+    }
+}
+
+function renderEpisodeSwitch(id, show) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const visible = show && S.game === 'p3r' && S.settings.showEpisodeAigis;
+    el.style.display = visible ? 'flex' : 'none';
+    el.innerHTML = visible ? [[false, 'Main story'], [true, 'Episode Aigis']].map(([on, label]) =>
+        `<button type="button" class="episode-btn" aria-pressed="${isAigisMode() === on}" onclick="setAigisMode(${on})">${label}</button>`).join('') : '';
 }
 
 function toggleSetting(key) {
@@ -2349,17 +2457,10 @@ function toggleSetting(key) {
     localStorage.setItem('settings', JSON.stringify(S.settings));
     const el = document.getElementById('toggle-'+key);
     if (el) el.classList.toggle('on', S.settings[key]);
+    if (key === 'noSpoilersMode') refreshSpoilerHint();
     Object.keys(S.rawData).forEach(k=>{ if(k.startsWith('personas_')) delete S.rawData[k]; });
     if (S.globalSearch) S.globalSearch.indexedKey = '';
-}
-
-function setP3PProtagonist(val) {
-    S.settings.p3pProtagonist = val;
-    localStorage.setItem('settings', JSON.stringify(S.settings));
-    document.getElementById('tog-male')?.classList.toggle('on', val==='MALE');
-    document.getElementById('tog-femc')?.classList.toggle('on', val==='FEMC');
-    S.slData = null; // force reload
-    if (S.globalSearch) S.globalSearch.indexedKey = '';
+    if (key === 'showEpisodeAigis') setAigisMode(localStorage.getItem('p3r_aigis') === '1', false);
 }
 
 function setDefaultGameWeb(seriesId, gameId) {
@@ -2383,13 +2484,24 @@ async function ensureGamePersonasLoaded(gameId) {
     }
 }
 
+// P3R and Episode Aigis requests reuse the same ids and some names
+function requestKey(gameId, req) {
+    return `${gameId}_req_${req.aigis ? 'aigis_' : ''}${req.id || req.name}`;
+}
+function markAigis(list) {
+    return list.map(r => ({ ...r, aigis: true }));
+}
+function requestsForGame(list, gameId) {
+    return gameId === 'p5' ? list.filter(r => !r.royalOnly) : list;
+}
+
 async function getGameRequestsPool(gameId) {
     const pool = [];
     const mainKey = `requests_${gameId}_${gameId === 'p3r' ? 'main' : 'all'}`;
     if (!S.rawData[mainKey] && REQUEST_PATHS[gameId]) {
         try {
             const res = await fetch(REQUEST_PATHS[gameId]);
-            if (res.ok) S.rawData[mainKey] = normalizeListData(await res.json(), 'requests');
+            if (res.ok) S.rawData[mainKey] = requestsForGame(normalizeListData(await res.json(), 'requests'), gameId);
         } catch (_) {}
     }
     if (Array.isArray(S.rawData[mainKey])) pool.push(...S.rawData[mainKey]);
@@ -2399,7 +2511,7 @@ async function getGameRequestsPool(gameId) {
         if (!S.rawData[aigisKey]) {
             try {
                 const res = await fetch('./data/requests/aigis_requests.json');
-                if (res.ok) S.rawData[aigisKey] = normalizeListData(await res.json(), 'requests');
+                if (res.ok) S.rawData[aigisKey] = markAigis(normalizeListData(await res.json(), 'requests'));
             } catch (_) {}
         }
         if (Array.isArray(S.rawData[aigisKey])) pool.push(...S.rawData[aigisKey]);
@@ -2413,7 +2525,43 @@ function splitWebFavoriteKey(rawKey) {
     return { gameId: rawKey.slice(0, idx), name: rawKey.slice(idx + 1) };
 }
 
+// Backup files and stored data are untrusted: keep only plain text for games the app knows
+const UNSAFE_TEXT = /[<>"`\\\u0000-\u001f]/;
+function isPlainText(v, max = 160) {
+    return typeof v === 'string' && v.trim() !== '' && v.length <= max && !UNSAFE_TEXT.test(v);
+}
+function isKnownGame(id) {
+    return typeof id === 'string' && Object.prototype.hasOwnProperty.call(PERSONA_PATHS, id);
+}
+function plainTextSet(list) {
+    return new Set((Array.isArray(list) ? list : []).filter(v => isPlainText(v)));
+}
+function cleanRecents(list) {
+    return (Array.isArray(list) ? list : [])
+        .filter(it => it && isKnownGame(it.gameId) && isPlainText(it.name))
+        .map(it => ({ seriesId: inferSeriesForGame(it.gameId), gameId: it.gameId, name: it.name, timestamp: Number(it.timestamp) || Date.now() }));
+}
+function cleanSettings(raw) {
+    const out = {};
+    const src = raw && typeof raw === 'object' ? raw : {};
+    ['showDlc', 'showEpisodeAigis', 'noSpoilersMode', 'vhAutoSync'].forEach(k => {
+        if (typeof src[k] === 'boolean') out[k] = src[k];
+    });
+    ['p3', 'p4', 'p5'].forEach(id => {
+        const v = src['defaultGame_' + id];
+        if (v === 'none' || (isKnownGame(v) && v.startsWith(id))) out['defaultGame_' + id] = v;
+    });
+    if (src.p3pProtagonist === 'MALE' || src.p3pProtagonist === 'FEMC') out.p3pProtagonist = src.p3pProtagonist;
+    if (isPlainText(src.vhUrl) && /^https?:\/\//i.test(src.vhUrl)) out.vhUrl = src.vhUrl;
+    return out;
+}
+
 function parseBackupFavoriteToWebKey(entry) {
+    const key = readBackupFavoriteKey(entry);
+    return key && isPlainText(key) ? key : null;
+}
+
+function readBackupFavoriteKey(entry) {
     if (!entry) return null;
     if (typeof entry === 'string') {
         const clean = entry.trim();
@@ -2430,7 +2578,7 @@ function parseBackupFavoriteToWebKey(entry) {
     if (typeof entry === 'object') {
         const gameId = entry.gameId;
         const name = entry.personaName || entry.enemyName || entry.name;
-        if (gameId && name) return `${gameId}_${name}`;
+        if (isKnownGame(gameId) && typeof name === 'string' && name) return `${gameId}_${name}`;
     }
     return null;
 }
@@ -2440,6 +2588,7 @@ async function exportWebBackup() {
     if (msg) {
         msg.textContent = 'Preparing backup...';
         msg.style.display = 'block';
+        A11y.announce(msg.textContent);
     }
 
     const favEntries = Array.from(S.favorites || []);
@@ -2486,11 +2635,14 @@ async function exportWebBackup() {
             ...(S.rawData[`requests_${gameId}_main`] || []),
             ...(S.rawData[`requests_${gameId}_aigis`] || [])
         ];
-        const matched = pool.find(r => String(r.id ?? r.name) === reqToken || r.name === reqToken);
+        const aigis = reqToken.startsWith('aigis_');
+        const token = aigis ? reqToken.slice('aigis_'.length) : reqToken;
+        const matched = pool.find(r => !!r.aigis === aigis && (String(r.id ?? r.name) === token || r.name === token));
         return {
             gameId,
-            name: matched ? matched.name : reqToken,
-            isCompleted: true
+            name: matched ? matched.name : token,
+            isCompleted: true,
+            ...(aigis ? { episodeAigis: true } : {})
         };
     }).filter(Boolean);
 
@@ -2505,8 +2657,8 @@ async function exportWebBackup() {
 
     const backupData = {
         schemaVersion: 1,
-        appVersion: "8.3.0",
-        versionCode: 71,
+        appVersion: "9.0.0",
+        versionCode: 91,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -2517,6 +2669,7 @@ async function exportWebBackup() {
         pinnedSocialLinks: Array.from(S.pinnedSl || []),
         maxedSocialLinks: Array.from(S.maxedSl || []),
         ...plannerBackupFields(),
+        playthroughs: await PlaythroughStore.backup(),
         preferences: {
             p3p_protagonist: S.settings.p3pProtagonist || 'MALE',
             no_spoilers_mode: String(!!S.settings.noSpoilersMode),
@@ -2550,8 +2703,10 @@ function importWebBackup(event) {
     const reader = new FileReader();
     reader.onload = async function(e) {
         try {
-            const data = JSON.parse(e.target.result);
-            if (!data || typeof data !== 'object') throw new Error('Invalid JSON format');
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON format');
+            const slots = await PlaythroughStore.prepareRestore(parsed);
+            const data = slots.data;
 
             let restoredCount = 0;
             if (!S.favorites) S.favorites = new Set();
@@ -2584,29 +2739,32 @@ function importWebBackup(event) {
                         .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
                         .slice(0, 50);
                 };
-                S.recents.personas = mergeRecent(S.recents.personas, data.recentPersonas);
-                S.recents.enemies = mergeRecent(S.recents.enemies, data.recentEnemies);
+                S.recents.personas = mergeRecent(S.recents.personas, cleanRecents(data.recentPersonas));
+                S.recents.enemies = mergeRecent(S.recents.enemies, cleanRecents(data.recentEnemies));
                 localStorage.setItem('recent_items', JSON.stringify(S.recents));
             }
 
             if (Array.isArray(data.completedRequests)) {
                 if (!S.completedRequests) S.completedRequests = new Set();
                 const reqGames = new Set();
-                data.completedRequests.forEach(r => { if (r && r.gameId) reqGames.add(r.gameId); });
+                data.completedRequests.forEach(r => { if (r && isKnownGame(r.gameId)) reqGames.add(r.gameId); });
                 await Promise.all(Array.from(reqGames).map(gid => getGameRequestsPool(gid)));
 
                 data.completedRequests.forEach(r => {
-                    if (!r || !r.name) return;
+                    if (!r || !isPlainText(r.name)) return;
                     const gameId = r.gameId || 'p5r';
+                    if (!isKnownGame(gameId)) return;
                     const isDone = r.isCompleted !== false;
                     const pool = [
                         ...(S.rawData[`requests_${gameId}_all`] || []),
                         ...(S.rawData[`requests_${gameId}_main`] || []),
                         ...(S.rawData[`requests_${gameId}_aigis`] || [])
                     ];
-                    const matched = pool.find(item => item.name === r.name || String(item.id) === r.name);
+                    const sameRequest = item => item.name === r.name || String(item.id) === r.name;
+                    const matched = pool.find(item => !!item.aigis === !!r.episodeAigis && sameRequest(item))
+                        || (r.episodeAigis === undefined ? pool.find(sameRequest) : undefined);
                     const key = matched
-                        ? `${gameId}_req_${matched.id || matched.name}`
+                        ? requestKey(gameId, matched)
                         : (r.name.includes('_req_') ? r.name : `${gameId}_req_${r.name}`);
                     if (isDone) {
                         S.completedRequests.add(key);
@@ -2632,16 +2790,17 @@ function importWebBackup(event) {
 
             if (Array.isArray(data.pinnedSocialLinks)) {
                 if (!S.pinnedSl) S.pinnedSl = new Set();
-                data.pinnedSocialLinks.forEach(k => { if (k) { S.pinnedSl.add(k); restoredCount++; } });
+                data.pinnedSocialLinks.forEach(k => { if (isPlainText(k)) { S.pinnedSl.add(k); restoredCount++; } });
                 localStorage.setItem('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
             }
             if (Array.isArray(data.maxedSocialLinks)) {
                 if (!S.maxedSl) S.maxedSl = new Set();
-                data.maxedSocialLinks.forEach(k => { if (k) { S.maxedSl.add(k); restoredCount++; } });
+                data.maxedSocialLinks.forEach(k => { if (isPlainText(k)) { S.maxedSl.add(k); restoredCount++; } });
                 localStorage.setItem('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
             }
 
             restoredCount += restorePlannerBackup(data);
+            const skippedSlots = slots.finish();
 
             if (data.preferences && typeof data.preferences === 'object') {
                 const p = data.preferences;
@@ -2667,6 +2826,7 @@ function importWebBackup(event) {
                 if (p.default_game_p5 !== undefined) S.settings.defaultGame_p5 = p.default_game_p5;
                 else if (p.defaultGame_p5 !== undefined) S.settings.defaultGame_p5 = p.defaultGame_p5;
 
+                S.settings = { ...DEFAULT_SETTINGS, ...cleanSettings(S.settings) };
                 localStorage.setItem('settings', JSON.stringify(S.settings));
                 S.slData = null;
                 S.globalSearch.indexedKey = '';
@@ -2675,9 +2835,10 @@ function importWebBackup(event) {
             buildSettingsScreen();
             const msg = document.getElementById('backupStatusMsg');
             if (msg) {
-                msg.textContent = `Restored ${restoredCount} records successfully.`;
+                msg.textContent = `Restored ${restoredCount} records successfully.${skippedSlots.length ? ` Not restored because the limit of ${Playthroughs.MAX_SLOTS} playthroughs is reached: ${skippedSlots.join(', ')}.` : ''}`;
                 msg.style.display = 'block';
-                setTimeout(() => { msg.style.display = 'none'; }, 4000);
+                A11y.announce(msg.textContent);
+                setTimeout(() => { msg.style.display = 'none'; }, skippedSlots.length ? 15000 : 4000);
             }
         } catch (err) {
             alert('Failed to parse backup JSON: ' + err.message);
@@ -2689,7 +2850,7 @@ function importWebBackup(event) {
 
 
 /* ── Misc ──────────────────────────────────────────────────────────────────── */
-function setSort(opt, color) { S.sort=opt; buildListScreen(); }
+function setSort(opt, color) { S.sort=opt; if (S.listFilters) S.listFilters.personas.stat = null; buildListScreen(); }
 function setEnemyTab(t) { S.enemyTab=t; buildListScreen(); }
 function setEnemySort(opt) {
     if (S.enemySort === opt) S.enemySortDir = -S.enemySortDir;
@@ -2733,7 +2894,12 @@ function shareDetail() {
 }
 function showLoading() { document.getElementById('listContent').innerHTML=`<div class="loading-wrap"><div class="spinner"></div><div>Loading…</div></div>`; }
 function showEmpty(msg) { document.getElementById('listContent').innerHTML=`<div class="empty-state">${msg}</div>`; }
-function esc(s) { return s.replace(/'/g,"\\'"); }
+// For text inside a quoted JS string in an inline handler: escape for JS first, then for HTML
+function esc(s) {
+    return String(s ?? '')
+        .replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n]+/g, ' ')
+        .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
 /* ── Fusion Calculator ─────────────────────────────────────────────────────── */
 const FUSION_CHART_PATHS = {
@@ -2750,13 +2916,18 @@ const SPECIAL_PATHS = {
 };
 // P3R/P5/P5R use a triangular matrix; all others are square
 const IS_TRIANGULAR = { p3r:true, p5:true, p5r:true };
+const GEM_CHART_PATHS = { p5:'./data/fusion-charts/p5-gem-chart.json', p5r:'./data/fusion-charts/p5r-gem-chart.json' };
 
 async function buildFusionScreen() {
+    renderEpisodeSwitch('fusionEpisodes', true);
     const series = SERIES.find(s=>s.id===S.series);
     const color  = series?.color||'#2196F3';
     const el     = document.getElementById('fusionContent');
 
-    if (!S.fusion.personas || !S.fusion.fissionTable) {
+    if (!S.fusion.personas || S.fusion.game !== S.game) {
+        // Deep links can switch game without selectGame(), so never reuse another game's data
+        const gameId = S.game;
+        const personaPath = PERSONA_PATHS[gameId];
         el.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div>Loading fusion data…</div></div>`;
         try {
             // Load personas
@@ -2807,61 +2978,15 @@ async function buildFusionScreen() {
                 const sRes = await fetch(SPECIAL_PATHS[S.game] + '?v=' + Date.now());
                 if (sRes.ok) specialData = await sRes.json();
             } catch(e) {}
-const NON_FUSABLE = new Set(['party','accident','special']);
-            const elemDemonNames = new Set(
-                Object.entries(specialData)
-                    .filter(([, v]) => Array.isArray(v) && v.length === 0)
-                    .map(([k]) => k)
-            );
-            const byArcana = {};
-            Object.entries(personaMap).forEach(([name, p]) => {
-                if (NON_FUSABLE.has(p.fusion)) return;
-                if (elemDemonNames.has(name)) return;
-                const a = p.arcana || p.race || '';
-                if (!byArcana[a]) byArcana[a] = [];
-                byArcana[a].push({ name, data: p });
-            });
-            Object.values(byArcana).forEach(arr => arr.sort((a,b) => (a.data.level??a.data.lvl??0) - (b.data.level??b.data.lvl??0)));
-
-            const fissionTable = {};
-            const _races = chart.races, _table = chart.table;
-            const _triangular = IS_TRIANGULAR[S.game] || false;
-            if (_triangular) {
-                for (let idxA = 0; idxA < _races.length; idxA++) {
-                    const raceA = _races[idxA];
-                    const row = _table[idxA];
-                    if (!row) continue;
-                    for (let c = 0; c < row.length; c++) {
-                        if (c === idxA) continue;
-                        const raceB = _races[c];
-                        const raceR = row[c];
-                        if (!raceR || raceR === '-') continue;
-                        if (!fissionTable[raceR]) fissionTable[raceR] = {};
-                        if (!fissionTable[raceR][raceA]) fissionTable[raceR][raceA] = [];
-                        if (!fissionTable[raceR][raceA].includes(raceB)) fissionTable[raceR][raceA].push(raceB);
-                    }
-                }
-            } else {
-                for (let idxA = 0; idxA < _races.length; idxA++) {
-                    const raceA = _races[idxA];
-                    const row = _table[idxA];
-                    if (!row) continue;
-                    for (let idxB = idxA; idxB < _races.length; idxB++) {
-                        if (idxB === idxA) continue;
-                        const raceB = _races[idxB];
-                        const raceR = row[idxB];
-                        if (!raceR || raceR === '-') continue;
-                        if (!fissionTable[raceR]) fissionTable[raceR] = {};
-                        if (!fissionTable[raceR][raceA]) fissionTable[raceR][raceA] = [];
-                        if (!fissionTable[raceR][raceA].includes(raceB)) fissionTable[raceR][raceA].push(raceB);
-                    }
-                }
+            let gemChart = null;
+            if (GEM_CHART_PATHS[S.game]) {
+                const gRes = await fetch(GEM_CHART_PATHS[S.game]);
+                if (!gRes.ok) throw new Error('Failed to load treasure demon chart');
+                gemChart = await gRes.json();
             }
-            S.fusion.fissionTable = fissionTable;
-            S.fusion.personaMap = personaMap;
-            S.fusion.chart = chart;
-            S.fusion.byArcana = byArcana;
-            S.fusion.specialData = specialData;
+            if (S.game !== gameId || PERSONA_PATHS[gameId] !== personaPath) return;
+            Object.assign(S.fusion, indexFusionData(personaMap, specialData, chart, gemChart), { game: gameId, tree: null, recipes: null, skillsList: null });
+            if (!personaMap[S.fusion.skillRouteTarget]) S.fusion.skillRouteTarget = null;
             S.fusion.personas = Object.keys(personaMap).sort((a,b)=>a.localeCompare(b));
             S.fusion.mode = 'reverse';
             S.fusion.selected = null;
@@ -2972,7 +3097,7 @@ function renderFusionPersonaList(color) {
             const imgUrl = getPersonaImageFilename(name);
             return `<div class="row-card fusion-picker-card" onclick="selectFusionPersona('${esc(name)}')">
                 <div class="persona-avatar-box" style="width:40px;height:40px">
-                    <img src="${imgUrl}" class="persona-avatar-img" alt="${esc(name)}" loading="lazy"
+                    <img src="${imgUrl}" class="persona-avatar-img" alt="" loading="lazy"
                          onload="this.classList.add('loaded')"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
                     <div class="persona-avatar-fallback" style="display:none;background:${color}22;color:${color}">
@@ -2990,10 +3115,10 @@ function renderFusionPersonaList(color) {
 }
 
 // Games with triangle (3-persona) fusion — P3/P4 games
-const TRIANGLE_GAMES = new Set(['p3fes','p3p','p3r','p4','p4g']);
+const TRIANGLE_GAMES = new Set(['p3fes','p3p','p4','p4g']);
 
 function selectFusionPersona(name) {
-    const p = S.fusion.personaMap[name];
+    const p = S.fusion.personaMap?.[name];
     if (!p) return;
     if (S.fusion.mode === 'tree') { selectTreeTarget(name); return; }
     S.fusion.selected = { name, data: p };
@@ -3022,7 +3147,7 @@ function toggleFusionOwnedOnly() {
 
 function renderFusionRecipesListHtml(recipes, color, isPane) {
     if (!recipes || !recipes.length) {
-        return `<div class="empty-state" style="${isPane?'':'margin-top:24px'}">No two-persona recipes exist. In game, this persona comes from triangle or conditional fusion${!S.settings.showDlc?' (DLC personas are also hidden)':''}</div>`;
+        return `<div class="empty-state" style="${isPane?'':'margin-top:24px'}">No recipes exist for this persona${!S.settings.showDlc?' (DLC personas are also hidden)':''}</div>`;
     }
     const ownedOnly = !!S.fusion.ownedOnly;
     const filtered = ownedOnly
@@ -3055,7 +3180,7 @@ function renderFusionRecipesListHtml(recipes, color, isPane) {
                         ${i>0?`<div class="fusion-plus" style="color:${color}">+</div>`:''}
                         <div class="fusion-ingredient" onclick="selectFusionPersona('${esc(ing.name)}')">
                             <div class="fusion-ing-avatar-box">
-                                <img src="${getPersonaImageFilename(ing.name)}" class="fusion-ing-avatar-img" alt="${esc(ing.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                <img src="${getPersonaImageFilename(ing.name)}" class="fusion-ing-avatar-img" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
                             </div>
                             <div style="min-width:0">
                                 <div class="fusion-ing-name" style="color:${color};display:flex;align-items:center;gap:5px;flex-wrap:wrap">
@@ -3078,7 +3203,7 @@ function renderFusionRecipesListHtml(recipes, color, isPane) {
                     ${i>0?`<div class="fusion-plus-v" style="color:${color}">+</div>`:''}
                     <div class="fusion-ingredient-v" onclick="selectFusionPersona('${esc(ing.name)}')">
                         <div class="fusion-ing-avatar-box" style="display:inline-flex;vertical-align:middle;margin-right:6px">
-                            <img src="${getPersonaImageFilename(ing.name)}" class="fusion-ing-avatar-img" alt="${esc(ing.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                            <img src="${getPersonaImageFilename(ing.name)}" class="fusion-ing-avatar-img" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
                         </div>
                         <div style="display:inline-block;vertical-align:middle">
                             <div class="fusion-ing-name" style="color:${color};display:flex;align-items:center;gap:5px;flex-wrap:wrap">
@@ -3111,7 +3236,7 @@ function showFusionDetailPane(color) {
 
     let html = `<div class="fusion-selected-card" style="border-color:${color};margin:0">
         <div class="fusion-ing-avatar-box">
-            <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="${esc(selected.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
         <div class="fusion-selected-info">
             <div class="fusion-selected-name">${selected.name}</div>
@@ -3131,6 +3256,7 @@ function showFusionDetailPane(color) {
     html += renderFusionRecipesListHtml(recipes, color, true);
     el.innerHTML = html;
     el.scrollTop = 0;
+    A11y.paneOpened('fusionDetailTitle');
 }
 
 function renderFusionResults(color) {
@@ -3145,7 +3271,7 @@ function renderFusionResults(color) {
 
     let html = `<div class="fusion-selected-card" style="border-color:${color}">
         <div class="fusion-ing-avatar-box">
-            <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="${esc(selected.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <img src="${selectedImg}" class="fusion-ing-avatar-img" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
         <div class="fusion-selected-info">
             <div class="fusion-selected-name">${selected.name}</div>
@@ -3211,72 +3337,123 @@ function onFusionSearch(val) {
 }
 function clearFusionSearch() { document.getElementById('fusionSearch').value=''; onFusionSearch(''); }
 
+/* Mirrors fusion/FusionCalculator.kt. Change both together.
+   Forward rules are the single source of truth: reverse lookups are built by fusing every
+   pair, so a recipe list can never contradict the forward calculator. */
+const fusionLevel  = p => p.level ?? p.lvl ?? 0;
+const fusionArcana = p => p.arcana || p.race || '';
+
+function indexFusionData(personaMap, specialData, chart, gemChart) {
+    // Treasure demons are listed with no recipe: they can be ingredients but never results
+    const gemNames = new Set(Object.keys(specialData).filter(n => !specialData[n].length));
+    const byArcana = {}, resultsByArcana = {};
+    for (const [name, data] of Object.entries(personaMap)) {
+        if (gemNames.has(name)) continue;
+        (byArcana[fusionArcana(data)] ||= []).push({ name, data });
+    }
+    for (const [arcana, list] of Object.entries(byArcana)) {
+        list.sort((a, b) => fusionLevel(a.data) - fusionLevel(b.data));
+        resultsByArcana[arcana] = list.filter(p => !specialData[p.name]);
+    }
+    const specialByIngredients = {};
+    for (const [result, recipes] of Object.entries(specialData)) {
+        for (const recipe of recipes) specialByIngredients[[...recipe].sort().join('|')] = result;
+    }
+    const raceOrder = Object.fromEntries(chart.races.map((r, i) => [r, i]));
+    return { personaMap, specialData, chart, gemChart, gemNames, byArcana, resultsByArcana, specialByIngredients, raceOrder, recipesByResult: null };
+}
+
+function fusionChartCell(row, col) {
+    const cell = S.fusion.chart.table[row]?.[col];
+    return cell && cell !== '-' ? cell : null;
+}
+
+// Two-way chart: upper half of square charts, the only half of triangular ones
+function getResultArcanaWeb(arc1, arc2) {
+    if (arc1 === arc2) return arc1;
+    const i = S.fusion.raceOrder[arc1], j = S.fusion.raceOrder[arc2];
+    if (i === undefined || j === undefined) return null;
+    const low = Math.min(i, j), high = Math.max(i, j);
+    return IS_TRIANGULAR[S.game] ? fusionChartCell(high, low) : fusionChartCell(low, high);
+}
+
+// Three-way chart: lower half of square charts, diagonal included
+function getTripleArcanaWeb(arc1, arc2) {
+    if (IS_TRIANGULAR[S.game]) return null;
+    const i = S.fusion.raceOrder[arc1], j = S.fusion.raceOrder[arc2];
+    if (i === undefined || j === undefined) return null;
+    return fusionChartCell(Math.max(i, j), Math.min(i, j));
+}
+
+function findSpecialFusionWeb(names) {
+    if (new Set(names).size !== names.length) return null;
+    const result = S.fusion.specialByIngredients[[...names].sort().join('|')];
+    return result && S.fusion.personaMap[result] ? result : null;
+}
+
+// A treasure demon moves the other persona up or down by ranks within its own arcana
+function fuseWithGemWeb(gemName, otherName) {
+    const { gemChart, personaMap, resultsByArcana } = S.fusion;
+    if (!gemChart) return null;
+    const other = { name: otherName, data: personaMap[otherName] };
+    const arcana = fusionArcana(other.data);
+    const offset = gemChart.table[gemChart.races.indexOf(arcana)]?.[gemChart.gems.indexOf(gemName)];
+    if (!offset) return null;
+    let ladder = resultsByArcana[arcana] || [];
+    // A special-recipe persona is not a result, so slot it into the ladder by level
+    if (!ladder.some(p => p.name === otherName)) {
+        ladder = [...ladder, other].sort((a, b) => fusionLevel(a.data) - fusionLevel(b.data));
+    }
+    return ladder[ladder.findIndex(p => p.name === otherName) + offset]?.name || null;
+}
+
+// Past the top of an arcana the result is its highest persona, unless that is an ingredient
+function topResult(arcana, name1, name2) {
+    const top = (S.fusion.resultsByArcana[arcana] || []).slice(-1)[0];
+    return top && top.name !== name1 && top.name !== name2 ? top : null;
+}
+
+function fusePairWeb(name1, name2) {
+    const { personaMap, gemNames, resultsByArcana } = S.fusion;
+    const p1 = personaMap[name1], p2 = personaMap[name2];
+    if (!p1 || !p2 || name1 === name2) return null;
+    const special = findSpecialFusionWeb([name1, name2]);
+    if (special) return special;
+    if (gemNames.has(name1) !== gemNames.has(name2)) {
+        return gemNames.has(name1) ? fuseWithGemWeb(name1, name2) : fuseWithGemWeb(name2, name1);
+    }
+    const arc1 = fusionArcana(p1), arc2 = fusionArcana(p2);
+    const arcana = getResultArcanaWeb(arc1, arc2);
+    if (!arcana) return null;
+    const level = Math.floor((fusionLevel(p1) + fusionLevel(p2)) / 2) + 1;
+    const pool = (resultsByArcana[arcana] || []).filter(p => p.name !== name1 && p.name !== name2);
+    // Same arcana ranks down from the target level, different arcanas rank up to it
+    const match = arc1 === arc2
+        ? pool.filter(p => fusionLevel(p.data) <= level).pop()
+        : pool.find(p => fusionLevel(p.data) >= level) || topResult(arcana, name1, name2);
+    return match?.name || null;
+}
+
 function calcFusionRecipes(targetName) {
-    const recipes = [];
-    const { personaMap, chart, byArcana, specialData, fissionTable } = S.fusion;
-    const target = personaMap[targetName];
-    if (!target) return recipes;
-    const special = specialData[targetName];
-    if (special && special.length) {
-        for (const combo of special) {
-            const personas = combo.map(n => personaMap[n] ? {name:n, data:personaMap[n]} : null).filter(Boolean);
-            if (personas.length === combo.length) recipes.push(personas);
-        }
-        return recipes;
+    const { personaMap, specialData } = S.fusion;
+    if (!personaMap[targetName]) return [];
+    const entry = name => ({ name, data: personaMap[name] });
+    if (specialData[targetName]) {
+        return specialData[targetName].filter(combo => combo.every(n => personaMap[n])).map(combo => combo.map(entry));
     }
-    if (special && special.length === 0) return recipes;
-    const targetArcana = target.arcana || target.race;
-    const targetLevel  = target.level  ?? target.lvl ?? 0;
-    if (!targetArcana || !chart) return recipes;
-    const resultLvls = (byArcana[targetArcana] || [])
-        .filter(p => !specialData[p.name])
-        .map(p => p.data.level ?? p.data.lvl ?? 0)
-        .sort((a,b) => a-b);
-    const targetLvlIndex = resultLvls.indexOf(targetLevel);
-    if (targetLvlIndex < 0) return recipes;
-    const seen = new Set();
-    const sameArcanaList = (byArcana[targetArcana] || []).filter(p => !specialData[p.name]);
-    for (let i = 0; i < sameArcanaList.length; i++) {
-        for (let j = i + 1; j < sameArcanaList.length; j++) {
-            const p1 = sameArcanaList[i], p2 = sameArcanaList[j];
-            const avgLvl = ((p1.data.level ?? p1.data.lvl ?? 0) + (p2.data.level ?? p2.data.lvl ?? 0)) / 2;
-            const lowerRank = sameArcanaList
-                .filter(p => (p.data.level ?? p.data.lvl ?? 0) < avgLvl && p.name !== p1.name && p.name !== p2.name)
-                .sort((a,b) => (b.data.level ?? b.data.lvl ?? 0) - (a.data.level ?? a.data.lvl ?? 0))[0];
-            if (lowerRank && lowerRank.name === targetName) {
-                const key = p1.name <= p2.name ? `${p1.name}:${p2.name}` : `${p2.name}:${p1.name}`;
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    recipes.push([p1, p2]);
-                }
+    if (!S.fusion.recipesByResult) {
+        const index = {}, names = Object.keys(personaMap);
+        for (let i = 0; i < names.length; i++) {
+            for (let j = i + 1; j < names.length; j++) {
+                const result = fusePairWeb(names[i], names[j]);
+                if (result && !specialData[result]) (index[result] ||= []).push([names[i], names[j]]);
             }
         }
+        S.fusion.recipesByResult = index;
     }
-    const arcanaPairs = fissionTable[targetArcana] || {};
-    const minLvl = targetLvlIndex === 0 ? 0 : 2 * resultLvls[targetLvlIndex - 1] - 1;
-    const maxLvl = targetLvlIndex === resultLvls.length - 1 ? 200 : 2 * targetLevel - 1;
-    for (const [arcA, listB] of Object.entries(arcanaPairs)) {
-        const listA = (byArcana[arcA] || []).filter(p => !specialData[p.name]);
-        for (const arcB of listB) {
-            const bList = (byArcana[arcB] || []).filter(p => !specialData[p.name]);
-            for (const pA of listA) {
-                const lvlA = pA.data.level ?? pA.data.lvl ?? 0;
-                for (const pB of bList) {
-                    if (pA.name === targetName || pB.name === targetName) continue;
-                    const lvlB = pB.data.level ?? pB.data.lvl ?? 0;
-                    const sum = lvlA + lvlB;
-                    if (sum > minLvl && sum <= maxLvl) {
-                        const key = pA.name <= pB.name ? `${pA.name}:${pB.name}` : `${pB.name}:${pA.name}`;
-                        if (!seen.has(key)) {
-                            seen.add(key);
-                            recipes.push([pA, pB]);
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return recipes.sort((a, b) => getRecipeTotalCost(a) - getRecipeTotalCost(b));
+    return (S.fusion.recipesByResult[targetName] || [])
+        .map(pair => pair.map(entry))
+        .sort((a, b) => getRecipeTotalCost(a) - getRecipeTotalCost(b));
 }
 
 function estimatePersonaCost(lvl) {
@@ -3293,206 +3470,71 @@ function getRecipeTotalCost(combo) {
     }, 0);
 }
 
+// Highest level is the third ingredient, ties go to the earlier arcana
+function compareTripleOrder(a, b) {
+    const order = p => S.fusion.raceOrder[fusionArcana(p.data)] ?? 999;
+    return fusionLevel(b.data) - fusionLevel(a.data) || order(a) - order(b);
+}
+
+function tripleResultWeb(arcana, names, levelSum) {
+    const level = Math.floor(levelSum / 3) + 5;
+    return (S.fusion.resultsByArcana[arcana] || []).find(p => fusionLevel(p.data) >= level && !names.includes(p.name))?.name || null;
+}
+
+function fuseTriangleWeb(names) {
+    if (new Set(names).size !== 3) return null;
+    const [third, first, second] = names.map(name => ({ name, data: S.fusion.personaMap[name] })).sort(compareTripleOrder);
+    const middle = getResultArcanaWeb(fusionArcana(first.data), fusionArcana(second.data));
+    const arcana = middle && getTripleArcanaWeb(middle, fusionArcana(third.data));
+    if (!arcana) return null;
+    return tripleResultWeb(arcana, names, fusionLevel(third.data) + fusionLevel(first.data) + fusionLevel(second.data));
+}
+
 function calcTriangleRecipes(targetName) {
-    const recipes = [];
-    const { personaMap, byArcana, specialData } = S.fusion;
+    const { personaMap, specialData, gemNames } = S.fusion;
     const target = personaMap[targetName];
-    if (!target) return recipes;
-    const targetArcana = target.arcana || target.race;
-    const targetLvl = target.level ?? target.lvl ?? 0;
-    if (!targetArcana) return recipes;
+    if (!target || specialData[targetName] || IS_TRIANGULAR[S.game]) return [];
+    const targetArcana = fusionArcana(target);
+    const recipes = [];
 
-    const fusable = Object.values(personaMap)
-        .filter(p => !['party','accident','special'].includes(p.fusion) && !specialData[p.name])
-        .sort((a, b) => {
-            const lvlA = a.level ?? a.lvl ?? 0;
-            const lvlB = b.level ?? b.lvl ?? 0;
-            return (lvlA - lvlB) || a.name.localeCompare(b.name);
-        });
+    // Sorted so the third ingredient always comes first
+    const pool = Object.keys(personaMap)
+        .filter(name => name !== targetName && !gemNames.has(name))
+        .map(name => ({ name, data: personaMap[name] }))
+        .sort(compareTripleOrder)
+        .map(p => ({ ...p, arcana: fusionArcana(p.data), level: fusionLevel(p.data) }));
 
-    const targetList = (byArcana[targetArcana] || [])
-        .filter(p => !specialData[p.name] && !['party','accident','special'].includes(p.data?.fusion || p.fusion))
-        .map(p => ({ name: p.name, data: p.data || p, lvl: (p.data?.level ?? p.data?.lvl ?? p.level ?? p.lvl ?? 0) }))
-        .sort((a, b) => a.lvl - b.lvl);
-
-    const targetIdx = targetList.findIndex(p => p.name === targetName);
-    const minCalcLvl = targetIdx > 0 ? targetList[targetIdx - 1].lvl + 1 : 0;
-    const maxCalcLvl = (targetIdx >= 0 && targetIdx < targetList.length - 1) ? targetLvl : 200;
-    const minSum = 3 * (minCalcLvl - 5);
-    const maxSum = 3 * (maxCalcLvl - 4) - 1;
-
-    for (let i = 0; i < fusable.length; i++) {
-        const p1 = fusable[i];
-        const lvl1 = p1.level ?? p1.lvl ?? 0;
-        const arc1 = p1.arcana || p1.race;
-        if (!arc1) continue;
-
-        for (let j = i + 1; j < fusable.length; j++) {
-            const p2 = fusable[j];
-            const lvl2 = p2.level ?? p2.lvl ?? 0;
-            const arc2 = p2.arcana || p2.race;
-            if (!arc2) continue;
-
-            const tempArc = arc1 === arc2 ? arc1 : getResultArcanaWeb(arc1, arc2);
-            if (!tempArc || tempArc === '-') continue;
-
-            for (let k = j + 1; k < fusable.length; k++) {
-                const p3 = fusable[k];
-                const lvl3 = p3.level ?? p3.lvl ?? 0;
-                const arc3 = p3.arcana || p3.race;
-                if (!arc3) continue;
-
-                const sum = lvl1 + lvl2 + lvl3;
-                if (sum < minSum || sum > maxSum) continue;
-
-                const finalArc = getResultArcanaWeb(tempArc, arc3);
-                if (finalArc !== targetArcana) continue;
-
-                const calcLvl = Math.floor(sum / 3) + 5;
-                const cand = targetList.find(p => p.name !== p1.name && p.name !== p2.name && p.name !== p3.name && p.lvl >= calcLvl);
-                const match = cand || targetList.filter(p => p.name !== p1.name && p.name !== p2.name && p.name !== p3.name).slice(-1)[0];
-                if (match && match.name === targetName) {
-                    const cost = estimatePersonaCost(lvl1) + estimatePersonaCost(lvl2) + estimatePersonaCost(lvl3);
-                    recipes.push({
-                        ingredients: [
-                            { name: p1.name, data: p1 },
-                            { name: p2.name, data: p2 },
-                            { name: p3.name, data: p3 }
-                        ],
-                        cost
-                    });
-                }
+    for (let i = 0; i < pool.length; i++) {
+        const third = pool[i];
+        for (let j = i + 1; j < pool.length; j++) {
+            const first = pool[j];
+            for (let k = j + 1; k < pool.length; k++) {
+                const second = pool[k];
+                const middle = getResultArcanaWeb(first.arcana, second.arcana);
+                if (!middle || getTripleArcanaWeb(middle, third.arcana) !== targetArcana) continue;
+                const names = [second.name, first.name, third.name];
+                if (tripleResultWeb(targetArcana, names, third.level + first.level + second.level) !== targetName) continue;
+                recipes.push({ names, cost: estimatePersonaCost(third.level) + estimatePersonaCost(first.level) + estimatePersonaCost(second.level) });
             }
         }
     }
 
-    recipes.sort((a, b) => a.cost - b.cost);
-
-    return recipes.slice(0, 100).map(r => {
-        const combo = r.ingredients;
-        combo.totalCost = r.cost;
+    return recipes.sort((a, b) => a.cost - b.cost).slice(0, 100).map(({ names, cost }) => {
+        const combo = names.map(name => ({ name, data: personaMap[name] }));
+        combo.totalCost = cost;
         return combo;
     });
 }
 
 /* ── Forward Fusion Functions (Combine Ingredients & Explore Outputs) ────── */
-function getResultArcanaWeb(arc1, arc2) {
-    const chart = S.fusion.chart;
-    if (!chart || !chart.races || !chart.table) return null;
-    const { races, table } = chart;
-    const idx1 = races.indexOf(arc1);
-    const idx2 = races.indexOf(arc2);
-    if (idx1 < 0 || idx2 < 0) return null;
-
-    if (IS_TRIANGULAR[S.game]) {
-        const r = Math.max(idx1, idx2);
-        const c = Math.min(idx1, idx2);
-        return (table[r] && table[r][c]) ? table[r][c] : null;
-    } else {
-        const r = Math.min(idx1, idx2);
-        const c = Math.max(idx1, idx2);
-        return (table[r] && table[r][c]) ? table[r][c] : null;
-    }
-}
-
 function calcForwardFusionWeb(names) {
     const validNames = (names || []).filter(Boolean);
-    if (validNames.length < 2) return null;
     const { personaMap, specialData } = S.fusion;
-    if (!personaMap) return null;
-
-    // 1. Check special group/special fusions first
-    const sortedInput = [...validNames].sort();
-    for (const [specialResult, recipes] of Object.entries(specialData || {})) {
-        for (const recipe of recipes) {
-            if (recipe.length === validNames.length) {
-                const sortedRecipe = [...recipe].sort();
-                if (sortedRecipe.every((n, i) => n === sortedInput[i])) {
-                    return { name: specialResult, data: personaMap[specialResult], isSpecial: true };
-                }
-            }
-        }
-    }
-
-    // 2. Triangle fusion (3 personas)
-    if (validNames.length === 3) {
-        const [p1, p2, p3] = validNames.map(n => ({ name: n, data: personaMap[n] }));
-        if (!p1.data || !p2.data || !p3.data) return null;
-
-        const sorted = [p1, p2, p3].sort((a, b) => {
-            const lvlA = a.data.level ?? a.data.lvl ?? 0;
-            const lvlB = b.data.level ?? b.data.lvl ?? 0;
-            return lvlA - lvlB;
-        });
-        const [lowest, middle, highest] = sorted;
-
-        const arcL = lowest.data.arcana || lowest.data.race;
-        const arcM = middle.data.arcana || middle.data.race;
-        const arcH = highest.data.arcana || highest.data.race;
-
-        let intermediateArc = null;
-        if (arcL === arcM) {
-            intermediateArc = arcL;
-        } else {
-            intermediateArc = getResultArcanaWeb(arcL, arcM);
-        }
-        if (!intermediateArc || intermediateArc === '-') return null;
-
-        const finalArc = getResultArcanaWeb(intermediateArc, arcH);
-        if (!finalArc || finalArc === '-') return null;
-
-        const lvlL = lowest.data.level ?? lowest.data.lvl ?? 0;
-        const lvlM = middle.data.level ?? middle.data.lvl ?? 0;
-        const lvlH = highest.data.level ?? highest.data.lvl ?? 0;
-        const targetLvl = Math.floor((lvlL + lvlM + lvlH) / 3) + 5;
-
-        const candidates = (S.fusion.byArcana[finalArc] || [])
-            .filter(p => !validNames.includes(p.name) && !specialData[p.name] && !['party','accident','special'].includes(p.data.fusion))
-            .map(p => ({ name: p.name, data: p.data, lvl: p.data.level ?? p.data.lvl ?? 0 }))
-            .sort((a, b) => a.lvl - b.lvl);
-
-        const match = candidates.find(p => p.lvl >= targetLvl);
-        if (match) return { name: match.name, data: match.data, isSpecial: false };
-        if (candidates.length) return { name: candidates[candidates.length - 1].name, data: candidates[candidates.length - 1].data, isSpecial: false };
-        return null;
-    }
-
-    // 3. Normal 2-Persona fusion
-    if (validNames.length === 2) {
-        const p1 = personaMap[validNames[0]];
-        const p2 = personaMap[validNames[1]];
-        if (!p1 || !p2) return null;
-
-        const arc1 = p1.arcana || p1.race;
-        const arc2 = p2.arcana || p2.race;
-        const lvl1 = p1.level ?? p1.lvl ?? 0;
-        const lvl2 = p2.level ?? p2.lvl ?? 0;
-
-        if (arc1 === arc2) {
-            // Same arcana -> downgrade below average
-            const avgLvl = (lvl1 + lvl2) / 2.0;
-            const candidates = (S.fusion.byArcana[arc1] || [])
-                .filter(p => !validNames.includes(p.name) && !specialData[p.name] && !['party','accident','special'].includes(p.data.fusion))
-                .map(p => ({ name: p.name, data: p.data, lvl: p.data.level ?? p.data.lvl ?? 0 }))
-                .filter(p => p.lvl < avgLvl)
-                .sort((a, b) => b.lvl - a.lvl);
-            if (candidates.length) return { name: candidates[0].name, data: candidates[0].data, isSpecial: false };
-            return null;
-        } else {
-            // Cross arcana
-            const resArc = getResultArcanaWeb(arc1, arc2);
-            if (!resArc || resArc === '-') return null;
-            const targetLvl = Math.floor((lvl1 + lvl2) / 2) + 1;
-            const candidates = (S.fusion.byArcana[resArc] || [])
-                .filter(p => !validNames.includes(p.name) && !specialData[p.name] && !['party','accident','special'].includes(p.data.fusion))
-                .map(p => ({ name: p.name, data: p.data, lvl: p.data.level ?? p.data.lvl ?? 0 }))
-                .sort((a, b) => a.lvl - b.lvl);
-            const match = candidates.find(p => p.lvl >= targetLvl);
-            if (match) return { name: match.name, data: match.data, isSpecial: false };
-            return null;
-        }
-    }
-    return null;
+    if (!personaMap || validNames.length < 2 || validNames.some(n => !personaMap[n])) return null;
+    const result = validNames.length === 2
+        ? fusePairWeb(validNames[0], validNames[1])
+        : findSpecialFusionWeb(validNames) || fuseTriangleWeb(validNames);
+    return result ? { name: result, data: personaMap[result], isSpecial: !!specialData[result] } : null;
 }
 
 function calcForwardFusionsFromWeb(sourceName) {
@@ -3556,7 +3598,7 @@ function renderForwardFusionScreen(color) {
             ${renderForwardSlotCard(1, slot1, '2nd Ingredient (Required)', color)}
 
             <!-- Slot 3 -->
-            ${renderForwardSlotCard(2, slot2, '3rd Ingredient (Optional / Triangle)', color)}
+            ${renderForwardSlotCard(2, slot2, TRIANGLE_GAMES.has(S.game) ? '3rd Ingredient (Optional / Triangle)' : '3rd Ingredient (Special Recipes Only)', color)}
 
             ${!isDesk ? `
                 <div style="font-weight:700;font-size:1rem;color:var(--text);margin-top:12px">Fused Persona Result:</div>
@@ -3586,7 +3628,7 @@ function renderForwardFusionScreen(color) {
                     </div>
                     <div style="display:flex;align-items:center;gap:6px">
                         <button class="slot-action-btn" onclick="openForwardPicker('source')">Change</button>
-                        <button class="slot-clear-btn" onclick="clearForwardSource()" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                        <button class="slot-clear-btn" onclick="clearForwardSource()" title="Remove" aria-label="Remove ${escHtml(forwardSource)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                     </div>
                 </div>
             ` : `
@@ -3602,7 +3644,7 @@ function renderForwardFusionScreen(color) {
                 </div>
             `}
             <div class="search-wrap" style="margin-top:8px">
-                <input id="forwardSearchInput" class="search-input" type="text" placeholder="Filter outputs or partner persona..." value="${esc(forwardQuery||'')}" oninput="onForwardQuery(this.value)">
+                <input id="forwardSearchInput" class="search-input" type="text" placeholder="Filter outputs or partner persona..." value="${escHtml(forwardQuery||'')}" oninput="onForwardQuery(this.value)">
             </div>
             ${!isDesk ? `
                 <div id="forwardOutputCount" class="fusion-count"></div>
@@ -3723,7 +3765,7 @@ function renderForwardSlotCard(slotIndex, personaName, label, color) {
         </div>
         <div style="display:flex;align-items:center;gap:6px">
             <button class="slot-action-btn" onclick="openForwardPicker(${slotIndex})">Change</button>
-            <button class="slot-clear-btn" onclick="clearForwardSlot(${slotIndex})" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <button class="slot-clear-btn" onclick="clearForwardSlot(${slotIndex})" title="Remove" aria-label="Remove ${escHtml(personaName)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
     </div>`;
 }
@@ -3765,7 +3807,9 @@ function openForwardPicker(slot) {
 
 function closePersonaPicker() {
     const modal = document.getElementById('personaPickerModal');
-    if (modal) modal.remove();
+    if (!modal) return;
+    modal.remove();
+    A11y.closeDialog(modal);
 }
 
 function selectPersonaFromPicker(name) {
@@ -3906,10 +3950,10 @@ function renderPersonaPickerModal() {
     modal.id = 'personaPickerModal';
     modal.className = 'picker-modal-backdrop';
     modal.innerHTML = `
-        <div class="picker-modal-sheet">
+        <div class="picker-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="personaPickerTitle">
             <div class="picker-modal-header">
-                <div style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Persona</div>
-                <button class="icon-btn" onclick="closePersonaPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                <div id="personaPickerTitle" role="heading" aria-level="2" style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Persona</div>
+                <button class="icon-btn" onclick="closePersonaPicker()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div style="padding:10px 16px 0">
                 <div class="search-wrap">
@@ -3926,7 +3970,7 @@ function renderPersonaPickerModal() {
         if (e.target === modal) closePersonaPicker();
     });
     document.body.appendChild(modal);
-    setTimeout(() => document.getElementById('pickerModalSearch')?.focus(), 50);
+    A11y.openDialog(modal, closePersonaPicker, document.getElementById('pickerModalSearch'));
 }
 
 function renderPickerModalItems(query, color) {
@@ -3973,10 +4017,10 @@ async function renderSkillPickerModal() {
     modal.id = 'skillPickerModal';
     modal.className = 'picker-modal-backdrop';
     modal.innerHTML = `
-        <div class="picker-modal-sheet">
+        <div class="picker-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="skillPickerTitle">
             <div class="picker-modal-header">
-                <div style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Desired Skill</div>
-                <button class="icon-btn" onclick="closeSkillPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                <div id="skillPickerTitle" role="heading" aria-level="2" style="font-weight:700;font-size:1.1rem;color:var(--text)">Select Desired Skill</div>
+                <button class="icon-btn" onclick="closeSkillPicker()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div style="padding:10px 16px 0">
                 <div class="search-wrap">
@@ -3993,12 +4037,14 @@ async function renderSkillPickerModal() {
         if (e.target === modal) closeSkillPicker();
     });
     document.body.appendChild(modal);
-    setTimeout(() => document.getElementById('skillPickerModalSearch')?.focus(), 50);
+    A11y.openDialog(modal, closeSkillPicker, document.getElementById('skillPickerModalSearch'));
 }
 
 function closeSkillPicker() {
     const modal = document.getElementById('skillPickerModal');
-    if (modal) modal.remove();
+    if (!modal) return;
+    modal.remove();
+    A11y.closeDialog(modal);
 }
 
 function renderSkillPickerModalItems(query, color) {
@@ -4030,275 +4076,6 @@ function onSkillPickerModalFilter(val) {
     if (listEl) listEl.innerHTML = renderSkillPickerModalItems(val, color);
 }
 
-/* ── Multi-Skill & Multi-Part Fusion Tree Engine ─────────────────────────── */
-function findLearners(skillName) {
-    const list = [];
-    const { personaMap } = S.fusion;
-    for (const [pname, p] of Object.entries(personaMap)) {
-        if (p.skills && p.skills[skillName] !== undefined) {
-            const at = p.skills[skillName];
-            list.push({
-                name: pname,
-                data: p,
-                atLevel: at < 1 ? 'Innate' : at >= 100 ? 'Special' : `Lv. ${Math.floor(at)}`,
-                level: p.level ?? p.lvl ?? 0
-            });
-        }
-    }
-    return list.sort((a, b) => a.level - b.level);
-}
-
-function findRouteForPersona(destinationPersona, skillName) {
-    const { personaMap } = S.fusion;
-    const dest = personaMap[destinationPersona];
-    if (!dest) return null;
-    if (dest.skills && dest.skills[skillName] !== undefined) {
-        const at = dest.skills[skillName];
-        return {
-            type: 'direct_learner',
-            persona: destinationPersona,
-            personaData: dest,
-            atLevel: at < 1 ? 'Innate' : at >= 100 ? 'Special' : `Lv. ${Math.floor(at)}`
-        };
-    }
-    const sources = findLearners(skillName).slice(0, 8);
-    for (const src of sources) {
-        if (src.name === destinationPersona) continue;
-        for (const partner of (S.fusion.personas || [])) {
-            if (partner === src.name) continue;
-            const res = calcForwardFusionWeb([src.name, partner]);
-            if (res && res.name === destinationPersona) {
-                return {
-                    type: 'fuse_step',
-                    source: src,
-                    partner: { name: partner, data: personaMap[partner] },
-                    result: destinationPersona,
-                    resultData: dest,
-                    atLevel: src.atLevel
-                };
-            }
-        }
-    }
-    return null;
-}
-
-function calcSkillInheritanceRoutes(targetName, skillNamesInput) {
-    const { personaMap, specialData } = S.fusion;
-    if (!targetName || !personaMap[targetName]) return null;
-
-    const skillNames = Array.isArray(skillNamesInput)
-        ? skillNamesInput.filter(Boolean)
-        : (skillNamesInput ? [skillNamesInput] : []);
-
-    if (!skillNames.length) return null;
-
-    const target = personaMap[targetName];
-
-    // 1. Natural check & itemization
-    const naturalSkills = [];
-    const neededSkills = [];
-    const itemizers = {};
-
-    for (const sk of skillNames) {
-        if (target.skills && target.skills[sk] !== undefined) {
-            const at = target.skills[sk];
-            naturalSkills.push({
-                skill: sk,
-                atLevel: at < 1 ? 'Innate' : at >= 100 ? 'Special' : `Lv. ${Math.floor(at)}`
-            });
-        } else {
-            neededSkills.push(sk);
-        }
-
-        for (const [pname, p] of Object.entries(personaMap)) {
-            if (p.item === sk) {
-                if (!itemizers[sk]) itemizers[sk] = [];
-                itemizers[sk].push({ name: pname, data: p, isAlarm: false });
-            } else if (p.itemr === sk) {
-                if (!itemizers[sk]) itemizers[sk] = [];
-                itemizers[sk].push({ name: pname, data: p, isAlarm: true });
-            }
-        }
-    }
-
-    const targetRecipes = calcFusionRecipes(targetName) || [];
-    const multiTrees = [];
-    const singleDirectRoutes = [];
-    const singleTwoStepRoutes = [];
-
-    // Single Skill Mode Routes
-    if (neededSkills.length === 1) {
-        const sk = neededSkills[0];
-        const sources = findLearners(sk);
-
-        for (const recipe of targetRecipes) {
-            if (specialData[targetName]) {
-                for (const ing of recipe) {
-                    const src = sources.find(s => s.name === ing.name);
-                    if (src) {
-                        singleDirectRoutes.push({
-                            type: 'special_direct',
-                            source: src,
-                            allIngredients: recipe.map(r => r.name),
-                            skill: sk,
-                            targetName
-                        });
-                    }
-                }
-            } else if (recipe.length === 2) {
-                const [pA, pB] = recipe;
-                const srcA = sources.find(s => s.name === pA.name);
-                const srcB = sources.find(s => s.name === pB.name);
-                if (srcA) {
-                    singleDirectRoutes.push({ type: 'direct_2p', source: srcA, partner: pB, skill: sk, targetName });
-                } else if (srcB) {
-                    singleDirectRoutes.push({ type: 'direct_2p', source: srcB, partner: pA, skill: sk, targetName });
-                }
-            }
-            if (singleDirectRoutes.length >= 10) break;
-        }
-
-        const topSources = sources.slice(0, 10);
-        const seenChains = new Set();
-
-        for (const recipe of targetRecipes) {
-            if (specialData[targetName]) {
-                for (const ing of recipe) {
-                    for (const src of topSources) {
-                        if (src.name === ing.name) continue;
-                        for (const other of (S.fusion.personas || [])) {
-                            if (other === src.name) continue;
-                            const bridge = calcForwardFusionWeb([src.name, other]);
-                            if (bridge && bridge.name === ing.name) {
-                                const key = `${src.name}+${other}=>${ing.name}`;
-                                if (!seenChains.has(key)) {
-                                    seenChains.add(key);
-                                    singleTwoStepRoutes.push({
-                                        type: '2step_special',
-                                        source: src,
-                                        skill: sk,
-                                        step1: { p1: src.name, p2: other, result: ing.name, resultData: bridge.data },
-                                        step2: { specialRecipe: recipe.map(r => r.name), result: targetName }
-                                    });
-                                }
-                            }
-                            if (singleTwoStepRoutes.length >= 8) break;
-                        }
-                        if (singleTwoStepRoutes.length >= 8) break;
-                    }
-                    if (singleTwoStepRoutes.length >= 8) break;
-                }
-            } else if (recipe.length === 2) {
-                const [pA, pB] = recipe;
-                for (const src of topSources) {
-                    if (src.name === pA.name || src.name === pB.name) continue;
-                    for (const other of (S.fusion.personas || [])) {
-                        if (other === src.name) continue;
-                        const bridge = calcForwardFusionWeb([src.name, other]);
-                        if (bridge && bridge.name === pA.name) {
-                            const key = `${src.name}+${other}=>${pA.name}+${pB.name}`;
-                            if (!seenChains.has(key)) {
-                                seenChains.add(key);
-                                singleTwoStepRoutes.push({
-                                    type: '2step_2p',
-                                    source: src,
-                                    skill: sk,
-                                    step1: { p1: src.name, p2: other, result: pA.name, resultData: bridge.data },
-                                    step2: { p1: pA.name, p2: pB.name, result: targetName }
-                                });
-                            }
-                        }
-                        if (singleTwoStepRoutes.length >= 8) break;
-                    }
-                    if (singleTwoStepRoutes.length >= 8) break;
-                }
-            }
-            if (singleTwoStepRoutes.length >= 8) break;
-        }
-    }
-
-    // Multi-Skill Tree Planner (for 2 or more skills, or full multi-part blueprints!)
-    if (neededSkills.length >= 2) {
-        if (specialData[targetName]) {
-            for (const recipe of targetRecipes) {
-                const ingNames = recipe.map(r => r.name);
-                const branches = [];
-                let allFound = true;
-
-                for (const sk of neededSkills) {
-                    let branchFound = null;
-                    for (const ing of ingNames) {
-                        const route = findRouteForPersona(ing, sk);
-                        if (route) {
-                            branchFound = { skill: sk, targetIngredient: ing, route };
-                            break;
-                        }
-                    }
-                    if (branchFound) {
-                        branches.push(branchFound);
-                    } else {
-                        allFound = false;
-                        break;
-                    }
-                }
-
-                if (allFound && branches.length === neededSkills.length) {
-                    multiTrees.push({
-                        type: 'special_multi',
-                        ingredients: ingNames,
-                        branches,
-                        targetName
-                    });
-                    if (multiTrees.length >= 6) break;
-                }
-            }
-        } else {
-            for (const recipe of targetRecipes) {
-                const [pA, pB] = recipe;
-                const sA = neededSkills[0];
-                const sB = neededSkills[1];
-
-                const rA = findRouteForPersona(pA.name, sA);
-                const rB = findRouteForPersona(pB.name, sB);
-
-                if (rA && rB) {
-                    multiTrees.push({
-                        type: '2p_tree',
-                        parentA: { name: pA.name, data: pA.data, skill: sA, route: rA },
-                        parentB: { name: pB.name, data: pB.data, skill: sB, route: rB },
-                        extraSkills: neededSkills.slice(2),
-                        targetName
-                    });
-                } else {
-                    const rA_alt = findRouteForPersona(pA.name, sB);
-                    const rB_alt = findRouteForPersona(pB.name, sA);
-                    if (rA_alt && rB_alt) {
-                        multiTrees.push({
-                            type: '2p_tree',
-                            parentA: { name: pA.name, data: pA.data, skill: sB, route: rA_alt },
-                            parentB: { name: pB.name, data: pB.data, skill: sA, route: rB_alt },
-                            extraSkills: neededSkills.slice(2),
-                            targetName
-                        });
-                    }
-                }
-                if (multiTrees.length >= 6) break;
-            }
-        }
-    }
-
-    return {
-        targetName,
-        skillNames,
-        naturalSkills,
-        neededSkills,
-        itemizers,
-        singleDirectRoutes,
-        singleTwoStepRoutes,
-        multiTrees
-    };
-}
-
 async function renderSkillRouteScreen(color) {
     const el = document.getElementById('fusionContent');
     const { skillRouteTarget, skillRouteSkills, personaMap } = S.fusion;
@@ -4308,7 +4085,8 @@ async function renderSkillRouteScreen(color) {
     const targetData = skillRouteTarget ? personaMap[skillRouteTarget] : null;
     await ensureSkillsLoaded();
 
-    const popularSkills = ['Arms Master', 'Spell Master', 'Victory Cry', 'Debilitate', 'Megidolaon', 'Ali Dance', 'Drain Phys', 'Charge', 'Concentrate', 'Heat Riser', 'Enduring Soul', 'Insta-Heal'];
+    const popularSkills = ['Arms Master', 'Spell Master', 'Victory Cry', 'Debilitate', 'Megidolaon', 'Ali Dance', 'Drain Phys', 'Charge', 'Concentrate', 'Heat Riser', 'Enduring Soul', 'Insta-Heal']
+        .filter(sk => Object.values(personaMap).some(p => p.skills?.[sk] !== undefined));
 
     let leftHtml = `
     <div class="skill-route-container">
@@ -4324,7 +4102,7 @@ async function renderSkillRouteScreen(color) {
                         </div>
                         <div style="display:flex;align-items:center;gap:6px">
                             <button class="slot-action-btn" onclick="openSkillRouteTargetPicker()">Change</button>
-                            <button class="slot-clear-btn" onclick="clearSkillRouteTarget()" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                            <button class="slot-clear-btn" onclick="clearSkillRouteTarget()" title="Remove" aria-label="Remove ${escHtml(skillRouteTarget)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                         </div>
                     </div>
                 ` : `
@@ -4355,7 +4133,7 @@ async function renderSkillRouteScreen(color) {
                             ${skills.map(sk => `
                                 <div class="skill-pill-chip">
                                     <span>${sk}</span>
-                                    <button class="skill-pill-chip-del" onclick="removeSkillRouteSkill('${esc(sk)}')" title="Remove skill"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                                    <button class="skill-pill-chip-del" onclick="removeSkillRouteSkill('${esc(sk)}')" title="Remove skill" aria-label="Remove ${escHtml(sk)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
                                 </div>
                             `).join('')}
                         </div>
@@ -4378,6 +4156,8 @@ async function renderSkillRouteScreen(color) {
             </div>
         </div>
 
+        ${renderSkillPlannerControls()}
+
         <!-- Quick Popular Skills Pill Row -->
         <div style="margin-top:14px">
             <div style="font-size:.82rem;font-weight:700;color:var(--text2);margin-bottom:6px">Quick-Add Skills:</div>
@@ -4391,7 +4171,7 @@ async function renderSkillRouteScreen(color) {
         </div>
 
         ${!isDesk ? `
-            <div style="margin-top:16px">
+            <div id="skillRouteResults" style="margin-top:16px">
                 ${renderSkillRouteResultsHtml(skillRouteTarget, skills, color)}
             </div>
         ` : ''}
@@ -4402,259 +4182,12 @@ async function renderSkillRouteScreen(color) {
         const detailContent = document.getElementById('fusionDetailContent');
         if (placeholder) placeholder.style.display = 'none';
         if (detailContent) detailContent.style.display = 'flex';
-        document.getElementById('fusionDetailTitle').textContent = skillRouteTarget ? `Skill Routes for ${skillRouteTarget}` : 'Skill Inheritance Blueprints';
+        document.getElementById('fusionDetailTitle').textContent = skillRouteTarget ? `Skill Routes for ${skillRouteTarget}` : 'Skill Routes';
         document.getElementById('fusionRecipeContent').innerHTML = renderSkillRouteResultsHtml(skillRouteTarget, skills, color);
     }
 
     el.innerHTML = leftHtml;
     el.scrollTop = 0;
-}
-
-function renderSkillRouteResultsHtml(skillRouteTarget, skills, color) {
-    if (!skillRouteTarget || !skills.length) {
-        return `
-        <div class="empty-state" style="padding:24px;border:1px dashed var(--hairline-soft);border-radius:var(--r-lg)">
-            <div style="font-weight:700;font-size:1rem;color:var(--text);margin-bottom:6px">Skill Inheritance Blueprint Planner</div>
-            <div style="font-size:.85rem;color:var(--text2);line-height:1.5">
-                Select a <strong>Target Persona</strong> and one or more <strong>Desired Skills</strong> on the left.
-                The solver will automatically calculate:
-                <br>• Natural skill unlocks
-                <br>• Velvet Room skill cards (Transmute / Itemization)
-                <br>• Multi-part fusion trees (e.g. Crafting Parent A with Skill 1, Parent B with Skill 2, then fusing A + B = Target)
-            </div>
-        </div>`;
-    }
-
-    const routes = calcSkillInheritanceRoutes(skillRouteTarget, skills);
-    let html = `<div style="display:flex;flex-direction:column;gap:12px">`;
-
-    // 1. Natural Skills Banner
-    if (routes.naturalSkills && routes.naturalSkills.length > 0) {
-        html += `
-        <div class="route-banner" style="border-color:#81C784">
-            <div class="route-banner-icon" style="color:#81C784">[OK]</div>
-            <div>
-                <div class="route-banner-title" style="color:#81C784">Learned Naturally</div>
-                <div class="route-banner-desc">
-                    <strong>${skillRouteTarget}</strong> already learns naturally:
-                    ${routes.naturalSkills.map(n => `<strong>${n.skill}</strong> (${n.atLevel})`).join(', ')}.
-                </div>
-            </div>
-        </div>`;
-    }
-
-    // 2. Velvet Room Transmute / Itemization Banner
-    const itemizerEntries = Object.entries(routes.itemizers);
-    if (itemizerEntries.length > 0) {
-        html += `
-        <div class="route-banner" style="border-color:#FFD700">
-            <div class="route-banner-icon" style="color:#FFD700">[Card]</div>
-            <div>
-                <div class="route-banner-title" style="color:#FFD700">Velvet Room Itemization Cards Available</div>
-                <div class="route-banner-desc">
-                    ${itemizerEntries.map(([skName, list]) => `
-                        <div><strong>${skName}</strong> card via: ${list.map(it => `<strong>${it.name}</strong>${it.isAlarm ? ' (Fusion Alarm)' : ''}`).join(', ')}</div>
-                    `).join('')}
-                </div>
-            </div>
-        </div>`;
-    }
-
-    // 3. Multi-Branch Fusion Trees (for 2 or more skills)
-    if (routes.multiTrees && routes.multiTrees.length > 0) {
-        html += `
-        <div class="fusion-count" style="font-size:.95rem;font-weight:700;margin:4px 0;color:var(--text)">
-            Multi-Part Fusion Blueprints (${routes.multiTrees.length} Plans Found)
-        </div>
-        <div style="display:flex;flex-direction:column;gap:14px">
-            ${routes.multiTrees.map((tree, idx) => {
-                if (tree.type === 'special_multi') {
-                    return `
-                    <div class="route-card-wrap">
-                        <div class="route-header">
-                            <span class="route-step-badge" style="background:#FFD70022;color:#FFD700">Special Multi-Tree Plan #${idx+1}</span>
-                            <span style="font-size:.8rem;color:var(--text3)">${tree.branches.length} Sub-Branches</span>
-                        </div>
-                        <!-- Sub Branches for each ingredient -->
-                        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
-                            ${tree.branches.map((b, bIdx) => `
-                                <div class="route-branch-box">
-                                    <div class="route-branch-label" style="color:${color}">
-                                        Part ${bIdx+1}: Craft ${b.targetIngredient} with ${b.skill}
-                                    </div>
-                                    ${b.route.type === 'direct_learner' ? `
-                                        <div class="route-step-action">
-                                            Train ingredient <strong style="color:${color}">${b.targetIngredient}</strong> to <strong>${b.route.atLevel}</strong> (learns <strong>${b.skill}</strong> naturally).
-                                        </div>
-                                    ` : `
-                                        <div class="route-step-action">
-                                            1. Train <strong style="color:${color}">${b.route.source.name}</strong> to <strong>${b.route.source.atLevel}</strong> to learn <strong>${b.skill}</strong>.
-                                        </div>
-                                        <div class="route-step-action" style="margin-top:4px">
-                                            2. Fuse <strong>${b.route.source.name}</strong> + <strong>${b.route.partner.name}</strong> = <strong style="color:${color}">${b.targetIngredient}</strong> (inherits <strong>${b.skill}</strong>).
-                                        </div>
-                                    `}
-                                </div>
-                            `).join('')}
-                        </div>
-                        <!-- Final Merge -->
-                        <div class="route-merge-box">
-                            <div class="route-branch-label" style="color:#FFD700">Final Step: Complete Special Fusion</div>
-                            <div class="route-step-action">
-                                Combine all prepared ingredients (<strong>${tree.ingredients.join(' + ')}</strong>) in the Velvet Room = <strong style="color:${color}">${tree.targetName}</strong> inheriting ALL desired skills!
-                            </div>
-                        </div>
-                    </div>`;
-                } else {
-                    return `
-                    <div class="route-card-wrap">
-                        <div class="route-header">
-                            <span class="route-step-badge" style="background:${color}22;color:${color}">Multi-Part Plan #${idx+1}</span>
-                            <span style="font-size:.8rem;color:var(--text3)">2 Branches + Merge</span>
-                        </div>
-                        <!-- Branch A -->
-                        <div class="route-branch-box">
-                            <div class="route-branch-label" style="color:${color}">
-                                Part 1 (Branch A): Craft ${tree.parentA.name} with ${tree.parentA.skill}
-                            </div>
-                            ${tree.parentA.route.type === 'direct_learner' ? `
-                                <div class="route-step-action">
-                                    Train <strong style="color:${color}">${tree.parentA.name}</strong> to <strong>${tree.parentA.route.atLevel}</strong> (learns <strong>${tree.parentA.skill}</strong> naturally).
-                                </div>
-                            ` : `
-                                <div class="route-step-action">
-                                    1. Train <strong style="color:${color}">${tree.parentA.route.source.name}</strong> to <strong>${tree.parentA.route.source.atLevel}</strong> to learn <strong>${tree.parentA.skill}</strong>.
-                                </div>
-                                <div class="route-step-action" style="margin-top:4px">
-                                    2. Fuse <strong>${tree.parentA.route.source.name}</strong> + <strong>${tree.parentA.route.partner.name}</strong> = <strong style="color:${color}">${tree.parentA.name}</strong> (inherits <strong>${tree.parentA.skill}</strong>).
-                                </div>
-                            `}
-                        </div>
-                        <!-- Branch B -->
-                        <div class="route-branch-box">
-                            <div class="route-branch-label" style="color:#FFD700">
-                                Part 2 (Branch B): Craft ${tree.parentB.name} with ${tree.parentB.skill}
-                            </div>
-                            ${tree.parentB.route.type === 'direct_learner' ? `
-                                <div class="route-step-action">
-                                    Train <strong style="color:#FFD700">${tree.parentB.name}</strong> to <strong>${tree.parentB.route.atLevel}</strong> (learns <strong>${tree.parentB.skill}</strong> naturally).
-                                </div>
-                            ` : `
-                                <div class="route-step-action">
-                                    1. Train <strong style="color:#FFD700">${tree.parentB.route.source.name}</strong> to <strong>${tree.parentB.route.source.atLevel}</strong> to learn <strong>${tree.parentB.skill}</strong>.
-                                </div>
-                                <div class="route-step-action" style="margin-top:4px">
-                                    2. Fuse <strong>${tree.parentB.route.source.name}</strong> + <strong>${tree.parentB.route.partner.name}</strong> = <strong style="color:#FFD700">${tree.parentB.name}</strong> (inherits <strong>${tree.parentB.skill}</strong>).
-                                </div>
-                            `}
-                        </div>
-                        <!-- Final Merge -->
-                        <div class="route-merge-box">
-                            <div class="route-branch-label" style="color:#81C784">Final Step: Merge Branches</div>
-                            <div class="route-step-action">
-                                Fuse <strong>${tree.parentA.name}</strong> (carries <strong>${tree.parentA.skill}</strong>) + <strong>${tree.parentB.name}</strong> (carries <strong>${tree.parentB.skill}</strong>) = <strong style="color:${color}">${tree.targetName}</strong> with BOTH skills!
-                            </div>
-                        </div>
-                    </div>`;
-                }
-            }).join('')}
-        </div>`;
-    }
-
-    // 4. Single Skill Mode: Direct & 2-Step Pathways
-    if (routes.neededSkills.length === 1) {
-        const neededSk = routes.neededSkills[0];
-
-        if (routes.singleDirectRoutes && routes.singleDirectRoutes.length > 0) {
-            html += `
-            <div class="fusion-count" style="font-size:.95rem;font-weight:700;margin:12px 0 8px;color:var(--text)">
-                Direct Recipes for ${neededSk} (${routes.singleDirectRoutes.length} Found)
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px">
-                ${routes.singleDirectRoutes.map((r, idx) => `
-                    <div class="route-card-wrap">
-                        <div class="route-header">
-                            <span class="route-step-badge" style="background:${color}22;color:${color}">Direct Recipe #${idx+1}</span>
-                        </div>
-                        <div class="route-step-card" style="border-color:${color}">
-                            <div class="route-step-action">
-                                1. Train <strong style="color:${color}">${r.source.name}</strong> to <strong>${r.source.atLevel}</strong> (learns <strong>${neededSk}</strong>).
-                            </div>
-                            <div class="route-step-action" style="margin-top:4px">
-                                ${r.type === 'special_direct' ? `
-                                    2. Combine all ingredients (<strong>${r.allIngredients.join(' + ')}</strong>) = <strong style="color:${color}">${r.targetName}</strong> (inherits <strong>${neededSk}</strong>).
-                                ` : `
-                                    2. Fuse <strong>${r.source.name}</strong> + <strong>${r.partner.name}</strong> = <strong style="color:${color}">${r.targetName}</strong> (inherits <strong>${neededSk}</strong>).
-                                `}
-                            </div>
-                        </div>
-                    </div>
-                `).join('')}
-            </div>`;
-        }
-
-        if (routes.singleTwoStepRoutes && routes.singleTwoStepRoutes.length > 0) {
-            html += `
-            <div class="fusion-count" style="font-size:.95rem;font-weight:700;margin:12px 0 8px;color:var(--text)">
-                Multi-Step Fusion Pathways for ${neededSk} (${routes.singleTwoStepRoutes.length} Found)
-            </div>
-            <div style="display:flex;flex-direction:column;gap:12px">
-                ${routes.singleTwoStepRoutes.map((chain, idx) => `
-                    <div class="route-card-wrap">
-                        <div class="route-header">
-                            <span class="route-step-badge" style="background:${color}22;color:${color}">Pathway #${idx+1}</span>
-                            <span style="font-size:.8rem;color:var(--text3)">2 Steps</span>
-                        </div>
-                        <div class="route-steps-flow">
-                            <div class="route-step-card">
-                                <div class="route-step-header">
-                                    <span class="route-step-badge" style="background:var(--card);color:${color}">Step 1</span>
-                                    <span class="route-step-title">Learn ${neededSk}</span>
-                                </div>
-                                <div class="route-step-action">
-                                    Train <strong style="color:${color}">${chain.source.name}</strong> (Lv. ${chain.source.level}) to <strong>${chain.source.atLevel}</strong> to learn <strong>${neededSk}</strong>.
-                                </div>
-                            </div>
-                            <div class="route-step-arrow">↓</div>
-                            <div class="route-step-card">
-                                <div class="route-step-header">
-                                    <span class="route-step-badge" style="background:var(--card);color:${color}">Step 2</span>
-                                    <span class="route-step-title">Bridge Fusion</span>
-                                </div>
-                                <div class="route-step-action">
-                                    Fuse <strong>${chain.step1.p1}</strong> + <strong>${chain.step1.p2}</strong> = <strong style="color:${color}">${chain.step1.result}</strong> (inherits <strong>${neededSk}</strong>).
-                                </div>
-                            </div>
-                            <div class="route-step-arrow">↓</div>
-                            <div class="route-step-card" style="border-color:${color}66">
-                                <div class="route-step-header">
-                                    <span class="route-step-badge" style="background:${color}22;color:${color}">Final Step</span>
-                                    <span class="route-step-title">Craft ${skillRouteTarget}</span>
-                                </div>
-                                <div class="route-step-action">
-                                    ${chain.type === '2step_special' ? `
-                                        Combine <strong>${chain.step1.result}</strong> with remaining ingredients (${chain.step2.specialRecipe.filter(n=>n!==chain.step1.result).join(', ')}) = <strong style="color:${color}">${skillRouteTarget}</strong> with <strong>${neededSk}</strong>!
-                                    ` : `
-                                        Fuse <strong>${chain.step2.p1}</strong> + <strong>${chain.step2.p2}</strong> = <strong style="color:${color}">${skillRouteTarget}</strong> with <strong>${neededSk}</strong>!
-                                    `}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `).join('')}
-            </div>`;
-        }
-    }
-
-    if (routes.neededSkills.length > 0 && (!routes.multiTrees || routes.multiTrees.length === 0) && (!routes.singleDirectRoutes || routes.singleDirectRoutes.length === 0) && (!routes.singleTwoStepRoutes || routes.singleTwoStepRoutes.length === 0)) {
-        html += `
-        <div class="empty-state" style="padding:24px;border:1px solid #EF535044;color:#EF5350;border-radius:var(--r-lg);font-weight:700">
-            No complete fusion pathway found to transfer all requested skills onto ${skillRouteTarget}. Some skills may be exclusive or incompatible.
-        </div>`;
-    }
-
-    html += `</div>`;
-    return html;
 }
 
 /* ── Shadow Negotiation & Shuffle Time Guide ──────────────────────────────── */
@@ -5236,12 +4769,19 @@ async function buildItemsScreen() {
 function renderItems(data, color) {
     const q = S.itemQuery.toLowerCase();
     const el = document.getElementById('itemContent');
+    const searchBox = document.getElementById('itemSearch');
+    if (searchBox) searchBox.placeholder = S.itemView === 'shops' && hasShopGuide() ? 'Search shop items...' : 'Search items...';
+    if (S.itemView === 'shops' && hasShopGuide()) {
+        el.innerHTML = itemViewToggleHtml(color) + renderShopGuideHtml(data, color);
+        return;
+    }
     let items = data.filter(it => it.name.toLowerCase().includes(q)
         || (it.category||'').toLowerCase().includes(q)
         || (it.effect||'').toLowerCase().includes(q)
         || (it.description||'').toLowerCase().includes(q));
+    items = ItemFilters.apply(items, itemFilter());
 
-    if (!items.length) { el.innerHTML = `<div class="empty-state">No items found</div>`; return; }
+    if (!items.length) { el.innerHTML = itemViewToggleHtml(color) + `<div class="empty-state">No items found</div>`; return; }
 
     // Group by category
     const grouped = {};
@@ -5251,19 +4791,19 @@ function renderItems(data, color) {
         grouped[cat].push(it);
     });
 
-    const countLine = q ? `<div class="result-count">${items.length} of ${data.length} shown</div>` : '';
-    el.innerHTML = countLine + Object.keys(grouped).sort().map(cat => `
+    const countLine = (q || ItemFilters.active(itemFilter())) ? `<div class="result-count">${items.length} of ${data.length} shown</div>` : '';
+    el.innerHTML = itemViewToggleHtml(color) + countLine + sortItemCategories(Object.keys(grouped)).map(cat => `
         <div class="arcana-header">
             <div class="arcana-bar" style="background:${color}"></div>
-            <div class="arcana-label" style="color:${color}">${cat} <span class="header-count">(${grouped[cat].length})</span></div>
+            <div class="arcana-label" style="color:${color}">${escHtml(cat)} <span class="header-count">(${grouped[cat].length})</span></div>
         </div>
         ${grouped[cat].map(it => `
-            <div class="row-card" onclick="openItem('${esc(it.name)}')">
+            <div class="row-card" onclick="openItem('${esc(it.name)}', '${esc(it.category||'')}')">
                 <div class="row-main">
-                    <div class="row-name">${it.name}</div>
-                    <div class="row-sub">${it.effect || it.description || ''}</div>
+                    <div class="row-name">${escHtml(it.name)}</div>
+                    <div class="row-sub">${escHtml(it.effect || it.description || '')}</div>
                 </div>
-                ${priceHint(it) ? `<div class="row-right"><div class="row-hp" style="font-size:.75rem">${priceHint(it)}</div></div>` : ''}
+                ${priceHint(it) ? `<div class="row-right"><div class="row-hp" style="font-size:.75rem">${escHtml(priceHint(it))}</div></div>` : ''}
                 <div class="row-chevron" style="color:${color}">${CHEVRON_SVG}</div>
             </div>`).join('')}
     `).join('');
@@ -5273,13 +4813,15 @@ function renderItems(data, color) {
 function priceHint(it) {
     const p = (it.price || '').toString().trim();
     if (!p) return '';
-    const first = p.split('|')[0].trim();
+    const first = p.split(/\||\s\/\s/)[0].trim();
     return first.length > 14 ? first.slice(0, 13) + '…' : first;
 }
 
-function openItem(name) {
+function openItem(name, category) {
     const key = `items_${S.game}`;
-    const it = S.rawData[key].find(i => i.name === name);
+    // Skill cards and gear can share a name, so match the category when it is known
+    const it = S.rawData[key].find(i => i.name === name && (!category || i.category === category))
+        || S.rawData[key].find(i => i.name === name);
     if (!it) return;
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
@@ -5291,17 +4833,21 @@ function openItem(name) {
     
     let html = `
         <div class="section-card">
-            <div class="section-title" style="color:${color}">${it.category || 'Item'}</div>
-            ${it.effect ? `<div class="info-row"><div class="info-label">Effect</div><div class="info-val">${it.effect}</div></div>` : (!it.description ? `<div class="info-row"><div class="info-label">Effect</div><div class="info-val">No effect listed</div></div>` : '')}
-            ${it.description && it.description !== it.effect ? `<div class="info-row"><div class="info-label">Description</div><div class="info-val">${it.description}</div></div>` : ''}
-            ${it.attack ? `<div class="info-row"><div class="info-label">Attack</div><div class="info-val">${it.attack}</div></div>` : ''}
-            ${it.accuracy ? `<div class="info-row"><div class="info-label">Accuracy</div><div class="info-val">${it.accuracy}%</div></div>` : ''}
-            ${it.price ? `<div class="info-row"><div class="info-label">Price</div><div class="info-val">${it.price}</div></div>` : ''}
-            ${it.sellPrice ? `<div class="info-row"><div class="info-label">Sell Price</div><div class="info-val">${it.sellPrice}</div></div>` : ''}
-            ${it.location ? `<div class="info-row"><div class="info-label">Location</div><div class="info-val">${it.location}</div></div>` : ''}
+            <div class="section-title" style="color:${color}">${escHtml(it.category || 'Item')}</div>
+            ${it.effect ? `<div class="info-row"><div class="info-label">Effect</div><div class="info-val">${escHtml(it.effect)}</div></div>` : (!it.description ? `<div class="info-row"><div class="info-label">Effect</div><div class="info-val">No effect listed</div></div>` : '')}
+            ${it.description && it.description !== it.effect ? `<div class="info-row"><div class="info-label">Description</div><div class="info-val">${escHtml(it.description)}</div></div>` : ''}
+            ${it.attack ? `<div class="info-row"><div class="info-label">Attack</div><div class="info-val">${escHtml(it.attack)}</div></div>` : ''}
+            ${it.accuracy ? `<div class="info-row"><div class="info-label">Accuracy</div><div class="info-val">${escHtml(it.accuracy)}${/^\d+$/.test(it.accuracy) ? '%' : ''}</div></div>` : ''}
+            ${it.price ? `<div class="info-row"><div class="info-label">Price</div><div class="info-val">${escHtml(it.price)}</div></div>` : ''}
+            ${it.sellPrice ? `<div class="info-row"><div class="info-label">Sell Price</div><div class="info-val">${escHtml(it.sellPrice)}</div></div>` : ''}
         </div>
-    `;
+    ` + skillCardHtml(it, color) + (itemLocationLines(it.location).length ? `
+        <div class="section-card">
+            <div class="section-title" style="color:${color}">How to get it</div>
+            ${itemLocationLines(it.location).map(line => `<div class="info-row"><div class="info-val">${escHtml(line)}</div></div>`).join('')}
+        </div>` : '') + materialUsesHtml(it.name, color);
     document.getElementById('itemDetailContent').innerHTML = html;
+    A11y.paneOpened('itemDetailTitle');
 }
 
 function onItemSearch(val) { S.itemQuery=val; document.getElementById('itemSearchClear').style.display=val?'block':'none'; debounceSearch(()=>buildItemsScreen()); }
@@ -5392,6 +4938,7 @@ function openSkill(name) {
     `;
     html += `<div class="section-card" id="skillLearnedBy"><div class="section-title">Learned by</div><div class="loading-wrap" style="padding:12px"><div class="spinner" style="width:22px;height:22px"></div></div></div>`;
     document.getElementById('skillDetailContent').innerHTML = html;
+    A11y.paneOpened('skillDetailTitle');
     renderSkillLearnedBy(sk.name, color);
 }
 
@@ -5463,7 +5010,8 @@ async function buildRequestsScreen() {
             const r = await fetch(reqPath);
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
-            S.rawData[key] = normalizeListData(raw, 'requests');
+            const list = normalizeListData(raw, 'requests');
+            S.rawData[key] = S.game === 'p3r' && S.p3rRequestMode === 'aigis' ? markAigis(list) : requestsForGame(list, S.game);
         } catch(e) { showEmptyRequest('Failed to load: '+e.message); return; }
     }
     renderRequests(S.rawData[key], color);
@@ -5477,7 +5025,7 @@ function setP3rRequestMode(mode) {
 function renderRequests(data, color) {
     const q = S.requestQuery.toLowerCase();
     const el = document.getElementById('requestContent');
-    const doneCount = data.filter(req => S.completedRequests.has(`${S.game}_req_${req.id || req.name}`)).length;
+    const doneCount = data.filter(req => S.completedRequests.has(requestKey(S.game, req))).length;
     const pct = data.length ? Math.round(doneCount / data.length * 100) : 0;
     const toggleHtml = S.game === 'p3r' ? `
         <div class="sort-bar" style="margin-bottom:10px">
@@ -5498,22 +5046,41 @@ function renderRequests(data, color) {
             <div class="req-progress-bar"><div class="req-progress-fill" style="width:${pct}%;background:${color}"></div></div>
         </div>`;
     let items = data.filter(req => req.name.toLowerCase().includes(q) || (req.giver||'').toLowerCase().includes(q));
-    if (S.hideCompletedReq) items = items.filter(req => !S.completedRequests.has(`${S.game}_req_${req.id || req.name}`));
+    if (S.hideCompletedReq) items = items.filter(req => !S.completedRequests.has(requestKey(S.game, req)));
 
     if (!items.length) { el.innerHTML = toggleHtml + progressHtml + `<div class="empty-state">${S.hideCompletedReq?'All matching requests are completed':'No requests found'}</div>`; return; }
 
     el.innerHTML = toggleHtml + progressHtml + items.map(req => {
-        const id = `${S.game}_req_${req.id || req.name}`;
+        const id = requestKey(S.game, req);
         const isDone = S.completedRequests.has(id);
         return `
-            <div class="row-card ${isDone?'completed':''}" onclick="openRequest('${esc(req.name)}')" style="${isDone?'opacity:0.6;background:var(--bg2)':''}">
+            <div class="row-card ${isDone?'completed':''}" onclick="openRequest('${esc(req.name)}')" style="${isDone?'background:var(--bg2)':''}">
                 <div class="row-main">
                     <div class="row-name" style="${isDone?'text-decoration:line-through;color:var(--text3)':''}">${req.name}</div>
                     <div class="row-sub">${req.reward || '-'}</div>
                 </div>
-                ${isDone?`<div style="color:#4CAF50"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>`:''}
+                ${isDone?`<div style="color:#4CAF50"><span class="sr-only">Completed</span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>`:''}
             </div>`;
     }).join('');
+}
+
+function jumpToEnemy(name) {
+    S.listMode = 'enemies';
+    S.query = '';
+    navigate('list');
+    const tryOpen = attempts => {
+        const data = S.rawData[`enemies_${S.game}`];
+        if (data) {
+            const e = data.find(it => it.name === name);
+            if (!e) return;
+            S.enemyTab = e.isBoss ? 'main_bosses' : e.isMiniBoss ? 'mini_bosses' : 'enemies';
+            buildListScreen();
+            openEnemy(name, e.area);
+            return;
+        }
+        if (attempts > 0) setTimeout(() => tryOpen(attempts - 1), 200);
+    };
+    tryOpen(15);
 }
 
 function openRequest(name) {
@@ -5529,7 +5096,7 @@ function openRequest(name) {
     document.getElementById('requestDetailTitle').textContent = req.name;
     openMobilePane('requestDetailPane');
     
-    const id = `${S.game}_req_${req.id || req.name}`;
+    const id = requestKey(S.game, req);
     const isDone = S.completedRequests.has(id);
     document.getElementById('requestCompleteBtn').style.color = isDone ? '#4CAF50' : '';
     
@@ -5543,6 +5110,7 @@ function openRequest(name) {
             ${req.deadline ? `<div class="info-row"><div class="info-label">Deadline</div><div class="info-val">${req.deadline}</div></div>` : ''}
             ${req.giver || req.quest_giver ? `<div class="info-row"><div class="info-label">Giver</div><div class="info-val">${req.giver || req.quest_giver}</div></div>` : ''}
             ${req.target ? `<div class="info-row"><div class="info-label">Target</div><div class="info-val">${req.target}</div></div>` : ''}
+            ${(req.target_enemy || '').split('|').filter(Boolean).map(n => `<div class="info-row"><div class="info-label">Enemy data</div><button class="info-val info-link" onclick="jumpToEnemy('${esc(n)}')">${n}</button></div>`).join('')}
             ${req.demon_form ? `<div class="info-row"><div class="info-label">Demon Form</div><div class="info-val">${req.demon_form}</div></div>` : ''}
             ${req.location ? `<div class="info-row"><div class="info-label">Location</div><div class="info-val">${req.location}</div></div>` : ''}
             ${req.difficulty ? `<div class="info-row"><div class="info-label">Difficulty</div><div class="info-val">${req.difficulty}</div></div>` : ''}
@@ -5552,12 +5120,13 @@ function openRequest(name) {
         </div>
     `;
     document.getElementById('requestDetailContent').innerHTML = html;
+    A11y.paneOpened('requestDetailTitle');
 }
 
 function toggleRequestComplete() {
     if (!S.currentRequest) return;
     const req = S.currentRequest;
-    const id = `${S.game}_req_${req.id || req.name}`;
+    const id = requestKey(S.game, req);
     if (S.completedRequests.has(id)) {
         S.completedRequests.delete(id);
     } else {
@@ -5638,12 +5207,19 @@ async function renderBossGuides(container, color) {
         <div class="guide-wide-layout">
             <div class="search-wrap" style="margin-bottom:12px">
                 <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <input class="search-input" type="text" placeholder="Search boss name, tactics, location..." value="${esc(S.guideQuery || '')}" oninput="onGuideSearch(this.value)">
+                <input class="search-input" type="text" placeholder="Search boss name, tactics, location..." value="${escHtml(S.guideQuery || '')}" oninput="onGuideSearch(this.value)">
                 ${S.guideQuery ? `<button class="search-clear" onclick="clearGuideSearch()" style="display:block">&#x2715;</button>` : ''}
             </div>
 
             <div class="boss-list-wrap">
                 ${filtered.length ? filtered.map(b => {
+                    if (hidesBossGuide(S.game, b.name) && !window['revealed_guide_' + b.name]) {
+                        return `
+                        <div class="boss-card" role="button" tabindex="0" style="cursor:pointer" onclick="revealBossGuide('${esc(b.name)}')">
+                            <div class="boss-name" style="color:#E57373">Concealed Boss (Spoiler)</div>
+                            <div class="boss-location">Tap to reveal this guide</div>
+                        </div>`;
+                    }
                     const weaknesses = Array.isArray(b.weaknesses) ? b.weaknesses.join(', ') : (b.weaknesses || 'None');
                     const resistances = b.resistances || (Array.isArray(b.resists) ? b.resists.join(', ') : '') || 'None';
                     const phases = b.phases || [];
@@ -5827,7 +5403,7 @@ async function renderQuestGuides(container, color) {
 
             <div class="search-wrap" style="margin-bottom:12px">
                 <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <input class="search-input" type="text" placeholder="Search quest, reward, target..." value="${esc(S.guideQuery || '')}" oninput="onGuideSearch(this.value)">
+                <input class="search-input" type="text" placeholder="Search quest, reward, target..." value="${escHtml(S.guideQuery || '')}" oninput="onGuideSearch(this.value)">
                 ${S.guideQuery ? `<button class="search-clear" onclick="clearGuideSearch()" style="display:block">&#x2715;</button>` : ''}
             </div>
 
@@ -5840,7 +5416,7 @@ async function renderQuestGuides(container, color) {
                         <div class="quest-card ${isDone ? 'completed' : ''}">
                             <div class="quest-card-header">
                                 <div class="quest-title-wrap">
-                                    <input type="checkbox" class="quest-chk" ${isDone ? 'checked' : ''} onchange="toggleQuestDone('${esc(questKey)}')">
+                                    <input type="checkbox" class="quest-chk" aria-label="Done, ${escHtml(q.title || q.name)}" ${isDone ? 'checked' : ''} onchange="toggleQuestDone('${esc(questKey)}')">
                                     <div>
                                         <div class="quest-name" style="${isDone ? 'text-decoration:line-through;color:var(--text3)' : ''}">
                                             ${qNum ? `<span style="color:${color};margin-right:4px">#${qNum}</span> ` : ''}${q.title || q.name}
@@ -5898,7 +5474,11 @@ function toggleQuestDone(questKey) {
 function setP3PProtagonist(mc) {
     S.settings.p3pProtagonist = mc;
     localStorage.setItem('settings', JSON.stringify(S.settings));
-    buildGuidesScreen();
+    document.getElementById('tog-male')?.classList.toggle('on', mc === 'MALE');
+    document.getElementById('tog-femc')?.classList.toggle('on', mc === 'FEMC');
+    S.slData = null; // force reload
+    if (S.globalSearch) S.globalSearch.indexedKey = '';
+    if (S.screen === 'guides') buildGuidesScreen();
 }
 
 /* ── Day-by-Day Calendar ──────────────────────────────────────────────────── */
@@ -5950,7 +5530,7 @@ function renderNegoLookup(container, color) {
         <div class="guide-wide-layout">
             <div class="search-wrap" style="margin-bottom:12px">
                 <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <input class="search-input" type="text" placeholder="Search shadow by name or personality..." value="${esc(S.negoQuery || '')}" oninput="onNegoSearch(this.value)">
+                <input class="search-input" type="text" placeholder="Search shadow by name or personality..." value="${escHtml(S.negoQuery || '')}" oninput="onNegoSearch(this.value)">
                 ${S.negoQuery ? `<button class="search-clear" onclick="clearNegoSearch()" style="display:block">&#x2715;</button>` : ''}
             </div>
 
@@ -6154,11 +5734,14 @@ function openVhModal() {
     if (input) input.value = S.settings.vhUrl || 'http://localhost:7770';
     updateVhModalUI();
     modal.style.display = 'flex';
+    A11y.openDialog(modal, closeVhModal, document.getElementById('vhModalTitle'));
 }
 
 function closeVhModal() {
     const modal = document.getElementById('vhModal');
-    if (modal) modal.style.display = 'none';
+    if (!modal) return;
+    modal.style.display = 'none';
+    A11y.closeDialog(modal);
 }
 
 function updateVhModalUI() {
@@ -6166,6 +5749,7 @@ function updateVhModalUI() {
     const btn = document.getElementById('vhToggleBtn');
     const badge = document.getElementById('topVhBadge');
     const badgeLbl = document.getElementById('topVhLabel');
+    if (badge) badge.hidden = !S.velvetHex.connected && !S.settings.vhAutoSync;
     const settingsDesc = document.getElementById('settingsVhDesc');
 
     if (S.velvetHex.connected && S.velvetHex.data) {
@@ -6342,7 +5926,7 @@ function renderWeeklyClassroomOutlook(allQuestions, color) {
             <div class="weekly-outlook-title" style="color:${color}">
                 ${CALENDAR_SVG}
                 <span>7-Day Classroom & Exam Outlook</span>
-                ${isLive ? '<span class="velvethex-status-badge connected"><span class="velvethex-dot"></span>LIVE</span>' : '<span style="font-size:0.68rem;opacity:0.6;font-weight:400;text-transform:none">(Preview Mode)</span>'}
+                ${isLive ? '<span class="velvethex-status-badge connected"><span class="velvethex-dot"></span>LIVE</span>' : '<span style="font-size:0.68rem;color:var(--text2);font-weight:400;text-transform:none">(Preview Mode)</span>'}
             </div>
             <div class="weekly-outlook-meta">${startDateStr} – ${endDateStr} (${totalQuestionsFound} scheduled)</div>
         </div>
@@ -6385,34 +5969,16 @@ function getGameMeta(gameId) {
     return GAME_META[gameId] || { seriesId:'p5', short:String(gameId||'').toUpperCase(), title:gameId, color:'#C9A45C' };
 }
 
-/* ── Skill Inheritance Rules ──────────────────────────────────────────────── */
-const INHERITANCE_RULES = {
-    fire:     'Cannot inherit: Ice skills',
-    ice:      'Cannot inherit: Fire skills',
-    elec:     'Cannot inherit: Wind skills',
-    wind:     'Cannot inherit: Elec skills',
-    bless:    'Cannot inherit: Curse/Dark, Ailment, Physical skills',
-    light:    'Cannot inherit: Curse/Dark, Ailment, Physical skills',
-    curse:    'Cannot inherit: Bless/Light, Healing/Recovery skills',
-    dark:     'Cannot inherit: Bless/Light, Healing/Recovery skills',
-    phys:     'Cannot inherit: Magic attack skills',
-    physical: 'Cannot inherit: Magic attack skills',
-    ailment:  'Cannot inherit: Bless/Light, Healing skills',
-    recovery: 'Cannot inherit: Curse/Dark, Physical attack skills',
-    healing:  'Cannot inherit: Curse/Dark, Physical attack skills',
-    almighty: 'Can inherit all skill affinities'
-};
-
-function renderInheritanceSection(inheritsType) {
+/* ── Skill inheritance ────────────────────────────────────────────────────── */
+function renderInheritanceSection(gameId, inheritsType) {
     if (!inheritsType) return '';
-    const key = String(inheritsType).trim().toLowerCase();
-    const rule = INHERITANCE_RULES[key] || '';
+    const { label, rule } = inheritanceText(gameId, inheritsType);
     return `
     <div class="section-card">
         <div class="section-title">Skill Inheritance</div>
         <div class="inheritance-header">
             <span style="font-size:.88rem;font-weight:600;color:var(--text)">Inheritance Affinity</span>
-            <span class="inheritance-badge">${escHtml(inheritsType)}</span>
+            <span class="inheritance-badge">${escHtml(label)}</span>
         </div>
         ${rule ? `<div class="inheritance-rule">${escHtml(rule)}</div>` : ''}
     </div>`;
@@ -6576,12 +6142,11 @@ function renderSavedEntriesList(entries, isRecentMode, el) {
         return;
     }
     el.innerHTML = entries.map((it, idx) => {
-        const isSpoiler = it.kind === 'enemy' && it.isBossOrMini && SPOILER_BOSS_REGEX.test(it.name);
-        const conceal = S.settings.noSpoilersMode && isSpoiler && !window['revealed_' + it.name];
+        const conceal = it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name) && !window['revealed_' + it.name];
         const titleText = conceal ? 'Concealed Boss (Spoiler)' : it.name;
         const subText = conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.sub;
         const removeBtn = !isRecentMode && it.favKey ? `
-            <button class="saved-remove-btn" onclick="toggleSavedFavorite(event, ${idx})" title="Remove favorite" aria-label="Remove favorite">
+            <button class="saved-remove-btn" onclick="toggleSavedFavorite(event, ${idx})" title="Remove favorite" aria-label="Remove favorite, ${escHtml(titleText)}">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="#E57373"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             </button>` : '';
         return `
@@ -6633,7 +6198,7 @@ async function ensureGameEnemiesLoaded(gameId) {
 async function openSavedEntry(idx) {
     const it = window._savedRenderedEntries?.[idx];
     if (!it) return;
-    if (it.kind === 'enemy' && it.isBossOrMini && S.settings.noSpoilersMode && SPOILER_BOSS_REGEX.test(it.name) && !window['revealed_' + it.name]) {
+    if (it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name)) {
         window['revealed_' + it.name] = true;
     }
     S.series = it.seriesId || inferSeriesForGame(it.gameId);
@@ -6966,10 +6531,10 @@ function renderGlobalSearchResults() {
     }
 
     resultsEl.innerHTML = capped.map((it, idx) => {
-        const isSpoiler = it.category === 'enemy' && it.isBossOrMini && SPOILER_BOSS_REGEX.test(it.title);
-        const conceal = S.settings.noSpoilersMode && isSpoiler && !window['revealed_' + it.title];
-        const titleText = conceal ? 'Concealed Boss (Spoiler)' : it.title;
-        const subText = conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.subtitle;
+        const hidesSl = it.category === 'sociallink' && hidesLink(it.gameId, it.arcana) && !window['revealed_sl_' + it.arcana];
+        const conceal = hidesSl || (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title) && !window['revealed_' + it.title]);
+        const titleText = hidesSl ? 'Concealed Confidant (Spoiler)' : conceal ? 'Concealed Boss (Spoiler)' : it.title;
+        const subText = hidesSl ? 'Hidden by No Spoilers Mode' : conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.subtitle;
         return `
         <div class="row-card" onclick="openGlobalSearchResult(${idx})">
             <div class="row-main">
@@ -6988,8 +6553,10 @@ function renderGlobalSearchResults() {
 async function openGlobalSearchResult(idx) {
     const it = window._searchRenderedResults?.[idx];
     if (!it) return;
-    if (it.category === 'enemy' && it.isBossOrMini && S.settings.noSpoilersMode && SPOILER_BOSS_REGEX.test(it.title) && !window['revealed_' + it.title]) {
+    if (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title)) {
         window['revealed_' + it.title] = true;
+    } else if (it.category === 'sociallink' && hidesLink(it.gameId, it.arcana)) {
+        window['revealed_sl_' + it.arcana] = true;
     }
 
     S.series = inferSeriesForGame(it.gameId);
@@ -7020,7 +6587,7 @@ async function openGlobalSearchResult(idx) {
         S.listMode = 'skills';
         navigate('skills');
         openSkill(it.title);
-        if (!isTablet()) document.getElementById('skillDetailContentWrap')?.scrollIntoView({ behavior: 'smooth' });
+        if (!isTablet()) document.getElementById('skillDetailContentWrap')?.scrollIntoView({ behavior: A11y.motion() });
     } else if (it.category === 'item') {
         if (!S.rawData[`items_${it.gameId}`] && ITEM_PATHS[it.gameId]) {
             const raw = await fetchJsonCached(ITEM_PATHS[it.gameId]);
@@ -7030,7 +6597,7 @@ async function openGlobalSearchResult(idx) {
         S.listMode = 'items';
         navigate('items');
         openItem(it.title);
-        if (!isTablet()) document.getElementById('itemDetailContentWrap')?.scrollIntoView({ behavior: 'smooth' });
+        if (!isTablet()) document.getElementById('itemDetailContentWrap')?.scrollIntoView({ behavior: A11y.motion() });
     } else if (it.category === 'request') {
         if (it.gameId === 'p3r') S.p3rRequestMode = it.p3rMode || 'main';
         await getGameRequestsPool(it.gameId);
@@ -7038,7 +6605,7 @@ async function openGlobalSearchResult(idx) {
         S.listMode = 'requests';
         navigate('requests');
         openRequest(it.title);
-        if (!isTablet()) document.getElementById('requestDetailContentWrap')?.scrollIntoView({ behavior: 'smooth' });
+        if (!isTablet()) document.getElementById('requestDetailContentWrap')?.scrollIntoView({ behavior: A11y.motion() });
     } else if (it.category === 'sociallink') {
         if (it.gameId === 'p3p') {
             SL_PATHS['p3p'] = S.settings.p3pProtagonist === 'FEMC'
@@ -7065,18 +6632,9 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '659';
+const APP_BUILD_VERSION = '681';
 
 function initAutoUpdatingServiceWorker() {
-    const hadController = !!navigator.serviceWorker.controller;
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadController && !refreshing) {
-            refreshing = true;
-            location.reload();
-        }
-    });
-
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then((reg) => {
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
@@ -7107,7 +6665,6 @@ async function checkOnlineUpdate(existingReg) {
             await reg.update().catch(() => {});
             if (reg.waiting) {
                 reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-                return;
             }
         }
         const res = await fetch(`./sw.js?t=${Date.now()}`, { cache: 'no-store' });
@@ -7115,21 +6672,21 @@ async function checkOnlineUpdate(existingReg) {
         const text = await res.text();
         const match = text.match(/persona-companion-v(\d+)/);
         const remoteVer = match ? match[1] : null;
-        if (remoteVer && remoteVer !== APP_BUILD_VERSION) {
-            const lastReloaded = sessionStorage.getItem('pc_auto_updated_v');
-            if (lastReloaded !== remoteVer) {
-                sessionStorage.setItem('pc_auto_updated_v', remoteVer);
-                if ('caches' in window) {
-                    const keys = await caches.keys();
-                    await Promise.all(
-                        keys.filter(k => k.startsWith('persona-companion-') && k !== `persona-companion-v${remoteVer}`)
-                            .map(k => caches.delete(k))
-                    );
-                }
-                location.reload();
-            }
-        }
+        if (remoteVer && remoteVer !== APP_BUILD_VERSION) showUpdateNotice();
     } catch (_) {}
+}
+
+/* Never reload by itself: that would lose an open fusion or search. */
+function showUpdateNotice() {
+    if (document.getElementById('updateNotice')) return;
+    const box = document.createElement('div');
+    box.id = 'updateNotice';
+    box.className = 'update-notice';
+    box.setAttribute('role', 'status');
+    box.innerHTML = `<span>A new version is ready</span>
+        <button type="button" class="action-btn" onclick="location.reload()">Refresh</button>
+        <button type="button" class="action-btn" onclick="this.parentElement.hidden = true">Later</button>`;
+    document.body.appendChild(box);
 }
 
 async function updateSwStatusLabel() {
@@ -7163,17 +6720,95 @@ async function updateSwStatusLabel() {
     }
 }
 
+/* Downloads all data and pictures so every screen works without a connection. */
+const OFFLINE_CACHE = 'persona-offline';
+let offlineDownload = null;
+
+function setOfflineStatus(text, busy) {
+    const label = document.getElementById('offlineStatus');
+    const btn = document.getElementById('offlineBtn');
+    if (label) label.textContent = text;
+    if (btn) btn.textContent = busy ? 'Stop' : 'Download';
+}
+
+async function showOfflineStatus() {
+    if (offlineDownload || !('caches' in window)) return;
+    const saved = (await (await caches.open(OFFLINE_CACHE)).keys()).length;
+    const done = saved && localStorage.getItem('offline_total') === String(saved);
+    setOfflineStatus(done ? 'Everything is saved on this device' : saved ? `Partly saved, ${saved} files` : 'All data and pictures, about 26 MB', false);
+}
+
+async function toggleOfflineDownload() {
+    if (offlineDownload) { offlineDownload.abort(); return; }
+    if (!('caches' in window)) { setOfflineStatus('This browser cannot save files for offline use', false); return; }
+    const run = offlineDownload = new AbortController();
+    setOfflineStatus('Starting', true);
+    try {
+        const list = await (await fetch('./offline-files.json', { cache: 'reload', signal: run.signal })).json();
+        await navigator.storage?.persist?.();
+        const cache = await caches.open(OFFLINE_CACHE);
+        const wanted = new Map(list.files.map(([file, hash]) => [new URL(file, location.href).href, hash]));
+        const have = JSON.parse(localStorage.getItem('offline_hashes') || '{}');
+        const stored = new Set((await cache.keys()).map(r => r.url));
+        const todo = [...wanted].filter(([url, hash]) => have[url] !== hash || !stored.has(url));
+        let finished = wanted.size - todo.length, failed = 0;
+        const save = () => localStorage.setItem('offline_hashes', JSON.stringify(have));
+        const worker = async () => {
+            while (todo.length && !run.signal.aborted) {
+                const [url, hash] = todo.shift();
+                try {
+                    const res = await fetch(url, { cache: 'no-cache', signal: run.signal });
+                    if (!res.ok) throw new Error(String(res.status));
+                    await cache.put(url, res);
+                    have[url] = hash;
+                } catch (_) { failed++; }
+                finished++;
+                if (finished % 20 === 0) { save(); setOfflineStatus(`Saving ${finished} of ${wanted.size}`, true); }
+            }
+        };
+        await Promise.all(Array.from({ length: 6 }, worker));
+        for (const url of stored) if (!wanted.has(url)) { await cache.delete(url); delete have[url]; }
+        save();
+        const total = (await cache.keys()).length;
+        if (run.signal.aborted) setOfflineStatus(`Stopped. ${total} files are saved`, false);
+        else if (failed) setOfflineStatus(`${failed} files could not be saved. Try again`, false);
+        else { localStorage.setItem('offline_total', String(total)); setOfflineStatus('Everything is saved on this device', false); }
+    } catch (_) {
+        setOfflineStatus(run.signal.aborted ? 'Stopped' : 'Download failed. Check your connection, then try again', false);
+    } finally {
+        offlineDownload = null;
+    }
+}
+
+// Keep in step with PRECACHE_URLS in sw.js
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');
     if (label) label.textContent = 'Refreshing offline cache...';
     try {
         if ('caches' in window) {
+            // Download everything first, so a failed refresh keeps the copy that already works
+            const name = `persona-companion-v${APP_BUILD_VERSION}`;
+            const cache = await caches.open(name);
+            const saved = (await cache.keys()).map(r => r.url);
+            const shell = OFFLINE_SHELL.map(u => new URL(u, location.href).href);
+            const fresh = await Promise.all(shell.map(async url => {
+                const res = await fetch(url, { cache: 'reload' });
+                if (!res.ok) throw new Error('Could not download ' + url.split('/').pop());
+                return [url, res];
+            }));
+            await Promise.all(fresh.map(([url, res]) => cache.put(url, res)));
+            await Promise.all(saved.filter(url => !shell.includes(url) && /\.json(\?|$)/.test(url)).map(async url => {
+                const res = await fetch(url, { cache: 'reload' }).catch(() => null);
+                if (res && res.ok) await cache.put(url, res);
+            }));
             const keys = await caches.keys();
-            await Promise.all(keys.filter(k => k.startsWith('persona-companion-')).map(k => caches.delete(k)));
+            await Promise.all(keys.filter(k => k.startsWith('persona-companion-') && k !== name).map(k => caches.delete(k)));
         }
         if ('serviceWorker' in navigator) {
             const reg = await navigator.serviceWorker.getRegistration('./sw.js');
-            if (reg) await reg.update();
+            if (reg) await reg.update().catch(() => {});
         }
         location.reload();
     } catch (e) {

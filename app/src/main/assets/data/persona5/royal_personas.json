@@ -20,7 +20,7 @@
     },
     "resists": "dd------sd",
     "trait": "Mouth of Savoring",
-    "item": "Megaton Raid Belt",
+    "item": "Megaton Belt",
     "itemr": "God's Hand Belt",
     "inherits": "curse"
   },
@@ -187,7 +187,7 @@
     ],
     "skills": {
       "Kouha": 0.1,
-      "Makajam": 0.2,
+      "Makajama": 0.2,
       "Dia": 0.3,
       "Baisudi": 10,
       "Dodge Curse": 11,
@@ -389,8 +389,8 @@
     },
     "resists": "---w----ws",
     "trait": "Pinch Anchor",
-    "item": "Arsene's Cane",
-    "itemr": "Great Thief Stick",
+    "item": "Arsène's Cane",
+    "itemr": "The Great Thief Stick",
     "inherits": "curse"
   },
   "Asura": {
@@ -1034,7 +1034,7 @@
     "skills": {
       "Mahama": 0.1,
       "Me Patra": 0.2,
-      "Makajam": 0.3,
+      "Makajama": 0.3,
       "Tetraja": 28,
       "Makajamaon": 30,
       "Energy Shower": 31,
@@ -1300,8 +1300,8 @@
     },
     "resists": "ss--w-----",
     "trait": "Ultimate Vessel",
-    "item": "Emperor's Amulet",
-    "itemr": "Emperor's Amulet R",
+    "item": "Emperor's Charm",
+    "itemr": "Emperor's Charm R",
     "inherits": "almighty"
   },
   "Fafnir": {
@@ -1678,7 +1678,7 @@
     "resists": "-s------wn",
     "trait": "Gluttonmouth",
     "item": "Swift Strike Belt",
-    "itemr": "Gattling Blows Belt",
+    "itemr": "Gatling Belt",
     "inherits": "psy"
   },
   "Hell Biker": {
@@ -2024,8 +2024,8 @@
     },
     "resists": "s-------sw",
     "trait": "Internal Hypnosis",
-    "item": "Assault Dive Belt",
-    "itemr": "Kill Rush Belt",
+    "item": "Assault Belt",
+    "itemr": "Rush Belt",
     "inherits": "phys"
   },
   "Kaiwan": {
@@ -2039,7 +2039,7 @@
       20
     ],
     "skills": {
-      "Makajam": 0.1,
+      "Makajama": 0.1,
       "Psio": 0.2,
       "Forget Boost": 37,
       "Speed Master": 38,
@@ -2049,7 +2049,7 @@
     },
     "resists": "-n----nw--",
     "trait": "Psychic Bloodline",
-    "item": "Makajam",
+    "item": "Makajama",
     "itemr": "Makajamaon",
     "inherits": "almighty"
   },
@@ -2290,7 +2290,7 @@
       6
     ],
     "skills": {
-      "Makajam": 0.1,
+      "Makajama": 0.1,
       "Bufu": 0.2,
       "Dodge Ice": 11,
       "Sukunda": 12,
@@ -2391,7 +2391,7 @@
     "skills": {
       "Dia": 0.1,
       "Media": 0.2,
-      "Makajam": 0.3,
+      "Makajama": 0.3,
       "Regenerate 1": 13,
       "Wind Wall": 14,
       "Forget Boost": 16
@@ -2724,7 +2724,7 @@
       "Frei": 0.2,
       "Energy Drop": 0.3,
       "Mafrei": 17,
-      "Makajam": 18,
+      "Makajama": 18,
       "Resist Despair": 19,
       "Dodge Elec": 20
     },
@@ -3427,7 +3427,7 @@
     },
     "resists": "s-------rr",
     "trait": "Demon's Bite",
-    "item": "Myriad Slashes Belt",
+    "item": "Myriad Slash Belt",
     "itemr": "Sword Dance Belt",
     "inherits": "phys",
     "unlock": "Maxed Confidant: Hermit Rank 10"
@@ -4387,7 +4387,7 @@
     "resists": "ns-sn--w--",
     "trait": "Retaliating Body",
     "item": "Vorpal Blade Belt",
-    "itemr": "Brave Blade Belt",
+    "itemr": "Brave Belt",
     "inherits": "phys"
   },
   "Silky": {
@@ -4933,8 +4933,8 @@
     },
     "resists": "---nn----w",
     "trait": "Foul Stench",
-    "item": "Kuzuryu Gouhou",
-    "itemr": "Kuzuryu Gouhou EX",
+    "item": "K. Gouhou",
+    "itemr": "K. Gouhou EX",
     "inherits": "ailment"
   },
   "Vishnu": {
@@ -5037,7 +5037,7 @@
     "resists": "-n-s---w--",
     "trait": "Foul Odor",
     "item": "Hysterical Slap",
-    "itemr": "Oni Kagura",
+    "itemr": "Oni-Kagura",
     "inherits": "ice"
   },
   "Yamata-no-Orochi": {
@@ -5211,7 +5211,10 @@
     },
     "resists": "-s----wns-",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Tag Team",
+    "item": "Red String",
+    "itemr": "Red String R"
   },
   "Ariadne Picaro": {
     "arcana": "Fortune",
@@ -5234,7 +5237,10 @@
     },
     "resists": "-s----wns-",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Tag Team",
+    "item": "Auto-Mataru",
+    "itemr": "Auto-Maraku"
   },
   "Asterius": {
     "arcana": "Fortune",
@@ -5257,7 +5263,10 @@
     },
     "resists": "--sw--s--n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Frenzied Bull",
+    "item": "Blazing Horns",
+    "itemr": "Inferno Horns"
   },
   "Asterius Picaro": {
     "arcana": "Fortune",
@@ -5280,7 +5289,10 @@
     },
     "resists": "--sw--s--n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Frenzied Bull",
+    "item": "Gigantomachia",
+    "itemr": "Agneyastra"
   },
   "Athena": {
     "arcana": "Chariot",
@@ -5304,7 +5316,10 @@
     },
     "resists": "sn--w-----",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Grace of the Olive",
+    "item": "Kugelbein",
+    "itemr": "Kugelbein R"
   },
   "Athena Picaro": {
     "arcana": "Chariot",
@@ -5328,7 +5343,10 @@
     },
     "resists": "sn--w-----",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Grace of the Olive",
+    "item": "Charge",
+    "itemr": "Concentrate"
   },
   "Izanagi": {
     "arcana": "Fool",
@@ -5351,7 +5369,10 @@
     },
     "resists": "----sw---n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "God Maker",
+    "item": "White Headband",
+    "itemr": "White Headband R"
   },
   "Izanagi Picaro": {
     "arcana": "Fool",
@@ -5374,7 +5395,10 @@
     },
     "resists": "----nw---n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "God Maker",
+    "item": "Growth 2",
+    "itemr": "Growth 3"
   },
   "Izanagi-no-Okami": {
     "arcana": "World",
@@ -5398,7 +5422,10 @@
     },
     "resists": "ssssssss--",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Country Maker",
+    "item": "Shiny Belt",
+    "itemr": "Shiny Belt R"
   },
   "Izanagi-no-Okami Picaro": {
     "arcana": "World",
@@ -5422,7 +5449,10 @@
     },
     "resists": "ssssssss--",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Country Maker",
+    "item": "Mediarahan",
+    "itemr": "Salvation"
   },
   "Kaguya": {
     "arcana": "Moon",
@@ -5445,7 +5475,10 @@
     },
     "resists": "--w--s--nn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Inviolable Beauty",
+    "item": "Moonlight Robe",
+    "itemr": "Moonlight Robe R"
   },
   "Kaguya Picaro": {
     "arcana": "Moon",
@@ -5468,7 +5501,10 @@
     },
     "resists": "--w-----nn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Inviolable Beauty",
+    "item": "Diarahan",
+    "itemr": "Mediarahan"
   },
   "Magatsu-Izanagi": {
     "arcana": "Tower",
@@ -5491,7 +5527,10 @@
     },
     "resists": "-s-----wnn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Hollow Jester",
+    "item": "Black Headband",
+    "itemr": "Black Headband R"
   },
   "Magatsu-Izanagi Picaro": {
     "arcana": "Tower",
@@ -5514,7 +5553,10 @@
     },
     "resists": "-s-----wnn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Hollow Jester",
+    "item": "Heat Riser",
+    "itemr": "Debilitate"
   },
   "Messiah": {
     "arcana": "Judgement",
@@ -5538,7 +5580,10 @@
     },
     "resists": "--ssssssrw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Hallowed Spirit",
+    "item": "Sirius Armor",
+    "itemr": "Sirius Armor EX"
   },
   "Messiah Picaro": {
     "arcana": "Judgement",
@@ -5562,7 +5607,10 @@
     },
     "resists": "--ssssssrw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Hallowed Spirit",
+    "item": "Insta-Heal",
+    "itemr": "Firm Stance"
   },
   "Orpheus": {
     "arcana": "Fool",
@@ -5585,7 +5633,10 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Circle of Sadness",
+    "item": "Hades Harp",
+    "itemr": "Hades Harp R"
   },
   "Orpheus F": {
     "arcana": "Fool",
@@ -5608,7 +5659,10 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Circle of Sadness",
+    "item": "Graceful Harp",
+    "itemr": "Graceful Harp R"
   },
   "Orpheus F Picaro": {
     "arcana": "Fool",
@@ -5631,7 +5685,10 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Circle of Sadness",
+    "item": "Endure",
+    "itemr": "Enduring Soul"
   },
   "Orpheus Picaro": {
     "arcana": "Fool",
@@ -5654,7 +5711,10 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Circle of Sadness",
+    "item": "Agidyne",
+    "itemr": "Maragidyne"
   },
   "Raoul": {
     "arcana": "Fool",
@@ -5678,7 +5738,10 @@
     },
     "resists": "--------wn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Hazy Presence",
+    "item": "Picaresque Hat",
+    "itemr": "Picaresque Crown"
   },
   "Thanatos": {
     "arcana": "Death",
@@ -5701,7 +5764,10 @@
     },
     "resists": "s-------wr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Iron Heart",
+    "item": "Darkness Ring",
+    "itemr": "Darkness Ring R"
   },
   "Thanatos Picaro": {
     "arcana": "Death",
@@ -5724,7 +5790,10 @@
     },
     "resists": "s-------wr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Iron Heart",
+    "item": "Maeigaon",
+    "itemr": "Demonic Decree"
   },
   "Tsukiyomi": {
     "arcana": "Moon",
@@ -5747,7 +5816,10 @@
     },
     "resists": "s------wsr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Bolstering Force",
+    "item": "Black Moon",
+    "itemr": "Black Moon R"
   },
   "Tsukiyomi Picaro": {
     "arcana": "Moon",
@@ -5770,6 +5842,9 @@
     },
     "resists": "s------wsr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "trait": "Bolstering Force",
+    "item": "Spell Master",
+    "itemr": "Arms Master"
   }
 }

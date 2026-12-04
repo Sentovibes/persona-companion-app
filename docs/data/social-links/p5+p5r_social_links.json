@@ -55,10 +55,10 @@
       "Requirements": "12/24",
       "Benefit": {
         "Name": "Arcana Alignment",
-        "Description": "Grants max EXP gain for fused Personas. Unlocks Satanael for fusion."
+        "Description": "Grants max EXP gain for fused Personas. Unlocks Vishnu for fusion."
       }
     },
-    "UltimatePersona": "Satanael"
+    "UltimatePersona": "Vishnu"
   },
   "Magician": {
     "Rank 1: Auto": {
@@ -883,7 +883,7 @@
         "Points": 50
       }
     ],
-    "UltimatePersona": "Anat",
+    "UltimatePersona": "Cybele",
     "ThirdAwakening": {
       "Persona": "Agnes",
       "Requirement": "Standard hang-out in Third Semester"
@@ -4405,7 +4405,7 @@
         "Points": 50
       }
     ],
-    "UltimatePersona": "Loki",
+    "UltimatePersona": "Metatron",
     "ThirdAwakening": {
       "Persona": "Hereward",
       "Requirement": "Standard hang-out in Third Semester"
@@ -8936,7 +8936,7 @@
         "Points": 50
       }
     ],
-    "UltimatePersona": "Sraosha"
+    "UltimatePersona": "Lucifer"
   },
   "Moon": {
     "Details": {
@@ -9087,8 +9087,8 @@
     "UltimatePersona": "Satan"
   },
   "Faith": {
+    "P5R Exclusive": true,
     "Details": {
-      "P5R Exclusive": true,
       "Schedule": "Wednesday & Sunday",
       "Time of Day": "Daytime",
       "Location": "Kichijoji (Near Entrance)"
@@ -10022,8 +10022,8 @@
     }
   },
   "Councillor": {
+    "P5R Exclusive": true,
     "Details": {
-      "P5R Exclusive": true,
       "Schedule": "Monday & Friday (During School Days)",
       "Time of Day": "Daytime",
       "Location": "Shujin Practice Building - 1F"

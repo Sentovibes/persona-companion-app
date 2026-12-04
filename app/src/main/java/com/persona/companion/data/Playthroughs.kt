@@ -1,0 +1,331 @@
+package com.persona.companion.data
+
+import com.google.gson.JsonArray
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import com.persona.companion.models.PlaythroughPending
+import com.persona.companion.models.PlaythroughProgress
+import com.persona.companion.models.PlaythroughRecord
+import com.persona.companion.models.PlaythroughRequest
+import com.persona.companion.models.PlaythroughSlot
+import com.persona.companion.utils.DayPlanner
+
+/** The preference values that belong to playthroughs, for all games at once. */
+data class LiveProgress(
+    val ownedPersonas: Set<String> = emptySet(),
+    val completedQuests: Set<String> = emptySet(),
+    val pinnedSocialLinks: Set<String> = emptySet(),
+    val maxedSocialLinks: Set<String> = emptySet(),
+    val socialLinkRanks: Map<String, Int> = emptyMap(),
+    val completedDayTasks: Set<String> = emptySet(),
+    val currentDays: Map<String, String> = emptyMap()
+)
+
+data class PlaythroughCounts(
+    val personas: Int,
+    val requests: Int,
+    val quests: Int,
+    val links: Int,
+    val pinned: Int,
+    val days: Int
+)
+
+/** [sameActive] is false when the backup's current progress belongs in a slot that is not active here. */
+data class PlaythroughMerge(val record: PlaythroughRecord, val sameActive: Boolean, val skipped: List<String>)
+
+/** Playthrough slots and New Game+ reset. Mirrors Playthroughs in docs/playthroughs.js. */
+object Playthroughs {
+    const val MAX_SLOTS = 5
+    const val MAX_NAME = 30
+
+    /** The slot every existing user already has, with the same id on every device. */
+    const val MAIN = "main"
+    private const val MAIN_NAME = "Playthrough 1"
+
+    val GAMES = listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r")
+
+    private val KEY_GAME = Regex("""^(p3fes|p3p|p3r|p4g|p4|p5r|p5)[_|]""")
+    private val SERIES_PREFIX = Regex("""^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)""")
+    private val SLOT_ID = Regex("""[a-z0-9]{1,24}""")
+    private val UNSAFE_TEXT = Regex("""[<>"`\\\u0000-\u001f]""")
+    private val SPACES = Regex("""\s+""")
+
+    fun gameOfKey(key: String): String? = KEY_GAME.find(key)?.groupValues?.get(1)
+
+    /** Registered Personas are stored as p5_p5r_Name. */
+    fun gameOfPersona(key: String): String? = gameOfKey(key.replace(SERIES_PREFIX, ""))
+
+    private fun isPlainText(value: String, max: Int = 160) =
+        value.isNotBlank() && value.length <= max && !UNSAFE_TEXT.containsMatchIn(value)
+
+    // ── Progress ─────────────────────────────────────────────────────────────
+
+    fun capture(live: LiveProgress, requests: Set<PlaythroughRequest>, gameId: String) = PlaythroughProgress(
+        ownedPersonas = live.ownedPersonas.filter { gameOfPersona(it) == gameId }.toSet(),
+        completedRequests = requests,
+        completedQuests = live.completedQuests.filter { gameOfKey(it) == gameId }.toSet(),
+        pinnedSocialLinks = live.pinnedSocialLinks.filter { gameOfKey(it) == gameId }.toSet(),
+        maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) == gameId }.toSet(),
+        socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) == gameId },
+        completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) == gameId }.toSet(),
+        currentDay = live.currentDays[gameId]?.let { DayPlanner.normalizeDate(it) }
+    )
+
+    /** Swaps one game's values for [progress] and leaves every other game alone. Requests are stored elsewhere. */
+    fun replace(live: LiveProgress, gameId: String, progress: PlaythroughProgress): LiveProgress {
+        val day = progress.currentDay
+        return LiveProgress(
+            ownedPersonas = live.ownedPersonas.filter { gameOfPersona(it) != gameId }.toSet() + progress.ownedPersonas,
+            completedQuests = live.completedQuests.filter { gameOfKey(it) != gameId }.toSet() + progress.completedQuests,
+            pinnedSocialLinks = live.pinnedSocialLinks.filter { gameOfKey(it) != gameId }.toSet() + progress.pinnedSocialLinks,
+            maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) != gameId }.toSet() + progress.maxedSocialLinks,
+            socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) != gameId } + progress.socialLinkRanks,
+            completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) != gameId }.toSet() + progress.completedDayTasks,
+            currentDays = if (day == null) live.currentDays - gameId else live.currentDays + (gameId to day)
+        )
+    }
+
+    fun cleared(progress: PlaythroughProgress, keepPersonas: Boolean) =
+        PlaythroughProgress(ownedPersonas = if (keepPersonas) progress.ownedPersonas else emptySet())
+
+    fun isEmpty(progress: PlaythroughProgress): Boolean = progress == PlaythroughProgress()
+
+    /** Adds two sets of progress together. Nothing is lowered or removed. */
+    fun merge(a: PlaythroughProgress, b: PlaythroughProgress): PlaythroughProgress {
+        val ranks = a.socialLinkRanks.toMutableMap()
+        b.socialLinkRanks.forEach { (key, rank) -> ranks[key] = maxOf(rank, ranks[key] ?: 0) }
+        val maxed = a.maxedSocialLinks + b.maxedSocialLinks + ranks.filterValues { it == 10 }.keys
+        val dayA = a.currentDay?.let { DayPlanner.ordinal(it) } ?: -1
+        val dayB = b.currentDay?.let { DayPlanner.ordinal(it) } ?: -1
+        return PlaythroughProgress(
+            ownedPersonas = a.ownedPersonas + b.ownedPersonas,
+            completedRequests = a.completedRequests + b.completedRequests,
+            completedQuests = a.completedQuests + b.completedQuests,
+            pinnedSocialLinks = a.pinnedSocialLinks + b.pinnedSocialLinks - maxed,
+            maxedSocialLinks = maxed,
+            socialLinkRanks = ranks,
+            completedDayTasks = a.completedDayTasks + b.completedDayTasks,
+            currentDay = if (dayB > dayA) b.currentDay else a.currentDay
+        )
+    }
+
+    fun counts(progress: PlaythroughProgress) = PlaythroughCounts(
+        personas = progress.ownedPersonas.size,
+        requests = progress.completedRequests.size,
+        quests = progress.completedQuests.size,
+        links = (progress.socialLinkRanks.keys + progress.maxedSocialLinks).size,
+        pinned = progress.pinnedSocialLinks.size,
+        days = progress.completedDayTasks.size
+    )
+
+    fun linkWord(gameId: String): String = if (gameId.startsWith("p5")) "confidant" else "link"
+
+    fun summary(progress: PlaythroughProgress, linkWord: String): String {
+        val c = counts(progress)
+        fun part(n: Int, one: String, many: String) = if (n == 0) null else "$n ${if (n == 1) one else many}"
+        return listOfNotNull(
+            part(c.personas, "Persona registered", "Personas registered"),
+            part(c.requests, "request done", "requests done"),
+            part(c.links, "$linkWord started", "${linkWord}s started"),
+            part(c.days, "day done", "days done")
+        ).joinToString(", ").ifEmpty { "No progress yet" }
+    }
+
+    fun dateLabel(day: String?): String {
+        val month = day?.let { DayPlanner.monthName(it) } ?: return "No date set"
+        return "$month ${day.substringAfter('/')}"
+    }
+
+    // ── Slot records ─────────────────────────────────────────────────────────
+
+    fun newRecord() = PlaythroughRecord(MAIN, listOf(PlaythroughSlot(MAIN, MAIN_NAME)))
+
+    fun cleanName(name: String): String? {
+        if (!isPlainText(name, 200)) return null
+        return name.trim().replace(SPACES, " ").take(MAX_NAME).trim()
+    }
+
+    fun nextName(record: PlaythroughRecord): String {
+        val taken = record.slots.map { it.name }.toSet()
+        return generateSequence(1) { it + 1 }.map { "Playthrough $it" }.first { it !in taken }
+    }
+
+    private fun PlaythroughRecord.withSlot(slot: PlaythroughSlot) =
+        copy(slots = slots.map { if (it.id == slot.id) slot else it })
+
+    fun add(record: PlaythroughRecord, id: String, name: String): PlaythroughRecord? {
+        if (record.slots.size >= MAX_SLOTS || record.slot(id) != null) return null
+        return record.copy(slots = record.slots + PlaythroughSlot(id, cleanName(name) ?: nextName(record), PlaythroughProgress()))
+    }
+
+    fun rename(record: PlaythroughRecord, id: String, name: String): PlaythroughRecord? {
+        val slot = record.slot(id) ?: return null
+        return cleanName(name)?.let { record.withSlot(slot.copy(name = it)) }
+    }
+
+    fun remove(record: PlaythroughRecord, id: String): PlaythroughRecord? {
+        if (id == record.active || record.slot(id) == null) return null
+        return record.copy(slots = record.slots.filter { it.id != id })
+    }
+
+    // These return a record with a pending change. It is saved first, then its progress is written to the
+    // live data, then finish() is saved. Repeating those steps is harmless.
+
+    fun beginSwitch(record: PlaythroughRecord, id: String, current: PlaythroughProgress): PlaythroughRecord? {
+        val to = record.slot(id) ?: return null
+        if (id == record.active) return null
+        return record.withSlot(record.activeSlot.copy(progress = current))
+            .copy(pending = PlaythroughPending(id, to.progress ?: PlaythroughProgress()))
+    }
+
+    fun beginReset(record: PlaythroughRecord, current: PlaythroughProgress, keepPersonas: Boolean): PlaythroughRecord =
+        record.withSlot(record.activeSlot.copy(undo = current))
+            .copy(pending = PlaythroughPending(record.active, cleared(current, keepPersonas)))
+
+    fun beginUndo(record: PlaythroughRecord): PlaythroughRecord? {
+        val undo = record.activeSlot.undo ?: return null
+        return record.copy(pending = PlaythroughPending(record.active, undo, clearUndo = true))
+    }
+
+    fun finish(record: PlaythroughRecord): PlaythroughRecord {
+        val pending = record.pending ?: return record
+        val slot = record.slot(pending.to) ?: return record.copy(pending = null)
+        return record.withSlot(slot.copy(progress = null, undo = if (pending.clearUndo) null else slot.undo))
+            .copy(active = pending.to, pending = null)
+    }
+
+    /** Merges a backup's slots into this device. Existing slots are never removed or lowered. */
+    fun mergeBackup(device: PlaythroughRecord, file: PlaythroughRecord, current: PlaythroughProgress): PlaythroughMerge {
+        if (device.slots.size == 1 && device.slots[0] == PlaythroughSlot(MAIN, MAIN_NAME) && isEmpty(current)) {
+            val progress = file.activeSlot.progress ?: PlaythroughProgress()
+            return PlaythroughMerge(file.copy(pending = PlaythroughPending(file.active, progress)), true, emptyList())
+        }
+        var record = device
+        var live: PlaythroughProgress? = null
+        val skipped = mutableListOf<String>()
+        file.slots.forEach { incoming ->
+            val mine = record.slot(incoming.id)
+            val progress = incoming.progress ?: PlaythroughProgress()
+            if (mine == null) {
+                if (record.slots.size >= MAX_SLOTS) {
+                    skipped += incoming.name
+                } else {
+                    val taken = record.slots.map { it.name }.toSet()
+                    var name = incoming.name
+                    var n = 2
+                    while (name in taken) {
+                        name = "${incoming.name.take(MAX_NAME - 3).trim()} $n"
+                        n++
+                    }
+                    record = record.copy(slots = record.slots + incoming.copy(name = name, progress = progress))
+                }
+            } else {
+                val undo = mine.undo ?: incoming.undo
+                if (incoming.id == record.active) {
+                    live = merge(current, progress)
+                    record = record.withSlot(mine.copy(undo = undo))
+                } else {
+                    record = record.withSlot(mine.copy(undo = undo, progress = merge(mine.progress ?: PlaythroughProgress(), progress)))
+                }
+            }
+        }
+        live?.let { record = record.copy(pending = PlaythroughPending(record.active, it)) }
+        return PlaythroughMerge(record, file.active == device.active, skipped)
+    }
+
+    // ── Reading ──────────────────────────────────────────────────────────────
+    // Saved records and backups are read the same way: only plain values that belong to the game are kept.
+
+    private fun JsonObject.text(key: String): String? =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
+
+    private fun JsonObject.list(key: String): JsonArray =
+        get(key)?.takeIf { it.isJsonArray }?.asJsonArray ?: JsonArray()
+
+    private fun JsonObject.child(key: String): JsonObject? =
+        get(key)?.takeIf { it.isJsonObject }?.asJsonObject
+
+    private fun JsonObject.flag(key: String, default: Boolean): Boolean =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }?.asBoolean ?: default
+
+    private fun JsonObject.keys(key: String, owner: (String) -> Boolean): Set<String> =
+        list(key).mapNotNull { e -> e.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString }
+            .filter { isPlainText(it) && owner(it) }
+            .toSet()
+
+    fun readProgress(json: JsonObject, gameId: String): PlaythroughProgress {
+        val seriesPrefix = "${gameId.take(2)}_"
+        val ranks = mutableMapOf<String, Int>()
+        json.child("socialLinkRanks")?.entrySet()?.forEach { (key, value) ->
+            val rank = value.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+                ?.let { number -> runCatching { number.asDouble }.getOrNull() }
+                ?.takeIf { it % 1.0 == 0.0 && it in 1.0..10.0 }
+                ?.toInt()
+            if (rank != null && isPlainText(key) && gameOfKey(key) == gameId) ranks[key] = rank
+        }
+        val requests = json.list("completedRequests").mapNotNull { e ->
+            val request = e.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
+            val name = request.text("name")?.trim()?.takeIf { isPlainText(it) } ?: return@mapNotNull null
+            if (!request.flag("isCompleted", true)) return@mapNotNull null
+            PlaythroughRequest(gameId, name, true, request.flag("episodeAigis", false))
+        }.toSet()
+        return PlaythroughProgress(
+            ownedPersonas = json.keys("ownedPersonas") { gameOfPersona(it) == gameId }
+                .map { seriesPrefix + it.replace(SERIES_PREFIX, "") }.toSet(),
+            completedRequests = requests,
+            completedQuests = json.keys("completedQuests") { it.startsWith("${gameId}_quest_") },
+            pinnedSocialLinks = json.keys("pinnedSocialLinks") { gameOfKey(it) == gameId },
+            maxedSocialLinks = json.keys("maxedSocialLinks") { gameOfKey(it) == gameId },
+            socialLinkRanks = ranks,
+            completedDayTasks = json.keys("completedDayTasks") { gameOfKey(it) == gameId }
+                .map { DayPlanner.migrateDayKey(it) }.toSet(),
+            currentDay = json.text("currentDay")?.let { DayPlanner.normalizeDate(it) }
+        )
+    }
+
+    fun readRecord(element: JsonElement?, gameId: String): PlaythroughRecord? {
+        val json = element?.takeIf { it.isJsonObject }?.asJsonObject ?: return null
+        val slots = mutableListOf<PlaythroughSlot>()
+        json.list("slots").forEach { e ->
+            val slot = e.takeIf { it.isJsonObject }?.asJsonObject ?: return@forEach
+            val id = slot.text("id")?.takeIf { SLOT_ID.matches(it) } ?: return@forEach
+            if (slots.size >= MAX_SLOTS || slots.any { it.id == id }) return@forEach
+            slots += PlaythroughSlot(
+                id = id,
+                name = slot.text("name")?.let { cleanName(it) } ?: "Playthrough ${slots.size + 1}",
+                progress = slot.child("progress")?.let { readProgress(it, gameId) },
+                undo = slot.child("undo")?.let { readProgress(it, gameId) }
+            )
+        }
+        if (slots.isEmpty()) return null
+        val active = json.text("active")?.takeIf { id -> slots.any { it.id == id } } ?: slots[0].id
+        val pending = json.child("pending")?.let { p ->
+            val to = p.text("to")?.takeIf { id -> slots.any { it.id == id } }
+            val progress = p.child("progress")
+            if (to == null || progress == null) null
+            else PlaythroughPending(to, readProgress(progress, gameId), p.flag("clearUndo", false))
+        }
+        return PlaythroughRecord(active, slots, pending)
+    }
+
+    /** Removes one game's progress from a backup's top-level fields. */
+    fun stripGame(root: JsonObject, gameId: String) {
+        fun owner(element: JsonElement, ofKey: (String) -> String?): String? = when {
+            element.isJsonObject -> element.asJsonObject.text("gameId")
+            element.isJsonPrimitive -> ofKey(element.asString.trim())
+            else -> null
+        }
+        fun keepOthers(field: String, ofKey: (String) -> String?) {
+            val kept = JsonArray()
+            root.list(field).forEach { if (owner(it, ofKey) != gameId) kept.add(it) }
+            if (root.get(field)?.isJsonArray == true) root.add(field, kept)
+        }
+        keepOthers("ownedPersonas") { gameOfPersona(it) }
+        listOf("pinnedSocialLinks", "maxedSocialLinks", "completedDayTasks").forEach { keepOthers(it) { key -> gameOfKey(key) } }
+        keepOthers("completedRequests") { null }
+        root.child("currentDays")?.remove(gameId)
+        root.child("socialLinkRanks")?.let { ranks ->
+            ranks.keySet().filter { gameOfKey(it) == gameId }.forEach { ranks.remove(it) }
+        }
+    }
+}

@@ -3,7 +3,6 @@ package com.persona.companion.ui.screens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -27,6 +26,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.models.ClassroomQuestion
 import com.persona.companion.models.CrosswordPuzzle
 import com.persona.companion.models.QuestionType
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadStop
+import com.persona.companion.ui.components.expandable
+import com.persona.companion.ui.components.readAsOne
+import com.persona.companion.ui.components.spokenAs
+import com.persona.companion.ui.components.ExpandEnter
+import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.ClassroomAnswerViewModel
 import com.persona.companion.utils.JsonLoader
@@ -66,7 +72,8 @@ fun ClassroomAnswersScreen(
                     title = {
                         Text(
                             "Classroom Answers - $gameName",
-                            color = TextPrimary
+                            color = TextPrimary,
+                            modifier = Modifier.asHeading()
                         )
                     },
                     navigationIcon = {
@@ -80,7 +87,7 @@ fun ClassroomAnswersScreen(
                     TabRow(
                         selectedTabIndex = selectedTab,
                         containerColor = Surface,
-                        contentColor = Persona5Red
+                        contentColor = Persona5Red.readable()
                     ) {
                         Tab(
                             selected = selectedTab == 0,
@@ -109,7 +116,7 @@ fun ClassroomAnswersScreen(
                     isLoading -> {
                         CircularProgressIndicator(
                             modifier = Modifier.align(Alignment.Center),
-                            color = AccentBlue
+                            color = AccentBrass
                         )
                     }
                     error != null -> {
@@ -158,12 +165,12 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Search crossword clue, answer, or date (e.g. 4/18)...", color = TextSecondary) },
+            placeholder = { Text("Search", color = TextSecondary) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                     }
                 }
             },
@@ -171,7 +178,7 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Persona5Red,
                 unfocusedBorderColor = Divider,
@@ -182,13 +189,13 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
 
         if (filtered.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No matching crossword puzzles.", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
+                Text("No matching crossword puzzles", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
             }
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filtered, key = { it.number }) { puzzle ->
                     CrosswordPuzzleCard(puzzle = puzzle)
@@ -203,22 +210,25 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
     var showHelpers by remember(puzzle.number) { mutableStateOf(false) }
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadStop(puzzle.subClues.isEmpty()),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         border = BorderStroke(1.dp, HairlineSoft),
         shape = RoundedCornerShape(8.dp)
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "#${puzzle.number} · ${puzzle.date}",
+                    text = "#${puzzle.number}, ${puzzle.date}",
                     style = MaterialTheme.typography.labelLarge,
-                    color = Persona5Red,
-                    fontWeight = FontWeight.Bold
+                    color = Persona5Red.readable(),
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.asHeading()
                 )
                 Surface(
                     shape = RoundedCornerShape(4.dp),
@@ -228,8 +238,8 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
                         text = puzzle.answer.uppercase(),
                         style = MaterialTheme.typography.labelMedium,
                         color = TextPrimary,
-                        fontWeight = FontWeight.ExtraBold,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.spokenAs("Answer: ${puzzle.answer.lowercase()}").padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
             }
@@ -247,8 +257,8 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { showHelpers = !showHelpers }
-                        .padding(vertical = 2.dp),
+                        .heightIn(min = 48.dp)
+                        .expandable(showHelpers) { showHelpers = !showHelpers },
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -266,19 +276,20 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
                     )
                 }
 
-                AnimatedVisibility(visible = showHelpers) {
+                AnimatedVisibility(visible = showHelpers, enter = ExpandEnter, exit = ExpandExit) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 6.dp),
+                            .padding(top = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         puzzle.subClues.forEach { sub ->
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .readAsOne()
                                     .background(SurfaceRaised, RoundedCornerShape(6.dp))
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    .padding(horizontal = 12.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
@@ -292,7 +303,7 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
                                     text = sub.answer,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextPrimary,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
                         }
@@ -366,22 +377,22 @@ private fun ClassroomQuestionsList(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("Search question, answer, or date (e.g. 4/18)...", color = TextSecondary) },
+            placeholder = { Text("Search", color = TextSecondary) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = TextSecondary)
+                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
                     }
                 }
             },
             singleLine = true,
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = AccentBlue,
+                focusedBorderColor = AccentBrass,
                 unfocusedBorderColor = Divider,
                 focusedTextColor = TextPrimary,
                 unfocusedTextColor = TextPrimary
@@ -400,13 +411,13 @@ private fun ClassroomQuestionsList(
                     label = {
                         Text(
                             text = filter,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                             fontSize = 12.sp
                         )
                     },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = AccentBlue.copy(alpha = 0.2f),
-                        selectedLabelColor = AccentBlue
+                        selectedContainerColor = AccentBrass.copy(alpha = 0.2f),
+                        selectedLabelColor = AccentBrass.readable()
                     )
                 )
             }
@@ -418,7 +429,7 @@ private fun ClassroomQuestionsList(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "No matching classroom questions.",
+                    text = "No matching classroom questions",
                     color = TextSecondary,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -442,7 +453,7 @@ private fun ClassroomQuestionCard(
     question: ClassroomQuestion
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().dpadStop(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -460,8 +471,9 @@ private fun ClassroomQuestionCard(
                 Text(
                     text = question.date,
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = AccentBlue
+                    fontWeight = FontWeight.SemiBold,
+                    color = AccentBrass.readable(),
+                    modifier = Modifier.asHeading()
                 )
                 
                 Row(
@@ -479,10 +491,10 @@ private fun ClassroomQuestionCard(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "EXCLUSIVE",
+                                text = "Exclusive",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Persona5Red,
-                                fontWeight = FontWeight.Bold
+                                color = Persona5Red.readable(),
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -494,24 +506,24 @@ private fun ClassroomQuestionCard(
                                 .background(
                                     when (question.type) {
                                         QuestionType.EXAM -> AccentGreen.copy(alpha = 0.2f)
-                                        QuestionType.MIDTERM -> AccentBlue.copy(alpha = 0.2f)
+                                        QuestionType.MIDTERM -> AccentBrass.copy(alpha = 0.2f)
                                         QuestionType.FINAL -> AccentRed.copy(alpha = 0.2f)
-                                        else -> AccentBlue.copy(alpha = 0.2f)
+                                        else -> AccentBrass.copy(alpha = 0.2f)
                                     },
                                     RoundedCornerShape(6.dp)
                                 )
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = question.type.name,
+                                text = question.type.name.lowercase().replaceFirstChar { it.uppercase() },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = when (question.type) {
-                                    QuestionType.EXAM -> AccentGreen
-                                    QuestionType.MIDTERM -> AccentBlue
-                                    QuestionType.FINAL -> AccentRed
-                                    else -> AccentBlue
+                                    QuestionType.EXAM -> AccentGreen.readable()
+                                    QuestionType.MIDTERM -> AccentBrass.readable()
+                                    QuestionType.FINAL -> AccentRed.readable()
+                                    else -> AccentBrass.readable()
                                 },
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -533,15 +545,16 @@ private fun ClassroomQuestionCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(AccentBlue.copy(alpha = 0.1f), RoundedCornerShape(8.dp))
+                    .readAsOne()
+                    .background(AccentBrass.copy(alpha = 0.1f), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
                 Column {
                     Text(
                         text = "Answer:",
                         style = MaterialTheme.typography.labelMedium,
-                        color = AccentBlue,
-                        fontWeight = FontWeight.Bold
+                        color = AccentBrass.readable(),
+                        fontWeight = FontWeight.SemiBold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(

@@ -14,11 +14,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.BossGuideItem
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.JsonLoader
 
@@ -49,13 +52,19 @@ fun BossGuideScreen(
         }
     }
 
+    val spoilerGuard = rememberSpoilerGuard()
+    val hiddenBosses = remember(bosses, spoilerGuard) {
+        bosses.map { it.name }.filter { spoilerGuard.hidesBossGuide(gameId, it) }.toSet()
+    }
+    val revealed = remember { mutableStateMapOf<String, Boolean>() }
+
     Scaffold(
         containerColor = Background,
         topBar = {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Boss Prep Guides", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("Boss Prep Guides", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(SeriesData.findGame(seriesId, gameId)?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -80,10 +89,10 @@ fun BossGuideScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 12.dp),
-                placeholder = { Text("Search bosses, locations, elements...", color = TextSecondary) },
+                placeholder = { Text("Search", color = TextSecondary) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(8.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = accentColor,
                     unfocusedBorderColor = Divider,
@@ -101,7 +110,7 @@ fun BossGuideScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No boss guides found for this search.",
+                        text = "No boss guides found for this search",
                         color = TextSecondary,
                         fontSize = 16.sp
                     )
@@ -115,10 +124,14 @@ fun BossGuideScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(filteredBosses) { boss ->
-                        BossGuideCard(
-                            boss = boss,
-                            onClick = { onBossClick(boss.name) }
-                        )
+                        if (boss.name in hiddenBosses && revealed[boss.name] != true) {
+                            ConcealedBossCard(onReveal = { revealed[boss.name] = true })
+                        } else {
+                            BossGuideCard(
+                                boss = boss,
+                                onClick = { onBossClick(boss.name) }
+                            )
+                        }
                     }
                     item {
                         Spacer(modifier = Modifier.height(16.dp))
@@ -130,16 +143,38 @@ fun BossGuideScreen(
 }
 
 @Composable
+private fun ConcealedBossCard(onReveal: () -> Unit) {
+    Card(
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClickLabel = "Reveal spoiler", role = Role.Button, onClick = onReveal)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+            Text(
+                text = "Concealed Boss (Spoiler)",
+                color = Color(0xFFE57373).readable(),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = "Tap to reveal this guide", color = TextSecondary, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
 fun BossGuideCard(
     boss: BossGuideItem,
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
     ) {
         Column(
             modifier = Modifier
@@ -156,7 +191,7 @@ fun BossGuideCard(
                     text = boss.name,
                     color = TextPrimary,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -167,9 +202,9 @@ fun BossGuideCard(
                     ) {
                         Text(
                             text = "Lv ${boss.level}",
-                            color = TagAlmighty,
+                            color = TagAlmighty.readable(),
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
@@ -190,21 +225,21 @@ fun BossGuideCard(
             // Weakness & Resistances brief
             Row(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Weaknesses", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(text = "Weaknesses", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     Text(
                         text = boss.weaknesses,
-                        color = if (boss.weaknesses.contains("None", ignoreCase = true)) TextSecondary else TagIce,
+                        color = if (boss.weaknesses.contains("None", ignoreCase = true)) TextSecondary else TagIce.readable(),
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Resistances", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(text = "Resistances", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                     Text(
                         text = boss.resistances,
-                        color = if (boss.resistances.contains("None", ignoreCase = true)) TextSecondary else TagFire,
+                        color = if (boss.resistances.contains("None", ignoreCase = true)) TextSecondary else TagFire.readable(),
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }

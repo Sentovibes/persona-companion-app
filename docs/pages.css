@@ -1,0 +1,73 @@
+/* Static search pages. Built on styles.css: the app shell, cards, rows and tiles come from there. */
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.rail-logo img { display: block; border-radius: 10px; }
+.rail-item, .bottom-bar-item, .hero-action-btn, .sort-chip { text-decoration: none; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
+.page-scroll { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; }
+.page-body { max-width: var(--content-max); margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.page-body h1, .page-body h2 { margin: 0; }
+.page-body h2.section-title { margin-bottom: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.note { font-size: .875rem; line-height: 1.5; color: var(--text2); }
+.recipes + .note, .info-row + .note { margin-top: 12px; }
+.note + .recipes { margin-top: 12px; }
+.numeral { color: var(--brass); font-family: var(--font-display); font-weight: 600; margin-right: 8px; }
+.arcana-header .numeral { margin: 0; }
+.arcana-bar { background: var(--game); }
+.arcana-label { color: var(--ink); }
+.detail-level-box { background: color-mix(in srgb, var(--game) 12%, transparent); border: 1px solid color-mix(in srgb, var(--game) 40%, transparent); color: var(--ink); }
+.date-box { width: 72px; }
+.detail-hero-trait { font-size: .875rem; color: var(--text2); }
+.detail-hero-photo:hover { transform: none; }
+.detail-hero-actions { flex-wrap: wrap; }
+.page-intro { display: flex; flex-direction: column; gap: 12px; color: var(--text2); font-size: .9375rem; }
+.page-intro nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-intro .sort-chip { flex: 0 0 auto; padding: 8px 12px; }
+.cols { display: grid; gap: 16px; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.row-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.row-grid .row-card { margin: 0; padding: 12px 16px; gap: 12px; align-items: center; }
+.row-card--static { cursor: default; }
+.row-card--static:hover { background: var(--card); border-color: var(--hairline-soft); }
+.row-main, .row-name, .row-sub { display: block; }
+.section-card .row-card { background: var(--raised); }
+.thumb { width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden; background: var(--velvet-0); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.level-badge { background: color-mix(in srgb, var(--game) 14%, transparent); color: var(--ink); }
+.alt-name { color: var(--text2); font-weight: 400; }
+.weak-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.weak { font: 600 .8rem/20px var(--font-display); letter-spacing: .04em; padding: 0 8px; border-radius: 4px; color: #FF9E9E; background: rgba(229,115,115,.16); }
+.weak--none { color: var(--text2); background: var(--raised); }
+.recipes { display: grid; gap: 8px; }
+.recipes .fusion-recipe-card { margin: 0; padding: 8px; background: var(--raised); }
+.recipes--wide .fusion-recipe-card { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); }
+.recipes--wide .fusion-plus { display: none; }
+.fusion-ingredient { display: block; min-width: 0; }
+.fusion-ing-name, .fusion-ing-sub { display: block; }
+.fusion-ing-name { color: var(--text); }
+.fusion-ingredient:hover .fusion-ing-name { color: var(--ink); }
+.fusion-plus { color: var(--ink); }
+.skill-row { gap: 16px; margin-bottom: 8px; }
+.skill-row:last-child { margin-bottom: 0; }
+.skill-note { font-size: .8125rem; line-height: 1.5; color: var(--text2); margin-top: 4px; }
+.skill-level { flex: none; color: var(--ink); font-size: .8125rem; }
+.stat-bar-fill { background: var(--game); }
+.info-row { gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--hairline-soft); }
+.info-row:last-child { border-bottom: 0; }
+.info-label { flex: none; max-width: 55%; }
+.info-val { text-align: right; min-width: 0; overflow-wrap: break-word; }
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
+.qa-grid .qa-card { margin: 0; }
+.qa-date { color: var(--ink); }
+.page-foot { margin-top: 16px; padding: 16px 0; border-top: 1px solid var(--hairline); font-size: .8125rem; line-height: 1.6; color: var(--text2); }
+.page-foot p + p { margin-top: 8px; }
+.page-foot a { color: var(--text); margin-right: 12px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--hairline-strong); }
+section[id] { scroll-margin-top: 8px; }
+@media (min-width: 840px) {
+    #nav-rail { display: flex; }
+    #content-area { margin-left: var(--rail-w); }
+    .page-body { padding: 24px; }
+    .cols { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .page-scroll { scroll-behavior: auto; } }

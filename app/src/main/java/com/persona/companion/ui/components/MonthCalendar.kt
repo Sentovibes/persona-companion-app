@@ -14,8 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -153,7 +156,11 @@ private fun DayCell(
         },
         modifier = modifier
             .heightIn(min = 56.dp)
-            .semantics { contentDescription = description }
+            .semantics {
+                contentDescription = description
+                selected = isViewed
+                role = Role.Button
+            }
     ) {
         Column(
             modifier = Modifier
@@ -170,7 +177,7 @@ private fun DayCell(
                     else -> TextPrimary
                 },
                 fontSize = 13.sp,
-                fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium
+                fontWeight = if (isToday) FontWeight.SemiBold else FontWeight.Medium
             )
             Row(
                 modifier = Modifier.height(16.dp),

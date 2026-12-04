@@ -27,8 +27,43 @@ interface RequestDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(requests: List<RequestEntity>)
 
-    @Query("UPDATE requests SET isCompleted = :completed WHERE name = :name AND gameId = :gameId")
-    suspend fun updateCompletion(name: String, gameId: String, completed: Boolean)
+    @Query("UPDATE requests SET isCompleted = :completed WHERE dbId = :dbId")
+    suspend fun updateCompletionById(dbId: Int, completed: Boolean)
+
+    // P3R and Episode Aigis share request names, so a name alone is not enough
+    @Query("UPDATE requests SET isCompleted = :completed WHERE name = :name AND gameId = :gameId AND COALESCE(episodeAigis, 0) = :aigis")
+    suspend fun updateCompletion(name: String, gameId: String, aigis: Boolean, completed: Boolean): Int
+
+    /**
+     * Swaps in fresh request data and carries completion across. One transaction, so the
+     * old rows and their ticks survive if the app is killed part way.
+     */
+    @Transaction
+    suspend fun replaceForGame(
+        gameId: String,
+        fresh: List<RequestEntity>,
+        pending: Set<String>,
+        pendingAigis: Set<String>
+    ) {
+        val done = getRequestsForGameSync(gameId).filter { it.isCompleted }
+        val doneBase = done.filter { it.episodeAigis != true }.map { it.name }.toSet() + pending
+        val doneAigis = done.filter { it.episodeAigis == true }.map { it.name }.toSet() + pendingAigis
+        deleteForGame(gameId)
+        insertAll(fresh.map {
+            it.copy(isCompleted = it.name in (if (it.episodeAigis == true) doneAigis else doneBase))
+        })
+    }
+
+    @Query("UPDATE requests SET isCompleted = 0 WHERE gameId = :gameId")
+    suspend fun clearCompletion(gameId: String)
+
+    /** Makes exactly these requests the completed ones, all or nothing. */
+    @Transaction
+    suspend fun replaceCompletion(gameId: String, done: Set<String>, doneAigis: Set<String>) {
+        clearCompletion(gameId)
+        done.forEach { updateCompletion(it, gameId, false, true) }
+        doneAigis.forEach { updateCompletion(it, gameId, true, true) }
+    }
 
     @Query("DELETE FROM requests WHERE gameId = :gameId")
     suspend fun deleteForGame(gameId: String)

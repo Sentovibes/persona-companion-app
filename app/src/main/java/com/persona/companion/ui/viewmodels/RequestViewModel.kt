@@ -61,9 +61,9 @@ class RequestViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun toggleRequestCompletion(name: String, gameId: String, completed: Boolean) {
+    fun toggleRequestCompletion(request: RequestEntity, completed: Boolean) {
         viewModelScope.launch {
-            repository.toggleCompletion(name, gameId, completed)
+            repository.toggleCompletion(request.dbId, completed)
         }
     }
 

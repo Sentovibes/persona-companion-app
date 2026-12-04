@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +30,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.persona.companion.models.Enemy
 import com.persona.companion.ui.components.EnemyFilterSheet
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.components.WeaknessRow
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.EnemyListViewModel
@@ -54,7 +57,7 @@ fun EnemyListScreen(
     val context = LocalContext.current
     val userPrefs = remember { com.persona.companion.data.UserPreferences(context) }
     val isCompactView = remember { userPrefs.isCompactView() }
-    val isNoSpoilers = remember { userPrefs.isNoSpoilersMode() }
+    val spoilerGuard = rememberSpoilerGuard()
     val state by viewModel.state.collectAsState()
     var selectedTab by remember { mutableStateOf(EnemyTab.ENEMIES) }
     var searchQuery by remember { mutableStateOf("") }
@@ -91,16 +94,14 @@ fun EnemyListScreen(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("$gameTitle - Enemies", color = TextPrimary) },
+                title = { Text("$gameTitle - Enemies", color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
                     }
                 },
                 actions = {
-                    IconButton(onClick = { showFilterSheet = true }) {
-                        Icon(Icons.Default.FilterList, "Filter", tint = TextPrimary)
-                    }
+                    com.persona.companion.ui.components.FilterButton(state.filters.activeCount) { showFilterSheet = true }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
             )
@@ -157,11 +158,11 @@ fun EnemyListScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp),
-                        placeholder = { Text("Search enemies...", color = TextDisabled) },
+                        placeholder = { Text("Search", color = TextDisabled) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = null,
                                 tint = TextSecondary
                             )
                         },
@@ -170,7 +171,7 @@ fun EnemyListScreen(
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
                                         imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
+                                        contentDescription = "Clear search",
                                         tint = TextSecondary
                                     )
                                 }
@@ -264,7 +265,7 @@ fun EnemyListScreen(
                                     gameId = gameId,
                                     onClick = { onEnemyClick(enemy) },
                                     isCompact = isCompactView,
-                                    isNoSpoilers = isNoSpoilers
+                                    isSpoiler = spoilerGuard.hidesBoss(gameId, enemy.name)
                                 )
                             }
                         }
@@ -278,6 +279,8 @@ fun EnemyListScreen(
             EnemyFilterSheet(
                 filters = state.filters,
                 elements = getElementsForGame(gameId),
+                showAigis = state.enemies.any { it.episodeAigis == true },
+                countWith = viewModel::countWith,
                 onFiltersChanged = { filters ->
                     viewModel.setFilters(filters)
                 },
@@ -297,27 +300,32 @@ fun EnemyCard(
     gameId: String = "",
     onClick: () -> Unit,
     isCompact: Boolean = false,
-    isNoSpoilers: Boolean = false
+    isSpoiler: Boolean = false
 ) {
     val context = LocalContext.current
     val shouldLoadImages = rememberShouldLoadImages()
-    
+    var isRevealed by remember(enemy.name) { mutableStateOf(false) }
+    val isConcealed = isSpoiler && !isRevealed
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(if (isCompact) 8.dp else 10.dp),
+        shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, HairlineSoft)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .clickable(
+                    onClickLabel = if (isConcealed) "Reveal spoiler" else null,
+                    role = Role.Button
+                ) { if (isConcealed) { isRevealed = true } else { onClick() } }
                 .padding(if (isCompact) 12.dp else 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
         // Enemy image thumbnail (only if images are available)
-        if (shouldLoadImages) {
+        if (shouldLoadImages && !isConcealed) {
             com.persona.companion.ui.components.ProfileImage(
                 name = enemy.persona_name ?: enemy.name,
                 isEnemy = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss,
@@ -325,41 +333,34 @@ fun EnemyCard(
                 gameId = gameId
             )
             
-            Spacer(Modifier.width(if (isCompact) 10.dp else 12.dp))
+            Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
         }
         
-        val isSpoiler = remember(enemy.name) { com.persona.companion.utils.SpoilerUtils.isSpoilerBoss(enemy.name) }
-        var isRevealed by remember(enemy.name) { mutableStateOf(false) }
-        val isConcealed = isNoSpoilers && isSpoiler && !isRevealed
-
         Column(modifier = Modifier.weight(1f)) {
             if (isConcealed) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { isRevealed = true }
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "Concealed Boss (Spoiler)",
                         style = if (isCompact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE57373)
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFE57373).readable()
                     )
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Surface(
                         color = Color(0xFFE57373).copy(alpha = 0.2f),
                         shape = RoundedCornerShape(4.dp)
                     ) {
                         Text(
                             text = "Reveal",
-                            color = Color(0xFFEF5350),
+                            color = Color(0xFFEF5350).readable(),
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                         )
                     }
                 }
                 Text(
-                    text = "Late-game story boss hidden • Tap to view",
+                    text = "Late-game story boss hidden, tap to view",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextDisabled
                 )
@@ -367,27 +368,28 @@ fun EnemyCard(
                 Text(
                     text = enemy.name,
                     style = if (isCompact) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextPrimary
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "${enemy.arcana} • Lv. ${enemy.level}",
+                        text = "${enemy.arcana}, Lv. ${enemy.level}",
                         style = if (isCompact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
-                        color = TextSecondary
+                        color = TextSecondary,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     if (enemy.episodeAigis == true) {
-                        Spacer(Modifier.width(6.dp))
+                        Spacer(Modifier.width(8.dp))
                         Surface(
-                            color = Color(0xFF0284C7).copy(alpha = 0.2f),
+                            color = Persona3Blue.copy(alpha = 0.2f),
                             shape = RoundedCornerShape(4.dp)
                         ) {
                             Text(
                                 text = "Episode Aigis",
-                                color = Color(0xFF38BDF8),
+                                color = Persona3Blue.readable(),
                                 fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                             )
                         }
                     }

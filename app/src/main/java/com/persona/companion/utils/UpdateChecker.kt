@@ -2,6 +2,11 @@ package com.persona.companion.utils
 
 import androidx.compose.ui.unit.sp
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import com.persona.companion.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,8 +22,39 @@ data class UpdateInfo(
 
 object UpdateChecker {
     private const val GITHUB_API_URL = "https://api.github.com/repos/Sentovibes/persona-companion-app/releases/latest"
+    private const val PLAY_STORE = "com.android.vending"
     private val CURRENT_VERSION = BuildConfig.VERSION_NAME
-    
+
+    /** Google Play must be the only source of updates for the copies it installs. */
+    fun isPlayInstall(context: Context): Boolean = try {
+        val pm = context.packageManager
+        val installer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            pm.getInstallSourceInfo(context.packageName).installingPackageName
+        } else {
+            @Suppress("DEPRECATION")
+            pm.getInstallerPackageName(context.packageName)
+        }
+        installer == PLAY_STORE
+    } catch (_: Exception) {
+        false
+    }
+
+    fun openPlayListing(context: Context) {
+        val id = context.packageName
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id")).setPackage(PLAY_STORE))
+        } catch (_: ActivityNotFoundException) {
+            openLink(context, "https://play.google.com/store/apps/details?id=$id")
+        }
+    }
+
+    fun openLink(context: Context, url: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+        }
+    }
+
     suspend fun checkForUpdates(): Result<UpdateInfo> = withContext(Dispatchers.IO) {
         try {
             val connection = URL(GITHUB_API_URL).openConnection() as java.net.HttpURLConnection
@@ -48,7 +84,8 @@ object UpdateChecker {
                 }
             }
             
-            val isUpdateAvailable = compareVersions(latestVersion, CURRENT_VERSION) > 0
+            // A release without an APK has nothing to download
+            val isUpdateAvailable = downloadUrl.isNotEmpty() && compareVersions(latestVersion, CURRENT_VERSION) > 0
             
             Result.success(
                 UpdateInfo(

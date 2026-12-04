@@ -34,6 +34,7 @@ import com.persona.companion.ui.theme.SurfaceRaised
 import com.persona.companion.ui.theme.TextDisabled
 import com.persona.companion.ui.theme.TextPrimary
 import com.persona.companion.ui.theme.TextSecondary
+import com.persona.companion.ui.theme.readable
 import com.persona.companion.utils.ResistanceUtils
 
 fun elementIconRes(element: String): Int? = when (element.trim().lowercase()) {
@@ -108,10 +109,20 @@ private fun affinityBadgeCode(category: String): String = when (category.trim().
     "null", "block" -> "Nu"
     "repel", "reflect" -> "Rp"
     "absorb", "drain" -> "Dr"
-    else -> "—"
+    else -> "-"
 }
 
-private fun elementAliases(element: String): Set<String> = when (element.trim().lowercase()) {
+private fun spokenAffinity(category: String?): String = when (category?.trim()?.lowercase()) {
+    null -> "normal"
+    "weak" -> "weak"
+    "resist", "resists" -> "resists"
+    "null", "block" -> "nullifies"
+    "repel", "reflect" -> "repels"
+    "absorb", "drain" -> "drains"
+    else -> category.orEmpty()
+    }
+
+    private fun elementAliases(element: String): Set<String> = when (element.trim().lowercase()) {
     "light", "bless" -> setOf("light", "bless")
     "dark", "curse" -> setOf("dark", "curse")
     "nuclear", "nuke" -> setOf("nuclear", "nuke")
@@ -123,7 +134,7 @@ private fun elementAliases(element: String): Set<String> = when (element.trim().
 
 /**
  * In-game Persona status affinity strip showing every element for the active game edition
- * with its real element icon and canonical affinity tag (Wk / Rs / Nu / Rp / Dr / —).
+ * with its real element icon and canonical affinity tag (Wk / Rs / Nu / Rp / Dr / -).
  */
 @Composable
 fun AffinityElementMatrix(
@@ -137,12 +148,12 @@ fun AffinityElementMatrix(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         rows.forEach { rowElements ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 rowElements.forEach { element ->
                     val aliases = elementAliases(element)
@@ -150,7 +161,7 @@ fun AffinityElementMatrix(
                         .firstOrNull { cat ->
                             grouped[cat]?.any { it.trim().lowercase() in aliases } == true
                         }
-                    val badge = matchedCategory?.let { affinityBadgeCode(it) } ?: "—"
+                    val badge = matchedCategory?.let { affinityBadgeCode(it) } ?: "-"
                     val badgeColor = matchedCategory?.let { affinityCategoryColor(it) } ?: TextDisabled
                     val elemTint = elementIconTint(element)
                     val iconRes = elementIconRes(element)
@@ -158,6 +169,7 @@ fun AffinityElementMatrix(
                     Column(
                         modifier = Modifier
                             .weight(1f)
+                            .spokenAs("$element, ${spokenAffinity(matchedCategory)}")
                             .clip(RoundedCornerShape(6.dp))
                             .background(Background.copy(alpha = 0.7f)),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -166,14 +178,14 @@ fun AffinityElementMatrix(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(SurfaceRaised)
-                                .padding(vertical = 6.dp),
+                                .padding(vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             if (iconRes != null) {
                                 Icon(
                                     painter = painterResource(id = iconRes),
-                                    contentDescription = element,
+                                    contentDescription = null,
                                     tint = elemTint,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -181,9 +193,8 @@ fun AffinityElementMatrix(
                             Text(
                                 text = elementShortCode(element),
                                 fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = TextSecondary,
-                                letterSpacing = 0.4.sp
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextSecondary
                             )
                         }
                         Box(
@@ -193,14 +204,14 @@ fun AffinityElementMatrix(
                                     if (matchedCategory != null) badgeColor.copy(alpha = 0.16f)
                                     else Color.Transparent
                                 )
-                                .padding(vertical = 5.dp),
+                                .padding(vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = badge,
                                 fontSize = 12.sp,
-                                fontWeight = if (matchedCategory != null) FontWeight.ExtraBold else FontWeight.Normal,
-                                color = badgeColor
+                                fontWeight = if (matchedCategory != null) FontWeight.SemiBold else FontWeight.Normal,
+                                color = badgeColor.readable()
                             )
                         }
                     }
@@ -220,7 +231,7 @@ fun AffinityChip(
     val iconRes = elementIconRes(element)
     val iconTint = elementIconTint(element)
     Surface(
-        modifier = modifier,
+        modifier = modifier.readAsOne(),
         shape = RoundedCornerShape(6.dp),
         color = chipColor.copy(alpha = 0.14f),
         border = BorderStroke(1.dp, chipColor.copy(alpha = 0.35f))
@@ -228,7 +239,7 @@ fun AffinityChip(
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (iconRes != null) {
                 Icon(
@@ -248,8 +259,8 @@ fun AffinityChip(
                 Text(
                     text = qualifier,
                     fontSize = 10.sp,
-                    color = chipColor,
-                    fontWeight = FontWeight.Bold
+                    color = chipColor.readable(),
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -266,16 +277,15 @@ fun AffinityRow(
     if (elements.isEmpty()) return
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = label.uppercase(),
+            text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = chipColor,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.6.sp
+            color = chipColor.readable(),
+            fontWeight = FontWeight.SemiBold
         )
         FlowRow(
-            modifier = Modifier.padding(top = 5.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             elements.forEach { element ->
                 AffinityChip(element = element, chipColor = chipColor)
@@ -310,7 +320,7 @@ fun AffinityGroupedSection(
         return
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         entries.forEach { (category, elements) ->
             AffinityRow(
                 label = category,
@@ -359,7 +369,7 @@ fun AffinityTextChips(
                     text = prefixLabel,
                     style = MaterialTheme.typography.labelSmall,
                     color = TextSecondary,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
 
@@ -404,8 +414,8 @@ fun AffinityTextChips(
 
                 if (parsedChips.isNotEmpty()) {
                     FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         parsedChips.forEach { (elem, qual, color) ->
                             AffinityChip(

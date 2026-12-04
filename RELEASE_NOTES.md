@@ -1,3 +1,41 @@
+# Release Notes: v9.0.0 (Playthroughs, Skill Planner & Corrected Data)
+
+Version: **9.0.0**
+Phone Version Code: **91**
+Release Type: **Feature & Accuracy Release**
+
+---
+
+## Highlights & New Features
+
+### 1. New Tools
+- **Playthroughs**: Several per game, with New Game+ and undo, included in backups.
+- **Skill Planner**: Routes for up to four skills, ranked by owned Personas and level.
+- **Today Planner**: In-game date, answers, available links, calendar, time warnings, home screen widget and daily reminder.
+- **Spoilers by Date**: Names stay concealed until your in-game date reaches them.
+- **Fusion Tree, Ultimates Filter, Rank Stepper and Crosswords**: Plan fusions from owned Personas, track link ranks and look up P5 crosswords.
+- **Episode Aigis (P3R)**: Its own Persona list and fusion results.
+- **Shops and Trades**: Police Station, Be Blue V and antique shops (P3), Daidara, Shiroku Pub and the riverbed trade (P4), and Untouchable (P5), with the materials each trade needs and what each material unlocks.
+- **Filters**: Personas by affinity, skill type, level and DLC; enemies by type, level and affinity; items by category, who can equip them and how to get them.
+- **Skills and Items screens**: Grouped lists with details, skill card sources and links to the skill planner.
+- **Persona 4 Revival**: Announced facts in the app and on the website.
+
+### 2. Corrected Data
+- **Fusion**: Three-persona, same-arcana and treasure demon results fixed.
+- **Enemies and Bosses**: Missing shadows added and wrong stats, resists, skills and EXP corrected.
+- **Items, Skills, Classroom and Links**: Item lists rebuilt for all seven games, and wrong skills, answers and link rewards corrected.
+
+### 3. Fixes
+- **Requests**: Targets open the right enemy, and Persona 3 Reload and Episode Aigis ticks are separate.
+- **Backups**: Restoring never lowers link ranks or undoes maxed links.
+- **Updates**: Google Play installs get updates from Google Play only.
+- **Privacy**: Analytics removed from the Android app.
+
+### 4. Accessibility
+- Better TalkBack, large text, contrast and TV remote support.
+
+---
+
 # Release Notes: v8.2.0 (In-Game Affinity Matrix, Compendium Checklist & QoL)
 
 Version: **8.2.0**  

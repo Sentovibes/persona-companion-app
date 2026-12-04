@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -17,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,8 +34,13 @@ import com.persona.companion.BuildConfig
 import com.persona.companion.ui.components.WhatsNewDialog
 import androidx.compose.material.icons.filled.NewReleases
 import com.persona.companion.data.UserPreferences
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.isLargeText
+import com.persona.companion.ui.components.readAsOne
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.components.ImagesSettingsSection
+import com.persona.companion.ui.components.TodayWidgetSettings
 import com.persona.companion.ui.viewmodels.SettingsViewModel
 import com.persona.companion.utils.UpdateChecker
 import kotlinx.coroutines.launch
@@ -49,6 +57,7 @@ fun SettingsScreen(
     var p3pProtagonist by remember { mutableStateOf(userPrefs.getP3PProtagonist()) }
     val scope = rememberCoroutineScope()
     
+    val isPlayInstall = remember { UpdateChecker.isPlayInstall(context) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
     var updateMessage by remember { mutableStateOf<String?>(null) }
     var showUpdateDialog by remember { mutableStateOf(false) }
@@ -76,8 +85,9 @@ fun SettingsScreen(
         uri?.let {
             scope.launch {
                 val result = UserDataBackupManager.importFromFile(context, it)
-                result.onSuccess { count ->
-                    android.widget.Toast.makeText(context, "Restored $count records successfully", android.widget.Toast.LENGTH_SHORT).show()
+                result.onSuccess { summary ->
+                    val length = if (summary.skippedPlaythroughs.isEmpty()) android.widget.Toast.LENGTH_SHORT else android.widget.Toast.LENGTH_LONG
+                    android.widget.Toast.makeText(context, summary.message, length).show()
                 }.onFailure { err ->
                     android.widget.Toast.makeText(context, "Restore failed: ${err.message}", android.widget.Toast.LENGTH_LONG).show()
                 }
@@ -89,7 +99,7 @@ fun SettingsScreen(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("Settings", color = TextPrimary) },
+                title = { Text("Settings", color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
@@ -111,7 +121,7 @@ fun SettingsScreen(
                     text = "Persona 3 Portable",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.asHeading().padding(vertical = 8.dp)
                 )
             }
 
@@ -130,7 +140,7 @@ fun SettingsScreen(
                     text = "Content Filters",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.asHeading().padding(vertical = 8.dp)
                 )
             }
 
@@ -154,15 +164,26 @@ fun SettingsScreen(
 
             item {
                 var noSpoilers by remember { mutableStateOf(userPrefs.isNoSpoilersMode()) }
-                SettingToggle(
-                    title = "No Spoilers Mode",
-                    description = "Conceals late-game bosses, story-twist confidants, and hides dialogue answers until tapped",
-                    checked = noSpoilers,
-                    onCheckedChange = {
-                        noSpoilers = it
-                        userPrefs.setNoSpoilersMode(it)
+                val hasDate = remember { userPrefs.getCurrentDays().isNotEmpty() }
+                Column {
+                    SettingToggle(
+                        title = "No Spoilers Mode",
+                        description = "Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped.",
+                        checked = noSpoilers,
+                        onCheckedChange = {
+                            noSpoilers = it
+                            userPrefs.setNoSpoilersMode(it)
+                        }
+                    )
+                    if (noSpoilers && !hasDate) {
+                        Text(
+                            text = "Set your in-game date on Today to reveal things as you reach them",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextSecondary,
+                            modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)
+                        )
                     }
-                )
+                }
             }
 
             item {
@@ -170,7 +191,7 @@ fun SettingsScreen(
                     text = "Default Games",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
-                    modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                    modifier = Modifier.asHeading().padding(top = 16.dp, bottom = 8.dp)
                 )
             }
 
@@ -190,15 +211,7 @@ fun SettingsScreen(
                 )
             }
 
-            item {
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = "Artwork",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = TextPrimary,
-                    modifier = Modifier.padding(vertical = 8.dp)
-                )
-            }
+            item { TodayWidgetSettings() }
 
             item {
                 ImagesSettingsSection(vm = vm)
@@ -210,12 +223,17 @@ fun SettingsScreen(
                     text = "App Info",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.asHeading().padding(vertical = 8.dp)
                 )
             }
 
             item {
-                SettingItem(
+                if (isPlayInstall) SettingItem(
+                    icon = Icons.Default.Refresh,
+                    title = "Check for Updates",
+                    description = "Updates come from Google Play",
+                    onClick = { UpdateChecker.openPlayListing(context) }
+                ) else SettingItem(
                     icon = Icons.Default.Refresh,
                     title = "Check for Updates",
                     description = if (isCheckingUpdate) "Checking..." else updateMessage ?: "Tap to check for new versions",
@@ -245,7 +263,7 @@ fun SettingsScreen(
                     text = "Backup & Data",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    modifier = Modifier.asHeading().padding(vertical = 8.dp)
                 )
             }
 
@@ -280,9 +298,9 @@ fun SettingsScreen(
                 SettingItem(
                     icon = Icons.Default.Info,
                     title = "About",
-                    description = "Version ${BuildConfig.VERSION_NAME} • Made for Persona fans",
-                    onClick = {}
-                )
+                    description = "Version ${BuildConfig.VERSION_NAME}, made for Persona fans",
+                    onClick = null
+                    )
             }
 
             item {
@@ -291,7 +309,7 @@ fun SettingsScreen(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceCard)
-                        .clickable {
+                        .clickable(role = Role.Button) {
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/sentovibes"))
                             context.startActivity(intent)
                         }
@@ -334,13 +352,13 @@ fun SettingsScreen(
     if (showUpdateDialog && updateInfo != null) {
         AlertDialog(
             onDismissRequest = { showUpdateDialog = false },
-            title = { Text("Update Available") },
+            title = { Text("Update Available", modifier = Modifier.asHeading()) },
             text = {
                 Column {
-                    Text("Version ${updateInfo!!.latestVersion} is now available!")
+                    Text("Version ${updateInfo!!.latestVersion} is now available")
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "You'll be redirected to download the new version.",
+                        text = "You'll be redirected to download the new version",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -348,8 +366,7 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(updateInfo!!.downloadUrl))
-                        context.startActivity(intent)
+                        UpdateChecker.openLink(context, updateInfo!!.downloadUrl)
                         showUpdateDialog = false
                     }
                 ) {
@@ -385,6 +402,7 @@ private fun SettingToggle(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -404,7 +422,7 @@ private fun SettingToggle(
         Spacer(Modifier.width(16.dp))
         Switch(
             checked = checked,
-            onCheckedChange = onCheckedChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = TextPrimary,
                 checkedTrackColor = TextSecondary
@@ -418,14 +436,14 @@ private fun SettingItem(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     description: String,
-    onClick: () -> Unit
+    onClick: (() -> Unit)?
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
-            .clickable(onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier.readAsOne())
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -478,7 +496,7 @@ private fun P3PProtagonistSelector(
         Spacer(Modifier.height(12.dp))
         
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Male MC button
@@ -492,7 +510,10 @@ private fun P3PProtagonistSelector(
                         else
                             Background
                     )
-                    .clickable { onProtagonistChange(UserPreferences.P3PProtagonist.MALE) }
+                    .choice(selectedProtagonist == UserPreferences.P3PProtagonist.MALE) {
+                        onProtagonistChange(UserPreferences.P3PProtagonist.MALE)
+                    }
+                    .heightIn(min = 48.dp)
                     .padding(12.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -517,7 +538,10 @@ private fun P3PProtagonistSelector(
                         else
                             Background
                     )
-                    .clickable { onProtagonistChange(UserPreferences.P3PProtagonist.FEMC) }
+                    .choice(selectedProtagonist == UserPreferences.P3PProtagonist.FEMC) {
+                        onProtagonistChange(UserPreferences.P3PProtagonist.FEMC)
+                    }
+                    .heightIn(min = 48.dp)
                     .padding(12.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -548,7 +572,7 @@ private fun DefaultGameSelector(
             .clip(RoundedCornerShape(12.dp))
             .background(SurfaceCard)
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
             text = "Preferred Game by Series",
@@ -556,7 +580,7 @@ private fun DefaultGameSelector(
             color = TextPrimary
         )
         Text(
-            text = "Tapping a series card on the Home screen will open this game directly.",
+            text = "Tapping a series card on the Home screen opens this game directly",
             style = MaterialTheme.typography.bodySmall,
             color = TextSecondary
         )
@@ -608,32 +632,40 @@ private fun GameChoiceRow(
             text = label,
             style = MaterialTheme.typography.bodySmall,
             color = TextSecondary,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 6.dp)
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(bottom = 8.dp)
         )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            options.forEach { (id, title) ->
-                val isSelected = selected.equals(id, ignoreCase = true)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            if (isSelected) TextPrimary.copy(alpha = 0.2f) else Background
-                        )
-                        .clickable { onSelect(id) }
-                        .padding(vertical = 10.dp),
-                    contentAlignment = Alignment.Center
+            options.chunked(if (isLargeText()) 2 else options.size).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isSelected) TextPrimary else TextSecondary
-                    )
+                    row.forEach { (id, title) ->
+                        val isSelected = selected.equals(id, ignoreCase = true)
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(
+                                    if (isSelected) TextPrimary.copy(alpha = 0.2f) else Background
+                                )
+                                .choice(isSelected) { onSelect(id) }
+                                .heightIn(min = 48.dp)
+                                .padding(vertical = 12.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                color = if (isSelected) TextPrimary else TextSecondary
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -172,6 +172,24 @@ class UserPreferences(context: Context) {
         prefs.edit().putString("default_game_$seriesId", gameId).apply()
     }
 
+    // Skill planner - "My level" per game, 0 for no limit
+    private fun getSkillPlannerLevels(): Map<String, Int> {
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, Integer::class.java).type
+        return try {
+            gson.fromJson<Map<String, Int>>(prefs.getString("skill_planner_level", "{}"), type) ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun getSkillPlannerLevel(gameId: String): Int = getSkillPlannerLevels()[gameId]?.takeIf { it in 1..99 } ?: 0
+
+    fun setSkillPlannerLevel(gameId: String, level: Int) {
+        val levels = getSkillPlannerLevels().toMutableMap()
+        if (level in 1..99) levels[gameId] = level else levels.remove(gameId)
+        prefs.edit().putString("skill_planner_level", gson.toJson(levels)).apply()
+    }
+
     // What's New version tracking
     fun getLastSeenVersionCode(): Int = prefs.getInt("last_seen_version_code", 0)
     fun setLastSeenVersionCode(versionCode: Int) = prefs.edit().putInt("last_seen_version_code", versionCode).apply()
@@ -388,6 +406,28 @@ class UserPreferences(context: Context) {
         prefs.registerOnSharedPreferenceChangeListener(listener)
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
+
+    // Playthrough slots - everything that belongs to a save file, for all games
+    fun readProgress() = LiveProgress(
+        ownedPersonas = getOwnedPersonas(),
+        completedQuests = prefs.getStringSet("completed_quests", emptySet())?.toSet() ?: emptySet(),
+        pinnedSocialLinks = getPinnedSocialLinks(),
+        maxedSocialLinks = getMaxedSocialLinks(),
+        socialLinkRanks = getSocialLinkRanks(),
+        completedDayTasks = getCompletedDayTasks(),
+        currentDays = getCurrentDays()
+    )
+
+    /** One write to disk, so it happens completely or not at all. Returns false if it failed. */
+    fun writeProgress(progress: LiveProgress): Boolean = prefs.edit()
+        .putStringSet("owned_personas", progress.ownedPersonas)
+        .putStringSet("completed_quests", progress.completedQuests)
+        .putStringSet("pinned_social_links", progress.pinnedSocialLinks)
+        .putStringSet("maxed_social_links", progress.maxedSocialLinks)
+        .putString("social_link_ranks", gson.toJson(progress.socialLinkRanks))
+        .putStringSet("completed_day_tasks", progress.completedDayTasks)
+        .putString("current_days", gson.toJson(progress.currentDays))
+        .commit()
 
     data class RecentItem(
         val seriesId: String,

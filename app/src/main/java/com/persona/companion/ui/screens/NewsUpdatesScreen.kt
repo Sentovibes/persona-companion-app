@@ -2,7 +2,6 @@ package com.persona.companion.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -25,6 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.NewsUpdate
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.expandable
+import com.persona.companion.ui.components.ExpandEnter
+import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.JsonLoader
 
@@ -52,7 +55,7 @@ fun NewsUpdatesScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("News & Game Updates", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("News & Game Updates", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -81,7 +84,7 @@ fun NewsUpdatesScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "No recent updates logged for this game.",
+                        text = "No recent updates logged for this game",
                         color = TextSecondary,
                         fontSize = 16.sp
                     )
@@ -97,7 +100,7 @@ fun NewsUpdatesScreen(
             ) {
                 item {
                     Text(
-                        text = "Stay up to date with official patch notes, DLC releases, and major updates.",
+                        text = "Stay up to date with official patch notes, DLC releases, and major updates",
                         color = TextSecondary,
                         fontSize = 14.sp,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -117,11 +120,11 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
     var expanded by remember { mutableStateOf(false) }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { expanded = !expanded }
+            .expandable(expanded) { expanded = !expanded }
     ) {
         Column(
             modifier = Modifier
@@ -145,12 +148,12 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
                     Text(
                         text = item.category,
                         color = when (item.category.uppercase()) {
-                            "EXPANSION" -> accentColor
-                            "DLC" -> TagAlmighty
-                            else -> TagIce
+                            "EXPANSION" -> accentColor.readable()
+                            "DLC" -> TagAlmighty.readable()
+                            else -> TagIce.readable()
                         },
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
@@ -162,7 +165,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Title & Version
             Row(
@@ -174,7 +177,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
                     text = item.title,
                     color = TextPrimary,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
 
@@ -189,7 +192,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
                         color = TextPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                     )
                 }
             }
@@ -204,7 +207,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
             )
 
             // Collapsible Details
-            AnimatedVisibility(visible = expanded) {
+            AnimatedVisibility(visible = expanded, enter = ExpandEnter, exit = ExpandExit) {
                 Column(modifier = Modifier.padding(top = 16.dp)) {
                     Divider(color = Divider, thickness = 1.dp)
                     Spacer(modifier = Modifier.height(12.dp))
@@ -212,9 +215,9 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
                         text = "Changes & Log:",
                         color = TextPrimary,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = item.details,
                         color = TextSecondary,
@@ -234,7 +237,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
             ) {
                 Icon(
                     imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Show Less" else "Show More",
+                    contentDescription = null,
                     tint = TextSecondary,
                     modifier = Modifier.size(20.dp)
                 )

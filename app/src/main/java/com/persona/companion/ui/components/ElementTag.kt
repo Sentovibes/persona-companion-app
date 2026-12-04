@@ -34,10 +34,11 @@ fun ElementTag(
         else -> Color.Gray
     }
 
-    val textColor = if (color == TagBless || color == TagElec) Color.Black else Color.White
+    val textColor = color.copy(alpha = 0.9f).onColor()
 
     Box(
         modifier = modifier
+            .spokenAs(element)
             .clip(RoundedCornerShape(4.dp))
             .background(color.copy(alpha = 0.9f))
             .padding(horizontal = 4.dp, vertical = 2.dp),
@@ -47,7 +48,7 @@ fun ElementTag(
             text = element.take(2).uppercase(),
             color = textColor,
             fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1
         )
     }
@@ -58,8 +59,9 @@ fun WeaknessRow(
     weaknesses: List<String>,
     modifier: Modifier = Modifier
 ) {
+    if (weaknesses.isEmpty()) return
     Row(
-        modifier = modifier,
+        modifier = modifier.spokenAs("Weak to ${weaknesses.joinToString(", ")}"),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

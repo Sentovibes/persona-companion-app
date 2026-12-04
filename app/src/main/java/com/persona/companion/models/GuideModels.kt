@@ -71,3 +71,23 @@ data class CrosswordPuzzle(
     val answer: String = "",
     val subClues: List<CrosswordSubClue> = emptyList()
 )
+
+/** Dates ("M/D") from which No Spoilers Mode shows a boss or link. */
+data class SpoilerDates(
+    val bosses: Map<String, String> = emptyMap(),
+    val links: Map<String, String> = emptyMap()
+)
+
+/** When Social Links end in a game, and the ranks some of them must reach earlier. */
+data class LinkRules(
+    val lastDay: String,
+    val targets: List<LinkTarget>
+)
+
+data class LinkTarget(
+    val arcana: String,
+    val rank: Int,
+    val by: String,
+    val why: String,
+    val protagonist: String? = null
+)

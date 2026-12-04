@@ -38,41 +38,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=659">
+    <link rel="stylesheet" href="styles.css?v=681">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.webp" type="image/webp">
     <link rel="apple-touch-icon" href="icon.webp">
     <meta name="theme-color" content="#0D0D12">
     <script>
         (function() {
-            var CURRENT_VER = '658';
+            var CURRENT_VER = '681';
             var prev = localStorage.getItem('pc_web_build_ver');
             if (prev !== CURRENT_VER) {
                 localStorage.setItem('pc_web_build_ver', CURRENT_VER);
-                if ('caches' in window) {
-                    caches.keys().then(function(keys) {
-                        keys.forEach(function(k) {
-                            if (k.indexOf('persona-companion-') === 0 && k !== 'persona-companion-v' + CURRENT_VER) {
-                                caches.delete(k);
-                            }
-                        });
-                    });
-                }
             }
         })();
     </script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="6b5ab9f1-6ef3-4ffb-871b-ba8aa104c51a"></script>
 </head>
 <body>
+<noscript><p>Persona lists: <a href="p5r/">P5 Royal</a> <a href="p5/">P5</a> <a href="p4g/">P4 Golden</a> <a href="p4/">P4</a> <a href="p3r/">P3 Reload</a> <a href="p3p/">P3 Portable</a> <a href="p3fes/">P3 FES</a> <a href="persona-4-revival.html">P4 Revival</a></p></noscript>
 <div id="app-shell">
+    <button type="button" class="skip-link" onclick="A11y.skip()">Skip to content</button>
 
     <!-- NAVIGATION RAIL (tablet/desktop) -->
-    <nav id="nav-rail">
-        <div class="rail-logo"><img src="icon.webp" alt="logo" style="width:40px;height:40px;border-radius:10px;"></div>
+    <nav id="nav-rail" aria-label="Sections">
+        <div class="rail-logo"><img src="icon.webp" alt="" style="width:40px;height:40px;border-radius:10px;"></div>
         <button class="rail-item" id="rail-home"     onclick="navigate('home')"     title="Home">
             <svg class="rail-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home
         </button>
-        <button class="rail-item" id="rail-search"   onclick="openGlobalSearch()"   title="Global Search (Ctrl+K)">
+        <button class="rail-item" id="rail-search"   onclick="openGlobalSearch()"   title="Global Search (Ctrl+K)" aria-label="Search">
             <svg class="rail-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Search
         </button>
         <button class="rail-item" id="rail-personas" onclick="railNav('personas')"  title="Personas" style="display:none">
@@ -112,22 +105,22 @@
     </nav>
 
     <!-- CONTENT AREA -->
-    <div id="content-area">
+    <main id="content-area" tabindex="-1">
 
         <!-- HOME -->
         <div id="screen-home" class="screen active">
             <div class="top-bar">
-                <img src="icon.webp" class="app-logo" alt="logo">
-                <div class="top-bar-title-home">PERSONA <span>COMPANION</span></div>
+                <img src="icon.webp" class="app-logo" alt="">
+                <div class="top-bar-title-home" role="heading" aria-level="1" tabindex="-1">PERSONA <span>COMPANION</span></div>
                 <div class="top-bar-actions">
                     <button class="icon-btn" onclick="openGlobalSearch()" title="Global Search (Ctrl+K)" aria-label="Global Search">
                         <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                     </button>
-                    <button class="velvethex-status-badge disconnected" id="topVhBadge" onclick="openVhModal()" title="VelvetHex Live PC Sync">
+                    <button class="velvethex-status-badge disconnected" id="topVhBadge" hidden onclick="openVhModal()" title="VelvetHex Live PC Sync">
                         <span class="velvethex-dot"></span>
                         <span id="topVhLabel">PC Sync</span>
                     </button>
-                    <button class="icon-btn" onclick="navigate('settings')" title="Settings">
+                    <button class="icon-btn" onclick="navigate('settings')" title="Settings" aria-label="Settings">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
                     </button>
                 </div>
@@ -161,7 +154,7 @@
                 <button class="icon-btn back-btn" onclick="navigate('home')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="gameScreenTitle"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="gameScreenTitle"></span>
             </div>
             <div class="game-list" id="gameList"></div>
         </div>
@@ -172,7 +165,7 @@
                 <button class="icon-btn back-btn" onclick="navigate('game', S.series)">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="categoryTitle"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="categoryTitle"></span>
             </div>
             <div class="category-list" id="categoryList"></div>
         </div>
@@ -183,17 +176,18 @@
                 <button class="icon-btn back-btn" id="listBackBtn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="listScreenTitle"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="listScreenTitle"></span>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="searchInput" class="search-input" type="text" placeholder="Search..." oninput="onSearch(this.value)">
-                        <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
-                    <div class="sort-bar" id="sortBar"></div>
-                    <div class="tab-bar" id="tabBar" style="display:none"></div>
+                    <div class="episode-switch" id="listEpisodes" style="display:none" role="group" aria-label="Compendium"></div>
+                    <div class="sort-bar" id="sortBar" role="group" aria-label="Sort and filter"></div>
+                    <div class="tab-bar" id="tabBar" role="group" aria-label="Enemy type" style="display:none"></div>
                     <div id="listContent" class="list-content"></div>
                 </div>
                 <div class="pane-detail" id="listDetailPane">
@@ -205,12 +199,12 @@
                     </div>
                     <div id="listDetailContent" style="display:none;flex:1;flex-direction:column;overflow:hidden">
                         <div class="top-bar" style="position:sticky;top:0;z-index:10">
-                            <span class="top-bar-title" id="listDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="listDetailTitle"></span>
                             <div class="top-bar-actions">
-                                <button class="icon-btn" id="favBtn" onclick="toggleFavorite()" title="Favorite">
+                                <button class="icon-btn" id="favBtn" onclick="toggleFavorite()" title="Favorite" aria-label="Favorite" aria-pressed="false">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                                 </button>
-                                <button class="icon-btn" onclick="shareDetail()" title="Share">
+                                <button class="icon-btn" onclick="shareDetail()" title="Share" aria-label="Share">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
                                 </button>
                             </div>
@@ -227,12 +221,12 @@
                 <button class="icon-btn back-btn" onclick="navigate('list')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="detailTitle"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="detailTitle"></span>
                 <div class="top-bar-actions">
-                    <button class="icon-btn" id="favBtnPhone" onclick="toggleFavorite()" title="Favorite">
+                    <button class="icon-btn" id="favBtnPhone" onclick="toggleFavorite()" title="Favorite" aria-label="Favorite" aria-pressed="false">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </button>
-                    <button class="icon-btn" onclick="shareDetail()" title="Share">
+                    <button class="icon-btn" onclick="shareDetail()" title="Share" aria-label="Share">
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
                     </button>
                 </div>
@@ -246,14 +240,14 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Items</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Items</span>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="itemSearch" class="search-input" type="text" placeholder="Search items..." oninput="onItemSearch(this.value)">
-                        <button class="search-clear" id="itemSearchClear" onclick="clearItemSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="itemSearchClear" onclick="clearItemSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
                     <div id="itemContent" class="list-content"></div>
                 </div>
@@ -269,7 +263,7 @@
                             <button class="icon-btn back-btn mobile-pane-back" onclick="closeMobilePane('itemDetailPane')" aria-label="Back to items">
                                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                             </button>
-                            <span class="top-bar-title" id="itemDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="itemDetailTitle"></span>
                         </div>
                         <div id="itemDetailContent" class="detail-content"></div>
                     </div>
@@ -283,14 +277,14 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Skills</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Skills</span>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="skillSearch" class="search-input" type="text" placeholder="Search skills..." oninput="onSkillSearch(this.value)">
-                        <button class="search-clear" id="skillSearchClear" onclick="clearSkillSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="skillSearchClear" onclick="clearSkillSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
                     <div id="skillContent" class="list-content"></div>
                 </div>
@@ -306,7 +300,7 @@
                             <button class="icon-btn back-btn mobile-pane-back" onclick="closeMobilePane('skillDetailPane')" aria-label="Back to skills">
                                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                             </button>
-                            <span class="top-bar-title" id="skillDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="skillDetailTitle"></span>
                         </div>
                         <div id="skillDetailContent" class="detail-content"></div>
                     </div>
@@ -320,14 +314,14 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Quests & Requests</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Quests & Requests</span>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="requestSearch" class="search-input" type="text" placeholder="Search requests..." oninput="onRequestSearch(this.value)">
-                        <button class="search-clear" id="requestSearchClear" onclick="clearRequestSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="requestSearchClear" onclick="clearRequestSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
                     <div id="requestContent" class="list-content"></div>
                 </div>
@@ -343,9 +337,9 @@
                             <button class="icon-btn back-btn mobile-pane-back" onclick="closeMobilePane('requestDetailPane')" aria-label="Back to requests">
                                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                             </button>
-                            <span class="top-bar-title" id="requestDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="requestDetailTitle"></span>
                             <div class="top-bar-actions">
-                                <button class="icon-btn" id="requestCompleteBtn" onclick="toggleRequestComplete()" title="Toggle Complete">
+                                <button class="icon-btn" id="requestCompleteBtn" onclick="toggleRequestComplete()" title="Toggle Complete" aria-label="Completed" aria-pressed="false">
                                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
                                 </button>
                             </div>
@@ -362,9 +356,10 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Fusion Calculator</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Fusion Calculator</span>
             </div>
-            <div class="fusion-tab-bar">
+            <div class="episode-switch" id="fusionEpisodes" style="display:none" role="group" aria-label="Compendium"></div>
+            <div class="fusion-tab-bar" role="group" aria-label="Fusion mode">
                 <button class="fusion-tab-pill active" id="fusionTabReverse" onclick="setFusionMode('reverse')">Reverse (Recipes)</button>
                 <button class="fusion-tab-pill" id="fusionTabForward" onclick="setFusionMode('forward')">Forward (Fuse)</button>
                 <button class="fusion-tab-pill" id="fusionTabSkillRoute" onclick="setFusionMode('skillRoute')">Skill Routes</button>
@@ -375,7 +370,7 @@
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="fusionSearch" class="search-input" type="text" placeholder="Search by name or arcana..." oninput="onFusionSearch(this.value)">
-                        <button class="search-clear" id="fusionSearchClear" onclick="clearFusionSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="fusionSearchClear" onclick="clearFusionSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
                     <div id="fusionContent" class="list-content"></div>
                 </div>
@@ -388,9 +383,9 @@
                     </div>
                     <div id="fusionDetailContent" style="display:none;flex:1;flex-direction:column;overflow:hidden">
                         <div class="top-bar" style="position:sticky;top:0;z-index:10">
-                            <span class="top-bar-title" id="fusionDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="fusionDetailTitle"></span>
                             <div class="top-bar-actions">
-                                <button class="icon-btn" onclick="clearFusionSelection()" title="Clear">&#x2715;</button>
+                                <button class="icon-btn" onclick="clearFusionSelection()" title="Clear" aria-label="Clear selection"><span aria-hidden="true">&#x2715;</span></button>
                             </div>
                         </div>
                         <div id="fusionRecipeContent" class="detail-content" style="gap:8px"></div>
@@ -405,14 +400,14 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="slTitle"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="slTitle"></span>
             </div>
             <div class="two-pane-body">
                 <div class="pane-list">
                     <div class="search-wrap">
                         <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                         <input id="slSearch" class="search-input" type="text" placeholder="Search..." oninput="onSlSearch(this.value)">
-                        <button class="search-clear" id="slSearchClear" onclick="clearSlSearch()" style="display:none">&#x2715;</button>
+                        <button class="search-clear" id="slSearchClear" onclick="clearSlSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                     </div>
                     <div id="slContent" class="list-content"></div>
                 </div>
@@ -425,7 +420,7 @@
                     </div>
                     <div id="slDetailPaneContent" style="display:none;flex:1;flex-direction:column;overflow:hidden">
                         <div class="top-bar" style="position:sticky;top:0;z-index:10">
-                            <span class="top-bar-title" id="slDetailTitle"></span>
+                            <span class="top-bar-title" role="heading" aria-level="2" tabindex="-1" id="slDetailTitle"></span>
                         </div>
                         <div id="slDetailContent" class="detail-content"></div>
                     </div>
@@ -439,7 +434,7 @@
                 <button class="icon-btn back-btn" onclick="navigate('sociallinks')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="slDetailTitlePhone"></span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="slDetailTitlePhone"></span>
             </div>
             <div id="slDetailContentPhone" class="detail-content"></div>
         </div>
@@ -450,9 +445,9 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="guidesScreenTitle">Guides & Walkthroughs</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="guidesScreenTitle">Guides & Walkthroughs</span>
             </div>
-            <div class="fusion-tab-bar" id="guidesTabBar">
+            <div class="fusion-tab-bar" id="guidesTabBar" role="group" aria-label="Guide">
                 <button class="fusion-tab-pill active" id="guideTabBoss" onclick="setGuideTab('boss')">Boss Guides</button>
                 <button class="fusion-tab-pill" id="guideTabQuest" onclick="setGuideTab('quest')">Side-Quests & Requests</button>
                 <button class="fusion-tab-pill" id="guideTabDay" onclick="setGuideTab('day')">Day Planner</button>
@@ -466,9 +461,9 @@
                 <button class="icon-btn back-btn" onclick="navigate('category')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="negotiationScreenTitle">Shadow Negotiation Guide</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="negotiationScreenTitle">Shadow Negotiation Guide</span>
             </div>
-            <div class="fusion-tab-bar" id="negotiationTabBar">
+            <div class="fusion-tab-bar" id="negotiationTabBar" role="group" aria-label="Guide">
                 <button class="fusion-tab-pill active" id="negoTabMatrix" onclick="setNegoTab('matrix')">Cheat Sheet</button>
                 <button class="fusion-tab-pill" id="negoTabLookup" onclick="setNegoTab('lookup')">Shadow Lookup</button>
                 <button class="fusion-tab-pill" id="negoTabPerks" onclick="setNegoTab('perks')">Confidant Perks</button>
@@ -482,7 +477,7 @@
                 <button class="icon-btn back-btn" onclick="closeGlobalSearch()">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Global Search</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Global Search</span>
                 <div class="top-bar-actions">
                     <kbd class="kbd-hint">Ctrl+K</kbd>
                 </div>
@@ -491,11 +486,11 @@
                 <div class="search-wrap">
                     <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
                     <input id="globalSearchInput" class="search-input" type="text" placeholder="Search personas, enemies, skills, items, quests, answers..." oninput="onGlobalSearch(this.value)">
-                    <button class="search-clear" id="globalSearchClear" onclick="clearGlobalSearch()" style="display:none">&#x2715;</button>
+                    <button class="search-clear" id="globalSearchClear" onclick="clearGlobalSearch()" style="display:none" aria-label="Clear search">&#x2715;</button>
                 </div>
-                <div class="filter-scroll-row" id="globalSearchGameBar"></div>
-                <div class="filter-scroll-row" id="globalSearchCatBar"></div>
-                <div class="global-search-status" id="globalSearchStatus"></div>
+                <div class="filter-scroll-row" id="globalSearchGameBar" role="group" aria-label="Game"></div>
+                <div class="filter-scroll-row" id="globalSearchCatBar" role="group" aria-label="Category"></div>
+                <div class="global-search-status" id="globalSearchStatus" role="status"></div>
                 <div class="list-content" id="globalSearchResults"></div>
             </div>
         </div>
@@ -506,16 +501,16 @@
                 <button class="icon-btn back-btn" onclick="navigate('home')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title" id="savedScreenTitle">Favorites & History</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1" id="savedScreenTitle">Favorites & History</span>
                 <div class="top-bar-actions">
                     <button class="clear-history-btn" id="clearRecentBtn" onclick="clearRecentHistory()" style="display:none">Clear History</button>
                 </div>
             </div>
-            <div class="tab-bar" id="savedTabBar">
+            <div class="tab-bar" id="savedTabBar" role="group" aria-label="Saved list">
                 <button class="tab-item active" id="savedTabFavorites" onclick="setSavedTab('favorites')">Favorites</button>
                 <button class="tab-item" id="savedTabRecent" onclick="setSavedTab('recent')">Recent</button>
             </div>
-            <div class="sort-bar" id="savedTypeFilterBar"></div>
+            <div class="sort-bar" id="savedTypeFilterBar" role="group" aria-label="Type"></div>
             <div class="list-content saved-list-content" id="savedContent"></div>
         </div>
 
@@ -525,15 +520,15 @@
                 <button class="icon-btn back-btn" onclick="navigate('home')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
-                <span class="top-bar-title">Settings</span>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Settings</span>
             </div>
             <div class="detail-content" id="settingsContent"></div>
         </div>
 
-    </div><!-- /content-area -->
+    </main><!-- /content-area -->
 
     <!-- BOTTOM NAVIGATION BAR (Mobile / Phone App experience) -->
-    <nav id="bottom-bar">
+    <nav id="bottom-bar" aria-label="Sections">
         <button class="bottom-bar-item active" id="bottom-home" onclick="navigate('home')">
             <svg class="bottom-bar-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>Home</span>
@@ -556,16 +551,17 @@
         </button>
     </nav>
 </div><!-- /app-shell -->
+    <div id="a11yLive" class="sr-only" role="status" aria-live="polite"></div>
     <button id="backToTop" title="Back to top" aria-label="Back to top">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
     </button>
     <!-- VELVETHEX LIVE PC SYNC MODAL -->
     <div id="vhModal" class="vh-modal-overlay" style="display:none" onclick="if(event.target===this)closeVhModal()">
-        <div class="vh-modal-box">
+        <div class="vh-modal-box" role="dialog" aria-modal="true" aria-labelledby="vhModalTitle">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
                 <div style="font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="var(--brass)" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
-                    <span>VelvetHex Live PC Sync</span>
+                    <span id="vhModalTitle" role="heading" aria-level="2" tabindex="-1">VelvetHex Live PC Sync</span>
                 </div>
                 <button class="icon-btn" onclick="closeVhModal()" aria-label="Close modal" style="color:var(--text2)">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -575,12 +571,12 @@
                 Connect directly to your local VelvetHex save inspector running on PC to stream active save date, party stats, and unlock real-time 7-day classroom answer alerts.
             </p>
             <div style="margin-bottom:12px">
-                <label style="font-size:0.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px">
+                <label for="vhServerUrl" style="font-size:0.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px">
                     VelvetHex Server URL / IP
                 </label>
                 <input id="vhServerUrl" type="text" class="search-input" style="width:100%;box-sizing:border-box" placeholder="http://192.168.1.9:7770 or http://localhost:7770" value="">
             </div>
-            <div id="vhModalStatus" style="font-size:0.8rem;margin-bottom:14px;color:var(--text3)">
+            <div id="vhModalStatus" role="status" style="font-size:0.8rem;margin-bottom:14px;color:var(--text3)">
                 Status: Not connected
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end">
@@ -595,7 +591,13 @@
     </div>
 
     <!-- LIBS -->
-    <script src="app.js?v=659"></script>
-    <script src="planner.js?v=659"></script>
+    <script src="app.js?v=681"></script>
+    <script src="spoilers.js?v=681"></script>
+    <script src="planner.js?v=681"></script>
+    <script src="playthroughs.js?v=681"></script>
+    <script src="skill-planner.js?v=681"></script>
+    <script src="shops.js?v=681"></script>
+    <script src="filters.js?v=681"></script>
+    <script src="a11y.js?v=681"></script>
 </body>
 </html>

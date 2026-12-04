@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.BossGuideItem
 import com.persona.companion.ui.components.AffinityTextChips
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.dpadStop
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.JsonLoader
 
@@ -54,7 +56,8 @@ fun BossDetailScreen(
                         text = bossName,
                         color = TextPrimary,
                         fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.asHeading()
                     )
                 },
                 navigationIcon = {
@@ -73,7 +76,7 @@ fun BossDetailScreen(
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Boss guide not found.", color = TextSecondary, fontSize = 16.sp)
+                Text("Boss guide not found", color = TextSecondary, fontSize = 16.sp)
             }
         } else {
             val scrollState = rememberScrollState()
@@ -88,10 +91,10 @@ fun BossDetailScreen(
             ) {
                 // Main Header Info Card
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                    modifier = Modifier.fillMaxWidth().dpadStop()
+                    ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -106,7 +109,7 @@ fun BossDetailScreen(
                                 text = boss.name,
                                 color = TextPrimary,
                                 fontSize = 22.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier.weight(1f)
                             )
                             if (boss.level > 0) {
@@ -116,10 +119,10 @@ fun BossDetailScreen(
                                 ) {
                                     Text(
                                         text = "Lv ${boss.level}",
-                                        color = TagAlmighty,
+                                        color = TagAlmighty.readable(),
                                         fontSize = 14.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                                     )
                                 }
                             }
@@ -142,19 +145,20 @@ fun BossDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Card(
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.weight(1f).dpadStop(),
+                        shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(containerColor = SurfaceCard)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.Info, contentDescription = null, tint = TagIce, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "Weaknesses",
                                     color = TextSecondary,
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.asHeading()
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
@@ -166,19 +170,20 @@ fun BossDetailScreen(
                     }
 
                     Card(
-                        modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.weight(1f).dpadStop(),
+                        shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(containerColor = SurfaceCard)
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Default.Shield, contentDescription = null, tint = TagFire, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "Resistances",
                                     color = TextSecondary,
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.asHeading()
                                 )
                             }
                             Spacer(modifier = Modifier.height(8.dp))
@@ -192,10 +197,10 @@ fun BossDetailScreen(
 
                 // Recommended Party Card
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                    modifier = Modifier.fillMaxWidth().dpadStop()
+                    ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.MilitaryTech, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
@@ -204,7 +209,8 @@ fun BossDetailScreen(
                                 text = "Recommended Party Setup",
                                 color = TextPrimary,
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.asHeading()
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -221,16 +227,17 @@ fun BossDetailScreen(
 
                 // Strategy Card (The Article Content)
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                    modifier = Modifier.fillMaxWidth().dpadStop()
+                    ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = "Walkthrough & Fight Strategy",
                             color = TextPrimary,
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.asHeading()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         HorizontalDivider(color = Divider, thickness = 1.dp)
@@ -246,16 +253,17 @@ fun BossDetailScreen(
 
                 // Build Preparation Card
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                    modifier = Modifier.fillMaxWidth().dpadStop()
+                    ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = "Build & Equipment Prep",
-                            color = accentColor,
+                            color = accentColor.readable(),
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.asHeading()
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         HorizontalDivider(color = Divider, thickness = 1.dp)

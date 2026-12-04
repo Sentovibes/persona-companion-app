@@ -10,8 +10,12 @@ import com.google.gson.JsonParser
 import com.google.gson.annotations.SerializedName
 import com.persona.companion.BuildConfig
 import com.persona.companion.data.AppPreferences
+import com.persona.companion.data.PlaythroughStore
+import com.persona.companion.data.Playthroughs
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.data.database.AppDatabase
+import com.persona.companion.data.repositories.RequestRepository
+import com.persona.companion.models.PlaythroughRecord
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.InputStreamReader
@@ -33,13 +37,22 @@ data class BackupPayload(
     @SerializedName("completedDayTasks") val completedDayTasks: Set<String> = emptySet(),
     @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
+    @SerializedName("playthroughs") val playthroughs: Map<String, PlaythroughRecord> = emptyMap(),
     @SerializedName("preferences") val preferences: Map<String, String> = emptyMap()
 )
+
+/** [skippedPlaythroughs] names the playthroughs that did not fit on this device. */
+data class RestoreSummary(val count: Int, val skippedPlaythroughs: List<String>) {
+    val message: String
+        get() = "Restored $count records successfully" + if (skippedPlaythroughs.isEmpty()) "" else
+            ". Not restored because the limit of ${Playthroughs.MAX_SLOTS} playthroughs is reached: ${skippedPlaythroughs.joinToString(", ")}"
+}
 
 data class CompletedRequestEntry(
     @SerializedName("gameId") val gameId: String,
     @SerializedName("name") val name: String,
-    @SerializedName("isCompleted") val isCompleted: Boolean
+    @SerializedName("isCompleted") val isCompleted: Boolean,
+    @SerializedName("episodeAigis") val episodeAigis: Boolean = false
 )
 
 object UserDataBackupManager {
@@ -52,18 +65,18 @@ object UserDataBackupManager {
         val db = AppDatabase.getDatabase(context)
 
         val dbCompleted = db.requestDao().getAllCompletedRequests().map {
-            CompletedRequestEntry(it.gameId, it.name, it.isCompleted)
+            CompletedRequestEntry(it.gameId, it.name, it.isCompleted, it.episodeAigis == true)
         }
-        val dbKeys = dbCompleted.map { "${it.gameId}\u0000${it.name}" }.toSet()
+        val known = dbCompleted.toSet()
         val syncPrefs = context.getSharedPreferences("data_sync", Context.MODE_PRIVATE)
         val pendingCompleted = mutableListOf<CompletedRequestEntry>()
         syncPrefs.all.forEach { (key, value) ->
-            if (key.startsWith("pending_completed_requests_") && value is Set<*>) {
-                val gameId = key.removePrefix("pending_completed_requests_")
+            val aigis = key.startsWith(RequestRepository.PENDING_AIGIS_PREFIX)
+            if ((aigis || key.startsWith(RequestRepository.PENDING_PREFIX)) && value is Set<*>) {
+                val gameId = key.removePrefix(RequestRepository.PENDING_AIGIS_PREFIX).removePrefix(RequestRepository.PENDING_PREFIX)
                 value.filterIsInstance<String>().forEach { reqName ->
-                    if ("$gameId\u0000$reqName" !in dbKeys) {
-                        pendingCompleted += CompletedRequestEntry(gameId, reqName, true)
-                    }
+                    val entry = CompletedRequestEntry(gameId, reqName, true, aigis)
+                    if (entry !in known) pendingCompleted += entry
                 }
             }
         }
@@ -90,6 +103,7 @@ object UserDataBackupManager {
             completedDayTasks = userPrefs.getCompletedDayTasks(),
             currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
+            playthroughs = PlaythroughStore(context).backup(),
             preferences = prefsMap
         )
     }
@@ -119,7 +133,7 @@ object UserDataBackupManager {
         }
     }
 
-    suspend fun importFromFile(context: Context, uri: Uri): Result<Int> = withContext(Dispatchers.IO) {
+    suspend fun importFromFile(context: Context, uri: Uri): Result<RestoreSummary> = withContext(Dispatchers.IO) {
         try {
             val rootObj: JsonObject = context.contentResolver.openInputStream(uri)?.use { inputStream ->
                 InputStreamReader(inputStream, Charsets.UTF_8).use { reader ->
@@ -132,6 +146,8 @@ object UserDataBackupManager {
             val appPrefs = AppPreferences(context)
             val db = AppDatabase.getDatabase(context)
             var restoredCount = 0
+            val playthroughs = PlaythroughStore(context)
+            val playthroughRestore = playthroughs.prepareRestore(rootObj)
 
             rootObj.getAsJsonArray("favoritePersonas")?.forEach { elem ->
                 normalizeFavoriteId(elem)?.let {
@@ -217,7 +233,7 @@ object UserDataBackupManager {
             }
 
             val syncPrefs = context.getSharedPreferences("data_sync", Context.MODE_PRIVATE)
-            val pendingByGame = mutableMapOf<String, MutableSet<String>>()
+            val pendingByKey = mutableMapOf<String, MutableSet<String>>()
             rootObj.getAsJsonArray("completedRequests")?.forEach { elem ->
                 if (elem.isJsonObject) {
                     val obj = elem.asJsonObject
@@ -226,26 +242,33 @@ object UserDataBackupManager {
                     if (name.isEmpty()) return@forEach
                     val completed = obj.get("isCompleted")?.takeIf { it.isJsonPrimitive }?.asBoolean ?: true
 
+                    // Older backups do not say which set a request belongs to
+                    val aigis = obj.get("episodeAigis")?.takeIf { it.isJsonPrimitive }?.asBoolean
+
                     if (db.requestDao().getRequestCount(gameId) > 0) {
-                        db.requestDao().updateCompletion(name, gameId, completed)
+                        val updated = db.requestDao().updateCompletion(name, gameId, aigis == true, completed)
+                        if (updated == 0 && aigis == null) {
+                            db.requestDao().updateCompletion(name, gameId, true, completed)
+                        }
                     } else {
-                        val set = pendingByGame.getOrPut(gameId) {
-                            (syncPrefs.getStringSet("pending_completed_requests_$gameId", emptySet()) ?: emptySet()).toMutableSet()
+                        val key = (if (aigis == true) RequestRepository.PENDING_AIGIS_PREFIX else RequestRepository.PENDING_PREFIX) + gameId
+                        val set = pendingByKey.getOrPut(key) {
+                            syncPrefs.getStringSet(key, emptySet()).orEmpty().toMutableSet()
                         }
                         if (completed) set.add(name) else set.remove(name)
                     }
                     restoredCount++
                 }
             }
-            if (pendingByGame.isNotEmpty()) {
+            if (pendingByKey.isNotEmpty()) {
                 val editor = syncPrefs.edit()
-                pendingByGame.forEach { (gameId, names) ->
-                    editor.putStringSet("pending_completed_requests_$gameId", names)
+                pendingByKey.forEach { (key, names) ->
+                    editor.putStringSet(key, names)
                 }
                 editor.apply()
             }
 
-            Result.success(restoredCount)
+            Result.success(RestoreSummary(restoredCount, playthroughs.finishRestore(playthroughRestore)))
         } catch (e: Exception) {
             Result.failure(e)
         }

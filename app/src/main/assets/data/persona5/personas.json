@@ -87,7 +87,7 @@
       "Shock Boost": 34
     },
     "resists": "--d---w---",
-    "item": "Senryou Takusha",
+    "item": "Senryou Yakusha",
     "inherits": "almighty"
   },
   "Ananta": {
@@ -834,7 +834,7 @@
     "skills": {
       "Mahama": 0.1,
       "Me Patra": 0.2,
-      "Makajam": 0.3,
+      "Makajama": 0.3,
       "Tetraja": 27,
       "Makajamaon": 29,
       "Energy Shower": 30,
@@ -1703,7 +1703,7 @@
       20
     ],
     "skills": {
-      "Makajam": 0.1,
+      "Makajama": 0.1,
       "Psio": 0.2,
       "Forget Boost": 37,
       "Speed Master": 38,
@@ -1931,7 +1931,7 @@
       6
     ],
     "skills": {
-      "Makajam": 0.1,
+      "Makajama": 0.1,
       "Bufu": 0.2,
       "Dodge Ice": 11,
       "Rakunda": 12,
@@ -2024,7 +2024,7 @@
     "skills": {
       "Bufu": 0.1,
       "Media": 0.2,
-      "Makajam": 0.3,
+      "Makajama": 0.3,
       "Regenerate 1": 15,
       "Wind Wall": 16,
       "Forget Boost": 18
@@ -2281,12 +2281,12 @@
       "Frei": 0.2,
       "Energy Drop": 0.3,
       "Mafrei": 17,
-      "Makajam": 18,
+      "Makajama": 18,
       "Resist Despair": 19,
       "Dodge Elec": 20
     },
     "resists": "----ws-sn-",
-    "item": "Makajam",
+    "item": "Makajama",
     "inherits": "nuke"
   },
   "Mandrake": {
@@ -4268,7 +4268,7 @@
       "Unshaken Will": 69
     },
     "resists": "---n---w-s",
-    "item": "Oni Kagura",
+    "item": "Oni-Kagura",
     "inherits": "ice"
   },
   "Yatagarasu": {
@@ -4408,7 +4408,8 @@
     },
     "resists": "-s----wns-",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Red Yarn Ball"
   },
   "Ariadne Picaro": {
     "arcana": "Fortune",
@@ -4431,7 +4432,8 @@
     },
     "resists": "-s----wns-",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Auto-Mataru"
   },
   "Asterius": {
     "arcana": "Fortune",
@@ -4454,7 +4456,8 @@
     },
     "resists": "--sw--s--n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Thunder Horns"
   },
   "Asterius Picaro": {
     "arcana": "Fortune",
@@ -4477,7 +4480,8 @@
     },
     "resists": "--sw--s--n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Gigantomachia"
   },
   "Izanagi": {
     "arcana": "Fool",
@@ -4500,7 +4504,8 @@
     },
     "resists": "----sw---n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "White Headband"
   },
   "Izanagi Picaro": {
     "arcana": "Fool",
@@ -4523,7 +4528,8 @@
     },
     "resists": "----nw---n",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Growth 3"
   },
   "Kaguya": {
     "arcana": "Moon",
@@ -4546,7 +4552,8 @@
     },
     "resists": "--w--s--nn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Moonlight Robe"
   },
   "Kaguya Picaro": {
     "arcana": "Moon",
@@ -4569,7 +4576,8 @@
     },
     "resists": "--w-----nn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Diarahan"
   },
   "Magatsu-Izanagi": {
     "arcana": "Tower",
@@ -4592,7 +4600,8 @@
     },
     "resists": "-s-----wnn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Black Headband"
   },
   "Magatsu-Izanagi Picaro": {
     "arcana": "Tower",
@@ -4615,7 +4624,8 @@
     },
     "resists": "-s-----wnn",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Heat Riser"
   },
   "Messiah": {
     "arcana": "Judgement",
@@ -4639,7 +4649,8 @@
     },
     "resists": "--ssssssrw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Lucifer Guard"
   },
   "Messiah Picaro": {
     "arcana": "Judgement",
@@ -4663,7 +4674,8 @@
     },
     "resists": "--ssssssrw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Insta-Heal"
   },
   "Orpheus": {
     "arcana": "Fool",
@@ -4686,7 +4698,8 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Hades Harp"
   },
   "Orpheus Picaro": {
     "arcana": "Fool",
@@ -4709,7 +4722,8 @@
     },
     "resists": "----w---sw",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Agidyne"
   },
   "Thanatos": {
     "arcana": "Death",
@@ -4732,7 +4746,8 @@
     },
     "resists": "s-------wr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Darkness Ring"
   },
   "Thanatos Picaro": {
     "arcana": "Death",
@@ -4755,7 +4770,8 @@
     },
     "resists": "s-------wr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Maeigaon"
   },
   "Tsukiyomi": {
     "arcana": "Moon",
@@ -4778,7 +4794,8 @@
     },
     "resists": "s------wsr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Black Moon"
   },
   "Tsukiyomi Picaro": {
     "arcana": "Moon",
@@ -4801,6 +4818,7 @@
     },
     "resists": "s------wsr",
     "inherits": "almighty",
-    "isDlc": true
+    "isDlc": true,
+    "item": "Spell Master"
   }
 }

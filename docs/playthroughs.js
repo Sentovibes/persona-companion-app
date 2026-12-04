@@ -1,0 +1,582 @@
+/* Playthrough slots and New Game+ reset. Mirrors Playthroughs.kt on Android.
+   The active slot's progress stays in the app's own storage keys. Other slots are kept here as snapshots.
+   Loaded after planner.js and shares its state object S. */
+
+/* ── Slot logic ────────────────────────────────────────────────────────────── */
+const Playthroughs = (() => {
+    const MAX_SLOTS = 5;
+    const MAX_NAME = 30;
+    const MAIN = 'main'; // The slot every existing user already has, with the same id on every device
+    const MAIN_NAME = 'Playthrough 1';
+    const GAMES = ['p3fes', 'p3p', 'p3r', 'p4', 'p4g', 'p5', 'p5r'];
+    const SLOT_ID = /^[a-z0-9]{1,24}$/;
+    const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
+    const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
+    const uniq = list => [...new Set(list)];
+    const arr = v => Array.isArray(v) ? v : [];
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+
+    function gameOfKey(key) {
+        const m = /^(p3fes|p3p|p3r|p4g|p4|p5r|p5)[_|]/.exec(key);
+        return m ? m[1] : null;
+    }
+
+    // Registered Personas are stored as p5r_Name or p5_p5r_Name
+    const gameOfPersona = key => gameOfKey(key.replace(SERIES_PREFIX, ''));
+
+    const OWNER = {
+        ownedPersonas: gameOfPersona, requestKeys: gameOfKey, pinnedSocialLinks: gameOfKey,
+        maxedSocialLinks: gameOfKey, completedDayTasks: gameOfKey
+    };
+
+    function emptyProgress() {
+        return { ownedPersonas: [], requestKeys: [], pinnedSocialLinks: [], maxedSocialLinks: [], socialLinkRanks: {}, completedDayTasks: [], currentDay: null };
+    }
+
+    /* Keeps only plain values that belong to this game. */
+    function cleanProgress(raw, game) {
+        const src = obj(raw);
+        const out = emptyProgress();
+        LISTS.forEach(f => { out[f] = uniq(arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game)); });
+        Object.entries(obj(src.socialLinkRanks)).forEach(([key, v]) => {
+            if (isPlainText(key) && gameOfKey(key) === game && Number.isInteger(v) && v >= 1 && v <= 10) out.socialLinkRanks[key] = v;
+        });
+        out.completedDayTasks = uniq(out.completedDayTasks.map(DayPlanner.migrateDayKey));
+        out.currentDay = typeof src.currentDay === 'string' ? DayPlanner.normalize(src.currentDay) : null;
+        return out;
+    }
+
+    /* Live data uses the same fields for all games at once, with currentDays instead of currentDay. */
+    function capture(live, game) {
+        const out = emptyProgress();
+        LISTS.forEach(f => { out[f] = live[f].filter(v => OWNER[f](v) === game); });
+        Object.entries(live.socialLinkRanks).forEach(([k, v]) => { if (gameOfKey(k) === game) out.socialLinkRanks[k] = v; });
+        const day = live.currentDays[game];
+        out.currentDay = typeof day === 'string' ? DayPlanner.normalize(day) : null;
+        return out;
+    }
+
+    function replace(live, game, progress) {
+        const out = {};
+        LISTS.forEach(f => { out[f] = uniq([...live[f].filter(v => OWNER[f](v) !== game), ...progress[f]]); });
+        const others = Object.entries(live.socialLinkRanks).filter(([k]) => gameOfKey(k) !== game);
+        out.socialLinkRanks = { ...Object.fromEntries(others), ...progress.socialLinkRanks };
+        out.currentDays = { ...live.currentDays };
+        if (progress.currentDay) out.currentDays[game] = progress.currentDay; else delete out.currentDays[game];
+        return out;
+    }
+
+    function cleared(progress, keepPersonas) {
+        return { ...emptyProgress(), ownedPersonas: keepPersonas ? [...progress.ownedPersonas] : [] };
+    }
+
+    function isEmpty(p) {
+        return LISTS.every(f => !p[f].length) && !Object.keys(p.socialLinkRanks).length && !p.currentDay;
+    }
+
+    /* Adds two sets of progress together. Nothing is lowered or removed. */
+    function merge(a, b) {
+        const out = emptyProgress();
+        LISTS.forEach(f => { out[f] = uniq([...a[f], ...b[f]]); });
+        [a, b].forEach(p => Object.entries(p.socialLinkRanks).forEach(([k, v]) => {
+            out.socialLinkRanks[k] = Math.max(v, out.socialLinkRanks[k] || 0);
+        }));
+        const topRanks = Object.keys(out.socialLinkRanks).filter(k => out.socialLinkRanks[k] === 10);
+        out.maxedSocialLinks = uniq([...out.maxedSocialLinks, ...topRanks]);
+        out.pinnedSocialLinks = out.pinnedSocialLinks.filter(k => !out.maxedSocialLinks.includes(k));
+        const at = d => DayPlanner.ordinal(d) ?? -1;
+        out.currentDay = at(b.currentDay) > at(a.currentDay) ? b.currentDay : a.currentDay;
+        return out;
+    }
+
+    function counts(p) {
+        const requests = p.requestKeys.filter(k => !k.includes('_quest_')).length;
+        return {
+            personas: p.ownedPersonas.length,
+            requests,
+            quests: p.requestKeys.length - requests,
+            links: new Set([...Object.keys(p.socialLinkRanks), ...p.maxedSocialLinks]).size,
+            pinned: p.pinnedSocialLinks.length,
+            days: p.completedDayTasks.length
+        };
+    }
+
+    function summary(p, linkWord) {
+        const c = counts(p);
+        const part = (n, one, many) => n ? [`${n} ${n === 1 ? one : many}`] : [];
+        return [
+            ...part(c.personas, 'Persona registered', 'Personas registered'),
+            ...part(c.requests, 'request done', 'requests done'),
+            ...part(c.links, `${linkWord} started`, `${linkWord}s started`),
+            ...part(c.days, 'day done', 'days done')
+        ].join(', ') || 'No progress yet';
+    }
+
+    /* ── Slot records ── */
+    const newRecord = () => ({ active: MAIN, slots: [{ id: MAIN, name: MAIN_NAME }] });
+    const slotOf = (record, id) => record.slots.find(s => s.id === id) || null;
+    const setSlot = (record, slot) => ({ ...record, slots: record.slots.map(s => s.id === slot.id ? slot : s) });
+    const cleanName = name => isPlainText(name, 200) ? name.trim().replace(/\s+/g, ' ').slice(0, MAX_NAME).trim() : null;
+
+    function cleanRecord(raw, game) {
+        const src = obj(raw);
+        const slots = [];
+        arr(src.slots).forEach(s => {
+            if (!s || typeof s.id !== 'string' || !SLOT_ID.test(s.id) || slots.length >= MAX_SLOTS || slots.some(x => x.id === s.id)) return;
+            const slot = { id: s.id, name: cleanName(s.name) || `Playthrough ${slots.length + 1}` };
+            if (s.progress) slot.progress = cleanProgress(s.progress, game);
+            if (s.undo) slot.undo = cleanProgress(s.undo, game);
+            slots.push(slot);
+        });
+        if (!slots.length) return null;
+        const record = { active: slots.some(s => s.id === src.active) ? src.active : slots[0].id, slots };
+        const p = obj(src.pending);
+        if (p.progress && slots.some(s => s.id === p.to)) {
+            record.pending = { to: p.to, progress: cleanProgress(p.progress, game), clearUndo: p.clearUndo === true };
+        }
+        return record;
+    }
+
+    function nextName(record) {
+        for (let n = 1; ; n++) if (!record.slots.some(s => s.name === `Playthrough ${n}`)) return `Playthrough ${n}`;
+    }
+
+    function add(record, id, name) {
+        if (record.slots.length >= MAX_SLOTS || slotOf(record, id)) return null;
+        return { ...record, slots: [...record.slots, { id, name: cleanName(name) || nextName(record), progress: emptyProgress() }] };
+    }
+
+    function rename(record, id, name) {
+        const slot = slotOf(record, id), clean = cleanName(name);
+        return slot && clean ? setSlot(record, { ...slot, name: clean }) : null;
+    }
+
+    function remove(record, id) {
+        if (id === record.active || !slotOf(record, id)) return null;
+        return { ...record, slots: record.slots.filter(s => s.id !== id) };
+    }
+
+    /* These return a record with a pending change. It is saved first, then its progress is written to live
+       storage, then finish() is saved. Repeating those steps is harmless. */
+    function beginSwitch(record, id, current) {
+        const to = slotOf(record, id);
+        if (!to || id === record.active) return null;
+        const saved = setSlot(record, { ...slotOf(record, record.active), progress: current });
+        return { ...saved, pending: { to: id, progress: to.progress || emptyProgress(), clearUndo: false } };
+    }
+
+    function beginReset(record, current, keepPersonas) {
+        const saved = setSlot(record, { ...slotOf(record, record.active), undo: current });
+        return { ...saved, pending: { to: record.active, progress: cleared(current, keepPersonas), clearUndo: false } };
+    }
+
+    function beginUndo(record) {
+        const { undo } = slotOf(record, record.active);
+        return undo ? { ...record, pending: { to: record.active, progress: undo, clearUndo: true } } : null;
+    }
+
+    function finish(record) {
+        const { pending, ...rest } = record;
+        if (!pending) return record;
+        const slot = { ...slotOf(record, pending.to) };
+        delete slot.progress;
+        if (pending.clearUndo) delete slot.undo;
+        return { ...setSlot(rest, slot), active: pending.to };
+    }
+
+    /* Merges a backup's slots into this device. Existing slots are never removed or lowered.
+       sameActive is false when the backup's current progress belongs in a slot that is not active here. */
+    function mergeBackup(device, file, current) {
+        const only = device.slots[0];
+        if (device.slots.length === 1 && only.id === MAIN && only.name === MAIN_NAME && !only.undo && isEmpty(current)) {
+            const progress = slotOf(file, file.active).progress || emptyProgress();
+            return { record: { ...file, pending: { to: file.active, progress, clearUndo: false } }, sameActive: true, skipped: [] };
+        }
+        let record = device, live = null;
+        const skipped = [];
+        file.slots.forEach(s => {
+            const mine = slotOf(record, s.id), progress = s.progress || emptyProgress();
+            if (!mine) {
+                if (record.slots.length >= MAX_SLOTS) { skipped.push(s.name); return; }
+                let name = s.name;
+                for (let n = 2; record.slots.some(x => x.name === name); n++) name = `${s.name.slice(0, MAX_NAME - 3).trim()} ${n}`;
+                record = { ...record, slots: [...record.slots, { ...s, name, progress }] };
+                return;
+            }
+            const undo = mine.undo || s.undo;
+            const next = { ...mine, ...(undo ? { undo } : {}) };
+            if (s.id === record.active) live = merge(current, progress);
+            else next.progress = merge(mine.progress || emptyProgress(), progress);
+            record = setSlot(record, next);
+        });
+        if (live) record = { ...record, pending: { to: record.active, progress: live, clearUndo: false } };
+        return { record, sameActive: file.active === device.active, skipped };
+    }
+
+    /* ── Backup format, shared with Android ── */
+    function toBackup(p, game, pool) {
+        const { requestKeys, ...rest } = p;
+        const prefix = `${game}_req_`;
+        return {
+            ...rest,
+            ownedPersonas: uniq(p.ownedPersonas.map(k => `${game.slice(0, 2)}_${k.replace(SERIES_PREFIX, '')}`)),
+            completedRequests: requestKeys.filter(k => k.startsWith(prefix)).map(k => {
+                const aigis = k.startsWith(`${prefix}aigis_`);
+                const match = pool.find(r => requestKey(game, r) === k);
+                const name = match ? match.name : k.slice(prefix.length + (aigis ? 'aigis_'.length : 0));
+                return { gameId: game, name, isCompleted: true, episodeAigis: aigis };
+            }),
+            completedQuests: requestKeys.filter(k => k.startsWith(`${game}_quest_`))
+        };
+    }
+
+    function fromBackup(raw, game, pool) {
+        const src = obj(raw);
+        const requestKeys = arr(src.completedQuests).filter(k => typeof k === 'string' && k.startsWith(`${game}_quest_`));
+        arr(src.completedRequests).forEach(r => {
+            if (!r || typeof r.name !== 'string' || r.isCompleted === false) return;
+            const aigis = r.episodeAigis === true;
+            const match = pool.find(x => !!x.aigis === aigis && (x.name === r.name || String(x.id) === r.name));
+            requestKeys.push(requestKey(game, match || { name: r.name, aigis }));
+        });
+        const ownedPersonas = arr(src.ownedPersonas).filter(k => typeof k === 'string').map(k => k.replace(SERIES_PREFIX, ''));
+        return cleanProgress({ ...src, requestKeys, ownedPersonas }, game);
+    }
+
+    function recordToBackup(record, current, game, pool) {
+        return {
+            active: record.active,
+            slots: record.slots.map(s => ({
+                id: s.id,
+                name: s.name,
+                progress: toBackup(s.id === record.active ? current : s.progress || emptyProgress(), game, pool),
+                ...(s.undo ? { undo: toBackup(s.undo, game, pool) } : {})
+            }))
+        };
+    }
+
+    function recordFromBackup(raw, game, pool) {
+        const src = obj(raw);
+        const slots = arr(src.slots).map(obj).slice(0, MAX_SLOTS).map(s => ({
+            id: s.id,
+            name: s.name,
+            progress: fromBackup(s.progress, game, pool),
+            ...(s.undo ? { undo: fromBackup(s.undo, game, pool) } : {})
+        }));
+        return cleanRecord({ active: src.active, slots }, game);
+    }
+
+    /* The backup's top-level fields without one game's progress. */
+    function withoutGame(data, game) {
+        const out = { ...data };
+        ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'].forEach(f => {
+            if (Array.isArray(data[f])) out[f] = data[f].filter(v => (v && typeof v === 'object' ? v.gameId : OWNER[f](String(v))) !== game);
+        });
+        if (Array.isArray(data.completedRequests)) out.completedRequests = data.completedRequests.filter(r => !r || (r.gameId || 'p5r') !== game);
+        ['currentDays', 'socialLinkRanks'].forEach(f => {
+            out[f] = Object.fromEntries(Object.entries(obj(data[f])).filter(([k]) => (f === 'currentDays' ? k : gameOfKey(k)) !== game));
+        });
+        return out;
+    }
+
+    return {
+        MAX_SLOTS, MAX_NAME, MAIN, GAMES, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, counts, summary, newRecord,
+        slotOf, cleanName, cleanRecord, nextName, add, rename, remove, beginSwitch, beginReset, beginUndo, finish, mergeBackup,
+        toBackup, fromBackup, recordToBackup, recordFromBackup, withoutGame
+    };
+})();
+
+/* ── Storage ───────────────────────────────────────────────────────────────── */
+const PlaythroughStore = (() => {
+    const KEY = 'playthroughs';
+    const LIVE_LISTS = {
+        ownedPersonas: 'owned_personas', requestKeys: 'completed_requests', pinnedSocialLinks: 'pinned_sl',
+        maxedSocialLinks: 'maxed_sl', completedDayTasks: 'completed_days'
+    };
+    const LIVE_MAPS = { socialLinkRanks: 'sl_ranks', currentDays: 'current_days' };
+
+    function all() {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return {};
+        try {
+            const parsed = JSON.parse(raw);
+            const out = {};
+            Playthroughs.GAMES.forEach(game => {
+                const record = Playthroughs.cleanRecord(parsed[game], game);
+                if (record) out[game] = record;
+            });
+            return out;
+        } catch (_) {
+            try { localStorage.setItem(`${KEY}_unreadable`, raw); } catch (e) { /* storage is full */ }
+            return {};
+        }
+    }
+
+    const record = game => all()[game] || Playthroughs.newRecord();
+    const save = (game, value) => localStorage.setItem(KEY, JSON.stringify({ ...all(), [game]: value }));
+
+    function live() {
+        const out = {};
+        Object.entries(LIVE_LISTS).forEach(([f, key]) => {
+            const v = readJson(key, []);
+            out[f] = (Array.isArray(v) ? v : []).filter(x => typeof x === 'string');
+        });
+        Object.entries(LIVE_MAPS).forEach(([f, key]) => {
+            const v = readJson(key, {});
+            out[f] = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+        });
+        out.completedDayTasks = out.completedDayTasks.map(DayPlanner.migrateDayKey);
+        return out;
+    }
+
+    const current = game => Playthroughs.capture(live(), game);
+
+    function refreshState() {
+        const data = live();
+        S.ownedPersonas = plainTextSet(data.ownedPersonas);
+        S.completedRequests = plainTextSet(data.requestKeys);
+        S.pinnedSl = plainTextSet(data.pinnedSocialLinks);
+        S.maxedSl = plainTextSet(data.maxedSocialLinks);
+        S.slRanks = data.socialLinkRanks;
+        S.completedDays = new Set(data.completedDayTasks);
+        S.currentDays = data.currentDays;
+        S.plan.date = null;
+        S.plan.month = null;
+    }
+
+    /* Saves the pending change, applies it, then marks it done. An interrupted change is repeated by ready(). */
+    function run(game, next) {
+        if (!next) return;
+        save(game, next);
+        const data = Playthroughs.replace(live(), game, next.pending.progress);
+        Object.entries({ ...LIVE_LISTS, ...LIVE_MAPS }).forEach(([f, key]) => localStorage.setItem(key, JSON.stringify(data[f])));
+        save(game, Playthroughs.finish(next));
+        refreshState();
+    }
+
+    /* The game's record, after finishing a change that was cut short. */
+    function ready(game) {
+        const r = record(game);
+        if (!r.pending) return r;
+        run(game, r);
+        return record(game);
+    }
+
+    const saveIf = (game, r) => { if (r) save(game, r); };
+    const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('');
+
+    return {
+        KEY, record, current,
+        recover: () => Playthroughs.GAMES.forEach(ready),
+        add: (game, name) => saveIf(game, Playthroughs.add(ready(game), newId(), name)),
+        rename: (game, id, name) => saveIf(game, Playthroughs.rename(ready(game), id, name)),
+        remove: (game, id) => saveIf(game, Playthroughs.remove(ready(game), id)),
+        switchTo: (game, id) => { const r = ready(game); run(game, Playthroughs.beginSwitch(r, id, current(game))); },
+        reset: (game, keep) => { const r = ready(game); run(game, Playthroughs.beginReset(r, current(game), keep)); },
+        undo: game => run(game, Playthroughs.beginUndo(ready(game))),
+
+        /* The backup's playthroughs field. */
+        async backup() {
+            const stored = all(), out = {};
+            for (const game of Playthroughs.GAMES) {
+                if (!stored[game] && Playthroughs.isEmpty(current(game))) continue;
+                const pool = await getGameRequestsPool(game);
+                out[game] = Playthroughs.recordToBackup(record(game), current(game), game, pool);
+            }
+            return out;
+        },
+
+        /* Reads a backup's slots. Returns the top-level data still to restore, and finish() to restore the slots after it. */
+        async prepareRestore(data) {
+            const src = data.playthroughs && typeof data.playthroughs === 'object' ? data.playthroughs : {};
+            const plans = [];
+            let rest = data;
+            for (const game of Playthroughs.GAMES) {
+                if (!Object.prototype.hasOwnProperty.call(src, game)) continue;
+                const file = Playthroughs.recordFromBackup(src[game], game, await getGameRequestsPool(game));
+                if (!file) continue;
+                const device = ready(game), before = current(game);
+                if (!Playthroughs.mergeBackup(device, file, before).sameActive) rest = Playthroughs.withoutGame(rest, game);
+                plans.push({ game, file, before });
+            }
+            return {
+                data: rest,
+                finish() {
+                    return plans.flatMap(({ game, file, before }) => {
+                        const { record: next, skipped } = Playthroughs.mergeBackup(ready(game), file, before);
+                        if (next.pending) {
+                            next.pending.progress = Playthroughs.merge(current(game), next.pending.progress);
+                            run(game, next);
+                        } else {
+                            save(game, next);
+                        }
+                        return skipped;
+                    });
+                }
+            };
+        }
+    };
+})();
+
+try { PlaythroughStore.recover(); } catch (_) { /* storage is full, tried again on the next change or start */ }
+
+// Another tab changed slots, so this tab must not save its copy of the old progress into the new slot
+window.addEventListener('storage', e => {
+    if (e.key === PlaythroughStore.KEY && e.newValue && !e.newValue.includes('"pending"')) location.reload();
+});
+
+/* ── Playthroughs dialog ───────────────────────────────────────────────────── */
+const ptView = { game: null, mode: 'list', id: null, error: '' };
+
+const ptLinkWord = game => game.startsWith('p5') ? 'confidant' : 'link';
+const ptDate = day => day ? `${DayPlanner.monthName(day)} ${day.split('/')[1]}` : 'No date set';
+
+function playthroughEntry() {
+    const record = PlaythroughStore.record(S.game);
+    const name = Playthroughs.slotOf(record, record.active).name;
+    const progress = Playthroughs.summary(PlaythroughStore.current(S.game), ptLinkWord(S.game));
+    return `<button type="button" class="hub-slot" onclick="openPlaythroughs()" aria-haspopup="dialog">
+        <span class="hub-slot-main"><strong>${escHtml(name)}</strong><span>${escHtml(progress)}</span></span>
+        <span class="hub-slot-action">Playthroughs</span>
+    </button>`;
+}
+
+function openPlaythroughs() {
+    let dialog = document.getElementById('playthroughDialog');
+    if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'playthroughDialog';
+        dialog.className = 'pt-dialog';
+        dialog.setAttribute('aria-labelledby', 'ptTitle');
+        dialog.addEventListener('click', onPlaythroughClick);
+        dialog.addEventListener('submit', onPlaythroughSubmit);
+        dialog.addEventListener('cancel', e => {
+            if (ptView.mode === 'list') return;
+            e.preventDefault();
+            ptShow('list');
+        });
+        dialog.addEventListener('close', () => { if (S.screen === 'category') buildCategoryScreen(); });
+        document.body.appendChild(dialog);
+    }
+    ptView.game = S.game;
+    if (!dialog.open) dialog.showModal();
+    ptShow('list');
+}
+
+function ptShow(mode, id = null) {
+    Object.assign(ptView, { mode, id, error: '' });
+    renderPlaythroughs();
+}
+
+function ptSlotRow(slot, record) {
+    const game = ptView.game, active = slot.id === record.active;
+    const progress = active ? PlaythroughStore.current(game) : slot.progress || Playthroughs.emptyProgress();
+    const name = escHtml(slot.name);
+    const button = (act, label) => `<button type="button" class="btn-quiet" data-pt="${act}" data-id="${slot.id}" aria-label="${label}, ${name}">${label}</button>`;
+    return `<li class="pt-slot${active ? ' is-active' : ''}">
+        <div class="pt-slot-head"><strong>${name}</strong>${active ? '<span>Active</span>' : ''}</div>
+        <p>${escHtml(ptDate(progress.currentDay))}</p>
+        <p>${escHtml(Playthroughs.summary(progress, ptLinkWord(game)))}</p>
+        <div class="pt-actions">
+            ${active ? '' : button('switch', 'Switch')}${active ? button('reset', 'New Game+') : ''}${active && slot.undo ? button('undo', 'Undo New Game+') : ''}
+            ${button('rename', 'Rename')}${active ? '' : button('delete', 'Delete')}
+        </div>
+    </li>`;
+}
+
+function ptClearedList(game, progress) {
+    const c = Playthroughs.counts(progress), word = ptLinkWord(game);
+    const both = game === 'p3p' ? ', for both protagonists' : '';
+    return `<ul class="pt-list">
+        <li>Requests done: ${c.requests}${game === 'p3r' ? ', including Episode Aigis' : ''}</li>
+        <li>Quest guide ticks: ${c.quests}</li>
+        <li>Days done: ${c.days}</li>
+        <li>Current date: ${escHtml(ptDate(progress.currentDay))}</li>
+        <li>Ranked or maxed ${word}s: ${c.links}${both}</li>
+        <li>Pinned ${word}s: ${c.pinned}${both}</li>
+    </ul>`;
+}
+
+function renderPlaythroughs() {
+    const dialog = document.getElementById('playthroughDialog');
+    const { game, mode, id } = ptView;
+    const record = PlaythroughStore.record(game);
+    const slot = Playthroughs.slotOf(record, id) || Playthroughs.slotOf(record, record.active);
+    const name = escHtml(slot.name), word = ptLinkWord(game);
+    const now = PlaythroughStore.current(game);
+    const series = SERIES.find(s => s.id === game.slice(0, 2));
+    const title = escHtml(series.games.find(g => g.id === game).title);
+    const sum = p => escHtml(Playthroughs.summary(p || Playthroughs.emptyProgress(), word));
+    const error = ptView.error ? `<p class="pt-error" role="alert">${escHtml(ptView.error)}</p>` : '';
+    const heading = text => `<h2 id="ptTitle" tabindex="-1">${text}</h2>`;
+    const ask = (question, body, label, act) => `${heading(question)}${body}${error}
+        <div class="pt-foot"><button type="button" class="btn-quiet" data-pt="list">Cancel</button><button type="button" class="btn-primary" data-pt="${act}" data-id="${slot.id}">${label}</button></div>`;
+    let html;
+    if (mode === 'add' || mode === 'rename') {
+        const adding = mode === 'add';
+        html = `<form method="dialog">${heading(adding ? 'Add playthrough' : 'Rename playthrough')}
+            <label for="ptName">Name</label>
+            <input id="ptName" type="text" maxlength="${Playthroughs.MAX_NAME}" autocomplete="off" required value="${adding ? escHtml(Playthroughs.nextName(record)) : name}">
+            ${error}
+            <div class="pt-foot"><button type="button" class="btn-quiet" data-pt="list">Cancel</button><button type="submit" class="btn-primary">${adding ? 'Add' : 'Save'}</button></div></form>`;
+    } else if (mode === 'delete') {
+        html = ask(`Delete ${name}?`, `<p>This deletes its saved progress: ${sum(slot.progress)}.${slot.undo ? ' Its New Game+ undo copy is deleted too.' : ''} This cannot be undone.</p>`, 'Delete', 'do-delete');
+    } else if (mode === 'reset') {
+        html = ask('Start New Game+?', `<p>This clears the following from ${name} in ${title}:</p>${ptClearedList(game, now)}
+            <label class="pt-check"><input type="checkbox" id="ptKeep" checked><span>Keep registered Personas (${now.ownedPersonas.length})</span></label>
+            <p>You can undo this until the next reset of this playthrough.${slot.undo ? ' The undo copy from the last reset is replaced.' : ''}</p>`, 'Start New Game+', 'do-reset');
+    } else if (mode === 'undo') {
+        html = ask('Undo New Game+?', `<p>This brings back: ${sum(slot.undo)}.</p><p>It replaces everything tracked since the reset: ${sum(now)}. That cannot be undone.</p>`, 'Undo New Game+', 'do-undo');
+    } else {
+        const full = record.slots.length >= Playthroughs.MAX_SLOTS;
+        html = `${heading('Playthroughs')}<p>${title}. Each one keeps its own Personas, requests, ${word}s and days. Favorites and settings are shared.</p>
+            <ul class="pt-slots">${record.slots.map(s => ptSlotRow(s, record)).join('')}</ul>${error}
+            <div class="pt-foot"><button type="button" class="btn-quiet" data-pt="add" ${full ? 'disabled' : ''}>${full ? `Limit of ${Playthroughs.MAX_SLOTS} reached` : 'Add'}</button><button type="button" class="btn-primary" data-pt="close">Done</button></div>`;
+    }
+    dialog.style.setProperty('--game', series.color);
+    dialog.style.setProperty('--game-ink', series.id === 'p4' ? '#0D0D12' : '#FFFFFF');
+    dialog.innerHTML = `<div class="pt-body">${html}</div>`;
+    const input = document.getElementById('ptName');
+    (input || document.getElementById('ptTitle')).focus();
+    if (input) input.select();
+}
+
+function ptDo(action) {
+    try {
+        action();
+        ptShow('list');
+    } catch (_) {
+        ptView.error = 'Could not save. This browser may be out of storage. Reload the page and try again.';
+        renderPlaythroughs();
+    }
+}
+
+function onPlaythroughClick(e) {
+    const dialog = e.currentTarget;
+    const el = e.target.closest('[data-pt]');
+    if (!el) {
+        if (e.target === dialog && ptView.mode === 'list') dialog.close();
+        return;
+    }
+    const { pt, id } = el.dataset, game = ptView.game;
+    if (pt === 'close') dialog.close();
+    else if (pt === 'switch') ptDo(() => PlaythroughStore.switchTo(game, id));
+    else if (pt === 'do-delete') ptDo(() => PlaythroughStore.remove(game, id));
+    else if (pt === 'do-undo') ptDo(() => PlaythroughStore.undo(game));
+    else if (pt === 'do-reset') {
+        const keep = document.getElementById('ptKeep').checked;
+        ptDo(() => PlaythroughStore.reset(game, keep));
+    } else ptShow(pt, id || null);
+}
+
+function onPlaythroughSubmit(e) {
+    e.preventDefault();
+    const { mode, id, game } = ptView;
+    const value = document.getElementById('ptName').value;
+    if (!Playthroughs.cleanName(value)) {
+        ptView.error = 'Use letters, numbers and simple punctuation';
+        renderPlaythroughs();
+        return;
+    }
+    ptDo(() => mode === 'add' ? PlaythroughStore.add(game, value) : PlaythroughStore.rename(game, id, value));
+}

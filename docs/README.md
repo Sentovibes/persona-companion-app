@@ -43,3 +43,12 @@ Download the latest APK from the [Releases page](https://github.com/Sentovibes/p
 | Persona 4 Golden | ✓ | ✓ | ✓ | ✓ |
 | Persona 5 | ✓ | ✓ | ✓ | ✓ |
 | Persona 5 Royal | ✓ | ✓ | ✓ | ✓ |
+
+## Data sources
+
+Item, enemy and skill data draws on these projects. They are not affiliated with this app and do not endorse it.
+
+- [Megami Tensei Wiki](https://megamitensei.fandom.com/) on Fandom: enemy, item and skill data. Some descriptions and tables are adapted from its pages: shortened, reformatted or corrected. Wiki text, including the adapted versions here, is under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) and [megaten-database](https://github.com/aqiu384/megaten-database) by aqiu384: fusion, Persona, enemy and skill data.
+- [Amicitia](https://amicitia.miraheze.org/): game file tables for enemies, items and skills.
+- Compendium art: [persona-5-fusions](https://github.com/busydayhuh/persona-5-fusions) by busydayhuh (MIT), [persona3reload_compendium](https://github.com/boundlessend/persona3reload_compendium) by boundlessend, and [persona-4-game-script](https://github.com/jwayn/persona-4-game-script) by jwayn (MIT). The characters and original art belong to Atlus and SEGA.

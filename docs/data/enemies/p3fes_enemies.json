@@ -222,7 +222,7 @@
       "agility": 2,
       "luck": 3
     },
-    "resists": "---sw-w---",
+    "resists": "---rw-w---",
     "skills": [
       "Strike Attack",
       "Agi",
@@ -250,7 +250,7 @@
       "agility": 3,
       "luck": 2
     },
-    "resists": "---ws-----",
+    "resists": "---wr-----",
     "skills": [
       "Strike Attack",
       "Bufu",
@@ -278,7 +278,7 @@
       "agility": 7,
       "luck": 5
     },
-    "resists": "----w-s---",
+    "resists": "----w-r---",
     "skills": [
       "Pierce Attack",
       "Garu",
@@ -294,7 +294,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Venus Eagle B",
+    "name": "Venus Eagle",
     "arcana": "Empress P",
     "level": 5,
     "hp": 150,
@@ -317,7 +317,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Trance Twins",
@@ -332,7 +332,7 @@
       "agility": 4,
       "luck": 4
     },
-    "resists": "---wws----",
+    "resists": "---wwr----",
     "skills": [
       "Strike Attack",
       "Zio",
@@ -349,7 +349,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Dancing Hand B",
+    "name": "Dancing Hand",
     "arcana": "Magician P",
     "level": 7,
     "hp": 220,
@@ -372,7 +372,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Grave Beetle",
@@ -387,7 +387,7 @@
       "agility": 4,
       "luck": 2
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Pierce Attack",
       "Bash"
@@ -414,7 +414,7 @@
       "agility": 1,
       "luck": 1
     },
-    "resists": "nrnr---nn-",
+    "resists": "npnr---nn-",
     "skills": [
       "Pierce Attack",
       "Assault Dive",
@@ -443,7 +443,7 @@
       "agility": 11,
       "luck": 4
     },
-    "resists": "---n-ws---",
+    "resists": "---n-wr---",
     "skills": [
       "Pierce Attack",
       "Agi",
@@ -502,7 +502,7 @@
       "agility": 6,
       "luck": 5
     },
-    "resists": "---ssww---",
+    "resists": "---rrww---",
     "skills": [
       "Pierce Attack",
       "Agi",
@@ -532,7 +532,7 @@
       "agility": 5,
       "luck": 2
     },
-    "resists": "--s----ww-",
+    "resists": "--r----ww-",
     "skills": [
       "Strike Attack",
       "Sonic Punch",
@@ -560,7 +560,7 @@
       "agility": 12,
       "luck": 7
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Slash Attack",
       "Zio",
@@ -588,7 +588,7 @@
       "agility": 5,
       "luck": 3
     },
-    "resists": "--swn-----",
+    "resists": "--rwn-----",
     "skills": [
       "Strike Attack",
       "Bufu",
@@ -647,7 +647,7 @@
       "agility": 7,
       "luck": 5
     },
-    "resists": "---s---wn-",
+    "resists": "---r---wn-",
     "skills": [
       "Slash Attack",
       "Agi",
@@ -692,7 +692,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Crying Table B",
+    "name": "Crying Table",
     "arcana": "Magician P",
     "level": 14,
     "hp": 260,
@@ -715,7 +715,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Venus Eagle",
@@ -730,7 +730,7 @@
       "agility": 15,
       "luck": 7
     },
-    "resists": "---sw-s---",
+    "resists": "---rw-r---",
     "skills": [
       "Slash Attack",
       "Magaru",
@@ -749,21 +749,31 @@
   {
     "name": "Priestess",
     "arcana": "Priestess",
-    "level": 14,
-    "hp": 1500,
-    "sp": 999,
-    "resists": "----d--nn-",
+    "level": 10,
+    "hp": 300,
+    "sp": 200,
+    "resists": "----p--nn-",
     "skills": [
+      "Pierce Attack",
+      "Assault Dive",
       "Bufu",
       "Mabufu",
-      "Summon Mutating Maya",
-      "Ice Break"
+      "Pulinpa",
+      "Marin Karin",
+      "Summon"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 10,
+      "magic": 10,
+      "endurance": 10,
+      "agility": 10,
+      "luck": 10
+    }
   },
   {
     "name": "Bestial Wheel",
@@ -778,7 +788,7 @@
       "agility": 10,
       "luck": 10
     },
-    "resists": "s-s--ww---",
+    "resists": "r-r--ww---",
     "skills": [
       "Strike Attack",
       "Assault Dive",
@@ -837,25 +847,28 @@
     "parts": [
       {
         "name": "Emperor",
-        "hp": 800,
-        "sp": 999,
+        "hp": 600,
+        "sp": 600,
         "resists": "nnnwwwwnn-",
         "skills": [
+          "Slash Attack",
           "Swift Strike",
           "Fatal End",
-          "Tarukaja",
           "Paradigm Shift"
         ]
       },
       {
         "name": "Empress",
-        "hp": 800,
-        "sp": 999,
+        "hp": 500,
+        "sp": 500,
         "resists": "wwwnnnnnn-",
         "skills": [
+          "Strike Attack",
           "Magaru",
-          "Mabufu",
-          "Rakunda",
+          "Magarula",
+          "Evil Touch",
+          "Bewilder",
+          "Marin Karin",
           "Paradigm Shift"
         ]
       }
@@ -937,7 +950,7 @@
       "agility": 11,
       "luck": 10
     },
-    "resists": "---wwrr---",
+    "resists": "---wwpp---",
     "skills": [
       "Pierce Attack",
       "Zionga",
@@ -994,7 +1007,7 @@
       "agility": 19,
       "luck": 10
     },
-    "resists": "---dw-s---",
+    "resists": "---dw-r---",
     "skills": [
       "Pierce Attack",
       "Garula",
@@ -1022,7 +1035,7 @@
       "agility": 11,
       "luck": 10
     },
-    "resists": "s-n--w----",
+    "resists": "r-n--w----",
     "skills": [
       "Pierce Attack",
       "Kill Rush",
@@ -1038,7 +1051,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Golden Beetle B",
+    "name": "Golden Beetle",
     "arcana": "Emperor P",
     "level": 19,
     "hp": 240,
@@ -1061,7 +1074,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Steel Gigas",
@@ -1076,7 +1089,7 @@
       "agility": 16,
       "luck": 11
     },
-    "resists": "-s---w-w--",
+    "resists": "-r---w-w--",
     "skills": [
       "Strike Attack",
       "Sonic Punch",
@@ -1106,7 +1119,7 @@
       "agility": 12,
       "luck": 7
     },
-    "resists": "-----sw---",
+    "resists": "-----rw---",
     "skills": [
       "Slash Attack",
       "Zio"
@@ -1222,7 +1235,7 @@
       "agility": 14,
       "luck": 13
     },
-    "resists": "---wn---s-",
+    "resists": "---wn---r-",
     "skills": [
       "Strike Attack",
       "Bufula",
@@ -1302,39 +1315,62 @@
     "name": "Hierophant",
     "arcana": "Hierophant",
     "level": 24,
-    "hp": 2500,
-    "sp": 999,
-    "resists": "-----d-nn-",
+    "hp": 1500,
+    "sp": 1500,
+    "resists": "-----p-nn-",
     "skills": [
-      "Zionga",
+      "Strike Attack",
+      "Swift Strike",
       "Mazio",
-      "Prophecy of Ruin",
-      "Dekunda"
+      "Zionga",
+      "Mazionga",
+      "Sukunda",
+      "Dekaja",
+      "Prophecy of Ruin"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 14,
+      "magic": 16,
+      "endurance": 16,
+      "agility": 15,
+      "luck": 18
+    }
   },
   {
     "name": "Lovers",
     "arcana": "Lovers",
     "level": 25,
-    "hp": 3000,
-    "sp": 999,
+    "hp": 1500,
+    "sp": 1500,
     "resists": "-------nn-",
     "skills": [
-      "Marin Karin",
-      "Heartbreaker",
+      "Strike Attack",
       "Holy Arrow",
-      "Life Drain"
+      "Maragion",
+      "Life Drain",
+      "Spirit Drain",
+      "Pulinpa",
+      "Marin Karin",
+      "Sexy Dance",
+      "Heartbreaker"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 15,
+      "magic": 16,
+      "endurance": 17,
+      "agility": 15,
+      "luck": 19
+    }
   },
   {
     "name": "Creation Relic",
@@ -1349,7 +1385,7 @@
       "agility": 9,
       "luck": 12
     },
-    "resists": "------rnw-",
+    "resists": "------pnw-",
     "skills": [
       "Pierce Attack",
       "Magarula",
@@ -1380,7 +1416,7 @@
       "agility": 15,
       "luck": 16
     },
-    "resists": "--w--s----",
+    "resists": "--w--r----",
     "skills": [
       "Slash Attack",
       "Mazio",
@@ -1477,10 +1513,10 @@
       "Mabufu",
       "Evil Touch"
     ],
-    "area": "Malebolge 1",
+    "area": "The Answer - Malebolge 1",
     "exp": 450,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
@@ -1499,7 +1535,7 @@
       "agility": 16,
       "luck": 20
     },
-    "resists": "---rw-----",
+    "resists": "---pw-----",
     "skills": [
       "Slash Attack",
       "Pulinpa",
@@ -1507,7 +1543,7 @@
       "Re Patra",
       "Panic Boost"
     ],
-    "area": "Malebolge 1",
+    "area": "The Answer - Malebolge 1",
     "exp": 338,
     "drops": {
       "gem": "-",
@@ -1586,7 +1622,7 @@
       "agility": 16,
       "luck": 21
     },
-    "resists": "---wd-s---",
+    "resists": "---wd-r---",
     "skills": [
       "Pierce Attack",
       "Mamudo",
@@ -1680,17 +1716,17 @@
       "Gale Slash",
       "Dodge Slash"
     ],
-    "area": "Malebolge 1",
+    "area": "The Answer - Malebolge 1",
     "exp": 450,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Furious Gigas B",
+    "name": "Furious Gigas",
     "arcana": "Strength P",
     "level": 29,
     "hp": 500,
@@ -1713,7 +1749,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Golden Beetle",
@@ -1775,7 +1811,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Visceral Maya B",
+    "name": "Visceral Maya",
     "arcana": "Strength P",
     "level": 29,
     "hp": 600,
@@ -1787,7 +1823,7 @@
       "agility": 27,
       "luck": 13
     },
-    "resists": "rr-w-d-nn-",
+    "resists": "pp-w-d-nn-",
     "skills": [
       "Slash Attack",
       "Cleave",
@@ -1802,14 +1838,14 @@
       "Dodge Fire",
       "Sharp Student"
     ],
-    "area": "Malebolge 8",
+    "area": "The Answer - Malebolge 8",
     "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Ardent Dancer",
@@ -1824,7 +1860,7 @@
       "agility": 14,
       "luck": 23
     },
-    "resists": "-s------w-",
+    "resists": "-r------w-",
     "skills": [
       "Pierce Attack",
       "Double Fangs",
@@ -1872,7 +1908,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Immortal Gigas B",
+    "name": "Immortal Gigas",
     "arcana": "Strength P",
     "level": 30,
     "hp": 800,
@@ -1884,21 +1920,21 @@
       "agility": 21,
       "luck": 9
     },
-    "resists": "---r-nwnn-",
+    "resists": "---p-nwnn-",
     "skills": [
       "Strike Attack",
       "Fatal End",
       "Gale Slash",
       "Dodge Wind"
     ],
-    "area": "Malebolge 8",
+    "area": "The Answer - Malebolge 8",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Steel Right Arm",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Stoic Snake",
@@ -1913,7 +1949,7 @@
       "agility": 24,
       "luck": 13
     },
-    "resists": "----dr-w--",
+    "resists": "----dp-w--",
     "skills": [
       "Slash Attack",
       "Mabufula",
@@ -1921,10 +1957,10 @@
       "Tentarafoo",
       "Spirit Drain"
     ],
-    "area": "Malebolge 1B",
+    "area": "The Answer - Malebolge 1B",
     "exp": 520,
     "drops": {
-      "gem": "-",
+      "gem": "Revival Bead",
       "item": "-"
     },
     "isBoss": false,
@@ -1945,27 +1981,48 @@
     "isMiniBoss": false,
     "parts": [
       {
-        "name": "Chariot",
+        "name": "Tank-Form Shadow",
         "hp": 1500,
-        "sp": 999,
-        "resists": "rrr----nn-",
+        "sp": 1000,
+        "resists": "-------nn-",
         "skills": [
+          "Pierce Attack",
           "Kill Rush",
           "Tentarafoo",
-          "Power Charge",
+          "Poison Mist",
           "Separate"
+        ]
+      },
+      {
+        "name": "Chariot",
+        "hp": 1500,
+        "sp": 1000,
+        "resists": "-------nn-",
+        "skills": [
+          "Strike Attack",
+          "Kill Rush",
+          "Torrent Shot",
+          "Swift Strike",
+          "Evil Smile",
+          "Tentarafoo",
+          "Power Charge",
+          "Samarecarm"
         ]
       },
       {
         "name": "Justice",
         "hp": 1500,
-        "sp": 999,
-        "resists": "---rrrrnn-",
+        "sp": 1000,
+        "resists": "-------nn-",
         "skills": [
+          "Pierce Attack",
           "Twin Shot",
-          "Hamaon",
-          "Tarukaja",
-          "Separate"
+          "Torrent Shot",
+          "Myriad Arrows",
+          "Vile Assault",
+          "Hama",
+          "Samarecarm",
+          "Unite"
         ]
       }
     ]
@@ -1983,7 +2040,7 @@
       "agility": 33,
       "luck": 16
     },
-    "resists": "---ws-s---",
+    "resists": "---wr-r---",
     "skills": [
       "Pierce Attack",
       "Kill Rush",
@@ -2012,7 +2069,7 @@
       "agility": 26,
       "luck": 29
     },
-    "resists": "---ssws---",
+    "resists": "---rrwr---",
     "skills": [
       "Slash Attack",
       "Pulinpa",
@@ -2049,10 +2106,10 @@
       "Provoke",
       "Makarakarn"
     ],
-    "area": "Cocytus 1",
+    "area": "The Answer - Cocytus 1",
     "exp": 644,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
@@ -2080,7 +2137,7 @@
       "Ice Boost",
       "Wind Boost"
     ],
-    "area": "Cocytus 1",
+    "area": "The Answer - Cocytus 1",
     "exp": 1833,
     "drops": {
       "gem": "-",
@@ -2102,7 +2159,7 @@
       "agility": 18,
       "luck": 24
     },
-    "resists": "---d-wnwr-",
+    "resists": "---d-wnwp-",
     "skills": [
       "Pierce Attack",
       "Maragion",
@@ -2111,10 +2168,10 @@
       "Fire Boost",
       "Mudo Boost"
     ],
-    "area": "Cocytus 1",
+    "area": "The Answer - Cocytus 1",
     "exp": 644,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
@@ -2163,7 +2220,7 @@
       "agility": 25,
       "luck": 20
     },
-    "resists": "r-rrrr-nn-",
+    "resists": "r-rppp-nn-",
     "skills": [
       "Pierce Attack",
       "Zionga",
@@ -2197,7 +2254,7 @@
       "agility": 26,
       "luck": 8
     },
-    "resists": "sss--w----",
+    "resists": "rrr--w----",
     "skills": [
       "Slash Attack",
       "Kill Rush",
@@ -2233,10 +2290,10 @@
       "Ziodyne",
       "Garudyne"
     ],
-    "area": "Cocytus 2B",
+    "area": "The Answer - Cocytus 2B",
     "exp": 700,
     "drops": {
-      "gem": "-",
+      "gem": "Topaz",
       "item": "-"
     },
     "isBoss": false,
@@ -2274,7 +2331,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Soul Dancer B",
+    "name": "Soul Dancer",
     "arcana": "Lovers P",
     "level": 35,
     "hp": 800,
@@ -2292,14 +2349,14 @@
       "Agidyne",
       "Diarama"
     ],
-    "area": "Cocytus 9",
+    "area": "The Answer - Cocytus 9",
     "exp": 54,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Furious Gigas",
@@ -2314,7 +2371,7 @@
       "agility": 24,
       "luck": 21
     },
-    "resists": "-s-s-sww--",
+    "resists": "-r-r-rww--",
     "skills": [
       "Strike Attack",
       "Kill Rush",
@@ -2343,7 +2400,7 @@
       "agility": 24,
       "luck": 17
     },
-    "resists": "---n---wr-",
+    "resists": "---n---wp-",
     "skills": [
       "Slash Attack",
       "Mamudo",
@@ -2380,10 +2437,10 @@
       "Rakunda",
       "Re Patra"
     ],
-    "area": "Caina 1",
+    "area": "The Answer - Caina 1",
     "exp": 649,
     "drops": {
-      "gem": "-",
+      "gem": "Opal",
       "item": "-"
     },
     "isBoss": false,
@@ -2402,7 +2459,7 @@
       "agility": 14,
       "luck": 14
     },
-    "resists": "---ws-----",
+    "resists": "---wr-----",
     "skills": [
       "Pierce Attack",
       "Mabufula",
@@ -2421,7 +2478,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Brilliant Cyclops B",
+    "name": "Brilliant Cyclops",
     "arcana": "Hanged P",
     "level": 37,
     "hp": 1200,
@@ -2443,10 +2500,10 @@
       "Ice Amp",
       "Sharp Student"
     ],
-    "area": "Cocytus 9",
+    "area": "The Answer - Cocytus 9",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Broken Wheel",
       "item": "-"
     },
     "isBoss": false,
@@ -2465,7 +2522,7 @@
       "agility": 13,
       "luck": 15
     },
-    "resists": "----d--s--",
+    "resists": "----d--r--",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -2484,7 +2541,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Magical Magus B",
+    "name": "Magical Magus",
     "arcana": "Magician P",
     "level": 38,
     "hp": 700,
@@ -2507,7 +2564,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Blue Sigil",
@@ -2522,7 +2579,7 @@
       "agility": 26,
       "luck": 18
     },
-    "resists": "-w--d-d-r-",
+    "resists": "-w--d-d-p-",
     "skills": [
       "Slash Attack",
       "Mabufula",
@@ -2531,10 +2588,10 @@
       "Tetrakarn",
       "Evade Strike"
     ],
-    "area": "Cocytus 2",
+    "area": "The Answer - Cocytus 2",
     "exp": 1933,
     "drops": {
-      "gem": "-",
+      "gem": "Topaz",
       "item": "-"
     },
     "isBoss": false,
@@ -2560,17 +2617,17 @@
       "Media",
       "Rakukaja"
     ],
-    "area": "Caina 1",
+    "area": "The Answer - Caina 1",
     "exp": 649,
     "drops": {
-      "gem": "-",
+      "gem": "Aquamarine",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": true
   },
   {
-    "name": "Death Castle B",
+    "name": "Death Castle",
     "arcana": "Emperor P",
     "level": 38,
     "hp": 1000,
@@ -2596,14 +2653,14 @@
       "Fire Break",
       "Panic Boost"
     ],
-    "area": "Caina 7",
+    "area": "The Answer - Caina 7",
     "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Ill-fated Maya",
@@ -2626,10 +2683,10 @@
       "Rebellion",
       "Re Patra"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 487,
     "drops": {
-      "gem": "-",
+      "gem": "Topaz",
       "item": "-"
     },
     "isBoss": false,
@@ -2655,7 +2712,7 @@
       "Poisma",
       "Poison Boost"
     ],
-    "area": "Caina 1",
+    "area": "The Answer - Caina 1",
     "exp": 649,
     "drops": {
       "gem": "-",
@@ -2677,7 +2734,7 @@
       "agility": 22,
       "luck": 16
     },
-    "resists": "ssr--drwr-",
+    "resists": "ssp--dpwp-",
     "skills": [
       "Pierce Attack",
       "Zionga",
@@ -2686,10 +2743,10 @@
       "Marakunda",
       "Elec Boost"
     ],
-    "area": "Caina 1",
+    "area": "The Answer - Caina 1",
     "exp": 649,
     "drops": {
-      "gem": "-",
+      "gem": "Garnet",
       "item": "-"
     },
     "isBoss": false,
@@ -2699,20 +2756,31 @@
     "name": "Hermit",
     "arcana": "Hermit",
     "level": 39,
-    "hp": 4500,
-    "sp": 999,
-    "resists": "-----drnn-",
+    "hp": 3500,
+    "sp": 3500,
+    "resists": "-----d-nn-",
     "skills": [
-      "Giga Spark",
+      "Pierce Attack",
       "Zionga",
+      "Mazionga",
+      "Ziodyne",
+      "Mind Charge",
+      "Poison Mist",
       "Charge",
-      "Tarukaja"
+      "Giga Spark"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 25,
+      "magic": 30,
+      "endurance": 30,
+      "agility": 25,
+      "luck": 20
+    }
   },
   {
     "name": "Natural Dancer",
@@ -2760,7 +2828,7 @@
       "agility": 18,
       "luck": 25
     },
-    "resists": "r-s--dw-r-",
+    "resists": "p-s--dw-r-",
     "skills": [
       "Slash Attack",
       "Zionga",
@@ -2768,17 +2836,17 @@
       "Poison Mist",
       "Poison Boost"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 649,
     "drops": {
-      "gem": "-",
+      "gem": "Sapphire",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "El Dorado Beast B",
+    "name": "El Dorado Beast",
     "arcana": "Strength P",
     "level": 40,
     "hp": 1350,
@@ -2798,17 +2866,17 @@
       "Agilao",
       "Dodge Ice"
     ],
-    "area": "Caina 7",
+    "area": "The Answer - Caina 7",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Shining Beard",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
-    "name": "Merciless Maya B",
+    "name": "Merciless Maya",
     "arcana": "Priestess P",
     "level": 40,
     "hp": 1050,
@@ -2830,17 +2898,17 @@
       "Makarakarn",
       "Fire Amp"
     ],
-    "area": "Caina 14",
+    "area": "The Answer - Caina 14",
     "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
-    "name": "Arcane Turret B",
+    "name": "Arcane Turret",
     "arcana": "Chariot P",
     "level": 41,
     "hp": 1000,
@@ -2878,7 +2946,7 @@
       "agility": 31,
       "luck": 12
     },
-    "resists": "-r-----w--",
+    "resists": "-p-----w--",
     "skills": [
       "Slash Attack",
       "Gigantic Fist",
@@ -2907,14 +2975,14 @@
       "agility": 25,
       "luck": 28
     },
-    "resists": "s-----rnn-",
+    "resists": "s-----pnn-",
     "skills": [
       "Pierce Attack",
       "Mazionga",
       "Fatal End",
       "Sexy Dance"
     ],
-    "area": "Caina 1B",
+    "area": "The Answer - Caina 1B",
     "exp": 649,
     "drops": {
       "gem": "-",
@@ -2936,7 +3004,7 @@
       "agility": 23,
       "luck": 24
     },
-    "resists": "-w---d-r--",
+    "resists": "-w---d-p--",
     "skills": [
       "Strike Attack",
       "Zionga",
@@ -3031,7 +3099,7 @@
       "Power Charge",
       "Fire Boost"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 649,
     "drops": {
       "gem": "-",
@@ -3053,16 +3121,16 @@
       "agility": 9,
       "luck": 15
     },
-    "resists": "sss-wr-nn-",
+    "resists": "sss-wp-nn-",
     "skills": [
       "Slash Attack",
       "Mudo",
       "Mighty Swing"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 649,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
@@ -3081,14 +3149,14 @@
       "agility": 30,
       "luck": 20
     },
-    "resists": "-rrdw--nn-",
+    "resists": "-ppdw--nn-",
     "skills": [
       "Pierce Attack",
       "Agidyne",
       "Maragion",
       "Mind Charge"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 649,
     "drops": {
       "gem": "-",
@@ -3098,7 +3166,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Harem Dancer B",
+    "name": "Harem Dancer",
     "arcana": "Lovers P",
     "level": 44,
     "hp": 1700,
@@ -3110,7 +3178,7 @@
       "agility": 26,
       "luck": 25
     },
-    "resists": "r-n-d-dnn-",
+    "resists": "p-n-d-dnn-",
     "skills": [
       "Pierce Attack",
       "Heat Wave",
@@ -3123,14 +3191,14 @@
       "Charm Boost",
       "Sharp Student"
     ],
-    "area": "Caina 7",
+    "area": "The Answer - Caina 7",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Ebon Heart",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Light Balance",
@@ -3153,10 +3221,10 @@
       "Hama",
       "Hamaon"
     ],
-    "area": "Antenora 1",
+    "area": "The Answer - Antenora 1",
     "exp": 661,
     "drops": {
-      "gem": "-",
+      "gem": "Diamond",
       "item": "-"
     },
     "isBoss": false,
@@ -3205,7 +3273,7 @@
       "agility": 24,
       "luck": 16
     },
-    "resists": "n-n--rw---",
+    "resists": "n-n--pw---",
     "skills": [
       "Pierce Attack",
       "Mudo",
@@ -3213,10 +3281,10 @@
       "Heat Wave",
       "Evil Touch"
     ],
-    "area": "Antenora 1",
+    "area": "The Answer - Antenora 1",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Amethyst",
       "item": "-"
     },
     "isBoss": false,
@@ -3235,7 +3303,7 @@
       "agility": 27,
       "luck": 30
     },
-    "resists": "---d-nwnr-",
+    "resists": "---d-nwnp-",
     "skills": [
       "Pierce Attack",
       "Agilao",
@@ -3243,7 +3311,7 @@
       "Elec Boost",
       "Dodge Wind"
     ],
-    "area": "Caina 2",
+    "area": "The Answer - Caina 2",
     "exp": 777,
     "drops": {
       "gem": "-",
@@ -3272,7 +3340,7 @@
       "Fire Break",
       "Ice Break"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 661,
     "drops": {
       "gem": "-",
@@ -3294,7 +3362,7 @@
       "agility": 22,
       "luck": 25
     },
-    "resists": "wwwrrrr---",
+    "resists": "wwwpppp---",
     "skills": [
       "Slash Attack",
       "Garula",
@@ -3302,7 +3370,7 @@
       "Masukukaja",
       "Tetrakarn"
     ],
-    "area": "Antenora 1",
+    "area": "The Answer - Antenora 1",
     "exp": 881,
     "drops": {
       "gem": "-",
@@ -3324,17 +3392,17 @@
       "agility": 26,
       "luck": 25
     },
-    "resists": "---nw-r---",
+    "resists": "---nw-p---",
     "skills": [
       "Pierce Attack",
       "Hamaon",
       "Marin Karin",
       "Tentarafoo"
     ],
-    "area": "Antenora 1",
+    "area": "The Answer - Antenora 1",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Sapphire",
       "item": "-"
     },
     "isBoss": false,
@@ -3357,24 +3425,30 @@
       {
         "name": "Fortune",
         "hp": 3000,
-        "sp": 999,
+        "sp": 3000,
         "resists": "-------nn-",
         "skills": [
-          "Wheel of Fortune",
-          "Garula",
-          "Magarula"
+          "Strike Attack",
+          "Torrent Shot",
+          "Arrow Rain",
+          "Garudyne",
+          "Magarudyne",
+          "Wheel of Fortune"
         ]
       },
       {
         "name": "Strength",
-        "hp": 3000,
-        "sp": 999,
+        "hp": 4000,
+        "sp": 4000,
         "resists": "-------nn-",
         "skills": [
-          "Vajra Blast",
-          "Deathbound",
+          "Pierce Attack",
           "Heat Wave",
-          "Rakunda"
+          "Vile Assault",
+          "Tempest Slash",
+          "Gigantic Fist",
+          "Eerie Sound",
+          "Sexy Dance"
         ]
       }
     ]
@@ -3408,7 +3482,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Brave Wheel B",
+    "name": "Brave Wheel",
     "arcana": "Chariot P",
     "level": 47,
     "hp": 1500,
@@ -3420,7 +3494,7 @@
       "agility": 26,
       "luck": 22
     },
-    "resists": "rrrdw--nn-",
+    "resists": "rprdw--nn-",
     "skills": [
       "Strike Attack",
       "Fatal End",
@@ -3434,17 +3508,17 @@
       "Fire Amp",
       "Evade Ice"
     ],
-    "area": "Antenora 10",
+    "area": "The Answer - Antenora 10",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Fire Element",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
-    "name": "Hell Knight B",
+    "name": "Hell Knight",
     "arcana": "Emperor P",
     "level": 48,
     "hp": 1200,
@@ -3467,7 +3541,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Death Seeker",
@@ -3482,23 +3556,23 @@
       "agility": 55,
       "luck": 20
     },
-    "resists": "---n---wr-",
+    "resists": "---n---wp-",
     "skills": [
       "Strike Attack",
       "Mudoon",
       "Evil Smile"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Aquamarine",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Judgement Sword B",
+    "name": "Judgement Sword",
     "arcana": "Justice P",
     "level": 48,
     "hp": 1200,
@@ -3510,7 +3584,7 @@
       "agility": 26,
       "luck": 34
     },
-    "resists": "rrr--dwnn-",
+    "resists": "prr--dwnn-",
     "skills": [
       "Slash Attack",
       "Mighty Swing",
@@ -3524,14 +3598,14 @@
       "Elec Amp",
       "Evade Wind"
     ],
-    "area": "Antenora 10",
+    "area": "The Answer - Antenora 10",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Thunder Element",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Prime Magus",
@@ -3553,10 +3627,10 @@
       "Mabufula",
       "Rebellion"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Pearl",
       "item": "-"
     },
     "isBoss": false,
@@ -3583,7 +3657,7 @@
       "Tentarafoo",
       "Diarahan"
     ],
-    "area": "Antenora 1B",
+    "area": "The Answer - Antenora 1B",
     "exp": 1080,
     "drops": {
       "gem": "-",
@@ -3605,7 +3679,7 @@
       "agility": 35,
       "luck": 40
     },
-    "resists": "---nw-rss-",
+    "resists": "---nw-pss-",
     "skills": [
       "Slash Attack",
       "Mudo",
@@ -3613,17 +3687,17 @@
       "Hama",
       "Hamaon"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Emerald",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Ice Raven B",
+    "name": "Ice Raven",
     "arcana": "Hermit P",
     "level": 49,
     "hp": 1280,
@@ -3635,7 +3709,7 @@
       "agility": 43,
       "luck": 26
     },
-    "resists": "rrrwd-snn-",
+    "resists": "rrpwd-snn-",
     "skills": [
       "Pierce Attack",
       "Gale Slash",
@@ -3651,14 +3725,14 @@
       "Panic Boost",
       "Dodge Fire"
     ],
-    "area": "Antenora 10",
+    "area": "The Answer - Antenora 10",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Ice Element",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Wicked Turret",
@@ -3673,14 +3747,14 @@
       "agility": 18,
       "luck": 25
     },
-    "resists": "rrrs-w-w--",
+    "resists": "ppps-w-w--",
     "skills": [
       "Strike Attack",
       "Arrow Rain",
       "Vile Assault",
       "Power Charge"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 1081,
     "drops": {
       "gem": "-",
@@ -3732,7 +3806,7 @@
       "agility": 30,
       "luck": 35
     },
-    "resists": "rrnd---nn-",
+    "resists": "rpnd---nn-",
     "skills": [
       "Strike Attack",
       "High Counter",
@@ -3796,7 +3870,7 @@
       "agility": 21,
       "luck": 19
     },
-    "resists": "wwwrrrrrr-",
+    "resists": "wwwpppppp-",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -3804,17 +3878,17 @@
       "Gigantic Fist",
       "Last Resort"
     ],
-    "area": "Ptolomea 1",
+    "area": "The Answer - Ptolomea 1",
     "exp": 1050,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": true
   },
   {
-    "name": "Primitive Idol B",
+    "name": "Primitive Idol",
     "arcana": "Priestess P",
     "level": 50,
     "hp": 1250,
@@ -3826,7 +3900,7 @@
       "agility": 26,
       "luck": 35
     },
-    "resists": "---dnw-nr-",
+    "resists": "---dnw-np-",
     "skills": [
       "Pierce Attack",
       "Mabufula",
@@ -3837,14 +3911,14 @@
       "Hamaon",
       "Evade Elec"
     ],
-    "area": "Antenora 20",
+    "area": "The Answer - Antenora 20",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Throne of Ruin",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Red Sigil",
@@ -3868,10 +3942,10 @@
       "Mind Charge",
       "Evade Ice"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 2643,
     "drops": {
-      "gem": "-",
+      "gem": "Ruby",
       "item": "-"
     },
     "isBoss": false,
@@ -3897,17 +3971,17 @@
       "Gigantic Fist",
       "Diarama"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 881,
     "drops": {
-      "gem": "-",
+      "gem": "Opal",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Shouting Tiara B",
+    "name": "Shouting Tiara",
     "arcana": "Priestess P",
     "level": 50,
     "hp": 1150,
@@ -3927,14 +4001,14 @@
       "Tetrakarn",
       "Media"
     ],
-    "area": "Antenora 20",
+    "area": "The Answer - Antenora 20",
     "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Stasis Giant",
@@ -3958,7 +4032,7 @@
       "Elec Boost",
       "Evade Slash"
     ],
-    "area": "Antenora 2",
+    "area": "The Answer - Antenora 2",
     "exp": 860,
     "drops": {
       "gem": "-",
@@ -3968,7 +4042,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Wrathful Book B",
+    "name": "Wrathful Book",
     "arcana": "Priestess P",
     "level": 50,
     "hp": 1150,
@@ -3980,7 +4054,7 @@
       "agility": 33,
       "luck": 37
     },
-    "resists": "---wr-dnn-",
+    "resists": "---wp-dnn-",
     "skills": [
       "Pierce Attack",
       "Stagnant Air",
@@ -3990,14 +4064,14 @@
       "Masukunda",
       "Evade Fire"
     ],
-    "area": "Antenora 20",
+    "area": "The Answer - Antenora 20",
     "exp": 200,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Apostate Tower",
@@ -4019,10 +4093,10 @@
       "Mazionga",
       "Poison Mist"
     ],
-    "area": "Ptolomea 1",
+    "area": "The Answer - Ptolomea 1",
     "exp": 852,
     "drops": {
-      "gem": "-",
+      "gem": "Sapphire",
       "item": "-"
     },
     "isBoss": false,
@@ -4049,10 +4123,10 @@
       "Spirit Drain",
       "Mediarama"
     ],
-    "area": "Ptolomea 1",
+    "area": "The Answer - Ptolomea 1",
     "exp": 1045,
     "drops": {
-      "gem": "-",
+      "gem": "Garnet",
       "item": "-"
     },
     "isBoss": false,
@@ -4071,7 +4145,7 @@
       "agility": 20,
       "luck": 28
     },
-    "resists": "---wr--nw-",
+    "resists": "---wp--nw-",
     "skills": [
       "Strike Attack",
       "Bufula",
@@ -4109,7 +4183,7 @@
       "Agidyne",
       "Heat Wave"
     ],
-    "area": "Antenora 2B",
+    "area": "The Answer - Antenora 2B",
     "exp": 781,
     "drops": {
       "gem": "-",
@@ -4131,7 +4205,7 @@
       "agility": 25,
       "luck": 29
     },
-    "resists": "----wdr---",
+    "resists": "----wdp---",
     "skills": [
       "Strike Attack",
       "Garudyne",
@@ -4139,10 +4213,10 @@
       "Mazionga",
       "Mind Charge"
     ],
-    "area": "Ptolomea 1",
+    "area": "The Answer - Ptolomea 1",
     "exp": 3406,
     "drops": {
-      "gem": "-",
+      "gem": "Amethyst",
       "item": "-"
     },
     "isBoss": false,
@@ -4194,32 +4268,46 @@
     "isMiniBoss": false,
     "parts": [
       {
-        "name": "Hanged Man (Main Body)",
+        "name": "Hanged Man",
         "hp": 5500,
-        "sp": 999,
+        "sp": 5500,
         "resists": "-------nn-",
         "skills": [
-          "Akasha Arts",
+          "Strike Attack",
           "God's Hand",
-          "Megidola"
+          "Akasha Arts",
+          "Summon",
+          "Armed & Ready"
         ]
       },
       {
-        "name": "Left Wing",
-        "hp": 800,
-        "sp": 999,
-        "resists": "-------nn-",
+        "name": "Left Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "---n---nn-",
         "skills": [
-          "Summon Devious Maya"
+          "Slash Attack",
+          "Agilao"
         ]
       },
       {
-        "name": "Right Wing",
-        "hp": 800,
-        "sp": 999,
-        "resists": "-------nn-",
+        "name": "Middle Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "----n--nn-",
         "skills": [
-          "Summon Devious Maya"
+          "Slash Attack",
+          "Bufula"
+        ]
+      },
+      {
+        "name": "Right Statue",
+        "hp": 250,
+        "sp": 500,
+        "resists": "-----n-nn-",
+        "skills": [
+          "Slash Attack",
+          "Zionga"
         ]
       }
     ]
@@ -4237,7 +4325,7 @@
       "agility": 27,
       "luck": 14
     },
-    "resists": "-n--r-----",
+    "resists": "-n--p-----",
     "skills": [
       "Pierce Attack",
       "Bufudyne",
@@ -4255,7 +4343,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Cowardly Maya B",
+    "name": "Cowardly Maya",
     "arcana": "Magician P",
     "level": 55,
     "hp": 1000,
@@ -4282,14 +4370,14 @@
       "Dodge Fire",
       "Sharp Student"
     ],
-    "area": "Ptolomea 8",
+    "area": "The Answer - Ptolomea 8",
     "exp": 0,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Infinite Sand",
@@ -4304,7 +4392,7 @@
       "agility": 26,
       "luck": 33
     },
-    "resists": "s-dnw-r---",
+    "resists": "s-dnw-p---",
     "skills": [
       "Slash Attack",
       "Garudyne",
@@ -4313,7 +4401,7 @@
       "Eerie Sound",
       "Distress Boost"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1270,
     "drops": {
       "gem": "-",
@@ -4343,7 +4431,7 @@
       "Vile Assault",
       "Vicious Strike"
     ],
-    "area": "Ptolomea 2",
+    "area": "The Answer - Ptolomea 2",
     "exp": 1136,
     "drops": {
       "gem": "-",
@@ -4365,7 +4453,7 @@
       "agility": 24,
       "luck": 47
     },
-    "resists": "rn-s---nn-",
+    "resists": "pn-s---nn-",
     "skills": [
       "Strike Attack",
       "Arrow Rain",
@@ -4373,7 +4461,7 @@
       "Marakunda",
       "Power Charge"
     ],
-    "area": "Ptolomea 1B",
+    "area": "The Answer - Ptolomea 1B",
     "exp": 1136,
     "drops": {
       "gem": "-",
@@ -4383,7 +4471,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Wondrous Magus B",
+    "name": "Wondrous Magus",
     "arcana": "Magician P",
     "level": 55,
     "hp": 1650,
@@ -4395,7 +4483,7 @@
       "agility": 26,
       "luck": 28
     },
-    "resists": "rn-wr-dnn-",
+    "resists": "rn-wp-dnn-",
     "skills": [
       "Strike Attack",
       "Agidyne",
@@ -4411,14 +4499,14 @@
       "Dodge Fire",
       "Sharp Student"
     ],
-    "area": "Ptolomea 8",
+    "area": "The Answer - Ptolomea 8",
     "exp": 200,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Crazy Twins",
@@ -4433,7 +4521,7 @@
       "agility": 33,
       "luck": 34
     },
-    "resists": "---w-r-nw-",
+    "resists": "---w-p-nw-",
     "skills": [
       "Strike Attack",
       "Ziodyne",
@@ -4497,17 +4585,17 @@
       "agility": 33,
       "luck": 28
     },
-    "resists": "-------wr-",
+    "resists": "-------wp-",
     "skills": [
       "Strike Attack",
       "Mudoon",
       "Gigantic Fist",
       "Tarukaja"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1370,
     "drops": {
-      "gem": "-",
+      "gem": "Sapphire",
       "item": "-"
     },
     "isBoss": false,
@@ -4526,7 +4614,7 @@
       "agility": 58,
       "luck": 20
     },
-    "resists": "---r--wrr-",
+    "resists": "---p--wpp-",
     "skills": [
       "Strike Attack",
       "Agidyne",
@@ -4535,10 +4623,10 @@
       "Mudoon",
       "Provoke"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Emerald",
       "item": "-"
     },
     "isBoss": false,
@@ -4564,10 +4652,10 @@
       "Heat Wave",
       "Tetrakarn"
     ],
-    "area": "Ptolomea 2",
+    "area": "The Answer - Ptolomea 2",
     "exp": 1136,
     "drops": {
-      "gem": "-",
+      "gem": "Aquamarine",
       "item": "-"
     },
     "isBoss": false,
@@ -4586,17 +4674,17 @@
       "agility": 24,
       "luck": 31
     },
-    "resists": "--rr--nwr-",
+    "resists": "--pp--nwp-",
     "skills": [
       "Pierce Attack",
       "Megido",
       "Hamaon",
       "Mind Charge"
     ],
-    "area": "Ptolomea 2",
+    "area": "The Answer - Ptolomea 2",
     "exp": 852,
     "drops": {
-      "gem": "-",
+      "gem": "Diamond",
       "item": "-"
     },
     "isBoss": false,
@@ -4606,21 +4694,38 @@
     "name": "Chidori Yoshino",
     "arcana": "Hanged Man",
     "level": 56,
-    "hp": 4000,
-    "sp": 999,
+    "hp": 1200,
+    "sp": 1200,
     "resists": "---d---nn-",
     "skills": [
+      "Slash Attack",
+      "Agilao",
       "Agidyne",
       "Maragidyne",
-      "Spring of Life",
+      "Mudoon",
+      "Mamudoon",
+      "Poisma",
+      "Marin Karin",
+      "Sexy Dance",
+      "Matarunda",
+      "Marakunda",
+      "Masukunda",
       "Mind Charge",
-      "Tentarafoo"
+      "Tetrakarn",
+      "Spring of Life"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 35,
+      "magic": 35,
+      "endurance": 35,
+      "agility": 35,
+      "luck": 35
+    }
   },
   {
     "name": "Kaiden Musha",
@@ -4635,7 +4740,7 @@
       "agility": 45,
       "luck": 22
     },
-    "resists": "sss----w--",
+    "resists": "rrr----w--",
     "skills": [
       "Slash Attack",
       "Blade of Fury",
@@ -4666,7 +4771,7 @@
       "agility": 35,
       "luck": 25
     },
-    "resists": "-rrrrrrrn-",
+    "resists": "-rrrrrrpn-",
     "skills": [
       "Slash Attack",
       "Sharp Student",
@@ -4708,7 +4813,7 @@
       "Power Charge",
       "Last Resort"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -4741,10 +4846,10 @@
       "Mahamaon",
       "Megidola"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 4480,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
@@ -4781,7 +4886,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Stasis Giant B",
+    "name": "Stasis Giant",
     "arcana": "Justice P",
     "level": 58,
     "hp": 1400,
@@ -4804,10 +4909,10 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
-    "name": "Neo Minotaur B",
+    "name": "Neo Minotaur",
     "arcana": "Hanged P",
     "level": 58,
     "hp": 2500,
@@ -4834,14 +4939,14 @@
       "Mind Charge",
       "Wind Amp"
     ],
-    "area": "Ptolomea 17",
+    "area": "The Answer - Ptolomea 17",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Scarlet Choker",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Battle Wheel",
@@ -4893,10 +4998,10 @@
       "Bewilder",
       "Makarakarn"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Aquamarine",
       "item": "-"
     },
     "isBoss": false,
@@ -4923,7 +5028,7 @@
       "Sexy Dance",
       "Makarakarn"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1370,
     "drops": {
       "gem": "-",
@@ -4945,14 +5050,14 @@
       "agility": 16,
       "luck": 22
     },
-    "resists": "-nr-wrr---",
+    "resists": "-np-wpp---",
     "skills": [
       "Slash Attack",
       "Mabufudyne",
       "Megidola",
       "Tempest Slash"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -4974,7 +5079,7 @@
       "agility": 61,
       "luck": 23
     },
-    "resists": "--wnnnnwr-",
+    "resists": "--wnnnnwp-",
     "skills": [
       "Strike Attack",
       "Mazionga",
@@ -4983,7 +5088,7 @@
       "Poisma",
       "Stagnant Air"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -5013,7 +5118,7 @@
       "Tarukaja",
       "Sukukaja"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 5408,
     "drops": {
       "gem": "-",
@@ -5035,7 +5140,7 @@
       "agility": 18,
       "luck": 23
     },
-    "resists": "---s-nw---",
+    "resists": "---r-nw---",
     "skills": [
       "Strike Attack",
       "Maragion",
@@ -5052,7 +5157,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Royal Dancer B",
+    "name": "Royal Dancer",
     "arcana": "Lovers P",
     "level": 61,
     "hp": 1500,
@@ -5075,7 +5180,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Silver Dice",
@@ -5097,10 +5202,10 @@
       "Gigantic Fist",
       "Arrow Rain"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Opal",
       "item": "-"
     },
     "isBoss": false,
@@ -5119,7 +5224,7 @@
       "agility": 40,
       "luck": 33
     },
-    "resists": "---nnnnrn-",
+    "resists": "---nnnnpn-",
     "skills": [
       "Slash Attack",
       "Sharp Student",
@@ -5151,7 +5256,7 @@
       "agility": 63,
       "luck": 36
     },
-    "resists": "---r-ws---",
+    "resists": "---p-ws---",
     "skills": [
       "Pierce Attack",
       "Agidyne",
@@ -5159,10 +5264,10 @@
       "Mahamaon",
       "Sukukaja"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1096,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
@@ -5189,17 +5294,17 @@
       "Spirit Drain",
       "Mediarama"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Garnet",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Slaughter Drive B",
+    "name": "Slaughter Drive",
     "arcana": "Chariot P",
     "level": 62,
     "hp": 900,
@@ -5220,7 +5325,7 @@
       "Evade Elec",
       "Last Resort"
     ],
-    "area": "Judecca 8",
+    "area": "The Answer - Judecca 8",
     "exp": 200,
     "drops": {
       "gem": "-",
@@ -5230,7 +5335,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Spastic Turret B",
+    "name": "Spastic Turret",
     "arcana": "Chariot P",
     "level": 62,
     "hp": 4000,
@@ -5251,17 +5356,17 @@
       "Mind Charge",
       "Dodge Ice"
     ],
-    "area": "Judecca 8",
+    "area": "The Answer - Judecca 8",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Infernal Armor",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": true
   },
   {
-    "name": "Noble Seeker B",
+    "name": "Noble Seeker",
     "arcana": "Hermit P",
     "level": 63,
     "hp": 1700,
@@ -5284,7 +5389,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Amorous Snake",
@@ -5299,7 +5404,7 @@
       "agility": 29,
       "luck": 41
     },
-    "resists": "sssdw--rw-",
+    "resists": "sssdw--pw-",
     "skills": [
       "Pierce Attack",
       "Agidyne",
@@ -5310,17 +5415,17 @@
       "Mediarahan",
       "Re Patra"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1311,
     "drops": {
-      "gem": "-",
+      "gem": "Topaz",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Conceited Maya B",
+    "name": "Conceited Maya",
     "arcana": "Empress P",
     "level": 63,
     "hp": 2000,
@@ -5351,14 +5456,14 @@
       "Marakukaja",
       "Masukukaja"
     ],
-    "area": "Judecca 17",
+    "area": "The Answer - Judecca 17",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Bloody Horse",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Green Sigil",
@@ -5373,7 +5478,7 @@
       "agility": 34,
       "luck": 28
     },
-    "resists": "---w-d-r--",
+    "resists": "---w-d-p--",
     "skills": [
       "Slash Attack",
       "Ziodyne",
@@ -5381,17 +5486,17 @@
       "Megidola",
       "Sexy Dance"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": false
   },
   {
-    "name": "Jotun of Blood B",
+    "name": "Jotun of Blood",
     "arcana": "Hanged P",
     "level": 63,
     "hp": 1500,
@@ -5417,7 +5522,7 @@
       "Mind Charge",
       "Megidola"
     ],
-    "area": "Judecca 17",
+    "area": "The Answer - Judecca 17",
     "exp": 0,
     "drops": {
       "gem": "-",
@@ -5439,7 +5544,7 @@
       "agility": 26,
       "luck": 34
     },
-    "resists": "s------nw-",
+    "resists": "r------nw-",
     "skills": [
       "Slash Attack",
       "Heat Wave",
@@ -5479,7 +5584,7 @@
       "Dodge Slash",
       "Dodge Strike"
     ],
-    "area": "Judecca 2",
+    "area": "The Answer - Judecca 2",
     "exp": 980,
     "drops": {
       "gem": "-",
@@ -5501,7 +5606,7 @@
       "agility": 56,
       "luck": 28
     },
-    "resists": "---d---rr-",
+    "resists": "---d---pp-",
     "skills": [
       "Slash Attack",
       "Mudoon",
@@ -5509,7 +5614,7 @@
       "Megidola",
       "Mind Charge"
     ],
-    "area": "Judecca 1",
+    "area": "The Answer - Judecca 1",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -5531,7 +5636,7 @@
       "agility": 34,
       "luck": 37
     },
-    "resists": "-n-wr--rr-",
+    "resists": "-n-wp--pp-",
     "skills": [
       "Strike Attack",
       "Agidyne",
@@ -5540,10 +5645,10 @@
       "Tentarafoo",
       "Mind Charge"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 6553,
     "drops": {
-      "gem": "-",
+      "gem": "Pearl",
       "item": "-"
     },
     "isBoss": false,
@@ -5562,7 +5667,7 @@
       "agility": 12,
       "luck": 17
     },
-    "resists": "-r---dwss-",
+    "resists": "-p---dwss-",
     "skills": [
       "Strike Attack",
       "Ziodyne",
@@ -5572,10 +5677,10 @@
       "Elec Break",
       "Power Charge"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Amethyst",
       "item": "-"
     },
     "isBoss": false,
@@ -5622,7 +5727,7 @@
       "agility": 24,
       "luck": 25
     },
-    "resists": "---sn--w--",
+    "resists": "---rn--w--",
     "skills": [
       "Slash Attack",
       "Agidyne",
@@ -5682,7 +5787,7 @@
       "agility": 23,
       "luck": 20
     },
-    "resists": "ddd----rr-",
+    "resists": "ddd----pp-",
     "skills": [
       "Slash Attack",
       "Mudoon",
@@ -5692,10 +5797,10 @@
       "Deathbound",
       "Myriad Arrows"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1827,
     "drops": {
-      "gem": "-",
+      "gem": "Turquoise",
       "item": "-"
     },
     "isBoss": false,
@@ -5714,7 +5819,7 @@
       "agility": 16,
       "luck": 33
     },
-    "resists": "r--wd--r--",
+    "resists": "p--wd--p--",
     "skills": [
       "Slash Attack",
       "Mabufudyne",
@@ -5723,7 +5828,7 @@
       "Virus Breath",
       "Mind Charge"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -5733,7 +5838,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Carnal Snake B",
+    "name": "Carnal Snake",
     "arcana": "Lovers P",
     "level": 67,
     "hp": 1600,
@@ -5756,7 +5861,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Loss Giant",
@@ -5778,7 +5883,7 @@
       "Vile Assault",
       "Power Charge"
     ],
-    "area": "Judecca 2B",
+    "area": "The Answer - Judecca 2B",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -5800,7 +5905,7 @@
       "agility": 22,
       "luck": 27
     },
-    "resists": "----ndwrr-",
+    "resists": "----ndwpp-",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -5840,10 +5945,10 @@
       "Diarahan",
       "Mind Charge"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 6553,
     "drops": {
-      "gem": "-",
+      "gem": "Diamond",
       "item": "-"
     },
     "isBoss": false,
@@ -5862,7 +5967,7 @@
       "agility": 33,
       "luck": 37
     },
-    "resists": "----wn-rw-",
+    "resists": "----wn-pw-",
     "skills": [
       "Strike Attack",
       "Mahama",
@@ -5871,10 +5976,10 @@
       "Matarunda",
       "Ghastly Wail"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 1638,
     "drops": {
-      "gem": "-",
+      "gem": "Ruby",
       "item": "-"
     },
     "isBoss": false,
@@ -5893,7 +5998,7 @@
       "agility": 34,
       "luck": 46
     },
-    "resists": "s---wr----",
+    "resists": "s---wp----",
     "skills": [
       "Slash Attack",
       "Maziodyne",
@@ -5901,7 +6006,7 @@
       "Masukunda",
       "Spirit Drain"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 1638,
     "drops": {
       "gem": "-",
@@ -5923,7 +6028,7 @@
       "agility": 24,
       "luck": 28
     },
-    "resists": "rrr--w-ss-",
+    "resists": "ppp--w-ss-",
     "skills": [
       "Strike Attack",
       "Primal Force",
@@ -5931,7 +6036,7 @@
       "Marakunda",
       "Power Charge"
     ],
-    "area": "Empyrean 1",
+    "area": "The Answer - Empyrean 1",
     "exp": 1827,
     "drops": {
       "gem": "-",
@@ -5953,7 +6058,7 @@
       "agility": 55,
       "luck": 40
     },
-    "resists": "-----ddrw-",
+    "resists": "-----ddpw-",
     "skills": [
       "Slash Attack",
       "Garudyne",
@@ -5961,10 +6066,10 @@
       "Magarudyne",
       "Masukukaja"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 1538,
     "drops": {
-      "gem": "-",
+      "gem": "Onyx",
       "item": "-"
     },
     "isBoss": false,
@@ -5990,10 +6095,10 @@
       "Vorpal Blade",
       "Akasha Arts"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 1638,
     "drops": {
-      "gem": "-",
+      "gem": "Opal",
       "item": "-"
     },
     "isBoss": false,
@@ -6031,7 +6136,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Acheron Seeker B",
+    "name": "Acheron Seeker",
     "arcana": "Hermit P",
     "level": 70,
     "hp": 2000,
@@ -6043,7 +6148,7 @@
       "agility": 65,
       "luck": 36
     },
-    "resists": "---wrwrnn-",
+    "resists": "---wpwpnn-",
     "skills": [
       "Strike Attack",
       "Agidyne",
@@ -6061,14 +6166,14 @@
       "Evade Fire",
       "Evade Elec"
     ],
-    "area": "Empyrean 9",
+    "area": "The Answer - Empyrean 9",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "All-Seeing Eye",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Emperor Beetle",
@@ -6091,7 +6196,7 @@
       "Poison Mist",
       "Marakunda"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 1638,
     "drops": {
       "gem": "-",
@@ -6123,10 +6228,10 @@
       "Masukunda",
       "Wind Break"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 2184,
     "drops": {
-      "gem": "-",
+      "gem": "Emerald",
       "item": "-"
     },
     "isBoss": false,
@@ -6145,7 +6250,7 @@
       "agility": 42,
       "luck": 45
     },
-    "resists": "s-sd-r-nr-",
+    "resists": "s-sd-p-np-",
     "skills": [
       "Pierce Attack",
       "Maragidyne",
@@ -6153,7 +6258,7 @@
       "Megidolaon",
       "Mind Charge"
     ],
-    "area": "Empyrean 1B",
+    "area": "The Answer - Empyrean 1B",
     "exp": 2184,
     "drops": {
       "gem": "-",
@@ -6175,14 +6280,14 @@
       "agility": 34,
       "luck": 13
     },
-    "resists": "sssw---rw-",
+    "resists": "sssw---pw-",
     "skills": [
       "Pierce Attack",
       "Brave Blade",
       "Marakunda",
       "Power Charge"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 6553,
     "drops": {
       "gem": "-",
@@ -6192,7 +6297,7 @@
     "isMiniBoss": false
   },
   {
-    "name": "Rebellious Cyclops B",
+    "name": "Rebellious Cyclops",
     "arcana": "Hanged P",
     "level": 70,
     "hp": 3700,
@@ -6220,7 +6325,7 @@
       "Evade Pierce",
       "Apt Pupil"
     ],
-    "area": "Empyrean 9",
+    "area": "The Answer - Empyrean 9",
     "exp": 0,
     "drops": {
       "gem": "-",
@@ -6230,7 +6335,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Fierce Cyclops B",
+    "name": "Fierce Cyclops",
     "arcana": "Hanged P",
     "level": 71,
     "hp": 1700,
@@ -6276,7 +6381,7 @@
       "Provoke",
       "Power Charge"
     ],
-    "area": "Empyrean 2",
+    "area": "The Answer - Empyrean 2",
     "exp": 2184,
     "drops": {
       "gem": "-",
@@ -6298,7 +6403,7 @@
       "agility": 43,
       "luck": 47
     },
-    "resists": "---wr-d---",
+    "resists": "---wp-d---",
     "skills": [
       "Pierce Attack",
       "Magarudyne",
@@ -6352,40 +6457,81 @@
   {
     "name": "Jin Shirato",
     "arcana": "Hermit",
-    "level": 73,
-    "hp": 5500,
-    "sp": 999,
-    "resists": "---r---nn-",
+    "level": 74,
+    "hp": 5000,
+    "sp": 5000,
+    "resists": "---p---np-",
     "skills": [
-      "Maragidyne",
+      "Fire Attack",
+      "Fatal End",
+      "Blade of Fury",
+      "Gigantic Fist",
+      "Swift Strike",
+      "Torrent Shot",
+      "Arrow Rain",
+      "Agidyne",
+      "Maragion",
+      "Bufudyne",
+      "Mabufula",
+      "Ziodyne",
+      "Mazionga",
+      "Garudyne",
+      "Magarula",
+      "Hamaon",
+      "Mahama",
       "Mudoon",
+      "Mamudo",
+      "Megido",
+      "Stagnant Air",
       "Poison Mist",
-      "Flashbomb"
+      "Sexy Dance",
+      "Infuriate"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 45,
+      "magic": 50,
+      "endurance": 45,
+      "agility": 45,
+      "luck": 45
+    }
   },
   {
     "name": "Takaya Sakaki",
     "arcana": "Fortune",
-    "level": 74,
-    "hp": 6500,
-    "sp": 999,
-    "resists": "-------dd-",
+    "level": 75,
+    "hp": 7000,
+    "sp": 7000,
+    "resists": "-------pn-",
     "skills": [
-      "Megidolaon",
-      "Kougaon",
-      "Eigaon",
-      "Mind Charge"
+      "Pierce Attack",
+      "Agidyne",
+      "Bufudyne",
+      "Ziodyne",
+      "Garudyne",
+      "Megidola",
+      "Mind Charge",
+      "Fire Amp",
+      "Ice Amp",
+      "Elec Amp",
+      "Wind Amp"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "Vanilla / FES / Portable",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 45,
+      "magic": 60,
+      "endurance": 45,
+      "agility": 45,
+      "luck": 50
+    }
   },
   {
     "name": "Chaos Cyclops",
@@ -6412,7 +6558,7 @@
       "Maziodyne",
       "Magarudyne"
     ],
-    "area": "Empyrean 2B",
+    "area": "The Answer - Empyrean 2B",
     "exp": 2184,
     "drops": {
       "gem": "-",
@@ -6422,7 +6568,7 @@
     "isMiniBoss": true
   },
   {
-    "name": "Kaiden Musha B",
+    "name": "Kaiden Musha",
     "arcana": "Strength P",
     "level": 76,
     "hp": 1800,
@@ -6443,17 +6589,17 @@
       "High Counter",
       "Hama Boost"
     ],
-    "area": "Empyrean 19",
+    "area": "The Answer - Empyrean 19",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Red Quillon",
       "item": "-"
     },
     "isBoss": false,
     "isMiniBoss": true
   },
   {
-    "name": "Onnen Musha B",
+    "name": "Onnen Musha",
     "arcana": "Strength P",
     "level": 76,
     "hp": 600,
@@ -6476,10 +6622,10 @@
       "Mudo Boost",
       "Poison Boost"
     ],
-    "area": "Empyrean 19",
+    "area": "The Answer - Empyrean 19",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "Black Quillon",
       "item": "-"
     },
     "isBoss": false,
@@ -6501,148 +6647,259 @@
     "phases": [
       {
         "name": "Fool Phase",
-        "hp": 1500,
-        "sp": 999,
+        "hp": 1200,
+        "sp": 2000,
         "resists": "-------nn-",
         "skills": [
-          "Almighty Attack"
+          "Arcana Shift"
         ]
       },
       {
         "name": "Magician Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "---d---nn-",
         "skills": [
+          "Agi",
+          "Maragi",
+          "Agilao",
+          "Maragion",
           "Agidyne",
-          "Maragidyne"
+          "Maragidyne",
+          "Fire Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Priestess Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "----d--nn-",
         "skills": [
+          "Bufu",
+          "Mabufu",
+          "Bufula",
+          "Mabufula",
           "Bufudyne",
-          "Mabufudyne"
+          "Mabufudyne",
+          "Ice Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Empress Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "------dnn-",
+        "sp": 2000,
+        "resists": "------nnn-",
         "skills": [
+          "Garu",
+          "Magaru",
+          "Garula",
+          "Magarula",
           "Garudyne",
-          "Magarudyne"
+          "Magarudyne",
+          "Wind Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Emperor Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-----d-nn-",
+        "sp": 2000,
+        "resists": "-----n-nn-",
         "skills": [
+          "Zio",
+          "Mazio",
+          "Zionga",
+          "Mazionga",
           "Ziodyne",
-          "Maziodyne"
+          "Maziodyne",
+          "Elec Break",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hierophant Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-n-----nn-",
+        "sp": 2000,
+        "resists": "-n-----pp-",
         "skills": [
-          "God's Hand",
-          "Revolution"
+          "Fatal End",
+          "Cruel Attack",
+          "Vile Assault",
+          "Rebellion",
+          "Revolution",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Lovers Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "------nnn-",
         "skills": [
+          "Holy Arrow",
+          "Pulinpa",
+          "Tentarafoo",
           "Marin Karin",
-          "Holy Arrow"
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Chariot Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "nnn----nn-",
         "skills": [
+          "Heat Wave",
           "God's Hand",
-          "Power Charge"
+          "Power Charge",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Justice Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-------nn-",
+        "sp": 2000,
+        "resists": "---nn--pn-",
         "skills": [
+          "Mahama",
           "Hamaon",
-          "Mahamaon"
+          "Tarukaja",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hermit Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "-----nnnn-",
+        "sp": 2000,
+        "resists": "------nnn-",
         "skills": [
-          "Thunder Reign",
-          "Tetrakarn"
+          "Mamudo",
+          "Mudoon",
+          "Mamudoon",
+          "Tetrakarn",
+          "Makarakarn",
+          "Tentarafoo",
+          "Poisma",
+          "Foul Breath",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Fortune Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "---nnnnnn-",
         "skills": [
-          "Megidolaon"
+          "Agi",
+          "Maragi",
+          "Agilao",
+          "Maragion",
+          "Agidyne",
+          "Maragidyne",
+          "Bufu",
+          "Mabufu",
+          "Bufula",
+          "Mabufula",
+          "Bufudyne",
+          "Mabufudyne",
+          "Zio",
+          "Mazio",
+          "Zionga",
+          "Mazionga",
+          "Ziodyne",
+          "Maziodyne",
+          "Garu",
+          "Magaru",
+          "Garula",
+          "Magarula",
+          "Garudyne",
+          "Magarudyne",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Strength Phase",
         "hp": 1500,
-        "sp": 999,
+        "sp": 2000,
         "resists": "nnn----nn-",
         "skills": [
+          "Tempest Slash",
           "Deathbound",
-          "Rakunda"
+          "Rakunda",
+          "Power Charge",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Hanged Man Phase",
         "hp": 1500,
-        "sp": 999,
-        "resists": "rrn----nn-",
+        "sp": 2000,
+        "resists": "-------nn-",
         "skills": [
-          "Akasha Arts",
-          "Mudoon"
+          "Mudo",
+          "Mudoon",
+          "Mind Charge",
+          "Evil Touch",
+          "Megidola",
+          "Ghastly Wail",
+          "Almighty Attack",
+          "Arcana Shift"
         ]
       },
       {
         "name": "Death Phase (True Form)",
         "hp": 6000,
-        "sp": 9999,
+        "sp": 20000,
         "resists": "-------nn-",
         "skills": [
-          "Night Queen",
-          "Almighty Attack",
+          "Agidyne",
+          "Maragidyne",
+          "Bufudyne",
+          "Mabufudyne",
+          "Ziodyne",
+          "Maziodyne",
+          "Garudyne",
+          "Magarudyne",
+          "Tarukaja",
+          "Matarunda",
+          "Rakukaja",
+          "Marakunda",
+          "Sukukaja",
+          "Masukunda",
+          "Dekaja",
+          "Dekunda",
+          "Power Charge",
+          "Mind Charge",
+          "Fire Break",
+          "Ice Break",
+          "Elec Break",
+          "Wind Break",
+          "Evil Smile",
+          "Tentarafoo",
           "Poison Mist",
-          "Megidolaon"
+          "Megidola",
+          "Almighty Attack",
+          "Moonless Gown",
+          "Night Queen"
         ]
       }
     ]
   },
   {
-    "name": "Tenjin Musha B",
+    "name": "Tenjin Musha",
     "arcana": "Strength P",
     "level": 77,
     "hp": 2000,
@@ -6666,10 +6923,10 @@
       "Mediarama",
       "Premonition"
     ],
-    "area": "Empyrean 19",
+    "area": "The Answer - Empyrean 19",
     "exp": 0,
     "drops": {
-      "gem": "-",
+      "gem": "White Quillon",
       "item": "-"
     },
     "isBoss": false,
@@ -6680,20 +6937,53 @@
     "arcana": "Death",
     "level": 80,
     "hp": 12000,
-    "sp": 9999,
+    "sp": 15000,
     "resists": "-------nn-",
     "skills": [
-      "Primal Darkness",
-      "Dark Embrace",
-      "Megidolaon",
+      "Almighty Attack",
+      "Deathbound",
+      "Arrow Rain",
+      "Myriad Arrows",
+      "Vicious Strike",
+      "Akasha Arts",
+      "Agidyne",
+      "Maragidyne",
+      "Ragnarok",
+      "Bufudyne",
       "Mabufudyne",
-      "Maragidyne"
+      "Niflheim",
+      "Ziodyne",
+      "Maziodyne",
+      "Thunder Reign",
+      "Garudyne",
+      "Magarudyne",
+      "Panta Rhei",
+      "Power Charge",
+      "Mind Charge",
+      "Fire Break",
+      "Ice Break",
+      "Elec Break",
+      "Wind Break",
+      "Fire Amp",
+      "Ice Amp",
+      "Elec Amp",
+      "Wind Amp",
+      "Ailment Boost",
+      "Apt Pupil",
+      "Dark Embrace"
     ],
     "area": "Boss",
     "exp": 0,
     "version": "FES Exclusive (The Answer)",
     "isBoss": true,
-    "isMiniBoss": false
+    "isMiniBoss": false,
+    "stats": {
+      "strength": 80,
+      "magic": 75,
+      "endurance": 60,
+      "agility": 68,
+      "luck": 70
+    }
   },
   {
     "name": "Tenjin Musha",
@@ -6779,7 +7069,7 @@
       "Black Viper",
       "Sharp Student"
     ],
-    "area": "Empyrean 2B",
+    "area": "The Answer - Empyrean 2B",
     "exp": 5184,
     "drops": {
       "gem": "-",
@@ -6807,6 +7097,4127 @@
     "exp": 0,
     "version": "Secret Boss (FES & Portable)",
     "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Insidious Maya",
+    "arcana": "Lovers",
+    "level": 32,
+    "hp": 208,
+    "sp": 102,
+    "stats": {
+      "strength": 18,
+      "magic": 22,
+      "endurance": 19,
+      "agility": 19,
+      "luck": 25
+    },
+    "resists": "----w-r---",
+    "skills": [
+      "Slash Attack",
+      "Eerie Sound",
+      "Life Drain",
+      "Diarama"
+    ],
+    "area": "Yabbashah II 90-113",
+    "exp": 206,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Justice Sword",
+    "arcana": "Justice",
+    "level": 32,
+    "hp": 240,
+    "sp": 118,
+    "stats": {
+      "strength": 34,
+      "magic": 18,
+      "endurance": 15,
+      "agility": 14,
+      "luck": 22
+    },
+    "resists": "-----rw---",
+    "skills": [
+      "Slash Attack",
+      "Mighty Swing",
+      "Zionga"
+    ],
+    "area": "Yabbashah II 90-113",
+    "exp": 343,
+    "drops": {
+      "gem": "Onyx",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Constancy Relic",
+    "arcana": "Empress",
+    "level": 39,
+    "hp": 252,
+    "sp": 143,
+    "stats": {
+      "strength": 21,
+      "magic": 31,
+      "endurance": 32,
+      "agility": 15,
+      "luck": 19
+    },
+    "resists": "---w--n---",
+    "skills": [
+      "Pierce Attack",
+      "Media",
+      "Garudyne",
+      "Rakukaja",
+      "Re Patra"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 590,
+    "drops": {
+      "gem": "Turquoise",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Ill-fated Maya",
+    "arcana": "Chariot",
+    "level": 39,
+    "hp": 279,
+    "sp": 137,
+    "stats": {
+      "strength": 30,
+      "magic": 16,
+      "endurance": 31,
+      "agility": 19,
+      "luck": 22
+    },
+    "resists": "-r---ww---",
+    "skills": [
+      "Slash Attack",
+      "Assault Dive",
+      "Swift Strike"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 354,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Blue Sigil",
+    "arcana": "Hierophant",
+    "level": 40,
+    "hp": 260,
+    "sp": 148,
+    "stats": {
+      "strength": 25,
+      "magic": 33,
+      "endurance": 28,
+      "agility": 20,
+      "luck": 18
+    },
+    "resists": "----d---w-",
+    "skills": [
+      "Slash Attack",
+      "Bufudyne",
+      "Mabufula",
+      "Bewilder"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 767,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Champion Knight",
+    "arcana": "Emperor",
+    "level": 40,
+    "hp": 269,
+    "sp": 132,
+    "stats": {
+      "strength": 28,
+      "magic": 28,
+      "endurance": 27,
+      "agility": 22,
+      "luck": 16
+    },
+    "resists": "rrr--dw---",
+    "skills": [
+      "Pierce Attack",
+      "Heat Wave",
+      "Sukunda",
+      "Zionga"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 590,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Tranquil Idol",
+    "arcana": "Priestess",
+    "level": 41,
+    "hp": 247,
+    "sp": 140,
+    "stats": {
+      "strength": 19,
+      "magic": 37,
+      "endurance": 17,
+      "agility": 18,
+      "luck": 24
+    },
+    "resists": "---n---pw-",
+    "skills": [
+      "Pierce Attack",
+      "Twin Shot",
+      "Marakukaja",
+      "Hama",
+      "Hamaon"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 590,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Elegant Mother",
+    "arcana": "Empress",
+    "level": 43,
+    "hp": 252,
+    "sp": 143,
+    "stats": {
+      "strength": 30,
+      "magic": 34,
+      "endurance": 24,
+      "agility": 18,
+      "luck": 21
+    },
+    "resists": "----rwn-w-",
+    "skills": [
+      "Strike Attack",
+      "Media",
+      "Magarula",
+      "Mabufula"
+    ],
+    "area": "Tziah I 126-138",
+    "exp": 590,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Arcane Turret",
+    "arcana": "Chariot",
+    "level": 46,
+    "hp": 1008,
+    "sp": 426,
+    "stats": {
+      "strength": 54,
+      "magic": 9,
+      "endurance": 43,
+      "agility": 11,
+      "luck": 13
+    },
+    "resists": "-nn--w----",
+    "skills": [
+      "Strike Attack",
+      "Vile Assault",
+      "Tarukaja"
+    ],
+    "area": "Tziah I 115-138",
+    "exp": 1180,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Liberating Idol",
+    "arcana": "Priestess",
+    "level": 47,
+    "hp": 290,
+    "sp": 165,
+    "stats": {
+      "strength": 25,
+      "magic": 46,
+      "endurance": 23,
+      "agility": 24,
+      "luck": 30
+    },
+    "resists": "---nw-p---",
+    "skills": [
+      "Pierce Attack",
+      "Garudyne",
+      "Evil Touch",
+      "Mabufula",
+      "Ghastly Wail",
+      "Dodge Ice"
+    ],
+    "area": "Tziah II 140-163",
+    "exp": 700,
+    "drops": {
+      "gem": "Aquamarine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Flowing Sand",
+    "arcana": "Fortune",
+    "level": 48,
+    "hp": 292,
+    "sp": 144,
+    "stats": {
+      "strength": 24,
+      "magic": 45,
+      "endurance": 33,
+      "agility": 23,
+      "luck": 26
+    },
+    "resists": "wwwpppp---",
+    "skills": [
+      "Slash Attack",
+      "Magarula",
+      "Maragion",
+      "Tetrakarn"
+    ],
+    "area": "Tziah II 140-150",
+    "exp": 700,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Order Giant",
+    "arcana": "Justice",
+    "level": 48,
+    "hp": 296,
+    "sp": 146,
+    "stats": {
+      "strength": 45,
+      "magic": 43,
+      "endurance": 39,
+      "agility": 9,
+      "luck": 15
+    },
+    "resists": "rrr-wp----",
+    "skills": [
+      "Slash Attack",
+      "Heat Wave",
+      "Tarukaja"
+    ],
+    "area": "Tziah II 140-163",
+    "exp": 700,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Death Seeker",
+    "arcana": "Hermit",
+    "level": 49,
+    "hp": 277,
+    "sp": 158,
+    "stats": {
+      "strength": 19,
+      "magic": 41,
+      "endurance": 21,
+      "agility": 55,
+      "luck": 18
+    },
+    "resists": "---n---wp-",
+    "skills": [
+      "Strike Attack",
+      "Maragion",
+      "Mudo",
+      "Mamudo",
+      "Mudoon"
+    ],
+    "area": "Tziah II 140-163",
+    "exp": 700,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Solid Castle",
+    "arcana": "Emperor",
+    "level": 49,
+    "hp": 269,
+    "sp": 132,
+    "stats": {
+      "strength": 35,
+      "magic": 43,
+      "endurance": 49,
+      "agility": 11,
+      "luck": 16
+    },
+    "resists": "-----nw---",
+    "skills": [
+      "Strike Attack",
+      "Agilao",
+      "Zionga",
+      "Poisma"
+    ],
+    "area": "Tziah II 140-150",
+    "exp": 910,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Conviction Sword",
+    "arcana": "Justice",
+    "level": 51,
+    "hp": 296,
+    "sp": 146,
+    "stats": {
+      "strength": 28,
+      "magic": 50,
+      "endurance": 26,
+      "agility": 24,
+      "luck": 32
+    },
+    "resists": "r-r---w---",
+    "skills": [
+      "Slash Attack",
+      "Marakunda",
+      "Mighty Swing",
+      "Counter"
+    ],
+    "area": "Tziah II 151-163",
+    "exp": 700,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Regal Mother",
+    "arcana": "Empress",
+    "level": 53,
+    "hp": 294,
+    "sp": 167,
+    "stats": {
+      "strength": 39,
+      "magic": 43,
+      "endurance": 32,
+      "agility": 24,
+      "luck": 28
+    },
+    "resists": "----nwdnw-",
+    "skills": [
+      "Strike Attack",
+      "Mediarama",
+      "Magarula",
+      "Mabufula",
+      "Rakukaja",
+      "Wind Boost"
+    ],
+    "area": "Tziah II 151-163",
+    "exp": 700,
+    "drops": {
+      "gem": "Turquoise",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Judgement Sword",
+    "arcana": "Justice P",
+    "level": 54,
+    "hp": 1300,
+    "sp": 169,
+    "stats": {
+      "strength": 49,
+      "magic": 32,
+      "endurance": 28,
+      "agility": 32,
+      "luck": 34
+    },
+    "resists": "rrrr-d-nn-",
+    "skills": [
+      "Slash Attack"
+    ],
+    "area": "Harabah 171",
+    "exp": 1079,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Imprudent Maya",
+    "arcana": "Fortune",
+    "level": 55,
+    "hp": 338,
+    "sp": 166,
+    "stats": {
+      "strength": 34,
+      "magic": 34,
+      "endurance": 34,
+      "agility": 34,
+      "luck": 34
+    },
+    "resists": "---nww----",
+    "skills": [
+      "Slash Attack",
+      "Agilao",
+      "Agidyne",
+      "Rakunda",
+      "Sukunda",
+      "Tarunda"
+    ],
+    "area": "Harabah 165-179",
+    "exp": 432,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Apostate Tower",
+    "arcana": "Hierophant",
+    "level": 56,
+    "hp": 302,
+    "sp": 172,
+    "stats": {
+      "strength": 35,
+      "magic": 44,
+      "endurance": 30,
+      "agility": 33,
+      "luck": 33
+    },
+    "resists": "---wrd----",
+    "skills": [
+      "Pierce Attack",
+      "Mazionga",
+      "Poison Mist",
+      "Virus Breath",
+      "Elec Boost"
+    ],
+    "area": "Harabah 165-179",
+    "exp": 720,
+    "drops": {
+      "gem": "Onyx",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mighty Beast",
+    "arcana": "Strength",
+    "level": 57,
+    "hp": 367,
+    "sp": 456,
+    "stats": {
+      "strength": 45,
+      "magic": 30,
+      "endurance": 41,
+      "agility": 33,
+      "luck": 29
+    },
+    "resists": "-------wp-",
+    "skills": [
+      "Strike Attack",
+      "Mudoon",
+      "Gigantic Fist",
+      "Tarukaja"
+    ],
+    "area": "Harabah 165-179",
+    "exp": 720,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Scarlet Turret",
+    "arcana": "Chariot",
+    "level": 58,
+    "hp": 363,
+    "sp": 154,
+    "stats": {
+      "strength": 67,
+      "magic": 16,
+      "endurance": 56,
+      "agility": 18,
+      "luck": 24
+    },
+    "resists": "pn-r-w----",
+    "skills": [
+      "Strike Attack",
+      "Arrow Rain",
+      "Matarukaja",
+      "Maragion",
+      "Agilao"
+    ],
+    "area": "Harabah 165-179",
+    "exp": 1440,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Immoral Snake",
+    "arcana": "Lovers",
+    "level": 59,
+    "hp": 326,
+    "sp": 160,
+    "stats": {
+      "strength": 43,
+      "magic": 50,
+      "endurance": 29,
+      "agility": 25,
+      "luck": 37
+    },
+    "resists": "--w---nww-",
+    "skills": [
+      "Pierce Attack",
+      "Tentarafoo",
+      "Foul Breath",
+      "Marin Karin",
+      "Sexy Dance"
+    ],
+    "area": "Harabah 181-189",
+    "exp": 720,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Hell Knight",
+    "arcana": "Emperor",
+    "level": 60,
+    "hp": 314,
+    "sp": 154,
+    "stats": {
+      "strength": 40,
+      "magic": 44,
+      "endurance": 39,
+      "agility": 33,
+      "luck": 31
+    },
+    "resists": "n-n--pw---",
+    "skills": [
+      "Pierce Attack",
+      "Vile Assault",
+      "Maziodyne",
+      "Power Charge",
+      "Rakunda"
+    ],
+    "area": "Harabah 181-189",
+    "exp": 720,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Angry Table",
+    "arcana": "Magician",
+    "level": 61,
+    "hp": 238,
+    "sp": 136,
+    "stats": {
+      "strength": 14,
+      "magic": 33,
+      "endurance": 22,
+      "agility": 22,
+      "luck": 21
+    },
+    "resists": "w---n-w---",
+    "skills": [
+      "Strike Attack",
+      "Bufudyne",
+      "Mabufula",
+      "Tentarafoo",
+      "Tetrakarn"
+    ],
+    "area": "Harabah 191-200",
+    "exp": 777,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Desirous Maya",
+    "arcana": "Hermit",
+    "level": 61,
+    "hp": 334,
+    "sp": 164,
+    "stats": {
+      "strength": 20,
+      "magic": 40,
+      "endurance": 21,
+      "agility": 55,
+      "luck": 30
+    },
+    "resists": "---w------",
+    "skills": [
+      "Slash Attack",
+      "Spirit Drain",
+      "Poisma",
+      "Matarukaja"
+    ],
+    "area": "Harabah 191-200",
+    "exp": 467,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Red Sigil",
+    "arcana": "Hierophant",
+    "level": 61,
+    "hp": 306,
+    "sp": 174,
+    "stats": {
+      "strength": 38,
+      "magic": 49,
+      "endurance": 41,
+      "agility": 32,
+      "luck": 30
+    },
+    "resists": "---dw--n--",
+    "skills": [
+      "Slash Attack",
+      "Hamaon",
+      "Agidyne",
+      "Maragion",
+      "Dodge Ice"
+    ],
+    "area": "Harabah 181-189",
+    "exp": 936,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Curse Dice",
+    "arcana": "Fortune",
+    "level": 62,
+    "hp": 342,
+    "sp": 168,
+    "stats": {
+      "strength": 19,
+      "magic": 46,
+      "endurance": 24,
+      "agility": 39,
+      "luck": 44
+    },
+    "resists": "rrr---w-n-",
+    "skills": [
+      "Slash Attack",
+      "Arrow Rain",
+      "Infuriate"
+    ],
+    "area": "Harabah 191-200",
+    "exp": 1011,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Fate Seeker",
+    "arcana": "Hermit",
+    "level": 62,
+    "hp": 338,
+    "sp": 166,
+    "stats": {
+      "strength": 22,
+      "magic": 49,
+      "endurance": 24,
+      "agility": 59,
+      "luck": 21
+    },
+    "resists": "--wnnnnwp-",
+    "skills": [
+      "Strike Attack",
+      "Mamudo",
+      "Maragion",
+      "Mazionga"
+    ],
+    "area": "Harabah 191-200",
+    "exp": 777,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Pistil Mother",
+    "arcana": "Empress",
+    "level": 63,
+    "hp": 339,
+    "sp": 193,
+    "stats": {
+      "strength": 43,
+      "magic": 46,
+      "endurance": 35,
+      "agility": 28,
+      "luck": 32
+    },
+    "resists": "----pwp---",
+    "skills": [
+      "Strike Attack",
+      "Garudyne",
+      "Bufudyne",
+      "Diarahan"
+    ],
+    "area": "Harabah 191-200",
+    "exp": 777,
+    "drops": {
+      "gem": "Onyx",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Ruinous Idol",
+    "arcana": "Priestess",
+    "level": 63,
+    "hp": 335,
+    "sp": 191,
+    "stats": {
+      "strength": 33,
+      "magic": 50,
+      "endurance": 30,
+      "agility": 31,
+      "luck": 37
+    },
+    "resists": "---dw--wp-",
+    "skills": [
+      "Pierce Attack",
+      "Mudo",
+      "Mamudo",
+      "Mudoon",
+      "Virus Breath"
+    ],
+    "area": "Harabah 165-189",
+    "exp": 777,
+    "drops": {
+      "gem": "Aquamarine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Iron Dice",
+    "arcana": "Fortune",
+    "level": 64,
+    "hp": 259,
+    "sp": 110,
+    "stats": {
+      "strength": 24,
+      "magic": 10,
+      "endurance": 23,
+      "agility": 17,
+      "luck": 26
+    },
+    "resists": "rrr--w----",
+    "skills": [
+      "Strike Attack",
+      "Twin Shot",
+      "Kill Rush",
+      "Deathbound"
+    ],
+    "area": "Harabah 202-213",
+    "exp": 467,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Amenti Raven",
+    "arcana": "Hermit",
+    "level": 65,
+    "hp": 356,
+    "sp": 203,
+    "stats": {
+      "strength": 30,
+      "magic": 39,
+      "endurance": 31,
+      "agility": 65,
+      "luck": 37
+    },
+    "resists": "---p-wr---",
+    "skills": [
+      "Pierce Attack",
+      "Evil Smile",
+      "Mamudoon",
+      "Garudyne"
+    ],
+    "area": "Adamah 215-227",
+    "exp": 595,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Bigoted Maya",
+    "arcana": "Justice",
+    "level": 65,
+    "hp": 383,
+    "sp": 188,
+    "stats": {
+      "strength": 51,
+      "magic": 48,
+      "endurance": 45,
+      "agility": 24,
+      "luck": 34
+    },
+    "resists": "---w-r----",
+    "skills": [
+      "Slash Attack",
+      "Ziodyne",
+      "Diarama"
+    ],
+    "area": "Adamah 215-227",
+    "exp": 595,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Perpetual Sand",
+    "arcana": "Fortune",
+    "level": 65,
+    "hp": 342,
+    "sp": 185,
+    "stats": {
+      "strength": 28,
+      "magic": 50,
+      "endurance": 37,
+      "agility": 27,
+      "luck": 30
+    },
+    "resists": "w-wnnnn---",
+    "skills": [
+      "Slash Attack",
+      "Magarula",
+      "Maragion",
+      "Makarakarn"
+    ],
+    "area": "Harabah 202-213",
+    "exp": 777,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Prime Magus",
+    "arcana": "Magician",
+    "level": 65,
+    "hp": 335,
+    "sp": 191,
+    "stats": {
+      "strength": 35,
+      "magic": 64,
+      "endurance": 25,
+      "agility": 22,
+      "luck": 35
+    },
+    "resists": "---wd-----",
+    "skills": [
+      "Strike Attack",
+      "Megido",
+      "Bufudyne",
+      "Mind Charge",
+      "Mamudo"
+    ],
+    "area": "Harabah 202-213",
+    "exp": 777,
+    "drops": {
+      "gem": "Turquoise",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Death Dice",
+    "arcana": "Fortune",
+    "level": 66,
+    "hp": 379,
+    "sp": 186,
+    "stats": {
+      "strength": 26,
+      "magic": 53,
+      "endurance": 31,
+      "agility": 45,
+      "luck": 50
+    },
+    "resists": "---nw-prr-",
+    "skills": [
+      "Slash Attack",
+      "Hamaon",
+      "Mudoon",
+      "Mahamaon",
+      "Mamudoon"
+    ],
+    "area": "Adamah 215-227",
+    "exp": 1289,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Stasis Giant",
+    "arcana": "Justice",
+    "level": 66,
+    "hp": 346,
+    "sp": 169,
+    "stats": {
+      "strength": 50,
+      "magic": 47,
+      "endurance": 43,
+      "agility": 14,
+      "luck": 21
+    },
+    "resists": "rr--wnn---",
+    "skills": [
+      "Slash Attack",
+      "Gigantic Fist",
+      "Rakukaja",
+      "High Counter"
+    ],
+    "area": "Harabah 202-213",
+    "exp": 777,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Green Sigil",
+    "arcana": "Hierophant",
+    "level": 67,
+    "hp": 343,
+    "sp": 195,
+    "stats": {
+      "strength": 41,
+      "magic": 57,
+      "endurance": 44,
+      "agility": 36,
+      "luck": 30
+    },
+    "resists": "---w-d-p--",
+    "skills": [
+      "Slash Attack",
+      "Megidola",
+      "Ziodyne",
+      "Mazionga",
+      "Sexy Dance",
+      "Spirit Drain"
+    ],
+    "area": "Adamah 215-227",
+    "exp": 1289,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Silver Dice",
+    "arcana": "Fortune",
+    "level": 67,
+    "hp": 379,
+    "sp": 186,
+    "stats": {
+      "strength": 50,
+      "magic": 26,
+      "endurance": 44,
+      "agility": 38,
+      "luck": 50
+    },
+    "resists": "nnn----ww-",
+    "skills": [
+      "Strike Attack",
+      "Mighty Swing",
+      "Gigantic Fist",
+      "Deathbound"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 991,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Light Balance",
+    "arcana": "Justice",
+    "level": 68,
+    "hp": 386,
+    "sp": 190,
+    "stats": {
+      "strength": 40,
+      "magic": 50,
+      "endurance": 39,
+      "agility": 40,
+      "luck": 42
+    },
+    "resists": "r----wrnn-",
+    "skills": [
+      "Pierce Attack",
+      "Magarula",
+      "Mahama",
+      "Mamudo",
+      "Megido"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 595,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Doom Sword",
+    "arcana": "Justice",
+    "level": 69,
+    "hp": 386,
+    "sp": 190,
+    "stats": {
+      "strength": 58,
+      "magic": 40,
+      "endurance": 36,
+      "agility": 34,
+      "luck": 46
+    },
+    "resists": "r---wp----",
+    "skills": [
+      "Slash Attack",
+      "Mazionga",
+      "Deathbound",
+      "Spirit Drain",
+      "Sukukaja"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 991,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Royal Dancer",
+    "arcana": "Lovers",
+    "level": 69,
+    "hp": 364,
+    "sp": 179,
+    "stats": {
+      "strength": 45,
+      "magic": 47,
+      "endurance": 39,
+      "agility": 35,
+      "luck": 48
+    },
+    "resists": "------pnn-",
+    "skills": [
+      "Pierce Attack",
+      "Myriad Arrows",
+      "Sexy Dance",
+      "Tentarafoo",
+      "Maragion"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 991,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Daring Gigas",
+    "arcana": "Strength",
+    "level": 70,
+    "hp": 409,
+    "sp": 174,
+    "stats": {
+      "strength": 42,
+      "magic": 36,
+      "endurance": 54,
+      "agility": 44,
+      "luck": 41
+    },
+    "resists": "rrr---w---",
+    "skills": [
+      "Strike Attack",
+      "Akasha Arts",
+      "Gigantic Fist"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 991,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Devious Maya",
+    "arcana": "Hanged",
+    "level": 70,
+    "hp": 390,
+    "sp": 191,
+    "stats": {
+      "strength": 50,
+      "magic": 63,
+      "endurance": 45,
+      "agility": 32,
+      "luck": 27
+    },
+    "resists": "----nw----",
+    "skills": [
+      "Slash Attack",
+      "Diarama",
+      "Bufula",
+      "Last Resort"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 680,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Infinite Sand",
+    "arcana": "Fortune",
+    "level": 71,
+    "hp": 383,
+    "sp": 188,
+    "stats": {
+      "strength": 37,
+      "magic": 61,
+      "endurance": 45,
+      "agility": 36,
+      "luck": 41
+    },
+    "resists": "---nw-p---",
+    "skills": [
+      "Slash Attack",
+      "Megido",
+      "Agidyne",
+      "Maragidyne",
+      "Masukukaja",
+      "Arrow Rain"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 991,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Minotaur II",
+    "arcana": "Hanged",
+    "level": 71,
+    "hp": 1200,
+    "sp": 588,
+    "stats": {
+      "strength": 56,
+      "magic": 61,
+      "endurance": 50,
+      "agility": 34,
+      "luck": 19
+    },
+    "resists": "rrr-n---w-",
+    "skills": [
+      "Pierce Attack",
+      "Myriad Arrows",
+      "Last Resort",
+      "Mediarama",
+      "Bufudyne",
+      "Matarukaja"
+    ],
+    "area": "Adamah 229-235",
+    "exp": 1982,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "World Balance",
+    "arcana": "Justice P",
+    "level": 72,
+    "hp": 3200,
+    "sp": 500,
+    "stats": {
+      "strength": 30,
+      "magic": 62,
+      "endurance": 42,
+      "agility": 65,
+      "luck": 42
+    },
+    "resists": "rrr----nn-",
+    "skills": [
+      "Pierce Attack",
+      "Megidola",
+      "Agidyne",
+      "Bufudyne",
+      "Ziodyne",
+      "Garudyne",
+      "Sharp Student",
+      "Mamudoon",
+      "Spirit Drain"
+    ],
+    "area": "Adamah 236",
+    "exp": 14176,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Emperor Beetle",
+    "arcana": "Emperor",
+    "level": 73,
+    "hp": 459,
+    "sp": 194,
+    "stats": {
+      "strength": 53,
+      "magic": 39,
+      "endurance": 52,
+      "agility": 42,
+      "luck": 40
+    },
+    "resists": "nwn-------",
+    "skills": [
+      "Pierce Attack",
+      "Ziodyne",
+      "Poison Mist",
+      "Marakunda",
+      "Akasha Arts"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Platinum Dice",
+    "arcana": "Fortune",
+    "level": 73,
+    "hp": 439,
+    "sp": 216,
+    "stats": {
+      "strength": 58,
+      "magic": 28,
+      "endurance": 48,
+      "agility": 40,
+      "luck": 52
+    },
+    "resists": "rrrnnwn---",
+    "skills": [
+      "Strike Attack",
+      "Tempest Slash",
+      "Akasha Arts",
+      "God's Hand"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Eternal Eagle",
+    "arcana": "Empress",
+    "level": 74,
+    "hp": 410,
+    "sp": 202,
+    "stats": {
+      "strength": 45,
+      "magic": 42,
+      "endurance": 41,
+      "agility": 58,
+      "luck": 43
+    },
+    "resists": "-----ddpw-",
+    "skills": [
+      "Slash Attack",
+      "Garudyne",
+      "Magarula",
+      "Magarudyne",
+      "Masukukaja"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Minotaur I",
+    "arcana": "Hanged",
+    "level": 74,
+    "hp": 1230,
+    "sp": 606,
+    "stats": {
+      "strength": 62,
+      "magic": 66,
+      "endurance": 52,
+      "agility": 36,
+      "luck": 13
+    },
+    "resists": "rrrw---pw-",
+    "skills": [
+      "Pierce Attack",
+      "Primal Force",
+      "Tarukaja",
+      "High Counter",
+      "Evade Fire"
+    ],
+    "area": "Adamah 245-261",
+    "exp": 2266,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Carnal Snake",
+    "arcana": "Lovers",
+    "level": 75,
+    "hp": 361,
+    "sp": 177,
+    "stats": {
+      "strength": 49,
+      "magic": 60,
+      "endurance": 39,
+      "agility": 36,
+      "luck": 48
+    },
+    "resists": "----w-n---",
+    "skills": [
+      "Pierce Attack",
+      "Evil Touch",
+      "Infuriate",
+      "Mahamaon",
+      "Garudyne",
+      "Life Drain",
+      "Spirit Drain",
+      "Mediarama",
+      "Eerie Sound"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Wicked Turret",
+    "arcana": "Chariot",
+    "level": 75,
+    "hp": 405,
+    "sp": 172,
+    "stats": {
+      "strength": 85,
+      "magic": 25,
+      "endurance": 71,
+      "agility": 23,
+      "luck": 28
+    },
+    "resists": "pppr-w----",
+    "skills": [
+      "Strike Attack",
+      "Power Charge",
+      "Rakunda",
+      "Tarukaja",
+      "Myriad Arrows",
+      "Agidyne"
+    ],
+    "area": "Adamah 236-243",
+    "exp": 1473,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Nemean Beast",
+    "arcana": "Strength",
+    "level": 76,
+    "hp": 409,
+    "sp": 174,
+    "stats": {
+      "strength": 60,
+      "magic": 41,
+      "endurance": 57,
+      "agility": 40,
+      "luck": 37
+    },
+    "resists": "---w----w-",
+    "skills": [
+      "Strike Attack",
+      "God's Hand",
+      "Power Charge",
+      "Provoke"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Noble Seeker",
+    "arcana": "Hermit",
+    "level": 76,
+    "hp": 375,
+    "sp": 184,
+    "stats": {
+      "strength": 32,
+      "magic": 67,
+      "endurance": 34,
+      "agility": 70,
+      "luck": 32
+    },
+    "resists": "---p--wpp-",
+    "skills": [
+      "Strike Attack",
+      "Mudoon",
+      "Agidyne",
+      "Provoke",
+      "Maragidyne"
+    ],
+    "area": "Adamah 245-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Harmony Giant",
+    "arcana": "Justice",
+    "level": 77,
+    "hp": 390,
+    "sp": 191,
+    "stats": {
+      "strength": 65,
+      "magic": 59,
+      "endurance": 55,
+      "agility": 26,
+      "luck": 33
+    },
+    "resists": "-np-wpp---",
+    "skills": [
+      "Slash Attack",
+      "Magarudyne",
+      "Tempest Slash",
+      "Megido"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Jotun of Evil",
+    "arcana": "Hanged",
+    "level": 77,
+    "hp": 1260,
+    "sp": 618,
+    "stats": {
+      "strength": 65,
+      "magic": 80,
+      "endurance": 49,
+      "agility": 23,
+      "luck": 21
+    },
+    "resists": "wwwpppppp-",
+    "skills": [
+      "Strike Attack",
+      "Hamaon",
+      "Bufudyne",
+      "Mabufudyne",
+      "Provoke",
+      "Infuriate",
+      "Evade Slash",
+      "Evade Strike",
+      "Evade Pierce"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 2266,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Fierce Cyclops",
+    "arcana": "Hanged",
+    "level": 78,
+    "hp": 397,
+    "sp": 195,
+    "stats": {
+      "strength": 66,
+      "magic": 48,
+      "endurance": 57,
+      "agility": 36,
+      "luck": 34
+    },
+    "resists": "d--d------",
+    "skills": [
+      "Slash Attack",
+      "Last Resort",
+      "Foul Breath",
+      "Agidyne",
+      "Infuriate",
+      "Dekaja",
+      "God's Hand"
+    ],
+    "area": "Adamah 237-261",
+    "exp": 1133,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Amorous Snake",
+    "arcana": "Lovers",
+    "level": 93,
+    "hp": 470,
+    "sp": 230,
+    "stats": {
+      "strength": 60,
+      "magic": 71,
+      "endurance": 49,
+      "agility": 47,
+      "luck": 59
+    },
+    "resists": "rrrdw--pw-",
+    "skills": [
+      "Pierce Attack",
+      "Agidyne",
+      "Mahama",
+      "Sexy Dance",
+      "Virus Breath",
+      "Re Patra",
+      "Mediarahan"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1950,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Chaos Cyclops",
+    "arcana": "Hanged",
+    "level": 98,
+    "hp": 487,
+    "sp": 239,
+    "stats": {
+      "strength": 98,
+      "magic": 81,
+      "endurance": 66,
+      "agility": 28,
+      "luck": 31
+    },
+    "resists": "----d--nn-",
+    "skills": [
+      "Slash Attack",
+      "Bufudyne",
+      "Megidolaon",
+      "Marakukaja",
+      "God's Hand",
+      "Primal Force",
+      "Diarahan"
+    ],
+    "area": "Monad Depths 996-999",
+    "exp": 3500,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Divine Mother",
+    "arcana": "Empress",
+    "level": 90,
+    "hp": 438,
+    "sp": 249,
+    "stats": {
+      "strength": 61,
+      "magic": 67,
+      "endurance": 53,
+      "agility": 46,
+      "luck": 50
+    },
+    "resists": "----wn-pw-",
+    "skills": [
+      "Strike Attack",
+      "Mahama",
+      "Mahamaon",
+      "Matarunda",
+      "Infuriate"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1800,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Eternal Sand",
+    "arcana": "Fortune",
+    "level": 97,
+    "hp": 481,
+    "sp": 236,
+    "stats": {
+      "strength": 54,
+      "magic": 78,
+      "endurance": 62,
+      "agility": 53,
+      "luck": 51
+    },
+    "resists": "ww-nnnd---",
+    "skills": [
+      "Slash Attack",
+      "Magarudyne",
+      "Garudyne",
+      "Masukunda",
+      "Wind Break",
+      "Eerie Sound",
+      "Tentarafoo"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2250,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Grand Magus",
+    "arcana": "Magician",
+    "level": 88,
+    "hp": 432,
+    "sp": 246,
+    "stats": {
+      "strength": 42,
+      "magic": 85,
+      "endurance": 51,
+      "agility": 52,
+      "luck": 41
+    },
+    "resists": "-n-wp--pp-",
+    "skills": [
+      "Strike Attack",
+      "Maragidyne",
+      "Agidyne",
+      "Mind Charge",
+      "Tentarafoo",
+      "Megidolaon"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1500,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Hallowed Turret",
+    "arcana": "Chariot",
+    "level": 94,
+    "hp": 520,
+    "sp": 220,
+    "stats": {
+      "strength": 95,
+      "magic": 26,
+      "endurance": 94,
+      "agility": 30,
+      "luck": 44
+    },
+    "resists": "ppp--w-rr-",
+    "skills": [
+      "Strike Attack",
+      "Primal Force",
+      "Vile Assault",
+      "Power Charge",
+      "Marakunda"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2025,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "King Castle",
+    "arcana": "Emperor",
+    "level": 92,
+    "hp": 464,
+    "sp": 228,
+    "stats": {
+      "strength": 71,
+      "magic": 69,
+      "endurance": 81,
+      "agility": 27,
+      "luck": 32
+    },
+    "resists": "-p---dwrr-",
+    "skills": [
+      "Strike Attack",
+      "Ziodyne",
+      "Maziodyne",
+      "God's Hand",
+      "Poison Mist",
+      "Power Charge",
+      "Elec Break"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1800,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Vehement Idol",
+    "arcana": "Priestess",
+    "level": 89,
+    "hp": 435,
+    "sp": 247,
+    "stats": {
+      "strength": 52,
+      "magic": 83,
+      "endurance": 45,
+      "agility": 44,
+      "luck": 50
+    },
+    "resists": "--pp--nwp-",
+    "skills": [
+      "Pierce Attack",
+      "Bufudyne",
+      "Mabufudyne",
+      "Mudoon",
+      "Mamudoon"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1650,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Void Giant",
+    "arcana": "Justice",
+    "level": 98,
+    "hp": 484,
+    "sp": 237,
+    "stats": {
+      "strength": 90,
+      "magic": 76,
+      "endurance": 72,
+      "agility": 28,
+      "luck": 35
+    },
+    "resists": "ddd----pp-",
+    "skills": [
+      "Slash Attack",
+      "Mahamaon",
+      "Hamaon",
+      "Mamudoon",
+      "Mudoon",
+      "Myriad Arrows",
+      "Deathbound"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 2400,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "White Sigil",
+    "arcana": "Hierophant",
+    "level": 92,
+    "hp": 444,
+    "sp": 252,
+    "stats": {
+      "strength": 56,
+      "magic": 88,
+      "endurance": 59,
+      "agility": 31,
+      "luck": 49
+    },
+    "resists": "p--wd--p--",
+    "skills": [
+      "Slash Attack",
+      "Megidolaon",
+      "Mabufudyne",
+      "Mamudoon",
+      "Mind Charge",
+      "Virus Breath"
+    ],
+    "area": "Monad Depths 991-999",
+    "exp": 1875,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Adamant Beetle",
+    "arcana": "Emperor",
+    "level": 50,
+    "hp": 322,
+    "sp": 158,
+    "stats": {
+      "strength": 41,
+      "magic": 26,
+      "endurance": 39,
+      "agility": 26,
+      "luck": 25
+    },
+    "resists": "r-n--w----",
+    "skills": [
+      "Pierce Attack",
+      "Heat Wave",
+      "Rakukaja",
+      "Power Charge"
+    ],
+    "area": "The Answer - Ptolomea 1",
+    "exp": 3000,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Almighty Hand",
+    "arcana": "Magician",
+    "level": 53,
+    "hp": 334,
+    "sp": 164,
+    "stats": {
+      "strength": 27,
+      "magic": 50,
+      "endurance": 29,
+      "agility": 31,
+      "luck": 29
+    },
+    "resists": "----d--nw-",
+    "skills": [
+      "Strike Attack",
+      "Bufula",
+      "Mabufula",
+      "Rakukaja",
+      "Tarunda"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 681,
+    "drops": {
+      "gem": "Turquoise",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Ardent Dancer",
+    "arcana": "Lovers",
+    "level": 50,
+    "hp": 322,
+    "sp": 158,
+    "stats": {
+      "strength": 34,
+      "magic": 34,
+      "endurance": 28,
+      "agility": 26,
+      "luck": 35
+    },
+    "resists": "-r------w-",
+    "skills": [
+      "Pierce Attack",
+      "Blade of Fury",
+      "Sexy Dance",
+      "Tentarafoo"
+    ],
+    "area": "The Answer - Ptolomea 1",
+    "exp": 1020,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Avenger Knight",
+    "arcana": "Emperor",
+    "level": 35,
+    "hp": 1081,
+    "sp": 225,
+    "stats": {
+      "strength": 25,
+      "magic": 22,
+      "endurance": 24,
+      "agility": 26,
+      "luck": 15
+    },
+    "resists": "--p--d-np-",
+    "skills": [
+      "Pierce Attack",
+      "Mazionga",
+      "Kill Rush",
+      "Swift Strike",
+      "Elec Boost"
+    ],
+    "area": "The Answer - Cocytus 1B",
+    "exp": 2000,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Battle Wheel",
+    "arcana": "Chariot",
+    "level": 64,
+    "hp": 413,
+    "sp": 175,
+    "stats": {
+      "strength": 52,
+      "magic": 29,
+      "endurance": 45,
+      "agility": 41,
+      "luck": 32
+    },
+    "resists": "-------n--",
+    "skills": [
+      "Strike Attack",
+      "Vicious Strike",
+      "God's Hand",
+      "Marakunda",
+      "Power Charge",
+      "Eerie Sound"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 1370,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Bestial Wheel",
+    "arcana": "Chariot",
+    "level": 57,
+    "hp": 1384,
+    "sp": 163,
+    "stats": {
+      "strength": 45,
+      "magic": 30,
+      "endurance": 42,
+      "agility": 31,
+      "luck": 30
+    },
+    "resists": "r-r--ww---",
+    "skills": [
+      "Strike Attack",
+      "Deathbound",
+      "Herculean Strike",
+      "Marakunda"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 3406,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Black Raven",
+    "arcana": "Hermit",
+    "level": 43,
+    "hp": 292,
+    "sp": 144,
+    "stats": {
+      "strength": 28,
+      "magic": 26,
+      "endurance": 25,
+      "agility": 33,
+      "luck": 24
+    },
+    "resists": "---dw-r---",
+    "skills": [
+      "Pierce Attack",
+      "Agilao",
+      "Maragion",
+      "Power Slash"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 529,
+    "drops": {
+      "gem": "Onyx",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Bronze Dice",
+    "arcana": "Fortune",
+    "level": 39,
+    "hp": 301,
+    "sp": 128,
+    "stats": {
+      "strength": 30,
+      "magic": 17,
+      "endurance": 27,
+      "agility": 21,
+      "luck": 29
+    },
+    "resists": "-n-w------",
+    "skills": [
+      "Strike Attack",
+      "Power Slash",
+      "Kill Rush",
+      "Fatal End"
+    ],
+    "area": "The Answer - Caina 2",
+    "exp": 649,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Crazy Twins",
+    "arcana": "Hierophant",
+    "level": 67,
+    "hp": 367,
+    "sp": 209,
+    "stats": {
+      "strength": 39,
+      "magic": 50,
+      "endurance": 40,
+      "agility": 39,
+      "luck": 40
+    },
+    "resists": "---w-p-nw-",
+    "skills": [
+      "Strike Attack",
+      "Gigantic Fist",
+      "Maziodyne",
+      "Mind Charge",
+      "Ziodyne"
+    ],
+    "area": "The Answer - Empyrean 2",
+    "exp": 1638,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Creation Relic",
+    "arcana": "Empress",
+    "level": 31,
+    "hp": 235,
+    "sp": 108,
+    "stats": {
+      "strength": 17,
+      "magic": 24,
+      "endurance": 21,
+      "agility": 10,
+      "luck": 19
+    },
+    "resists": "-p-n--pnw-",
+    "skills": [
+      "Pierce Attack",
+      "Magarula",
+      "Twin Shot",
+      "Diarama"
+    ],
+    "area": "The Answer - Malebolge 2",
+    "exp": 500,
+    "drops": {
+      "gem": "Aquamarine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Crying Table",
+    "arcana": "Magician",
+    "level": 55,
+    "hp": 1300,
+    "sp": 100,
+    "stats": {
+      "strength": 35,
+      "magic": 38,
+      "endurance": 34,
+      "agility": 33,
+      "luck": 30
+    },
+    "resists": "-d-dwp-nn-",
+    "skills": [
+      "Strike Attack",
+      "Agidyne",
+      "Maragion",
+      "Life Drain",
+      "Spirit Drain",
+      "Makarakarn",
+      "Evil Smile",
+      "Fire Amp",
+      "Dodge Ice"
+    ],
+    "area": "The Answer - Ptolomea 8",
+    "exp": 0,
+    "drops": {
+      "gem": "Burning Grail",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": true
+  },
+  {
+    "name": "Dancing Hand",
+    "arcana": "Magician",
+    "level": 35,
+    "hp": 242,
+    "sp": 138,
+    "stats": {
+      "strength": 20,
+      "magic": 29,
+      "endurance": 18,
+      "agility": 22,
+      "luck": 23
+    },
+    "resists": "---wn-r---",
+    "skills": [
+      "Strike Attack",
+      "Bufula",
+      "Mabufula",
+      "Pulinpa",
+      "Tentarafoo",
+      "Spirit Drain"
+    ],
+    "area": "The Answer - Cocytus 2",
+    "exp": 644,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Dark Eagle",
+    "arcana": "Empress",
+    "level": 47,
+    "hp": 309,
+    "sp": 152,
+    "stats": {
+      "strength": 31,
+      "magic": 27,
+      "endurance": 26,
+      "agility": 38,
+      "luck": 26
+    },
+    "resists": "-----wn---",
+    "skills": [
+      "Slash Attack",
+      "Garula",
+      "Magarula",
+      "Gale Slash",
+      "Sukukaja"
+    ],
+    "area": "The Answer - Antenora 2",
+    "exp": 881,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Death Twins",
+    "arcana": "Hierophant",
+    "level": 49,
+    "hp": 318,
+    "sp": 156,
+    "stats": {
+      "strength": 29,
+      "magic": 36,
+      "endurance": 30,
+      "agility": 29,
+      "luck": 30
+    },
+    "resists": "-w---d-p--",
+    "skills": [
+      "Strike Attack",
+      "Mamudo",
+      "Pulinpa",
+      "Stagnant Air"
+    ],
+    "area": "The Answer - Ptolomea 1",
+    "exp": 1050,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Devoted Cupid",
+    "arcana": "Lovers",
+    "level": 49,
+    "hp": 318,
+    "sp": 156,
+    "stats": {
+      "strength": 28,
+      "magic": 33,
+      "endurance": 28,
+      "agility": 34,
+      "luck": 31
+    },
+    "resists": "----w-n---",
+    "skills": [
+      "Pierce Attack",
+      "Holy Arrow",
+      "Pulinpa",
+      "Marakunda",
+      "Re Patra"
+    ],
+    "area": "The Answer - Ptolomea 1",
+    "exp": 681,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Dogmatic Tower",
+    "arcana": "Hierophant",
+    "level": 37,
+    "hp": 265,
+    "sp": 130,
+    "stats": {
+      "strength": 25,
+      "magic": 29,
+      "endurance": 19,
+      "agility": 22,
+      "luck": 23
+    },
+    "resists": "r--n-nwn--",
+    "skills": [
+      "Pierce Attack",
+      "Zionga",
+      "Mazio",
+      "Hama",
+      "Elec Boost"
+    ],
+    "area": "The Answer - Cocytus 2",
+    "exp": 644,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Enslaved Beast",
+    "arcana": "Strength",
+    "level": 40,
+    "hp": 340,
+    "sp": 144,
+    "stats": {
+      "strength": 39,
+      "magic": 26,
+      "endurance": 35,
+      "agility": 28,
+      "luck": 20
+    },
+    "resists": "-d-nw-----",
+    "skills": [
+      "Strike Attack",
+      "Swift Strike",
+      "Maragion",
+      "Tarukaja",
+      "Dodge Ice"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 661,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Fanatic Tower",
+    "arcana": "Hierophant",
+    "level": 67,
+    "hp": 1386,
+    "sp": 190,
+    "stats": {
+      "strength": 44,
+      "magic": 45,
+      "endurance": 45,
+      "agility": 37,
+      "luck": 37
+    },
+    "resists": "r-rppp-nn-",
+    "skills": [
+      "Pierce Attack",
+      "Maziodyne",
+      "Evil Smile",
+      "Ghastly Wail",
+      "Mind Charge",
+      "Elec Break",
+      "Fear Boost"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 6553,
+    "drops": {
+      "gem": "Sapphire",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Furious Gigas",
+    "arcana": "Strength",
+    "level": 37,
+    "hp": 265,
+    "sp": 130,
+    "stats": {
+      "strength": 24,
+      "magic": 17,
+      "endurance": 32,
+      "agility": 24,
+      "luck": 21
+    },
+    "resists": "-p-rwrnw--",
+    "skills": [
+      "Strike Attack",
+      "Kill Rush",
+      "Cruel Attack",
+      "Tarukaja"
+    ],
+    "area": "The Answer - Caina 1",
+    "exp": 649,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Golden Beetle",
+    "arcana": "Emperor",
+    "level": 60,
+    "hp": 397,
+    "sp": 168,
+    "stats": {
+      "strength": 32,
+      "magic": 40,
+      "endurance": 54,
+      "agility": 32,
+      "luck": 29
+    },
+    "resists": "----n-w---",
+    "skills": [
+      "Pierce Attack",
+      "Ziodyne",
+      "Vicious Strike",
+      "Tarukaja",
+      "Rakukaja"
+    ],
+    "area": "The Answer - Judecca 2",
+    "exp": 1370,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Gracious Cupid",
+    "arcana": "Lovers",
+    "level": 62,
+    "hp": 350,
+    "sp": 199,
+    "stats": {
+      "strength": 33,
+      "magic": 44,
+      "endurance": 32,
+      "agility": 44,
+      "luck": 40
+    },
+    "resists": "-w--n-----",
+    "skills": [
+      "Pierce Attack",
+      "Arrow Rain",
+      "Poison Arrow",
+      "Diarahan",
+      "Me Patra"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 1311,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Grave Beetle",
+    "arcana": "Emperor",
+    "level": 44,
+    "hp": 1196,
+    "sp": 446,
+    "stats": {
+      "strength": 34,
+      "magic": 24,
+      "endurance": 31,
+      "agility": 26,
+      "luck": 24
+    },
+    "resists": "-----rw---",
+    "skills": [
+      "Pierce Attack",
+      "Herculean Strike",
+      "Torrent Shot",
+      "Life Drain",
+      "Power Charge"
+    ],
+    "area": "The Answer - Caina 2",
+    "exp": 1946,
+    "drops": {
+      "gem": "Onyx",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Grieving Tiara",
+    "arcana": "Priestess",
+    "level": 46,
+    "hp": 305,
+    "sp": 150,
+    "stats": {
+      "strength": 27,
+      "magic": 33,
+      "endurance": 24,
+      "agility": 31,
+      "luck": 30
+    },
+    "resists": "---nw-----",
+    "skills": [
+      "Strike Attack",
+      "Zionga",
+      "Rakunda",
+      "Media"
+    ],
+    "area": "The Answer - Antenora 2",
+    "exp": 661,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Growth Relic",
+    "arcana": "Empress",
+    "level": 58,
+    "hp": 353,
+    "sp": 174,
+    "stats": {
+      "strength": 34,
+      "magic": 44,
+      "endurance": 45,
+      "agility": 28,
+      "luck": 30
+    },
+    "resists": "-w----d---",
+    "skills": [
+      "Pierce Attack",
+      "Garudyne",
+      "Magarudyne",
+      "Diarama"
+    ],
+    "area": "The Answer - Judecca 1",
+    "exp": 1827,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Hakurou Musha",
+    "arcana": "Strength",
+    "level": 61,
+    "hp": 400,
+    "sp": 170,
+    "stats": {
+      "strength": 47,
+      "magic": 26,
+      "endurance": 42,
+      "agility": 47,
+      "luck": 28
+    },
+    "resists": "-------ww-",
+    "skills": [
+      "Slash Attack",
+      "Tempest Slash",
+      "Power Charge"
+    ],
+    "area": "The Answer - Judecca 2",
+    "exp": 1827,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Haughty Maya",
+    "arcana": "Emperor",
+    "level": 55,
+    "hp": 342,
+    "sp": 168,
+    "stats": {
+      "strength": 42,
+      "magic": 30,
+      "endurance": 39,
+      "agility": 33,
+      "luck": 28
+    },
+    "resists": "-----rw---",
+    "skills": [
+      "Slash Attack",
+      "Zionga",
+      "Bufudyne"
+    ],
+    "area": "The Answer - Judecca 1",
+    "exp": 1370,
+    "drops": {
+      "gem": "Ruby",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Heat Balance",
+    "arcana": "Justice",
+    "level": 36,
+    "hp": 286,
+    "sp": 121,
+    "stats": {
+      "strength": 23,
+      "magic": 29,
+      "endurance": 21,
+      "agility": 22,
+      "luck": 20
+    },
+    "resists": "r--ddww---",
+    "skills": [
+      "Pierce Attack",
+      "Agilao",
+      "Maragion",
+      "Bufula",
+      "Mabufula",
+      "Dodge Elec"
+    ],
+    "area": "The Answer - Cocytus 2",
+    "exp": 483,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Indolent Maya",
+    "arcana": "Hierophant",
+    "level": 52,
+    "hp": 330,
+    "sp": 162,
+    "stats": {
+      "strength": 31,
+      "magic": 39,
+      "endurance": 32,
+      "agility": 30,
+      "luck": 31
+    },
+    "resists": "--w--r----",
+    "skills": [
+      "Slash Attack",
+      "Matarunda",
+      "Marakunda",
+      "Masukunda"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 852,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Intrepid Knight",
+    "arcana": "Emperor",
+    "level": 68,
+    "hp": 990,
+    "sp": 291,
+    "stats": {
+      "strength": 51,
+      "magic": 49,
+      "endurance": 45,
+      "agility": 39,
+      "luck": 37
+    },
+    "resists": "r-r--wdnn-",
+    "skills": [
+      "Pierce Attack",
+      "Magarudyne",
+      "Vicious Strike",
+      "Poison Mist",
+      "Power Charge",
+      "Evade Elec"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 2553,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Jealous Cupid",
+    "arcana": "Lovers",
+    "level": 36,
+    "hp": 260,
+    "sp": 127,
+    "stats": {
+      "strength": 20,
+      "magic": 25,
+      "endurance": 21,
+      "agility": 25,
+      "luck": 24
+    },
+    "resists": "----w-n---",
+    "skills": [
+      "Pierce Attack",
+      "Holy Arrow",
+      "Spirit Drain",
+      "Sukunda",
+      "Charm Boost",
+      "Dodge Ice"
+    ],
+    "area": "The Answer - Caina 1",
+    "exp": 389,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Jotun of Grief",
+    "arcana": "Hanged",
+    "level": 74,
+    "hp": 1410,
+    "sp": 202,
+    "stats": {
+      "strength": 60,
+      "magic": 57,
+      "endurance": 51,
+      "agility": 42,
+      "luck": 19
+    },
+    "resists": "dd-ddddnn-",
+    "skills": [
+      "Strike Attack",
+      "Mabufudyne",
+      "God's Hand",
+      "Infuriate",
+      "Stagnant Air"
+    ],
+    "area": "The Answer - Empyrean 2",
+    "exp": 6553,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Jotun of Power",
+    "arcana": "Hanged",
+    "level": 40,
+    "hp": 779,
+    "sp": 137,
+    "stats": {
+      "strength": 46,
+      "magic": 20,
+      "endurance": 38,
+      "agility": 14,
+      "luck": 9
+    },
+    "resists": "----d--r--",
+    "skills": [
+      "Strike Attack",
+      "Mabufula",
+      "Swift Strike",
+      "Power Charge"
+    ],
+    "area": "The Answer - Caina 1",
+    "exp": 1946,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Jupiter Eagle",
+    "arcana": "Empress",
+    "level": 54,
+    "hp": 338,
+    "sp": 166,
+    "stats": {
+      "strength": 34,
+      "magic": 31,
+      "endurance": 30,
+      "agility": 43,
+      "luck": 31
+    },
+    "resists": "-----wd---",
+    "skills": [
+      "Slash Attack",
+      "Garudyne",
+      "Magarula",
+      "Sukunda",
+      "Masukunda"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 1136,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Killer Drive",
+    "arcana": "Chariot",
+    "level": 45,
+    "hp": 301,
+    "sp": 148,
+    "stats": {
+      "strength": 41,
+      "magic": 14,
+      "endurance": 39,
+      "agility": 33,
+      "luck": 15
+    },
+    "resists": "-p-----w--",
+    "skills": [
+      "Slash Attack",
+      "Gigantic Fist",
+      "Tarukaja"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 881,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Killer Twins",
+    "arcana": "Hierophant",
+    "level": 44,
+    "hp": 296,
+    "sp": 146,
+    "stats": {
+      "strength": 26,
+      "magic": 32,
+      "endurance": 27,
+      "agility": 28,
+      "luck": 26
+    },
+    "resists": "---w-n----",
+    "skills": [
+      "Strike Attack",
+      "Zionga",
+      "Mazionga",
+      "Infuriate"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 661,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Killing Hand",
+    "arcana": "Magician",
+    "level": 43,
+    "hp": 292,
+    "sp": 144,
+    "stats": {
+      "strength": 24,
+      "magic": 38,
+      "endurance": 23,
+      "agility": 26,
+      "luck": 25
+    },
+    "resists": "---wn---r-",
+    "skills": [
+      "Strike Attack",
+      "Mabufu",
+      "Bewilder",
+      "Ghastly Wail",
+      "Spirit Drain"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 661,
+    "drops": {
+      "gem": "Turquoise",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Laughing Table",
+    "arcana": "Magician",
+    "level": 32,
+    "hp": 228,
+    "sp": 130,
+    "stats": {
+      "strength": 23,
+      "magic": 26,
+      "endurance": 22,
+      "agility": 17,
+      "luck": 15
+    },
+    "resists": "p--wn-----",
+    "skills": [
+      "Strike Attack",
+      "Bufula",
+      "Mabufula",
+      "Ice Break"
+    ],
+    "area": "The Answer - Cocytus 1",
+    "exp": 444,
+    "drops": {
+      "gem": "Aquamarine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Lustful Snake",
+    "arcana": "Lovers",
+    "level": 58,
+    "hp": 353,
+    "sp": 174,
+    "stats": {
+      "strength": 37,
+      "magic": 44,
+      "endurance": 31,
+      "agility": 28,
+      "luck": 41
+    },
+    "resists": "----w-d---",
+    "skills": [
+      "Pierce Attack",
+      "Agidyne",
+      "Hamaon",
+      "Marin Karin",
+      "Mediarama"
+    ],
+    "area": "The Answer - Judecca 1",
+    "exp": 1827,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mach Wheel",
+    "arcana": "Chariot",
+    "level": 41,
+    "hp": 283,
+    "sp": 139,
+    "stats": {
+      "strength": 36,
+      "magic": 18,
+      "endurance": 34,
+      "agility": 22,
+      "luck": 20
+    },
+    "resists": "n-nr-nw---",
+    "skills": [
+      "Strike Attack",
+      "Twin Shot",
+      "Last Resort",
+      "Dodge Wind"
+    ],
+    "area": "The Answer - Caina 2",
+    "exp": 649,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mad Cyclops",
+    "arcana": "Hanged",
+    "level": 73,
+    "hp": 1700,
+    "sp": 600,
+    "stats": {
+      "strength": 79,
+      "magic": 65,
+      "endurance": 63,
+      "agility": 73,
+      "luck": 34
+    },
+    "resists": "rrrrrrr---",
+    "skills": [
+      "Slash Attack",
+      "God's Hand",
+      "Primal Force",
+      "Power Charge"
+    ],
+    "area": "The Answer - Empyrean 2B",
+    "exp": 2184,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Magic Hand",
+    "arcana": "Magician",
+    "level": 28,
+    "hp": 214,
+    "sp": 105,
+    "stats": {
+      "strength": 13,
+      "magic": 24,
+      "endurance": 16,
+      "agility": 17,
+      "luck": 18
+    },
+    "resists": "---wn--p--",
+    "skills": [
+      "Strike Attack",
+      "Bufula",
+      "Mabufu",
+      "Rakunda"
+    ],
+    "area": "The Answer - Malebolge 2",
+    "exp": 450,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Magical Magus",
+    "arcana": "Magician",
+    "level": 52,
+    "hp": 314,
+    "sp": 178,
+    "stats": {
+      "strength": 32,
+      "magic": 51,
+      "endurance": 27,
+      "agility": 26,
+      "luck": 27
+    },
+    "resists": "---wn-----",
+    "skills": [
+      "Strike Attack",
+      "Bufula",
+      "Mabufula",
+      "Mind Charge",
+      "Tetrakarn"
+    ],
+    "area": "The Answer - Ptolomea 1",
+    "exp": 1136,
+    "drops": {
+      "gem": "Pearl",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Maniacal Book",
+    "arcana": "Priestess",
+    "level": 35,
+    "hp": 242,
+    "sp": 138,
+    "stats": {
+      "strength": 20,
+      "magic": 27,
+      "endurance": 21,
+      "agility": 20,
+      "luck": 24
+    },
+    "resists": "---d--pnw-",
+    "skills": [
+      "Pierce Attack",
+      "Hama",
+      "Garula",
+      "Magarula",
+      "Provoke",
+      "Evil Touch",
+      "Fear Boost"
+    ],
+    "area": "The Answer - Cocytus 2",
+    "exp": 644,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mighty Cyclops",
+    "arcana": "Hanged",
+    "level": 75,
+    "hp": 1800,
+    "sp": 600,
+    "stats": {
+      "strength": 66,
+      "magic": 64,
+      "endurance": 60,
+      "agility": 35,
+      "luck": 36
+    },
+    "resists": "ddd----nn-",
+    "skills": [
+      "Slash Attack",
+      "Megidolaon",
+      "Vorpal Blade"
+    ],
+    "area": "The Answer - Empyrean 2B",
+    "exp": 2184,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mind Dice",
+    "arcana": "Fortune",
+    "level": 55,
+    "hp": 342,
+    "sp": 168,
+    "stats": {
+      "strength": 21,
+      "magic": 46,
+      "endurance": 24,
+      "agility": 39,
+      "luck": 42
+    },
+    "resists": "---rrwr---",
+    "skills": [
+      "Slash Attack",
+      "Tentarafoo",
+      "Eerie Sound",
+      "Evil Smile",
+      "Infuriate"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 1136,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Minotaur III",
+    "arcana": "Hanged",
+    "level": 61,
+    "hp": 1400,
+    "sp": 100,
+    "stats": {
+      "strength": 94,
+      "magic": 85,
+      "endurance": 53,
+      "agility": 23,
+      "luck": 24
+    },
+    "resists": "rnr-p--pp-",
+    "skills": [
+      "Pierce Attack",
+      "Deathbound",
+      "Matarunda",
+      "Life Drain"
+    ],
+    "area": "The Answer - Ptolomea 2B",
+    "exp": 1136,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Minotaur IV",
+    "arcana": "Hanged",
+    "level": 46,
+    "hp": 1225,
+    "sp": 450,
+    "stats": {
+      "strength": 36,
+      "magic": 42,
+      "endurance": 32,
+      "agility": 20,
+      "luck": 15
+    },
+    "resists": "---wr-----",
+    "skills": [
+      "Pierce Attack",
+      "Mabufula",
+      "Kill Rush",
+      "Mind Charge"
+    ],
+    "area": "The Answer - Antenora 1",
+    "exp": 2643,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Muttering Tiara",
+    "arcana": "Priestess",
+    "level": 31,
+    "hp": 223,
+    "sp": 127,
+    "stats": {
+      "strength": 19,
+      "magic": 21,
+      "endurance": 19,
+      "agility": 18,
+      "luck": 19
+    },
+    "resists": "---dw-r---",
+    "skills": [
+      "Strike Attack",
+      "Agilao",
+      "Maragi",
+      "Matarukaja"
+    ],
+    "area": "The Answer - Cocytus 1",
+    "exp": 387,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mythical Gigas",
+    "arcana": "Strength",
+    "level": 65,
+    "hp": 1417,
+    "sp": 177,
+    "stats": {
+      "strength": 48,
+      "magic": 22,
+      "endurance": 53,
+      "agility": 37,
+      "luck": 42
+    },
+    "resists": "rpnd---nn-",
+    "skills": [
+      "Strike Attack",
+      "Maragidyne",
+      "Akasha Arts",
+      "Vile Assault",
+      "Rakukaja",
+      "Revolution"
+    ],
+    "area": "The Answer - Judecca 2",
+    "exp": 5480,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Natural Dancer",
+    "arcana": "Lovers",
+    "level": 67,
+    "hp": 486,
+    "sp": 290,
+    "stats": {
+      "strength": 38,
+      "magic": 44,
+      "endurance": 41,
+      "agility": 39,
+      "luck": 41
+    },
+    "resists": "------nnn-",
+    "skills": [
+      "Pierce Attack",
+      "Deathbound",
+      "Myriad Arrows",
+      "Primal Force",
+      "Sexy Dance",
+      "Tentarafoo"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 2153,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Obsessed Cupid",
+    "arcana": "Lovers",
+    "level": 31,
+    "hp": 223,
+    "sp": 127,
+    "stats": {
+      "strength": 18,
+      "magic": 21,
+      "endurance": 19,
+      "agility": 22,
+      "luck": 20
+    },
+    "resists": "----w-rn--",
+    "skills": [
+      "Pierce Attack",
+      "Garula",
+      "Marin Karin",
+      "Media",
+      "Holy Arrow",
+      "Charm Boost"
+    ],
+    "area": "The Answer - Cocytus 1",
+    "exp": 483,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Phantom King",
+    "arcana": "Hermit",
+    "level": 72,
+    "hp": 1383,
+    "sp": 218,
+    "stats": {
+      "strength": 17,
+      "magic": 17,
+      "endurance": 16,
+      "agility": 16,
+      "luck": 16
+    },
+    "resists": "-------pn-",
+    "skills": [
+      "Slash Attack",
+      "Maragidyne",
+      "Mamudoon",
+      "Tentarafoo"
+    ],
+    "area": "The Answer - Empyrean 2",
+    "exp": 6553,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Phantom Lord",
+    "arcana": "Hermit",
+    "level": 54,
+    "hp": 338,
+    "sp": 166,
+    "stats": {
+      "strength": 35,
+      "magic": 40,
+      "endurance": 32,
+      "agility": 35,
+      "luck": 27
+    },
+    "resists": "---n---wp-",
+    "skills": [
+      "Slash Attack",
+      "Agidyne",
+      "Mudoon",
+      "Makarakarn"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 1136,
+    "drops": {
+      "gem": "Topaz",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Phantom Mage",
+    "arcana": "Hermit",
+    "level": 62,
+    "hp": 368,
+    "sp": 201,
+    "stats": {
+      "strength": 39,
+      "magic": 44,
+      "endurance": 38,
+      "agility": 37,
+      "luck": 35
+    },
+    "resists": "---r---wn-",
+    "skills": [
+      "Slash Attack",
+      "Agidyne",
+      "Maragion",
+      "Mudoon",
+      "Mind Charge",
+      "Re Patra"
+    ],
+    "area": "The Answer - Judecca 2",
+    "exp": 1096,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Phantom Master",
+    "arcana": "Hermit",
+    "level": 47,
+    "hp": 309,
+    "sp": 152,
+    "stats": {
+      "strength": 30,
+      "magic": 35,
+      "endurance": 28,
+      "agility": 30,
+      "luck": 25
+    },
+    "resists": "-----pw---",
+    "skills": [
+      "Slash Attack",
+      "Maragion",
+      "Mabufula",
+      "Bewilder",
+      "Poisma"
+    ],
+    "area": "The Answer - Antenora 2",
+    "exp": 661,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Power Castle",
+    "arcana": "Emperor",
+    "level": 64,
+    "hp": 375,
+    "sp": 184,
+    "stats": {
+      "strength": 43,
+      "magic": 53,
+      "endurance": 59,
+      "agility": 20,
+      "luck": 24
+    },
+    "resists": "---rwnn---",
+    "skills": [
+      "Strike Attack",
+      "Agidyne",
+      "Maragidyne",
+      "Ziodyne",
+      "Maziodyne",
+      "Deathbound"
+    ],
+    "area": "The Answer - Judecca 2",
+    "exp": 1827,
+    "drops": {
+      "gem": "Amethyst",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Rampage Drive",
+    "arcana": "Chariot",
+    "level": 75,
+    "hp": 1454,
+    "sp": 193,
+    "stats": {
+      "strength": 59,
+      "magic": 41,
+      "endurance": 50,
+      "agility": 39,
+      "luck": 43
+    },
+    "resists": "npn----nn-",
+    "skills": [
+      "Pierce Attack",
+      "Megidolaon",
+      "Vorpal Blade",
+      "Power Charge",
+      "Tarukaja"
+    ],
+    "area": "The Answer - Empyrean 2",
+    "exp": 6553,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Reckoning Dice",
+    "arcana": "Fortune",
+    "level": 73,
+    "hp": 1387,
+    "sp": 219,
+    "stats": {
+      "strength": 45,
+      "magic": 45,
+      "endurance": 45,
+      "agility": 45,
+      "luck": 45
+    },
+    "resists": "---nnnnpn-",
+    "skills": [
+      "Slash Attack",
+      "Maragidyne",
+      "Mabufudyne",
+      "Mahamaon",
+      "Megidolaon"
+    ],
+    "area": "The Answer - Empyrean 2",
+    "exp": 6553,
+    "drops": {
+      "gem": "Opal",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Silent Book",
+    "arcana": "Priestess",
+    "level": 52,
+    "hp": 330,
+    "sp": 162,
+    "stats": {
+      "strength": 29,
+      "magic": 37,
+      "endurance": 30,
+      "agility": 31,
+      "luck": 36
+    },
+    "resists": "---wd-r---",
+    "skills": [
+      "Pierce Attack",
+      "Virus Breath",
+      "Tentarafoo",
+      "Life Drain",
+      "Wind Break"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 852,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Sky Balance",
+    "arcana": "Justice",
+    "level": 30,
+    "hp": 253,
+    "sp": 105,
+    "stats": {
+      "strength": 10,
+      "magic": 22,
+      "endurance": 16,
+      "agility": 19,
+      "luck": 21
+    },
+    "resists": "---wwpp---",
+    "skills": [
+      "Pierce Attack",
+      "Zionga",
+      "Mazio",
+      "Garula",
+      "Magaru",
+      "Elec Boost",
+      "Wind Boost"
+    ],
+    "area": "The Answer - Malebolge 2",
+    "exp": 450,
+    "drops": {
+      "gem": "Emerald",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Sleeping Table",
+    "arcana": "Magician",
+    "level": 63,
+    "hp": 553,
+    "sp": 201,
+    "stats": {
+      "strength": 36,
+      "magic": 57,
+      "endurance": 32,
+      "agility": 34,
+      "luck": 37
+    },
+    "resists": "rnrr---nn-",
+    "skills": [
+      "Strike Attack",
+      "Megidola",
+      "Megidolaon",
+      "God's Hand",
+      "Vicious Strike",
+      "Life Drain"
+    ],
+    "area": "The Answer - Empyrean 1",
+    "exp": 2553,
+    "drops": {
+      "gem": "Aquamarine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Soul Dancer",
+    "arcana": "Lovers",
+    "level": 37,
+    "hp": 265,
+    "sp": 130,
+    "stats": {
+      "strength": 28,
+      "magic": 27,
+      "endurance": 20,
+      "agility": 18,
+      "luck": 25
+    },
+    "resists": "----d-n---",
+    "skills": [
+      "Pierce Attack",
+      "Twin Shot",
+      "Getsu-ei",
+      "Swift Strike",
+      "Bewilder",
+      "Marin Karin"
+    ],
+    "area": "The Answer - Caina 1",
+    "exp": 649,
+    "drops": {
+      "gem": "Diamond",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Spurious Book",
+    "arcana": "Priestess",
+    "level": 25,
+    "hp": 182,
+    "sp": 112,
+    "stats": {
+      "strength": 10,
+      "magic": 23,
+      "endurance": 14,
+      "agility": 19,
+      "luck": 16
+    },
+    "resists": "---d-wn---",
+    "skills": [
+      "Pierce Attack",
+      "Agi",
+      "Maragi",
+      "Fire Boost"
+    ],
+    "area": "The Answer - Malebolge 1",
+    "exp": 338,
+    "drops": {
+      "gem": "Medicine",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Steel Gigas",
+    "arcana": "Strength",
+    "level": 35,
+    "hp": 300,
+    "sp": 114,
+    "stats": {
+      "strength": 31,
+      "magic": 15,
+      "endurance": 29,
+      "agility": 18,
+      "luck": 19
+    },
+    "resists": "---d-nw---",
+    "skills": [
+      "Strike Attack",
+      "Kill Rush",
+      "Swift Strike",
+      "Dodge Wind"
+    ],
+    "area": "The Answer - Cocytus 2",
+    "exp": 644,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Trance Twins",
+    "arcana": "Hierophant",
+    "level": 32,
+    "hp": 228,
+    "sp": 130,
+    "stats": {
+      "strength": 19,
+      "magic": 24,
+      "endurance": 21,
+      "agility": 19,
+      "luck": 20
+    },
+    "resists": "---w-n-nw-",
+    "skills": [
+      "Strike Attack",
+      "Zionga",
+      "Mazio",
+      "Eerie Sound",
+      "Distress Boost"
+    ],
+    "area": "The Answer - Cocytus 1",
+    "exp": 644,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Venus Eagle",
+    "arcana": "Empress",
+    "level": 32,
+    "hp": 240,
+    "sp": 118,
+    "stats": {
+      "strength": 23,
+      "magic": 19,
+      "endurance": 18,
+      "agility": 25,
+      "luck": 18
+    },
+    "resists": "---rw-p---",
+    "skills": [
+      "Slash Attack",
+      "Garula",
+      "Magarula",
+      "Diarama",
+      "Dodge Pierce"
+    ],
+    "area": "The Answer - Cocytus 1",
+    "exp": 644,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Vicious Raven",
+    "arcana": "Hermit",
+    "level": 29,
+    "hp": 224,
+    "sp": 108,
+    "stats": {
+      "strength": 17,
+      "magic": 19,
+      "endurance": 16,
+      "agility": 23,
+      "luck": 16
+    },
+    "resists": "--dnw-r---",
+    "skills": [
+      "Pierce Attack",
+      "Agilao",
+      "Maragi",
+      "Double Fangs"
+    ],
+    "area": "The Answer - Malebolge 2",
+    "exp": 450,
+    "drops": {
+      "gem": "Garnet",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Wild Beast",
+    "arcana": "Strength",
+    "level": 29,
+    "hp": 241,
+    "sp": 115,
+    "stats": {
+      "strength": 20,
+      "magic": 10,
+      "endurance": 24,
+      "agility": 18,
+      "luck": 15
+    },
+    "resists": "-rrw--nww-",
+    "skills": [
+      "Strike Attack",
+      "Kill Rush",
+      "Tarukaja"
+    ],
+    "area": "The Answer - Malebolge 1",
+    "exp": 450,
+    "drops": {
+      "gem": "Revival Bead",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Wild Drive",
+    "arcana": "Chariot",
+    "level": 42,
+    "hp": 288,
+    "sp": 141,
+    "stats": {
+      "strength": 40,
+      "magic": 12,
+      "endurance": 38,
+      "agility": 31,
+      "luck": 12
+    },
+    "resists": "rrr--w----",
+    "skills": [
+      "Slash Attack",
+      "Herculean Strike",
+      "Gale Slash",
+      "Rakukaja"
+    ],
+    "area": "The Answer - Caina 2",
+    "exp": 649,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Writhing Tiara",
+    "arcana": "Priestess",
+    "level": 53,
+    "hp": 334,
+    "sp": 164,
+    "stats": {
+      "strength": 31,
+      "magic": 41,
+      "endurance": 30,
+      "agility": 31,
+      "luck": 36
+    },
+    "resists": "---nw-----",
+    "skills": [
+      "Strike Attack",
+      "Agidyne",
+      "Mahama",
+      "Spirit Drain",
+      "Diarama"
+    ],
+    "area": "The Answer - Ptolomea 2",
+    "exp": 1136,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "isBoss": false,
     "isMiniBoss": false
   }
 ]

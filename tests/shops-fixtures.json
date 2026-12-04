@@ -1,0 +1,1294 @@
+{
+ "p3fes": {
+  "shops": [
+   {
+    "title": "Police Station",
+    "groups": [
+     [
+      "From 4/21",
+      7
+     ],
+     [
+      "From 5/23",
+      1
+     ],
+     [
+      "From 7/24",
+      10
+     ],
+     [
+      "From 8/8",
+      2
+     ],
+     [
+      "From 8/26",
+      7
+     ],
+     [
+      "From 9/2",
+      1
+     ],
+     [
+      "From 9/23",
+      13
+     ],
+     [
+      "From 11/2",
+      13
+     ],
+     [
+      "From 11/30",
+      11
+     ],
+     [
+      "From 1/2",
+      1
+     ],
+     [
+      "From 1/3",
+      4
+     ],
+     [
+      "Level 9",
+      7
+     ],
+     [
+      "Level 17",
+      8
+     ],
+     [
+      "Level 26",
+      8
+     ],
+     [
+      "Level 32",
+      2
+     ],
+     [
+      "Level 47",
+      2
+     ],
+     [
+      "Level 55",
+      4
+     ],
+     [
+      "Level 60",
+      15
+     ],
+     [
+      "Level 65",
+      12
+     ],
+     [
+      "Level 70",
+      12
+     ],
+     [
+      "Level 75",
+      1
+     ],
+     [
+      "The Answer",
+      1
+     ],
+     [
+      "No date listed",
+      24
+     ]
+    ],
+    "first": [
+     [
+      "Camo Shirt*",
+      "",
+      ""
+     ],
+     [
+      "Brass Knuckles",
+      "",
+      ""
+     ],
+     [
+      "Aramid Full-Shell",
+      "",
+      ""
+     ],
+     [
+      "Blitz Kunai",
+      "",
+      ""
+     ],
+     [
+      "Cross Spear",
+      "",
+      ""
+     ],
+     [
+      "Heavy Axe",
+      "",
+      ""
+     ],
+     [
+      "Aramid Plate",
+      "",
+      ""
+     ],
+     [
+      "Aramid Compound",
+      "",
+      ""
+     ],
+     [
+      "Deathbringer",
+      "",
+      ""
+     ],
+     [
+      "Tobi-botaru",
+      "",
+      ""
+     ],
+     [
+      "Idaten's Sandals",
+      "",
+      ""
+     ],
+     [
+      "Amenity Suit",
+      "",
+      ""
+     ],
+     [
+      "Combat Boots",
+      "",
+      ""
+     ],
+     [
+      "Amigo Poncho",
+      "",
+      ""
+     ],
+     [
+      "Dark Slayer",
+      "",
+      ""
+     ],
+     [
+      "Megaton Rod",
+      "",
+      ""
+     ],
+     [
+      "Ergo Scale",
+      "",
+      ""
+     ],
+     [
+      "Ascalon",
+      "",
+      ""
+     ],
+     [
+      "Damascus Rapier",
+      "",
+      ""
+     ],
+     [
+      "Athame",
+      "",
+      ""
+     ],
+     [
+      "Gimlet",
+      "",
+      ""
+     ],
+     [
+      "Soul of Athena",
+      "",
+      ""
+     ],
+     [
+      "Albireo",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Be Blue V",
+    "groups": [
+     [
+      "From 4/21",
+      7
+     ],
+     [
+      "From 7/3",
+      1
+     ],
+     [
+      "Level 9",
+      11
+     ],
+     [
+      "Level 17",
+      14
+     ],
+     [
+      "Level 26",
+      10
+     ]
+    ],
+    "first": [
+     [
+      "Guard Band",
+      "",
+      ""
+     ],
+     [
+      "Eye of Flame",
+      "",
+      ""
+     ],
+     [
+      "Energy Ring",
+      "",
+      ""
+     ],
+     [
+      "Flame Charm",
+      "",
+      ""
+     ],
+     [
+      "Agni Bracers",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Shinshoudo Antiques",
+    "groups": [
+     [
+      "Consumable",
+      37
+     ],
+     [
+      "Gift",
+      4
+     ]
+    ],
+    "first": [
+     [
+      "Agility Sutra",
+      "Aquamarine x1, Turquoise x1",
+      ""
+     ],
+     [
+      "Goggle-eyed Idol",
+      "Turquoise x2",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 13,
+  "usesSample": [
+   [
+    "Agilao Gem",
+    [
+     "Shinshoudo Antiques: 2 for Bead Chain"
+    ]
+   ],
+   [
+    "Amethyst",
+    [
+     "Shinshoudo Antiques: 1 for Fierce Sutra",
+     "Shinshoudo Antiques: 1 for Protection Sutra",
+     "Shinshoudo Antiques: 1 for Sword of King",
+     "Shinshoudo Antiques: 1 for Sword of Knight",
+     "Shinshoudo Antiques: 2 for Teddy Bear",
+     "Shinshoudo Antiques: 2 for Trafuri Gem"
+    ]
+   ],
+   [
+    "Aquamarine",
+    [
+     "Shinshoudo Antiques: 1 for Agility Sutra",
+     "Shinshoudo Antiques: 1 for Coin of King",
+     "Shinshoudo Antiques: 1 for Coin of Knight",
+     "Shinshoudo Antiques: 1 for Fierce Sutra",
+     "Shinshoudo Antiques: 2 for Kaleidoscope",
+     "Shinshoudo Antiques: 2 for Purifying Rice"
+    ]
+   ]
+  ]
+ },
+ "p3p": {
+  "shops": [
+   {
+    "title": "Police Station",
+    "groups": [
+     [
+      "From 4/22",
+      15
+     ],
+     [
+      "From 5/10",
+      1
+     ],
+     [
+      "From 5/23",
+      2
+     ],
+     [
+      "From 6/12",
+      2
+     ],
+     [
+      "From 7/24",
+      10
+     ],
+     [
+      "From 8/8",
+      3
+     ],
+     [
+      "From 8/28",
+      2
+     ],
+     [
+      "From 9/2",
+      2
+     ],
+     [
+      "From 11/27",
+      3
+     ],
+     [
+      "Level 9",
+      14
+     ],
+     [
+      "Level 17",
+      17
+     ],
+     [
+      "Level 26",
+      18
+     ],
+     [
+      "Level 32",
+      13
+     ],
+     [
+      "Level 39",
+      20
+     ],
+     [
+      "Level 47",
+      21
+     ],
+     [
+      "Level 55",
+      19
+     ],
+     [
+      "Level 60",
+      17
+     ],
+     [
+      "Level 65",
+      17
+     ],
+     [
+      "Level 70",
+      17
+     ]
+    ],
+    "first": [
+     [
+      "Camo Shirt",
+      "",
+      ""
+     ],
+     [
+      "Junpei Tuxedo*",
+      "",
+      ""
+     ],
+     [
+      "Akihiko Tuxedo*",
+      "",
+      ""
+     ],
+     [
+      "Ahlspiess",
+      "",
+      ""
+     ],
+     [
+      "Aramid Full-Shell",
+      "",
+      ""
+     ],
+     [
+      "Blitz Kunai",
+      "",
+      ""
+     ],
+     [
+      "Cross Spear",
+      "",
+      ""
+     ],
+     [
+      "Heavy Axe",
+      "",
+      ""
+     ],
+     [
+      "Santa Suit (A)*",
+      "",
+      ""
+     ],
+     [
+      "Amenity Suit",
+      "",
+      ""
+     ],
+     [
+      "Combat Boots",
+      "",
+      ""
+     ],
+     [
+      "Amigo Poncho",
+      "",
+      ""
+     ],
+     [
+      "Cyber Shoes",
+      "",
+      ""
+     ],
+     [
+      "Aramid Plate",
+      "",
+      ""
+     ],
+     [
+      "Agni Bracers",
+      "",
+      ""
+     ],
+     [
+      "Deathbringer",
+      "",
+      ""
+     ],
+     [
+      "Ame-no-Nuboko",
+      "",
+      ""
+     ],
+     [
+      "Amakuni",
+      "",
+      ""
+     ],
+     [
+      "Athame",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Shinshoudo Antiques",
+    "groups": [
+     [
+      "From 6/9",
+      1
+     ],
+     [
+      "Consumable",
+      51
+     ],
+     [
+      "Gift",
+      4
+     ],
+     [
+      "No material needed",
+      15
+     ]
+    ],
+    "first": [
+     [
+      "Page of Swords",
+      "Onyx x1",
+      ""
+     ],
+     [
+      "Agility Sutra",
+      "Amethyst x1, Turquoise x1",
+      ""
+     ],
+     [
+      "Goggle-eyed Idol",
+      "Turquoise x2",
+      ""
+     ],
+     [
+      "Arms Master",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 13,
+  "usesSample": [
+   [
+    "Amethyst",
+    [
+     "Shinshoudo Antiques: 1 for Agility Sutra",
+     "Shinshoudo Antiques: 1 for Cadenza",
+     "Shinshoudo Antiques: 1 for Fierce Sutra",
+     "Shinshoudo Antiques: 2 for Frolic",
+     "Shinshoudo Antiques: 1 for King of Swords",
+     "Shinshoudo Antiques: 1 for Knight of Swords",
+     "Shinshoudo Antiques: 1 for Protection Sutra",
+     "Shinshoudo Antiques: 2 for Teddy Bear",
+     "Shinshoudo Antiques: 2 for Trafuri Gem"
+    ]
+   ],
+   [
+    "Aquamarine",
+    [
+     "Shinshoudo Antiques: 1 for Fierce Sutra",
+     "Shinshoudo Antiques: 2 for Kaleidoscope",
+     "Shinshoudo Antiques: 1 for King of Coins",
+     "Shinshoudo Antiques: 1 for Knight of Coins",
+     "Shinshoudo Antiques: 2 for Purifying Rice"
+    ]
+   ],
+   [
+    "Diamond",
+    [
+     "Shinshoudo Antiques: 1 for Attack Mirror",
+     "Shinshoudo Antiques: 1 for Homunculus",
+     "Shinshoudo Antiques: 1 for Justice"
+    ]
+   ]
+  ]
+ },
+ "p3r": {
+  "shops": [
+   {
+    "title": "Police Station",
+    "groups": [
+     [
+      "From 4/21",
+      15
+     ],
+     [
+      "From 5/10",
+      19
+     ],
+     [
+      "From 6/14",
+      12
+     ],
+     [
+      "From 7/18",
+      19
+     ],
+     [
+      "From 7/23",
+      6
+     ],
+     [
+      "From 8/8",
+      29
+     ],
+     [
+      "From 8/28",
+      2
+     ],
+     [
+      "From 9/2",
+      2
+     ],
+     [
+      "From 9/7",
+      23
+     ],
+     [
+      "From 9/10",
+      4
+     ],
+     [
+      "From 10/6",
+      26
+     ],
+     [
+      "From 11/6",
+      26
+     ],
+     [
+      "From 12/10",
+      26
+     ],
+     [
+      "From 1/1",
+      26
+     ],
+     [
+      "No date listed",
+      15
+     ]
+    ],
+    "first": [
+     [
+      "Bastard Sword",
+      "",
+      ""
+     ],
+     [
+      "Antistatic Charm",
+      "",
+      ""
+     ],
+     [
+      "All-Purpose Katana",
+      "",
+      ""
+     ],
+     [
+      "Army Vest",
+      "",
+      ""
+     ],
+     [
+      "Alnico Legs",
+      "",
+      ""
+     ],
+     [
+      "Aramid Plate",
+      "",
+      ""
+     ],
+     [
+      "Glaive",
+      "",
+      ""
+     ],
+     [
+      "Night Stalker",
+      "",
+      ""
+     ],
+     [
+      "Buster Blade",
+      "",
+      ""
+     ],
+     [
+      "Aramid Compound",
+      "",
+      ""
+     ],
+     [
+      "Assassin's Shoes",
+      "",
+      ""
+     ],
+     [
+      "Angel Shot",
+      "",
+      ""
+     ],
+     [
+      "Angel Armor",
+      "",
+      ""
+     ],
+     [
+      "Aigis Legs v.0",
+      "",
+      ""
+     ],
+     [
+      "Bisque Pied",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Mayoido Antiques",
+    "groups": [
+     [
+      "Weapon",
+      59
+     ],
+     [
+      "Armor",
+      49
+     ],
+     [
+      "Accessory",
+      58
+     ],
+     [
+      "Consumable",
+      20
+     ],
+     [
+      "Gift",
+      5
+     ],
+     [
+      "No material needed",
+      18
+     ]
+    ],
+    "first": [
+     [
+      "Amakuni",
+      "Ergotite Chunk x1, Soul Sea Drop x2, Garnet x5",
+      ""
+     ],
+     [
+      "Achilles Guard",
+      "Quality Nihil Cloth x1, Silver Quartz x2, Malachite x10",
+      ""
+     ],
+     [
+      "Agni Bracers",
+      "Quality Nihil Ore x1, Silver Quartz x5, Garnet x2",
+      ""
+     ],
+     [
+      "Agility Sutra",
+      "Topaz x3, Emerald x3",
+      ""
+     ],
+     [
+      "Goggle-eyed Idol",
+      "Onyx x2, Turquoise x1",
+      ""
+     ],
+     [
+      "Ailment Boost",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 74,
+  "usesSample": [
+   [
+    "AS Generic Material",
+    [
+     "Mayoido Antiques: 1 for Charun's Hammer",
+     "Mayoido Antiques: 1 for Charun's Hammer (Metis)",
+     "Mayoido Antiques: 1 for Cyber Torso",
+     "Mayoido Antiques: 1 for Dark Bracers",
+     "Mayoido Antiques: 1 for Light Bracers",
+     "Mayoido Antiques: 1 for Nucleus Rifle",
+     "Mayoido Antiques: 1 for Phalanx Shell",
+     "Mayoido Antiques: 1 for Pierce Bracers",
+     "Mayoido Antiques: 1 for Rock Dog Suit",
+     "Mayoido Antiques: 1 for Slash Bracers",
+     "Mayoido Antiques: 1 for Strike Bracers"
+    ]
+   ],
+   [
+    "AS Refined Material",
+    [
+     "Mayoido Antiques: 1 for Book of Enoch",
+     "Mayoido Antiques: 1 for Divine Black Tights",
+     "Mayoido Antiques: 1 for Fallen Noble Armor",
+     "Mayoido Antiques: 1 for Gaia Dog Suit",
+     "Mayoido Antiques: 1 for Kugelbein",
+     "Mayoido Antiques: 1 for Masakado's Hair",
+     "Mayoido Antiques: 1 for Pandemonium",
+     "Mayoido Antiques: 1 for Papillon Method",
+     "Mayoido Antiques: 1 for Sabazios",
+     "Mayoido Antiques: 1 for Sacrificial Idol",
+     "Mayoido Antiques: 1 for Snow Queen Whip",
+     "Mayoido Antiques: 1 for Soldier's Flag",
+     "Mayoido Antiques: 1 for Tome of the Void",
+     "Mayoido Antiques: 1 for Underworld Kunai"
+    ]
+   ],
+   [
+    "Abyssal King Tooth",
+    [
+     "Mayoido Antiques: 1 for Tome of the Void"
+    ]
+   ]
+  ]
+ },
+ "p4": {
+  "shops": [
+   {
+    "title": "Daidara Metalworks",
+    "groups": [
+     [
+      "Weapon",
+      140
+     ],
+     [
+      "Armor",
+      54
+     ],
+     [
+      "Accessory",
+      31
+     ],
+     [
+      "No material needed",
+      10
+     ]
+    ],
+    "first": [
+     [
+      ".44 Anaconda",
+      "Judgement Shot x6",
+      ""
+     ],
+     [
+      "1000-Stud Coat",
+      "Calm Marble x6",
+      ""
+     ],
+     [
+      "Black Feather",
+      "Black Signature x10",
+      ""
+     ],
+     [
+      "Amulet",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Riverbed fishing trade",
+    "groups": [
+     [
+      "May",
+      2
+     ],
+     [
+      "June",
+      2
+     ],
+     [
+      "July",
+      2
+     ],
+     [
+      "August",
+      2
+     ],
+     [
+      "September",
+      2
+     ],
+     [
+      "October",
+      2
+     ],
+     [
+      "November",
+      2
+     ],
+     [
+      "December",
+      2
+     ]
+    ],
+    "first": [
+     [
+      "Falcon Eye",
+      "Amber Seema x3",
+      ""
+     ],
+     [
+      "Duchess",
+      "Inaba Trout x3",
+      ""
+     ],
+     [
+      "Bath Lid",
+      "Huge Fish x1",
+      ""
+     ],
+     [
+      "Cute Assassin",
+      "Red Goldfish x6",
+      ""
+     ],
+     [
+      "Haikara Shirt",
+      "Guardian x1",
+      ""
+     ],
+     [
+      "Eagle Eye",
+      "Huge Fish x3",
+      ""
+     ],
+     [
+      "Bead Chain",
+      "Red Goldfish x6",
+      ""
+     ],
+     [
+      "Musashi Shinai",
+      "Guardian x2",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 227,
+  "usesSample": [
+   [
+    "1st Boy's Talc",
+    [
+     "Daidara Metalworks: 1 for Bloody Kunai"
+    ]
+   ],
+   [
+    "1st Girl's Talc",
+    [
+     "Daidara Metalworks: 1 for Niagra Climber"
+    ]
+   ],
+   [
+    "2nd Boy's Talc",
+    [
+     "Daidara Metalworks: 1 for Typhoon Claw"
+    ]
+   ]
+  ]
+ },
+ "p4g": {
+  "shops": [
+   {
+    "title": "Daidara Metalworks",
+    "groups": [
+     [
+      "Weapon",
+      139
+     ],
+     [
+      "Armor",
+      54
+     ],
+     [
+      "Accessory",
+      31
+     ],
+     [
+      "No material needed",
+      10
+     ]
+    ],
+    "first": [
+     [
+      ".44 Anaconda",
+      "Judgement Shot x6",
+      ""
+     ],
+     [
+      "1000-Stud Coat",
+      "Calm Marble x6",
+      ""
+     ],
+     [
+      "Black Feather",
+      "Black Signature x6",
+      ""
+     ],
+     [
+      "Amulet",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "Shiroku Pub",
+    "groups": [
+     [
+      "Weapon",
+      34
+     ]
+    ],
+    "first": [
+     [
+      "Animal Paw",
+      "Magatsu Xandrite x8, Mondo Stone x1",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 250,
+  "usesSample": [
+   [
+    "1st Boy's Talc",
+    [
+     "Daidara Metalworks: 4 for Bloody Kunai"
+    ]
+   ],
+   [
+    "1st Girl's Talc",
+    [
+     "Daidara Metalworks: 2 for Niagra Climber"
+    ]
+   ],
+   [
+    "2nd Boy's Talc",
+    [
+     "Daidara Metalworks: 4 for Typhoon Claw"
+    ]
+   ]
+  ]
+ },
+ "p5": {
+  "shops": [
+   {
+    "title": "Untouchable",
+    "groups": [
+     [
+      "Madarame's Palace",
+      31
+     ],
+     [
+      "Kaneshiro's Palace",
+      38
+     ],
+     [
+      "Futaba's Palace",
+      37
+     ],
+     [
+      "Okumura's Palace",
+      45
+     ],
+     [
+      "Niijima's Palace",
+      40
+     ],
+     [
+      "Shido's Palace",
+      39
+     ],
+     [
+      "From 12/22",
+      36
+     ],
+     [
+      "Military Vending Machine",
+      8
+     ],
+     [
+      "No date listed",
+      26
+     ]
+    ],
+    "first": [
+     [
+      "AR-M4",
+      "",
+      ""
+     ],
+     [
+      "Antique Gunto",
+      "",
+      ""
+     ],
+     [
+      "Bush Hammer",
+      "",
+      ""
+     ],
+     [
+      "Annihilator",
+      "",
+      ""
+     ],
+     [
+      "AR-X",
+      "",
+      ""
+     ],
+     [
+      "Antares",
+      "",
+      ""
+     ],
+     [
+      "Amazon Axe",
+      "",
+      ""
+     ],
+     [
+      "Beef Patty Ration",
+      "",
+      "11/11 - 12/6, 12/7 - 12/19"
+     ],
+     [
+      "Bandit Sword",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 0,
+  "usesSample": []
+ },
+ "p5r": {
+  "shops": [
+   {
+    "title": "Untouchable",
+    "groups": [
+     [
+      "Kamoshida's Palace",
+      20
+     ],
+     [
+      "Madarame's Palace",
+      25
+     ],
+     [
+      "Kaneshiro's Palace",
+      32
+     ],
+     [
+      "Futaba's Palace",
+      33
+     ],
+     [
+      "Okumura's Palace",
+      28
+     ],
+     [
+      "Niijima's Palace",
+      32
+     ],
+     [
+      "Shido's Palace",
+      25
+     ],
+     [
+      "From 12/22",
+      28
+     ],
+     [
+      "From 1/9",
+      9
+     ],
+     [
+      "From 1/13",
+      25
+     ],
+     [
+      "Military Vending Machine",
+      2
+     ],
+     [
+      "Vending Machine",
+      1
+     ],
+     [
+      "No date listed",
+      5
+     ]
+    ],
+    "first": [
+     [
+      "Bandit Sword",
+      "",
+      ""
+     ],
+     [
+      "Amulet Shirt",
+      "",
+      ""
+     ],
+     [
+      "Antique Gunto",
+      "",
+      ""
+     ],
+     [
+      "Army Vest",
+      "",
+      ""
+     ],
+     [
+      "Annihilator",
+      "",
+      ""
+     ],
+     [
+      "AR-X",
+      "",
+      ""
+     ],
+     [
+      "Baselard",
+      "",
+      ""
+     ],
+     [
+      "Akashic Shirt",
+      "",
+      ""
+     ],
+     [
+      "Bodhi Haori",
+      "",
+      ""
+     ],
+     [
+      "Arc Mace",
+      "",
+      ""
+     ],
+     [
+      "Torimeshi Ration",
+      "",
+      "4/17 - 6/6; 6/7 - 8/14"
+     ],
+     [
+      "Oatmeal Ration",
+      "",
+      ""
+     ],
+     [
+      "Calming Cape",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "uses": 0,
+  "usesSample": []
+ }
+}

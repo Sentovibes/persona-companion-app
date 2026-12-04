@@ -1,0 +1,70 @@
+{
+  "p3fes": {
+    "lastDay": "1/31",
+    "targets": []
+  },
+  "p3p": {
+    "lastDay": "1/31",
+    "targets": [
+      {
+        "arcana": "Fortune",
+        "protagonist": "FEMC",
+        "rank": 10,
+        "by": "12/1",
+        "why": "Last day for this link"
+      }
+    ]
+  },
+  "p3r": {
+    "lastDay": "1/31",
+    "targets": []
+  },
+  "p4": {
+    "lastDay": "12/23",
+    "targets": []
+  },
+  "p4g": {
+    "lastDay": "2/5",
+    "targets": [
+      {
+        "arcana": "Jester",
+        "rank": 6,
+        "by": "11/1",
+        "why": "Needed for this link to continue"
+      },
+      {
+        "arcana": "Aeon",
+        "rank": 10,
+        "by": "12/23",
+        "why": "Needed for the winter dungeon"
+      }
+    ]
+  },
+  "p5": {
+    "lastDay": "12/22",
+    "targets": []
+  },
+  "p5r": {
+    "lastDay": "2/1",
+    "targets": [
+      {
+        "arcana": "Councillor",
+        "rank": 9,
+        "by": "11/17",
+        "why": "Needed for the third semester"
+      },
+      {
+        "arcana": "Justice",
+        "rank": 8,
+        "by": "11/17",
+        "why": "Needed for his third semester scenes"
+      },
+      {
+        "arcana": "Faith",
+        "rank": 5,
+        "by": "12/17",
+        "why": "Needed to continue in the third semester"
+      }
+    ]
+  }
+}

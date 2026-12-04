@@ -15,7 +15,7 @@ class SkillRepository(private val context: Context) {
         "lig" to "Light", "dar" to "Dark", "alm" to "Almighty",
         "rec" to "Recovery", "sup" to "Support", "pas" to "Passive",
         "ail" to "Ailment", "spe" to "Special",
-        "phy" to "Phys", "gun" to "Gun", "psy" to "Psy", "nuk" to "Nuclear",
+        "phy" to "Phys", "gun" to "Gun", "psy" to "Psy", "nuk" to "Nuclear", "ble" to "Bless", "cur" to "Curse",
         "for" to "Force", "ear" to "Earth", "wat" to "Water"
     )
 
@@ -36,16 +36,21 @@ class SkillRepository(private val context: Context) {
                 val name = a.getString(0)
                 val elemCode = a.getString(1)
                 val target = a.getString(2)
-                val element = elementMap[elemCode] ?: elemCode
+                val element = entry.optString("element").takeIf { it.isNotBlank() } ?: elementMap[elemCode] ?: elemCode
 
                 val rank = b.getInt(0)
                 val costRaw = b.getInt(1)
-                // Cost > 1000 is SP cost (subtract 1000), otherwise HP cost
-                val cost = if (costRaw > 1000) costRaw - 1000 else costRaw
-                val costType = if (costRaw > 1000) "SP" else if (costRaw > 0) "HP" else ""
+                // Over 2000 is a percentage of SP (P3 mixed raids), over 1000 is SP, otherwise HP
+                val (cost, costType) = when {
+                    costRaw > 2000 -> costRaw - 2000 to "% SP"
+                    costRaw > 1000 -> costRaw - 1000 to "SP"
+                    costRaw > 0 -> costRaw to "HP"
+                    else -> 0 to ""
+                }
 
-                // Build effect string from 'c' array if present
-                val effect = buildEffectString(entry, target, costRaw)
+                // The data's own effect text, else one built from power and target
+                val effect = entry.optString("effect").takeIf { it.isNotBlank() && it != "-" }
+                    ?: buildEffectString(entry, target, costRaw)
 
                 skills.add(
                     Skill(
@@ -55,7 +60,9 @@ class SkillRepository(private val context: Context) {
                         costType = costType,
                         effect = effect,
                         target = target,
-                        rank = rank
+                        rank = rank,
+                        power = entry.optInt("power", b.optInt(2)),
+                        accuracy = entry.optInt("accuracy", b.optInt(5))
                     )
                 )
             }

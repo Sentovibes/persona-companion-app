@@ -28,7 +28,7 @@ object JsonLoader {
                 val type = TypeToken.getParameterized(Map::class.java, String::class.java, Persona::class.java).type
                 val personaMap: Map<String, Persona> = gson.fromJson(jsonElement, type) ?: emptyMap()
                 personaMap.map { (name, persona) ->
-                    persona.copy(name = name)
+                    persona.copy(name = name, isP5Data = path.contains("persona5/"))
                 }.sortedBy { it.level ?: 0 }
             } else {
                 emptyList()
@@ -129,6 +129,35 @@ object JsonLoader {
         } catch (e: Exception) {
             Log.e(TAG, "Error loading crosswords: ${e.message}", e)
             emptyList()
+        }
+    }
+
+    fun loadLinkRules(context: Context, gameId: String): LinkRules? {
+        return try {
+            context.assets.open("data/guides/link_deadlines.json").bufferedReader().use { reader ->
+                val type = TypeToken.getParameterized(Map::class.java, String::class.java, LinkRules::class.java).type
+                gson.fromJson<Map<String, LinkRules>>(reader, type)?.get(gameId)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading link deadlines: ${e.message}", e)
+            null
+        }
+    }
+
+    @Volatile
+    private var spoilerDates: Map<String, SpoilerDates>? = null
+
+    /** Read once and kept, so lists can ask for it freely. */
+    fun loadSpoilerDates(context: Context): Map<String, SpoilerDates> {
+        spoilerDates?.let { return it }
+        return try {
+            context.assets.open("data/guides/spoiler_dates.json").bufferedReader().use { reader ->
+                val type = TypeToken.getParameterized(Map::class.java, String::class.java, SpoilerDates::class.java).type
+                (gson.fromJson<Map<String, SpoilerDates>>(reader, type) ?: emptyMap()).also { spoilerDates = it }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading spoiler dates: ${e.message}", e)
+            emptyMap()
         }
     }
 

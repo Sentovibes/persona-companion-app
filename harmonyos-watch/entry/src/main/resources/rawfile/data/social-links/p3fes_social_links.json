@@ -252,7 +252,7 @@
         ],
         "Benefit": {
           "Name": "Ultimate Persona",
-          "Description": "Unlocks the fusion of Futsunushi, the ultimate Persona of the Magician Arcana."
+          "Description": "Unlocks the fusion of Surt, the ultimate Persona of the Magician Arcana."
         },
         "Unlocks": [
           "Handmade Choker"
@@ -351,7 +351,7 @@
         ]
       }
     ],
-    "UltimatePersona": "Futsunushi"
+    "UltimatePersona": "Surt"
   },
   "Priestess": {
     "Details": {
@@ -3160,7 +3160,7 @@
         ],
         "Benefit": {
           "Name": "Ultimate Persona",
-          "Description": "Unlocks the fusion of Lakshmi, the ultimate Persona of the Fortune Arcana."
+          "Description": "Unlocks the fusion of Norn, the ultimate Persona of the Fortune Arcana."
         },
         "Unlocks": [
           "Award Letter"
@@ -3249,7 +3249,7 @@
         ]
       }
     ],
-    "UltimatePersona": "Lakshmi"
+    "UltimatePersona": "Norn"
   },
   "Strength": {
     "Details": {

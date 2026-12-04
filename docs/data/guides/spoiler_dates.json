@@ -1,0 +1,116 @@
+{
+  "p3fes": {
+    "bosses": {
+      "Chidori Yoshino": "11/22",
+      "Jin Shirato": "1/31",
+      "Takaya Sakaki": "1/31",
+      "Nyx Avatar": "1/31"
+    },
+    "links": {
+      "Death": "6/12",
+      "Judgement": "12/31"
+    }
+  },
+  "p3p": {
+    "bosses": {
+      "Chidori Yoshino": "11/22",
+      "Jin Shirato": "1/31",
+      "Takaya Sakaki": "1/31",
+      "Nyx Avatar": "1/31"
+    },
+    "links": {
+      "Death": "6/12",
+      "Judgement": "12/31"
+    }
+  },
+  "p3r": {
+    "bosses": {
+      "Takaya & Jin (Bridge)": "11/3",
+      "Chidori Yoshino": "11/22",
+      "Jin Shirato": "1/31",
+      "Takaya Sakaki": "1/31",
+      "Nyx Avatar": "1/31"
+    },
+    "links": {
+      "Death": "6/12",
+      "Judgement": "12/31"
+    }
+  },
+  "p4": {
+    "bosses": {
+      "Shadow Yosuke": "4/15",
+      "Shadow Chie": "4/17",
+      "Shadow Yukiko": "4/29",
+      "Shadow Kanji": "6/4",
+      "Shadow Rise": "7/9",
+      "Shadow Teddie": "7/9",
+      "Shadow Mitsuo": "8/12",
+      "Shadow Naoto": "10/5",
+      "Kunino-sagiri": "11/20",
+      "Tohru Adachi": "12/24",
+      "Ameno-sagiri": "12/24",
+      "Izanami": "3/20"
+    },
+    "links": {}
+  },
+  "p4g": {
+    "bosses": {
+      "Shadow Yosuke": "4/15",
+      "Shadow Chie": "4/17",
+      "Shadow Yukiko": "4/29",
+      "Shadow Kanji": "6/4",
+      "Shadow Rise": "7/9",
+      "Shadow Teddie": "7/9",
+      "Shadow Mitsuo": "8/12",
+      "Shadow Naoto": "10/5",
+      "Kunino-sagiri": "11/20",
+      "Tohru Adachi": "12/24",
+      "Ameno-sagiri": "12/24",
+      "Izanami": "3/20",
+      "Marie": "2/13",
+      "Kusumi-no-Okami": "2/13"
+    },
+    "links": {
+      "Jester": "5/13"
+    }
+  },
+  "p5": {
+    "bosses": {
+      "Shadow Madarame": "6/5",
+      "Shadow Kaneshiro": "7/9",
+      "Cognitive Wakaba Isshiki": "8/21",
+      "Shadow Okumura": "10/11",
+      "Shadow Sae Niijima": "11/20",
+      "Goro Akechi": "12/18",
+      "Shadow Shido": "12/18",
+      "Holy Grail": "12/24",
+      "God of Control, Yaldabaoth": "12/24"
+    },
+    "links": {
+      "Justice": "6/10",
+      "Judgement": "7/9"
+    }
+  },
+  "p5r": {
+    "bosses": {
+      "Shadow Madarame": "6/5",
+      "Shadow Kaneshiro": "7/9",
+      "Cognitive Wakaba Isshiki": "8/21",
+      "Shadow Okumura": "10/11",
+      "Shadow Sae Niijima": "11/20",
+      "Goro Akechi": "12/18",
+      "Shadow Shido": "12/18",
+      "Holy Grail": "12/24",
+      "God of Control, Yaldabaoth": "12/24",
+      "Goro Akechi (Duel)": "11/17",
+      "Sumire Yoshizawa": "1/9",
+      "Dr. Takuto Maruki": "2/3"
+    },
+    "links": {
+      "Justice": "6/10",
+      "Judgement": "7/9",
+      "Faith": "5/30",
+      "Councillor": "5/13"
+    }
+  }
+}

@@ -6,13 +6,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material3.*
@@ -22,16 +25,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.models.DialogueChoice
 import com.persona.companion.models.SocialLinkDetails
 import com.persona.companion.models.SocialLinkDialogue
 import com.persona.companion.models.SocialLinkRank
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.dpadStop
+import com.persona.companion.ui.components.readAsOne
+import com.persona.companion.ui.components.spokenAs
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.SocialLinkViewModel
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 
 enum class SocialLinkRouteFilter(val label: String) {
     ALL("All Ranks"),
@@ -39,7 +52,7 @@ enum class SocialLinkRouteFilter(val label: String) {
     PLATONIC("Platonic")
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SocialLinkDetailScreen(
     gameId: String,
@@ -97,8 +110,8 @@ fun SocialLinkDetailScreen(
         if (isMaxed) 10 else (socialLinkRanks[prefKey] ?: 0).coerceIn(0, 10)
     }
     var isManuallyRevealed by remember(arcana) { mutableStateOf(false) }
-    val isSpoiler = com.persona.companion.utils.SpoilerUtils.isSpoilerSocialLink(arcana, characterName)
-    val isConcealed = noSpoilersMode && isSpoiler && !isManuallyRevealed
+    val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
+    val isConcealed = !isManuallyRevealed && spoilerGuard.hidesLink(gameId, arcana, characterName)
 
     Scaffold(
         containerColor = Background,
@@ -107,10 +120,11 @@ fun SocialLinkDetailScreen(
                 title = {
                     Column {
                         Text(
-                            text = if (isConcealed) "Concealed Confidant" else if (!characterName.isNullOrBlank()) "$arcana — $characterName" else arcana,
+                            text = if (isConcealed) "Concealed Confidant" else if (!characterName.isNullOrBlank()) "$arcana, $characterName" else arcana,
                             color = TextPrimary,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 17.sp
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 17.sp,
+                            modifier = Modifier.asHeading()
                         )
                         Text(
                             text = gameName,
@@ -126,17 +140,17 @@ fun SocialLinkDetailScreen(
                 },
                 actions = {
                     if (socialLink != null && !isConcealed) {
-                        IconButton(onClick = { userPrefs.togglePinSocialLink(prefKey) }) {
+                        IconToggleButton(checked = isPinned, onCheckedChange = { userPrefs.togglePinSocialLink(prefKey) }) {
                             Icon(
                                 imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
-                                contentDescription = if (isPinned) "Unpin" else "Pin to top",
+                                contentDescription = "Pinned",
                                 tint = if (isPinned) AccentBrass else TextSecondary
                             )
                         }
-                        IconButton(onClick = { userPrefs.toggleMaxedSocialLink(prefKey) }) {
+                        IconToggleButton(checked = isMaxed, onCheckedChange = { userPrefs.toggleMaxedSocialLink(prefKey) }) {
                             Icon(
                                 imageVector = if (isMaxed) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                                contentDescription = if (isMaxed) "Unmark maxed" else "Mark maxed",
+                                contentDescription = "Maxed",
                                 tint = if (isMaxed) AccentGreen else TextSecondary
                             )
                         }
@@ -170,16 +184,16 @@ fun SocialLinkDetailScreen(
                                     .fillMaxWidth()
                                     .padding(20.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Text(
                                     text = "Late-Game Storyline Spoilers",
-                                    color = Color(0xFFE57373),
-                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFFE57373).readable(),
+                                    fontWeight = FontWeight.SemiBold,
                                     fontSize = 16.sp
                                 )
                                 Text(
-                                    text = "This Confidant / Social Link contains key plot revelations and character twists for $gameName.",
+                                    text = "This Confidant / Social Link contains key plot revelations and character twists for $gameName",
                                     color = TextSecondary,
                                     fontSize = 13.sp,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -189,7 +203,7 @@ fun SocialLinkDetailScreen(
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE57373)),
                                     shape = RoundedCornerShape(8.dp)
                                 ) {
-                                    Text("Reveal Details", color = Color.White, fontWeight = FontWeight.Bold)
+                                    Text("Reveal Details", color = Background, fontWeight = FontWeight.SemiBold)
                                 }
                             }
                         }
@@ -217,25 +231,26 @@ fun SocialLinkDetailScreen(
                                     Text(
                                         text = if (!characterName.isNullOrBlank()) characterName else arcana,
                                         fontSize = 20.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = TextPrimary
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = TextPrimary,
+                                        modifier = Modifier.asHeading()
                                     )
                                 }
 
-                                Row(
+                                FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Box(
                                         modifier = Modifier
                                             .background(primaryColor.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                                            .padding(horizontal = 8.dp, vertical = 4.dp)
                                     ) {
                                         Text(
-                                            text = arcana.uppercase(),
+                                            text = arcana,
                                             fontSize = 11.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = primaryColor
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = primaryColor.readable()
                                         )
                                     }
 
@@ -243,17 +258,17 @@ fun SocialLinkDetailScreen(
                                         Box(
                                             modifier = Modifier
                                                 .background(Persona5Red.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                         ) {
-                                            Text("P5R EXCLUSIVE", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Persona5Red)
+                                            Text("P5R exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona5Red.readable())
                                         }
                                     } else if (socialLink.isP4GExclusive) {
                                         Box(
                                             modifier = Modifier
                                                 .background(Persona4Yellow.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                         ) {
-                                            Text("P4G EXCLUSIVE", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Persona4Yellow)
+                                            Text("P4G exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona4Yellow.readable())
                                         }
                                     }
 
@@ -261,9 +276,9 @@ fun SocialLinkDetailScreen(
                                         Box(
                                             modifier = Modifier
                                                 .background(AccentBrass.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                         ) {
-                                            Text("PINNED", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = AccentBrass)
+                                            Text("Pinned", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentBrass)
                                         }
                                     }
 
@@ -271,9 +286,9 @@ fun SocialLinkDetailScreen(
                                         Box(
                                             modifier = Modifier
                                                 .background(AccentGreen.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                         ) {
-                                            Text("MAXED", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = AccentGreen)
+                                            Text("Maxed", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentGreen.readable())
                                         }
                                     }
                                 }
@@ -286,47 +301,52 @@ fun SocialLinkDetailScreen(
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(SurfaceRaised)
                                         .border(1.dp, HairlineSoft, RoundedCornerShape(8.dp))
-                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                        .padding(horizontal = 12.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = if (currentRank == 10) "Rank 10 / 10 (MAX)" else "Rank $currentRank / 10",
+                                        text = if (currentRank == 10) "Rank 10 / 10 (max)" else "Rank $currentRank / 10",
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = if (currentRank == 10) AccentGreen else TextPrimary
+                                        color = if (currentRank == 10) AccentGreen.readable() else TextPrimary,
+                                        modifier = Modifier.weight(1f).announceChanges()
                                     )
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
                                             color = SurfaceCard,
                                             border = androidx.compose.foundation.BorderStroke(1.dp, Hairline),
-                                            modifier = Modifier.clickable(enabled = currentRank > 0) {
-                                                userPrefs.setSocialLinkRank(prefKey, currentRank - 1)
-                                            }
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .clickable(enabled = currentRank > 0, role = Role.Button) {
+                                                    userPrefs.setSocialLinkRank(prefKey, currentRank - 1)
+                                                }
                                         ) {
                                             Text(
                                                 text = "-",
                                                 color = if (currentRank > 0) TextPrimary else TextDisabled,
                                                 fontSize = 14.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.spokenAs("Lower rank").padding(horizontal = 12.dp, vertical = 4.dp)
                                             )
                                         }
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
                                             color = primaryColor.copy(alpha = 0.2f),
                                             border = androidx.compose.foundation.BorderStroke(1.dp, primaryColor.copy(alpha = 0.5f)),
-                                            modifier = Modifier.clickable(enabled = currentRank < 10) {
-                                                userPrefs.setSocialLinkRank(prefKey, currentRank + 1)
-                                            }
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .clickable(enabled = currentRank < 10, role = Role.Button) {
+                                                    userPrefs.setSocialLinkRank(prefKey, currentRank + 1)
+                                                }
                                         ) {
                                             Text(
                                                 text = "+",
-                                                color = if (currentRank < 10) primaryColor else TextDisabled,
+                                                color = if (currentRank < 10) primaryColor.readable() else TextDisabled,
                                                 fontSize = 14.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                                fontWeight = FontWeight.SemiBold,
+                                                modifier = Modifier.spokenAs("Raise rank").padding(horizontal = 12.dp, vertical = 4.dp)
                                             )
                                         }
                                     }
@@ -390,11 +410,11 @@ fun SocialLinkDetailScreen(
 @Composable
 private fun DetailsCard(details: SocialLinkDetails) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().dpadStop(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp)
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             details.trigger?.let   { InfoRow("Trigger",     it) }
             details.schedule?.let  { InfoRow("Schedule",    it) }
             details.timeOfDay?.let { InfoRow("Time of Day", it) }
@@ -405,7 +425,7 @@ private fun DetailsCard(details: SocialLinkDetails) {
 
 @Composable
 private fun InfoRow(label: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(Modifier.fillMaxWidth().readAsOne(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = TextSecondary,
             modifier = Modifier.weight(0.35f))
         Text(value, style = MaterialTheme.typography.bodySmall, color = TextPrimary,
@@ -425,29 +445,29 @@ private fun RouteSelectorCard(
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "STORY ROUTE",
+                    text = "Story route",
                     style = MaterialTheme.typography.labelSmall,
                     color = TextSecondary,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.5.sp
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.asHeading()
                 )
                 Text(
                     text = "Tap to isolate route",
                     style = MaterialTheme.typography.labelSmall,
-                    color = TextSecondary.copy(alpha = 0.7f),
+                    color = TextSecondary,
                     fontSize = 11.sp
                 )
             }
             Spacer(Modifier.height(8.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SocialLinkRouteFilter.values().forEach { filter ->
@@ -473,21 +493,24 @@ private fun RouteSelectorCard(
                     } else Hairline
 
                     Surface(
-                        onClick = { onRouteSelected(filter) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .minimumInteractiveComponentSize()
+                            .clip(RoundedCornerShape(8.dp))
+                            .choice(isSelected) { onRouteSelected(filter) },
                         shape = RoundedCornerShape(8.dp),
                         color = btnBg,
                         border = androidx.compose.foundation.BorderStroke(1.dp, btnBorder)
                     ) {
                         Box(
-                            modifier = Modifier.padding(vertical = 9.dp),
+                            modifier = Modifier.padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = filter.label,
                                 fontSize = 12.sp,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                color = btnTextColor
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                color = btnTextColor.readable()
                             )
                         }
                     }
@@ -512,7 +535,9 @@ private fun RankCard(
     }
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadStop(rank.dialogues.isEmpty() || !noSpoilersMode || areAnswersRevealed),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp),
         border = cardBorder
@@ -527,49 +552,37 @@ private fun RankCard(
                 Text(
                     text = rank.cleanRankTitle,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextPrimary,
-                    modifier = Modifier.weight(1f, fill = false)
+                    modifier = Modifier.asHeading().weight(1f, fill = false)
                 )
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (rank.isRomanceRoute) {
                         Box(
                             Modifier.background(Color(0xFFE11D48).copy(alpha = 0.18f), RoundedCornerShape(6.dp))
                                 .border(1.dp, Color(0xFFE11D48).copy(alpha = 0.5f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
-                            Text(
-                                "♥ Romance Route",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFFFB7185),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp
-                            )
+                            RouteLabel(Icons.Default.Favorite, "Romance Route", Color(0xFFFB7185), MaterialTheme.typography.bodySmall, 11.sp)
                         }
                     } else if (rank.isPlatonicRoute) {
                         Box(
                             Modifier.background(Color(0xFF0284C7).copy(alpha = 0.18f), RoundedCornerShape(6.dp))
                                 .border(1.dp, Color(0xFF0284C7).copy(alpha = 0.5f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
-                            Text(
-                                "✦ Platonic Route",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFF38BDF8),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp
-                            )
+                            RouteLabel(Icons.Default.People, "Platonic Route", Color(0xFF38BDF8), MaterialTheme.typography.bodySmall, 11.sp)
                         }
                     }
 
                     if (rank.rankName.contains("(ALT)", ignoreCase = true)) {
                         Box(
                             Modifier.background(Surface.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 6.dp, vertical = 3.dp)
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
                                 "Alt",
@@ -589,8 +602,8 @@ private fun RankCard(
                             Text(
                                 "Auto",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = AccentGreen,
-                                fontWeight = FontWeight.Bold
+                                color = AccentGreen.readable(),
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -613,21 +626,21 @@ private fun RankCard(
 
             // Requirements
             rank.requirements?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(8.dp))
                 Text("Requirements: $it", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
             }
 
             // Points needed
             if (rank.nextRankPoints > 0) {
                 Spacer(Modifier.height(4.dp))
-                Text("Points needed: ${rank.nextRankPoints}", style = MaterialTheme.typography.bodyMedium, color = AccentBlue)
+                Text("Points needed: ${rank.nextRankPoints}", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
             }
 
             // Dialogues
             if (rank.dialogues.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider(color = TextSecondary.copy(alpha = 0.15f))
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
 
                 if (noSpoilersMode && !areAnswersRevealed) {
                     Box(
@@ -635,7 +648,7 @@ private fun RankCard(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
                             .background(Surface.copy(alpha = 0.6f))
-                            .clickable { areAnswersRevealed = true }
+                            .clickable(onClickLabel = "Reveal answers", role = Role.Button) { areAnswersRevealed = true }
                             .padding(12.dp)
                     ) {
                         Row(
@@ -647,7 +660,7 @@ private fun RankCard(
                                 Text(
                                     text = "Dialogue Choices Hidden",
                                     style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = TextPrimary
                                 )
                                 Text(
@@ -660,8 +673,8 @@ private fun RankCard(
                             Text(
                                 text = "Reveal",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = AccentBlue,
-                                fontWeight = FontWeight.Bold
+                                color = primaryColor.readable(),
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -694,12 +707,20 @@ private fun DialogueBlock(dialogue: SocialLinkDialogue) {
             style = MaterialTheme.typography.labelMedium,
             color = TextSecondary,
             fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(bottom = 6.dp, top = 2.dp)
+            modifier = Modifier.padding(bottom = 8.dp, top = 2.dp)
         )
     }
     dialogue.choices.forEach { choice ->
         DialogueChoiceItem(choice = choice)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun RouteLabel(icon: ImageVector, text: String, color: Color, style: TextStyle, fontSize: TextUnit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(12.dp))
+        Text(text, style = style, color = color, fontWeight = FontWeight.SemiBold, fontSize = fontSize)
     }
 }
 
@@ -713,29 +734,14 @@ private fun BenefitCard(benefit: com.persona.companion.models.SocialLinkBenefit,
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .background(color.copy(alpha = 0.15f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "★",
-                        color = color,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Spacer(Modifier.width(12.dp))
                 Text(
                     text = benefit.name,
                     style = MaterialTheme.typography.titleSmall,
-                    color = color,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 0.5.sp
+                    color = color.readable(),
+                    fontWeight = FontWeight.SemiBold
                 )
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
             Text(
                 text = benefit.description,
                 style = MaterialTheme.typography.bodyMedium,
@@ -759,13 +765,13 @@ private fun UnlocksCard(unlocks: List<String>, color: androidx.compose.ui.graphi
                 Box(
                     modifier = Modifier
                         .background(color.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
-                        "UNLOCKED",
+                        "Unlocked",
                         style = MaterialTheme.typography.labelSmall,
-                        color = color,
-                        fontWeight = FontWeight.ExtraBold
+                        color = color.readable(),
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -784,7 +790,7 @@ private fun UnlocksCard(unlocks: List<String>, color: androidx.compose.ui.graphi
 @Composable
 private fun UltimatePersonaCard(name: String, color: androidx.compose.ui.graphics.Color) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().dpadStop().readAsOne(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.3f))
@@ -798,15 +804,16 @@ private fun UltimatePersonaCard(name: String, color: androidx.compose.ui.graphic
                 Modifier.background(color.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
                     .padding(12.dp)
             ) {
-                Text("MAX", color = color, fontWeight = FontWeight.ExtraBold)
+                Text("Max", color = color.readable(), fontWeight = FontWeight.SemiBold)
             }
             Column {
                 Text("Ultimate Persona Unlock", style = MaterialTheme.typography.labelSmall, color = TextSecondary)
-                Text(name, style = MaterialTheme.typography.titleMedium, color = TextPrimary, fontWeight = FontWeight.Bold)
+                Text(name, style = MaterialTheme.typography.titleMedium, color = TextPrimary, fontWeight = FontWeight.SemiBold)
             }
         }
     }
 }
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoice) {
     val bgColor = when {
@@ -819,8 +826,8 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
     val badgeColor = when {
         choice.points >= 15 -> AccentGreen
         choice.points > 0   -> AccentBlue
-        else                -> TextSecondary.copy(alpha = 0.6f)
-    }
+        else                -> TextSecondary
+        }
     val itemBorder = when {
         choice.isRomanceFlag -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48).copy(alpha = 0.35f))
         choice.isPlatonicFlag -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF0284C7).copy(alpha = 0.30f))
@@ -831,26 +838,27 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .readAsOne()
             .background(bgColor, RoundedCornerShape(8.dp))
             .border(itemBorder, RoundedCornerShape(8.dp))
-            .padding(10.dp),
+            .padding(12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
             val hasBadge = choice.isPhoneChoice || choice.isRomanceFlag || choice.isPlatonicFlag || choice.isOptimal || !choice.flag.isNullOrBlank()
             if (hasBadge) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier.padding(bottom = 4.dp)
                 ) {
                     if (choice.isPhoneChoice) {
                         Box(
-                            Modifier.background(AccentBlue.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                            Modifier.background(SurfaceRaised, RoundedCornerShape(4.dp))
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Text("Phone", style = MaterialTheme.typography.labelSmall, color = AccentBlue, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                            Text("Phone", style = MaterialTheme.typography.labelSmall, color = TextSecondary, fontWeight = FontWeight.SemiBold, fontSize = 10.sp)
                         }
                     }
 
@@ -859,49 +867,31 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
                         Box(
                             Modifier.background(Color(0xFFE11D48).copy(alpha = 0.20f), RoundedCornerShape(4.dp))
                                 .border(1.dp, Color(0xFFE11D48).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Text(
-                                text = "♥ $flagText",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFFFB7185),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 10.sp
-                            )
+                            RouteLabel(Icons.Default.Favorite, flagText, Color(0xFFFB7185), MaterialTheme.typography.labelSmall, 10.sp)
                         }
                     } else if (choice.isPlatonicFlag) {
                         val flagText = choice.flag ?: "Platonic Route"
                         Box(
                             Modifier.background(Color(0xFF0284C7).copy(alpha = 0.20f), RoundedCornerShape(4.dp))
                                 .border(1.dp, Color(0xFF0284C7).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Text(
-                                text = "✦ $flagText",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFF38BDF8),
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            )
+                            RouteLabel(Icons.Default.People, flagText, Color(0xFF38BDF8), MaterialTheme.typography.labelSmall, 10.sp)
                         }
                     } else if (choice.isOptimal) {
                         Box(
                             Modifier.background(AccentGreen.copy(alpha = 0.20f), RoundedCornerShape(4.dp))
                                 .border(1.dp, AccentGreen.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Text(
-                                text = "★ Optimal",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = AccentGreen,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            )
+                            RouteLabel(Icons.Default.Star, "Optimal", AccentGreen.readable(), MaterialTheme.typography.labelSmall, 10.sp)
                         }
                     } else if (!choice.flag.isNullOrBlank()) {
                         Box(
                             Modifier.background(Surface.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = choice.flag,
@@ -923,7 +913,7 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
             )
         }
 
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(12.dp))
 
         Box(
             Modifier.background(badgeColor, RoundedCornerShape(6.dp))
@@ -932,8 +922,8 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
             Text(
                 text = if (choice.points > 0) "+${choice.points} pts" else "0 pts",
                 style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Bold,
-                color = androidx.compose.ui.graphics.Color.White,
+                fontWeight = FontWeight.SemiBold,
+                color = badgeColor.onColor(),
                 fontSize = 11.sp
             )
         }
@@ -947,7 +937,7 @@ private fun ThirdAwakeningCard(
 ) {
     val tagText = if (gameId == "p5r") "Third Semester" else "Winter Event"
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().dpadStop(),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(2.dp, color.copy(alpha = 0.5f))
@@ -961,8 +951,9 @@ private fun ThirdAwakeningCard(
                 Text(
                     "Third Awakening",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = color
+                    fontWeight = FontWeight.SemiBold,
+                    color = color.readable(),
+                    modifier = Modifier.asHeading()
                 )
                 Box(
                     Modifier.background(color.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
@@ -971,8 +962,8 @@ private fun ThirdAwakeningCard(
                     Text(
                         tagText,
                         style = MaterialTheme.typography.labelSmall,
-                        color = color,
-                        fontWeight = FontWeight.Bold
+                        color = color.readable(),
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
@@ -989,10 +980,10 @@ private fun ThirdAwakeningCard(
                     text = awakening.persona,
                     style = MaterialTheme.typography.headlineSmall,
                     color = TextPrimary,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
                 awakening.name?.let {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = color, fontWeight = FontWeight.Bold)
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = color.readable(), fontWeight = FontWeight.SemiBold)
                 }
                 awakening.description?.let {
                     Spacer(Modifier.height(4.dp))

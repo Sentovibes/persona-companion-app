@@ -37,18 +37,16 @@ class RequestRepository(
             if (needsSync && requestPath.isNotEmpty()) {
                 Log.d("RequestRepository", "Syncing requests for $gameId from $requestPath")
                 val baseJson = JsonLoader.loadRequests(context, requestPath)
+                    .filter { gameId != "p5" || it.royalOnly != true }
                 val aigisJson = if (!aigisRequestPath.isNullOrEmpty()) {
                     JsonLoader.loadRequests(context, aigisRequestPath)
                 } else emptyList()
 
-                if (baseJson.isNotEmpty() || aigisJson.isNotEmpty()) {
-                    // Completion is user state living in the same table (plus any imported pending quests) — carry across resync by name
-                    val pendingKey = "pending_completed_requests_$gameId"
-                    val pendingCompleted = syncPrefs.getStringSet(pendingKey, emptySet()) ?: emptySet()
-                    val completedNames = (requestDao.getRequestsForGameSync(gameId)
-                        .filter { it.isCompleted }
-                        .map { it.name } + pendingCompleted)
-                        .toSet()
+                // Replacing with half the data would drop the other half's ticks
+                val complete = baseJson.isNotEmpty() && (aigisRequestPath.isNullOrEmpty() || aigisJson.isNotEmpty())
+                if (complete) {
+                    val pendingKey = PENDING_PREFIX + gameId
+                    val pendingAigisKey = PENDING_AIGIS_PREFIX + gameId
 
                     fun toEntity(req: com.persona.companion.models.Request, sortOrder: Int, aigis: Boolean): RequestEntity {
                         val name = req.name ?: "Unknown Request"
@@ -59,7 +57,6 @@ class RequestRepository(
                             !req.notes.isNullOrBlank() && req.notes != "-" -> req.notes
                             else -> null
                         }
-                        val targetEnemyName = req.target_enemy ?: req.demon_form
                         val targetPerson = req.target_name ?: req.target
                         return RequestEntity(
                             id = req.id,
@@ -73,12 +70,11 @@ class RequestRepository(
                             available = req.available ?: "-",
                             intel_required = req.intel_required,
                             target_name = targetPerson,
-                            target_enemy = targetEnemyName,
+                            target_enemy = req.target_enemy,
                             remarks = remarksText,
                             difficulty = req.difficulty,
                             gameId = gameId,
                             sortOrder = sortOrder,
-                            isCompleted = name in completedNames,
                             episodeAigis = aigis
                         )
                     }
@@ -87,11 +83,16 @@ class RequestRepository(
                         baseJson.mapIndexed { index, req -> toEntity(req, req.sortOrder ?: index, aigis = false) } +
                         aigisJson.mapIndexed { index, req -> toEntity(req, req.sortOrder ?: (1000 + index), aigis = true) }
 
-                    requestDao.deleteForGame(gameId)
-                    requestDao.insertAll(entities)
+                    requestDao.replaceForGame(
+                        gameId = gameId,
+                        fresh = entities,
+                        pending = syncPrefs.getStringSet(pendingKey, emptySet()).orEmpty(),
+                        pendingAigis = syncPrefs.getStringSet(pendingAigisKey, emptySet()).orEmpty()
+                    )
                     syncPrefs.edit()
                         .putInt(syncKey, com.persona.companion.BuildConfig.VERSION_CODE)
                         .remove(pendingKey)
+                        .remove(pendingAigisKey)
                         .apply()
                     Log.d("RequestRepository", "Synced ${entities.size} requests to DB (${aigisJson.size} Aigis)")
                 }
@@ -102,7 +103,13 @@ class RequestRepository(
         Unit
     }
 
-    suspend fun toggleCompletion(name: String, gameId: String, completed: Boolean) = withContext(Dispatchers.IO) {
-        requestDao.updateCompletion(name, gameId, completed)
+    suspend fun toggleCompletion(dbId: Int, completed: Boolean) = withContext(Dispatchers.IO) {
+        requestDao.updateCompletionById(dbId, completed)
+    }
+
+    companion object {
+        // Restored ticks waiting for a game whose requests have not been loaded yet
+        const val PENDING_PREFIX = "pending_completed_requests_"
+        const val PENDING_AIGIS_PREFIX = "pending_completed_aigis_requests_"
     }
 }

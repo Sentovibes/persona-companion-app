@@ -15,10 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
+import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,7 +48,7 @@ fun GuidesHubScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Guides & Walkthroughs", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("Guides & Walkthroughs", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -68,7 +70,7 @@ fun GuidesHubScreen(
         ) {
             item {
                 Text(
-                    text = "Plan your year, prep for bosses, and clear every side-quest — no spreadsheets required.",
+                    text = "Day plans, boss strategies and request walkthroughs",
                     color = TextSecondary,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(bottom = 8.dp)
@@ -79,7 +81,7 @@ fun GuidesHubScreen(
             item {
                 GuideHubCard(
                     title = "Day-by-Day Guide",
-                    subtitle = "What to do on each day: deadlines, exams, unlocks, and free-time tips, month by month.",
+                    subtitle = "What to do on each day: deadlines, exams, unlocks, and free-time tips, month by month",
                     icon = Icons.Default.CalendarMonth,
                     accentColor = accentColor,
                     onClick = onNavigateToDayGuide
@@ -93,9 +95,9 @@ fun GuidesHubScreen(
                         GuideHubCard(
                             title = if (isFeMC) "Theodore's Requests" else "Elizabeth's Requests",
                             subtitle = if (isFeMC)
-                                "Fusion walkthroughs, date events, item hunt locations, and combat challenges for Theodore."
+                                "Fusion walkthroughs, date events, item hunt locations, and combat challenges for Theodore"
                             else
-                                "Fusion walkthroughs, date events, item hunt locations, and combat challenges for Elizabeth.",
+                                "Fusion walkthroughs, date events, item hunt locations, and combat challenges for Elizabeth",
                             icon = Icons.Default.MenuBook,
                             accentColor = accentColor,
                             onClick = { onNavigateToQuestGuide(if (isFeMC) "Theodore" else "Elizabeth") }
@@ -106,7 +108,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "Elizabeth's Requests",
-                            subtitle = "Fusion walkthroughs, item hunt locations, and combat challenges.",
+                            subtitle = "Fusion walkthroughs, item hunt locations, and combat challenges",
                             icon = Icons.Default.MenuBook,
                             accentColor = accentColor,
                             onClick = { onNavigateToQuestGuide("Elizabeth") }
@@ -117,7 +119,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "Margaret's Fusion Guides",
-                            subtitle = "Step-by-step solutions to raise Empress Arcana Social Link.",
+                            subtitle = "Step-by-step solutions to raise Empress Arcana Social Link",
                             icon = Icons.Default.MenuBook,
                             accentColor = accentColor,
                             onClick = { onNavigateToQuestGuide("Margaret") }
@@ -126,7 +128,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "The Fox's Requests",
-                            subtitle = "Complete town wish quests to lower healing costs in dungeons.",
+                            subtitle = "Complete town wish quests to lower healing costs in dungeons",
                             icon = Icons.Default.Pets,
                             accentColor = accentColor,
                             onClick = { onNavigateToQuestGuide("The Fox") }
@@ -135,7 +137,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "Inaba Side-Quests Guide",
-                            subtitle = "Comprehensive walkthroughs and answers for all Inaba town resident requests.",
+                            subtitle = "Walkthroughs and answers for all Inaba town resident requests",
                             icon = Icons.Default.Assignment,
                             accentColor = TagIce,
                             onClick = { onNavigateToQuestGuide("Inaba Residents") }
@@ -146,7 +148,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "The Twins' Fusion Training",
-                            subtitle = "Unlock powerful execution fusion features with Justine & Caroline.",
+                            subtitle = "Execution fusion features from Justine & Caroline",
                             icon = Icons.Default.MenuBook,
                             accentColor = accentColor,
                             onClick = { onNavigateToQuestGuide("The Twins") }
@@ -155,7 +157,7 @@ fun GuidesHubScreen(
                     item {
                         GuideHubCard(
                             title = "Mementos Target Requests",
-                            subtitle = "Step-by-step solutions, target locations, intel triggers, and boss strategies.",
+                            subtitle = "Step-by-step solutions, target locations, intel triggers, and boss strategies",
                             icon = Icons.Default.Assignment,
                             accentColor = TagFire,
                             onClick = { onNavigateToQuestGuide("Mementos Targets") }
@@ -168,7 +170,7 @@ fun GuidesHubScreen(
             item {
                 GuideHubCard(
                     title = "Boss Strategy & Builds",
-                    subtitle = "Weaknesses, phase behaviors, and optimal builds for main story bosses.",
+                    subtitle = "Weaknesses, phase behaviors, and optimal builds for main story bosses",
                     icon = Icons.Default.EmojiEvents,
                     accentColor = TagAlmighty,
                     onClick = onNavigateToBossGuide
@@ -183,9 +185,9 @@ fun GuidesHubScreen(
                     else -> "Shuffle Time & Sweep Bonus"
                 }
                 val negoDesc = when (seriesId) {
-                    "p5" -> "Upbeat/Timid/Gloomy/Irritable cheat sheet, Sun Confidant perks, and Shadow database."
-                    "p3" -> "Major Arcana Tarot effects, Arcana Burst mechanics, and Minor Arcana cards."
-                    else -> "Sweep Bonus rules & rewards, Major Arcana tarot, and draw tactics."
+                    "p5" -> "Upbeat/Timid/Gloomy/Irritable cheat sheet, Sun Confidant perks, and Shadow database"
+                    "p3" -> "Major Arcana Tarot effects, Arcana Burst mechanics, and Minor Arcana cards"
+                    else -> "Sweep Bonus rules & rewards, Major Arcana tarot, and draw tactics"
                 }
                 GuideHubCard(
                     title = negoTitle,
@@ -208,11 +210,11 @@ fun GuideHubCard(
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
     ) {
         Row(
             modifier = Modifier
@@ -242,7 +244,7 @@ fun GuideHubCard(
                     text = title,
                     color = TextPrimary,
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(

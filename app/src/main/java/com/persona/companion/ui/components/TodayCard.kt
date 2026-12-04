@@ -8,6 +8,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -20,7 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,11 +31,14 @@ import com.persona.companion.models.QuestionType
 import com.persona.companion.models.RequestEntity
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DayPlanner
+import com.persona.companion.utils.ForecastStatus
+import com.persona.companion.utils.LinkForecastItem
 import com.persona.companion.utils.LinkGroup
 import com.persona.companion.utils.LinkOption
 import com.persona.companion.utils.PlannedDay
 import java.time.DayOfWeek
 
+private const val MAX_FORECAST = 5
 private const val MAX_REQUESTS = 4
 private const val DUE_SOON_DAYS = 7
 
@@ -42,6 +48,7 @@ fun TodayCard(
     timeline: List<PlannedDay>,
     requests: List<RequestEntity>,
     links: List<LinkOption>,
+    forecast: List<LinkForecastItem>,
     irregularLinks: Int,
     linkWord: String,
     weekday: DayOfWeek?,
@@ -61,7 +68,7 @@ fun TodayCard(
     onOpenRequests: () -> Unit,
     onOpenLink: (String) -> Unit
 ) {
-    val onAccent = if (accentColor.luminance() > 0.35f) Color.Black else Color.White
+    val onAccent = accentColor.onColor()
 
     Surface(
         shape = RoundedCornerShape(8.dp),
@@ -85,7 +92,8 @@ fun TodayCard(
                         text = "${day.month} ${day.date.substringAfter('/')}",
                         color = TextPrimary,
                         fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.asHeading().announceChanges()
                     )
                     val status = when {
                         isSavedDay -> "Today in your playthrough"
@@ -114,6 +122,7 @@ fun TodayCard(
                 DayContent(
                     day = timeline.find { it.date == shownDate } ?: day,
                     links = if (shownDate == day.date) links else emptyList(),
+                    forecast = if (shownDate == day.date) forecast else emptyList(),
                     irregularLinks = if (shownDate == day.date) irregularLinks else 0,
                     linkWord = linkWord,
                     onOpenLink = onOpenLink,
@@ -143,7 +152,7 @@ fun TodayCard(
                             isLastDay -> "Finish guide"
                             else -> "End day"
                         },
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             } else {
@@ -154,7 +163,7 @@ fun TodayCard(
                         colors = ButtonDefaults.buttonColors(containerColor = accentColor, contentColor = onAccent),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("I'm on this day", fontWeight = FontWeight.Bold)
+                        Text("I'm on this day", fontWeight = FontWeight.SemiBold)
                     }
                     if (hasSavedDay) {
                         OutlinedButton(
@@ -176,6 +185,7 @@ fun TodayCard(
 private fun DayContent(
     day: PlannedDay,
     links: List<LinkOption>,
+    forecast: List<LinkForecastItem>,
     irregularLinks: Int,
     linkWord: String,
     onOpenLink: (String) -> Unit,
@@ -198,7 +208,7 @@ private fun DayContent(
     ) {
         day.guide?.let { guide ->
             Column {
-                Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                 Spacer(Modifier.height(4.dp))
                 Text(guide.description, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
             }
@@ -231,6 +241,8 @@ private fun DayContent(
             }
         }
 
+        if (forecast.isNotEmpty()) ForecastSection(forecast, hideStoryTitles, onOpenLink)
+
         if (links.isNotEmpty()) LinksSection(links, irregularLinks, linkWord, onOpenLink)
 
         if (dueSoon.isNotEmpty()) {
@@ -252,6 +264,49 @@ private fun DayContent(
                     Text("${opening.size - MAX_REQUESTS} more in Requests", color = TextSecondary, fontSize = 12.sp)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ForecastSection(forecast: List<LinkForecastItem>, hideReasons: Boolean, onOpenLink: (String) -> Unit) {
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    Section("Running out of time") {
+        (if (showAll) forecast else forecast.take(MAX_FORECAST)).forEach { item ->
+            Surface(
+                onClick = { onOpenLink(item.arcana) },
+                shape = RoundedCornerShape(6.dp),
+                color = SurfaceRaised,
+                modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = listOfNotNull(item.arcana, item.characterName?.takeIf { it != item.arcana }).joinToString(", "),
+                            color = TextPrimary,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text("Rank ${item.rank} of ${item.goal}", color = TextSecondary, fontSize = 12.sp)
+                    }
+                    val late = item.status == ForecastStatus.MISSED || item.status == ForecastStatus.NOT_ENOUGH
+                    Text(item.description, color = if (late) AccentBrass else TextPrimary, fontSize = 13.sp)
+                    if (item.why.isNotEmpty() && !hideReasons) Text(item.why, color = TextSecondary, fontSize = 12.sp)
+                }
+            }
+        }
+        if (forecast.size > MAX_FORECAST) {
+            Text(
+                text = if (showAll) "Show fewer" else "Show ${forecast.size - MAX_FORECAST} more",
+                color = TextPrimary,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .expandable(showAll) { showAll = !showAll }
+                    .padding(vertical = 16.dp)
+            )
         }
     }
 }
@@ -292,8 +347,8 @@ private fun LinksSection(
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { showOthers = !showOthers }
-                    .padding(vertical = 12.dp)
+                    .expandable(showOthers) { showOthers = !showOthers }
+                    .padding(vertical = 16.dp)
             )
             if (showOthers) others.forEach { LinkRow(it, onOpenLink) }
         }
@@ -306,7 +361,7 @@ private fun LinkRow(link: LinkOption, onOpenLink: (String) -> Unit) {
         onClick = { onOpenLink(link.arcana) },
         shape = RoundedCornerShape(6.dp),
         color = SurfaceRaised,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -314,7 +369,7 @@ private fun LinkRow(link: LinkOption, onOpenLink: (String) -> Unit) {
                     text = listOfNotNull(link.arcana, link.characterName?.takeIf { it != link.arcana }).joinToString(", "),
                     color = TextPrimary,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
@@ -366,15 +421,15 @@ private fun Section(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false).asHeading())
             if (action != null) {
                 Text(
                     text = action,
                     color = TextSecondary,
                     fontSize = 12.sp,
                     modifier = Modifier
-                        .clickable(onClick = onAction)
-                        .padding(horizontal = 4.dp, vertical = 8.dp)
+                        .clickable(role = Role.Button, onClick = onAction)
+                        .padding(horizontal = 4.dp, vertical = 12.dp)
                 )
             }
         }
@@ -385,7 +440,7 @@ private fun Section(
 @Composable
 private fun LabeledRow(label: String, detail: String, value: String, valueColor: Color) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().readAsOne(),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -393,7 +448,7 @@ private fun LabeledRow(label: String, detail: String, value: String, valueColor:
             Text(detail, color = TextSecondary, fontSize = 12.sp)
         }
         Spacer(Modifier.width(12.dp))
-        Text(value, color = valueColor, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(value, color = valueColor.readable(), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -402,12 +457,12 @@ private fun AnswerBlock(question: String, answer: String) {
     Surface(
         shape = RoundedCornerShape(6.dp),
         color = SurfaceRaised,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().readAsOne()
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(question, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
             Spacer(Modifier.height(4.dp))
-            Text(answer, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(answer, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -417,12 +472,13 @@ private fun RequestRow(request: RequestEntity, note: String?, onToggle: (Request
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onToggle(request) },
+            .heightIn(min = 48.dp)
+            .toggleable(value = request.isCompleted, role = Role.Checkbox) { onToggle(request) },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = if (request.isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-            contentDescription = if (request.isCompleted) "Completed" else "Not completed",
+            contentDescription = null,
             tint = if (request.isCompleted) AccentGreen else TextSecondary,
             modifier = Modifier.size(20.dp)
         )

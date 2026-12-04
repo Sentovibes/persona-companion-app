@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +32,11 @@ import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.SearchCategory
 import com.persona.companion.models.SearchResultItem
+import com.persona.companion.ui.components.announceChanges
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.choice
+import com.persona.companion.ui.components.isLargeText
+import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.GlobalSearchViewModel
 
@@ -41,12 +48,13 @@ fun GlobalSearchScreen(
 ) {
     val state by vm.state.collectAsState()
     val revealedSpoilers = remember { mutableStateMapOf<String, Boolean>() }
+    val spoilerGuard = rememberSpoilerGuard()
 
     Scaffold(
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("Search Everything", color = TextPrimary, fontWeight = FontWeight.Bold) },
+                title = { Text("Search Everything", color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
@@ -54,10 +62,13 @@ fun GlobalSearchScreen(
                 },
                 actions = {
                     // Anti-spoiler quick switch button
-                    IconButton(onClick = { vm.toggleNoSpoilersMode() }) {
+                    IconToggleButton(
+                        checked = state.isNoSpoilersMode,
+                        onCheckedChange = { vm.toggleNoSpoilersMode() }
+                    ) {
                         Icon(
                             imageVector = if (state.isNoSpoilersMode) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (state.isNoSpoilersMode) "Spoilers Hidden" else "Spoilers Shown",
+                            contentDescription = "Hide spoilers",
                             tint = if (state.isNoSpoilersMode) Color(0xFFE57373) else TextSecondary
                         )
                     }
@@ -75,7 +86,7 @@ fun GlobalSearchScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(SurfaceCard)
                     .padding(horizontal = 12.dp, vertical = 4.dp),
@@ -91,7 +102,7 @@ fun GlobalSearchScreen(
                 TextField(
                     value = state.query,
                     onValueChange = vm::onQueryChange,
-                    placeholder = { Text("Search personas, bosses, skills, items, links...", color = TextDisabled, fontSize = 14.sp) },
+                    placeholder = { Text("Search", color = TextDisabled, fontSize = 14.sp) },
                     modifier = Modifier.weight(1f),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = Color.Transparent,
@@ -105,12 +116,11 @@ fun GlobalSearchScreen(
                 )
                 if (state.query.isNotEmpty()) {
                     IconButton(
-                        onClick = { vm.onQueryChange("") },
-                        modifier = Modifier.size(28.dp)
+                        onClick = { vm.onQueryChange("") }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Clear",
+                            contentDescription = "Clear search",
                             tint = TextSecondary,
                             modifier = Modifier.size(16.dp)
                         )
@@ -123,7 +133,8 @@ fun GlobalSearchScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .selectableGroup()
+                    .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChipTag(
@@ -145,7 +156,8 @@ fun GlobalSearchScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .selectableGroup()
+                    .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChipTag(
@@ -167,10 +179,10 @@ fun GlobalSearchScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(Color(0xFF2A1515))
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -181,10 +193,11 @@ fun GlobalSearchScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "No Spoilers Mode is ACTIVE • Late-game bosses and identities concealed",
+                        text = "No spoilers mode is on. Late-game bosses and identities are concealed.",
                         color = Color(0xFFFFCDD2),
                         fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.announceChanges()
                     )
                 }
             }
@@ -220,7 +233,7 @@ fun GlobalSearchScreen(
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("No matching results found", color = TextSecondary)
+                    Text("No matching results found", color = TextSecondary, modifier = Modifier.announceChanges())
                 }
             } else {
                 LazyColumn(
@@ -228,14 +241,20 @@ fun GlobalSearchScreen(
                         .fillMaxSize()
                         .padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(vertical = 10.dp)
+                    contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
                     items(state.results, key = { "${it.gameId}_${it.category.name}_${it.title}" }) { item ->
-                        val isConcealed = state.isNoSpoilersMode && item.isSpoiler && revealedSpoilers[item.title] != true
+                        val isHidden = when (item.category) {
+                            SearchCategory.ENEMY -> spoilerGuard.hidesBoss(item.gameId, item.title)
+                            SearchCategory.SOCIAL_LINK -> spoilerGuard.hidesLink(item.gameId, item.extraInfo.orEmpty(), item.title)
+                            else -> spoilerGuard.enabled && item.isSpoiler
+                        }
+                        val isConcealed = isHidden && revealedSpoilers[item.title] != true
 
                         SearchResultCard(
                             item = item,
                             isConcealed = isConcealed,
+                            showSpoilerTag = if (spoilerGuard.enabled) isHidden else item.isSpoiler,
                             onReveal = { revealedSpoilers[item.title] = true },
                             onClick = {
                                 if (!isConcealed) {
@@ -252,49 +271,41 @@ fun GlobalSearchScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SearchResultCard(
     item: SearchResultItem,
     isConcealed: Boolean,
+    showSpoilerTag: Boolean,
     onReveal: () -> Unit,
     onClick: () -> Unit
 ) {
-    val categoryColor = when (item.category) {
-        SearchCategory.PERSONA -> Color(0xFF42A5F5)
-        SearchCategory.ENEMY -> Color(0xFFEF5350)
-        SearchCategory.SKILL -> Color(0xFFFFB74D)
-        SearchCategory.ITEM -> Color(0xFF66BB6A)
-        SearchCategory.SOCIAL_LINK -> Color(0xFFAB47BC)
-        SearchCategory.QUEST -> Color(0xFF26A69A)
-        SearchCategory.GUIDE -> Color(0xFF78909C)
-    }
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(SurfaceCard)
-            .clickable(onClick = onClick)
+            .clickable(onClickLabel = if (isConcealed) "Reveal spoiler" else null, role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 // Category badge
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(categoryColor.copy(alpha = 0.2f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .background(SurfaceRaised)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = item.category.label,
-                        color = categoryColor,
+                        color = TextSecondary,
                         fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
 
@@ -303,7 +314,7 @@ private fun SearchResultCard(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
                         .background(Surface)
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = item.gameTitle.replace("Persona ", "P"),
@@ -312,24 +323,24 @@ private fun SearchResultCard(
                     )
                 }
 
-                if (item.isSpoiler) {
+                if (showSpoilerTag) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFFE53935).copy(alpha = 0.25f))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
                         Text(
-                            text = "SPOILER",
-                            color = Color(0xFFEF5350),
+                            text = "Spoiler",
+                            color = Color(0xFFEF5350).readable(),
                             fontSize = 9.sp,
-                            fontWeight = FontWeight.ExtraBold
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
             }
 
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(8.dp))
 
             if (isConcealed) {
                 Row(
@@ -342,12 +353,12 @@ private fun SearchResultCard(
                         tint = Color(0xFFE57373),
                         modifier = Modifier.size(16.dp)
                     )
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(
                         text = "Concealed Late-Game Spoiler",
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE57373)
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFE57373).readable()
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -357,7 +368,7 @@ private fun SearchResultCard(
                     )
                 }
                 Text(
-                    text = "${item.category.label} • ${item.gameTitle}",
+                    text = "${item.category.label}, ${item.gameTitle}",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextDisabled
                 )
@@ -365,14 +376,15 @@ private fun SearchResultCard(
                 Text(
                     text = item.title,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     color = TextPrimary
                 )
                 Text(
                     text = item.subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
-                    maxLines = 2
+                    maxLines = if (isLargeText()) 4 else 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
         }
@@ -387,15 +399,16 @@ private fun FilterChipTag(
 ) {
     Box(
         modifier = Modifier
+            .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(8.dp))
             .background(if (selected) TextPrimary.copy(alpha = 0.2f) else SurfaceCard)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 6.dp)
+            .choice(selected, onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Text(
             text = label,
             fontSize = 12.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = if (selected) TextPrimary else TextSecondary
         )
     }

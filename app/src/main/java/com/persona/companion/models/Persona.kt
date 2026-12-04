@@ -46,7 +46,8 @@ data class Persona(
     val unlock: String? = null,
     val episodeAigis: Boolean? = null,
     val isDlc: Boolean? = null,
-    val fusion: String? = null  // "party", "accident", "special", or null
+    val fusion: String? = null,  // "party", "accident", "special", or null
+    @Transient val isP5Data: Boolean = false  // set by JsonLoader from the file path
 ) {
     val weaknesses: List<String> get() {
         // P3 Reload format uses direct lists
@@ -91,7 +92,7 @@ data class Persona(
 
         // Determine elements by specific game fields
         val isP3 = heart != null || cardlvl != null
-        val isP5 = trait != null || item != null || itemr != null || resmods != null || specialFusion != null
+        val isP5 = isP5Data || trait != null || item != null || itemr != null || resmods != null || specialFusion != null
         
         // P3 has 10 elements: Slash, Strike, Pierce, Fire, Ice, Elec, Wind, Light, Dark, Almighty
         // P5 has 10 elements: Phys, Gun, Fire, Ice, Elec, Wind, Psy, Nuke, Bless, Curse

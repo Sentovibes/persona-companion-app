@@ -1,0 +1,85 @@
+/* No Spoilers Mode by in-game date. Mirrors SpoilerUtils.kt on Android.
+   Loaded after app.js and before planner.js; uses S, SPOILER_BOSS_REGEX and DayPlanner at run time. */
+const SPOILER_LINK_REGEX = /jester|hunger|councillor|faith|judgment|judgement|akechi|maruki|adachi|kasumi|sumire|nyx|pharos|ryoji/i;
+let spoilerDates = {};
+
+/* matched: the name patterns call it a spoiler. The date decides only when both dates are known. */
+function isSpoilerNow(enabled, matched, spoilerDate, currentDate) {
+    if (!enabled) return false;
+    const today = DayPlanner.ordinal(currentDate);
+    const at = DayPlanner.ordinal(spoilerDate);
+    if (today === null || at === null) return matched;
+    return at > today;
+}
+
+function spoilerWords(text) {
+    return String(text).toLowerCase().replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+
+/* Boss guides use longer titles than the enemy list, so match on words and keep the latest date. */
+function guideSpoilerDate(title, bosses) {
+    const all = new Set(spoilerWords(title));
+    const parts = title.split('(')[0].split(/[&,/]/).map(spoilerWords).filter(p => p.length);
+    let best = null;
+    Object.entries(bosses || {}).forEach(([name, date]) => {
+        const words = spoilerWords(name);
+        const same = words.every(w => all.has(w)) || parts.some(p => p.every(w => words.includes(w)));
+        if (same && (best === null || DayPlanner.ordinal(date) > DayPlanner.ordinal(best))) best = date;
+    });
+    return best;
+}
+
+function spoilerDateOf(gameId, kind, name) {
+    const dates = spoilerDates[gameId]?.[kind];
+    return dates && Object.hasOwn(dates, name) ? dates[name] : null;
+}
+
+function hidesBoss(gameId, name) {
+    return isSpoilerNow(S.settings.noSpoilersMode, SPOILER_BOSS_REGEX.test(name), spoilerDateOf(gameId, 'bosses', name), S.currentDays[gameId]);
+}
+
+function hidesBossGuide(gameId, title) {
+    return isSpoilerNow(S.settings.noSpoilersMode, SPOILER_BOSS_REGEX.test(title), guideSpoilerDate(title, spoilerDates[gameId]?.bosses), S.currentDays[gameId]);
+}
+
+/* Only links the name patterns match are ever hidden. */
+function hidesLink(gameId, arcana) {
+    const matched = SPOILER_LINK_REGEX.test(arcana) || SPOILER_LINK_REGEX.test(getSlCharacterName(gameId, arcana) || '');
+    return matched && isSpoilerNow(S.settings.noSpoilersMode, true, spoilerDateOf(gameId, 'links', arcana), S.currentDays[gameId]);
+}
+
+function revealBossGuide(title) {
+    window['revealed_guide_' + title] = true;
+    buildGuidesScreen();
+}
+
+/* Shown under the No Spoilers toggle until a date is set for any game. */
+function spoilerHint() {
+    const dated = Object.values(S.currentDays).some(d => DayPlanner.ordinal(d) !== null);
+    return S.settings.noSpoilersMode && !dated ? 'Set your in-game date on Today to reveal things as you reach them.' : '';
+}
+
+function refreshSpoilerHint() {
+    const el = document.getElementById('spoilerHint');
+    if (!el) return;
+    el.textContent = spoilerHint();
+    el.hidden = !el.textContent;
+    A11y.announce(el.textContent);
+}
+
+async function loadSpoilerDates() {
+    try {
+        const response = await fetch('./data/guides/spoiler_dates.json');
+        if (!response.ok) return;
+        spoilerDates = await response.json();
+    } catch (_) { return; }
+    if (!S.settings.noSpoilersMode) return;
+    if (S.screen === 'list' && S.listMode === 'enemies') buildListScreen();
+    else if (S.screen === 'sociallinks') buildSocialLinksScreen();
+    else if (S.screen === 'search') renderGlobalSearchResults();
+    else if (S.screen === 'saved') buildSavedScreen();
+    else if (S.screen === 'guides' && S.guideTab === 'day') repaintPlanner();
+    else if (S.screen === 'guides' && S.guideTab === 'boss') buildGuidesScreen();
+}
+
+document.addEventListener('DOMContentLoaded', loadSpoilerDates);

@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -23,6 +24,8 @@ import com.persona.companion.data.UserPreferences
 import com.persona.companion.models.Enemy
 import com.persona.companion.models.Persona
 import com.persona.companion.navigation.Screen
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.JsonLoader
 
@@ -33,6 +36,8 @@ fun FavoritesScreen(navController: NavController) {
     val userPrefs = remember { UserPreferences(context) }
     val personaRepo = remember { PersonaRepository(context) }
     
+    val spoilerGuard = rememberSpoilerGuard()
+    val revealed = remember { mutableStateMapOf<String, Boolean>() }
     var selectedTab by remember { mutableStateOf(0) }
     val tabs = listOf("Personas", "Enemies")
     
@@ -81,7 +86,7 @@ fun FavoritesScreen(navController: NavController) {
         containerColor = Background,
         topBar = {
             TopAppBar(
-                title = { Text("Favorites", color = TextPrimary) },
+                title = { Text("Favorites", color = TextPrimary, modifier = Modifier.asHeading()) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
@@ -161,12 +166,19 @@ fun FavoritesScreen(navController: NavController) {
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             items(favoriteEnemies) { (seriesId, gameId, enemy) ->
+                                val revealKey = "${gameId}_${enemy.name}"
+                                val concealed = revealed[revealKey] != true && spoilerGuard.hidesBoss(gameId, enemy.name)
                                 EnemyRow(
                                     enemy = enemy,
+                                    isConcealed = concealed,
                                     onClick = {
-                                        navController.navigate(
-                                            Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area)
-                                        )
+                                        if (concealed) {
+                                            revealed[revealKey] = true
+                                        } else {
+                                            navController.navigate(
+                                                Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area)
+                                            )
+                                        }
                                     }
                                 )
                             }
@@ -184,10 +196,10 @@ private fun PersonaRow(persona: Persona, accentColor: androidx.compose.ui.graphi
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(SurfaceCard)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
@@ -197,12 +209,12 @@ private fun PersonaRow(persona: Persona, accentColor: androidx.compose.ui.graphi
             Text(
                 text = "${persona.level}",
                 style = MaterialTheme.typography.labelLarge,
-                color = accentColor,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                color = accentColor.readable(),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = persona.name,
@@ -220,38 +232,38 @@ private fun PersonaRow(persona: Persona, accentColor: androidx.compose.ui.graphi
 }
 
 @Composable
-private fun EnemyRow(enemy: Enemy, onClick: () -> Unit) {
+private fun EnemyRow(enemy: Enemy, isConcealed: Boolean = false, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(SurfaceCard)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = androidx.compose.ui.graphics.Color(0xFFE91E63).copy(alpha = 0.15f)
+            color = AccentRed.copy(alpha = 0.15f)
         ) {
             Text(
-                text = "${enemy.level}",
+                text = if (isConcealed) "?" else "${enemy.level}",
                 style = MaterialTheme.typography.labelLarge,
-                color = androidx.compose.ui.graphics.Color(0xFFE91E63),
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                color = AccentRed.readable(),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
             )
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = enemy.name,
+                text = if (isConcealed) "Concealed Boss (Spoiler)" else enemy.name,
                 style = MaterialTheme.typography.bodyLarge,
                 color = TextPrimary,
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Medium
             )
             Text(
-                text = enemy.arcana,
+                text = if (isConcealed) "Tap to reveal" else enemy.arcana,
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary
             )

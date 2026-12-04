@@ -20,3 +20,10 @@ data class FusionChart(
         return if (result == "-" || result.isNullOrEmpty()) null else result
     }
 }
+
+/** Rank changes when a treasure demon (Persona 5) is fused, by arcana row and demon column. */
+data class GemChart(
+    val gems: List<String>,
+    val races: List<String>,
+    val table: List<List<Int>>
+)

@@ -1,0 +1,42 @@
+{
+"inherit": [
+["p5r","fire","Ice",1,false],
+["p5r","fire","Fire",1,true],
+["p5r","phys","Fire",1,false],
+["p5r","bless","Gun",1,false],
+["p5r","nuke","Psy",1,false],
+["p5r","almighty","Phys",1,true],
+["p5r","almighty","Phys",99,false],
+["p5r","none","Passive",1,false],
+["p5r","curse","Passive",1,true],
+["p3fes","fire","Elec",1,false],
+["p3p","ailment","Light",1,false],
+["p3fes","all","Slash",99,true],
+["p3r","fireL","Dark",1,false],
+["p3r","lidarkB","Support",1,false],
+["p3r","strikeA","Slash",1,false],
+["p4","recovery","Dark",1,false],
+["p4g","phys","Recovery",1,true],
+["p4g","made-up","Fire",1,true],
+["p5r","","Fire",1,true]
+],
+"rank": [
+{"name":"owned first, then one missing, then the rest","owned":["A","B","C"],"level":0,"routes":[["r1",["X","Y"],1,10,5],["r2",["A","X"],2,10,5],["r3",["A","B"],3,90,50],["r4",["A","B"],1,90,50],["r5",["A","B","C"],1,80,50],["r6",["C","Y"],1,99,9],["r7",["B","X"],1,99,8],["r8",["B","X"],1,99,9]],"order":["r5","r4","r3","r7","r6","r8","r2","r1"],"unlocks":[["X",3],["Y",1]]},
+{"name":"routes above the level come last and unlock nothing","owned":["A"],"level":30,"routes":[["low",["X","Y"],2,50,30],["high",["A"],1,10,31],["one",["A","Z"],1,10,12]],"order":["one","low","high"],"needsLevel":{"high":31},"unlocks":[["Z",1]]},
+{"name":"equal routes fall back to their key and unlock ties to the name","owned":[],"level":0,"routes":[["b",["Q"],1,10,5],["a",["P"],1,10,5]],"order":["a","b"],"unlocks":[["P",1],["Q",1]]},
+{"name":"only the best three unlocks","owned":[],"level":0,"routes":[["a",["P"],1,1,1],["b",["Q"],1,1,1],["c",["R"],1,1,1],["d",["T"],1,1,1],["e",["T"],2,1,1]],"order":["a","b","c","d","e"],"unlocks":[["T",2],["P",1],["Q",1]]}
+],
+"games": [
+{"game":"p3fes","target":"Vetala","skills":["Agi"],"ownedUpTo":30,"level":0,"count":644,"top":[["Chimera + Jack Frost = Vetala",0,0],["Nekomata + Zouchouten = Vetala",0,0],["Ara Mitama + Pyro Jack = Vetala",0,0],["Chimera + Pyro Jack = Vetala",0,0],["Inugami + Pyro Jack = Vetala",0,0],["Ares + Nekomata = Vetala",0,0]],"unlocks":[["Seiryuu",23],["Byakko",15],["Oukuninushi",15]]},
+{"game":"p3p","target":"Titania","skills":["Zionga","Diarama"],"ownedUpTo":25,"level":40,"count":336,"top":[["Raphael + Saki Mitama = Titania",2,61],["Cybele + Saki Mitama = Titania",2,68],["Loa + Take-Mikazuchi = Dionysus; Dionysus + Leanan Sidhe = Titania",2,48],["Rakshasa + Seiryuu = Dionysus; Dionysus + Leanan Sidhe = Titania",2,48],["Nekomata + Setanta = Leanan Sidhe; Kingu + Leanan Sidhe = Titania",2,48],["Jack Frost + Setanta = Leanan Sidhe; Kingu + Leanan Sidhe = Titania",2,48]],"unlocks":[]},
+{"game":"p3r","target":"Siegfried","skills":["Charge"],"ownedUpTo":40,"level":70,"count":0,"top":[],"unlocks":[]},
+{"game":"p3r_aigis","target":"Jack Frost","skills":["Agi"],"ownedUpTo":10,"level":0,"count":0,"top":[],"unlocks":[]},
+{"game":"p3r_aigis","target":"Titania","skills":["Media"],"ownedUpTo":10,"level":30,"count":2005,"top":[["Inugami + Parvati = Thoth; Parvati + Thoth = Titania",1,49],["Inugami + Throne = Sarasvati; Sarasvati + Throne = Titania",1,52],["Inugami + Pixie = Archangel; Archangel + Scathach = Titania",1,75],["Inugami + Silky = Archangel; Archangel + Scathach = Titania",1,75],["Anat + Inugami = Thoth; Anat + Thoth = Titania",1,53],["Ara Mitama + Inugami = Valkyrie; Abaddon + Valkyrie = Titania",1,76]],"unlocks":[]},
+{"game":"p4g","target":"Yatagarasu","skills":["Mahama","Zionga"],"ownedUpTo":30,"level":0,"count":692,"top":[["Legion + Unicorn = Triglav; Andras + Triglav = Yatagarasu",0,0],["Legion + Unicorn = Triglav; Shiisaa + Triglav = Yatagarasu",0,0],["Legion + Unicorn = Triglav; Nozuchi + Triglav = Yatagarasu",0,0],["Obariyon + Principality = Hua Po; Ganga + Take-Minakata = Pazuzu; Hua Po + Pazuzu = Yatagarasu",0,0],["Anzu + Gurr = Hua Po; Ganga + Take-Minakata = Pazuzu; Hua Po + Pazuzu = Yatagarasu",0,0],["Ganga + Take-Minakata = Pazuzu; Nigi Mitama + Unicorn = Pyro Jack; Pazuzu + Pyro Jack = Yatagarasu",0,0]],"unlocks":[["Melchizedek",25],["Lilith",18],["Tam Lin",16]]},
+{"game":"p5r","target":"Yoshitsune","skills":["Arms Master"],"ownedUpTo":40,"level":0,"count":15,"top":[["Hecatoncheires + Tsukiyomi = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",4,0],["Byakko + Tsukiyomi = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",4,0],["Jatayu + Tsukiyomi = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",4,0],["Raja Naga + Tsukiyomi = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",4,0],["Moloch + Tsukiyomi = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",4,0],["Inugami + Raphael = Yatagarasu; Arahabaki + Futsunushi + Okuninushi + Shiki-Ouji + Yatagarasu = Yoshitsune",3,0]],"unlocks":[]},
+{"game":"p5r","target":"Jack Frost","skills":["Agi"],"ownedUpTo":5,"level":0,"count":0,"top":[],"unlocks":[]},
+{"game":"p5r","target":"Pixie","skills":["Tarukaja"],"ownedUpTo":1,"level":0,"count":0,"top":[],"unlocks":[]},
+{"game":"p5r","target":"Titania","skills":["Hassou Tobi"],"ownedUpTo":99,"level":0,"count":0,"top":[],"unlocks":[]},
+{"game":"p5r","target":"Lilith","skills":["Agi","Dekaja","Tarukaja"],"ownedUpTo":20,"level":60,"count":224,"top":[["Jatayu + Queen's Necklace = Moloch; Hua Po + Sarasvati = Pale Rider; Moloch + Pale Rider = Lilith",2,0],["Emperor's Amulet + Hecatoncheires = Moloch; Hua Po + Sarasvati = Pale Rider; Moloch + Pale Rider = Lilith",3,0],["Black Rider + Sarasvati = Moloch; Cait Sith + Mishaguji = Pale Rider; Moloch + Pale Rider = Lilith",3,0],["Succubus + Sudama = Isis; Beelzebub + Isis = Lilith",1,87],["Cait Sith + Shiki-Ouji = Isis; Beelzebub + Isis = Lilith",1,87],["Cait Sith + Makami = Shiki-Ouji; Lucifer + Shiki-Ouji = Lilith",1,93]],"unlocks":[]}
+]
+}

@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -56,15 +57,21 @@ fun ProfileImage(
             .size(size.dp)
             .clip(CircleShape)
             .background(Surface)
-            .clickable(enabled = hasImage) {
-                if (onClick != null) onClick()
-                else showFullImage = true
-            },
+            .then(
+                if (hasImage) {
+                    Modifier.clickable(onClickLabel = "Show full image", role = Role.Button) {
+                        if (onClick != null) onClick()
+                        else showFullImage = true
+                    }
+                } else {
+                    Modifier
+                }
+            ),
         contentAlignment = Alignment.Center
     ) {
         AsyncImage(
             model = model,
-            contentDescription = name,
+            contentDescription = if (hasImage) "Image of $name" else null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
             placeholder = androidx.compose.ui.res.painterResource(
@@ -98,7 +105,7 @@ fun ProfileImage(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Background.copy(alpha = 0.95f))
-                    .clickable { showFullImage = false },
+                    .clickable(onClickLabel = "Close image") { showFullImage = false },
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -114,10 +121,10 @@ fun ProfileImage(
                     Spacer(Modifier.height(8.dp))
                     AsyncImage(
                         model = model,
-                        contentDescription = name,
+                        contentDescription = null,
                         modifier = Modifier
                             .fillMaxWidth(0.9f)
-                            .clip(RoundedCornerShape(16.dp)),
+                            .clip(RoundedCornerShape(12.dp)),
                         contentScale = ContentScale.Fit
                     )
                     Spacer(Modifier.height(16.dp))

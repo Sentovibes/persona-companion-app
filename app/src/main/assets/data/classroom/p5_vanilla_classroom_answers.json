@@ -1,0 +1,508 @@
+{
+  "April": {
+    "Classroom": {
+      "4/12": [
+        {
+          "Question": "A soul is composed of appetite, spirit, and what else?",
+          "Answer": "Logic."
+        }
+      ],
+      "4/19": [
+        {
+          "Question": "Is the line extending from A connected to B or C? Which is it?",
+          "Answer": "C."
+        }
+      ],
+      "4/23": [
+        {
+          "Question": "What event did Emperor Nero add to the Olympics so that he could participate?",
+          "Answer": "Singing."
+        }
+      ],
+      "4/25": [
+        {
+          "Question": "(Morgana) \"What's the common usage of kakushinhan again, regarding an action you take?\"",
+          "Answer": "Knowing your actions are wrong."
+        },
+        {
+          "Question": "(Morgana) \"But the real kakushinhan is the opposite, right? So the opposite means...\"",
+          "Answer": "Conviction that you're right."
+        }
+      ],
+      "4/27": [
+        {
+          "Question": "How many colors does it take to paint every region without any two adjacent ones being the same color?",
+          "Answer": "Four."
+        }
+      ],
+      "4/30": [
+        {
+          "Question": "(Morgana) First off, the \"wunder\" part probably means...",
+          "Answer": "Wonder."
+        },
+        {
+          "Question": "(Morgana) Next, the \"kind\" part. That's probably...",
+          "Answer": "Child."
+        },
+        {
+          "Question": "(Morgana) So a \"wunderkind\" would be...",
+          "Answer": "A prodigy."
+        }
+      ]
+    }
+  },
+  "May": {
+    "Classroom": {
+      "5/7": [
+        {
+          "Question": "What do people generally call a woman who has a charm that sometimes leads men to their doom?",
+          "Answer": "A femme fatale."
+        }
+      ],
+      "5/10": [
+        {
+          "Question": "Who do you think is the origin of the term \"magistrate's patronage\"?",
+          "Answer": "Minamoto no Yoshitsune."
+        }
+      ],
+      "5/16": [
+        {
+          "Question": "Do you know who created the piece which sold for the highest price back in the 20th century?",
+          "Answer": "Van Gogh."
+        }
+      ],
+      "5/21": [
+        {
+          "Question": "What is the name of this ratio that Japanese architects and artists have liked using?",
+          "Answer": "The silver ratio."
+        }
+      ],
+      "5/23": [
+        {
+          "Question": "Well, your number's up. The root words of synesthesia are \"syn\" and \"aisthesis.\" What do they mean?",
+          "Answer": "\"Together\" and \"senses.\""
+        }
+      ],
+      "5/26": [
+        {
+          "Question": "What was the name of the other famous novel that Sherlock Holmes appeared in?",
+          "Answer": "\"Arsene Lupin, Gentleman Burglar.\""
+        }
+      ],
+      "5/30": [
+        {
+          "Question": "Who was the pirate who said that he hid his treasure in a certain place just before he was executed?",
+          "Answer": "William Kidd."
+        }
+      ]
+    },
+    "Exam": {
+      "5/11": [
+        {
+          "Question": "Although the line connects A to C, it looks like it leads to B instead. What is this phenomenon called?",
+          "Answer": "An optical illusion."
+        },
+        {
+          "Question": "(Morgana) \"If how they're seeing things is different, it probably has to do with this kind of information...\"",
+          "Answer": "Visual information."
+        },
+        {
+          "Question": "(Morgana) \"What takes the visual information from your eyes and processes it is the, uh...\"",
+          "Answer": "Brain."
+        },
+        {
+          "Question": "(Morgana) \"The brain processes visual information. So, the reason why people see things differently is...\"",
+          "Answer": "They have different cognitions."
+        }
+      ],
+      "5/12": [
+        {
+          "Question": "Which of the following expressions came from the name of the position that Minamoto no Yoshitsune held?",
+          "Answer": "Magistrate's patronage."
+        },
+        {
+          "Question": "What is the origin of the English word \"talent\"?",
+          "Answer": "The name of a sum of currency."
+        }
+      ],
+      "5/13": [
+        {
+          "Question": "What did the Greek philosopher Socrates say that evil is born from?",
+          "Answer": "Ignorance."
+        },
+        {
+          "Question": "What's the least number of colors needed to paint Japan so no two adjacent areas are the same color?",
+          "Answer": "Four."
+        }
+      ]
+    }
+  },
+  "June": {
+    "Classroom": {
+      "6/4": [
+        {
+          "Question": "The original blazers were named that thanks to a certain quality they had. Any idea what it was?",
+          "Answer": "They were brightly colored."
+        }
+      ],
+      "6/7": [
+        {
+          "Question": "What are red king crabs most biologically close to?",
+          "Answer": "Hermit crabs."
+        }
+      ],
+      "6/8": [
+        {
+          "Question": "With the advent of the color TV, something else started appearing in color. Do you know what it is?",
+          "Answer": "Dreams."
+        }
+      ],
+      "6/11": [
+        {
+          "Question": "Can you imagine how much gold has been excavated by humanity over the course of history?",
+          "Answer": "Three Olympic-sized pools."
+        }
+      ],
+      "6/13": [
+        {
+          "Question": "Paper money is issued by the Bank of Japan, but who issues the coins?",
+          "Answer": "The government."
+        }
+      ],
+      "6/15": [
+        {
+          "Question": "What would happen if you keep washing your hair with water that's contaminated with metal?",
+          "Answer": "It'll change color."
+        }
+      ],
+      "6/23": [
+        {
+          "Question": "Who is this woman, drawn as the High Priestess in most tarot decks?",
+          "Answer": "Pope Joan."
+        }
+      ],
+      "6/27": [
+        {
+          "Question": "In English, what does the term \"cat-and-dog weather\" refer to?",
+          "Answer": "Heavy rain."
+        }
+      ],
+      "6/29": [
+        {
+          "Question": "This character is the cursive form of a specific kanji. Do you know which one it is?",
+          "Answer": "Gold."
+        }
+      ]
+    }
+  },
+  "July": {
+    "Classroom": {
+      "7/1": [
+        {
+          "Question": "...But do you know what Chinese dish Zhuge Liang is credited for inventing?",
+          "Answer": "Baozi."
+        }
+      ],
+      "7/4": [
+        {
+          "Question": "Do you know the reason why July and August both have thirty-one days?",
+          "Answer": "Someone pretentious said so."
+        }
+      ],
+      "7/7": [
+        {
+          "Question": "What's the traditional food of Tanabata?",
+          "Answer": "Soumen."
+        }
+      ],
+      "7/8": [
+        {
+          "Question": "What is a common trait of almost all shaved-ice syrups on the market?",
+          "Answer": "They have the same flavor."
+        }
+      ],
+      "7/9": [
+        {
+          "Question": "What is the sum of angles a through e?",
+          "Answer": "180 degrees."
+        }
+      ],
+      "7/11": [
+        {
+          "Question": "What is the name of the light-producing substance of fireflies?",
+          "Answer": "Luciferin."
+        }
+      ],
+      "7/12": [
+        {
+          "Question": "What was the name of the gentleman thief whose family was boiled alive during the Sengoku period?",
+          "Answer": "Ishikawa Goemon."
+        }
+      ]
+    },
+    "Exam": {
+      "7/13": [
+        {
+          "Question": "Which of these phrases has its origins in this shogi piece?",
+          "Answer": "\"Nouveau riche.\""
+        },
+        {
+          "Question": "(Morgana) Goemon was popular because he wasn't just a thief. He was a...",
+          "Answer": "Gentleman thief."
+        },
+        {
+          "Question": "(Morgana) And, the person in power who had it in for Goemon was...",
+          "Answer": "Toyotomi Hideyoshi."
+        },
+        {
+          "Question": "(Morgana) And, Goemon's death after he got captured by Hideyoshi is famous too...",
+          "Answer": "He was boiled alive."
+        }
+      ],
+      "7/14": [
+        {
+          "Question": "Which of the following statements are true of this organism?",
+          "Answer": "It's not related to crabs."
+        },
+        {
+          "Question": "What is said to be the reason why people began dreaming in color?",
+          "Answer": "Television."
+        }
+      ],
+      "7/15": [
+        {
+          "Question": "Which of these was made using the silver ratio?",
+          "Answer": "B4-size paper."
+        },
+        {
+          "Question": "Define \"syn\" and \"aisthesis,\" the Greek root words of \"synesthesia.\"",
+          "Answer": "\"Together\" and \"senses.\""
+        }
+      ]
+    }
+  },
+  "September": {
+    "Classroom": {
+      "9/3": [
+        {
+          "Question": "In this famous statue, he's holding a spear in his left hand, but what does he have in his right?",
+          "Answer": "Nothing."
+        }
+      ],
+      "9/6": [
+        {
+          "Question": "What is the name of the phenomenon where the second hand looks like it stops moving?",
+          "Answer": "Chronostasis."
+        }
+      ],
+      "9/14": [
+        {
+          "Question": "Second-hand shops are also known as thrift stores. Do you know when the earliest ones appeared?",
+          "Answer": "The 19th century."
+        }
+      ],
+      "9/17": [
+        {
+          "Question": "We have a saying in Japanese: a skilled hawk hides its talons. What hides its claws in English?",
+          "Answer": "A cat."
+        }
+      ],
+      "9/21": [
+        {
+          "Question": "The word \"robot\" didn't come from English. So, what country did it come from?",
+          "Answer": "Czechoslovakia."
+        }
+      ],
+      "9/24": [
+        {
+          "Question": "Do you know why they chose black and white?",
+          "Answer": "So it shows up well on TV."
+        }
+      ],
+      "9/28": [
+        {
+          "Question": "(Morgana) So \"PVS,\" referring to when you mistakenly think your phone is going off... What's the P?\"",
+          "Answer": "Phantom."
+        },
+        {
+          "Question": "(Morgana) \"So next is the V part. That means it'd be \"phantom...\" what?",
+          "Answer": "Vibration."
+        },
+        {
+          "Question": "(Morgana) \"Last is the S. So if we have \"phantom vibration\" so far...\"",
+          "Answer": "Syndrome."
+        }
+      ],
+      "9/29": [
+        {
+          "Question": "Not all civil servants work in government offices. Which of these occupations is a civic one?",
+          "Answer": "Fishermen of Nagaragawa."
+        }
+      ]
+    }
+  },
+  "October": {
+    "Classroom": {
+      "10/3": [
+        {
+          "Question": "...but in the entire universe, which of these is closest to its density of stars?",
+          "Answer": "Three watermelons in the sun."
+        }
+      ],
+      "10/6": [
+        {
+          "Question": "This device made mass executions possible. You know what it's called, yes?",
+          "Answer": "A guillotine."
+        }
+      ],
+      "10/11": [
+        {
+          "Question": "Which do you think most people choose to name \"kiki\"?",
+          "Answer": "A."
+        }
+      ],
+      "10/22": [
+        {
+          "Question": "What number should be in the middle of this square in order to make it a magic square?",
+          "Answer": "Five."
+        }
+      ],
+      "10/24": [
+        {
+          "Question": "Can you tell me what the S in SOS means?",
+          "Answer": "It's meaningless."
+        }
+      ]
+    },
+    "Exam": {
+      "10/17": [
+        {
+          "Question": "What is the origin of the word \"guillotine\"?",
+          "Answer": "Name of the one who proposed it."
+        },
+        {
+          "Question": "(Morgana) \"First of all, who proposed the idea of the guillotine?\"",
+          "Answer": "A doctor."
+        },
+        {
+          "Question": "(Morgana) \"So, from his perspective, what was the advantage of the guillotine?\"",
+          "Answer": "It could execute people quickly."
+        }
+      ],
+      "10/18": [
+        {
+          "Question": "Which of the following statements about this ball is true?",
+          "Answer": "It has thirty-two faces."
+        },
+        {
+          "Question": "What is the meaning of \"robota,\" the Czech word that is the root word of \"robot\"?",
+          "Answer": "Slave labor."
+        }
+      ],
+      "10/19": [
+        {
+          "Question": "What is the English name for the phenomenon where it feels like your cell phone is vibrating?",
+          "Answer": "Phantom Vibration Syndrome."
+        },
+        {
+          "Question": "Which of the following government organizations do the cormorant fishermen of Nagaragawa belong to?",
+          "Answer": "The Imperial Household Agency."
+        }
+      ]
+    }
+  },
+  "November": {
+    "Classroom": {
+      "11/2": [
+        {
+          "Question": "The word \"wack\" was also used in a coded language from history. What was that language?",
+          "Answer": "Thieves' Cant."
+        }
+      ],
+      "11/4": [
+        {
+          "Question": "Clubs is a club, diamonds is a gem, spades is a sword... So, what is hearts?",
+          "Answer": "The Holy Grail."
+        }
+      ],
+      "11/8": [
+        {
+          "Question": "Do you know what age you have to be in order to listen in on a trial?",
+          "Answer": "Zero."
+        }
+      ],
+      "11/10": [
+        {
+          "Question": "Do you know what the line that's in \"bird\" but not in \"crow\" represents?",
+          "Answer": "An eye."
+        }
+      ],
+      "11/12": [
+        {
+          "Question": "Do you know why hearing someone's voice over the phone sounds different than their real voice?",
+          "Answer": "It's heavily processed."
+        }
+      ],
+      "11/15": [
+        {
+          "Question": "When he was executed, something was done to his appearance. Do you know what it was?",
+          "Answer": "They put makeup on him."
+        }
+      ],
+      "11/17": [
+        {
+          "Question": "Which of these is called a cochleoid, after its resemblance to a snail?",
+          "Answer": "B."
+        }
+      ],
+      "11/18": [
+        {
+          "Question": "At which of these locations can you see the sunrise the earliest?",
+          "Answer": "The summit of Mt. Fuji."
+        }
+      ]
+    }
+  },
+  "December": {
+    "Exam": {
+      "12/20": [
+        {
+          "Question": "Which of the following is called the Devil's curve?",
+          "Answer": "D."
+        },
+        {
+          "Question": "(Morgana) \"I think they said the voice you hear through the phone is...\"",
+          "Answer": "Not their real voice."
+        },
+        {
+          "Question": "(Morgana) \"But why does the listener think the synthetic voice is the real person?\"",
+          "Answer": "They speak the same."
+        },
+        {
+          "Question": "(Morgana) \"Even if the voice is different, as long as they talk the same, the listener will subconsciously...\"",
+          "Answer": "Supplement the voice."
+        }
+      ],
+      "12/21": [
+        {
+          "Question": "Which suit of cards represents the Holy Grail?",
+          "Answer": "Hearts."
+        },
+        {
+          "Question": "Which of the following is not true about the kanji for \"crow\"?",
+          "Answer": "It includes a number."
+        }
+      ],
+      "12/22": [
+        {
+          "Question": "What country refers to a person who controls politics behind the scenes as a \"prime minister in black\"?",
+          "Answer": "Japan."
+        },
+        {
+          "Question": "What English word did the initial \"do\" in the Japanese \"dokyuu,\" or massive, originate from?",
+          "Answer": "Dreadnought."
+        }
+      ]
+    }
+  }
+}

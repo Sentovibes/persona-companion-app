@@ -2,7 +2,6 @@ package com.persona.companion.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -24,6 +23,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.QuestGuideItem
+import com.persona.companion.ui.components.asHeading
+import com.persona.companion.ui.components.expandable
+import com.persona.companion.ui.components.ExpandEnter
+import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.JsonLoader
 
@@ -74,7 +77,7 @@ fun QuestGuideScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(headerTitle, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(headerTitle, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(SeriesData.findGame(seriesId, gameId)?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
@@ -99,10 +102,10 @@ fun QuestGuideScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 12.dp),
-                placeholder = { Text("Search quests, rewards, formulas...", color = TextSecondary) },
+                placeholder = { Text("Search", color = TextSecondary) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(8.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = accentColor,
                     unfocusedBorderColor = Divider,
@@ -120,7 +123,7 @@ fun QuestGuideScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No matching quests found.",
+                        text = "No matching quests found",
                         color = TextSecondary,
                         fontSize = 16.sp
                     )
@@ -150,11 +153,11 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
     var expanded by remember { mutableStateOf(false) }
 
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { expanded = !expanded }
+            .expandable(expanded) { expanded = !expanded }
     ) {
         Column(
             modifier = Modifier
@@ -172,9 +175,9 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                 ) {
                     Text(
                         text = quest.id,
-                        color = accentColor,
+                        color = accentColor.readable(),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
@@ -185,7 +188,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                     text = quest.title,
                     color = TextPrimary,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -197,7 +200,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                 text = "Requirement:",
                 color = TextSecondary,
                 fontSize = 12.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = quest.requirement,
@@ -214,18 +217,18 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                     text = "Reward: ",
                     color = TextSecondary,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
                 Text(
                     text = quest.reward,
-                    color = TagAlmighty,
+                    color = TagAlmighty.readable(),
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
 
             // Expanded walkthrough
-            AnimatedVisibility(visible = expanded) {
+            AnimatedVisibility(visible = expanded, enter = ExpandEnter, exit = ExpandExit) {
                 Column(modifier = Modifier.padding(top = 16.dp)) {
                     Divider(color = Divider, thickness = 1.dp)
                     Spacer(modifier = Modifier.height(12.dp))
@@ -233,7 +236,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                         text = "Walkthrough & Strategy:",
                         color = TextPrimary,
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.SemiBold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
@@ -254,7 +257,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
             ) {
                 Icon(
                     imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Show Less" else "Show More",
+                    contentDescription = null,
                     tint = TextSecondary,
                     modifier = Modifier.size(20.dp)
                 )

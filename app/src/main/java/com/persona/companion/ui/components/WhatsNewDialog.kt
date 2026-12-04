@@ -6,12 +6,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,35 +32,30 @@ data class WhatsNewItem(
 
 @Composable
 fun WhatsNewDialog(
-    versionName: String = "8.2.0",
-    versionCode: Int = 67,
+    versionName: String,
+    versionCode: Int,
     onDismiss: () -> Unit
 ) {
     val items = listOf(
         WhatsNewItem(
-            title = "In-Game Affinity Matrix",
-            description = "Persona and Enemy detail screens now display the full element grid with game icons and Wk/Rs/Nu/Rp/Dr tags, alongside element chips on Boss guides.",
-            icon = Icons.Default.AutoAwesome
+            title = "Spoilers by Date",
+            description = "Boss and link names stay concealed until your in-game date reaches them",
+            icon = Icons.Default.VisibilityOff
         ),
         WhatsNewItem(
-            title = "Compendium Ownership Checklist",
-            description = "Mark Personas as Registered from the list or detail screen, track completion progress, and filter fusion recipes to Owned ingredients only.",
-            icon = Icons.Default.CheckCircle
+            title = "Today Widget and Warnings",
+            description = "Add a home screen widget and see which links are running out of time",
+            icon = Icons.Default.Event
         ),
         WhatsNewItem(
-            title = "Cross-Screen Deep Linking",
-            description = "Jump straight from a Persona to its Fusion recipes, tap Skill learners or Fusion ingredients to inspect them, and expand Skills inline.",
-            icon = Icons.Default.Link
-        ),
-        WhatsNewItem(
-            title = "Classroom Search & Month Filters",
-            description = "Search classroom questions or answers by keyword and jump straight to any month or exam period.",
-            icon = Icons.Default.Search
-        ),
-        WhatsNewItem(
-            title = "Home Continue Card & Quick Counts",
-            description = "Resume your last viewed Persona or Enemy directly from Home with live Favorites and Recent counts.",
+            title = "Playthroughs and Skill Planner",
+            description = "Keep several playthroughs per game and find fusion routes from Personas you own",
             icon = Icons.Default.History
+        ),
+        WhatsNewItem(
+            title = "Episode Aigis and Corrected Data",
+            description = "Episode Aigis has its own fusion list, and data was rechecked for every game",
+            icon = Icons.Default.CheckCircle
         )
     )
 
@@ -96,9 +90,10 @@ fun WhatsNewDialog(
                         Text(
                             text = "What's New in v$versionName",
                             style = MaterialTheme.typography.titleLarge.copy(
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             ),
-                            color = TextPrimary
+                            color = TextPrimary,
+                            modifier = Modifier.weight(1f, fill = false).asHeading()
                         )
                         Surface(
                             shape = RoundedCornerShape(4.dp),
@@ -109,15 +104,12 @@ fun WhatsNewDialog(
                                 text = "Build $versionCode",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = AccentBrass,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }
                     }
 
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.size(32.dp)
-                    ) {
+                    IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Close",
@@ -127,7 +119,7 @@ fun WhatsNewDialog(
                 }
 
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 14.dp),
+                    modifier = Modifier.padding(vertical = 16.dp),
                     thickness = 1.dp,
                     color = Divider
                 )
@@ -136,7 +128,7 @@ fun WhatsNewDialog(
                     modifier = Modifier
                         .weight(1f, fill = false)
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     items.forEachIndexed { index, item ->
                         WhatsNewRow(item)
@@ -155,7 +147,7 @@ fun WhatsNewDialog(
                     onClick = onDismiss,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .heightIn(min = 48.dp),
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AccentBrass,
@@ -165,7 +157,7 @@ fun WhatsNewDialog(
                     Text(
                         text = "Continue",
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.SemiBold
                         )
                     )
                 }
@@ -194,9 +186,10 @@ private fun WhatsNewRow(item: WhatsNewItem) {
             Text(
                 text = item.title,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = TextPrimary
+                color = TextPrimary,
+                modifier = Modifier.asHeading()
             )
-            Spacer(modifier = Modifier.height(3.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = item.description,
                 style = MaterialTheme.typography.bodySmall.copy(
