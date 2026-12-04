@@ -31,4 +31,4 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Android fusion tests
-        run: bash ./gradlew :app:testDebugUnitTest --console=plain
+        run: bash ./gradlew :app:testDebugUnitTest --console=plain -Dorg.gradle.java.home="$JAVA_HOME" -Dorg.gradle.jvmargs="-Xmx4g -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1g"

@@ -154,6 +154,8 @@ function learnLevel(v) {
     return v < 1 ? 'Innate' : v >= 100 ? 'Special' : 'Lv. ' + Math.floor(v);
 }
 
+const personaImages = new Set(fs.readdirSync(path.join(DOCS, 'assets/images/personas')));
+
 for (const g of GAMES) {
     const personas = json(`data/${g.personas}.json`);
     const names = Object.keys(personas);
@@ -173,7 +175,7 @@ for (const g of GAMES) {
     const sorted = [...names].sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1] || a.localeCompare(b));
     const row = n => {
         const file = imageFile(n);
-        const art = fs.existsSync(path.join(DOCS, 'assets/images/personas', file));
+        const art = personaImages.has(file);
         const weak = affinities(personas[n].resists, g.el).Weak;
         return `<a class="row-card" href="${slugs.get(n)}.html"><span class="thumb">${art ? `<img src="../assets/images/personas/${encodeURIComponent(file)}" alt="" loading="lazy" width="44" height="44">` : ''}</span><span class="row-main"><span class="row-name">${esc(n)}</span><span class="row-sub">${weak.length ? 'Weak to ' + weak.join(', ') : 'No weakness'}</span></span><span class="level-badge">${personas[n].level}</span></a>`;
     };
@@ -186,7 +188,7 @@ for (const g of GAMES) {
         const aff = affinities(p.resists, g.el);
         const arcana = arcanaName(p.arcana);
         const img = imageFile(n);
-        const hasImg = fs.existsSync(path.join(DOCS, 'assets/images/personas', img));
+        const hasImg = personaImages.has(img);
         const weak = aff.Weak.length ? `weak to ${list(aff.Weak)}` : 'no weaknesses';
         const how = gem ? 'a treasure demon that cannot be fused' : isSpecial ? 'a special fusion' : recipes.length ? `${recipes.length} two-Persona fusion recipe${recipes.length > 1 ? 's' : ''}` : 'no two-Persona fusion recipes';
         const stats = p.stats || [];
