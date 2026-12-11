@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.models.ClassroomQuestion
 import com.persona.companion.models.CrosswordPuzzle
 import com.persona.companion.models.QuestionType
+import com.persona.companion.models.TvQuiz
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadStop
 import com.persona.companion.ui.components.expandable
@@ -54,12 +55,16 @@ fun ClassroomAnswersScreen(
     val supportsCrosswords = gameId == "p5" || gameId == "p5r"
     var selectedTab by remember(gameId) { mutableIntStateOf(0) }
     var crosswords by remember(gameId) { mutableStateOf<List<CrosswordPuzzle>>(emptyList()) }
+    var tvQuizzes by remember(gameId) { mutableStateOf<List<TvQuiz>>(emptyList()) }
 
     LaunchedEffect(gameId) {
         viewModel.loadClassroomAnswers(gameId)
         if (supportsCrosswords) {
             crosswords = withContext(Dispatchers.IO) {
                 JsonLoader.loadCrosswords(context, gameId)
+            }
+            tvQuizzes = withContext(Dispatchers.IO) {
+                JsonLoader.loadTvQuizzes(context, gameId)
             }
         }
     }
@@ -71,7 +76,7 @@ fun ClassroomAnswersScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            "Classroom Answers - $gameName",
+                            if (supportsCrosswords) "Classroom & Quizzes - $gameName" else "Classroom Answers - $gameName",
                             color = TextPrimary,
                             modifier = Modifier.asHeading()
                         )
@@ -99,6 +104,11 @@ fun ClassroomAnswersScreen(
                             onClick = { selectedTab = 1 },
                             text = { Text("Crosswords (${crosswords.size})", fontWeight = FontWeight.SemiBold) }
                         )
+                        Tab(
+                            selected = selectedTab == 2,
+                            onClick = { selectedTab = 2 },
+                            text = { Text("TV Quiz (${tvQuizzes.size})", fontWeight = FontWeight.SemiBold) }
+                        )
                     }
                 }
             }
@@ -111,6 +121,8 @@ fun ClassroomAnswersScreen(
         ) {
             if (supportsCrosswords && selectedTab == 1) {
                 CrosswordPuzzlesList(puzzles = crosswords)
+            } else if (supportsCrosswords && selectedTab == 2) {
+                TvQuizList(quizzes = tvQuizzes)
             } else {
                 when {
                     isLoading -> {
@@ -574,6 +586,79 @@ private fun ClassroomQuestionCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TvQuizList(quizzes: List<TvQuiz>) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item {
+            Text(
+                text = "Watch the quiz show on the Leblanc TV on these Thursdays. A correct answer gives Knowledge +1 and does not use your time slot.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextSecondary
+            )
+        }
+        items(quizzes, key = { it.date }) { quiz -> TvQuizCard(quiz) }
+    }
+}
+
+@Composable
+private fun TvQuizCard(quiz: TvQuiz) {
+    Card(
+        modifier = Modifier.fillMaxWidth().readAsOne(),
+        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        border = BorderStroke(1.dp, HairlineSoft),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = quiz.date,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Persona5Red.readable(),
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.asHeading()
+                )
+                Text(
+                    text = quiz.reward,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextSecondary
+                )
+            }
+            quiz.question?.let {
+                Spacer(Modifier.height(6.dp))
+                Text(text = it, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = (quiz.choice?.let { "$it. " } ?: "") + quiz.answer,
+                style = MaterialTheme.typography.bodyLarge,
+                color = TextPrimary,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.spokenAs("Answer: ${quiz.answer}")
+            )
+            quiz.alsoWorded?.takeIf { it.isNotEmpty() }?.let {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Also worded: ${it.joinToString(" / ")}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary
+                )
+            }
+            quiz.note?.let {
+                Spacer(Modifier.height(4.dp))
+                Text(text = it, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
             }
         }
     }

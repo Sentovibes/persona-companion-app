@@ -1,0 +1,96 @@
+{
+  "description": "TV quiz show on the Leblanc TV (ground floor). Airs on these Thursdays in Persona 5 and Persona 5 Royal; a correct answer gives Knowledge +1 and does not use the time slot.",
+  "quizzes": [
+    {
+      "date": "5/19",
+      "question": "Which of these would be considered a case of \"bodily harm\"?",
+      "answer": "Using noise to cause distress.",
+      "choice": "B",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "5/26",
+      "question": "Confessions of a crime are the...",
+      "answer": "Queen of evidence.",
+      "choice": "A",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "6/2",
+      "question": "When it comes to probation...",
+      "answer": "Probation officers are unpaid.",
+      "choice": "B",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "6/23",
+      "question": null,
+      "answer": "Ordering food without money.",
+      "choice": "B",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "8/4",
+      "question": null,
+      "answer": "Joyride, but return the car.",
+      "choice": "B",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "9/22",
+      "question": null,
+      "answer": "Ten years in prison.",
+      "choice": "A",
+      "reward": "Knowledge +1",
+      "alsoWorded": [
+        "10 years in prison."
+      ]
+    },
+    {
+      "date": "9/29",
+      "question": null,
+      "answer": "Divulging someone's crimes.",
+      "choice": "A",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "11/10",
+      "question": null,
+      "answer": "Me in front of my TV.",
+      "choice": "B",
+      "reward": "Knowledge +1",
+      "alsoWorded": [
+        "Me in front of the TV",
+        "You are in front of my TV."
+      ]
+    },
+    {
+      "date": "11/24",
+      "question": null,
+      "answer": "Speaker of the house decides.",
+      "choice": "A",
+      "reward": "Knowledge +1",
+      "alsoWorded": [
+        "The chairman decides."
+      ]
+    },
+    {
+      "date": "12/8",
+      "question": null,
+      "answer": "Attempted murder.",
+      "choice": "A",
+      "reward": "Knowledge +1"
+    },
+    {
+      "date": "12/15",
+      "question": null,
+      "answer": "Can't be done by wanted men.",
+      "choice": "B",
+      "reward": "Knowledge +1",
+      "alsoWorded": [
+        "A wanted burglar cannot be free."
+      ],
+      "note": "Choice order may differ between P5 and P5R: pick the answer by its text, not the letter."
+    }
+  ]
+}

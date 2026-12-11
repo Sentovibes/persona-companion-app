@@ -133,6 +133,9 @@ object UserDataBackupManager {
         }
     }
 
+    /** The backup as compact JSON, in the format the web app and the cloud vault use. */
+    suspend fun exportToJson(context: Context): String = Gson().toJson(createBackupPayload(context))
+
     suspend fun importFromFile(context: Context, uri: Uri): Result<RestoreSummary> = withContext(Dispatchers.IO) {
         try {
             val rootObj: JsonObject = context.contentResolver.openInputStream(uri)?.use { inputStream ->
@@ -141,7 +144,15 @@ object UserDataBackupManager {
                     if (parsed.isJsonObject) parsed.asJsonObject else null
                 }
             } ?: return@withContext Result.failure(Exception("Could not read backup JSON"))
+            importFromJson(context, rootObj)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 
+    /** Merges a backup into this device. Restores only add progress, so running it twice is safe. */
+    suspend fun importFromJson(context: Context, rootObj: JsonObject): Result<RestoreSummary> = withContext(Dispatchers.IO) {
+        try {
             val userPrefs = UserPreferences(context)
             val appPrefs = AppPreferences(context)
             val db = AppDatabase.getDatabase(context)

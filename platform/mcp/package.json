@@ -1,6 +1,6 @@
 {
   "name": "persona-companion-mcp",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "description": "Zero-limit local MCP server (stdio & HTTP) for Persona 3/4/5 Compendium, Fusion Calculator, Skill Planner, and Day-by-Day Progress Vault",
   "type": "module",
   "bin": {

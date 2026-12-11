@@ -91,3 +91,16 @@ data class LinkTarget(
     val why: String,
     val protagonist: String? = null
 )
+
+/** A Leblanc TV quiz show question (Persona 5 / Royal). A correct answer gives Knowledge +1. */
+data class TvQuiz(
+    val date: String,
+    val question: String? = null,
+    val answer: String,
+    val choice: String? = null,
+    val reward: String = "Knowledge +1",
+    val alsoWorded: List<String>? = null,
+    val note: String? = null
+)
+
+data class TvQuizFile(val description: String? = null, val quizzes: List<TvQuiz> = emptyList())

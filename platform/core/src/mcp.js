@@ -1,11 +1,25 @@
 import { GAME_LABELS, VALID_GAMES } from './constants.js';
 
-export const MCP_PROTOCOL_VERSION = '2025-03-26';
+export const MCP_PROTOCOL_VERSION = '2025-06-18';
+/** Protocol revisions this server can speak, newest first. */
+export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
+
+export function negotiateProtocolVersion(requested) {
+  return SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : MCP_PROTOCOL_VERSION;
+}
+
+export const MCP_INSTRUCTIONS = [
+  'Persona Companion answers questions about Persona 3 FES/Portable/Reload, Persona 4/Golden and Persona 5/Royal.',
+  'Every tool takes a `game` ID: p3fes, p3p, p3r, p4, p4g, p5, p5r. Ask which game if the user did not say.',
+  'Read persona://vault/active first when the answer depends on the player (date, owned Personas, link ranks).',
+  'Respect No Spoilers Mode: do not reveal concealed boss or link names unless the user asks.',
+  'Save everything the user reports doing in one update_progress call, using `batch` for several changes.'
+].join(' ');
 
 export const MCP_SERVER_INFO = {
   name: 'persona-companion-mcp',
   title: 'Persona Companion',
-  version: '1.2.0',
+  version: '1.3.0',
   websiteUrl: 'https://sentovibes.github.io/persona-companion-app/',
   icons: [
     {
@@ -29,6 +43,26 @@ export const MCP_RESOURCES = [
     description: 'Canonical game IDs, titles, and available Persona Companion MCP tools.',
     mimeType: 'application/json'
   }
+];
+
+export const MCP_RESOURCE_TEMPLATES = [
+  {
+    uriTemplate: 'persona://{game}/personas/{name}',
+    name: 'Persona entry',
+    description: 'Stats, affinities, skills and inheritance rules for one Persona.',
+    mimeType: 'application/json'
+  },
+  {
+    uriTemplate: 'persona://{game}/today/{date}',
+    name: 'Daily briefing',
+    description: 'Classroom answers, crosswords, TV quiz, available links and deadlines for an in-game date (M-D, e.g. 6-14).',
+    mimeType: 'application/json'
+  }
+];
+
+const TEMPLATE_PATTERNS = [
+  { re: /^persona:\/\/([a-z0-9]+)\/personas\/(.+)$/i, tool: 'get_persona', args: m => ({ game: m[1], name: decodeURIComponent(m[2]) }) },
+  { re: /^persona:\/\/([a-z0-9]+)\/today\/(\d{1,2})[-/](\d{1,2})$/i, tool: 'get_today_plan', args: m => ({ game: m[1], date: `${Number(m[2])}/${Number(m[3])}` }) }
 ];
 
 export const MCP_PROMPTS = [
@@ -69,7 +103,7 @@ export const MCP_PROMPTS = [
   },
   {
     name: 'exam-prep',
-    description: 'Look up upcoming classroom questions, exam blocks, and P5/P5R crosswords for your current in-game date.',
+    description: 'Look up upcoming classroom questions, exam blocks, and P5/P5R crosswords and Leblanc TV quiz answers for your current in-game date.',
     arguments: [
       { name: 'game', description: 'Game ID (e.g. p5r, p4g, p3r)', required: true },
       { name: 'date', description: 'Optional in-game date or month (e.g. 5/11)', required: false }
@@ -142,7 +176,7 @@ function buildPromptMessages(name, args = {}) {
         role: 'user',
         content: {
           type: 'text',
-          text: `Prepare my classroom, exam, and crossword answers for ${game}${datePart}. Call get_today_plan and get_classroom_answer and present the exact answers concisely without spoiling future story events.`
+          text: `Prepare my classroom, exam, and crossword answers for ${game}${datePart}. Call get_today_plan and get_classroom_answer and include P5/P5R TV quiz answers when present, and present the exact answers concisely without spoiling future story events.`
         }
       }]
     };
@@ -170,7 +204,10 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
   }
 
   const { id, method, params } = msg;
-  const isNotification = id === undefined || id === null;
+  const isNotification = id === undefined;
+  if (msg.jsonrpc !== '2.0' || typeof method !== 'string') {
+    return isNotification ? null : { jsonrpc: '2.0', id: id ?? null, error: { code: -32600, message: 'Invalid Request: expected a JSON-RPC 2.0 message with a method.' } };
+  }
 
   try {
     if (method === 'initialize') {
@@ -178,13 +215,15 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
         jsonrpc: '2.0',
         id,
         result: {
-          protocolVersion: params?.protocolVersion || MCP_PROTOCOL_VERSION,
+          protocolVersion: negotiateProtocolVersion(params?.protocolVersion),
           capabilities: {
-            tools: {},
-            resources: {},
-            prompts: {}
+            tools: { listChanged: false },
+            resources: { listChanged: false, subscribe: false },
+            prompts: { listChanged: false },
+            completions: {}
           },
-          serverInfo: MCP_SERVER_INFO
+          serverInfo: MCP_SERVER_INFO,
+          instructions: MCP_INSTRUCTIONS
         }
       };
     }
@@ -215,7 +254,16 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
     if (method === 'tools/call') {
       const toolName = params?.name;
       const toolArgs = params?.arguments || {};
-      const data = await toolkit.callTool(toolName, toolArgs, ctx);
+      if (!toolkit.definitions.some(t => t.name === toolName)) {
+        return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown tool: ${toolName}` } };
+      }
+      let data;
+      try {
+        data = await toolkit.callTool(toolName, toolArgs, ctx);
+      } catch (err) {
+        // Tool failures are results the model can read and recover from, not protocol errors
+        data = { error: err?.message || 'Tool failed.' };
+      }
       const isError = Boolean(data && typeof data === 'object' && data.error);
       return {
         jsonrpc: '2.0',
@@ -269,8 +317,39 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
           }
         };
       }
-      return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown resource URI: ${uri}` } };
+      for (const t of TEMPLATE_PATTERNS) {
+        const m = t.re.exec(String(uri || ''));
+        if (!m) continue;
+        const data = await toolkit.callTool(t.tool, t.args(m), ctx);
+        if (data?.error) {
+          return { jsonrpc: '2.0', id, error: { code: -32002, message: data.error, data: { uri } } };
+        }
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: { contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(data) }] }
+        };
+      }
+      return { jsonrpc: '2.0', id, error: { code: -32002, message: `Resource not found: ${uri}`, data: { uri } } };
     }
+
+    if (method === 'resources/templates/list') {
+      return { jsonrpc: '2.0', id, result: { resourceTemplates: MCP_RESOURCE_TEMPLATES } };
+    }
+
+    if (method === 'completion/complete') {
+      const argName = params?.argument?.name;
+      const prefix = String(params?.argument?.value || '').toLowerCase();
+      const values = argName === 'game'
+        ? VALID_GAMES.filter(g => g.startsWith(prefix))
+        : [];
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: { completion: { values, total: values.length, hasMore: false } }
+      };
+    }
+
 
     if (method === 'prompts/list') {
       return {

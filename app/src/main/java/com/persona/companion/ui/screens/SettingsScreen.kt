@@ -27,8 +27,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.FileUpload
 import com.persona.companion.data.backup.UserDataBackupManager
 import com.persona.companion.BuildConfig
 import com.persona.companion.ui.components.WhatsNewDialog
@@ -260,7 +258,7 @@ fun SettingsScreen(
 
             item {
                 Text(
-                    text = "Backup & Data",
+                    text = "Sync & Backup",
                     style = MaterialTheme.typography.titleMedium,
                     color = TextPrimary,
                     modifier = Modifier.asHeading().padding(vertical = 8.dp)
@@ -268,20 +266,9 @@ fun SettingsScreen(
             }
 
             item {
-                SettingItem(
-                    icon = Icons.Default.FileUpload,
-                    title = "Export Backup to JSON",
-                    description = "Save your favorites, completed requests, and settings to a JSON file",
-                    onClick = { exportLauncher.launch("persona_companion_backup.json") }
-                )
-            }
-
-            item {
-                SettingItem(
-                    icon = Icons.Default.FileDownload,
-                    title = "Restore Backup from JSON",
-                    description = "Restore favorites and completed requests from a backup JSON",
-                    onClick = { importLauncher.launch(arrayOf("application/json", "*/*")) }
+                com.persona.companion.ui.components.CloudSyncSection(
+                    onExportFile = { exportLauncher.launch("persona_companion_backup.json") },
+                    onRestoreFile = { importLauncher.launch(arrayOf("application/json", "*/*")) }
                 )
             }
 

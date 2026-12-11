@@ -220,13 +220,13 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_classroom_answer',
-    description: 'Look up classroom questions, exam answers, and P5/P5R crosswords by in-game date (e.g. "5/10") or keyword.',
+    description: 'Look up classroom questions, exam answers, P5/P5R crosswords and P5/P5R Leblanc TV quiz answers (Knowledge +1) by in-game date (e.g. "5/10") or keyword.',
     inputSchema: {
       type: 'object',
       properties: {
         game: { type: 'string', description: GAME_DESC },
         date: { type: 'string', description: 'In-game date in M/D format (e.g. "4/12")' },
-        query: { type: 'string', description: 'Keyword from the question or crossword clue' },
+        query: { type: 'string', description: 'Keyword from the question, crossword clue or TV quiz answer' },
         limit: { type: 'integer', description: 'Max answers returned (default 8)' }
       },
       required: ['game']
@@ -249,7 +249,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_today_plan',
-    description: 'Get a complete day-by-day briefing for an in-game date: classroom answers, crossword, day guide, available Social Links/Confidants, upcoming exams/deadlines, and link deadline warnings.',
+    description: 'Get a complete day-by-day briefing for an in-game date: classroom answers, crossword, TV quiz, day guide, available Social Links/Confidants, upcoming exams/deadlines, and link deadline warnings.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -413,7 +413,7 @@ const TOOL_ANNOTATIONS = {
   plan_skill_route: { title: 'Plan Skill Inheritance Route', readOnlyHint: true, idempotentHint: true },
   get_enemy_or_boss: { title: 'Get Enemy Weaknesses & Boss Guide', readOnlyHint: true, idempotentHint: true },
   get_social_link: { title: 'Get Social Link / Confidant Guide', readOnlyHint: true, idempotentHint: true },
-  get_classroom_answer: { title: 'Get Classroom & Crossword Answers', readOnlyHint: true, idempotentHint: true },
+  get_classroom_answer: { title: 'Get Classroom, Crossword & TV Quiz Answers', readOnlyHint: true, idempotentHint: true },
   get_shop_or_item: { title: 'Get Shop Trades & Item Sources', readOnlyHint: true, idempotentHint: true },
   get_today_plan: { title: 'Get Daily Playthrough Briefing', readOnlyHint: true, idempotentHint: true },
   get_progress: { title: 'Read Playthrough Vault Progress', readOnlyHint: true, idempotentHint: true },
@@ -427,8 +427,17 @@ const TOOL_ANNOTATIONS = {
   sync_backup: { title: 'Export or Merge-Import Backup JSON', readOnlyHint: false, idempotentHint: false }
 };
 
+// The MCP spec defaults destructiveHint and openWorldHint to true, so state them explicitly:
+// every tool works on a closed, bundled dataset or the user's own Vault.
+const DESTRUCTIVE_TOOLS = new Set(['rotate_sync_key']);
 for (const tool of TOOL_DEFINITIONS) {
-  if (TOOL_ANNOTATIONS[tool.name]) tool.annotations = TOOL_ANNOTATIONS[tool.name];
+  const base = TOOL_ANNOTATIONS[tool.name];
+  if (!base) continue;
+  tool.annotations = {
+    ...base,
+    openWorldHint: false,
+    ...(base.readOnlyHint ? {} : { destructiveHint: DESTRUCTIVE_TOOLS.has(tool.name) })
+  };
 }
 
 export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVaultId = null }) {
@@ -835,9 +844,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_classroom_answer(args) {
       const game = requireGame(args.game);
-      const [questions, crosswords] = await Promise.all([
+      const [questions, crosswords, tvQuizzes] = await Promise.all([
         dataLoader.getClassroom(game),
-        dataLoader.getCrosswords(game)
+        dataLoader.getCrosswords(game),
+        dataLoader.getTvQuizzes(game)
       ]);
       const limit = clampLimit(args.limit, 8, 25);
       const date = args.date ? DayPlanner.normalize(args.date) : null;
@@ -855,7 +865,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return true;
       }).slice(0, limit);
 
-      return { game, date, query: args.query || null, classroom: matchedQ, crosswords: matchedC };
+      const matchedTv = tvQuizzes.filter(t => {
+        if (date && DayPlanner.normalize(t.date) !== date) return false;
+        if (q && !normText(t.question).includes(q) && !normText(t.answer).includes(q)) return false;
+        return true;
+      }).slice(0, limit);
+
+      return {
+        game, date, query: args.query || null, classroom: matchedQ, crosswords: matchedC,
+        ...(tvQuizzes.length ? { tvQuizzes: matchedTv } : {})
+      };
     },
 
     async get_shop_or_item(args) {
@@ -914,14 +933,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       }
       const sp = spoilerSettings(vault?.payload, game);
       const femc = Boolean(args.femc) || vault?.payload?.preferences?.p3p_protagonist === 'FEMC';
-      const [months, questions, crosswords, deadlines, links, requests, spoilerDates] = await Promise.all([
+      const [months, questions, crosswords, deadlines, links, requests, spoilerDates, tvQuizzes] = await Promise.all([
         dataLoader.getDayGuides(game),
         dataLoader.getClassroom(game),
         dataLoader.getCrosswords(game),
         dataLoader.getLinkDeadlines(game),
         dataLoader.getSocialLinks(game, { femc }),
         dataLoader.getRequests(game),
-        sp.enabled ? dataLoader.getSpoilerDates() : Promise.resolve({})
+        sp.enabled ? dataLoader.getSpoilerDates() : Promise.resolve({}),
+        dataLoader.getTvQuizzes(game)
       ]);
       const timeline = DayPlanner.buildTimeline(months, questions, crosswords);
       const todayEntry = timeline.find(d => d.date === date) || { date, month: DayPlanner.monthName(date), guide: null, questions: [], crosswords: [] };
@@ -952,6 +972,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         guide: todayEntry.guide,
         classroomAnswers: todayEntry.questions,
         crosswords: todayEntry.crosswords,
+        ...(tvQuizzes.length ? { tvQuiz: tvQuizzes.find(t => DayPlanner.normalize(t.date) === date) || null } : {}),
         availableLinks,
         unlockingRequests,
         upcoming: DayPlanner.upcoming(timeline, date),

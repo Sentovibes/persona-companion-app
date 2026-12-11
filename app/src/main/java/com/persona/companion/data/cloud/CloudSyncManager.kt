@@ -1,0 +1,188 @@
+package com.persona.companion.data.cloud
+
+import android.content.Context
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import com.persona.companion.data.backup.UserDataBackupManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * Two-way sync with the Persona Companion Cloud Vault (the Cloudflare Worker in platform/worker).
+ *
+ * The vault is keyed by a `pc_...` Sync Key. The same key works in the web app, the MCP server
+ * and the Discord/Telegram bots, so progress logged anywhere shows up here.
+ * Both sides merge monotonically (ranks never drop, owned Personas and finished days are never lost),
+ * so a sync is: push this device's backup, then pull the merged vault and merge it locally.
+ */
+class CloudSyncManager(context: Context) {
+    private val appContext = context.applicationContext
+    private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    data class Status(
+        val linked: Boolean,
+        val syncKey: String?,
+        val lastSyncedAt: Long,
+        val vaultVersion: Int,
+        val autoSync: Boolean
+    )
+
+    sealed class Outcome {
+        data class Success(val message: String) : Outcome()
+        data class Failure(val message: String) : Outcome()
+    }
+
+    fun status(): Status = Status(
+        linked = syncKey() != null,
+        syncKey = syncKey(),
+        lastSyncedAt = prefs.getLong(KEY_LAST_SYNC, 0L),
+        vaultVersion = prefs.getInt(KEY_VERSION, 0),
+        autoSync = prefs.getBoolean(KEY_AUTO, true)
+    )
+
+    fun setAutoSync(enabled: Boolean) = prefs.edit().putBoolean(KEY_AUTO, enabled).apply()
+
+    /** Creates a new vault seeded with this device's progress and remembers its key. */
+    suspend fun createVault(): Outcome = guarded {
+        val backup = backupJson()
+        val res = request("POST", "/api/v1/vault", body = """{"backup":$backup}""")
+        val key = res.str("syncKey") ?: throw IOException("The server did not return a Sync Key.")
+        saveLink(key, res.int("version"))
+        Outcome.Success("Cloud vault created. Your Sync Key works in the web app and AI assistants too.")
+    }
+
+    /** Links an existing vault (from the web app or another device) and merges it into this device. */
+    suspend fun link(rawKey: String): Outcome = guarded {
+        val key = rawKey.trim()
+        if (!SYNC_KEY.matches(key)) return@guarded Outcome.Failure("A Sync Key starts with pc_ followed by 36 letters and digits.")
+        // Validate first, so a mistyped key is never saved
+        request("GET", "/api/v1/vault/backup", key = key)
+        prefs.edit().putString(KEY_SYNC, key).apply()
+        syncLocked()
+    }
+
+    suspend fun syncNow(): Outcome = guarded { syncLocked() }
+
+    /** Runs a quiet sync when auto sync is on and the last one is older than [minIntervalMs]. */
+    suspend fun syncIfDue(minIntervalMs: Long = AUTO_INTERVAL_MS): Outcome? {
+        val s = status()
+        if (!s.linked || !s.autoSync) return null
+        if (System.currentTimeMillis() - s.lastSyncedAt < minIntervalMs) return null
+        return syncNow()
+    }
+
+    /** Issues a new key and revokes the old one everywhere; the vault data stays. */
+    suspend fun rotateKey(): Outcome = guarded {
+        val key = syncKey() ?: return@guarded Outcome.Failure("Link a cloud vault first.")
+        val res = request("POST", "/api/v1/vault/rotate-key", key = key, body = "{}")
+        val newKey = res.str("syncKey") ?: throw IOException("The server did not return a new key.")
+        saveLink(newKey, res.int("version"))
+        Outcome.Success("New Sync Key issued. Update it in the web app and any AI assistant you use.")
+    }
+
+    /** Forgets the key on this device. The vault and this device's progress are both kept. */
+    fun disconnect() {
+        prefs.edit().remove(KEY_SYNC).remove(KEY_LAST_SYNC).remove(KEY_VERSION).apply()
+    }
+
+    private fun syncKey(): String? = prefs.getString(KEY_SYNC, null)
+
+    private suspend fun syncLocked(): Outcome {
+        val key = syncKey() ?: return Outcome.Failure("Link a cloud vault first.")
+        request("POST", "/api/v1/vault/backup", key = key, body = """{"backup":${backupJson()}}""")
+        val pulled = request("GET", "/api/v1/vault/backup", key = key)
+        val backup = pulled.getAsJsonObject("backup") ?: throw IOException("The vault returned no backup.")
+        val summary = UserDataBackupManager.importFromJson(appContext, backup).getOrThrow()
+        saveLink(key, pulled.int("version"))
+        val skipped = if (summary.skippedPlaythroughs.isEmpty()) "" else
+            " Some playthroughs did not fit on this device: ${summary.skippedPlaythroughs.joinToString(", ")}."
+        return Outcome.Success("Synced with your cloud vault.$skipped")
+    }
+
+    private suspend fun backupJson(): String = UserDataBackupManager.exportToJson(appContext)
+
+    private fun saveLink(key: String, version: Int?) {
+        prefs.edit()
+            .putString(KEY_SYNC, key)
+            .putLong(KEY_LAST_SYNC, System.currentTimeMillis())
+            .apply { if (version != null) putInt(KEY_VERSION, version) }
+            .apply()
+    }
+
+    private suspend fun guarded(block: suspend () -> Outcome): Outcome = withContext(Dispatchers.IO) {
+        lock.withLock {
+            try {
+                block()
+            } catch (e: CloudError) {
+                Outcome.Failure(e.message ?: "Cloud sync failed.")
+            } catch (e: IOException) {
+                Outcome.Failure("Could not reach the cloud vault. Check your connection and try again.")
+            } catch (e: Exception) {
+                Outcome.Failure("Cloud sync failed: ${e.message}")
+            }
+        }
+    }
+
+    private class CloudError(message: String) : Exception(message)
+
+    private fun request(method: String, path: String, key: String? = null, body: String? = null): JsonObject {
+        val conn = (URL(BASE_URL + path).openConnection() as HttpURLConnection).apply {
+            requestMethod = method
+            connectTimeout = 15_000
+            readTimeout = 20_000
+            setRequestProperty("accept", "application/json")
+            if (key != null) setRequestProperty("x-vault-key", key)
+            if (body != null) {
+                doOutput = true
+                setRequestProperty("content-type", "application/json; charset=utf-8")
+            }
+        }
+        try {
+            if (body != null) conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                ?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            val json = runCatching { JsonParser.parseString(text).asJsonObject }.getOrNull() ?: JsonObject()
+            val serverError = json.str("error")
+            if (code !in 200..299 || serverError != null) {
+                throw CloudError(
+                    when {
+                        code == 401 || serverError?.contains("sync key", ignoreCase = true) == true ->
+                            "That Sync Key was not recognised. It may have been rotated."
+                        code == 413 -> "Your backup is larger than the cloud vault allows (256 KB)."
+                        code == 429 -> "Too many new vaults from this network. Try again in a minute."
+                        else -> serverError ?: "The cloud vault answered with HTTP $code."
+                    }
+                )
+            }
+            return json
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun JsonObject.str(name: String): String? =
+        get(name)?.takeIf { it.isJsonPrimitive }?.asString
+
+    private fun JsonObject.int(name: String): Int? =
+        get(name)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt
+
+    companion object {
+        const val BASE_URL = "https://persona-companion-api.sentovibes.workers.dev"
+        private const val PREFS = "cloud_sync"
+        private const val KEY_SYNC = "sync_key"
+        private const val KEY_LAST_SYNC = "last_synced_at"
+        private const val KEY_VERSION = "vault_version"
+        private const val KEY_AUTO = "auto_sync"
+        private const val AUTO_INTERVAL_MS = 6 * 60 * 60 * 1000L
+        private val SYNC_KEY = Regex("^pc_[a-f0-9]{36}$")
+
+        // One sync at a time across screens and the launch-time auto sync
+        private val lock = Mutex()
+    }
+}

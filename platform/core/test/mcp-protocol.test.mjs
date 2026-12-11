@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createMemoryVaultStore, createPersonaToolkit, createVaultService, handleMcpMessage } from '../src/index.js';
+import { createFsDataLoader } from '../src/node.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const toolkit = createPersonaToolkit({
+  dataLoader: createFsDataLoader(path.join(ROOT, 'docs/data')),
+  vaultService: createVaultService(createMemoryVaultStore())
+});
+const rpc = (method, params, id = 1) => handleMcpMessage(toolkit, { jsonrpc: '2.0', id, method, params });
+
+test('initialize negotiates a supported protocol version and sends instructions', async () => {
+  const known = await rpc('initialize', { protocolVersion: '2025-03-26' });
+  assert.equal(known.result.protocolVersion, '2025-03-26');
+  const unknown = await rpc('initialize', { protocolVersion: '1999-01-01' });
+  assert.equal(unknown.result.protocolVersion, '2025-06-18');
+  assert.ok(unknown.result.instructions.includes('p5r'));
+  assert.ok(unknown.result.capabilities.completions);
+});
+
+test('unknown tools are protocol errors and tool failures are isError results', async () => {
+  const missing = await rpc('tools/call', { name: 'nope', arguments: {} });
+  assert.equal(missing.error.code, -32602);
+  const bad = await rpc('tools/call', { name: 'get_persona', arguments: { game: 'p9', name: 'Arsene' } });
+  assert.equal(bad.result.isError, true);
+});
+
+test('every tool states openWorldHint, and write tools state destructiveHint', async () => {
+  const { result } = await rpc('tools/list', {});
+  for (const t of result.tools) {
+    assert.equal(t.annotations.openWorldHint, false, t.name);
+    if (!t.annotations.readOnlyHint) assert.equal(typeof t.annotations.destructiveHint, 'boolean', t.name);
+  }
+  assert.equal(result.tools.find(t => t.name === 'rotate_sync_key').annotations.destructiveHint, true);
+});
+
+test('resource templates list and resolve', async () => {
+  const list = await rpc('resources/templates/list', {});
+  assert.ok(list.result.resourceTemplates.length >= 2);
+  const persona = await rpc('resources/read', { uri: 'persona://p5r/personas/Arsene' });
+  const body = JSON.parse(persona.result.contents[0].text);
+  assert.match(JSON.stringify(body), /Arsene/);
+  const missing = await rpc('resources/read', { uri: 'persona://nowhere' });
+  assert.equal(missing.error.code, -32002);
+});
+
+test('completion suggests game IDs', async () => {
+  const r = await rpc('completion/complete', { ref: { type: 'ref/prompt', name: 'fuse-build' }, argument: { name: 'game', value: 'p5' } });
+  assert.deepEqual(r.result.completion.values, ['p5', 'p5r']);
+});
+
+test('malformed messages are rejected and notifications get no reply', async () => {
+  const bad = await handleMcpMessage(toolkit, { id: 3, method: 'ping' });
+  assert.equal(bad.error.code, -32600);
+  assert.equal(await handleMcpMessage(toolkit, { jsonrpc: '2.0', method: 'notifications/initialized' }), null);
+});
+
+test('P5R TV quiz answers appear in classroom lookups and the daily plan', async () => {
+  const lookup = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '12/8' });
+  assert.equal(lookup.tvQuizzes[0].answer, 'Attempted murder.');
+  const plan = await toolkit.callTool('get_today_plan', { game: 'p5', date: '5/26' });
+  assert.equal(plan.tvQuiz.answer, 'Queen of evidence.');
+  const p4 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '5/26' });
+  assert.equal(p4.tvQuizzes, undefined);
+});

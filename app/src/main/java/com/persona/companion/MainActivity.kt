@@ -27,6 +27,7 @@ import com.persona.companion.today.TodayIntents
 import com.persona.companion.today.TodayUpdates
 import com.persona.companion.ui.theme.PersonaCompanionTheme
 import com.persona.companion.utils.UpdateChecker
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -42,6 +43,12 @@ class MainActivity : ComponentActivity() {
             // Storage is full. The next change or start tries again.
         }
         TodayUpdates.start(this)
+        if (savedInstanceState == null) {
+            // Quiet background sync with the cloud vault; failures wait for the next launch or a manual sync
+            lifecycleScope.launch {
+                com.persona.companion.data.cloud.CloudSyncManager(this@MainActivity).syncIfDue()
+            }
+        }
         if (savedInstanceState == null) requestedTodayGame.value = TodayIntents.gameId(intent)
         addOnNewIntentListener { requestedTodayGame.value = TodayIntents.gameId(it) }
         

@@ -174,7 +174,13 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           return new Response(null, { status: 405, headers: { ...cors, allow: 'POST, OPTIONS' } });
         }
         if (request.method === 'POST') {
-          const body = await readJsonWithCap(request);
+          let body;
+          try {
+            body = await readJsonWithCap(request);
+          } catch (err) {
+            if (err.status) throw err;
+            return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400, { ...cors, 'cache-control': CACHE_PRIVATE });
+          }
           const reply = await handleMcpMessage(toolkit, body, { syncKey });
           if (reply === null) return new Response(null, { status: 202, headers: cors });
           return json(reply, 200, { ...cors, 'cache-control': CACHE_PRIVATE });

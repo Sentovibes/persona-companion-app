@@ -112,6 +112,10 @@ export function createGameDataFacade(readJson) {
       if (gameId !== 'p5' && gameId !== 'p5r') return [];
       return normalizeList(await readJson('classroom/p5_crossword_answers.json'), 'crosswords');
     },
+    async getTvQuizzes(gameId) {
+      if (gameId !== 'p5' && gameId !== 'p5r') return [];
+      return normalizeList(await readJson('classroom/p5_tv_quiz_answers.json'), 'quizzes');
+    },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
       return readJson(SL_PATHS[key]);

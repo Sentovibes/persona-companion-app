@@ -119,6 +119,18 @@ object JsonLoader {
         }
     }
 
+    fun loadTvQuizzes(context: Context, gameId: String): List<com.persona.companion.models.TvQuiz> {
+        if (gameId != "p5" && gameId != "p5r") return emptyList()
+        return try {
+            context.assets.open("data/classroom/p5_tv_quiz_answers.json").bufferedReader().use { reader ->
+                gson.fromJson(reader, com.persona.companion.models.TvQuizFile::class.java)?.quizzes.orEmpty()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading TV quizzes: ${e.message}", e)
+            emptyList()
+        }
+    }
+
     fun loadCrosswords(context: Context, gameId: String): List<CrosswordPuzzle> {
         if (gameId != "p5" && gameId != "p5r") return emptyList()
         return try {

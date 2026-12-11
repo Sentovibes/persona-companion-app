@@ -171,12 +171,7 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                QuickAccessButton(
-                    icon = Icons.Default.Search,
-                    label = "Search",
-                    onClick = { navController.navigate(Screen.Search.route) },
-                    modifier = Modifier.weight(1f)
-                )
+                // Search is already in the top bar, so this row only holds what you saved and viewed
                 QuickAccessButton(
                     icon = Icons.Default.Favorite,
                     label = "Favorites",
