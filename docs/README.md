@@ -15,6 +15,8 @@ A browser-based companion for Persona 3, 4, and 5. No install required.
 - **Enemies / Shadows** — stats, resistances, drops, and boss phases
 - **Social Links / Confidants** — full rank guides with dialogue choices and point values
 - **Classroom Answers** — every exam and quiz answer for P3, P4, and P5
+- **TV Quiz** — all 11 Leblanc TV quiz answers for P5 and P5R (Knowledge +1)
+- **Cloud Sync** — optional private Sync Key to keep progress in step with the Android app (v9.1.0) and AI assistants
 
 ## How to use
 

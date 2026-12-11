@@ -46,6 +46,15 @@ export function createD1VaultStore(db) {
       return Number(res?.meta?.changes || 0) === 1;
     },
 
+    async deleteVault(vaultId) {
+      // Explicit deletes: D1 does not enforce ON DELETE CASCADE unless foreign keys are switched on
+      const [, res] = await db.batch([
+        db.prepare('DELETE FROM platform_links WHERE vault_id = ?').bind(vaultId),
+        db.prepare('DELETE FROM vaults WHERE vault_id = ?').bind(vaultId)
+      ]);
+      return Number(res?.meta?.changes || 0) === 1;
+    },
+
     async getPlatformVaultId(platform, platformUserId) {
       const row = await db.prepare('SELECT vault_id FROM platform_links WHERE platform = ? AND platform_user_id = ?')
         .bind(platform, String(platformUserId)).first();

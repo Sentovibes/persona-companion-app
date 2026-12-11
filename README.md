@@ -32,6 +32,14 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
+## v9.1.0 (Coming Soon): Cloud Sync, TV Quiz & a Simpler Menu
+
+- **Cloud Sync on Android**: Turn it on in Settings to keep your progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Syncing merges both ways without losing progress, runs quietly when the app opens, and can be turned off. You can copy the key, issue a new one, disconnect, or delete your cloud data at any time. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
+- **Persona 5 TV Quiz**: Answers for all 11 Leblanc TV quiz shows (Knowledge +1) in Persona 5 and Persona 5 Royal, next to the classroom answers and crosswords, on Android and the web.
+- **Five Buttons Instead of Ten**: Each game's menu groups screens about the same thing under one button (Today & Links, Personas & Fusion, Requests & Quests, Battle, Items), with a bar to switch between them. The web app uses the same groups.
+- **Smarter AI Assistant Support**: The MCP server follows the latest protocol, tells assistants how to use it, suggests game names, opens Personas and daily briefings directly, and reports errors so assistants can recover. Local servers now accept only local connections.
+- **Smaller Test Builds**: A `preview` build type makes shrunk, installable test APKs (about 20 MB) that sit alongside the Play Store app.
+
 ## v9.0.0: Playthroughs, Skill Planner & Corrected Data
 
 - **Playthroughs**: Keep several playthroughs per game, start New Game+ and undo a reset. Backups include them.
@@ -145,6 +153,9 @@ git clone https://github.com/Sentovibes/persona-companion-app.git
 # Build the Android debug APK
 ./gradlew assembleDebug
 
+# Build a shrunk test APK that installs alongside the Play Store app (~20 MB)
+./gradlew assemblePreview
+
 # Run Android unit tests
 ./gradlew :app:testDebugUnitTest
 
@@ -161,7 +172,7 @@ Persona Companion ships a runtime-agnostic open platform under `platform/` so **
 - **Live Remote Stateless MCP (Streamable HTTP):** `https://persona-companion-api.sentovibes.workers.dev/mcp`
 - **Live OpenAPI 3.1 Spec (ChatGPT Actions / Gemini / Devs):** `https://persona-companion-api.sentovibes.workers.dev/openapi.json`
 - **Local Zero-Limit stdio MCP (`platform/mcp/`):** Runs 100% offline with compressed `.json.gz` datasets (~0.89 MB) and local vault persistence (`~/.persona-companion/vault.json`).
-- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault` or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, monotonic merges, date-based No Spoilers Mode, and instant key rotation via `POST /api/v1/vault/rotate-key`).
+- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.1.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, monotonic merges, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
 
 ```bash
 # Run platform tests (core, stdio MCP, Worker & D1 vault)

@@ -100,6 +100,14 @@ export function createJsonFileVaultStore(filePath) {
       const db = readAll();
       return db.platformLinks[`${platform}:${platformUserId}`] || null;
     },
+    async deleteVault(vaultId) {
+      const db = readAll();
+      const existed = Boolean(db.vaults[vaultId]);
+      delete db.vaults[vaultId];
+      for (const [k, v] of Object.entries(db.platformLinks)) if (v === vaultId) delete db.platformLinks[k];
+      writeAll(db);
+      return existed;
+    },
     async linkPlatformUser(platform, platformUserId, vaultId) {
       const db = readAll();
       db.platformLinks[`${platform}:${platformUserId}`] = vaultId;

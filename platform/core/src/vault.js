@@ -54,6 +54,11 @@ export function createMemoryVaultStore() {
     },
     async linkPlatformUser(platform, platformUserId, vaultId) {
       platformLinks.set(`${platform}:${platformUserId}`, vaultId);
+    },
+    async deleteVault(vaultId) {
+      const existed = vaults.delete(vaultId);
+      for (const [k, v] of platformLinks) if (v === vaultId) platformLinks.delete(k);
+      return existed;
     }
   };
 }
@@ -119,6 +124,14 @@ export function createVaultService(store) {
       }
     }
     return null;
+  }
+
+  /** Permanently erases the vault the key opens, and any bot links to it. */
+  async function deleteVault(syncKey) {
+    if (!syncKey) throw new Error('A Sync Key is required to delete a vault.');
+    const row = await resolveVault({ syncKey });
+    await store.deleteVault(row.vaultId);
+    return { deleted: true, vaultId: row.vaultId };
   }
 
   async function linkPlatformToSyncKey(platform, platformUserId, syncKey) {
@@ -274,6 +287,7 @@ export function createVaultService(store) {
   return {
     createVault,
     rotateKey,
+    deleteVault,
     resolveVault,
     linkPlatformToSyncKey,
     mutateVault,

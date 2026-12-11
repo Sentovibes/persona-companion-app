@@ -154,6 +154,12 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
             }
           },
           responses: { '201': { description: 'Created vault with syncKey' } }
+        },
+        delete: {
+          operationId: 'deleteVault',
+          summary: 'Permanently delete the vault the Sync Key opens, with all saved progress and bot links',
+          security: [{ VaultKey: [] }],
+          responses: { '200': { description: 'Vault deleted' }, '401': { description: 'Missing or unknown Sync Key' } }
         }
       },
       '/api/v1/vault/progress': {

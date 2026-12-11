@@ -85,6 +85,14 @@ class CloudSyncManager(context: Context) {
         Outcome.Success("New Sync Key issued. Update it in the web app and any AI assistant you use.")
     }
 
+    /** Permanently erases the cloud vault (for every device and app using the key). This device keeps its own progress. */
+    suspend fun deleteVault(): Outcome = guarded {
+        val key = syncKey() ?: return@guarded Outcome.Failure("Link a cloud vault first.")
+        request("DELETE", "/api/v1/vault", key = key)
+        disconnect()
+        Outcome.Success("Cloud vault deleted. Your progress on this device is unchanged.")
+    }
+
     /** Forgets the key on this device. The vault and this device's progress are both kept. */
     fun disconnect() {
         prefs.edit().remove(KEY_SYNC).remove(KEY_LAST_SYNC).remove(KEY_VERSION).apply()

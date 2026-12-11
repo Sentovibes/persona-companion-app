@@ -267,9 +267,14 @@ ${groups.map(a => `<section id="${slug(a)}"><div class="arcana-header"><span cla
         return rows.length ? `<section id="${slug(month)}"><div class="arcana-header"><span class="arcana-bar"></span><h2 class="arcana-label">${esc(month)}</h2></div><div class="qa-grid">${rows.join('')}</div></section>` : '';
     }).filter(Boolean);
     if (!count) throw new Error(`${g.id}: no classroom answers found`);
+    // Leblanc TV quiz show (P5 and P5R share the same 11 dates)
+    if (g.id.startsWith('p5')) {
+        const tv = json('data/classroom/p5_tv_quiz_answers.json').quizzes || [];
+        if (tv.length) months.push(`<section id="tv-quiz"><div class="arcana-header"><span class="arcana-bar"></span><h2 class="arcana-label">TV Quiz</h2></div><p class="note">Watch the quiz show on the Leblanc TV on these Thursdays. A correct answer gives Knowledge +1 and does not use your time slot.</p><div class="qa-grid">${tv.map(t => `<div class="qa-card"><div class="qa-date">${esc(t.date)}, TV quiz</div>${t.question ? `<div class="qa-question">${esc(t.question)}</div>` : ''}<div class="qa-answer">${t.choice ? esc(t.choice) + '. ' : ''}${esc(t.answer)}</div></div>`).join('')}</div></section>`);
+    }
     page(`${g.id}/classroom.html`, {
         title: `${g.title} Classroom and Exam Answers`,
-        description: `All ${count} classroom and exam answers for ${g.title}, listed by date.`,
+        description: `All ${count} classroom and exam answers for ${g.title}, listed by date${g.id.startsWith('p5') ? ', plus Leblanc TV quiz answers' : ''}.`,
         color: g.color, priority: '0.8', crumbs: [[g.title, g.id + '/']],
         heading: 'Classroom answers', game: g, active: 'class',
         body: `<h1 class="sr-only">${g.title} classroom answers</h1>

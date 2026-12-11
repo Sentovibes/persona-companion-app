@@ -237,3 +237,23 @@ test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate
   }), { ASSETS: assets });
   assert.equal(tooBig.status, 413);
 });
+
+test('DELETE /api/v1/vault erases the vault and its key stops working', async () => {
+  const assets = createMockAssetsBinding();
+  const handler = createWorkerHandler({ storeOverride: createMemoryVaultStore() });
+  const env = { ASSETS: assets };
+
+  const created = await (await handler(new Request('https://example.workers.dev/api/v1/vault', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ backup: { currentDays: { p5r: '6/14' } } })
+  }), env)).json();
+  const headers = { 'x-vault-key': created.syncKey };
+
+  assert.equal((await handler(new Request('https://example.workers.dev/api/v1/vault', { method: 'DELETE' }), env)).status, 401);
+  const del = await handler(new Request('https://example.workers.dev/api/v1/vault', { method: 'DELETE', headers }), env);
+  assert.equal(del.status, 200);
+  assert.equal((await del.json()).deleted, true);
+
+  const after = await handler(new Request('https://example.workers.dev/api/v1/vault/backup', { headers }), env);
+  assert.equal(after.ok, false);
+  assert.match((await after.json()).error, /sync key/i);
+});

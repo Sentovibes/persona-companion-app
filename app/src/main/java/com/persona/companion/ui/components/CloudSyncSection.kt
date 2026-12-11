@@ -27,6 +27,7 @@ import java.util.Date
  * Settings card for the cloud vault: create or link a vault, sync, copy or rotate the key, disconnect.
  * Also holds the JSON file export and restore, so all backup actions sit in one place.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CloudSyncSection(
     onExportFile: () -> Unit,
@@ -104,9 +105,10 @@ fun CloudSyncSection(
                     checked = status.autoSync,
                     onChange = { cloud.setAutoSync(it); status = cloud.status() }
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { confirm = "rotate" }, enabled = !busy) { Text("New key") }
                     TextButton(onClick = { confirm = "disconnect" }, enabled = !busy) { Text("Disconnect") }
+                    TextButton(onClick = { confirm = "delete" }, enabled = !busy) { Text("Delete cloud data") }
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -163,22 +165,38 @@ fun CloudSyncSection(
     confirm?.let { kind ->
         AlertDialog(
             onDismissRequest = { confirm = null },
-            title = { Text(if (kind == "rotate") "Issue a new Sync Key?" else "Disconnect this device?") },
+            title = {
+                Text(when (kind) {
+                    "rotate" -> "Issue a new Sync Key?"
+                    "delete" -> "Delete your cloud vault?"
+                    else -> "Disconnect this device?"
+                })
+            },
             text = {
-                Text(
-                    if (kind == "rotate") "The current key stops working everywhere. You will need to enter the new key in the web app and any AI assistant."
-                    else "This device stops syncing. Your progress stays on this device and in the cloud vault; you can link again with your key."
-                )
+                Text(when (kind) {
+                    "rotate" -> "The current key stops working everywhere. You will need to enter the new key in the web app and any AI assistant."
+                    "delete" -> "Your synced progress is erased from the server for good, and the key stops working in the web app, bots and AI assistants. Progress saved on this device is not touched."
+                    else -> "This device stops syncing. Your progress stays on this device and in the cloud vault; you can link again with your key."
+                })
             },
             confirmButton = {
                 TextButton(onClick = {
                     confirm = null
-                    if (kind == "rotate") run { cloud.rotateKey() } else {
-                        cloud.disconnect()
-                        status = cloud.status()
-                        message = "Disconnected. Keep your Sync Key if you want to link again."
+                    when (kind) {
+                        "rotate" -> run { cloud.rotateKey() }
+                        "delete" -> run { cloud.deleteVault() }
+                        else -> {
+                            cloud.disconnect()
+                            status = cloud.status()
+                            message = "Disconnected. Keep your Sync Key if you want to link again."
+                        }
                     }
-                }) { Text(if (kind == "rotate") "New key" else "Disconnect", fontWeight = FontWeight.SemiBold) }
+                }) {
+                    Text(
+                        when (kind) { "rotate" -> "New key"; "delete" -> "Delete"; else -> "Disconnect" },
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             },
             dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } }
         )

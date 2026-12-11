@@ -633,36 +633,42 @@ function buildCategoryScreen() {
     const slLabel = isP5 ? 'Confidants' : 'Social Links';
     const negoLabel = isP5 ? 'Shadow Negotiation' : (isP3 ? 'Shuffle Time & Arcana' : 'Shuffle Time & Negotiation');
 
-    const categories = [
-        { label:'Personas',              available:true, action:()=>{ S.listMode='personas'; navigate('list'); } },
-        { label:'Fusion Calculator',     available:true, action:()=>openFusion() },
-        { label:'Guides & Walkthroughs', available:true, action:()=>openGuides() },
-        { label:negoLabel,               available:true, action:()=>openNegotiation() },
-        { label:'Enemies',               available:true, action:()=>{ S.listMode='enemies';  navigate('list'); } },
-        { label:slLabel,                 available:true, action:()=>openSocialLinks() },
-        { label:'Classroom Answers',     available:true, action:()=>{ S.listMode='classroom'; navigate('list'); } },
-        { label:'Items',                 available:true, action:()=>{ S.listMode='items';     navigate('items'); } },
-        { label:'Skills',                available:true, action:()=>{ S.listMode='skills';    navigate('skills'); } },
-        { label:'Requests & Quests',     available:true, action:()=>{ S.listMode='requests';  navigate('requests'); } },
+    const guide = tab => () => { S.guideTab = tab; navigate('guides'); };
+    const list = mode => () => { S.listMode = mode; navigate(mode === 'personas' || mode === 'enemies' || mode === 'classroom' ? 'list' : mode); };
+    // Mirrors the Android game menu: one card per section, with a button for each part
+    const sections = [
+        { title:'Today & Links', icon:'Classroom Answers', sub: todaySummary(), parts:[
+            { label:'Today', action:()=>openToday() },
+            { label: isP5 ? 'Class & TV Quiz' : 'Classroom', action:list('classroom') },
+            { label:slLabel, action:()=>openSocialLinks() } ] },
+        { title:'Personas & Fusion', icon:'Personas', parts:[
+            { label:'Personas', action:list('personas') },
+            { label:'Fusion', action:()=>openFusion() },
+            { label:'Skills', action:list('skills') } ] },
+        { title:'Requests & Quests', icon:'Requests & Quests', parts:[
+            { label:'Checklist', action:list('requests') },
+            { label:'Quest guides', action:guide('quest') } ] },
+        { title:'Battle', icon:'Enemies', parts:[
+            { label:'Enemies', action:list('enemies') },
+            { label:'Bosses', action:guide('boss') },
+            { label:negoLabel, action:()=>openNegotiation() } ] },
+        { title:'Items', icon:'Items', parts:[
+            { label:'Items & shops', action:list('items') } ] }
     ];
 
-    document.getElementById('categoryList').innerHTML = `
-        <button type="button" class="hub-today" style="--game:${color}" onclick="openToday()">
-            <span class="hub-today-main"><strong>Today</strong><span>${todaySummary()}</span></span>
-            ${CHEVRON_SVG}
-        </button>` + playthroughEntry() + categories.map(c => `
-        <button type="button" class="category-row ${c.available?'':'category-row--locked'}"
-             onclick="${c.available&&c.action ? 'categoryAction(\''+c.label+'\')' : ''}">
-            <span class="category-icon">${CAT_ICONS[c.label]||''}</span>
-            <span class="category-label" style="${c.available?'color:var(--text)':'color:var(--text3)'}">${c.label}</span>
-            ${c.available
-                ? `<span class="category-chevron" style="color:${color}">${CHEVRON_SVG}</span>`
-                : `<span class="category-soon">Soon</span>`}
-        </button>`).join('');
-
-    // Store actions by label for onclick
     window._catActions = {};
-    categories.forEach(c => { if (c.action) window._catActions[c.label] = c.action; });
+    document.getElementById('categoryList').innerHTML = playthroughEntry() + sections.map((sec, i) => {
+        sec.parts.forEach((p, j) => { window._catActions[`${i}:${j}`] = p.action; });
+        return `
+        <div class="menu-section" style="--game:${color}">
+            <button type="button" class="menu-section-head" onclick="categoryAction('${i}:0')">
+                <span class="category-icon">${CAT_ICONS[sec.icon]||''}</span>
+                <span class="menu-section-text"><strong>${sec.title}</strong><span>${escHtml(sec.sub || sec.parts.map(p => p.label).join(' · '))}</span></span>
+                <span class="category-chevron" style="color:${color}">${CHEVRON_SVG}</span>
+            </button>
+            ${sec.parts.length > 1 ? `<div class="menu-section-parts">${sec.parts.map((p, j) => `<button type="button" class="sort-chip" onclick="categoryAction('${i}:${j}')">${escHtml(p.label)}</button>`).join('')}</div>` : ''}
+        </div>`;
+    }).join('');
 }
 
 function categoryAction(label) {
@@ -1170,7 +1176,8 @@ function renderClassroom(data, q, el) {
         <div class="filter-scroll-row" style="padding:4px 0 10px">
             <button class="sort-chip ${curFilter==='all'?'active':''}" style="${curFilter==='all'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('all')">All (${all.length})</button>
             <button class="sort-chip ${curFilter==='exams'?'active':''}" style="${curFilter==='exams'?'color:#FF7043;background:#FF704322':''}" onclick="setClassroomFilter('exams')">Exams</button>
-            ${S.series === 'p5' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>` : ''}
+            ${S.series === 'p5' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>
+            <button class="sort-chip ${curFilter==='tvquiz'?'active':''}" style="${curFilter==='tvquiz'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('tvquiz')">TV Quiz</button>` : ''}
             ${availableMonths.map(m => {
                 const key = 'm_' + m;
                 const active = curFilter === key;
@@ -1179,6 +1186,7 @@ function renderClassroom(data, q, el) {
         </div>`;
 
     if (curFilter === 'crosswords' && S.series === 'p5') { renderCrosswords(q, el, filterBarHtml); return; }
+    if (curFilter === 'tvquiz' && S.series === 'p5') { renderTvQuizzes(q, el, filterBarHtml); return; }
 
     let items = all;
     if (curFilter === 'exams') {
@@ -2890,6 +2898,7 @@ function openCloudSyncDialog() {
             <button type="button" class="btn-quiet" onclick="cloudSyncAction('create')">New Key &amp; Push</button>
             <button type="button" class="btn-quiet" onclick="cloudSyncAction('push')">Push</button>
             <button type="button" class="btn-primary" onclick="cloudSyncAction('pull')">Pull</button>
+            <button type="button" class="btn-quiet" onclick="cloudSyncAction('delete')">Delete cloud data</button>
             <button type="button" class="btn-quiet" onclick="document.getElementById('cloudSyncDialog').close()">Close</button>
         </div>
     </div>`;
@@ -2936,6 +2945,16 @@ async function cloudSyncAction(mode) {
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
             setStatus(`Synced to Cloud Vault (v${data.version || 1}).`);
+        } else if (mode === 'delete') {
+            if (!key) { setStatus('Paste the pc_... Sync Key of the vault to delete.'); return; }
+            if (!confirm('Erase this cloud vault for good? The key stops working everywhere. Progress saved in this browser is not touched.')) return;
+            setStatus('Deleting cloud vault...');
+            const res = await fetch(`${base}/api/v1/vault`, { method: 'DELETE', headers: { 'x-vault-key': key } });
+            const data = await res.json();
+            if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+            localStorage.removeItem('cloud_sync_key');
+            if (keyInput) keyInput.value = '';
+            setStatus('Cloud vault deleted. Progress in this browser is unchanged.');
         } else if (mode === 'pull') {
             if (!key) { setStatus('Paste your pc_... Sync Key first.'); return; }
             setStatus('Pulling progress from Cloud Vault...');
@@ -6737,7 +6756,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '681';
+const APP_BUILD_VERSION = '682';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

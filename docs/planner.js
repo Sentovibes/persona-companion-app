@@ -418,6 +418,12 @@ async function loadCrosswords() {
     return S.crosswords;
 }
 
+async function loadTvQuizzes() {
+    if (!S.game.startsWith('p5')) return [];
+    if (!S.tvQuizzes) S.tvQuizzes = (await plannerFetch('./data/classroom/p5_tv_quiz_answers.json')).quizzes || [];
+    return S.tvQuizzes;
+}
+
 function linkPath() {
     return S.game === 'p3p'
         ? `./data/social-links/p3p_${S.settings.p3pProtagonist === 'FEMC' ? 'femc' : 'male'}_social_links.json`
@@ -779,6 +785,29 @@ function renderCrosswords(q, el, filterBarHtml) {
             <div class="qa-answer">${escHtml(c.answer)}</div>
             ${c.subClues.length ? `<details class="qa-more"><summary>Helper clues (${c.subClues.length})</summary>${c.subClues.map(s => `<div class="qa-sub"><span>${escHtml(s.clue)}</span><strong>${escHtml(s.answer)}</strong></div>`).join('')}</details>` : ''}
         </div>`).join('') : `<div class="empty-state">No crossword matches that search</div>`);
+}
+
+/* ── TV quiz (P5/P5R, Leblanc TV) ─────────────────────────────────────────── */
+function renderTvQuizzes(q, el, filterBarHtml) {
+    if (!S.tvQuizzes) {
+        el.innerHTML = filterBarHtml + `<div class="planner-skeleton" role="status" aria-label="Loading TV quiz answers"><i></i></div>`;
+        loadTvQuizzes().then(() => {
+            if (S.screen === 'list' && S.listMode === 'classroom' && S.classroomFilter === 'tvquiz') setClassroomFilter('tvquiz');
+        }).catch(e => { el.innerHTML = filterBarHtml + `<div class="empty-state">TV quiz answers could not load (${escHtml(e.message)}). Check your connection and reopen this tab.</div>`; });
+        return;
+    }
+    const has = text => (text || '').toLowerCase().includes(q);
+    const list = S.tvQuizzes.filter(t => !q || has(t.question) || has(t.answer) || has(t.date));
+    el.innerHTML = filterBarHtml
+        + `<p class="qa-note">Watch the quiz show on the Leblanc TV on these Thursdays. A correct answer gives Knowledge +1 and does not use your time slot.</p>`
+        + (list.length ? list.map(t => `
+        <div class="qa-card">
+            <div class="qa-date">${escHtml(t.date)} · ${escHtml(t.reward || 'Knowledge +1')}</div>
+            ${t.question ? `<div class="qa-question">${escHtml(t.question)}</div>` : ''}
+            <div class="qa-answer">${t.choice ? escHtml(t.choice) + '. ' : ''}${escHtml(t.answer)}</div>
+            ${t.alsoWorded?.length ? `<div class="qa-sub"><span>Also worded: ${t.alsoWorded.map(escHtml).join(' / ')}</span></div>` : ''}
+            ${t.note ? `<div class="qa-sub"><span>${escHtml(t.note)}</span></div>` : ''}
+        </div>`).join('') : `<div class="empty-state">No TV quiz matches that search</div>`);
 }
 
 /* ── Ultimate personas ─────────────────────────────────────────────────────── */

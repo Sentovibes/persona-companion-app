@@ -28,7 +28,7 @@ function isAllowedVaultOrigin(origin, env) {
 function corsHeadersFor(request, env, isVaultRoute) {
   const base = {
     'access-control-allow-headers': 'content-type, authorization, x-vault-key',
-    'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS'
+    'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS'
   };
   if (!isVaultRoute) {
     return { 'access-control-allow-origin': '*', ...base };
@@ -200,6 +200,15 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         const body = await readJsonWithCap(request);
         const created = await toolkit.vaultService.createVault(body?.backup || null);
         return json({ vaultId: created.vaultId, syncKey: created.syncKey, version: created.version }, 201, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+
+      if (pathname === '/api/v1/vault' && request.method === 'DELETE') {
+        try {
+          const data = await toolkit.vaultService.deleteVault(syncKey);
+          return json(data, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        } catch (err) {
+          return json({ error: err.message }, 401, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
       }
 
       if (pathname === '/api/v1/vault/rotate-key' && request.method === 'POST') {

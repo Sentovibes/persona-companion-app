@@ -66,3 +66,18 @@ test('P5R TV quiz answers appear in classroom lookups and the daily plan', async
   const p4 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '5/26' });
   assert.equal(p4.tvQuizzes, undefined);
 });
+
+test('JSON file vault store deletes a vault and its platform links', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const { createJsonFileVaultStore } = await import('../src/node.js');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pc-vault-')), 'v.json');
+  const store = createJsonFileVaultStore(file);
+  const svc = createVaultService(store);
+  const { syncKey, vaultId } = await svc.createVault();
+  await store.linkPlatformUser('discord', '42', vaultId);
+  assert.deepEqual(await svc.deleteVault(syncKey), { deleted: true, vaultId });
+  assert.equal(await store.getById(vaultId), null);
+  assert.equal(await store.getPlatformVaultId('discord', '42'), null);
+  await assert.rejects(svc.deleteVault(syncKey), /Invalid vault sync key/);
+});

@@ -423,7 +423,7 @@
             <div class="meta-list">
                 <div class="meta-row">
                     <span class="meta-label">Effective</span>
-                    <span class="meta-value">November 29, 2026</span>
+                    <span class="meta-value">December 11, 2026</span>
                 </div>
                 <div class="meta-row">
                     <span class="meta-label">Applies to</span>
@@ -442,6 +442,7 @@
                     <li><a href="#no-collection">Data not collected</a></li>
                     <li><a href="#permissions">Android permissions</a></li>
                     <li><a href="#storage">Storage &amp; backups</a></li>
+                    <li><a href="#cloud-sync">Optional Cloud Sync</a></li>
                     <li><a href="#third-party">Third-party services</a></li>
                     <li><a href="#children">Children's privacy</a></li>
                     <li><a href="#contact">Disclaimer &amp; contact</a></li>
@@ -453,7 +454,7 @@
             <div class="doc-header">
                 <h1>Privacy Policy</h1>
                 <p class="lede">
-                    Persona Companion is an offline reference guide for Persona 3, Persona 4, and Persona 5. It does not collect, store, sell, or share personal information.
+                    Persona Companion is an offline reference guide for Persona 3, Persona 4, and Persona 5. It does not collect, store, sell, or share personal information. The optional Cloud Sync stores your game progress on a server only if you turn it on.
                 </p>
             </div>
 
@@ -467,7 +468,7 @@
             <section id="no-collection">
                 <h2>2. Data We Do Not Collect</h2>
                 <p>
-                    Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no remote backend storing user profiles.
+                    Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no user profile. The only data that ever leaves your device for our server is the game progress you choose to sync with <a href="#cloud-sync">Cloud Sync</a>.
                 </p>
             </section>
 
@@ -491,7 +492,7 @@
                                     <span class="perm-sub">Network access</span>
                                 </td>
                                 <td>
-                                    Runs the optional local Wi-Fi Cast server (HTTP/WebSocket on your local network to view guides on a TV or second screen), checks the public GitHub Releases API for a newer version, and opens external links you tap (GitHub or Ko-fi). The update check runs when the app opens, if the last successful check was at least 24 hours ago, and when you tap "Check for Updates" in Settings. The app adds no personal data to the request, but GitHub receives standard connection data such as your IP address.
+                                    Runs the optional local Wi-Fi Cast server (HTTP/WebSocket on your local network to view guides on a TV or second screen), checks the public GitHub Releases API for a newer version, sends your game progress to the Cloud Sync server if you turn Cloud Sync on (section 5), and opens external links you tap (GitHub or Ko-fi). The update check runs when the app opens, if the last successful check was at least 24 hours ago, and when you tap "Check for Updates" in Settings. The app adds no personal data to the request, but GitHub receives standard connection data such as your IP address.
                                 </td>
                             </tr>
                             <tr>
@@ -549,8 +550,63 @@
                 </div>
             </section>
 
+            <section id="cloud-sync">
+                <h2>5. Optional Cloud Sync</h2>
+                <p>
+                    Cloud Sync is <strong>off by default</strong>. It keeps your progress in step between the Android app, the Web App and AI assistants you connect yourself. Nothing is uploaded unless you turn it on (Android: Settings → Sync &amp; Backup; Web App: Settings → Cloud Sync).
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Topic</th>
+                                <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-key">What is sent</td>
+                                <td>
+                                    The same game data as the backup file: favorites, recently viewed entries, completed requests, Social Link ranks and pinned/maxed links, registered Personas, finished days and current in-game dates, playthrough slots, and app settings (No Spoilers Mode, DLC, default games, P3P protagonist). No name, email address, phone number, device ID, advertising ID or location is sent.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">Where it is stored</td>
+                                <td>
+                                    A Cloudflare Worker (<code>persona-companion-api.sentovibes.workers.dev</code>) stores it in a Cloudflare D1 database. Cloudflare processes standard connection data such as your IP address to deliver requests and to rate-limit the creation of new vaults; the app does not store your IP address with your progress.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">How it is protected</td>
+                                <td>
+                                    Your vault is opened by a private Sync Key (<code>pc_...</code>). The server keeps only a SHA-256 hash of the key, never the key itself. The key is kept in the app's private storage on Android and in <code>localStorage</code> in the Web App. Anyone who has your key can read and change your synced progress, so keep it private; you can issue a new key at any time, which stops the old one working everywhere.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">When it syncs</td>
+                                <td>
+                                    When you turn it on, link a key or tap Sync now. On Android it also syncs quietly when the app opens, at most every 6 hours, unless you turn off &quot;Sync automatically&quot;.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">AI assistants</td>
+                                <td>
+                                    If you give your Sync Key to an AI assistant through the Persona Companion MCP server, that assistant can read and update your synced progress. Only do this with assistants you trust.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">Keeping and deleting</td>
+                                <td>
+                                    Synced progress is kept until you delete it. <strong>Delete cloud data</strong> (Android Settings, or the Web App's Cloud Sync dialog) erases the vault and everything linked to it from the server immediately, and the key stops working. <strong>Disconnect</strong> only removes the key from that device. Progress saved on your device is not affected by either.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
             <section id="third-party">
-                <h2>5. Third-Party Services &amp; Analytics</h2>
+                <h2>6. Third-Party Services &amp; Analytics</h2>
                 <div class="table-wrap">
                     <table>
                         <thead>
@@ -563,13 +619,13 @@
                             <tr>
                                 <td class="col-key">Android App</td>
                                 <td>
-                                    No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. Checks the GitHub Releases API (<code>api.github.com</code>) for updates as described in section 3.
+                                    No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. Checks the GitHub Releases API (<code>api.github.com</code>) for updates as described in section 3, and contacts Cloudflare only when Cloud Sync is on (section 5).
                                 </td>
                             </tr>
                             <tr>
                                 <td class="col-key">Web App</td>
                                 <td>
-                                    No ads. Uses Umami Cloud (<code>cloud.umami.is</code>) for cookieless aggregate page-view counts without personal data or cross-site tracking, and loads web fonts from Google Fonts (<code>fonts.googleapis.com</code>).
+                                    No ads. Uses Umami Cloud (<code>cloud.umami.is</code>) for cookieless aggregate page-view counts without personal data or cross-site tracking, and loads web fonts from Google Fonts (<code>fonts.googleapis.com</code>). Contacts Cloudflare only when you use Cloud Sync (section 5).
                                 </td>
                             </tr>
                         </tbody>
@@ -578,19 +634,19 @@
             </section>
 
             <section id="children">
-                <h2>6. Children's Privacy</h2>
+                <h2>7. Children's Privacy</h2>
                 <p>
-                    Persona Companion does not knowingly collect personal information from children under 13. Because the app does not collect personal data, it complies with COPPA and Google Play Families Policy requirements.
+                    Persona Companion does not knowingly collect personal information from children under 13. The optional Cloud Sync stores only game progress, never personal information. Because the app does not collect personal data, it complies with COPPA and Google Play Families Policy requirements.
                 </p>
             </section>
 
             <section id="contact">
-                <h2>7. Disclaimer, Changes &amp; Contact</h2>
+                <h2>8. Disclaimer, Changes &amp; Contact</h2>
                 <p>
                     Persona Companion is a fan-made reference tool and is not affiliated with, endorsed by, or sponsored by ATLUS or SEGA. Persona, Persona 3, Persona 4, and Persona 5 are trademarks of ATLUS Co., Ltd. and SEGA Corporation.
                 </p>
                 <p>
-                    If this policy changes in a future release, the updated version will be published here with a new effective date. For questions or privacy requests, open an issue on GitHub at <a href="https://github.com/Sentovibes/persona-companion-app" target="_blank" rel="noopener">github.com/Sentovibes/persona-companion-app</a>.
+                    If this policy changes in a future release, the updated version will be published here with a new effective date. For questions or privacy requests (never post your Sync Key; use Delete cloud data to erase a vault yourself), open an issue on GitHub at <a href="https://github.com/Sentovibes/persona-companion-app" target="_blank" rel="noopener">github.com/Sentovibes/persona-companion-app</a>.
                 </p>
             </section>
         </article>
