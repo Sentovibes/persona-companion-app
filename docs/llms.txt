@@ -19,9 +19,10 @@ npx -y persona-companion-mcp
 Source: `platform/mcp/`
 
 ## Public Edge API & Stateless Remote MCP (Cloudflare Workers + D1)
-- Stateless Streamable HTTP MCP: `POST /mcp` (optional `x-vault-key: pc_...` header)
-- OpenAPI 3.1 Spec (Gemini / ChatGPT Actions): `GET /openapi.json`
-- Cloud Progress Vault: `POST /api/v1/vault`, `GET/PATCH /api/v1/vault/progress`, `GET/POST /api/v1/vault/backup`
+- Base URL: `https://persona-companion-api.sentovibes.workers.dev`
+- Stateless Streamable HTTP MCP: `POST https://persona-companion-api.sentovibes.workers.dev/mcp` (optional `x-vault-key: pc_...` header)
+- OpenAPI 3.1 Spec (Gemini / ChatGPT Actions): `GET https://persona-companion-api.sentovibes.workers.dev/openapi.json`
+- Cloud Progress Vault: `POST /api/v1/vault`, `GET/PATCH /api/v1/vault/progress`, `POST /api/v1/vault/rotate-key`, `GET/POST /api/v1/vault/backup`
 - Discord & Telegram Serverless Webhooks: `POST /webhooks/discord`, `POST /webhooks/telegram`
 Source: `platform/worker/`
 

@@ -1,6 +1,6 @@
 import { VALID_GAMES } from '../../core/src/constants.js';
 
-export function buildOpenApiSpec(origin = 'https://persona-companion-api.workers.dev') {
+export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovibes.workers.dev') {
   const gameParam = {
     name: 'game',
     in: 'path',

@@ -2872,14 +2872,14 @@ function openCloudSyncDialog() {
         dialog.addEventListener('close', () => { if (typeof A11y !== 'undefined') A11y.closeDialog(dialog); });
         document.body.appendChild(dialog);
     }
-    const savedUrl = localStorage.getItem('cloud_sync_url') || 'https://persona-companion-api.workers.dev';
+    const savedUrl = localStorage.getItem('cloud_sync_url') || 'https://persona-companion-api.sentovibes.workers.dev';
     const savedKey = localStorage.getItem('cloud_sync_key') || '';
     dialog.innerHTML = `<div class="pt-body">
         <h2 id="cloudSyncTitle" tabindex="-1">Cloud Sync Code</h2>
         <div class="hint" style="margin-bottom:10px">Sync your day-by-day playthrough progress with Gemini, ChatGPT, Claude, Discord (<code>/sync</code>), and Telegram (<code>/sync</code>) using the same backup format as Android.</div>
         <div style="margin-bottom:10px">
             <label for="cloudSyncUrl" style="display:block;font-size:0.78rem;color:var(--text3);margin-bottom:4px">API Endpoint URL</label>
-            <input id="cloudSyncUrl" type="url" value="${escHtml(savedUrl)}" placeholder="https://persona-companion-api.workers.dev" style="width:100%;padding:8px 10px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.84rem">
+            <input id="cloudSyncUrl" type="url" value="${escHtml(savedUrl)}" placeholder="https://persona-companion-api.sentovibes.workers.dev" style="width:100%;padding:8px 10px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.84rem">
         </div>
         <div style="margin-bottom:10px">
             <label for="cloudSyncKey" style="display:block;font-size:0.78rem;color:var(--text3);margin-bottom:4px">Private Sync Key (pc_...)</label>
