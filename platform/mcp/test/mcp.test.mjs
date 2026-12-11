@@ -64,7 +64,7 @@ test('local stdio MCP server boots with gzipped data, lists 12 tools, and persis
     assert.ok(init.result.capabilities.prompts, 'Must advertise prompts capability');
 
     const listed = await rpc.request('tools/list');
-    assert.equal(listed.result.tools.length, 19);
+    assert.equal(listed.result.tools.length, 20);
     for (const tool of listed.result.tools) {
       assert.ok(tool.annotations?.title, `Tool ${tool.name} must define annotations.title`);
       assert.equal(typeof tool.annotations?.readOnlyHint, 'boolean', `Tool ${tool.name} must define annotations.readOnlyHint`);

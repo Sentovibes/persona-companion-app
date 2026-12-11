@@ -13,6 +13,7 @@ export const MCP_INSTRUCTIONS = [
   'Every tool takes a `game` ID: p3fes, p3p, p3r, p4, p4g, p5, p5r. Ask which game if the user did not say.',
   'Read persona://vault/active first when the answer depends on the player (date, owned Personas, link ranks).',
   'Respect No Spoilers Mode: do not reveal concealed boss or link names unless the user asks.',
+  'For "how do I beat this boss" questions, call prepare_for_boss once instead of several lookups.',
   'Save everything the user reports doing in one update_progress call, using `batch` for several changes.'
 ].join(' ');
 
@@ -86,7 +87,7 @@ export const MCP_PROMPTS = [
   },
   {
     name: 'boss-prep',
-    description: 'Build a spoiler-safe boss counter loadout using get_enemy_or_boss + recommend_personas for your current level and owned Personas.',
+    description: 'Get ready for a boss: weaknesses, suggested party, strategy, your best counter Personas and what to fuse next (prepare_for_boss).',
     arguments: [
       { name: 'game', description: 'Game ID (e.g. p5r, p3r, p4g)', required: true },
       { name: 'boss', description: 'Enemy or boss name (e.g. Shadow Okumura, Matador)', required: true },
@@ -142,15 +143,15 @@ function buildPromptMessages(name, args = {}) {
     };
   }
   if (name === 'boss-prep') {
-    const boss = args.boss || 'Shadow Okumura';
-    const lvlText = args.playerLevel ? ` under level ${args.playerLevel}` : '';
+    const boss = args.boss || 'Shadow Kamoshida';
+    const lvlText = args.playerLevel ? ` at level ${args.playerLevel}` : '';
     return {
-      description: `Spoiler-safe boss counter planner for ${boss} in ${game}`,
+      description: `Spoiler-safe boss helper for ${boss} in ${game}`,
       messages: [{
         role: 'user',
         content: {
           type: 'text',
-          text: `Prepare me for ${boss} in ${game}${lvlText}. Call get_enemy_or_boss and recommend_personas (with counterEnemy: "${boss}"${args.playerLevel ? `, maxLevel: ${args.playerLevel}` : ''}) respecting No Spoilers Mode. Give me the boss's weaknesses, resistances, strategy, and top recommended counter Personas (plus fusion recipes for any I don't own yet).`
+          text: `Help me get ready for ${boss} in ${game}${lvlText}. Call prepare_for_boss (game: "${game}", boss: "${boss}"${args.playerLevel ? `, playerLevel: ${args.playerLevel}` : ''}). Then give me, briefly: the party to bring, how to fight it, which of my Personas to use, and the one or two Personas worth fusing first with their recipes. Keep it spoiler-safe.`
         }
       }]
     };

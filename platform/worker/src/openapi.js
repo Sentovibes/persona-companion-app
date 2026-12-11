@@ -260,6 +260,20 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
           responses: { '200': { description: 'Ranked Persona recommendations' } }
         }
       },
+      '/api/v1/{game}/boss-prep/{name}': {
+        get: {
+          operationId: 'prepareForBoss',
+          summary: 'Boss helper: weaknesses, suggested party, strategy, your counter Personas, what to fuse next and a checklist',
+          parameters: [
+            gameParam,
+            { name: 'name', in: 'path', required: true, schema: { type: 'string' }, description: 'Boss name' },
+            { name: 'playerLevel', in: 'query', schema: { type: 'integer' } },
+            { name: 'includeDlc', in: 'query', schema: { type: 'boolean' } },
+            { name: 'revealSpoilers', in: 'query', schema: { type: 'boolean' } }
+          ],
+          responses: { '200': { description: 'Boss preparation plan' } }
+        }
+      },
       '/api/v1/p3r/weapon-fusion': {
         get: {
           operationId: 'getWeaponFusion',

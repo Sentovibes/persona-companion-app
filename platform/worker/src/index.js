@@ -323,6 +323,13 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
             revealSpoilers: bool('revealSpoilers'),
             limit: searchParams.get('limit')
           }, { syncKey });
+        } else if (resource === 'boss-prep' && param) {
+          data = await toolkit.callTool('prepare_for_boss', {
+            game, boss: param,
+            playerLevel: searchParams.get('playerLevel') ? Number(searchParams.get('playerLevel')) : undefined,
+            includeDlc: optBool('includeDlc'), aigis: bool('aigis'), revealSpoilers: bool('revealSpoilers'),
+            limit: searchParams.get('limit')
+          }, { syncKey });
         } else if (resource === 'weapon-fusion') {
           data = await toolkit.callTool('get_weapon_fusion', {
             query: searchParams.get('q') || undefined, aigis: bool('aigis'), limit: searchParams.get('limit')

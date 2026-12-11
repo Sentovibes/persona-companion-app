@@ -37,6 +37,7 @@ The Persona Companion App is a high-performance, native Android application buil
 - **Cloud Sync on Android**: Turn it on in Settings to keep your progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Syncing merges both ways without losing progress, runs quietly when the app opens, and can be turned off. You can copy the key, issue a new one, disconnect, or delete your cloud data at any time. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
 - **Persona 5 TV Quiz**: Answers for all 11 Leblanc TV quiz shows (Knowledge +1) in Persona 5 and Persona 5 Royal, next to the classroom answers and crosswords, on Android and the web.
 - **Five Buttons Instead of Ten**: Each game's menu groups screens about the same thing under one button (Today & Links, Personas & Fusion, Requests & Quests, Battle, Items), with a bar to switch between them. The web app uses the same groups.
+- **Boss Helper for AI Assistants**: Ask your assistant how to beat a boss and it gets everything in one go: weaknesses, the party to bring, strategy, your best counter Personas, what to fuse next with the cheapest recipe, and a level check. Spoiler-safe. Also available at `GET /api/v1/{game}/boss-prep/{name}`.
 - **Smarter AI Assistant Support**: The MCP server follows the latest protocol, tells assistants how to use it, suggests game names, opens Personas and daily briefings directly, and reports errors so assistants can recover. Local servers now accept only local connections.
 - **Smaller Test Builds**: A `preview` build type makes shrunk, installable test APKs (about 20 MB) that sit alongside the Play Store app.
 
@@ -195,6 +196,7 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 - [ ] **Cloud Sync on Android**, with delete-anytime cloud data.
 - [ ] **Persona 5 TV Quiz** answers on Android and the web.
 - [ ] **Five-button game menu** on Android and the web.
+- [ ] **Boss Helper** for AI assistants (`prepare_for_boss`).
 
 **Next**
 - [ ] **Mayoido Antiques for Episode Aigis**: Nihil weapon and heart item trades for the Episode Aigis item list.

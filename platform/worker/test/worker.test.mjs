@@ -100,7 +100,7 @@ test('POST /mcp runs completely stateless across separate Worker isolates and ex
     body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/list', params: {} })
   }), { ASSETS: assets });
   const listBody = await listRes.json();
-  assert.equal(listBody.result.tools.length, 19);
+  assert.equal(listBody.result.tools.length, 20);
   const pathTool = listBody.result.tools.find(t => t.name === 'find_fusion_path');
   assert.equal(pathTool.annotations.title, 'Find Multi-Step Fusion Path');
   assert.equal(pathTool.annotations.readOnlyHint, true);
@@ -256,4 +256,12 @@ test('DELETE /api/v1/vault erases the vault and its key stops working', async ()
   const after = await handler(new Request('https://example.workers.dev/api/v1/vault/backup', { headers }), env);
   assert.equal(after.ok, false);
   assert.match((await after.json()).error, /sync key/i);
+});
+
+test('GET /api/v1/:game/boss-prep/:name returns a boss plan', async () => {
+  const handler = createWorkerHandler({ storeOverride: createMemoryVaultStore() });
+  const res = await handler(new Request("https://example.workers.dev/api/v1/p4g/boss-prep/Yosuke's%20Shadow?playerLevel=5&revealSpoilers=true"), { ASSETS: createMockAssetsBinding() });
+  assert.equal(res.status, 200);
+  const plan = await res.json();
+  assert.deepEqual(plan.boss.weaknesses, ['Elec']);
 });

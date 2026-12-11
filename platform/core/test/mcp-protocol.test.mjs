@@ -81,3 +81,13 @@ test('JSON file vault store deletes a vault and its platform links', async () =>
   assert.equal(await store.getPlatformVaultId('discord', '42'), null);
   await assert.rejects(svc.deleteVault(syncKey), /Invalid vault sync key/);
 });
+
+test('prepare_for_boss reads guide weaknesses, suggests a party and fusions, and stays spoiler-safe', async () => {
+  const plan = await toolkit.callTool('prepare_for_boss', { game: 'p4g', boss: "Yosuke's Shadow", playerLevel: 5, revealSpoilers: true });
+  assert.deepEqual(plan.boss.weaknesses, ['Elec']);
+  assert.ok(plan.team.suggestedParty);
+  assert.ok(plan.fuseNext.length > 0 && plan.fuseNext.every(p => p.level <= 5));
+  assert.ok(plan.fuseNext.some(p => p.exploitsWeakness));
+  assert.ok(plan.checklist.some(c => c.includes('Elec')));
+  assert.match((await toolkit.callTool('prepare_for_boss', { game: 'p5r', boss: 'Nobody Real' })).error, /not found/);
+});

@@ -1,4 +1,4 @@
-import { GAME_LABELS, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
+import { ELEMENTS, GAME_LABELS, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
 import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
 import {
   buildFusionTree,
@@ -94,6 +94,25 @@ function findByName(mapOrList, query, nameOf = x => x.name, aliasKind = 'persona
   return mapOrList.find(x => normText(nameOf(x)) === q || looseNorm(nameOf(x)) === lq)
     || mapOrList.find(x => normText(nameOf(x)).includes(q) || looseNorm(nameOf(x)).includes(lq))
     || null;
+}
+
+// Boss guides name elements in prose ("Elec (Weak)", "Slash/Strike/Pierce"); P5 guides say Light/Dark for Bless/Curse.
+const ELEMENT_ALIASES = {
+  p3: { physical: ['Slash', 'Strike', 'Pierce'], phys: ['Slash', 'Strike', 'Pierce'], electric: ['Elec'], bless: ['Light'], curse: ['Dark'] },
+  p4: { physical: ['Phys'], slash: ['Phys'], strike: ['Phys'], pierce: ['Phys'], electric: ['Elec'], bless: ['Light'], curse: ['Dark'] },
+  p5: { physical: ['Phys'], slash: ['Phys'], strike: ['Phys'], electric: ['Elec'], light: ['Bless'], dark: ['Curse'] }
+};
+
+export function elementsInText(gameId, text) {
+  const series = seriesOf(gameId);
+  const found = new Set();
+  const words = String(text || '').toLowerCase().match(/[a-z]+/g) || [];
+  for (const w of words) {
+    const direct = (ELEMENTS[series] || []).find(e => e.toLowerCase() === w);
+    if (direct) found.add(direct);
+    for (const e of ELEMENT_ALIASES[series]?.[w] || []) found.add(e);
+  }
+  return [...found];
 }
 
 export const TOOL_DEFINITIONS = [
@@ -391,6 +410,24 @@ export const TOOL_DEFINITIONS = [
     }
   },
   {
+    name: 'prepare_for_boss',
+    description: 'Boss helper: one call that prepares the player for a boss. Returns the boss weaknesses, resistances and attack elements, the suggested party and strategy, a level check, the best counter Personas the player already owns, the best ones to fuse next with their cheapest recipe, and a short checklist. Spoiler-safe.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        boss: { type: 'string', description: 'Boss or enemy name (e.g. "Shadow Kamoshida", "Yosuke\'s Shadow", "Priestess")' },
+        playerLevel: { type: 'integer', description: 'Protagonist level. Caps Persona suggestions; defaults to the boss level when omitted' },
+        includeDlc: { type: 'boolean', description: 'Include DLC Personas (falls back to Vault preference, default true)' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis compendium' },
+        revealSpoilers: { type: 'boolean', description: 'Show a boss that No Spoilers Mode would conceal' },
+        limit: { type: 'integer', description: 'Personas per list (default 3, max 6)' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key for owned Personas and spoiler date' }
+      },
+      required: ['game', 'boss']
+    }
+  },
+  {
     name: 'sync_backup',
     description: 'Export or merge-import a full Persona Companion App JSON backup (100% compatible with Android app & Web PWA).',
     inputSchema: {
@@ -424,6 +461,7 @@ const TOOL_ANNOTATIONS = {
   get_requests: { title: 'Get Velvet Room Requests & Quests', readOnlyHint: true, idempotentHint: true },
   get_negotiation: { title: 'Get Shadow Negotiation Guide', readOnlyHint: true, idempotentHint: true },
   recommend_personas: { title: 'Recommend Counter Personas', readOnlyHint: true, idempotentHint: true },
+  prepare_for_boss: { title: 'Boss Helper: Prepare Team & Personas', readOnlyHint: true, idempotentHint: true },
   sync_backup: { title: 'Export or Merge-Import Backup JSON', readOnlyHint: false, idempotentHint: false }
 };
 
@@ -792,7 +830,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           location: guide.location,
           weaknesses: guide.weaknesses,
           resistances: guide.resistances,
-          strategy: guide.strategy
+          party: guide.party || null,
+          strategy: guide.strategy,
+          buildPrep: guide.buildPrep || null
         } : null
       };
     },
@@ -1236,6 +1276,86 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return { game, series, query: args.query, data };
     },
 
+    async prepare_for_boss(args, ctx) {
+      const game = requireGame(args.game);
+      if (!args.boss) return { error: 'Name the boss to prepare for.' };
+      const limit = clampLimit(args.limit, 3, 6);
+      const shared = { game, aigis: args.aigis, includeDlc: args.includeDlc, revealSpoilers: args.revealSpoilers, syncKey: args.syncKey };
+
+      const info = await handlers.get_enemy_or_boss({ ...shared, name: args.boss }, ctx);
+      if (info.error || info.spoilerHidden) return info;
+      const guide = info.bossGuide;
+      const enemy = info.enemy;
+      const bossLevel = Number(guide?.level ?? enemy?.level) || null;
+      const playerLevel = Number(args.playerLevel) || null;
+      const levelCap = playerLevel || bossLevel || 99;
+
+      const rec = await handlers.recommend_personas({ ...shared, counterEnemy: args.boss, maxLevel: levelCap, limit: 20 }, ctx);
+      if (rec.error || rec.spoilerHidden) return rec;
+      const all = rec.recommendations || [];
+      const brief = p => ({
+        name: p.name, arcana: p.arcana, level: p.level, affinities: p.affinities,
+        ...(p.exploitsWeakness ? { exploitsWeakness: p.exploitsWeakness } : {}),
+        keySkills: p.keySkills
+      });
+      const yourPersonas = all.filter(p => p.owned).slice(0, limit).map(brief);
+      const fuseNext = [];
+      for (const p of all.filter(c => !c.owned).slice(0, limit)) {
+        const fusion = await handlers.fuse_personas({ ...shared, target: p.name, limit: 1 }, ctx);
+        const recipe = fusion?.recipes?.[0];
+        fuseNext.push({
+          ...brief(p),
+          recipe: recipe ? { ingredients: recipe.ingredients.map(i => i.name + (i.owned ? ' (owned)' : '')), costYen: recipe.costYen } : null,
+          ...(fusion?.isSpecial ? { specialFusion: true } : {})
+        });
+      }
+
+      const weaknesses = rec.counterTarget?.weaknesses || [];
+      const attacks = rec.counterTarget?.attackElements || [];
+      const checklist = [];
+      if (weaknesses.length) checklist.push(`Hit its weakness: ${weaknesses.join(', ')}.`);
+      else checklist.push('No elemental weakness to exploit: use buffs, debuffs and your strongest attacks.');
+      if (attacks.length) checklist.push(`Guard against ${attacks.join(', ')}: switch to a Persona that resists or nulls them.`);
+      if (guide?.resistances && !/^\s*none\b/i.test(guide.resistances)) checklist.push(`Avoid attacks it resists: ${guide.resistances}.`);
+      if (playerLevel && bossLevel) {
+        const gap = bossLevel - playerLevel;
+        if (gap >= 3) checklist.push(`You are ${gap} levels below the boss (Lv ${bossLevel}). Grind a few levels or bring more healing.`);
+        else if (gap <= -5) checklist.push(`You are ${-gap} levels above the boss (Lv ${bossLevel}); this should be comfortable.`);
+        else checklist.push(`Your level is about right for this boss (Lv ${bossLevel}).`);
+      }
+      if (guide?.buildPrep) checklist.push(guide.buildPrep);
+      if (!yourPersonas.length) {
+        const vault = await loadVaultContext(args, ctx);
+        checklist.push(ownedSetFor(vault?.payload, game).size
+          ? 'None of your registered Personas counter this boss yet; fuse one from the list below.'
+          : 'Register the Personas you own (update_progress addOwnedPersonas) to see which of yours fit.');
+      }
+
+      return {
+        game,
+        boss: {
+          name: guide?.name || enemy?.name,
+          level: bossLevel,
+          location: guide?.location || enemy?.area || null,
+          weaknesses,
+          weaknessNotes: guide?.weaknesses || null,
+          resistances: guide?.resistances || null,
+          attackElements: attacks,
+          ...(enemy?.affinities && Object.keys(enemy.affinities).length ? { affinities: enemy.affinities } : {}),
+          ...(enemy?.hp ? { hp: enemy.hp } : {})
+        },
+        team: {
+          suggestedParty: guide?.party || null,
+          strategy: guide?.strategy || null,
+          prep: guide?.buildPrep || null
+        },
+        levelCap: { value: levelCap, basis: playerLevel ? 'your level' : (bossLevel ? 'boss level (pass playerLevel for your own)' : 'none') },
+        yourPersonas,
+        fuseNext,
+        checklist
+      };
+    },
+
     async recommend_personas(args, ctx) {
       const game = requireGame(args.game);
       const limit = clampLimit(args.limit, 8, 20);
@@ -1275,6 +1395,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
         const enemyAff = enemy ? decodeResists(game, enemy.resists) : {};
         targetWeaknesses = Object.entries(enemyAff).filter(([, v]) => v === 'Wk').map(([e]) => e);
+        // Many bosses have no affinity data; their guide names the weaknesses in text
+        if (!targetWeaknesses.length && guide?.weaknesses && !/^\s*none\b/i.test(guide.weaknesses)) {
+          targetWeaknesses = elementsInText(game, guide.weaknesses);
+        }
         for (const skName of enemy?.skills || []) {
           const el = skillElemMap.get(skName);
           if (el && !/support|recovery|healing|passive|almighty|ailment/i.test(el)) {
