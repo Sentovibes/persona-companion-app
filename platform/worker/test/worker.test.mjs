@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createMemoryVaultStore } from '../../core/src/index.js';
+import { createFetchDataLoader, createMemoryVaultStore, createPersonaToolkit, createVaultService } from '../../core/src/index.js';
 import { createWorkerHandler } from '../src/index.js';
 import { createD1VaultStore } from '../src/d1-store.js';
+import { handleDiscordWebhook } from '../src/bots/discord.js';
+import { handleTelegramWebhook } from '../src/bots/telegram.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const DATA_DIR = path.join(ROOT, 'docs/data');
@@ -114,46 +116,52 @@ test('D1VaultStore enforces optimistic version check in compareAndSwap', async (
   assert.equal(await store.compareAndSwap({ vaultId: 'v1', expectedVersion: 1, payload: { a: 3 }, updatedAt: 300 }), false, 'Stale version must fail CAS');
 });
 
-test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync Key', async () => {
+test('Public Worker does not host bot webhooks (404), while private Discord/Telegram handlers share a Vault', async () => {
   const sharedStore = createMemoryVaultStore();
   const assets = createMockAssetsBinding();
   const handler = createWorkerHandler({ storeOverride: sharedStore });
+  const dataLoader = createFetchDataLoader({ fetcher: req => assets.fetch(req), baseUrl: 'https://assets.local' });
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService: createVaultService(sharedStore) });
 
-  // 1. Mint key on Discord via /sync
-  const discordSync = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  // Public Worker must NOT expose bot webhooks
+  const publicBot = await handler(new Request('https://example.workers.dev/webhooks/discord', { method: 'POST', body: '{}' }), { ASSETS: assets });
+  assert.equal(publicBot.status, 404);
+
+  // 1. Mint key via private Discord handler /sync
+  const discordSync = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'disc_1' }, data: { name: 'sync', options: [] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   const syncBody = await discordSync.json();
   assert.equal(syncBody.data.flags, 64, 'Sync key response must be ephemeral');
   const keyMatch = /`(pc_[a-f0-9]+)`/.exec(syncBody.data.embeds[0].description);
   assert.ok(keyMatch, 'Should return pc_... sync key in embed card');
   const syncKey = keyMatch[1];
 
-  // 2. Update Ryuji rank on Discord
-  await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  // 2. Update Ryuji rank
+  await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       type: 2, user: { id: 'disc_1' },
       data: { name: 'rank', options: [{ name: 'arcana', value: 'Chariot' }, { name: 'rank', value: 7 }] }
     })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
 
   // 3. Link Telegram user to the SAME syncKey and mark 4/12 done
-  const tgSync = await handler(new Request('https://example.workers.dev/webhooks/telegram', {
+  const tgSync = await handleTelegramWebhook(new Request('https://private.local/telegram', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ message: { chat: { id: 99 }, from: { id: 99 }, text: `/sync ${syncKey}` } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   assert.equal(tgSync.status, 200);
 
-  const tgDone = await handler(new Request('https://example.workers.dev/webhooks/telegram', {
+  const tgDone = await handleTelegramWebhook(new Request('https://private.local/telegram', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ message: { chat: { id: 99 }, from: { id: 99 }, text: '/done p5r 4/12' } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   const tgDoneBody = await tgDone.json();
   assert.match(tgDoneBody.replyText, /4\/13/);
 
@@ -166,11 +174,11 @@ test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync
   assert.equal(prog.socialLinkRanks.Chariot, 7);
 
   // 5. Discord /sync rotate revokes old key while keeping progress intact
-  const rotRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  const rotRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'disc_1' }, data: { name: 'sync', options: [{ name: 'rotate', value: true }] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   const rotBody = await rotRes.json();
   assert.equal(rotBody.data.flags, 64);
   const newKey = /`(pc_[a-f0-9]+)`/.exec(rotBody.data.embeds[0].description)?.[1];
@@ -187,9 +195,12 @@ test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync
   assert.equal((await newKeyRes.json()).currentDay, '4/13');
 });
 
-test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist, and Discord rich cards + autocomplete', async () => {
+test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist, and private Discord rich cards + autocomplete', async () => {
   const assets = createMockAssetsBinding();
-  const handler = createWorkerHandler({ storeOverride: createMemoryVaultStore(), mintLimitPerMinute: 2 });
+  const store = createMemoryVaultStore();
+  const handler = createWorkerHandler({ storeOverride: store, mintLimitPerMinute: 2 });
+  const dataLoader = createFetchDataLoader({ fetcher: req => assets.fetch(req), baseUrl: 'https://assets.local' });
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService: createVaultService(store) });
 
   // 1. Explicit CORS allowlist on /api/v1/vault/*
   const okCors = await handler(new Request('https://example.workers.dev/api/v1/vault', {
@@ -224,37 +235,37 @@ test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist
   }), { ASSETS: assets });
   assert.equal(tooBig.status, 413);
 
-  // 4. Discord autocomplete (type: 4) + /persona + /skill + /build rich cards
-  const autoRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  // 4. Private Discord handler autocomplete (type: 4) + /persona + /skill + /build rich cards
+  const autoRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 4, user: { id: 'u1' }, data: { name: 'fuse', options: [{ name: 'persona', value: 'Yoshi', focused: true }] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   const autoBody = await autoRes.json();
   assert.equal(autoBody.type, 8);
   assert.ok(autoBody.data.choices.some(c => c.value === 'Yoshitsune'));
 
-  const personaRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  const personaRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'persona', options: [{ name: 'persona', value: 'Yoshitsune' }] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   const personaBody = await personaRes.json();
   assert.equal(personaBody.data.embeds[0].color, 0xE53935);
   assert.match(personaBody.data.embeds[0].thumbnail.url, /yoshitsune\.webp$/);
   assert.ok(personaBody.data.components.length > 0);
 
-  const skillRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  const skillRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'skill', options: [{ name: 'skill', value: 'Arms Master' }] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   assert.match((await skillRes.json()).data.embeds[0].title, /Arms Master/);
 
-  const buildRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+  const buildRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'build', options: [{ name: 'target', value: 'Lilith' }, { name: 'skills', value: 'Agi' }] } })
-  }), { ASSETS: assets });
+  }), {}, toolkit);
   assert.match((await buildRes.json()).data.embeds[0].title, /Lilith Skill Build/);
 });

@@ -7,8 +7,6 @@ import {
 } from '../../core/src/index.js';
 import { createD1VaultStore } from './d1-store.js';
 import { buildOpenApiSpec } from './openapi.js';
-import { handleDiscordWebhook } from './bots/discord.js';
-import { handleTelegramWebhook } from './bots/telegram.js';
 
 const MAX_BODY_BYTES = 256 * 1024; // 256 KB cap on vault & MCP write payloads
 const DEFAULT_ALLOWED_ORIGINS = ['https://sentovibes.github.io'];
@@ -169,14 +167,6 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
       }
 
       const toolkit = getToolkit(env);
-
-      // Bot Webhooks (Discord & Telegram)
-      if (pathname === '/webhooks/discord' && request.method === 'POST') {
-        return handleDiscordWebhook(request, env, toolkit);
-      }
-      if (pathname === '/webhooks/telegram' && request.method === 'POST') {
-        return handleTelegramWebhook(request, env, toolkit);
-      }
 
       // Stateless Streamable HTTP MCP endpoint (Tools, Resources & Prompts; sessionIdGenerator: undefined semantics)
       if (pathname === '/mcp') {
