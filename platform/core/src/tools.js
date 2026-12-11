@@ -894,7 +894,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           bounds: {
             maxPlannedSkills: 4,
             fusionMaxDepth: 2,
-            intermediateCarrierBeam: 2,
+            intermediateCarrierBeam: 4,
             fusionCardSplitsEvaluated: 1 << plan.planned.length,
             allowAlarm,
             playerLevelCap: Number(args.playerLevel) || 99

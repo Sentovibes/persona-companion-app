@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -161,11 +162,20 @@ test('Audit 4: Cross-game separation across all 7 games + Episode Aigis', async 
     const persona = await toolkit.callTool('get_persona', { game, name: 'Jack Frost' });
     assert.equal(persona.meta.game, game);
     assert.equal(persona.verification.kind, 'database_fact');
+    assert.ok(persona.meta.sourceUrls?.length > 0, `${game} missing meta.sourceUrls`);
+    for (const url of persona.meta.sourceUrls) {
+      const rel = url.replace('https://sentovibes.github.io/persona-companion-app/data/', '');
+      assert.ok(fs.existsSync(path.join(DATA_DIR, rel)), `Broken sourceUrl in ${game}: ${url}`);
+    }
   }
 
-  // P3R Episode Aigis variant stays tagged p3r_aigis
+  // P3R Episode Aigis variant stays tagged p3r_aigis and points to real Aigis dataset
   const aigisJack = await toolkit.callTool('get_persona', { game: 'p3r', name: 'Jack Frost', aigis: true });
   assert.equal(aigisJack.meta.variant, 'p3r_aigis');
+  for (const url of aigisJack.meta.sourceUrls) {
+    const rel = url.replace('https://sentovibes.github.io/persona-companion-app/data/', '');
+    assert.ok(fs.existsSync(path.join(DATA_DIR, rel)), `Broken Aigis sourceUrl: ${url}`);
+  }
 
   // P3P FeMC route returns distinct FeMC social links (Shinjiro in Dorm Lounge vs Male MC Nozomi in Paulownia Mall)
   const femcMoon = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true });

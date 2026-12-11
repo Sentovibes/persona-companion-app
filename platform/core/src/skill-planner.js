@@ -154,12 +154,12 @@ export function buildSkillRoutes(game, target, skills, owned, level = 0) {
     if (!pass) list = [null];
     else if ((accepted(name) & pass) === pass) {
       list = recipes(name).filter(r => !r.includes(target) && (r.reduce((m, n) => m | learned(n), 0) & pass) === pass);
-      if (skills.length > 1 && list.length > 2) {
+      if (skills.length > 1 && list.length > 4) {
         list = rankSkillRoutes(list.map(r => ({
           key: r.join(' + '), recipe: r, ingredients: r, fusions: 1,
           cost: r.reduce((t, n) => t + game.cost(n), 0),
           level: Math.max(...r.map(game.level))
-        })), owned, level, game.cost).slice(0, 2).map(r => r.recipe);
+        })), owned, level, game.cost).slice(0, 4).map(r => r.recipe);
       }
     }
     ways.set(id, list);
