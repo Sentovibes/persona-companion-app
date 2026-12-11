@@ -127,8 +127,8 @@ test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync
   }), { ASSETS: assets });
   const syncBody = await discordSync.json();
   assert.equal(syncBody.data.flags, 64, 'Sync key response must be ephemeral');
-  const keyMatch = /`(pc_[a-f0-9]+)`/.exec(syncBody.data.content);
-  assert.ok(keyMatch, 'Should return pc_... sync key');
+  const keyMatch = /`(pc_[a-f0-9]+)`/.exec(syncBody.data.embeds[0].description);
+  assert.ok(keyMatch, 'Should return pc_... sync key in embed card');
   const syncKey = keyMatch[1];
 
   // 2. Update Ryuji rank on Discord
@@ -173,7 +173,7 @@ test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync
   }), { ASSETS: assets });
   const rotBody = await rotRes.json();
   assert.equal(rotBody.data.flags, 64);
-  const newKey = /`(pc_[a-f0-9]+)`/.exec(rotBody.data.content)?.[1];
+  const newKey = /`(pc_[a-f0-9]+)`/.exec(rotBody.data.embeds[0].description)?.[1];
   assert.ok(newKey && newKey !== syncKey);
 
   // Old key is revoked; new key still reads 4/13
@@ -187,7 +187,7 @@ test('Discord and Telegram webhooks share the same Cloud Progress Vault via Sync
   assert.equal((await newKeyRes.json()).currentDay, '4/13');
 });
 
-test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist, and Discord autocomplete /skill /build', async () => {
+test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist, and Discord rich cards + autocomplete', async () => {
   const assets = createMockAssetsBinding();
   const handler = createWorkerHandler({ storeOverride: createMemoryVaultStore(), mintLimitPerMinute: 2 });
 
@@ -224,7 +224,7 @@ test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist
   }), { ASSETS: assets });
   assert.equal(tooBig.status, 413);
 
-  // 4. Discord autocomplete (type: 4) + /skill + /build
+  // 4. Discord autocomplete (type: 4) + /persona + /skill + /build rich cards
   const autoRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -234,17 +234,27 @@ test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist
   assert.equal(autoBody.type, 8);
   assert.ok(autoBody.data.choices.some(c => c.value === 'Yoshitsune'));
 
+  const personaRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'persona', options: [{ name: 'persona', value: 'Yoshitsune' }] } })
+  }), { ASSETS: assets });
+  const personaBody = await personaRes.json();
+  assert.equal(personaBody.data.embeds[0].color, 0xE53935);
+  assert.match(personaBody.data.embeds[0].thumbnail.url, /yoshitsune\.webp$/);
+  assert.ok(personaBody.data.components.length > 0);
+
   const skillRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'skill', options: [{ name: 'skill', value: 'Arms Master' }] } })
   }), { ASSETS: assets });
-  assert.match((await skillRes.json()).data.content, /Arms Master/);
+  assert.match((await skillRes.json()).data.embeds[0].title, /Arms Master/);
 
   const buildRes = await handler(new Request('https://example.workers.dev/webhooks/discord', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'build', options: [{ name: 'target', value: 'Lilith' }, { name: 'skills', value: 'Agi' }] } })
   }), { ASSETS: assets });
-  assert.match((await buildRes.json()).data.content, /Lilith Skill Build/);
+  assert.match((await buildRes.json()).data.embeds[0].title, /Lilith Skill Build/);
 });

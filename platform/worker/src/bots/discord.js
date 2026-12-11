@@ -1,6 +1,94 @@
 import { GAME_LABELS, VALID_GAMES } from '../../../core/src/constants.js';
 import { resolveQueryAlias } from '../../../core/src/tools.js';
 
+const SITE_BASE = 'https://sentovibes.github.io/persona-companion-app';
+const APP_ICON = `${SITE_BASE}/icon.webp`;
+
+const GAME_THEME = {
+  p3fes: { color: 0x0288D1, logo: `${SITE_BASE}/assets/p3r_logo.png` },
+  p3p: { color: 0x0288D1, logo: `${SITE_BASE}/assets/p3r_logo.png` },
+  p3r: { color: 0x2979FF, logo: `${SITE_BASE}/assets/p3r_logo.png` },
+  p4: { color: 0xFBC02D, logo: `${SITE_BASE}/assets/p4g_logo.png` },
+  p4g: { color: 0xFBC02D, logo: `${SITE_BASE}/assets/p4g_logo.png` },
+  p5: { color: 0xE53935, logo: `${SITE_BASE}/assets/p5r_logo.png` },
+  p5r: { color: 0xE53935, logo: `${SITE_BASE}/assets/p5r_logo.png` }
+};
+
+const ELEM_EMOJI = {
+  Fire: '🔥', Ice: '❄️', Elec: '⚡', Wind: '🌪️', Psy: '🧠', Nuke: '☢️', Nuclear: '☢️',
+  Bless: '✨', Light: '✨', Curse: '💀', Dark: '💀', Phys: '⚔️', Slash: '⚔️',
+  Strike: '👊', Gun: '🔫', Pierce: '🏹', Almighty: '🌌', Healing: '💚', Recovery: '💚',
+  Support: '🔷', Ailment: '🌀', Passive: '⭐'
+};
+
+const AFFINITY_BADGE = {
+  Wk: '💥 **Wk**',
+  Rs: '🛡️ Rs',
+  Nu: '⛔ Nu',
+  Rp: '🪞 Rp',
+  Dr: '💚 Dr'
+};
+
+function slugifyArtwork(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/[èé]/g, 'e')
+    .replace(/[ā]/g, 'a')
+    .replace(/[ō]/g, 'o')
+    .replace(/[ū]/g, 'u')
+    .replace(/[î]/g, 'i')
+    .replace(/\s+/g, '_')
+    .replace(/\//g, '_')
+    .replace(/[:?'’&]/g, '');
+}
+
+export function personaImageUrl(name) {
+  return name ? `${SITE_BASE}/assets/images/personas/${encodeURIComponent(slugifyArtwork(name))}.webp` : APP_ICON;
+}
+
+export function enemyImageUrl(name, gameId) {
+  if (!name) return APP_ICON;
+  let clean = String(name);
+  if (/\s[A-Z]$/.test(clean)) clean = clean.slice(0, -2).trim();
+  if (clean.includes(' & ')) clean = clean.split(' & ')[0];
+  if (gameId === 'p3r') {
+    const bossMap = { 'chidori yoshino': 'chidori', 'jin shirato': 'jin', 'takaya sakaki': 'takaya' };
+    if (bossMap[clean.toLowerCase()]) clean = bossMap[clean.toLowerCase()];
+  }
+  return `${SITE_BASE}/assets/images/enemies/${encodeURIComponent(slugifyArtwork(clean))}.webp`;
+}
+
+function themeOf(gameId) {
+  return GAME_THEME[gameId] || { color: 0xC9A45C, logo: APP_ICON };
+}
+
+function formatAffinities(affinities) {
+  const entries = Object.entries(affinities || {});
+  if (!entries.length) return 'All Neutral';
+  return entries.map(([elem, code]) => `${ELEM_EMOJI[elem] || '•'} ${elem}: ${AFFINITY_BADGE[code] || code}`).join('  ·  ');
+}
+
+function statBar(val) {
+  const n = Math.max(0, Math.min(99, Number(val) || 0));
+  const filled = Math.round((n / 99) * 10);
+  return `${String(n).padStart(2, ' ')} ${'█'.repeat(filled)}${'░'.repeat(10 - filled)}`;
+}
+
+function formatStatsBlock(stats) {
+  if (!stats) return null;
+  const arr = Array.isArray(stats)
+    ? stats
+    : [stats.strength ?? stats.st, stats.magic ?? stats.ma, stats.endurance ?? stats.en, stats.agility ?? stats.ag, stats.luck ?? stats.lu];
+  if (arr.every(v => v === undefined || v === null)) return null;
+  const labels = ['ST', 'MA', 'EN', 'AG', 'LU'];
+  return '```\n' + labels.map((l, i) => `${l} ${statBar(arr[i])}`).join('\n') + '\n```';
+}
+
+function rankStars(rank) {
+  const r = Math.max(0, Math.min(10, Number(rank) || 0));
+  return `${'★'.repeat(r)}${'☆'.repeat(10 - r)} (${r === 10 ? 'MAX!' : `Rank ${r}/10`})`;
+}
+
 function hexToBytes(hex) {
   const clean = String(hex || '').trim();
   const out = new Uint8Array(clean.length / 2);
@@ -27,15 +115,28 @@ function focusedOption(interaction) {
   return interaction?.data?.options?.find(o => o.focused);
 }
 
-function reply(content, { ephemeral = false, components = undefined } = {}) {
+function cardReply({ embeds, content = undefined, ephemeral = false, components = undefined }) {
   return new Response(JSON.stringify({
     type: 4,
     data: {
-      content: String(content).slice(0, 1950),
+      ...(content ? { content: String(content).slice(0, 1950) } : {}),
+      ...(embeds ? { embeds } : {}),
       ...(ephemeral ? { flags: 64 } : {}),
       ...(components ? { components } : {})
     }
   }), { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' } });
+}
+
+function errorCard(title, description, ephemeral = true) {
+  return cardReply({
+    ephemeral,
+    embeds: [{
+      color: 0xEF5350,
+      title: `⚠️ ${title}`,
+      description: String(description).slice(0, 1900),
+      footer: { text: 'Persona Companion', icon_url: APP_ICON }
+    }]
+  });
 }
 
 function autocompleteReply(choices) {
@@ -45,23 +146,157 @@ function autocompleteReply(choices) {
   }), { status: 200, headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
 
-function formatToday(res) {
-  if (res.error) return res.error;
-  const lines = [`**${GAME_LABELS[res.game] || res.game} — ${res.date}${res.weekday ? ` (${res.weekday})` : ''}** ${res.completed ? '✅' : ''}`];
-  if (res.guide?.title) lines.push(`• **Guide:** ${res.guide.title}${res.guide.summary ? ` — ${res.guide.summary}` : ''}`);
+function buildPersonaCard(res) {
+  const theme = themeOf(res.game);
+  const fields = [];
+  const statsBlock = formatStatsBlock(res.stats);
+  if (statsBlock) fields.push({ name: '📊 Base Stats', value: statsBlock, inline: false });
+  fields.push({ name: '⚡ Elemental Affinities', value: formatAffinities(res.affinities), inline: false });
+  if (res.inheritance?.label) {
+    fields.push({ name: '🧬 Inheritance', value: `**${res.inheritance.label}** — ${res.inheritance.rule || 'Standard'}`, inline: true });
+  }
+  fields.push({ name: '💴 Summon Cost', value: `¥${Number(res.summonCostYen || 0).toLocaleString()}`, inline: true });
+  if (res.heartItem) fields.push({ name: '💗 Heart Item', value: res.heartItem, inline: true });
+  if (res.itemization) {
+    const parts = [
+      res.itemization.normal ? `Normal: **${res.itemization.normal}**` : null,
+      res.itemization.alarm ? `Alarm: **${res.itemization.alarm}**` : null
+    ].filter(Boolean);
+    if (parts.length) fields.push({ name: '⚡ Electric Chair', value: parts.join('\n'), inline: true });
+  }
+  const skillEntries = Object.entries(res.skills || {});
+  if (skillEntries.length) {
+    const skillText = skillEntries
+      .slice(0, 10)
+      .map(([sk, lv]) => `• **${sk}** (${Number(lv) < 1 ? 'Innate' : `Lv.${Math.floor(lv)}`})`)
+      .join('\n');
+    fields.push({ name: '✨ Skills', value: skillText, inline: false });
+  }
+
+  return {
+    embeds: [{
+      color: theme.color,
+      author: { name: `${GAME_LABELS[res.game] || res.game} · Compendium`, icon_url: APP_ICON },
+      title: `${res.name} ${res.owned ? '✅' : ''}`,
+      description: `**${res.arcana}** Arcana · **Lv. ${res.level}**${res.owned ? ' · Registered in Vault' : ''}`,
+      thumbnail: { url: personaImageUrl(res.name) },
+      fields,
+      footer: { text: 'Persona Companion · Live Edge API', icon_url: APP_ICON }
+    }],
+    components: [{
+      type: 1,
+      components: [
+        { type: 2, style: 1, label: '🔀 Cheapest Recipes', custom_id: `recipes:${res.game}:${res.name.slice(0, 60)}` },
+        { type: 2, style: 3, label: res.owned ? '✅ Registered' : '➕ Mark Owned', custom_id: `own:${res.game}:${res.name.slice(0, 60)}`, disabled: Boolean(res.owned) }
+      ]
+    }]
+  };
+}
+
+function buildTodayCard(res) {
+  const theme = themeOf(res.game);
+  const fields = [];
+  if (res.guide?.title) {
+    fields.push({
+      name: `📖 ${res.guide.title}`,
+      value: (res.guide.summary || res.guide.details || 'Scheduled event day.').slice(0, 1000),
+      inline: false
+    });
+  }
   if (res.classroomAnswers?.length) {
-    lines.push('• **Class:** ' + res.classroomAnswers.map(q => `${q.Answer}`).join(' / '));
+    fields.push({
+      name: '🏫 Classroom Answers',
+      value: res.classroomAnswers.map(q => `• **${q.Answer}**${q.Question ? `\n  _${q.Question.slice(0, 110)}_` : ''}`).join('\n').slice(0, 1000),
+      inline: false
+    });
   }
   if (res.crosswords?.length) {
-    lines.push('• **Crossword:** ' + res.crosswords.map(c => `${c.clue} → **${c.answer}**`).join('; '));
+    fields.push({
+      name: '✏️ Crossword',
+      value: res.crosswords.map(c => `• ${c.clue} → **${c.answer}**`).join('\n').slice(0, 1000),
+      inline: false
+    });
   }
   if (res.upcoming?.length) {
-    lines.push('• **Upcoming:** ' + res.upcoming.map(u => `${u.title} (${u.date}, in ${u.daysAway}d)`).join(' | '));
+    fields.push({
+      name: '⏳ Upcoming Exams & Deadlines',
+      value: res.upcoming.map(u => `• **${u.title}** — ${u.date} _(in ${u.daysAway}d)_`).join('\n'),
+      inline: false
+    });
   }
   if (res.deadlineWarnings?.length) {
-    lines.push('• **⚠️ Link Warnings:** ' + res.deadlineWarnings.map(w => `${w.arcana} R${w.currentRank}/${w.targetRank} by ${w.deadline}`).join(', '));
+    fields.push({
+      name: '⚠️ Link Deadline Warnings',
+      value: res.deadlineWarnings.map(w => `• **${w.arcana}** R${w.currentRank}/${w.targetRank} by **${w.deadline}** (${w.daysLeft}d left)`).join('\n'),
+      inline: false
+    });
   }
-  return lines.join('\n');
+  if (!fields.length) {
+    fields.push({ name: '🗓️ Free Day', value: 'No fixed story event or classroom question today—great day for Social Links or dungeon prep!', inline: false });
+  }
+
+  return {
+    embeds: [{
+      color: theme.color,
+      author: { name: `${GAME_LABELS[res.game] || res.game} · Today Planner`, icon_url: APP_ICON },
+      title: `📅 ${res.date}${res.weekday ? ` (${res.weekday})` : ''} ${res.completed ? '✅' : ''}`,
+      thumbnail: { url: theme.logo },
+      fields,
+      footer: { text: 'Persona Companion · Date-Based Spoiler Guard Active', icon_url: APP_ICON }
+    }],
+    components: [{
+      type: 1,
+      components: [{ type: 2, style: 3, label: '✅ Mark Day Done & Next Day', custom_id: `advance_day:${res.game}` }]
+    }]
+  };
+}
+
+function buildEnemyCard(res, game, rawQuery) {
+  const theme = themeOf(game);
+  if (res.spoilerHidden) {
+    return {
+      embeds: [{
+        color: 0x7E57C2,
+        author: { name: `${GAME_LABELS[game] || game} · No Spoilers Mode`, icon_url: APP_ICON },
+        title: '🔒 Boss Concealed Until In-Game Date',
+        description: res.message,
+        footer: { text: 'Tap below to reveal anyway', icon_url: APP_ICON }
+      }],
+      components: [{
+        type: 1,
+        components: [{ type: 2, style: 4, label: '👁️ Reveal Spoiler', custom_id: `reveal_enemy:${game}:${String(rawQuery || '').slice(0, 60)}` }]
+      }]
+    };
+  }
+
+  const e = res.enemy;
+  const g = res.bossGuide;
+  const titleName = e?.name || g?.name || rawQuery;
+  const fields = [];
+  if (e) {
+    fields.push({ name: '❤️ HP / SP', value: `**${e.hp ?? '?'}** HP · **${e.sp ?? '?'}** SP`, inline: true });
+    fields.push({ name: '📍 Location', value: e.area || g?.location || 'Unknown', inline: true });
+    fields.push({ name: '⚡ Elemental Affinities', value: formatAffinities(e.affinities), inline: false });
+    if (e.skills?.length) fields.push({ name: '🗡️ Skills', value: e.skills.slice(0, 12).join(', '), inline: false });
+    if (e.drops) {
+      const dropsText = Array.isArray(e.drops) ? e.drops.join(', ') : typeof e.drops === 'object' ? Object.values(e.drops).filter(Boolean).join(', ') : String(e.drops);
+      if (dropsText) fields.push({ name: '🎁 Drops', value: dropsText.slice(0, 500), inline: false });
+    }
+  }
+  if (g?.strategy) {
+    fields.push({ name: '🧠 Boss Strategy', value: String(g.strategy).slice(0, 950), inline: false });
+  }
+
+  return {
+    embeds: [{
+      color: theme.color,
+      author: { name: `${GAME_LABELS[game] || game} · Bestiary`, icon_url: APP_ICON },
+      title: `👹 ${titleName} (Lv. ${e?.level ?? g?.level ?? '?'})`,
+      thumbnail: { url: enemyImageUrl(titleName, game) },
+      fields,
+      footer: { text: 'Persona Companion · Bestiary', icon_url: APP_ICON }
+    }]
+  };
 }
 
 async function handleAutocomplete(interaction, toolkit, ctx) {
@@ -69,7 +304,8 @@ async function handleAutocomplete(interaction, toolkit, ctx) {
   if (!focused) return autocompleteReply([]);
   const game = opt(interaction, 'game') || 'p5r';
   const rawVal = String(focused.value || '').trim();
-  const q = String(resolveQueryAlias(rawVal) || rawVal).toLowerCase();
+  const aliasKind = focused.name === 'arcana' ? 'link' : 'persona';
+  const q = String(resolveQueryAlias(rawVal, aliasKind) || rawVal).toLowerCase();
 
   if (focused.name === 'persona' || focused.name === 'second' || focused.name === 'target') {
     const personas = await toolkit.dataLoader.getPersonas(game);
@@ -116,37 +352,114 @@ export async function handleDiscordWebhook(request, env, toolkit) {
     return handleAutocomplete(interaction, toolkit, ctx);
   }
 
-  // Button click: advance day
-  if (interaction.type === 3 && String(interaction.data?.custom_id || '').startsWith('advance_day:')) {
-    const game = interaction.data.custom_id.split(':')[1];
-    const res = await toolkit.callTool('update_progress', { game, advanceDay: true }, ctx);
-    return reply(res.error || `Marked day done! Now on **${res.progress.currentDay}** in ${GAME_LABELS[game] || game}.`);
+  // Interactive Component Button Clicks (type: 3)
+  if (interaction.type === 3) {
+    const customId = String(interaction.data?.custom_id || '');
+    const [action, btnGame, ...rest] = customId.split(':');
+    const targetName = rest.join(':');
+
+    if (action === 'advance_day') {
+      const res = await toolkit.callTool('update_progress', { game: btnGame, advanceDay: true }, ctx);
+      if (res.error) return errorCard('Could Not Advance Day', res.error);
+      const nextPlan = await toolkit.callTool('get_today_plan', { game: btnGame }, ctx);
+      return cardReply(buildTodayCard(nextPlan));
+    }
+    if (action === 'persona') {
+      const res = await toolkit.callTool('get_persona', { game: btnGame, name: targetName }, ctx);
+      if (res.error) return errorCard('Persona Not Found', res.error);
+      return cardReply(buildPersonaCard(res));
+    }
+    if (action === 'own') {
+      const res = await toolkit.callTool('update_progress', { game: btnGame, addOwnedPersonas: [targetName] }, ctx);
+      if (res.error) return errorCard('Save Failed', res.error);
+      return cardReply({
+        ephemeral: true,
+        embeds: [{
+          color: 0x43A047,
+          title: `✅ Registered ${targetName}`,
+          description: `Saved to your **${GAME_LABELS[btnGame] || btnGame}** Compendium (${res.progress.counts.ownedPersonas} owned total).`,
+          thumbnail: { url: personaImageUrl(targetName) },
+          footer: { text: 'Persona Companion · Cloud Vault', icon_url: APP_ICON }
+        }]
+      });
+    }
+    if (action === 'recipes') {
+      const res = await toolkit.callTool('fuse_personas', { game: btnGame, target: targetName, limit: 6 }, ctx);
+      if (res.error) return errorCard('Fusion Lookup Failed', res.error);
+      const theme = themeOf(btnGame);
+      const lines = res.recipes.map((r, i) => `**${i + 1}.** ${r.ingredients.map(x => `**${x.name}**${x.owned ? ' ✅' : ''}`).join(' + ')} — \`¥${r.costYen.toLocaleString()}\``);
+      return cardReply({
+        embeds: [{
+          color: theme.color,
+          author: { name: `${GAME_LABELS[btnGame] || btnGame} · Fusion Calculator`, icon_url: APP_ICON },
+          title: `🔀 Cheapest ${res.target} Recipes (${res.totalRecipes} total)`,
+          thumbnail: { url: personaImageUrl(res.target) },
+          description: lines.join('\n') || 'No fusion recipes available.',
+          footer: { text: 'Sorted by cheapest Yen summoning cost', icon_url: APP_ICON }
+        }]
+      });
+    }
+    if (action === 'reveal_enemy') {
+      const res = await toolkit.callTool('get_enemy_or_boss', { game: btnGame, name: targetName, revealSpoilers: true }, ctx);
+      if (res.error) return errorCard('Not Found', res.error);
+      return cardReply({ ...buildEnemyCard(res, btnGame, targetName), ephemeral: true });
+    }
   }
 
   const cmd = interaction.data?.name;
   const game = opt(interaction, 'game') || 'p5r';
+  const theme = themeOf(game);
+
+  if (cmd === 'persona') {
+    const name = opt(interaction, 'persona');
+    const res = await toolkit.callTool('get_persona', { game, name }, ctx);
+    if (res.error) return errorCard('Persona Not Found', res.error);
+    return cardReply(buildPersonaCard(res));
+  }
 
   if (cmd === 'today') {
     const date = opt(interaction, 'date');
     const res = await toolkit.callTool('get_today_plan', { game, date }, ctx);
-    const components = res.error ? undefined : [{
-      type: 1,
-      components: [{ type: 2, style: 3, label: 'Mark Day Done & Next Day', custom_id: `advance_day:${game}` }]
-    }];
-    return reply(formatToday(res), { components });
+    if (res.error) return errorCard('Today Planner', res.error);
+    return cardReply(buildTodayCard(res));
   }
 
   if (cmd === 'done') {
     const date = opt(interaction, 'date');
     const res = await toolkit.callTool('update_progress', { game, ...(date ? { currentDay: date } : {}), advanceDay: true }, ctx);
-    return reply(res.error || `Saved! Advanced to **${res.progress.currentDay}** (${res.progress.counts.daysCompleted} days completed).`);
+    if (res.error) return errorCard('Update Failed', res.error);
+    return cardReply({
+      embeds: [{
+        color: 0x43A047,
+        author: { name: `${GAME_LABELS[game] || game} · Cloud Vault`, icon_url: APP_ICON },
+        title: `✅ Day Completed — Now on ${res.progress.currentDay}`,
+        thumbnail: { url: theme.logo },
+        fields: [
+          { name: '📅 Days Logged', value: String(res.progress.counts.daysCompleted), inline: true },
+          { name: '🃏 Personas Owned', value: String(res.progress.counts.ownedPersonas), inline: true },
+          { name: '🤝 Links Started', value: String(res.progress.counts.linksStarted), inline: true }
+        ],
+        footer: { text: 'Synced across Discord, Gemini, ChatGPT & Web PWA', icon_url: APP_ICON }
+      }]
+    });
   }
 
   if (cmd === 'rank') {
     const arcana = opt(interaction, 'arcana');
     const rank = Number(opt(interaction, 'rank'));
     const res = await toolkit.callTool('update_progress', { game, setLinkRanks: { [arcana]: rank } }, ctx);
-    return reply(res.error || `Updated **${arcana}** to **Rank ${res.progress.socialLinkRanks[arcana] || rank}** in ${GAME_LABELS[game] || game}.`);
+    if (res.error) return errorCard('Rank Update Failed', res.error);
+    const saved = res.progress.socialLinkRanks[arcana] || rank;
+    return cardReply({
+      embeds: [{
+        color: saved === 10 ? 0xFFD54F : theme.color,
+        author: { name: `${GAME_LABELS[game] || game} · Social Link / Confidant`, icon_url: APP_ICON },
+        title: `🤝 ${arcana} ${saved === 10 ? 'MAXED!' : 'Rank Up!'}`,
+        description: rankStars(saved),
+        thumbnail: { url: theme.logo },
+        footer: { text: 'Saved to your Persona Companion Cloud Vault', icon_url: APP_ICON }
+      }]
+    });
   }
 
   if (cmd === 'fuse') {
@@ -154,13 +467,41 @@ export async function handleDiscordWebhook(request, env, toolkit) {
     const second = opt(interaction, 'second');
     if (second) {
       const res = await toolkit.callTool('fuse_personas', { game, ingredients: [first, second] }, ctx);
-      if (res.error || !res.result) return reply(res.error || res.note || 'No fusion result.');
-      return reply(`**${first} + ${second} = ${res.result.name}** (${res.result.arcana} Lv.${res.result.level})`);
+      if (res.error || !res.result) return errorCard('No Fusion Result', res.error || res.note || 'These Personas cannot be fused.');
+      const r = res.result;
+      return cardReply({
+        embeds: [{
+          color: theme.color,
+          author: { name: `${GAME_LABELS[game] || game} · Forward Fusion`, icon_url: APP_ICON },
+          title: `🔀 ${first} + ${second} → ${r.name}`,
+          description: `**${r.arcana}** Arcana · **Lv. ${r.level}**${r.isSpecial ? ' · ⭐ Special Fusion' : ''}`,
+          thumbnail: { url: personaImageUrl(r.name) },
+          fields: [{ name: '⚡ Elemental Affinities', value: formatAffinities(r.affinities), inline: false }],
+          footer: { text: 'Persona Companion · Fusion Calculator', icon_url: APP_ICON }
+        }],
+        components: [{
+          type: 1,
+          components: [{ type: 2, style: 1, label: `🃏 View ${r.name} Card`, custom_id: `persona:${game}:${r.name.slice(0, 60)}` }]
+        }]
+      });
     }
-    const res = await toolkit.callTool('fuse_personas', { game, target: first, limit: 5 }, ctx);
-    if (res.error) return reply(res.error);
-    const list = res.recipes.map(r => `• ${r.ingredients.map(i => `${i.name}${i.owned ? ' ✓' : ''}`).join(' + ')} (¥${r.costYen.toLocaleString()})`);
-    return reply(`**Cheapest ${res.target} recipes (${res.totalRecipes} total):**\n${list.join('\n') || 'None'}`);
+    const res = await toolkit.callTool('fuse_personas', { game, target: first, limit: 6 }, ctx);
+    if (res.error) return errorCard('Fusion Lookup Failed', res.error);
+    const list = res.recipes.map((r, i) => `**${i + 1}.** ${r.ingredients.map(x => `**${x.name}**${x.owned ? ' ✅' : ''}`).join(' + ')} — \`¥${r.costYen.toLocaleString()}\``);
+    return cardReply({
+      embeds: [{
+        color: theme.color,
+        author: { name: `${GAME_LABELS[game] || game} · Cheapest Recipes`, icon_url: APP_ICON },
+        title: `🔀 ${res.target} (${res.totalRecipes} recipes)`,
+        thumbnail: { url: personaImageUrl(res.target) },
+        description: list.join('\n') || 'No fusion recipes found.',
+        footer: { text: 'Sorted by cheapest Yen summoning cost · ✅ = Owned in Vault', icon_url: APP_ICON }
+      }],
+      components: [{
+        type: 1,
+        components: [{ type: 2, style: 1, label: `🃏 View ${res.target} Card`, custom_id: `persona:${game}:${res.target.slice(0, 60)}` }]
+      }]
+    });
   }
 
   if (cmd === 'skill') {
@@ -171,24 +512,34 @@ export async function handleDiscordWebhook(request, env, toolkit) {
     ]);
     const q = String(skillName || '').trim().toLowerCase();
     const sk = skills.find(s => s.name.toLowerCase() === q) || skills.find(s => s.name.toLowerCase().includes(q));
-    if (!sk) return reply(`Skill "${skillName}" not found in ${GAME_LABELS[game] || game}.`);
+    if (!sk) return errorCard('Skill Not Found', `Skill "${skillName}" not found in ${GAME_LABELS[game] || game}.`);
     const learners = [];
     const cards = [];
     for (const [pName, p] of Object.entries(personas)) {
       if (p.skills && Object.hasOwn(p.skills, sk.name)) {
         const lv = p.skills[sk.name];
-        learners.push(`${pName} (${lv < 1 ? 'Innate' : `Lv.${Math.floor(lv)}`})`);
+        learners.push(`• **${pName}** (${lv < 1 ? 'Innate' : `Lv.${Math.floor(lv)}`})`);
       }
-      if (p.item === sk.name) cards.push(`${pName} (Electric Chair)`);
-      if (p.itemr === sk.name) cards.push(`${pName} (Fusion Alarm)`);
+      if (p.item === sk.name) cards.push(`• **${pName}** (Electric Chair)`);
+      if (p.itemr === sk.name) cards.push(`• **${pName}** (Fusion Alarm)`);
     }
-    const lines = [
-      `**${sk.name}** (${sk.element || sk.type || 'Skill'}${sk.cost ? ` · ${sk.cost}` : ''})`,
-      sk.effect || sk.description || '',
-      learners.length ? `• **Learned by:** ${learners.slice(0, 8).join(', ')}${learners.length > 8 ? ` (+${learners.length - 8} more)` : ''}` : '• **Learned by:** None natively',
-      cards.length ? `• **Skill Card:** ${cards.slice(0, 5).join(', ')}` : null
-    ].filter(Boolean);
-    return reply(lines.join('\n'));
+    const elem = sk.element || sk.type || 'Skill';
+    const fields = [
+      { name: '✨ Effect', value: sk.effect || sk.description || 'No description.', inline: false },
+      { name: '📚 Learned By', value: learners.length ? learners.slice(0, 8).join('\n') + (learners.length > 8 ? `\n_+${learners.length - 8} more_` : '') : 'None natively', inline: true }
+    ];
+    if (cards.length) fields.push({ name: '🃏 Skill Card', value: cards.slice(0, 6).join('\n'), inline: true });
+    return cardReply({
+      embeds: [{
+        color: theme.color,
+        author: { name: `${GAME_LABELS[game] || game} · Skill Reference`, icon_url: APP_ICON },
+        title: `${ELEM_EMOJI[elem] || '✨'} ${sk.name}`,
+        description: `**${elem}**${sk.cost ? ` · Cost: \`${sk.cost}\`` : ''}`,
+        thumbnail: { url: theme.logo },
+        fields,
+        footer: { text: 'Use /build to plan a fusion route for this skill', icon_url: APP_ICON }
+      }]
+    });
   }
 
   if (cmd === 'build') {
@@ -197,40 +548,62 @@ export async function handleDiscordWebhook(request, env, toolkit) {
     const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4);
     const playerLevel = opt(interaction, 'level') ? Number(opt(interaction, 'level')) : undefined;
     const res = await toolkit.callTool('plan_skill_route', { game, target, skills, playerLevel, limit: 3 }, ctx);
-    if (res.error) return reply(res.error);
-    const lines = [`**${res.target} Skill Build (${GAME_LABELS[game] || game})**`];
-    if (res.naturalSkills?.length) lines.push(`• **Innate/Natural:** ${res.naturalSkills.map(s => `${s.skill} (${s.atLevel})`).join(', ')}`);
-    if (res.blocked?.length) lines.push(`• **🚫 Blocked by inheritance:** ${res.blocked.join(', ')}`);
-    if (res.routes?.length) {
-      lines.push(`• **Top Routes (${res.totalRoutes} total):**`);
-      for (const r of res.routes) {
-        lines.push(`  • ${r.route} (¥${r.costYen.toLocaleString()}${r.missing.length ? `, missing: ${r.missing.join(', ')}` : ', ready ✓'})`);
-      }
-    } else if (res.planned?.length) {
-      lines.push('• No valid fusion route found for those skills.');
+    if (res.error) return errorCard('Build Plan Failed', res.error);
+    const fields = [];
+    if (res.naturalSkills?.length) {
+      fields.push({ name: '⭐ Learned Naturally', value: res.naturalSkills.map(s => `**${s.skill}** (${s.atLevel})`).join(', '), inline: false });
     }
-    return reply(lines.join('\n'));
+    if (res.blocked?.length) {
+      fields.push({ name: '🚫 Blocked by Inheritance', value: res.blocked.join(', '), inline: false });
+    }
+    if (res.routes?.length) {
+      fields.push({
+        name: `🔀 Top Fusion Routes (${res.totalRoutes} total)`,
+        value: res.routes.map((r, i) => `**${i + 1}.** ${r.route}\n└ \`¥${r.costYen.toLocaleString()}\` · ${r.missing.length ? `Missing: ${r.missing.join(', ')}` : '✅ Ready to fuse!'}`).join('\n\n').slice(0, 1020),
+        inline: false
+      });
+    } else if (res.planned?.length) {
+      fields.push({ name: '🔀 Routes', value: 'No valid fusion route found for those skills.', inline: false });
+    }
+    return cardReply({
+      embeds: [{
+        color: theme.color,
+        author: { name: `${GAME_LABELS[game] || game} · Skill Route Planner`, icon_url: APP_ICON },
+        title: `🧬 ${res.target} Skill Build`,
+        description: `Wanted: **${skills.join(', ')}**${playerLevel ? ` · Lv. Cap ${playerLevel}` : ''}`,
+        thumbnail: { url: personaImageUrl(res.target) },
+        fields,
+        footer: { text: 'Ranked by your Vault owned Personas & cheapest Yen cost', icon_url: APP_ICON }
+      }]
+    });
   }
 
   if (cmd === 'weakness') {
     const name = opt(interaction, 'enemy');
     const res = await toolkit.callTool('get_enemy_or_boss', { game, name }, ctx);
-    if (res.error) return reply(res.error);
-    if (res.spoilerHidden) return reply(`🔒 ${res.message}`);
-    const e = res.enemy;
-    const aff = e ? Object.entries(e.affinities).map(([k, v]) => `${k}: **${v}**`).join(', ') : (res.bossGuide?.weaknesses || 'None');
-    return reply(`**${e?.name || res.bossGuide?.name}** (Lv.${e?.level || res.bossGuide?.level})\nAffinities: ${aff || 'Neutral'}`);
+    if (res.error) return errorCard('Enemy Not Found', res.error);
+    return cardReply(buildEnemyCard(res, game, name));
   }
 
   if (cmd === 'class') {
     const query = opt(interaction, 'query');
     const date = /^\d{1,2}\/\d{1,2}$/.test(String(query || '').trim()) ? query.trim() : undefined;
-    const res = await toolkit.callTool('get_classroom_answer', { game, date, query: date ? undefined : query, limit: 5 }, ctx);
-    const items = [
-      ...(res.classroom || []).map(q => `• **${q.Date}**: ${q.Answer}`),
-      ...(res.crosswords || []).map(c => `• **Crossword ${c.date}** (${c.clue}): **${c.answer}**`)
+    const res = await toolkit.callTool('get_classroom_answer', { game, date, query: date ? undefined : query, limit: 6 }, ctx);
+    const fields = [
+      ...(res.classroom || []).map(q => ({ name: `🏫 ${q.Date}`, value: `**${q.Answer}**${q.Question ? `\n_${q.Question.slice(0, 120)}_` : ''}`, inline: false })),
+      ...(res.crosswords || []).map(c => ({ name: `✏️ Crossword (${c.date})`, value: `${c.clue} → **${c.answer}**`, inline: false }))
     ];
-    return reply(items.length ? items.join('\n') : 'No matching classroom or crossword answers found.');
+    if (!fields.length) return errorCard('No Answers Found', `No classroom or crossword answers matched "${query}".`);
+    return cardReply({
+      embeds: [{
+        color: theme.color,
+        author: { name: `${GAME_LABELS[game] || game} · Classroom & Crosswords`, icon_url: APP_ICON },
+        title: `🎓 Answers for "${query}"`,
+        thumbnail: { url: theme.logo },
+        fields: fields.slice(0, 8),
+        footer: { text: 'Persona Companion · Verified Answers', icon_url: APP_ICON }
+      }]
+    });
   }
 
   if (cmd === 'sync') {
@@ -238,22 +611,62 @@ export async function handleDiscordWebhook(request, env, toolkit) {
     const rotate = Boolean(opt(interaction, 'rotate')) || String(code || '').trim().toLowerCase() === 'rotate';
     if (rotate) {
       const existing = await toolkit.vaultService.resolveVault({ platform: 'discord', platformUserId: userId });
-      if (!existing) return reply('No Vault linked to your Discord account yet. Run `/sync` first to create one.', { ephemeral: true });
+      if (!existing) return errorCard('No Vault Linked', 'Run `/sync` first to create your Cloud Progress Vault.');
       const rotated = await toolkit.vaultService.rotateKey(existing.vaultId);
-      return reply(`Rotated your Sync Key! Your old key is immediately revoked and your progress is untouched.\n**New Private Sync Key:** \`${rotated.syncKey}\``, { ephemeral: true });
+      return cardReply({
+        ephemeral: true,
+        embeds: [{
+          color: 0x43A047,
+          title: '🔑 Sync Key Rotated',
+          description: `Your old key is immediately revoked and your save data is untouched.\n\n**New Private Sync Key:**\n\`${rotated.syncKey}\``,
+          footer: { text: 'Only visible to you · Paste in Gemini, ChatGPT, or Web PWA', icon_url: APP_ICON }
+        }]
+      });
     }
     if (code) {
       await toolkit.vaultService.linkPlatformToSyncKey('discord', userId, code);
-      return reply('Linked your Discord account to that Persona Companion Vault! Your progress now syncs across Discord, Telegram, AI, and the Web PWA.', { ephemeral: true });
+      return cardReply({
+        ephemeral: true,
+        embeds: [{
+          color: 0x43A047,
+          title: '🔗 Vault Linked!',
+          description: 'Your Discord account is now synced with your Persona Companion Vault across **Gemini, ChatGPT, Telegram, and the Web PWA**.',
+          footer: { text: 'Only visible to you', icon_url: APP_ICON }
+        }]
+      });
     }
     const existing = await toolkit.vaultService.resolveVault({ platform: 'discord', platformUserId: userId });
     if (existing) {
-      return reply('Your Discord account is already linked to a Vault. Use `/sync rotate:true` to revoke & mint a new key if leaked, or `/sync code:<key>` to switch vaults.', { ephemeral: true });
+      return cardReply({
+        ephemeral: true,
+        embeds: [{
+          color: 0x2979FF,
+          title: '☁️ Vault Already Connected',
+          description: 'Your Discord account is already linked to a Cloud Progress Vault.\n• Use `/sync rotate:true` to revoke & mint a new key if leaked.\n• Use `/sync code:<pc_...>` to switch to another Vault.',
+          footer: { text: 'Only visible to you', icon_url: APP_ICON }
+        }]
+      });
     }
     const created = await toolkit.vaultService.createVault();
     await toolkit.vaultService.linkPlatformToSyncKey('discord', userId, created.syncKey);
-    return reply(`Created your Persona Companion Vault!\n**Private Sync Key:** \`${created.syncKey}\`\nPaste this key into Gemini, ChatGPT, Telegram (\`/sync ${created.syncKey}\`), or the Web PWA Cloud Sync dialog.`, { ephemeral: true });
+    return cardReply({
+      ephemeral: true,
+      embeds: [{
+        color: 0x43A047,
+        title: '☁️ Persona Companion Vault Created!',
+        description: `**Private Sync Key:**\n\`${created.syncKey}\`\n\nPaste this key into **Gemini Web**, **ChatGPT**, **Telegram** (\`/sync ${created.syncKey}\`), or **Web PWA → Settings → Cloud Sync Code** to share your day-by-day playthrough everywhere.`,
+        footer: { text: 'Only visible to you · Never share in public chat', icon_url: APP_ICON }
+      }]
+    });
   }
 
-  return reply(`Supported games: ${VALID_GAMES.join(', ')}. Try \`/today\`, \`/done\`, \`/rank\`, \`/fuse\`, \`/skill\`, \`/build\`, \`/weakness\`, \`/class\`, or \`/sync\`.`, { ephemeral: true });
+  return cardReply({
+    ephemeral: true,
+    embeds: [{
+      color: 0xC9A45C,
+      title: '🃏 Persona Companion Bot',
+      description: `Supported games: \`${VALID_GAMES.join('`, `')}\`\n\nTry \`/persona\`, \`/today\`, \`/done\`, \`/rank\`, \`/fuse\`, \`/skill\`, \`/build\`, \`/weakness\`, \`/class\`, or \`/sync\`.`,
+      thumbnail: { url: APP_ICON }
+    }]
+  });
 }

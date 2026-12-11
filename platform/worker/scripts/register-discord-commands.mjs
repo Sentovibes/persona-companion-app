@@ -24,6 +24,14 @@ const gameOption = {
 
 const commands = [
   {
+    name: 'persona',
+    description: 'View a full Persona Compendium card (artwork, stats, affinities, skills, inheritance)',
+    options: [
+      { name: 'persona', description: 'Persona name (e.g. Yoshitsune, Alice)', type: 3, required: true, autocomplete: true },
+      gameOption
+    ]
+  },
+  {
     name: 'today',
     description: 'Get today’s classroom answers, crosswords, guide, and link deadlines',
     options: [gameOption, { name: 'date', description: 'In-game date (e.g. 6/14)', type: 3, required: false }]
