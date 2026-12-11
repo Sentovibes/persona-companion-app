@@ -838,6 +838,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         includeDlc: effectiveIncludeDlc,
         allowAlarm,
         target: plan.targetName,
+        targetInheritance: plan.targetInheritance,
+        inheritanceAudit: plan.inheritanceAudit,
         naturalSkills: plan.naturalSkills,
         planned: plan.planned,
         notPlanned: plan.notPlanned,

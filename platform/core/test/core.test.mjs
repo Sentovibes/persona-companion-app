@@ -414,6 +414,24 @@ test('Global hybrid skill-build optimizer (optimalPlans) and verification/tracea
   const longPath = await toolkit.callTool('find_fusion_path', { game: 'p5r', from: 'Pixie', to: 'Alice', includeDlc: false });
   assert.equal(longPath.verification.optimality, 'exact_within_depth_and_beam');
   assert.equal(longPath.verification.summonCostModel.type, 'level_formula_estimate');
+
+  // 7. inheritanceAudit clearly explains Passive bypass (Repel Bless) vs blocked active skills (Kougaon, Diarahan)
+  const mixedAlice = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Repel Bless', 'Kougaon', 'Diarahan']
+  });
+  assert.deepEqual(mixedAlice.blocked, ['Kougaon', 'Diarahan']);
+  const repelAudit = mixedAlice.inheritanceAudit.find(a => a.skill === 'Repel Bless');
+  const kougaonAudit = mixedAlice.inheritanceAudit.find(a => a.skill === 'Kougaon');
+  assert.equal(repelAudit.element, 'Passive');
+  assert.equal(repelAudit.inheritable, true);
+  assert.match(repelAudit.reason, /Passive skills bypass/i);
+  assert.equal(kougaonAudit.element, 'Bless');
+  assert.equal(kougaonAudit.inheritable, false);
+  assert.equal(mixedAlice.optimalPlans[0].strategy, 'hybrid_fusion_and_cards');
+  assert.deepEqual(mixedAlice.optimalPlans[0].fusedSkills, ['Repel Bless']);
+  assert.deepEqual(mixedAlice.optimalPlans[0].skillCards.map(c => c.skill).sort(), ['Diarahan', 'Kougaon']);
 });
 
 

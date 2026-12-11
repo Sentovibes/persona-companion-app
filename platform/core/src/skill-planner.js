@@ -63,7 +63,41 @@ export function inheritanceText(gameId, inherits) {
   const allowed = row.split(':')[1];
   const blocked = elements.split(' ').filter((_, i) => allowed[i] === '0');
   if (type === 'none') return { label, rule: 'Cannot inherit any skills' };
-  return { label, rule: blocked.length ? `Cannot inherit: ${blocked.join(', ')} skills` : 'Can inherit every skill type' };
+  return { label, rule: blocked.length ? `Cannot inherit: ${blocked.join(', ')} skills (Passive skills still inheritable)` : 'Can inherit every skill type' };
+}
+
+export function explainSkillInheritance(gameId, inherits, skill) {
+  const family = INHERIT_FAMILY[String(gameId).split('_')[0]];
+  const element = skill?.element || skill?.type || 'Unknown';
+  const { label } = inheritanceText(gameId, inherits);
+  if (!family || !skill) {
+    return { element, inheritable: true, reason: 'No inheritance restriction applies' };
+  }
+  if (family === 'p5' && Number(skill.rank) >= UNIQUE_SKILL_RANK) {
+    return { element, inheritable: false, reason: 'Exclusive/unique skill (rank >= 90) cannot be inherited via fusion' };
+  }
+  const type = String(inherits || '').trim();
+  if (type === 'none') {
+    return { element, inheritable: false, reason: 'Target has "none" inheritance and cannot inherit any skills via fusion' };
+  }
+  const [elements, types] = INHERIT_TABLES[family];
+  const row = type && types.split(' ').find(t => t.startsWith(`${type}:`));
+  if (!row) {
+    return { element, inheritable: true, reason: 'Allowed by target inheritance rules' };
+  }
+  const normElem = element === 'Nuke' ? 'Nuclear' : element;
+  const at = elements.split(' ').indexOf(normElem);
+  if (at < 0) {
+    return { element, inheritable: true, reason: `${element} skills bypass elemental inheritance restrictions (inheritable via fusion)` };
+  }
+  if (row.split(':')[1][at] === '1') {
+    return { element, inheritable: true, reason: `Allowed by ${label || type} inheritance` };
+  }
+  return {
+    element,
+    inheritable: false,
+    reason: `Blocked by ${label || type} inheritance (${element} skills cannot be inherited via fusion; use a Skill Card if available)`
+  };
 }
 
 export function rankSkillRoutes(routes, owned, level = 0, costOf = null) {
@@ -398,9 +432,18 @@ export function planSkills({
   const naturalSkills = [];
   const needed = [];
   const itemizers = {};
+  const inheritanceAudit = [];
   for (const sk of wanted) {
-    if (at(targetName, sk) !== undefined) naturalSkills.push({ skill: sk, atLevel: learnLevelText(at(targetName, sk)) });
-    else needed.push(sk);
+    const natLevel = at(targetName, sk);
+    const audit = explainSkillInheritance(gameId, target.inherits, info[sk]);
+    if (natLevel !== undefined) {
+      const atLevel = learnLevelText(natLevel);
+      naturalSkills.push({ skill: sk, atLevel });
+      inheritanceAudit.push({ skill: sk, element: audit.element, natural: true, atLevel, inheritable: true, reason: `Learned naturally by ${targetName} (${atLevel})` });
+    } else {
+      needed.push(sk);
+      inheritanceAudit.push({ skill: sk, element: audit.element, natural: false, inheritable: audit.inheritable, reason: audit.reason });
+    }
     for (const [name, p] of Object.entries(personaMap)) {
       if (p.item === sk) (itemizers[sk] ||= []).push({ name, isAlarm: false, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
       if (p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: true, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
@@ -437,6 +480,8 @@ export function planSkills({
 
   return {
     targetName,
+    targetInheritance: inheritanceText(gameId, target.inherits),
+    inheritanceAudit,
     naturalSkills,
     planned,
     notPlanned,
