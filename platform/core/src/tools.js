@@ -742,6 +742,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           };
         }
         let recipes = calcFusionRecipes(idx, found.name);
+        const totalBeforeOwnedFilter = recipes.length;
         const usedTriangle = Boolean(args.includeTriangle && !idx.isTriangular);
         if (usedTriangle) {
           recipes = [...recipes, ...calcTriangleRecipes(idx, found.name, 40)];
@@ -751,6 +752,24 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
         const oopCost = r => r.reduce((sum, ing) => sum + (owned.has(ing.name) ? 0 : estimatePersonaCost(fusionLevel(ing.data))), 0);
         recipes = [...recipes].sort((a, b) => oopCost(a) - oopCost(b) || getRecipeTotalCost(a) - getRecipeTotalCost(b));
+
+        let diagnostics = null;
+        if (recipes.length === 0) {
+          const constraintsTriggered = [];
+          const suggestions = [];
+          if (args.ownedOnly && totalBeforeOwnedFilter > 0) {
+            constraintsTriggered.push(`ownedOnly is true with ${owned.size} registered Persona(s); none of the ${totalBeforeOwnedFilter} recipe(s) for ${found.name} use only owned ingredients.`);
+            suggestions.push('Pass ownedOnly: false to view all recipes ranked by lowest out-of-pocket cost.');
+          } else if (!effectiveIncludeDlc && calcFusionRecipes(fullIdx, found.name).length > 0) {
+            constraintsTriggered.push(`includeDlc is false, filtering out recipes that depend on DLC ingredients for ${found.name}.`);
+            suggestions.push('Pass includeDlc: true if DLC Personas are owned.');
+          } else {
+            constraintsTriggered.push(`${found.name} has no fusion recipes in ${GAME_LABELS[game]} (base-only, starter, or Treasure Demon obtained by negotiation/capture).`);
+            suggestions.push(`Call get_persona(game: "${game}", name: "${found.name}") to inspect its stats and unlock notes.`);
+          }
+          diagnostics = { status: 'no_recipes_found', constraintsTriggered, suggestions };
+        }
+
         return {
           game,
           mode: 'reverse',
@@ -759,10 +778,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           isSpecial: Boolean(idx.specialData[found.name]),
           totalRecipes: recipes.length,
           recipes: recipes.slice(0, limit).map(r => ({
-            ingredients: r.map(ing => ({ name: ing.name, level: fusionLevel(ing.data), owned: owned.has(ing.name) })),
+            ingredients: r.map(ing => ({ name: ing.name, level: fusionLevel(ing.data), owned: owned.has(ing.name), isDlc: isDlcPersona(ing.data) })),
             costYen: getRecipeTotalCost(r),
-            outOfPocketCostYen: oopCost(r)
+            outOfPocketCostYen: oopCost(r),
+            requiredDlc: [...new Set([
+              ...(isDlcPersona(found) ? [found.name] : []),
+              ...r.filter(ing => isDlcPersona(ing.data)).map(ing => ing.name)
+            ])].sort()
           })),
+          ...(diagnostics ? { diagnostics } : {}),
           ...buildTrace({
             game, aigis,
             method: usedTriangle ? 'reverse_pairs_and_capped_triangle' : 'exhaustive_reverse_recipes',
@@ -830,6 +854,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         owned,
         level: Number(args.playerLevel) || 0,
         allowAlarm,
+        includeDlc: effectiveIncludeDlc,
         limit: clampLimit(args.limit, 5, 15)
       });
       if (!plan) return { error: 'Could not build skill plan; provide at least 1 valid skill.' };
@@ -846,6 +871,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         blocked: plan.blocked,
         unlearned: plan.unlearned,
         optimalPlans: plan.optimalPlans,
+        ...(plan.diagnostics ? { diagnostics: plan.diagnostics } : {}),
         itemizers: plan.itemizers,
         unlocks: plan.unlocks,
         totalRoutes: plan.totalRoutes,
@@ -854,6 +880,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           fusions: r.fusions,
           costYen: r.cost,
           outOfPocketCostYen: r.outOfPocketCostYen,
+          requiredDlc: r.requiredDlc,
           maxLevel: r.level,
           needsLevel: r.needsLevel,
           missing: r.missing

@@ -1,4 +1,4 @@
-import { filterCompendiumMap, resolveIncludeDlc } from './dlc.js';
+import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
 import { calcFusionRecipes, estimatePersonaCost, fusePair, fusionArcana, fusionLevel } from './fusion.js';
 import { buildTrace } from './provenance.js';
 
@@ -116,10 +116,18 @@ export function findFusionPaths({
     const sig = chain.map(s => `${[s.left, s.right].sort().join('+')}=${s.result}`).join(';');
     if (seenSignatures.has(sig)) return;
     seenSignatures.add(sig);
+    const involved = new Set([fromName, toName]);
+    for (const step of chain) {
+      involved.add(step.left);
+      involved.add(step.right);
+      involved.add(step.result);
+    }
+    const requiredDlc = [...involved].filter(n => isDlcPersona(personaMap[n])).sort();
     completed.push({
       steps: chain.length,
       totalSummonCostYen: totalCost,
       outOfPocketCostYen: totalOop,
+      requiredDlc,
       route: chain.map(s => `${s.left} + ${s.right} = ${s.result}`).join('; '),
       chain
     });
@@ -249,6 +257,50 @@ export function findFusionPaths({
     dataSources: ['personas', 'fusion_chart', 'special_fusions']
   });
 
+  let diagnostics = null;
+  if (completed.length === 0) {
+    const constraintsTriggered = [];
+    const suggestions = [];
+    const specialCombos = specialData[toName];
+    const multiSpecial = Array.isArray(specialCombos)
+      ? specialCombos.find(c => Array.isArray(c) && c.length > 2)
+      : null;
+
+    if (multiSpecial) {
+      constraintsTriggered.push(`${toName} is a ${multiSpecial.length}-Persona Special Fusion requiring exact ingredients (${multiSpecial.join(' + ')}), so it cannot be reached by a 2-way pair chain.`);
+      suggestions.push(`Call fuse_personas(game: "${fusionIndex.gameId}", target: "${toName}") for the exact Special Fusion recipe, or call find_fusion_path from "${fromName}" to one of its required ingredients (e.g. "${multiSpecial[0]}").`);
+    } else if (calcFusionRecipes(fusionIndex, toName).length === 0) {
+      constraintsTriggered.push(`${toName} has no 2-way fusion recipes in the active pool (it may be a Treasure Demon, base-only Persona, or require DLC ingredients).`);
+      if (!effectiveIncludeDlc) suggestions.push('Try includeDlc: true if DLC Personas are available.');
+    }
+    if (fusionLevel(goalData) > maxLvl) {
+      constraintsTriggered.push(`Target ${toName} is Lv. ${fusionLevel(goalData)}, above playerLevel cap (${maxLvl}).`);
+      suggestions.push(`Raise playerLevel to at least ${fusionLevel(goalData)} (or omit playerLevel).`);
+    }
+    if (ownedOnly) {
+      constraintsTriggered.push(`ownedOnly is true with ${ownedSet.size} registered Persona(s) in the Vault; no valid chain exists using only owned partners.`);
+      suggestions.push('Pass ownedOnly: false to allow Compendium partner summons (owned Personas are still prioritized at ¥0 out-of-pocket).');
+    }
+    if (clampedSteps < 4) {
+      constraintsTriggered.push(`maxSteps is capped at ${clampedSteps}.`);
+      suggestions.push('Increase maxSteps to 4 to search longer chains.');
+    }
+    if (!effectiveIncludeDlc && constraintsTriggered.length === 0) {
+      constraintsTriggered.push('includeDlc is false, excluding DLC Personas as intermediate partners.');
+      suggestions.push('Pass includeDlc: true if DLC Personas are owned.');
+    }
+    if (constraintsTriggered.length === 0) {
+      constraintsTriggered.push(`No 1-to-${clampedSteps}-step pair fusion chain found from ${fromName} to ${toName} under playerLevel <= ${maxLvl}.`);
+      suggestions.push(`Check fuse_personas(game: "${fusionIndex.gameId}", target: "${toName}") for direct recipes or raise playerLevel.`);
+    }
+
+    diagnostics = {
+      status: 'no_path_found',
+      constraintsTriggered,
+      suggestions: [...new Set(suggestions)]
+    };
+  }
+
   return {
     game: fusionIndex.gameId,
     from: fromName,
@@ -258,6 +310,7 @@ export function findFusionPaths({
     playerLevel: maxLvl,
     totalPathsFound: completed.length,
     paths: completed.slice(0, clampedLimit),
+    ...(diagnostics ? { diagnostics } : {}),
     ...trace
   };
 }

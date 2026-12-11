@@ -1,3 +1,4 @@
+import { isDlcPersona } from './dlc.js';
 import { calcFusionRecipes, estimatePersonaCost, fusionLevel } from './fusion.js';
 
 export const INHERIT_TABLES = {
@@ -378,6 +379,11 @@ function optimizeGlobalSkillBuild({
         if (seenPlanKeys.has(sig)) continue;
         seenPlanKeys.add(sig);
 
+        const requiredDlc = [...new Set([
+          ...(isDlcPersona(game.personaData(targetName)) ? [targetName] : []),
+          ...[...usedCounts.keys()].filter(n => isDlcPersona(game.personaData(n)))
+        ])].sort(compareNames);
+
         plans.push({
           strategy,
           compendiumCostYen,
@@ -386,6 +392,7 @@ function optimizeGlobalSkillBuild({
           requiresFusionAlarm,
           maxLevel,
           needsLevel,
+          requiredDlc,
           fusedSkills,
           fusionRoute: fOpt.route ? fOpt.route.key : null,
           skillCards: chosenCards.map(({ needsLevel: _nl, ...c }) => c),
@@ -416,6 +423,7 @@ export function planSkills({
   owned = new Set(),
   level = 0,
   allowAlarm = true,
+  includeDlc = true,
   limit = 10
 }) {
   const { personaMap, gameId } = fusionIndex;
@@ -445,8 +453,8 @@ export function planSkills({
       inheritanceAudit.push({ skill: sk, element: audit.element, natural: false, inheritable: audit.inheritable, reason: audit.reason });
     }
     for (const [name, p] of Object.entries(personaMap)) {
-      if (p.item === sk) (itemizers[sk] ||= []).push({ name, isAlarm: false, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
-      if (p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: true, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
+      if (p.item === sk) (itemizers[sk] ||= []).push({ name, isAlarm: false, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name), isDlc: isDlcPersona(p) });
+      if (p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: true, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name), isDlc: isDlcPersona(p) });
     }
   }
 
@@ -458,13 +466,20 @@ export function planSkills({
       if (!recipeCache.has(name)) recipeCache.set(name, calcFusionRecipes(fusionIndex, name).map(r => r.map(i => i.name)));
       return recipeCache.get(name);
     },
+    personaData: name => personaMap[name],
     learns: (name, sk) => at(name, sk) < SPECIAL_SKILL_LEVEL,
     accepts,
     level: name => fusionLevel(personaMap[name]),
     cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
   };
 
-  const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level, game.cost);
+  const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level, game.cost).map(r => ({
+    ...r,
+    requiredDlc: [...new Set([
+      ...(isDlcPersona(target) ? [targetName] : []),
+      ...r.ingredients.filter(n => isDlcPersona(personaMap[n]))
+    ])].sort(compareNames)
+  }));
   const blocked = planned.filter(sk => !accepts(targetName, sk));
   const unlearned = planned.filter(sk => !Object.keys(personaMap).some(n => game.learns(n, sk)));
   const optimalPlans = optimizeGlobalSkillBuild({
@@ -478,6 +493,53 @@ export function planSkills({
     limit: Math.min(limit, 5)
   });
 
+  // Build explainable diagnostics whenever no optimal plan or no pure-fusion route exists
+  let diagnostics = null;
+  if (planned.length > 0 && (optimalPlans.length === 0 || ranked.length === 0)) {
+    const constraintsTriggered = [];
+    const suggestions = [];
+    const targetRecipes = game.recipesFor(targetName);
+
+    if (targetRecipes.length === 0 && !owned.has(targetName)) {
+      constraintsTriggered.push(`${targetName} has no fusion recipes in the active pool (base-only, Treasure Demon, or DLC-filtered) and is not registered as owned.`);
+      if (!includeDlc) suggestions.push('Pass includeDlc: true if DLC Personas are available.');
+      suggestions.push(`If you already own ${targetName}, register it via update_progress (addOwnedPersonas) to plan Skill Cards with 0 fusions.`);
+    }
+    for (const sk of blocked) {
+      const allCards = itemizers[sk] || [];
+      const nonAlarmCards = allCards.filter(c => !c.isAlarm);
+      const alarmCards = allCards.filter(c => c.isAlarm);
+      if (!allowAlarm && nonAlarmCards.length === 0 && alarmCards.length > 0) {
+        constraintsTriggered.push(`"${sk}" cannot be inherited by ${targetName} and its only Skill Card requires Fusion Alarm (${alarmCards.map(c => c.name).join(', ')}), while allowAlarm is false.`);
+        suggestions.push('Pass allowAlarm: true to allow Fusion Alarm Electric Chair Skill Cards.');
+      } else if (allCards.length === 0) {
+        constraintsTriggered.push(`"${sk}" is blocked by ${targetName}'s inheritance rules and has no Skill Card itemizer in the current pool.`);
+        if (!includeDlc) suggestions.push('Try includeDlc: true in case a DLC Persona itemizes into this Skill Card.');
+      } else {
+        constraintsTriggered.push(`"${sk}" is blocked from pure fusion inheritance by ${targetName}'s inheritance rules (resolved via Skill Card in optimalPlans).`);
+      }
+    }
+    for (const sk of unlearned) {
+      if (!blocked.includes(sk)) {
+        const allCards = itemizers[sk] || [];
+        constraintsTriggered.push(`No Persona in the active pool learns "${sk}" as an inheritable level-up skill.${allCards.length ? ' Available via Skill Card.' : ''}`);
+        if (!includeDlc) suggestions.push('Try includeDlc: true if a DLC Persona learns or itemizes this skill.');
+      }
+    }
+    if (optimalPlans.length === 0 && constraintsTriggered.length === 0) {
+      constraintsTriggered.push(`No 1-to-2-step fusion or hybrid Skill Card plan could place [${planned.join(', ')}] onto ${targetName} within current constraints.`);
+      if (!allowAlarm) suggestions.push('Try allowAlarm: true to unlock Fusion Alarm Skill Cards.');
+      if (!includeDlc) suggestions.push('Try includeDlc: true to expand donor and itemizer pools.');
+      suggestions.push('Consider using find_fusion_path for a 3-to-4-step fusion chain to move skills onto an intermediate ingredient first.');
+    }
+
+    diagnostics = {
+      status: optimalPlans.length === 0 ? 'no_complete_plan_found' : 'no_pure_fusion_route_use_optimal_plans',
+      constraintsTriggered,
+      suggestions: [...new Set(suggestions)]
+    };
+  }
+
   return {
     targetName,
     targetInheritance: inheritanceText(gameId, target.inherits),
@@ -490,6 +552,7 @@ export function planSkills({
     itemizers,
     unlocks: suggestSkillUnlocks(ranked),
     optimalPlans,
+    ...(diagnostics ? { diagnostics } : {}),
     totalRoutes: ranked.length,
     routes: ranked.slice(0, limit)
   };
