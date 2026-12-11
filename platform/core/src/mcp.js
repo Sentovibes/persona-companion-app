@@ -14,6 +14,7 @@ export const MCP_INSTRUCTIONS = [
   'Read persona://vault/active first when the answer depends on the player (date, owned Personas, link ranks).',
   'Respect No Spoilers Mode: do not reveal concealed boss or link names unless the user asks.',
   'For "how do I beat this boss" questions, call prepare_for_boss once instead of several lookups.',
+  'Results may include image.url: artwork hosted on the public GitHub Pages site. When the user asks to see a Persona, enemy or boss, show it as a markdown image ![name](url). If image is null there is no artwork; say so instead of inventing a link.',
   'Save everything the user reports doing in one update_progress call, using `batch` for several changes.'
 ].join(' ');
 

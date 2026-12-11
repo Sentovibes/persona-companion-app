@@ -91,3 +91,22 @@ test('prepare_for_boss reads guide weaknesses, suggests a party and fusions, and
   assert.ok(plan.checklist.some(c => c.includes('Elec')));
   assert.match((await toolkit.callTool('prepare_for_boss', { game: 'p5r', boss: 'Nobody Real' })).error, /not found/);
 });
+
+test('artwork links point at GitHub Pages, only for files that exist, and never leak a hidden boss', async () => {
+  const site = 'https://sentovibes.github.io/persona-companion-app/assets/images/';
+  const boss = await toolkit.callTool('get_enemy_or_boss', { game: 'p4g', name: "Yosuke's Shadow", revealSpoilers: true });
+  assert.equal(boss.image.url, `${site}enemies/shadow_yosuke.webp`);
+  assert.match(boss.image.howToShow, /markdown image/);
+  assert.equal((await toolkit.callTool('get_persona', { game: 'p5r', name: 'Arsene' })).image.url, `${site}personas/arsene.webp`);
+
+  const { createImageResolver } = await import('../src/images.js');
+  assert.equal(createImageResolver({ enemies: [], personas: [] }).persona('Arsene'), null);
+
+  // A fresh vault has No Spoilers Mode on and no date, so late bosses stay concealed with no image
+  const svc = createVaultService(createMemoryVaultStore());
+  const guarded = createPersonaToolkit({ dataLoader: createFsDataLoader(path.join(ROOT, 'docs/data')), vaultService: svc });
+  const { syncKey } = await svc.createVault();
+  const hidden = await guarded.callTool('get_enemy_or_boss', { game: 'p5r', name: 'Yaldabaoth' }, { syncKey });
+  assert.equal(hidden.spoilerHidden, true);
+  assert.equal(hidden.image, undefined);
+});

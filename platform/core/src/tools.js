@@ -18,6 +18,7 @@ import { DayPlanner, LinkAvailability } from './planner.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
 import { hidesBoss, hidesBossGuide, hidesLink } from './spoilers.js';
+import { createImageResolver } from './images.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
@@ -134,7 +135,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_persona',
-    description: 'Get full stats, elemental affinities, skills, inheritance rules, and heart/itemization rewards for a Persona.',
+    description: 'Get full stats, elemental affinities, skills, inheritance rules, heart/itemization rewards, and an artwork link (image.url) for a Persona.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -209,7 +210,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_enemy_or_boss',
-    description: 'Look up enemy/shadow weaknesses, resistances, stats, drops, locations, and boss strategy guides (spoiler-aware).',
+    description: 'Look up enemy/shadow weaknesses, resistances, stats, drops, locations, boss strategy guides, and an artwork link (image.url) (spoiler-aware).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -411,7 +412,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'prepare_for_boss',
-    description: 'Boss helper: one call that prepares the player for a boss. Returns the boss weaknesses, resistances and attack elements, the suggested party and strategy, a level check, the best counter Personas the player already owns, the best ones to fuse next with their cheapest recipe, and a short checklist. Spoiler-safe.',
+    description: 'Boss helper: one call that prepares the player for a boss. Returns boss and Persona artwork links, the boss weaknesses, resistances and attack elements, the suggested party and strategy, a level check, the best counter Personas the player already owns, the best ones to fuse next with their cheapest recipe, and a short checklist. Spoiler-safe.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -494,6 +495,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     if (fusionCache.size > 48) fusionCache.clear();
     fusionCache.set(cacheKey, idx);
     return idx;
+  }
+
+  let imageResolver = null;
+  async function images() {
+    if (!imageResolver) imageResolver = createImageResolver(await dataLoader.getImageIndex?.());
+    return imageResolver;
   }
 
   async function loadVaultContext(args, ctx = {}) {
@@ -622,7 +629,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         inheritance: inheritanceText(game, found.inherits),
         heartItem: found.heart || null,
         itemization: found.item || found.itemr ? { normal: found.item || null, alarm: found.itemr || null } : null,
-        skills: found.skills || {}
+        skills: found.skills || {},
+        image: (await images()).persona(found.name)
       };
     },
 
@@ -811,8 +819,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         };
       }
 
+      const art = await images();
       return {
         game,
+        image: art.enemy({ names: [enemy?.name, guide && !guideHidden ? guide.name : null], personaName: enemy?.persona_name, gameId: game }),
         enemy: enemy ? {
           name: enemy.name,
           arcana: enemy.arcana || '',
@@ -1293,8 +1303,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const rec = await handlers.recommend_personas({ ...shared, counterEnemy: args.boss, maxLevel: levelCap, limit: 20 }, ctx);
       if (rec.error || rec.spoilerHidden) return rec;
       const all = rec.recommendations || [];
+      const art = await images();
       const brief = p => ({
-        name: p.name, arcana: p.arcana, level: p.level, affinities: p.affinities,
+        name: p.name, arcana: p.arcana, level: p.level, affinities: p.affinities, image: art.persona(p.name),
         ...(p.exploitsWeakness ? { exploitsWeakness: p.exploitsWeakness } : {}),
         keySkills: p.keySkills
       });
@@ -1337,6 +1348,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           name: guide?.name || enemy?.name,
           level: bossLevel,
           location: guide?.location || enemy?.area || null,
+          image: info.image,
           weaknesses,
           weaknessNotes: guide?.weaknesses || null,
           resistances: guide?.resistances || null,

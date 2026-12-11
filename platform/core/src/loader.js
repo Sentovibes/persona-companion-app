@@ -146,6 +146,14 @@ export function createGameDataFacade(readJson) {
       const all = await readJson('guides/link_deadlines.json');
       return all?.[gameId] || null;
     },
+    /** Which artwork files exist on the public site; null when the index is missing. */
+    async getImageIndex() {
+      try {
+        return await readJson('image-index.json');
+      } catch {
+        return null;
+      }
+    },
     async getSpoilerDates() {
       return readJson('guides/spoiler_dates.json');
     }

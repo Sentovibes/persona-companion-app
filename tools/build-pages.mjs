@@ -309,10 +309,14 @@ ${[[BASE, '1.0'], ...urls, [BASE + 'privacy.html', '0.3']].map(([u, p]) => `<url
 `;
 out.set('sitemap.xml', sitemap);
 
+// Which artwork files exist, so the MCP server and API can link to images without guessing
+const artwork = folder => fs.readdirSync(path.join(DOCS, 'assets/images', folder)).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)).sort();
+out.set('data/image-index.json', `${JSON.stringify({ enemies: artwork('enemies'), personas: artwork('personas') })}\n`);
+
 // Everything the web app's Download for offline button saves
 const walk = dir => fs.readdirSync(path.join(DOCS, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
-const offline = [...walk('data'), ...walk('assets')].filter(f => !f.endsWith('.DS_Store')).sort().map(f => {
-    let bytes = fs.readFileSync(path.join(DOCS, f));
+const offline = [...new Set([...walk('data'), ...walk('assets'), 'data/image-index.json'])].filter(f => !f.endsWith('.DS_Store')).sort().map(f => {
+    let bytes = out.has(f) ? Buffer.from(out.get(f)) : fs.readFileSync(path.join(DOCS, f));
     if (/\.(json|svg)$/.test(f)) bytes = Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'));
     return [f.split('/').map(encodeURIComponent).join('/'), createHash('sha1').update(bytes).digest('hex').slice(0, 8)];
 });
