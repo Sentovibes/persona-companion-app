@@ -1,5 +1,7 @@
 package com.persona.companion.navigation
 
+import com.persona.companion.ui.components.SectionScaffold
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalFocusManager
@@ -235,7 +237,9 @@ fun NavGraph(navController: NavHostController) {
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
-            PersonaListScreen(navController, seriesId, gameId)
+            SectionScaffold(navController, seriesId, gameId, GameSection.PERSONAS, GameSections.PERSONAS) {
+                PersonaListScreen(navController, seriesId, gameId)
+            }
         }
 
         composable(
@@ -280,17 +284,19 @@ fun NavGraph(navController: NavHostController) {
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             val dataPath = game?.dataPath ?: return@composable
             
-            FusionScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                dataPath = dataPath,
-                initialPersonaName = targetPersona,
-                initialSkill = skill,
-                onBack = { navController.popBackStack() },
-                onPersonaClick = { name ->
-                    navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, name))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.PERSONAS, GameSections.FUSION) {
+                FusionScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    dataPath = dataPath,
+                    initialPersonaName = targetPersona,
+                    initialSkill = skill,
+                    onBack = { navController.popBackStack() },
+                    onPersonaClick = { name ->
+                        navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, name))
+                    }
+                )
+            }
         }
         
         composable(
@@ -305,17 +311,19 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            EnemyListScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                gameTitle = game?.title ?: "",
-                enemyPath = game?.enemyPath,
-                aigisEnemyPath = game?.aigisEnemyPath,
-                onBack = { navController.popBackStack() },
-                onEnemyClick = { enemy ->
-                    navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.ENEMIES) {
+                EnemyListScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    gameTitle = game?.title ?: "",
+                    enemyPath = game?.enemyPath,
+                    aigisEnemyPath = game?.aigisEnemyPath,
+                    onBack = { navController.popBackStack() },
+                    onEnemyClick = { enemy ->
+                        navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area))
+                    }
+                )
+            }
         }
         
         composable(
@@ -356,14 +364,16 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            SocialLinksScreen(
-                gameId = gameId,
-                gameName = game?.title ?: "",
-                onBack = { navController.popBackStack() },
-                onSocialLinkClick = { arcana ->
-                    navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.LINKS) {
+                SocialLinksScreen(
+                    gameId = gameId,
+                    gameName = game?.title ?: "",
+                    onBack = { navController.popBackStack() },
+                    onSocialLinkClick = { arcana ->
+                        navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
+                    }
+                )
+            }
         }
         
         composable(
@@ -398,11 +408,13 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            ClassroomAnswersScreen(
-                gameId = gameId,
-                gameName = game?.title ?: "",
-                onBack = { navController.popBackStack() }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.CLASSROOM) {
+                ClassroomAnswersScreen(
+                    gameId = gameId,
+                    gameName = game?.title ?: "",
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable(
@@ -417,20 +429,22 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            SkillListScreen(
-                gameId = gameId,
-                gameName = game?.title ?: "",
-                skillPath = game?.skillPath,
-                personaPath = game?.dataPath,
-                itemPath = game?.itemPath,
-                onBack = { navController.popBackStack() },
-                onPersonaClick = { personaName ->
-                    navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, personaName))
-                },
-                onFindRoute = { skillName ->
-                    navController.navigate(Screen.Fusion.createRoute(seriesId, gameId, skill = skillName))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.PERSONAS, GameSections.SKILLS) {
+                SkillListScreen(
+                    gameId = gameId,
+                    gameName = game?.title ?: "",
+                    skillPath = game?.skillPath,
+                    personaPath = game?.dataPath,
+                    itemPath = game?.itemPath,
+                    onBack = { navController.popBackStack() },
+                    onPersonaClick = { personaName ->
+                        navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, personaName))
+                    },
+                    onFindRoute = { skillName ->
+                        navController.navigate(Screen.Fusion.createRoute(seriesId, gameId, skill = skillName))
+                    }
+                )
+            }
         }
 
         composable(
@@ -443,11 +457,13 @@ fun NavGraph(navController: NavHostController) {
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")   ?: return@composable
             
-            ItemListScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                onBack = { navController.popBackStack() }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.ITEMS, GameSections.ITEMS) {
+                ItemListScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable(
@@ -462,17 +478,19 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            com.persona.companion.ui.screens.RequestListScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                gameTitle = game?.title ?: "",
-                requestPath = game?.requestPath,
-                aigisRequestPath = game?.aigisRequestPath,
-                onBack = { navController.popBackStack() },
-                onEnemyClick = { enemyName ->
-                    navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemyName, "Unknown"))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.REQUESTS, GameSections.REQUEST_LIST) {
+                com.persona.companion.ui.screens.RequestListScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    gameTitle = game?.title ?: "",
+                    requestPath = game?.requestPath,
+                    aigisRequestPath = game?.aigisRequestPath,
+                    onBack = { navController.popBackStack() },
+                    onEnemyClick = { enemyName ->
+                        navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemyName, "Unknown"))
+                    }
+                )
+            }
         }
 
         composable(
@@ -512,20 +530,22 @@ fun NavGraph(navController: NavHostController) {
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
-            DayByDayGuideScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                onOpenClassroom = {
-                    navController.navigate(Screen.ClassroomAnswers.createRoute(seriesId, gameId))
-                },
-                onOpenRequests = {
-                    navController.navigate(Screen.RequestList.createRoute(seriesId, gameId))
-                },
-                onOpenLink = { arcana ->
-                    navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
-                },
-                onBack = { navController.popBackStack() }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.TODAY) {
+                DayByDayGuideScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onOpenClassroom = {
+                        navController.navigate(Screen.ClassroomAnswers.createRoute(seriesId, gameId))
+                    },
+                    onOpenRequests = {
+                        navController.navigate(Screen.RequestList.createRoute(seriesId, gameId))
+                    },
+                    onOpenLink = { arcana ->
+                        navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable(
@@ -540,12 +560,14 @@ fun NavGraph(navController: NavHostController) {
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
             val giverRaw = back.arguments?.getString("giver")     ?: return@composable
             val giver    = java.net.URLDecoder.decode(giverRaw, "UTF-8")
-            QuestGuideScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                giver = giver,
-                onBack = { navController.popBackStack() }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.REQUESTS, GameSections.questKey(giver)) {
+                QuestGuideScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    giver = giver,
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable(
@@ -557,14 +579,16 @@ fun NavGraph(navController: NavHostController) {
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
-            BossGuideScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                onBack = { navController.popBackStack() },
-                onBossClick = { bossName ->
-                    navController.navigate(Screen.BossDetail.createRoute(seriesId, gameId, bossName))
-                }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.BOSSES) {
+                BossGuideScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onBack = { navController.popBackStack() },
+                    onBossClick = { bossName ->
+                        navController.navigate(Screen.BossDetail.createRoute(seriesId, gameId, bossName))
+                    }
+                )
+            }
         }
 
         composable(
@@ -612,11 +636,13 @@ fun NavGraph(navController: NavHostController) {
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
-            NegotiationGuideScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                onBack = { navController.popBackStack() }
-            )
+            SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.NEGOTIATION) {
+                NegotiationGuideScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
     }
 }

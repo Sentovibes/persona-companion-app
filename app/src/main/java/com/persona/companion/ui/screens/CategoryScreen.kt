@@ -42,24 +42,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
-import com.persona.companion.navigation.Screen
+import com.persona.companion.navigation.GameSection
+import com.persona.companion.navigation.GameSections
 import com.persona.companion.ui.components.PlaythroughsCard
 import com.persona.companion.ui.theme.*
-
-data class CategoryItem(
-    val label: String,
-    val icon: ImageVector,
-    val available: Boolean,
-    val route: String? = null,
-    val section: CategorySection = CategorySection.COMPENDIUM
-)
-
-/** The game menu is grouped so it reads as three short lists instead of one long one. */
-enum class CategorySection(val title: String) {
-    PLAYTHROUGH("Your playthrough"),
-    COMPENDIUM("Compendium"),
-    GUIDES("Guides")
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,75 +61,18 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
         viewModel.loadGame(gameId)
     }
 
-    val categories = mutableListOf<CategoryItem>()
-    categories.addAll(listOf(
-        CategoryItem(
-            label     = "Today",
-            icon      = Icons.Default.Event,
-            available = true,
-            route     = Screen.DayGuide.createRoute(seriesId, gameId),
-            section   = CategorySection.PLAYTHROUGH
-        ),
-        CategoryItem(
-            label     = "Personas",
-            icon      = Icons.AutoMirrored.Filled.MenuBook,
-            available = game.dataPath != null,
-            route     = if (game.dataPath != null) Screen.PersonaList.createRoute(seriesId, gameId) else null
-        ),
-        CategoryItem(
-            label     = "Fusion",
-            icon      = Icons.Default.AutoAwesome,
-            available = true,
-            route     = Screen.Fusion.createRoute(seriesId, gameId)
-        ),
-        CategoryItem(
-            label     = "Enemies",
-            icon      = Icons.Default.Shield,
-            available = game.enemyPath != null,
-            route     = if (game.enemyPath != null) Screen.EnemyList.createRoute(seriesId, gameId) else null
-        ),
-        CategoryItem(
-            label     = if (seriesId == "p5") "Confidants" else "Social Links",
-            icon      = Icons.Default.Groups,
-            available = game.socialLinkPath != null,
-            route     = if (game.socialLinkPath != null) Screen.SocialLinks.createRoute(seriesId, gameId) else null,
-            section   = CategorySection.PLAYTHROUGH
-        ),
-        CategoryItem(
-            label     = if (gameId == "p5" || gameId == "p5r") "Classroom & TV Quiz" else "Classroom Answers",
-            icon      = Icons.Default.School,
-            available = gameId in listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r"),
-            route     = if (gameId in listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r")) Screen.ClassroomAnswers.createRoute(seriesId, gameId) else null,
-            section   = CategorySection.PLAYTHROUGH
-        ),
-        CategoryItem(
-            label     = "Skills",
-            icon      = Icons.Default.AutoAwesome,
-            available = game.skillPath != null,
-            route     = if (game.skillPath != null) Screen.SkillList.createRoute(seriesId, gameId) else null
-        ),
-        CategoryItem(
-            label     = "Items",
-            icon      = Icons.Default.Inventory2,
-            available = game.itemPath != null,
-            route     = if (game.itemPath != null) Screen.ItemList.createRoute(seriesId, gameId) else null
-        ),
-        CategoryItem(
-            label     = "Requests",
-            icon      = Icons.AutoMirrored.Filled.Assignment,
-            available = game.requestPath != null,
-            route     = if (game.requestPath != null) Screen.RequestList.createRoute(seriesId, gameId) else null,
-            section   = CategorySection.PLAYTHROUGH
-        ),
-        // Shadow Negotiation / Shuffle Time lives inside the Guides hub, so it is not repeated here
-        CategoryItem(
-            label     = "Guides & Walkthroughs",
-            icon      = Icons.AutoMirrored.Filled.MenuBook,
-            available = true,
-            route     = Screen.GuidesHub.createRoute(seriesId, gameId),
-            section   = CategorySection.GUIDES
-        )
-    ))
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val femc = remember {
+        com.persona.companion.data.UserPreferences(context).getP3PProtagonist() ==
+            com.persona.companion.data.UserPreferences.P3PProtagonist.FEMC
+    }
+    // One button per section; screens about the same thing are parts of a section
+    val sections = remember(seriesId, gameId, femc) {
+        GameSection.values().mapNotNull { section ->
+            val parts = GameSections.parts(section, seriesId, gameId, femc)
+            if (parts.isEmpty()) null else section to parts
+        }
+    }
 
     Scaffold(
         containerColor = Background,
@@ -178,95 +107,63 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
 
             item { PlaythroughsCard(gameId, game.title) }
 
-            CategorySection.values().forEach { section ->
-                val inSection = categories.filter { it.section == section }
-                if (inSection.isEmpty()) return@forEach
-                item(key = "header_${section.name}") {
-                    Text(
-                        text = section.title,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = TextSecondary,
-                        modifier = Modifier.asHeading().padding(top = 4.dp)
-                    )
-                }
-                // Two tiles per row halves the number of rows on the menu
-                items(inSection.chunked(2), key = { row -> "row_${row.first().label}" }) { row ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        row.forEach { category ->
-                            val badgeText = if (category.label == "Requests" && totalCount > 0) {
-                                "$completedCount/$totalCount"
-                            } else null
-                            CategoryTile(
-                                item        = category,
-                                accentColor = series.color,
-                                badgeText   = badgeText,
-                                modifier    = Modifier.weight(1f),
-                                onClick     = {
-                                    if (category.available && category.route != null) {
-                                        navController.navigate(category.route)
-                                    }
-                                }
-                            )
-                        }
-                        if (row.size == 1 && section != CategorySection.GUIDES) Spacer(Modifier.weight(1f))
-                    }
-                }
+            items(sections, key = { it.first.name }) { (section, parts) ->
+                SectionButton(
+                    section     = section,
+                    parts       = parts.joinToString(" · ") { it.label },
+                    accentColor = series.color,
+                    badgeText   = if (section == GameSection.REQUESTS && totalCount > 0) "$completedCount/$totalCount" else null,
+                    onClick     = { navController.navigate(parts.first().route) }
+                )
             }
         }
     }
 }
 
 @Composable
-private fun CategoryTile(
-    item: CategoryItem,
+private fun SectionButton(
+    section: GameSection,
+    parts: String,
     accentColor: Color,
     badgeText: String?,
-    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = modifier
-            .heightIn(min = 88.dp)
-            .alpha(if (item.available) 1f else 0.45f),
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
         color = SurfaceCard,
         border = BorderStroke(1.dp, HairlineSoft)
     ) {
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(enabled = item.available, role = Role.Button, onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = if (item.available) item.icon else Icons.Default.Lock,
-                    contentDescription = null,
-                    tint = if (item.available) accentColor else TextDisabled,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(Modifier.weight(1f))
-                if (badgeText != null) {
-                    Text(
-                        text = badgeText,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = accentColor.readable(),
-                        modifier = Modifier.spokenAs(badgeText.replace("/", " of ") + " done")
-                    )
-                } else if (!item.available) {
-                    Text("Soon", style = MaterialTheme.typography.labelSmall, color = TextDisabled)
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = accentColor.copy(alpha = 0.15f),
+                modifier = Modifier.size(44.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(section.icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(24.dp))
                 }
             }
-            Text(
-                text = item.label,
-                style = MaterialTheme.typography.titleMedium,
-                color = if (item.available) TextPrimary else TextSecondary,
-                maxLines = 2
-            )
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text(section.title, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+                Text(parts, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            }
+            if (badgeText != null) {
+                Text(
+                    text = badgeText,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = accentColor.readable(),
+                    modifier = Modifier.spokenAs(badgeText.replace("/", " of ") + " done").padding(horizontal = 8.dp)
+                )
+            }
+            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = TextSecondary)
         }
     }
 }
