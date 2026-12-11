@@ -207,3 +207,141 @@ test('Batch update_progress, shorthand aliases, get_weapon_fusion, and rotate_sy
   const afterRotate = await toolkit.callTool('get_progress', { game: 'p5r', syncKey: rotated.syncKey });
   assert.equal(afterRotate.currentDay, '5/12');
 });
+
+test('find_fusion_path finds valid 1-to-4-step chains including 2-way Special endpoints and respects DLC + owned weighting', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService });
+
+  // Verify Pixie -> Alice (Alice is 2-way Special: Belial + Nebiros) with includeDlc: false
+  const t0 = performance.now();
+  const aliceRes = await toolkit.callTool('find_fusion_path', {
+    game: 'p5r',
+    from: 'Pixie',
+    to: 'Alice',
+    includeDlc: false,
+    limit: 3
+  });
+  const elapsedMs = performance.now() - t0;
+  assert.equal(aliceRes.from, 'Pixie');
+  assert.equal(aliceRes.to, 'Alice');
+  assert.equal(aliceRes.includeDlc, false);
+  assert.ok(aliceRes.paths.length > 0, 'Should find multi-step path into 2-way Special Fusion Alice');
+  assert.ok(elapsedMs < 250, `Expected fast pathfinder, took ${elapsedMs.toFixed(1)}ms`);
+
+  // Verify every single hop in the returned chain actually fuses via fusePair & uses no DLC
+  const bundle = await dataLoader.getFusionBundle('p5r');
+  const idx = indexFusionData('p5r', bundle.personas, bundle.special, bundle.chart, bundle.gemChart);
+  for (const step of aliceRes.paths[0].chain) {
+    assert.equal(fusePair(idx, step.left, step.right), step.result, `Invalid fusion hop: ${step.left} + ${step.right} != ${step.result}`);
+    assert.ok(!bundle.personas[step.right]?.dlc, `DLC partner ${step.right} leaked when includeDlc: false`);
+  }
+
+  // Vault DLC preference persistence (preferences.show_dlc = "false") + outOfPocketCostYen weighting
+  const { syncKey } = await vaultService.createVault();
+  const saved = await toolkit.callTool('update_progress', {
+    game: 'p5r',
+    syncKey,
+    includeDlc: false,
+    addOwnedPersonas: ['Pixie', 'Jack Frost', 'Arsene', 'Agathion']
+  });
+  assert.equal(saved.progress.includeDlc, false);
+
+  // Subsequent find_fusion_path without explicit includeDlc inherits Vault setting
+  const inheritedPath = await toolkit.callTool('find_fusion_path', {
+    game: 'p5r',
+    from: 'Pixie',
+    to: 'Jack Frost',
+    syncKey
+  });
+  assert.equal(inheritedPath.includeDlc, false);
+  assert.ok(inheritedPath.paths.length > 0);
+  assert.ok(inheritedPath.paths[0].outOfPocketCostYen < inheritedPath.paths[0].totalSummonCostYen, 'Owned Personas should reduce outOfPocketCostYen');
+
+  // P3R DLC detection via `unlock: "Downloadable Content: ..."`
+  const p3rPersonas = await dataLoader.getPersonas('p3r');
+  const p3rNoDlc = await toolkit.callTool('fuse_personas', {
+    game: 'p3r',
+    target: 'Jack Frost',
+    includeDlc: false,
+    limit: 20
+  });
+  assert.equal(p3rNoDlc.includeDlc, false);
+  for (const r of p3rNoDlc.recipes) {
+    for (const ing of r.ingredients) {
+      assert.doesNotMatch(String(p3rPersonas[ing]?.unlock || ''), /^Downloadable Content/i, `P3R DLC ${ing} leaked`);
+    }
+  }
+});
+
+test('Smart v1.2 tools: get_skill, get_requests, get_negotiation, recommend_personas, fuse_personas modes, and rich get_today_plan', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService });
+  const { syncKey } = await vaultService.createVault();
+
+  await toolkit.callTool('update_progress', {
+    game: 'p5r',
+    syncKey,
+    currentDay: '5/10',
+    includeDlc: false,
+    addOwnedPersonas: ['Pixie', 'Arsene', 'Jack Frost', 'Agathion'],
+    setLinkRanks: { Chariot: 3, Lovers: 2 },
+    completeRequests: ['Beware the Clingy Ex-boyfriend!']
+  });
+
+  // 1. get_skill: learners + Electric Chair itemizers
+  const skill = await toolkit.callTool('get_skill', { game: 'p5r', name: 'Arms Master', syncKey });
+  assert.equal(skill.name, 'Arms Master');
+  assert.ok(skill.learnedBy.length > 0);
+  assert.ok(skill.skillCardItemizers.length > 0);
+
+  // 2. get_requests: pendingOnly filters out completed requests
+  const allReqs = await toolkit.callTool('get_requests', { game: 'p5r', query: 'Clingy', syncKey });
+  assert.equal(allReqs.total, 1);
+  assert.equal(allReqs.requests[0].completed, true);
+  const pendingReqs = await toolkit.callTool('get_requests', { game: 'p5r', query: 'Clingy', pendingOnly: true, syncKey });
+  assert.equal(pendingReqs.total, 0);
+
+  // 3. get_negotiation: Shadow personality lookup
+  const neg = await toolkit.callTool('get_negotiation', { game: 'p5r', query: 'Upbeat' });
+  assert.equal(neg.personality, 'Upbeat');
+  assert.ok(neg.guide);
+
+  // 4. recommend_personas: immunity filter + DLC Vault inheritance + spoiler-safe counterEnemy
+  const physRec = await toolkit.callTool('recommend_personas', {
+    game: 'p5r',
+    nullOrBetter: ['Phys'],
+    maxLevel: 45,
+    syncKey
+  });
+  assert.equal(physRec.includeDlc, false);
+  assert.ok(physRec.recommendations.length > 0);
+  assert.ok(physRec.recommendations.every(r => ['Nu', 'Rp', 'Dr'].includes(r.affinities.Phys)));
+
+  const spoilerCounter = await toolkit.callTool('recommend_personas', {
+    game: 'p5r',
+    counterEnemy: 'Maruki',
+    syncKey
+  });
+  assert.equal(spoilerCounter.spoilerHidden, true);
+
+  // 5. fuse_personas: from, craftableFromOwned, and buildTree
+  const fromRes = await toolkit.callTool('fuse_personas', { game: 'p5r', from: 'Pixie', limit: 5, syncKey });
+  assert.equal(fromRes.mode, 'forward_from');
+  assert.ok(fromRes.fusions.length > 0);
+
+  const craftable = await toolkit.callTool('fuse_personas', { game: 'p5r', craftableFromOwned: true, syncKey });
+  assert.equal(craftable.mode, 'craftable_from_owned');
+  assert.ok(craftable.craftable.length > 0);
+
+  const treeRes = await toolkit.callTool('fuse_personas', { game: 'p5r', target: 'Alice', buildTree: true, syncKey });
+  assert.equal(treeRes.mode, 'tree');
+  assert.equal(treeRes.tree.name, 'Alice');
+  assert.equal(treeRes.tree.ingredients.length, 2);
+
+  // 6. get_today_plan now includes availableLinks + unlockingRequests
+  const today = await toolkit.callTool('get_today_plan', { game: 'p5r', syncKey });
+  assert.equal(today.date, '5/10');
+  assert.ok(Array.isArray(today.availableLinks) && today.availableLinks.length > 0);
+  assert.ok(Array.isArray(today.unlockingRequests));
+});
+

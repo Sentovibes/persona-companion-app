@@ -3,11 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createFetchDataLoader, createMemoryVaultStore, createPersonaToolkit, createVaultService } from '../../core/src/index.js';
+import { createMemoryVaultStore } from '../../core/src/index.js';
 import { createWorkerHandler } from '../src/index.js';
 import { createD1VaultStore } from '../src/d1-store.js';
-import { handleDiscordWebhook } from '../src/bots/discord.js';
-import { handleTelegramWebhook } from '../src/bots/telegram.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const DATA_DIR = path.join(ROOT, 'docs/data');
@@ -35,7 +33,13 @@ test('Worker uses env.ASSETS.fetch internally, serves OpenAPI 3.1, and edge-cach
   assert.equal(openApiRes.status, 200);
   const spec = await openApiRes.json();
   assert.equal(spec.openapi, '3.1.0');
+  assert.equal(spec.info.version, '1.2.0');
   assert.ok(spec.paths['/api/v1/{game}/today']);
+  assert.ok(spec.paths['/api/v1/{game}/fusion-path']);
+  assert.ok(spec.paths['/api/v1/{game}/skills/{name}']);
+  assert.ok(spec.paths['/api/v1/{game}/requests']);
+  assert.ok(spec.paths['/api/v1/{game}/negotiation']);
+  assert.ok(spec.paths['/api/v1/{game}/recommend']);
 
   const fuseRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/fuse?ingredients=Regent,Jack%20Frost'), { ASSETS: assets });
   assert.equal(fuseRes.status, 200);
@@ -45,11 +49,61 @@ test('Worker uses env.ASSETS.fetch internally, serves OpenAPI 3.1, and edge-cach
   assert.ok(assets.seenUrls.every(u => u.startsWith('https://assets.local/')), 'Must use internal assets.local fetcher, never public Worker URL');
 });
 
-test('POST /mcp runs completely stateless across separate Worker isolates', async () => {
+test('Worker serves fusion-path, skills, requests, negotiation, and recommend REST endpoints', async () => {
+  const assets = createMockAssetsBinding();
+  const handler = createWorkerHandler({ storeOverride: createMemoryVaultStore() });
+
+  const pathRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/fusion-path?from=Pixie&to=Alice&includeDlc=false'), { ASSETS: assets });
+  assert.equal(pathRes.status, 200);
+  const pathData = await pathRes.json();
+  assert.equal(pathData.from, 'Pixie');
+  assert.equal(pathData.to, 'Alice');
+  assert.equal(pathData.includeDlc, false);
+  assert.ok(pathData.paths.length > 0);
+
+  const skillRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/skills/Arms%20Master'), { ASSETS: assets });
+  assert.equal(skillRes.status, 200);
+  const skillData = await skillRes.json();
+  assert.equal(skillData.name, 'Arms Master');
+  assert.ok(skillData.learnedBy.length > 0);
+  assert.ok(skillData.skillCardItemizers.length > 0);
+
+  const reqRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/requests?q=Clingy'), { ASSETS: assets });
+  assert.equal(reqRes.status, 200);
+  assert.ok((await reqRes.json()).total > 0);
+
+  const negRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/negotiation?q=Upbeat'), { ASSETS: assets });
+  assert.equal(negRes.status, 200);
+  assert.equal((await negRes.json()).personality, 'Upbeat');
+
+  const recRes = await handler(new Request('https://example.workers.dev/api/v1/p5r/recommend?nullOrBetter=Phys&maxLevel=45&includeDlc=false'), { ASSETS: assets });
+  assert.equal(recRes.status, 200);
+  const recData = await recRes.json();
+  assert.equal(recData.includeDlc, false);
+  assert.ok(recData.recommendations.length > 0);
+
+  // Bot webhook routes must NOT exist on the public Worker
+  const publicBot = await handler(new Request('https://example.workers.dev/webhooks/discord', { method: 'POST', body: '{}' }), { ASSETS: assets });
+  assert.equal(publicBot.status, 404);
+});
+
+test('POST /mcp runs completely stateless across separate Worker isolates and exposes annotations & prompts', async () => {
   const sharedStore = createMemoryVaultStore();
   const assets = createMockAssetsBinding();
   const isolateA = createWorkerHandler({ storeOverride: sharedStore });
   const isolateB = createWorkerHandler({ storeOverride: sharedStore });
+
+  // List tools & verify MCP annotations
+  const listRes = await isolateA(new Request('https://example.workers.dev/mcp', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/list', params: {} })
+  }), { ASSETS: assets });
+  const listBody = await listRes.json();
+  assert.equal(listBody.result.tools.length, 19);
+  const pathTool = listBody.result.tools.find(t => t.name === 'find_fusion_path');
+  assert.equal(pathTool.annotations.title, 'Find Multi-Step Fusion Path');
+  assert.equal(pathTool.annotations.readOnlyHint, true);
 
   // Call 1 hits Isolate A
   const r1 = await isolateA(new Request('https://example.workers.dev/mcp', {
@@ -57,12 +111,13 @@ test('POST /mcp runs completely stateless across separate Worker isolates', asyn
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       jsonrpc: '2.0', id: 1, method: 'tools/call',
-      params: { name: 'update_progress', arguments: { game: 'p5r', currentDay: '4/12', createIfMissing: true } }
+      params: { name: 'update_progress', arguments: { game: 'p5r', currentDay: '4/12', includeDlc: false, createIfMissing: true } }
     })
   }), { ASSETS: assets });
   const d1 = await r1.json();
   const syncKey = d1.result.structuredContent.syncKey;
   assert.ok(syncKey.startsWith('pc_'));
+  assert.equal(d1.result.structuredContent.progress.includeDlc, false);
 
   // Call 2 hits a completely fresh Isolate B with zero in-memory session state
   const r2 = await isolateB(new Request('https://example.workers.dev/mcp', {
@@ -116,91 +171,10 @@ test('D1VaultStore enforces optimistic version check in compareAndSwap', async (
   assert.equal(await store.compareAndSwap({ vaultId: 'v1', expectedVersion: 1, payload: { a: 3 }, updatedAt: 300 }), false, 'Stale version must fail CAS');
 });
 
-test('Public Worker does not host bot webhooks (404), while private Discord/Telegram handlers share a Vault', async () => {
-  const sharedStore = createMemoryVaultStore();
-  const assets = createMockAssetsBinding();
-  const handler = createWorkerHandler({ storeOverride: sharedStore });
-  const dataLoader = createFetchDataLoader({ fetcher: req => assets.fetch(req), baseUrl: 'https://assets.local' });
-  const toolkit = createPersonaToolkit({ dataLoader, vaultService: createVaultService(sharedStore) });
-
-  // Public Worker must NOT expose bot webhooks
-  const publicBot = await handler(new Request('https://example.workers.dev/webhooks/discord', { method: 'POST', body: '{}' }), { ASSETS: assets });
-  assert.equal(publicBot.status, 404);
-
-  // 1. Mint key via private Discord handler /sync
-  const discordSync = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 2, user: { id: 'disc_1' }, data: { name: 'sync', options: [] } })
-  }), {}, toolkit);
-  const syncBody = await discordSync.json();
-  assert.equal(syncBody.data.flags, 64, 'Sync key response must be ephemeral');
-  const keyMatch = /`(pc_[a-f0-9]+)`/.exec(syncBody.data.embeds[0].description);
-  assert.ok(keyMatch, 'Should return pc_... sync key in embed card');
-  const syncKey = keyMatch[1];
-
-  // 2. Update Ryuji rank
-  await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      type: 2, user: { id: 'disc_1' },
-      data: { name: 'rank', options: [{ name: 'arcana', value: 'Chariot' }, { name: 'rank', value: 7 }] }
-    })
-  }), {}, toolkit);
-
-  // 3. Link Telegram user to the SAME syncKey and mark 4/12 done
-  const tgSync = await handleTelegramWebhook(new Request('https://private.local/telegram', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ message: { chat: { id: 99 }, from: { id: 99 }, text: `/sync ${syncKey}` } })
-  }), {}, toolkit);
-  assert.equal(tgSync.status, 200);
-
-  const tgDone = await handleTelegramWebhook(new Request('https://private.local/telegram', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ message: { chat: { id: 99 }, from: { id: 99 }, text: '/done p5r 4/12' } })
-  }), {}, toolkit);
-  const tgDoneBody = await tgDone.json();
-  assert.match(tgDoneBody.replyText, /4\/13/);
-
-  // 4. Verify REST Vault progress shows BOTH Discord's Chariot Rank 7 and Telegram's 4/13 date!
-  const progRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
-    headers: { 'x-vault-key': syncKey }
-  }), { ASSETS: assets });
-  const prog = await progRes.json();
-  assert.equal(prog.currentDay, '4/13');
-  assert.equal(prog.socialLinkRanks.Chariot, 7);
-
-  // 5. Discord /sync rotate revokes old key while keeping progress intact
-  const rotRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 2, user: { id: 'disc_1' }, data: { name: 'sync', options: [{ name: 'rotate', value: true }] } })
-  }), {}, toolkit);
-  const rotBody = await rotRes.json();
-  assert.equal(rotBody.data.flags, 64);
-  const newKey = /`(pc_[a-f0-9]+)`/.exec(rotBody.data.embeds[0].description)?.[1];
-  assert.ok(newKey && newKey !== syncKey);
-
-  // Old key is revoked; new key still reads 4/13
-  const oldKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
-    headers: { 'x-vault-key': syncKey }
-  }), { ASSETS: assets });
-  assert.equal(oldKeyRes.status, 400);
-  const newKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
-    headers: { 'x-vault-key': newKey }
-  }), { ASSETS: assets });
-  assert.equal((await newKeyRes.json()).currentDay, '4/13');
-});
-
-test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist, and private Discord rich cards + autocomplete', async () => {
+test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate limit, and 256 KB cap', async () => {
   const assets = createMockAssetsBinding();
   const store = createMemoryVaultStore();
   const handler = createWorkerHandler({ storeOverride: store, mintLimitPerMinute: 2 });
-  const dataLoader = createFetchDataLoader({ fetcher: req => assets.fetch(req), baseUrl: 'https://assets.local' });
-  const toolkit = createPersonaToolkit({ dataLoader, vaultService: createVaultService(store) });
 
   // 1. Explicit CORS allowlist on /api/v1/vault/*
   const okCors = await handler(new Request('https://example.workers.dev/api/v1/vault', {
@@ -225,47 +199,41 @@ test('Worker enforces 256 KB cap, mint rate limit, explicit Vault CORS allowlist
   assert.equal(m3.status, 429);
   assert.equal(m3.headers.get('retry-after'), '60');
 
-  // 3. 256 KB payload cap returns 413
+  // 3. Patch progress and rotate key via REST
   const { syncKey } = await m1.json();
+  const patchRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress', {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json', 'x-vault-key': syncKey },
+    body: JSON.stringify({ game: 'p5r', currentDay: '4/13', setLinkRanks: { Chariot: 7 } })
+  }), { ASSETS: assets });
+  assert.equal(patchRes.status, 200);
+
+  const rotRes = await handler(new Request('https://example.workers.dev/api/v1/vault/rotate-key', {
+    method: 'POST',
+    headers: { 'x-vault-key': syncKey }
+  }), { ASSETS: assets });
+  assert.equal(rotRes.status, 200);
+  const { syncKey: newKey } = await rotRes.json();
+  assert.ok(newKey.startsWith('pc_') && newKey !== syncKey);
+
+  // Old key is revoked; new key reads preserved progress
+  const oldKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
+    headers: { 'x-vault-key': syncKey }
+  }), { ASSETS: assets });
+  assert.equal(oldKeyRes.status, 400);
+  const newKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
+    headers: { 'x-vault-key': newKey }
+  }), { ASSETS: assets });
+  const prog = await newKeyRes.json();
+  assert.equal(prog.currentDay, '4/13');
+  assert.equal(prog.socialLinkRanks.Chariot, 7);
+
+  // 4. 256 KB payload cap returns 413
   const hugeBody = JSON.stringify({ backup: { pad: 'x'.repeat(270 * 1024) } });
   const tooBig = await handler(new Request('https://example.workers.dev/api/v1/vault/backup', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-vault-key': syncKey },
+    headers: { 'content-type': 'application/json', 'x-vault-key': newKey },
     body: hugeBody
   }), { ASSETS: assets });
   assert.equal(tooBig.status, 413);
-
-  // 4. Private Discord handler autocomplete (type: 4) + /persona + /skill + /build rich cards
-  const autoRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 4, user: { id: 'u1' }, data: { name: 'fuse', options: [{ name: 'persona', value: 'Yoshi', focused: true }] } })
-  }), {}, toolkit);
-  const autoBody = await autoRes.json();
-  assert.equal(autoBody.type, 8);
-  assert.ok(autoBody.data.choices.some(c => c.value === 'Yoshitsune'));
-
-  const personaRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'persona', options: [{ name: 'persona', value: 'Yoshitsune' }] } })
-  }), {}, toolkit);
-  const personaBody = await personaRes.json();
-  assert.equal(personaBody.data.embeds[0].color, 0xE53935);
-  assert.match(personaBody.data.embeds[0].thumbnail.url, /yoshitsune\.webp$/);
-  assert.ok(personaBody.data.components.length > 0);
-
-  const skillRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'skill', options: [{ name: 'skill', value: 'Arms Master' }] } })
-  }), {}, toolkit);
-  assert.match((await skillRes.json()).data.embeds[0].title, /Arms Master/);
-
-  const buildRes = await handleDiscordWebhook(new Request('https://private.local/discord', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 2, user: { id: 'u1' }, data: { name: 'build', options: [{ name: 'target', value: 'Lilith' }, { name: 'skills', value: 'Agi' }] } })
-  }), {}, toolkit);
-  assert.match((await buildRes.json()).data.embeds[0].title, /Lilith Skill Build/);
 });

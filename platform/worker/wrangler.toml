@@ -9,7 +9,6 @@ binding = "ASSETS"
 run_worker_first = true
 
 # Cloudflare D1 SQLite Free Tier: 5M reads/day, 100k writes/day, 5 GB storage
-# Create once with: wrangler d1 create persona-vault
 [[d1_databases]]
 binding = "VAULT_DB"
 database_name = "persona-vault"
@@ -19,16 +18,3 @@ migrations_dir = "migrations"
 # Explicit CORS allowlist for /api/v1/vault/* (Web PWA on GitHub Pages)
 [vars]
 ALLOWED_ORIGINS = "https://sentovibes.github.io"
-
-# Optional Cloudflare Rate Limiting binding (uncomment if enabled on your Cloudflare plan;
-# the Worker also enforces a built-in 5/min per-IP sliding-window fallback automatically).
-# [[unsafe.bindings]]
-# name = "VAULT_MINT_LIMITER"
-# type = "ratelimit"
-# namespace_id = "1001"
-# simple = { limit = 5, period = 60 }
-
-# Optional bot secrets (set via `wrangler secret put ...`):
-# - DISCORD_PUBLIC_KEY
-# - TELEGRAM_BOT_TOKEN
-# - TELEGRAM_WEBHOOK_SECRET

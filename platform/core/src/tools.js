@@ -1,5 +1,19 @@
-import { GAME_LABELS, VALID_GAMES, decodeResists, normalizeGameId } from './constants.js';
-import { calcFusionRecipes, calcTriangleRecipes, estimatePersonaCost, fuseForward, fusionArcana, fusionLevel, getRecipeTotalCost, indexFusionData } from './fusion.js';
+import { GAME_LABELS, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
+import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
+import {
+  buildFusionTree,
+  calcCraftableFromOwned,
+  calcForwardFusionsFrom,
+  calcFusionRecipes,
+  calcTriangleRecipes,
+  estimatePersonaCost,
+  fuseForward,
+  fusionArcana,
+  fusionLevel,
+  getRecipeTotalCost,
+  indexFusionData
+} from './fusion.js';
+import { findFusionPaths } from './fusion-path.js';
 import { DayPlanner, LinkAvailability } from './planner.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
@@ -115,20 +129,45 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'fuse_personas',
-    description: 'Forward fusion (2-way, 3-way triangle, special, treasure demon) OR reverse fusion recipes sorted by cheapest Yen cost.',
+    description: 'Versatile Fusion Calculator: forward fusion (ingredients), cheapest reverse recipes (target), 2-step owned fusion tree (target + buildTree), forward explorer from one Persona (from), or all new Personas craftable right now from your Vault (craftableFromOwned).',
     inputSchema: {
       type: 'object',
       properties: {
         game: { type: 'string', description: GAME_DESC },
         ingredients: { type: 'array', items: { type: 'string' }, description: '2+ Persona names to fuse forward' },
-        target: { type: 'string', description: 'Target Persona name for reverse recipe lookup' },
+        target: { type: 'string', description: 'Target Persona name for reverse recipe lookup or fusion tree' },
+        from: { type: 'string', description: 'Explore what Personas you can fuse using this Persona as an ingredient' },
+        craftableFromOwned: { type: 'boolean', description: 'List new Personas you can fuse right now using only Personas registered in your Vault' },
+        buildTree: { type: 'boolean', description: 'Build a multi-step fusion tree for `target` prioritizing owned Personas as leaves' },
+        maxLevel: { type: 'integer', description: 'Optional protagonist level cap (1-99) for craftableFromOwned or buildTree' },
         includeTriangle: { type: 'boolean', description: 'Include 3-way triangle recipes (P3FES/P3P/P4/P4G)' },
         ownedOnly: { type: 'boolean', description: 'Only return recipes using Personas registered in the user vault' },
+        includeDlc: { type: 'boolean', description: 'Include DLC Personas in recipes (falls back to Vault preference, default true)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis fusion table' },
         limit: { type: 'integer', description: 'Max recipes returned (default 8)' },
-        syncKey: { type: 'string', description: 'Optional Vault Sync Key for ownedOnly filtering' }
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key for owned Personas & DLC preference' }
       },
       required: ['game']
+    }
+  },
+  {
+    name: 'find_fusion_path',
+    description: 'Find the cheapest multi-step fusion chain (1 to 4 steps) turning one Persona into another using bidirectional meet-in-the-middle search. Respects DLC filters, player level cap, and Vault-owned Personas.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        from: { type: 'string', description: 'Starting Persona name (e.g. "Satanael", "Pixie")' },
+        to: { type: 'string', description: 'Target Persona name (e.g. "Alice", "Jack Frost")' },
+        maxSteps: { type: 'integer', minimum: 1, maximum: 4, description: 'Maximum fusion steps allowed (1-4, default 4)' },
+        includeDlc: { type: 'boolean', description: 'Include DLC Personas as fusion ingredients (defaults to Vault preference or true)' },
+        ownedOnly: { type: 'boolean', description: 'Only use partner Personas registered in the user Vault' },
+        playerLevel: { type: 'integer', minimum: 1, maximum: 99, description: 'Optional protagonist level cap for intermediate/target results' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis fusion table' },
+        limit: { type: 'integer', minimum: 1, maximum: 8, description: 'Max paths returned (default 3, max 8)' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key (pc_...) for owned tags & DLC preference' }
+      },
+      required: ['game', 'from', 'to']
     }
   },
   {
@@ -141,9 +180,10 @@ export const TOOL_DEFINITIONS = [
         target: { type: 'string', description: 'Target Persona name' },
         skills: { type: 'array', items: { type: 'string' }, description: 'Up to 4 desired skill names' },
         playerLevel: { type: 'integer', description: 'Optional player level cap (1-99)' },
+        includeDlc: { type: 'boolean', description: 'Include DLC Personas in skill routes (falls back to Vault preference, default true)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis compendium' },
         limit: { type: 'integer', description: 'Max routes returned (default 5)' },
-        syncKey: { type: 'string', description: 'Optional Vault Sync Key to rank by owned Personas' }
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key to rank by owned Personas & DLC preference' }
       },
       required: ['game', 'target', 'skills']
     }
@@ -251,6 +291,7 @@ export const TOOL_DEFINITIONS = [
           items: { type: 'object' }
         },
         noSpoilersMode: { type: 'boolean', description: 'Toggle date-based No Spoilers Mode' },
+        includeDlc: { type: 'boolean', description: 'Save DLC Persona preference for fusion & skill route calculations (syncs with Android & Web)' },
         episodeAigis: { type: 'boolean', description: 'Flag completed requests as Episode Aigis' },
         syncKey: { type: 'string', description: 'Vault Sync Key (pc_...) — if omitted in cloud mode, pass createIfMissing: true to mint a new key' },
         createIfMissing: { type: 'boolean', description: 'Mint a new Vault Sync Key if none is provided' }
@@ -281,6 +322,75 @@ export const TOOL_DEFINITIONS = [
     }
   },
   {
+    name: 'get_skill',
+    description: 'Look up a skill’s exact cost, power, element, effect, every Persona that learns it (with level & owned status), Electric Chair / Fusion Alarm Skill Card itemizers, and Skill Card drop/shop locations.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        name: { type: 'string', description: 'Skill name (e.g. "Arms Master", "Concentrate", "Hassou Tobi")' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis Persona learner table' },
+        limit: { type: 'integer', description: 'Max learners returned (default 15)' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key to highlight owned learners' }
+      },
+      required: ['game', 'name']
+    }
+  },
+  {
+    name: 'get_requests',
+    description: 'Browse or search Velvet Room Requests & Side Quests (Elizabeth 101, Theodore, Margaret, Mementos, P4G Quests), with pendingOnly Vault filtering, date filtering, and walkthrough hints.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        query: { type: 'string', description: 'Optional keyword (request name, target shadow, item, or reward)' },
+        date: { type: 'string', description: 'Optional in-game date (e.g. "5/7") to filter requests available on or before that date' },
+        pendingOnly: { type: 'boolean', description: 'Hide requests already marked complete in your Vault' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis requests' },
+        limit: { type: 'integer', description: 'Max requests returned (default 12)' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key to track completed requests' }
+      },
+      required: ['game']
+    }
+  },
+  {
+    name: 'get_negotiation',
+    description: 'Get Shadow Negotiation guide (personality response matrix for Upbeat/Timid/Gloomy/Irritable, Sun Confidant perks, and specific Shadow personality lookup) or P3/P4 Shuffle Time mechanics.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        query: { type: 'string', description: 'Optional personality type (e.g. "Upbeat", "Gloomy") or Shadow name' }
+      },
+      required: ['game']
+    }
+  },
+  {
+    name: 'recommend_personas',
+    description: 'Tactical Persona Finder & Boss Counter Engine: find and rank Personas by elemental immunities (Null/Repel/Drain), resistances, no-weakness constraints, skills/elements learned, level cap, or automatically counter a specific Enemy/Boss (spoiler-safe).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        counterEnemy: { type: 'string', description: 'Optional Enemy or Boss name to automatically build counter recommendations for' },
+        nullOrBetter: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must Null, Repel, or Drain (e.g. ["Phys", "Curse"])' },
+        resists: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must at least Resist (Rs/Nu/Rp/Dr)' },
+        notWeakTo: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must NOT be Weak to' },
+        hasElement: { type: 'string', description: 'Require learning at least one skill of this element (e.g. "Psy", "Healing")' },
+        hasSkill: { type: 'string', description: 'Require learning this specific skill (e.g. "Charge", "Debilitate")' },
+        arcana: { type: 'string', description: 'Optional Arcana filter' },
+        maxLevel: { type: 'integer', description: 'Optional max Persona level (1-99)' },
+        includeDlc: { type: 'boolean', description: 'Include DLC Personas in recommendations (falls back to Vault preference, default true)' },
+        ownedOnly: { type: 'boolean', description: 'Restrict to Personas registered in your Vault' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis compendium' },
+        revealSpoilers: { type: 'boolean', description: 'Reveal spoiler boss if counterEnemy is a late-game boss' },
+        limit: { type: 'integer', description: 'Max Personas returned (default 8)' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key for owned tags & spoiler date' }
+      },
+      required: ['game']
+    }
+  },
+  {
     name: 'sync_backup',
     description: 'Export or merge-import a full Persona Companion App JSON backup (100% compatible with Android app & Web PWA).',
     inputSchema: {
@@ -295,14 +405,46 @@ export const TOOL_DEFINITIONS = [
   }
 ];
 
+const TOOL_ANNOTATIONS = {
+  search_game_data: { title: 'Search Persona Compendium & Guides', readOnlyHint: true, idempotentHint: true },
+  get_persona: { title: 'Get Persona Stats & Skills', readOnlyHint: true, idempotentHint: true },
+  fuse_personas: { title: 'Fusion Calculator & Owned Explorer', readOnlyHint: true, idempotentHint: true },
+  find_fusion_path: { title: 'Find Multi-Step Fusion Path', readOnlyHint: true, idempotentHint: true },
+  plan_skill_route: { title: 'Plan Skill Inheritance Route', readOnlyHint: true, idempotentHint: true },
+  get_enemy_or_boss: { title: 'Get Enemy Weaknesses & Boss Guide', readOnlyHint: true, idempotentHint: true },
+  get_social_link: { title: 'Get Social Link / Confidant Guide', readOnlyHint: true, idempotentHint: true },
+  get_classroom_answer: { title: 'Get Classroom & Crossword Answers', readOnlyHint: true, idempotentHint: true },
+  get_shop_or_item: { title: 'Get Shop Trades & Item Sources', readOnlyHint: true, idempotentHint: true },
+  get_today_plan: { title: 'Get Daily Playthrough Briefing', readOnlyHint: true, idempotentHint: true },
+  get_progress: { title: 'Read Playthrough Vault Progress', readOnlyHint: true, idempotentHint: true },
+  update_progress: { title: 'Save Playthrough Progress', readOnlyHint: false, idempotentHint: false },
+  get_weapon_fusion: { title: 'P3R Mayoido Weapon Fusion', readOnlyHint: true, idempotentHint: true },
+  rotate_sync_key: { title: 'Rotate Vault Sync Key', readOnlyHint: false, idempotentHint: false },
+  get_skill: { title: 'Get Skill Learners & Card Sources', readOnlyHint: true, idempotentHint: true },
+  get_requests: { title: 'Get Velvet Room Requests & Quests', readOnlyHint: true, idempotentHint: true },
+  get_negotiation: { title: 'Get Shadow Negotiation Guide', readOnlyHint: true, idempotentHint: true },
+  recommend_personas: { title: 'Recommend Counter Personas', readOnlyHint: true, idempotentHint: true },
+  sync_backup: { title: 'Export or Merge-Import Backup JSON', readOnlyHint: false, idempotentHint: false }
+};
+
+for (const tool of TOOL_DEFINITIONS) {
+  if (TOOL_ANNOTATIONS[tool.name]) tool.annotations = TOOL_ANNOTATIONS[tool.name];
+}
+
 export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVaultId = null }) {
   const fusionCache = new Map();
 
-  async function getFusionIndex(gameId, { aigis = false } = {}) {
-    const cacheKey = `${gameId}:${aigis ? 1 : 0}`;
+  async function getFusionIndex(gameId, { aigis = false, includeDlc = true, ownedSet = new Set(), pinnedNames = [] } = {}) {
+    const pinnedKey = includeDlc ? '' : [...new Set([...ownedSet, ...pinnedNames.filter(Boolean)])].sort().join(',');
+    const cacheKey = `${gameId}:${aigis ? 1 : 0}:${includeDlc ? 1 : 0}:${pinnedKey}`;
     if (fusionCache.has(cacheKey)) return fusionCache.get(cacheKey);
     const bundle = await dataLoader.getFusionBundle(gameId, { aigis });
-    const idx = indexFusionData(gameId, bundle.personas, bundle.special, bundle.chart, bundle.gemChart);
+    const personaMap = includeDlc
+      ? bundle.personas
+      : filterCompendiumMap(bundle.personas, { includeDlc: false, ownedSet, pinnedNames });
+    const idx = indexFusionData(gameId, personaMap, bundle.special, bundle.chart, bundle.gemChart);
+    // Bound cache size for custom owned/pinned non-DLC views
+    if (fusionCache.size > 48) fusionCache.clear();
     fusionCache.set(cacheKey, idx);
     return idx;
   }
@@ -439,22 +581,55 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async fuse_personas(args, ctx) {
       const game = requireGame(args.game);
-      const idx = await getFusionIndex(game, { aigis: Boolean(args.aigis) });
+      const vault = await loadVaultContext(args, ctx);
+      const owned = ownedSetFor(vault?.payload, game);
+      const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
+      const pinned = [args.target, args.from, ...(args.ingredients || [])].filter(Boolean);
+      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const resolvedPinned = pinned.map(n => findByName(fullIdx.personaMap, n)?.name || n);
+      const idx = effectiveIncludeDlc
+        ? fullIdx
+        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: resolvedPinned });
       const limit = clampLimit(args.limit, 8, 25);
+      const maxLevel = Number(args.maxLevel) || 99;
+
+      if (args.craftableFromOwned) {
+        if (owned.size < 2) {
+          return {
+            game,
+            mode: 'craftable_from_owned',
+            includeDlc: effectiveIncludeDlc,
+            ownedCount: owned.size,
+            craftable: [],
+            note: 'Register at least 2 Personas in your Vault (via update_progress) to see what you can fuse right now.'
+          };
+        }
+        const craftable = calcCraftableFromOwned(idx, owned, { maxLevel, limit });
+        return { game, mode: 'craftable_from_owned', includeDlc: effectiveIncludeDlc, ownedCount: owned.size, maxLevel, totalShown: craftable.length, craftable };
+      }
+
+      if (args.from) {
+        const found = findByName(idx.personaMap, args.from);
+        if (!found) return { error: `Persona "${args.from}" not found in ${GAME_LABELS[game]}.` };
+        const outputs = calcForwardFusionsFrom(idx, found.name, { owned, limit });
+        return { game, mode: 'forward_from', includeDlc: effectiveIncludeDlc, source: found.name, totalShown: outputs.length, fusions: outputs };
+      }
 
       if (Array.isArray(args.ingredients) && args.ingredients.length >= 2) {
         const resolved = args.ingredients.map(n => findByName(idx.personaMap, n)?.name || n);
         const result = fuseForward(idx, resolved);
-        if (!result) return { game, mode: 'forward', ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.' };
+        if (!result) return { game, mode: 'forward', includeDlc: effectiveIncludeDlc, ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.' };
         return {
           game,
           mode: 'forward',
+          includeDlc: effectiveIncludeDlc,
           ingredients: resolved,
           result: {
             name: result.name,
             arcana: fusionArcana(result.data),
             level: fusionLevel(result.data),
             isSpecial: result.isSpecial,
+            isDlc: isDlcPersona(result.data),
             affinities: decodeResists(game, result.data.resists)
           }
         };
@@ -463,8 +638,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (args.target) {
         const found = findByName(idx.personaMap, args.target);
         if (!found) return { error: `Persona "${args.target}" not found in ${GAME_LABELS[game]}.` };
-        const vault = await loadVaultContext(args, ctx);
-        const owned = ownedSetFor(vault?.payload, game);
+        if (args.buildTree) {
+          const tree = buildFusionTree(idx, found.name, { owned, maxDepth: 2, maxLevel });
+          return { game, mode: 'tree', includeDlc: effectiveIncludeDlc, target: found.name, maxLevel, tree };
+        }
         let recipes = calcFusionRecipes(idx, found.name);
         if (args.includeTriangle && !idx.isTriangular) {
           recipes = [...recipes, ...calcTriangleRecipes(idx, found.name, 40)]
@@ -476,6 +653,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return {
           game,
           mode: 'reverse',
+          includeDlc: effectiveIncludeDlc,
           target: found.name,
           isSpecial: Boolean(idx.specialData[found.name]),
           totalRecipes: recipes.length,
@@ -486,17 +664,50 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         };
       }
 
-      return { error: 'Provide either "ingredients" (2+ Persona names) for forward fusion, or "target" for reverse recipes.' };
+      return { error: 'Provide "ingredients", "target", "from", or "craftableFromOwned: true".' };
+    },
+
+    async find_fusion_path(args, ctx) {
+      const game = requireGame(args.game);
+      const vault = await loadVaultContext(args, ctx);
+      const owned = ownedSetFor(vault?.payload, game);
+      const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
+      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const start = findByName(fullIdx.personaMap, args.from);
+      const goal = findByName(fullIdx.personaMap, args.to);
+      if (!start) return { error: `Unknown starting Persona "${args.from}" in ${GAME_LABELS[game]}.` };
+      if (!goal) return { error: `Unknown target Persona "${args.to}" in ${GAME_LABELS[game]}.` };
+
+      const idx = effectiveIncludeDlc
+        ? fullIdx
+        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: [start.name, goal.name] });
+
+      return findFusionPaths({
+        fusionIndex: idx,
+        fromName: start.name,
+        toName: goal.name,
+        maxSteps: args.maxSteps ?? 4,
+        includeDlc: effectiveIncludeDlc,
+        ownedOnly: Boolean(args.ownedOnly),
+        playerLevel: args.playerLevel ?? 99,
+        vault,
+        ownedSet: owned,
+        limit: args.limit ?? 3
+      });
     },
 
     async plan_skill_route(args, ctx) {
       const game = requireGame(args.game);
-      const idx = await getFusionIndex(game, { aigis: Boolean(args.aigis) });
-      const skillsList = await dataLoader.getSkills(game);
-      const target = findByName(idx.personaMap, args.target);
-      if (!target) return { error: `Persona "${args.target}" not found in ${GAME_LABELS[game]}.` };
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
+      const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
+      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const target = findByName(fullIdx.personaMap, args.target);
+      if (!target) return { error: `Persona "${args.target}" not found in ${GAME_LABELS[game]}.` };
+      const idx = effectiveIncludeDlc
+        ? fullIdx
+        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: [target.name] });
+      const skillsList = await dataLoader.getSkills(game);
       const plan = planSkills({
         fusionIndex: idx,
         skillsList,
@@ -509,6 +720,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (!plan) return { error: 'Could not build skill plan; provide at least 1 valid skill.' };
       return {
         game,
+        includeDlc: effectiveIncludeDlc,
         target: plan.targetName,
         naturalSkills: plan.naturalSkills,
         planned: plan.planned,
@@ -700,21 +912,36 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           error: 'No date provided and no currentDay saved in Vault. Pass date (e.g. "5/10") or call update_progress first.'
         };
       }
-      const [months, questions, crosswords, deadlines] = await Promise.all([
+      const sp = spoilerSettings(vault?.payload, game);
+      const femc = Boolean(args.femc) || vault?.payload?.preferences?.p3p_protagonist === 'FEMC';
+      const [months, questions, crosswords, deadlines, links, requests, spoilerDates] = await Promise.all([
         dataLoader.getDayGuides(game),
         dataLoader.getClassroom(game),
         dataLoader.getCrosswords(game),
-        dataLoader.getLinkDeadlines(game)
+        dataLoader.getLinkDeadlines(game),
+        dataLoader.getSocialLinks(game, { femc }),
+        dataLoader.getRequests(game),
+        sp.enabled ? dataLoader.getSpoilerDates() : Promise.resolve({})
       ]);
       const timeline = DayPlanner.buildTimeline(months, questions, crosswords);
       const todayEntry = timeline.find(d => d.date === date) || { date, month: DayPlanner.monthName(date), guide: null, questions: [], crosswords: [] };
       const weekdayIdx = DayPlanner.weekday(game, date);
       const completed = Boolean(vault?.payload?.completedDayTasks?.includes(DayPlanner.dayKey(game, date)));
-      const warnings = LinkAvailability.deadlineWarnings(
-        game, date, deadlines,
-        vault?.payload?.socialLinkRanks || {},
-        vault?.payload?.maxedSocialLinks || []
-      );
+      const ranks = vault?.payload?.socialLinkRanks || {};
+      const maxed = vault?.payload?.maxedSocialLinks || [];
+      const pinned = vault?.payload?.pinnedSocialLinks || [];
+
+      const availableLinks = LinkAvailability.forDay(game, todayEntry, timeline, links, {
+        rankOf: arcana => (maxed.includes(`${game}_${arcana}`) ? 10 : (ranks[`${game}_${arcana}`] || 0)),
+        isPinned: arcana => pinned.includes(`${game}_${arcana}`),
+        isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates })
+      });
+
+      const unlockingRequests = (requests || [])
+        .filter(r => DayPlanner.parseRequestDate(r.available)?.date === date)
+        .map(r => ({ name: r.name, target: r.target || undefined, deadline: r.deadline || undefined, reward: r.reward || undefined }));
+
+      const warnings = LinkAvailability.deadlineWarnings(game, date, deadlines, ranks, maxed);
 
       return {
         game,
@@ -725,6 +952,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         guide: todayEntry.guide,
         classroomAnswers: todayEntry.questions,
         crosswords: todayEntry.crosswords,
+        availableLinks,
+        unlockingRequests,
         upcoming: DayPlanner.upcoming(timeline, date),
         deadlineWarnings: warnings
       };
@@ -771,7 +1000,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         ok: true,
         version: updated.version,
-        ...(mintedSyncKey || vault.newSyncKey ? { syncKey: mintedSyncKey || vault.newSyncKey, note: 'Save this syncKey to reuse your playthrough across Gemini, ChatGPT, Claude, Discord, Telegram, and the Web PWA.' } : {}),
+        ...(mintedSyncKey || vault.newSyncKey ? { syncKey: mintedSyncKey || vault.newSyncKey, note: 'Save this syncKey to reuse your playthrough across Gemini, ChatGPT, Claude, and the Web PWA.' } : {}),
         progress: summary
       };
     },
@@ -838,7 +1067,268 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         vaultId: rotated.vaultId,
         syncKey: rotated.syncKey,
         version: rotated.version,
-        note: 'Previous Sync Key is immediately revoked. Save this new pc_... key for your AI clients, Discord/Telegram, and Web PWA.'
+        note: 'Previous Sync Key is immediately revoked. Save this new pc_... key for your AI clients and Web PWA.'
+      };
+    },
+
+    async get_skill(args, ctx) {
+      const game = requireGame(args.game);
+      const limit = clampLimit(args.limit, 15, 30);
+      const [skills, personas, items, vault] = await Promise.all([
+        dataLoader.getSkills(game),
+        dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) }),
+        dataLoader.getItems(game),
+        loadVaultContext(args, ctx)
+      ]);
+      const sk = findByName(skills, args.name);
+      if (!sk) return { error: `Skill "${args.name}" not found in ${GAME_LABELS[game]}.` };
+
+      const owned = ownedSetFor(vault?.payload, game);
+      const learners = [];
+      const itemizers = [];
+      for (const [pName, p] of Object.entries(personas)) {
+        if (p.skills && Object.hasOwn(p.skills, sk.name)) {
+          const lv = Number(p.skills[sk.name]);
+          learners.push({
+            persona: pName,
+            arcana: fusionArcana(p),
+            baseLevel: fusionLevel(p),
+            learnAt: lv < 1 ? 'Innate' : lv >= 100 ? 'Special' : `Lv. ${Math.floor(lv)}`,
+            learnLevelNum: lv < 1 ? fusionLevel(p) : Math.floor(lv),
+            owned: owned.has(pName)
+          });
+        }
+        if (p.item === sk.name) itemizers.push({ persona: pName, method: 'Electric Chair / Itemize', owned: owned.has(pName) });
+        if (p.itemr === sk.name) itemizers.push({ persona: pName, method: 'Fusion Alarm Itemize', owned: owned.has(pName) });
+      }
+      learners.sort((a, b) => Number(b.owned) - Number(a.owned) || a.learnLevelNum - b.learnLevelNum || a.persona.localeCompare(b.persona));
+
+      const cardItem = items.find(i =>
+        i.category === 'Skill Card' &&
+        (looseNorm(i.name) === looseNorm(sk.name) || normText(i.effect || i.description).includes(`teaches ${normText(sk.name)}`))
+      );
+
+      return {
+        game,
+        name: sk.name,
+        element: sk.element || sk.type || '',
+        cost: sk.cost ? `${sk.cost}${sk.costType ? ` ${sk.costType}` : ''}` : '',
+        power: sk.power || null,
+        accuracy: sk.accuracy || null,
+        target: sk.target || '',
+        effect: sk.effect || sk.description || '',
+        totalLearners: learners.length,
+        learnedBy: learners.slice(0, limit).map(({ learnLevelNum, ...rest }) => rest),
+        skillCardItemizers: itemizers,
+        skillCardLocation: cardItem?.location || null
+      };
+    },
+
+    async get_requests(args, ctx) {
+      const game = requireGame(args.game);
+      const aigis = Boolean(args.aigis);
+      const limit = clampLimit(args.limit, 12, 30);
+      const [requests, questGuides, vault] = await Promise.all([
+        dataLoader.getRequests(game, { aigis }),
+        dataLoader.getQuestGuides(game),
+        loadVaultContext(args, ctx)
+      ]);
+      const completedSet = new Set(
+        (vault?.payload?.completedRequests || [])
+          .filter(r => r.gameId === game && Boolean(r.episodeAigis) === aigis && r.isCompleted !== false)
+          .map(r => looseNorm(r.name))
+      );
+
+      const q = normText(args.query);
+      const byDate = args.date ? DayPlanner.ordinal(args.date) : null;
+      const guideMap = new Map();
+      for (const group of questGuides || []) {
+        for (const qItem of group.quests || []) {
+          if (qItem.name) guideMap.set(looseNorm(qItem.name), qItem);
+        }
+      }
+
+      const filtered = requests.filter(r => {
+        const done = completedSet.has(looseNorm(r.name));
+        if (args.pendingOnly && done) return false;
+        if (byDate !== null) {
+          const parsed = DayPlanner.parseRequestDate(r.available);
+          const at = parsed ? DayPlanner.ordinal(parsed.date) : null;
+          if (at !== null && at > byDate) return false;
+        }
+        if (q) {
+          const hay = `${r.name} ${r.available || ''} ${r.target || ''} ${r.target_enemy || ''} ${r.demon_form || ''} ${r.location || ''} ${r.description || ''} ${r.reward || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return {
+        game: aigis && game === 'p3r' ? 'p3r_aigis' : game,
+        total: filtered.length,
+        completedCount: completedSet.size,
+        requests: filtered.slice(0, limit).map(r => {
+          const g = guideMap.get(looseNorm(r.name));
+          return {
+            name: r.name,
+            available: r.available || '',
+            deadline: r.deadline || undefined,
+            target: r.target || undefined,
+            targetEnemy: r.target_enemy || undefined,
+            shadow: r.demon_form || undefined,
+            weakness: r.weakness || undefined,
+            location: r.location || undefined,
+            reward: r.reward || undefined,
+            description: r.description || g?.solution || g?.guide || undefined,
+            completed: completedSet.has(looseNorm(r.name))
+          };
+        })
+      };
+    },
+
+    async get_negotiation(args) {
+      const game = requireGame(args.game);
+      const series = seriesOf(game);
+      const data = await dataLoader.getNegotiationData(series);
+      if (!data) return { error: `No negotiation / shuffle data found for ${GAME_LABELS[game]}.` };
+      const q = normText(args.query);
+      if (!q) return { game, series, data };
+
+      // Check personality matrix match (e.g. Upbeat, Timid, Gloomy, Irritable)
+      const matrix = data.personality_matrix || {};
+      const pMatch = Object.entries(matrix).find(([k]) => k.toLowerCase().includes(q));
+      if (pMatch) {
+        return { game, personality: pMatch[0], guide: pMatch[1], sunPerks: data.sun_confidant_perks || undefined };
+      }
+
+      // Check enemy/shadow personality lookup if present
+      const enemies = await dataLoader.getEnemies(game);
+      const enemy = findByName(enemies, args.query);
+      if (enemy?.personality) {
+        return {
+          game,
+          enemy: enemy.name,
+          personality: enemy.personality,
+          guide: matrix[enemy.personality] || null
+        };
+      }
+      return { game, series, query: args.query, data };
+    },
+
+    async recommend_personas(args, ctx) {
+      const game = requireGame(args.game);
+      const limit = clampLimit(args.limit, 8, 20);
+      const maxLevel = Number(args.maxLevel) || 99;
+      const [personas, skillsList, enemies, bossGuides, vault, spoilerDates] = await Promise.all([
+        dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) }),
+        dataLoader.getSkills(game),
+        args.counterEnemy ? dataLoader.getEnemies(game) : Promise.resolve([]),
+        args.counterEnemy ? dataLoader.getBossGuides(game) : Promise.resolve([]),
+        loadVaultContext(args, ctx),
+        dataLoader.getSpoilerDates()
+      ]);
+
+      const owned = ownedSetFor(vault?.payload, game);
+      const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
+      const eligiblePersonas = effectiveIncludeDlc
+        ? personas
+        : filterCompendiumMap(personas, { includeDlc: false, ownedSet: owned });
+      const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
+      const skillElemMap = new Map();
+      for (const s of skillsList) {
+        if (s.name) skillElemMap.set(s.name, s.element || s.type || '');
+      }
+
+      let targetWeaknesses = [];
+      let avoidWeaknesses = new Set((args.notWeakTo || []).map(normText));
+      let enemySummary = null;
+
+      if (args.counterEnemy) {
+        const enemy = findByName(enemies, args.counterEnemy);
+        const guide = findByName(bossGuides, args.counterEnemy);
+        if (!enemy && !guide) return { error: `Enemy or boss "${args.counterEnemy}" not found in ${GAME_LABELS[game]}.` };
+        const hidden = (enemy && hidesBoss({ enabled: sp.enabled, gameId: game, name: enemy.name, currentDate: sp.currentDate, spoilerDates }))
+          || (!enemy && guide && hidesBossGuide({ enabled: sp.enabled, gameId: game, title: guide.name, currentDate: sp.currentDate, spoilerDates }));
+        if (hidden) {
+          return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
+        }
+        const enemyAff = enemy ? decodeResists(game, enemy.resists) : {};
+        targetWeaknesses = Object.entries(enemyAff).filter(([, v]) => v === 'Wk').map(([e]) => e);
+        for (const skName of enemy?.skills || []) {
+          const el = skillElemMap.get(skName);
+          if (el && !/support|recovery|healing|passive|almighty|ailment/i.test(el)) {
+            avoidWeaknesses.add(normText(el));
+          }
+        }
+        enemySummary = {
+          name: enemy?.name || guide?.name,
+          level: enemy?.level ?? guide?.level,
+          weaknesses: targetWeaknesses,
+          attackElements: [...avoidWeaknesses]
+        };
+      }
+
+      const IMMUNE = new Set(['Nu', 'Rp', 'Dr']);
+      const RESIST = new Set(['Rs', 'Nu', 'Rp', 'Dr']);
+      const needNull = (args.nullOrBetter || []).map(normText);
+      const needRes = (args.resists || []).map(normText);
+      const wantElem = normText(args.hasElement);
+      const wantSkill = normText(args.hasSkill);
+      const wantArcana = normText(args.arcana);
+
+      const candidates = [];
+      for (const [name, p] of Object.entries(eligiblePersonas)) {
+        const level = fusionLevel(p);
+        if (level > maxLevel) continue;
+        if (args.ownedOnly && !owned.has(name)) continue;
+        if (wantArcana && normText(fusionArcana(p)) !== wantArcana) continue;
+
+        const aff = decodeResists(game, p.resists);
+        const affLower = Object.fromEntries(Object.entries(aff).map(([k, v]) => [normText(k), v]));
+        if (needNull.some(e => !IMMUNE.has(affLower[e]))) continue;
+        if (needRes.some(e => !RESIST.has(affLower[e]))) continue;
+        if ([...avoidWeaknesses].some(e => affLower[e] === 'Wk')) continue;
+
+        const pSkills = Object.keys(p.skills || {});
+        if (wantSkill && !pSkills.some(s => normText(s).includes(wantSkill))) continue;
+        if (wantElem && !pSkills.some(s => normText(skillElemMap.get(s)).includes(wantElem))) continue;
+
+        let score = 0;
+        const weakCount = Object.values(aff).filter(v => v === 'Wk').length;
+        const immuneCount = Object.values(aff).filter(v => IMMUNE.has(v)).length;
+        score += immuneCount * 4 - weakCount * 3;
+        if (owned.has(name)) score += 3;
+
+        const hitsWeakness = [];
+        for (const w of targetWeaknesses) {
+          const hit = pSkills.find(s => normText(skillElemMap.get(s)) === normText(w));
+          if (hit) { score += 12; hitsWeakness.push(`${hit} (${w})`); }
+        }
+        for (const atkEl of avoidWeaknesses) {
+          if (IMMUNE.has(affLower[atkEl])) score += 8;
+          else if (affLower[atkEl] === 'Rs') score += 4;
+        }
+
+        candidates.push({
+          name,
+          arcana: fusionArcana(p),
+          level,
+          owned: owned.has(name),
+          score,
+          affinities: aff,
+          ...(hitsWeakness.length ? { exploitsWeakness: hitsWeakness } : {}),
+          keySkills: pSkills.slice(0, 6)
+        });
+      }
+
+      candidates.sort((a, b) => b.score - a.score || Number(b.owned) - Number(a.owned) || b.level - a.level);
+      return {
+        game,
+        maxLevel,
+        includeDlc: effectiveIncludeDlc,
+        ...(enemySummary ? { counterTarget: enemySummary } : {}),
+        totalMatches: candidates.length,
+        recommendations: candidates.slice(0, limit)
       };
     },
 

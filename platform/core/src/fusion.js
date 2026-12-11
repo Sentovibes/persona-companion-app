@@ -223,3 +223,148 @@ export function calcTriangleRecipes(index, targetName, limit = 100) {
       return combo;
     });
 }
+
+/** Forward explorer: every Persona you can fuse using `sourceName` as one ingredient. */
+export function calcForwardFusionsFrom(index, sourceName, { owned = new Set(), limit = 15 } = {}) {
+  const { personaMap } = index;
+  if (!personaMap[sourceName]) return [];
+  const results = [];
+  for (const partner of Object.keys(personaMap)) {
+    if (partner === sourceName) continue;
+    const result = fusePair(index, sourceName, partner);
+    if (!result) continue;
+    const pData = personaMap[result];
+    results.push({
+      partner,
+      partnerOwned: owned.has(partner),
+      result,
+      arcana: fusionArcana(pData),
+      level: fusionLevel(pData),
+      resultOwned: owned.has(result),
+      costYen: estimatePersonaCost(fusionLevel(personaMap[sourceName])) + estimatePersonaCost(fusionLevel(personaMap[partner]))
+    });
+  }
+  return results
+    .sort((a, b) => Number(b.partnerOwned) - Number(a.partnerOwned) || Number(a.resultOwned) - Number(b.resultOwned) || b.level - a.level || a.costYen - b.costYen)
+    .slice(0, limit);
+}
+
+/** Finds new (unowned) Personas craftable right now using only Personas the player owns in their Vault. */
+export function calcCraftableFromOwned(index, ownedSet, { maxLevel = 99, includeOwnedResults = false, limit = 15 } = {}) {
+  const { personaMap, specialData } = index;
+  const owned = [...ownedSet].filter(n => Boolean(personaMap[n]));
+  if (owned.length < 2) return [];
+  const bestByResult = new Map();
+
+  // Check 2-way owned pairs
+  for (let i = 0; i < owned.length; i++) {
+    for (let j = i + 1; j < owned.length; j++) {
+      const result = fusePair(index, owned[i], owned[j]);
+      if (!result || !personaMap[result]) continue;
+      if (!includeOwnedResults && ownedSet.has(result)) continue;
+      const lvl = fusionLevel(personaMap[result]);
+      if (lvl > maxLevel) continue;
+      const costYen = estimatePersonaCost(fusionLevel(personaMap[owned[i]])) + estimatePersonaCost(fusionLevel(personaMap[owned[j]]));
+      const prev = bestByResult.get(result);
+      if (!prev || costYen < prev.costYen) {
+        bestByResult.set(result, {
+          result,
+          arcana: fusionArcana(personaMap[result]),
+          level: lvl,
+          isSpecial: Boolean(specialData[result]),
+          ingredients: [owned[i], owned[j]],
+          costYen
+        });
+      }
+    }
+  }
+
+  // Check multi-persona special fusions where every ingredient is owned
+  for (const [result, combos] of Object.entries(specialData)) {
+    if (!personaMap[result] || (!includeOwnedResults && ownedSet.has(result))) continue;
+    const lvl = fusionLevel(personaMap[result]);
+    if (lvl > maxLevel) continue;
+    for (const combo of combos) {
+      if (combo.length >= 2 && combo.every(n => ownedSet.has(n))) {
+        const costYen = combo.reduce((sum, n) => sum + estimatePersonaCost(fusionLevel(personaMap[n])), 0);
+        const prev = bestByResult.get(result);
+        if (!prev || costYen < prev.costYen) {
+          bestByResult.set(result, {
+            result,
+            arcana: fusionArcana(personaMap[result]),
+            level: lvl,
+            isSpecial: true,
+            ingredients: combo,
+            costYen
+          });
+        }
+      }
+    }
+  }
+
+  return [...bestByResult.values()]
+    .sort((a, b) => b.level - a.level || a.costYen - b.costYen)
+    .slice(0, limit);
+}
+
+/**
+ * Builds up to a 2-step fusion tree to reach `targetName`, prioritizing owned Personas as leaves.
+ */
+export function buildFusionTree(index, targetName, { owned = new Set(), maxDepth = 2, maxLevel = 99 } = {}) {
+  const { personaMap } = index;
+  if (!personaMap[targetName]) return null;
+
+  function solve(name, depth, visiting) {
+    const data = personaMap[name];
+    const level = fusionLevel(data);
+    if (owned.has(name) && depth > 0) {
+      return { name, level, arcana: fusionArcana(data), status: 'owned', costYen: 0, steps: [] };
+    }
+    if (depth >= maxDepth) {
+      return { name, level, arcana: fusionArcana(data), status: 'summon', costYen: estimatePersonaCost(level), steps: [] };
+    }
+    const recipes = calcFusionRecipes(index, name);
+    if (!recipes.length) {
+      return { name, level, arcana: fusionArcana(data), status: 'base', costYen: estimatePersonaCost(level), steps: [] };
+    }
+
+    // Score direct recipes by how many ingredients are owned (then cheapest cost)
+    const candidates = recipes
+      .filter(r => r.every(ing => !visiting.has(ing.name) && fusionLevel(ing.data) <= maxLevel))
+      .sort((a, b) => {
+        const ownedA = a.filter(i => owned.has(i.name)).length;
+        const ownedB = b.filter(i => owned.has(i.name)).length;
+        return ownedB - ownedA || getRecipeTotalCost(a) - getRecipeTotalCost(b);
+      })
+      .slice(0, 6);
+
+    let best = null;
+    for (const recipe of candidates) {
+      const nextVisiting = new Set(visiting);
+      nextVisiting.add(name);
+      const children = recipe.map(ing => solve(ing.name, depth + 1, nextVisiting));
+      const totalMissing = children.reduce((s, c) => s + (c.status === 'owned' ? 0 : c.missingCount ?? 1), 0);
+      const totalCost = children.reduce((s, c) => s + c.costYen, 0);
+      const node = {
+        name,
+        level,
+        arcana: fusionArcana(data),
+        status: 'fuse',
+        missingCount: totalMissing,
+        costYen: totalCost,
+        ingredients: children.map(c => ({
+          name: c.name,
+          level: c.level,
+          status: c.status,
+          ...(c.ingredients ? { via: c.ingredients.map(x => x.name) } : {})
+        }))
+      };
+      if (!best || node.missingCount < best.missingCount || (node.missingCount === best.missingCount && node.costYen < best.costYen)) {
+        best = node;
+      }
+    }
+    return best;
+  }
+
+  return solve(targetName, 0, new Set());
+}

@@ -218,6 +218,9 @@ export function createVaultService(store) {
     if (typeof patch.noSpoilersMode === 'boolean') {
       delta.preferences.no_spoilers_mode = String(patch.noSpoilersMode);
     }
+    if (typeof patch.includeDlc === 'boolean') {
+      delta.preferences.show_dlc = String(patch.includeDlc);
+    }
     if (patch.p3pProtagonist === 'MALE' || patch.p3pProtagonist === 'FEMC') {
       delta.preferences.p3p_protagonist = patch.p3pProtagonist;
     }
@@ -254,6 +257,7 @@ export function createVaultService(store) {
       gameId,
       currentDay: p.currentDay,
       noSpoilersMode: payload?.preferences?.no_spoilers_mode !== 'false',
+      includeDlc: payload?.preferences?.show_dlc !== 'false',
       counts: {
         ownedPersonas: p.ownedPersonas.length,
         linksStarted: Object.keys(ranks).length,

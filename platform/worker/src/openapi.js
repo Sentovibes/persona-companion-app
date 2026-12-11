@@ -13,8 +13,8 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
     openapi: '3.1.0',
     info: {
       title: 'Persona Companion Open API',
-      version: '1.0.0',
-      description: 'Open, edge-cached Persona 3/4/5 Compendium, Fusion Calculator, Skill Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI assistants (Gemini, ChatGPT, Claude) and bots.'
+      version: '1.2.0',
+      description: 'Open, edge-cached Persona 3/4/5 Compendium, Fusion Calculator, Multi-Step Pathfinder, Skill Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI assistants (Gemini, ChatGPT, Claude) and the Web PWA.'
     },
     servers: [{ url: origin }],
     components: {
@@ -189,6 +189,69 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
             }
           },
           responses: { '200': { description: 'Updated progress' } }
+        }
+      },
+      '/api/v1/{game}/fusion-path': {
+        get: {
+          operationId: 'findFusionPath',
+          summary: 'Find cheapest 1-to-4-step fusion chain turning one Persona into another (respects DLC filter, level cap & owned Personas)',
+          parameters: [
+            gameParam,
+            { name: 'from', in: 'query', required: true, schema: { type: 'string' } },
+            { name: 'to', in: 'query', required: true, schema: { type: 'string' } },
+            { name: 'maxSteps', in: 'query', schema: { type: 'integer', default: 4 } },
+            { name: 'includeDlc', in: 'query', schema: { type: 'boolean' } },
+            { name: 'ownedOnly', in: 'query', schema: { type: 'boolean' } },
+            { name: 'playerLevel', in: 'query', schema: { type: 'integer' } }
+          ],
+          responses: { '200': { description: 'Cheapest multi-step fusion paths' } }
+        }
+      },
+      '/api/v1/{game}/skills/{name}': {
+        get: {
+          operationId: 'getSkill',
+          summary: 'Get skill cost, power, effect, all Persona learners (with level), and Skill Card sources',
+          parameters: [gameParam, { name: 'name', in: 'path', required: true, schema: { type: 'string' } }],
+          responses: { '200': { description: 'Skill details and learners' } }
+        }
+      },
+      '/api/v1/{game}/requests': {
+        get: {
+          operationId: 'getRequests',
+          summary: 'Search Velvet Room Requests & Side Quests with date and pendingOnly Vault filtering',
+          parameters: [
+            gameParam,
+            { name: 'q', in: 'query', schema: { type: 'string' } },
+            { name: 'date', in: 'query', schema: { type: 'string' } },
+            { name: 'pendingOnly', in: 'query', schema: { type: 'boolean' } }
+          ],
+          responses: { '200': { description: 'Requests list' } }
+        }
+      },
+      '/api/v1/{game}/negotiation': {
+        get: {
+          operationId: 'getNegotiation',
+          summary: 'Get Shadow Negotiation personality matrix, Sun Confidant perks, or Shuffle Time rules',
+          parameters: [gameParam, { name: 'q', in: 'query', schema: { type: 'string' } }],
+          responses: { '200': { description: 'Negotiation guide' } }
+        }
+      },
+      '/api/v1/{game}/recommend': {
+        get: {
+          operationId: 'recommendPersonas',
+          summary: 'Tactical Persona Finder & Boss Counter Engine (filter by immunities, skills, level cap, or counterEnemy)',
+          parameters: [
+            gameParam,
+            { name: 'counterEnemy', in: 'query', schema: { type: 'string' } },
+            { name: 'nullOrBetter', in: 'query', schema: { type: 'string' }, description: 'Comma-separated elements to Null/Repel/Drain' },
+            { name: 'resists', in: 'query', schema: { type: 'string' } },
+            { name: 'notWeakTo', in: 'query', schema: { type: 'string' } },
+            { name: 'hasElement', in: 'query', schema: { type: 'string' } },
+            { name: 'hasSkill', in: 'query', schema: { type: 'string' } },
+            { name: 'maxLevel', in: 'query', schema: { type: 'integer' } },
+            { name: 'includeDlc', in: 'query', schema: { type: 'boolean' } }
+          ],
+          responses: { '200': { description: 'Ranked Persona recommendations' } }
         }
       },
       '/api/v1/p3r/weapon-fusion': {

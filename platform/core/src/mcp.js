@@ -5,7 +5,7 @@ export const MCP_PROTOCOL_VERSION = '2025-03-26';
 export const MCP_SERVER_INFO = {
   name: 'persona-companion-mcp',
   title: 'Persona Companion',
-  version: '1.1.0',
+  version: '1.2.0',
   websiteUrl: 'https://sentovibes.github.io/persona-companion-app/',
   icons: [
     {
@@ -20,7 +20,7 @@ export const MCP_RESOURCES = [
   {
     uri: 'persona://vault/active',
     name: 'Active Playthrough Vault',
-    description: 'Current game progress, in-game dates, Confidant/Social Link ranks, owned Persona counts, and No Spoilers status. Pin this resource into context to avoid extra tool calls.',
+    description: 'Current game progress, in-game dates, Confidant/Social Link ranks, owned Persona counts, DLC preference, and No Spoilers status. Pin this resource into context to avoid extra tool calls.',
     mimeType: 'application/json'
   },
   {
@@ -34,7 +34,7 @@ export const MCP_RESOURCES = [
 export const MCP_PROMPTS = [
   {
     name: 'daily-briefing',
-    description: 'Get a spoiler-safe day-by-day briefing (classroom answers, crosswords, available Social Links/Confidants, and deadline warnings) and offer to log progress.',
+    description: 'Get a spoiler-safe day-by-day briefing (classroom answers, crosswords, available Social Links/Confidants, unlocking requests, and deadline warnings) and offer to log progress.',
     arguments: [
       { name: 'game', description: 'Game ID (e.g. p5r, p4g, p3r)', required: true },
       { name: 'date', description: 'Optional in-game date (e.g. 6/14); defaults to your active Vault date', required: false }
@@ -42,11 +42,28 @@ export const MCP_PROMPTS = [
   },
   {
     name: 'fuse-build',
-    description: 'Plan an optimal Persona fusion and multi-skill inheritance route ranked by your owned Personas and player level.',
+    description: 'Plan an optimal Persona fusion, multi-step fusion path, or multi-skill inheritance route ranked by your owned Personas, DLC setting, and player level.',
     arguments: [
       { name: 'game', description: 'Game ID (e.g. p5r, p3r, p4g)', required: true },
-      { name: 'target', description: 'Target Persona name (e.g. Yoshitsune, Siegfried)', required: true },
+      { name: 'target', description: 'Target Persona name (e.g. Yoshitsune, Alice, Siegfried)', required: true },
       { name: 'skills', description: 'Optional comma-separated skills (up to 4)', required: false },
+      { name: 'playerLevel', description: 'Optional protagonist level cap (1-99)', required: false }
+    ]
+  },
+  {
+    name: 'boss-prep',
+    description: 'Build a spoiler-safe boss counter loadout using get_enemy_or_boss + recommend_personas for your current level and owned Personas.',
+    arguments: [
+      { name: 'game', description: 'Game ID (e.g. p5r, p3r, p4g)', required: true },
+      { name: 'boss', description: 'Enemy or boss name (e.g. Shadow Okumura, Matador)', required: true },
+      { name: 'playerLevel', description: 'Optional protagonist level cap (1-99)', required: false }
+    ]
+  },
+  {
+    name: 'what-to-fuse',
+    description: 'Check what strong new Personas you can fuse right now using only the Personas registered in your Vault.',
+    arguments: [
+      { name: 'game', description: 'Game ID (e.g. p5r, p3r, p4g)', required: true },
       { name: 'playerLevel', description: 'Optional protagonist level cap (1-99)', required: false }
     ]
   },
@@ -70,7 +87,7 @@ function buildPromptMessages(name, args = {}) {
         role: 'user',
         content: {
           type: 'text',
-          text: `Give me my spoiler-safe daily briefing for ${game}${datePart}. Call get_today_plan (and check persona://vault/active if needed) to show today's classroom answers, crosswords, day guide, upcoming exams/deadlines, and any urgent Confidant/Social Link deadline warnings. When I tell you what I did today, save everything in one batch call to update_progress.`
+          text: `Give me my spoiler-safe daily briefing for ${game}${datePart}. Call get_today_plan (and check persona://vault/active if needed) to show today's classroom answers, crosswords, available Social Links/Confidants, unlocking requests, day guide, upcoming exams/deadlines, and any urgent link deadline warnings. When I tell you what I did today, save everything in one atomic batch call to update_progress.`
         }
       }]
     };
@@ -85,7 +102,34 @@ function buildPromptMessages(name, args = {}) {
         role: 'user',
         content: {
           type: 'text',
-          text: `Help me fuse ${target} in ${game}${skillsText}${lvlText}. First call get_persona to inspect ${target}'s affinities, inheritance restrictions, and natural skills. Then call ${args.skills ? 'plan_skill_route' : 'fuse_personas'} using my Vault's owned Personas to give me the cheapest, ready-to-fuse recipe or step-by-step skill inheritance tree.`
+          text: `Help me fuse ${target} in ${game}${skillsText}${lvlText}. First call get_persona to inspect ${target}'s affinities, inheritance restrictions, and natural skills. Then call ${args.skills ? 'plan_skill_route' : 'fuse_personas (with buildTree: true)'} using my Vault's owned Personas and DLC preference to give me the cheapest, ready-to-fuse recipe or step-by-step skill inheritance chain.`
+        }
+      }]
+    };
+  }
+  if (name === 'boss-prep') {
+    const boss = args.boss || 'Shadow Okumura';
+    const lvlText = args.playerLevel ? ` under level ${args.playerLevel}` : '';
+    return {
+      description: `Spoiler-safe boss counter planner for ${boss} in ${game}`,
+      messages: [{
+        role: 'user',
+        content: {
+          type: 'text',
+          text: `Prepare me for ${boss} in ${game}${lvlText}. Call get_enemy_or_boss and recommend_personas (with counterEnemy: "${boss}"${args.playerLevel ? `, maxLevel: ${args.playerLevel}` : ''}) respecting No Spoilers Mode. Give me the boss's weaknesses, resistances, strategy, and top recommended counter Personas (plus fusion recipes for any I don't own yet).`
+        }
+      }]
+    };
+  }
+  if (name === 'what-to-fuse') {
+    const lvlText = args.playerLevel ? ` up to level ${args.playerLevel}` : '';
+    return {
+      description: `Check craftable new Personas from owned Vault in ${game}`,
+      messages: [{
+        role: 'user',
+        content: {
+          type: 'text',
+          text: `Check what strong new Personas I can fuse right now in ${game}${lvlText} using only Personas registered in my Vault. Call fuse_personas with craftableFromOwned: true${args.playerLevel ? ` and maxLevel: ${args.playerLevel}` : ''}, highlight the strongest options, and note any great skills they learn.`
         }
       }]
     };
@@ -108,7 +152,7 @@ function buildPromptMessages(name, args = {}) {
 
 /**
  * Stateless MCP JSON-RPC 2.0 handler (Streamable HTTP & stdio compatible).
- * Supports Tools, Resources, and Prompts with zero in-memory session state
+ * Supports Tools (with MCP annotations), Resources, and Prompts with zero in-memory session state
  * (`sessionIdGenerator: undefined` semantics) for Cloudflare Worker isolates.
  */
 export async function handleMcpMessage(toolkit, msg, ctx = {}) {
@@ -161,7 +205,8 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
           tools: toolkit.definitions.map(t => ({
             name: t.name,
             description: t.description,
-            inputSchema: t.inputSchema
+            inputSchema: t.inputSchema,
+            ...(t.annotations ? { annotations: t.annotations } : {})
           }))
         }
       };

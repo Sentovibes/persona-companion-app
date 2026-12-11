@@ -234,6 +234,8 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         const param = m[3] ? decodeURIComponent(m[3]) : null;
         const cacheHeader = syncKey ? CACHE_PRIVATE : CACHE_PUBLIC;
         const bool = k => searchParams.get(k) === 'true' || searchParams.get(k) === '1';
+        const optBool = k => (searchParams.has(k) ? bool(k) : undefined);
+        const csv = k => (searchParams.get(k) ? searchParams.get(k).split(',').map(s => s.trim()).filter(Boolean) : undefined);
 
         let data;
         if (resource === 'search') {
@@ -244,21 +246,67 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         } else if (resource === 'personas' && param) {
           data = await toolkit.callTool('get_persona', { game, name: param, aigis: bool('aigis') }, { syncKey });
         } else if (resource === 'fuse') {
-          const ing = searchParams.get('ingredients');
           data = await toolkit.callTool('fuse_personas', {
             game,
-            ingredients: ing ? ing.split(',').map(s => s.trim()).filter(Boolean) : undefined,
+            ingredients: csv('ingredients'),
             target: searchParams.get('target') || undefined,
+            from: searchParams.get('from') || undefined,
+            craftableFromOwned: bool('craftableFromOwned'),
+            buildTree: bool('buildTree'),
+            maxLevel: searchParams.get('maxLevel') ? Number(searchParams.get('maxLevel')) : undefined,
             includeTriangle: bool('includeTriangle'),
             ownedOnly: bool('ownedOnly'),
+            includeDlc: optBool('includeDlc'),
+            aigis: bool('aigis'),
+            limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'fusion-path') {
+          data = await toolkit.callTool('find_fusion_path', {
+            game,
+            from: searchParams.get('from') || '',
+            to: searchParams.get('to') || '',
+            maxSteps: searchParams.get('maxSteps') ? Number(searchParams.get('maxSteps')) : undefined,
+            includeDlc: optBool('includeDlc'),
+            ownedOnly: bool('ownedOnly'),
+            playerLevel: searchParams.get('playerLevel') ? Number(searchParams.get('playerLevel')) : undefined,
             aigis: bool('aigis'),
             limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'skill-plan') {
-          const skills = (searchParams.get('skills') || '').split(',').map(s => s.trim()).filter(Boolean);
           data = await toolkit.callTool('plan_skill_route', {
-            game, target: searchParams.get('target') || '', skills,
-            playerLevel: searchParams.get('playerLevel'), aigis: bool('aigis'), limit: searchParams.get('limit')
+            game, target: searchParams.get('target') || '', skills: csv('skills') || [],
+            playerLevel: searchParams.get('playerLevel'), includeDlc: optBool('includeDlc'),
+            aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'skills' && param) {
+          data = await toolkit.callTool('get_skill', {
+            game, name: param, aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'requests') {
+          data = await toolkit.callTool('get_requests', {
+            game, query: searchParams.get('q') || undefined, date: searchParams.get('date') || undefined,
+            pendingOnly: bool('pendingOnly'), aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'negotiation') {
+          data = await toolkit.callTool('get_negotiation', {
+            game, query: searchParams.get('q') || undefined
+          }, { syncKey });
+        } else if (resource === 'recommend') {
+          data = await toolkit.callTool('recommend_personas', {
+            game,
+            counterEnemy: searchParams.get('counterEnemy') || undefined,
+            nullOrBetter: csv('nullOrBetter'),
+            resists: csv('resists'),
+            notWeakTo: csv('notWeakTo'),
+            hasElement: searchParams.get('hasElement') || undefined,
+            hasSkill: searchParams.get('hasSkill') || undefined,
+            arcana: searchParams.get('arcana') || undefined,
+            maxLevel: searchParams.get('maxLevel') ? Number(searchParams.get('maxLevel')) : undefined,
+            includeDlc: optBool('includeDlc'),
+            ownedOnly: bool('ownedOnly'),
+            aigis: bool('aigis'),
+            revealSpoilers: bool('revealSpoilers'),
+            limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'weapon-fusion') {
           data = await toolkit.callTool('get_weapon_fusion', {

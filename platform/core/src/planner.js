@@ -93,13 +93,21 @@ export const DayPlanner = {
     const nextIdx = (idx + 1) % 12;
     const nextMonth = (nextIdx + 3) % 12 + 1;
     return `${nextMonth}/1`;
+  },
+  parseRequestDate(available) {
+    const date = this.normalize(available);
+    if (!date) return null;
+    const rest = String(available).slice(DATE_RE.exec(available)[0].length).replace(/^[\s,†*]+|[\s,†*]+$/g, '');
+    return { date, condition: rest || null };
   }
 };
 
 const ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const SHORT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const START_RE = /(?:Automatic on|Available starting(?: on)?|Earliest possible on|any time starting(?: on)?|Starting on) ([A-Z][a-z]+ \d{1,2})/i;
+const SCHOOL_RE = /classroom|school|corridor|hallway|shujin|faculty|student council|practice building|laboratory/i;
 const BUSY_CATS = new Set(['story', 'event', 'exam']);
+const GROUP_ORDER = { started: 0, canStart: 1, notTracked: 2 };
 
 function wordDate(text) {
   const month = SHORT_MONTHS.indexOf(String(text || '').slice(0, 3).toLowerCase());
@@ -107,6 +115,29 @@ function wordDate(text) {
 }
 
 const dayNames = text => new Set([...String(text || '').matchAll(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\b/g)].map(m => ABBR.indexOf(m[1])));
+
+function noteFor(schedule, time) {
+  const notes = [];
+  if (/irregular/i.test(schedule)) notes.push('Irregular days');
+  if (/rainy/i.test(time)) notes.push('Not in the rain');
+  if (/Won't appear after Rank Up/i.test(schedule)) notes.push('Away for 3 days after a rank up');
+  if (/Excluding Holidays|During Holidays/i.test(schedule)) notes.push('Not on holidays');
+  if (/During School Days/i.test(schedule)) notes.push('School days only');
+  return notes.join('. ');
+}
+
+function schoolWarning(timeline, today) {
+  const exams = (timeline || []).filter(d => d.guide && d.guide.category === 'exam').map(d => DayPlanner.ordinal(d.date));
+  const next = exams.filter(d => d > today).sort((a, b) => a - b)[0];
+  if (next !== undefined && next - today <= 7) return 'May be closed before exams';
+  const school = (timeline || []).filter(d => d.questions?.length || (d.guide && d.guide.category === 'exam'));
+  const gap = (before, after) => {
+    const last = Math.max(...school.filter(d => d.month === before).map(d => DayPlanner.ordinal(d.date)));
+    const first = Math.min(...school.filter(d => d.month === after).map(d => DayPlanner.ordinal(d.date)));
+    return Number.isFinite(last) && Number.isFinite(first) && today > last && today < first;
+  };
+  return gap('July', 'September') || gap('December', 'January') ? 'School may be out' : '';
+}
 
 export const LinkAvailability = {
   scheduledDays(schedule, date) {
@@ -131,6 +162,49 @@ export const LinkAvailability = {
     if (startAt !== null && today !== null && today < startAt) return false;
     const days = this.scheduledDays(linkInfo.schedule || linkInfo.availability, date);
     return days ? days.has(weekday) : false;
+  },
+  forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false } = {}) {
+    if (dayEntry?.guide && BUSY_CATS.has((dayEntry.guide.category || 'story').toLowerCase())) return [];
+    const today = DayPlanner.ordinal(dayEntry?.date);
+    const weekday = DayPlanner.weekday(gameId, dayEntry?.date);
+    if (today === null || weekday === null) return [];
+    const warning = schoolWarning(timeline, today);
+    const entries = Object.entries(linksObj || {});
+    const options = [];
+    for (const [arcana, data] of entries) {
+      if (isHidden(arcana)) continue;
+      const details = data?.Details;
+      if (!details) continue;
+      const schedule = details.Schedule || '';
+      const days = this.scheduledDays(schedule, dayEntry.date);
+      if (!days || !days.has(weekday)) continue;
+      const except = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule);
+      if (except && wordDate(except[1]) === today) continue;
+      const rank = rankOf(arcana);
+      if (rank >= 10) continue;
+      const startMatch = START_RE.exec(details.Trigger || '');
+      const startAt = startMatch ? wordDate(startMatch[1]) : null;
+      if (rank === 0 && startAt !== null && today < startAt) continue;
+      const pinned = Boolean(isPinned(arcana));
+      const time = details['Time of Day'] || '';
+      const atSchool = SCHOOL_RE.test(details.Location || '') || /Exams|School Days/i.test(schedule);
+      options.push({
+        arcana,
+        rank,
+        pinned,
+        group: rank > 0 || pinned ? 'started' : startAt !== null ? 'canStart' : 'notTracked',
+        time: /^Evening/i.test(time) ? 'Evening' : time.split('(')[0].trim(),
+        location: details.Location || '',
+        note: noteFor(schedule, time) || undefined,
+        warning: atSchool && warning ? warning : undefined
+      });
+    }
+    const baseName = a => a.split('(')[0].trim();
+    const tracked = new Set(entries.filter(([a]) => rankOf(a) > 0).map(([a]) => baseName(a)));
+    return options
+      .filter(o => !(o.rank === 0 && o.arcana.includes('(') && tracked.has(baseName(o.arcana))))
+      .sort((a, b) => GROUP_ORDER[a.group] - GROUP_ORDER[b.group] || Number(b.pinned) - Number(a.pinned) ||
+        Number(Boolean(a.warning)) - Number(Boolean(b.warning)) || b.rank - a.rank || a.arcana.localeCompare(b.arcana));
   },
   deadlineWarnings(gameId, date, deadlinesData, socialLinkRanks = {}, maxedSocialLinks = []) {
     if (!deadlinesData) return [];

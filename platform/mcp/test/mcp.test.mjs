@@ -64,7 +64,11 @@ test('local stdio MCP server boots with gzipped data, lists 12 tools, and persis
     assert.ok(init.result.capabilities.prompts, 'Must advertise prompts capability');
 
     const listed = await rpc.request('tools/list');
-    assert.equal(listed.result.tools.length, 14);
+    assert.equal(listed.result.tools.length, 19);
+    for (const tool of listed.result.tools) {
+      assert.ok(tool.annotations?.title, `Tool ${tool.name} must define annotations.title`);
+      assert.equal(typeof tool.annotations?.readOnlyHint, 'boolean', `Tool ${tool.name} must define annotations.readOnlyHint`);
+    }
 
     const fused = await rpc.request('tools/call', {
       name: 'fuse_personas',
@@ -72,12 +76,20 @@ test('local stdio MCP server boots with gzipped data, lists 12 tools, and persis
     });
     assert.equal(fused.result.structuredContent.result.name, 'Nekomata');
 
+    const pathRes = await rpc.request('tools/call', {
+      name: 'find_fusion_path',
+      arguments: { game: 'p5r', from: 'Pixie', to: 'Alice', includeDlc: false }
+    });
+    assert.ok(pathRes.result.structuredContent.paths.length > 0);
+    assert.equal(pathRes.result.structuredContent.includeDlc, false);
+
     const saved = await rpc.request('tools/call', {
       name: 'update_progress',
-      arguments: { game: 'p5r', currentDay: '4/12', setLinkRanks: { Chariot: 4 }, addOwnedPersonas: ['Arsene'] }
+      arguments: { game: 'p5r', currentDay: '4/12', setLinkRanks: { Chariot: 4 }, addOwnedPersonas: ['Arsene'], includeDlc: false }
     });
     assert.equal(saved.result.structuredContent.ok, true);
     assert.equal(saved.result.structuredContent.progress.currentDay, '4/12');
+    assert.equal(saved.result.structuredContent.progress.includeDlc, false);
 
     // Verify MCP Resources return active vault context with zero extra tool calls
     const resList = await rpc.request('resources/list');
@@ -86,9 +98,11 @@ test('local stdio MCP server boots with gzipped data, lists 12 tools, and persis
     const vaultData = JSON.parse(vaultRes.result.contents[0].text);
     assert.equal(vaultData.games.p5r.currentDay, '4/12');
 
-    // Verify MCP Prompts
+    // Verify MCP Prompts (5 built-in workflows)
     const promptList = await rpc.request('prompts/list');
-    assert.equal(promptList.result.prompts.length, 3);
+    assert.equal(promptList.result.prompts.length, 5);
+    assert.ok(promptList.result.prompts.some(p => p.name === 'boss-prep'));
+    assert.ok(promptList.result.prompts.some(p => p.name === 'what-to-fuse'));
     const briefingPrompt = await rpc.request('prompts/get', { name: 'daily-briefing', arguments: { game: 'p5r' } });
     assert.match(briefingPrompt.result.messages[0].content.text, /get_today_plan/);
 

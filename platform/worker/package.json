@@ -1,14 +1,13 @@
 {
   "name": "@sentovibes/persona-worker",
-  "version": "1.0.0",
-  "description": "Free-tier Cloudflare Worker for Persona Companion REST API, Stateless Remote MCP, D1 Progress Vault, and Discord/Telegram Webhooks",
+  "version": "1.2.0",
+  "description": "Free-tier Cloudflare Worker for Persona Companion REST API, Stateless Remote MCP, and D1 Progress Vault",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply persona-vault --local",
     "db:migrate:remote": "wrangler d1 migrations apply persona-vault --remote",
-    "discord:register": "node ./scripts/register-discord-commands.mjs",
     "test": "node --test ./test/*.test.mjs"
   },
   "engines": {

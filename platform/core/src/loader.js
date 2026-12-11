@@ -130,6 +130,14 @@ export function createGameDataFacade(readJson) {
       const entry = Array.isArray(all) ? all.find(g => g.gameId === gameId) : null;
       return entry?.bosses || [];
     },
+    async getQuestGuides(gameId) {
+      const all = await readJson('guides/quest_guides.json');
+      return Array.isArray(all) ? all.filter(g => g.gameId === gameId) : [];
+    },
+    async getNegotiationData(series) {
+      const all = await readJson('negotiation/negotiation_data.json');
+      return all?.[series] || null;
+    },
     async getLinkDeadlines(gameId) {
       const all = await readJson('guides/link_deadlines.json');
       return all?.[gameId] || null;

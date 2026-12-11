@@ -1,6 +1,6 @@
 # Persona Companion Open Platform
 
-> Comprehensive Persona 3 / 4 / 5 Compendium, Fusion Calculator, Skill Route Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI Assistants, Discord Bots, Telegram Bots, Android, and Web.
+> Comprehensive Persona 3 / 4 / 5 Compendium, Fusion Calculator, Skill Route Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI Assistants, Android, and Web.
 
 ## Supported Games
 - `p3fes` — Persona 3 FES

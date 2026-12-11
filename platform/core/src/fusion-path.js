@@ -1,0 +1,241 @@
+import { filterCompendiumMap, resolveIncludeDlc } from './dlc.js';
+import { calcFusionRecipes, estimatePersonaCost, fusePair, fusionArcana, fusionLevel } from './fusion.js';
+
+/**
+ * Finds the cheapest 1-to-4-step fusion paths from `fromName` to `toName`.
+ * Uses collapsed-state bidirectional frontiers (Forward_2 x Reverse_2 meet-in-the-middle)
+ * to stay under ~10ms on Cloudflare Workers while finding provably cheapest chains.
+ */
+export function findFusionPaths({
+  fusionIndex,
+  fromName,
+  toName,
+  maxSteps = 4,
+  includeDlc,
+  ownedOnly = false,
+  playerLevel = 99,
+  vault = null,
+  ownedSet = new Set(),
+  limit = 3
+}) {
+  const { personaMap, specialData } = fusionIndex;
+  const startData = personaMap[fromName];
+  const goalData = personaMap[toName];
+
+  if (!startData) return { error: `Unknown starting Persona: "${fromName}"` };
+  if (!goalData) return { error: `Unknown target Persona: "${toName}"` };
+
+  const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc, vault });
+  if (fromName === toName) {
+    return {
+      game: fusionIndex.gameId,
+      from: fromName,
+      to: toName,
+      includeDlc: effectiveIncludeDlc,
+      ownedOnly,
+      totalPathsFound: 1,
+      paths: [{ steps: 0, totalSummonCostYen: 0, outOfPocketCostYen: 0, route: fromName, chain: [] }]
+    };
+  }
+
+  const clampedSteps = Math.min(Math.max(1, Number(maxSteps) || 4), 4);
+  const clampedLimit = Math.min(Math.max(1, Number(limit) || 3), 8);
+  const maxLvl = Math.min(Math.max(1, Number(playerLevel) || 99), 99);
+
+  // Build eligible partner pool respecting DLC & ownedOnly
+  const dlcFiltered = filterCompendiumMap(personaMap, {
+    includeDlc: effectiveIncludeDlc,
+    ownedSet,
+    pinnedNames: [fromName, toName]
+  });
+
+  const poolNames = Object.keys(dlcFiltered).filter(
+    name => !ownedOnly || ownedSet.has(name) || name === fromName || name === toName
+  );
+  const poolSet = new Set(poolNames);
+
+  const summonCost = name => estimatePersonaCost(fusionLevel(personaMap[name]));
+  const outOfPocket = name => (ownedSet.has(name) ? 0 : summonCost(name));
+  const withinLevel = name => fusionLevel(personaMap[name]) <= maxLvl || name === toName;
+
+  // Forward frontier: Array of Map<personaName, { name, cost, oopCost, chain }>
+  const forward = [new Map()];
+  forward[0].set(fromName, {
+    name: fromName,
+    cost: summonCost(fromName),
+    oopCost: outOfPocket(fromName),
+    chain: []
+  });
+
+  const forwardDepth = Math.min(2, clampedSteps);
+  for (let d = 1; d <= forwardDepth; d++) {
+    const prev = forward[d - 1];
+    const next = new Map();
+
+    for (const state of prev.values()) {
+      for (const partner of poolNames) {
+        if (partner === state.name) continue;
+        if (ownedOnly && !ownedSet.has(partner) && partner !== fromName) continue;
+        const resultName = fusePair(fusionIndex, state.name, partner);
+        if (!resultName || !personaMap[resultName] || !withinLevel(resultName)) continue;
+        if (!poolSet.has(resultName) && resultName !== toName) continue;
+
+        const nextCost = state.cost + summonCost(partner);
+        const nextOop = state.oopCost + outOfPocket(partner);
+        const existing = next.get(resultName);
+
+        if (!existing || nextOop < existing.oopCost || (nextOop === existing.oopCost && nextCost < existing.cost)) {
+          next.set(resultName, {
+            name: resultName,
+            cost: nextCost,
+            oopCost: nextOop,
+            chain: [
+              ...state.chain,
+              {
+                left: state.name,
+                right: partner,
+                rightOwned: ownedSet.has(partner),
+                rightCostYen: summonCost(partner),
+                result: resultName,
+                resultArcana: fusionArcana(personaMap[resultName]),
+                resultLevel: fusionLevel(personaMap[resultName])
+              }
+            ]
+          });
+        }
+      }
+    }
+    forward[d] = next;
+  }
+
+  const completed = [];
+  const seenSignatures = new Set();
+
+  const recordCandidate = (chain, totalCost, totalOop) => {
+    const sig = chain.map(s => `${[s.left, s.right].sort().join('+')}=${s.result}`).join(';');
+    if (seenSignatures.has(sig)) return;
+    seenSignatures.add(sig);
+    completed.push({
+      steps: chain.length,
+      totalSummonCostYen: totalCost,
+      outOfPocketCostYen: totalOop,
+      route: chain.map(s => `${s.left} + ${s.right} = ${s.result}`).join('; '),
+      chain
+    });
+  };
+
+  // Direct 1-step and 2-step hits
+  for (let d = 1; d <= forwardDepth; d++) {
+    const hit = forward[d].get(toName);
+    if (hit) recordCandidate(hit.chain, hit.cost, hit.oopCost);
+  }
+
+  // Meet-in-the-middle reverse frontiers for 3-step and 4-step paths
+  if (clampedSteps >= 3) {
+    const rev1 = new Map();
+
+    const addRev = (map, neededName, entry) => {
+      const list = map.get(neededName) || [];
+      list.push(entry);
+      list.sort((a, b) => a.oopCost - b.oopCost || a.cost - b.cost);
+      if (list.length > 4) list.length = 4;
+      map.set(neededName, list);
+    };
+
+    // Allow 2-ingredient Special Fusions as the final step (e.g. Alice = Belial + Nebiros, Shiva = Rangda + Barong)
+    for (const rec of calcFusionRecipes(fusionIndex, toName)) {
+      if (rec.length !== 2) continue;
+      const a = rec[0].name;
+      const b = rec[1].name;
+      if (!poolSet.has(a) || !poolSet.has(b)) continue;
+
+      for (const [keep, buy] of (a === b ? [[a, b]] : [[a, b], [b, a]])) {
+        if (ownedOnly && !ownedSet.has(buy)) continue;
+        addRev(rev1, keep, {
+          cost: summonCost(buy),
+          oopCost: outOfPocket(buy),
+          tail: [{
+            left: keep,
+            right: buy,
+            rightOwned: ownedSet.has(buy),
+            rightCostYen: summonCost(buy),
+            result: toName,
+            resultArcana: fusionArcana(goalData),
+            resultLevel: fusionLevel(goalData)
+          }]
+        });
+      }
+    }
+
+    // Join Forward_2 x Reverse_1 => 3-step paths
+    for (const [midName, fState] of forward[2].entries()) {
+      const rMatches = rev1.get(midName);
+      if (!rMatches) continue;
+      for (const r of rMatches) {
+        recordCandidate([...fState.chain, ...r.tail], fState.cost + r.cost, fState.oopCost + r.oopCost);
+      }
+    }
+
+    // Expand Reverse_2 and join Forward_2 x Reverse_2 => 4-step paths
+    if (clampedSteps === 4) {
+      const rev2 = new Map();
+      for (const [midName, r1List] of rev1.entries()) {
+        if (specialData[midName] || !withinLevel(midName)) continue;
+        const bestR1 = r1List[0];
+        for (const rec of calcFusionRecipes(fusionIndex, midName)) {
+          if (rec.length !== 2) continue;
+          const a = rec[0].name;
+          const b = rec[1].name;
+          if (!poolSet.has(a) || !poolSet.has(b)) continue;
+          const midData = personaMap[midName];
+
+          for (const [keep, buy] of (a === b ? [[a, b]] : [[a, b], [b, a]])) {
+            if (ownedOnly && !ownedSet.has(buy)) continue;
+            addRev(rev2, keep, {
+              cost: bestR1.cost + summonCost(buy),
+              oopCost: bestR1.oopCost + outOfPocket(buy),
+              tail: [
+                {
+                  left: keep,
+                  right: buy,
+                  rightOwned: ownedSet.has(buy),
+                  rightCostYen: summonCost(buy),
+                  result: midName,
+                  resultArcana: fusionArcana(midData),
+                  resultLevel: fusionLevel(midData)
+                },
+                ...bestR1.tail
+              ]
+            });
+          }
+        }
+      }
+
+      for (const [midName, fState] of forward[2].entries()) {
+        const rMatches = rev2.get(midName);
+        if (!rMatches) continue;
+        for (const r of rMatches) {
+          recordCandidate([...fState.chain, ...r.tail], fState.cost + r.cost, fState.oopCost + r.oopCost);
+        }
+      }
+    }
+  }
+
+  completed.sort(
+    (a, b) =>
+      a.outOfPocketCostYen - b.outOfPocketCostYen ||
+      a.steps - b.steps ||
+      a.totalSummonCostYen - b.totalSummonCostYen
+  );
+
+  return {
+    game: fusionIndex.gameId,
+    from: fromName,
+    to: toName,
+    includeDlc: effectiveIncludeDlc,
+    ownedOnly,
+    playerLevel: maxLvl,
+    totalPathsFound: completed.length,
+    paths: completed.slice(0, clampedLimit)
+  };
+}
