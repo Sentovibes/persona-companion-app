@@ -162,9 +162,9 @@ test('clickable rows with their own buttons keep a part that can take focus', ()
 
 test('dialogs are named, trap focus and give it back', () => {
     assert.equal((templates.app + html).match(/role="dialog" aria-modal="true" aria-labelledby="/g).length, 3);
-    for (const id of ['personaPickerTitle', 'skillPickerTitle', 'vhModalTitle']) assert.equal((app + html).split(`id="${id}"`).length, 2, id);
-    assert.equal((app.match(/A11y\.openDialog\(/g) || []).length, 3);
-    assert.equal((app.match(/A11y\.closeDialog\(/g) || []).length, 3);
+    for (const id of ['personaPickerTitle', 'skillPickerTitle', 'vhModalTitle', 'cloudSyncTitle']) assert.equal((app + html).split(`id="${id}"`).length, 2, id);
+    assert.equal((app.match(/A11y\.openDialog\(/g) || []).length, 4);
+    assert.equal((app.match(/A11y\.closeDialog\(/g) || []).length, 4);
     assert.match(scripts.playthroughs, /showModal\(\)/);
 });
 

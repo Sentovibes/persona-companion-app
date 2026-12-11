@@ -1,8 +1,9 @@
-﻿name: CI
+name: CI
 
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
 
@@ -19,6 +20,8 @@ jobs:
         run: node --check docs/app.js && node --check docs/planner.js && node --check docs/playthroughs.js && node --check docs/spoilers.js && node --check docs/skill-planner.js && node --check docs/shops.js && node --check docs/filters.js && node --check docs/a11y.js && node --check docs/sw.js
       - name: Web, data and fusion tests
         run: node --test tests/*.test.mjs
+      - name: Open Platform (Core, MCP, Worker & Bots) tests
+        run: node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test.mjs platform/mcp/test/*.test.mjs platform/worker/test/*.test.mjs
       - name: Static pages are up to date
         run: node tools/build-pages.mjs --check
 
@@ -32,3 +35,29 @@ jobs:
           java-version: 17
       - name: Android fusion tests
         run: bash ./gradlew :app:testDebugUnitTest --console=plain -Dorg.gradle.java.home="$JAVA_HOME" -Dorg.gradle.jvmargs="-Xmx4g -XX:+UseG1GC -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=1g"
+
+  release-platform:
+    needs: [ validate ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+      - name: Pack compressed datasets for persona-companion-mcp
+        run: node platform/mcp/scripts/pack-data.mjs
+      - name: Publish persona-companion-mcp to npm
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        working-directory: platform/mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+      - name: Deploy Cloudflare Worker
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        working-directory: platform/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler deploy

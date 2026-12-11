@@ -1,0 +1,232 @@
+import { calcFusionRecipes, estimatePersonaCost, fusionLevel } from './fusion.js';
+
+export const INHERIT_TABLES = {
+  p3: [
+    'Slash Strike Pierce Fire Ice Elec Wind Light Dark Almighty Ailment Recovery Support',
+    'slash:1110000001011 strike:1110000001011 pierce:1110000001011 fire:1111000111111 ' +
+    'ice:1110100111111 elec:1110010111111 wind:1110001111111 light:0001111101011 ' +
+    'dark:1111111011100 lidark:0001111111111 ailment:0001111011101 recovery:0001111111111 ' +
+    'all:1111111111111'
+  ],
+  p3r: [
+    'Slash Strike Pierce Fire Ice Elec Wind Light Dark Ailment Recovery Support',
+    'none:000000000000 strikeA:011111111111 pierceA:101111111111 slashA:110111111111 ' +
+    'iceA:111011111111 fireA:111101111111 windA:111110111111 elecA:111111011111 ' +
+    'darkA:111111101101 lightA:111111110011 iceD:111011101101 fireD:111101101101 ' +
+    'windD:111110101101 elecD:111111001101 iceL:111011110011 fireL:111101110011 ' +
+    'windL:111110110011 elecL:111111010011 strikeB:111000011111 pierceB:111111100001 ' +
+    'fireB:111100000011 iceB:111010000011 elecB:111001000011 windB:111000100011 ' +
+    'lightB:111000010011 darkB:111000001101 slashB:111000000001 lidarkA:000111111111 ' +
+    'lidarkB:111111111000 ailment:000111101101 recovery:000111110011 almighty:111111111111'
+  ],
+  p4: [
+    'Phys Fire Ice Elec Wind Light Dark Almighty Ailment Recovery Support',
+    'phys:10000111011 fire:11011111111 ice:10111111111 elec:11110111111 ' +
+    'wind:11101111111 light:01111101011 dark:01111011101 almighty:11111111111 ' +
+    'ailment:01111011101 recovery:01111101111 support:11111111111'
+  ],
+  p5: [
+    'Phys Gun Fire Ice Elec Wind Psy Nuclear Bless Curse Ailment Recovery',
+    'phys:110000000011 fire:111011111111 ice:110111111111 elec:111101111111 ' +
+    'wind:111101111111 psy:111111101111 nuke:111111011111 bless:001111111001 ' +
+    'curse:001111110110 ailment:111111110110 healing:001111111011 support:111111111111 ' +
+    'almighty:111111111111 none:000000000000'
+  ]
+};
+
+export const INHERIT_FAMILY = { p3fes: 'p3', p3p: 'p3', p3r: 'p3r', p4: 'p4', p4g: 'p4', p5: 'p5', p5r: 'p5' };
+export const MAX_PLANNED_SKILLS = 4;
+export const SPECIAL_SKILL_LEVEL = 100;
+const UNIQUE_SKILL_RANK = 90;
+const compareNames = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function canInheritSkill(gameId, inherits, skill) {
+  const family = INHERIT_FAMILY[String(gameId).split('_')[0]];
+  if (!family || !skill) return true;
+  if (family === 'p5' && Number(skill.rank) >= UNIQUE_SKILL_RANK) return false;
+  const type = String(inherits || '').trim();
+  const [elements, types] = INHERIT_TABLES[family];
+  const row = type && types.split(' ').find(t => t.startsWith(`${type}:`));
+  if (!row) return true;
+  if (type === 'none') return false;
+  const at = elements.split(' ').indexOf(skill.element === 'Nuke' ? 'Nuclear' : skill.element);
+  return at < 0 || row.split(':')[1][at] === '1';
+}
+
+export function inheritanceText(gameId, inherits) {
+  const type = String(inherits || '').trim();
+  const base = type.replace(/[A-Z]$/, '');
+  const label = base === 'lidark' ? 'Light and Dark' : base === 'nuke' ? 'Nuclear' : base.charAt(0).toUpperCase() + base.slice(1);
+  const [elements, types] = INHERIT_TABLES[INHERIT_FAMILY[String(gameId).split('_')[0]]] || ['', ''];
+  const row = type && types.split(' ').find(t => t.startsWith(`${type}:`));
+  if (!row) return { label, rule: '' };
+  const allowed = row.split(':')[1];
+  const blocked = elements.split(' ').filter((_, i) => allowed[i] === '0');
+  if (type === 'none') return { label, rule: 'Cannot inherit any skills' };
+  return { label, rule: blocked.length ? `Cannot inherit: ${blocked.join(', ')} skills` : 'Can inherit every skill type' };
+}
+
+export function rankSkillRoutes(routes, owned, level = 0) {
+  return routes.map(route => {
+    const missing = route.ingredients.filter(n => !owned.has(n));
+    return { ...route, missing, group: Math.min(missing.length, 2), needsLevel: level > 0 && route.level > level ? route.level : 0 };
+  }).sort((a, b) =>
+    (a.needsLevel > 0) - (b.needsLevel > 0) || a.group - b.group || a.fusions - b.fusions ||
+    a.cost - b.cost || a.level - b.level || compareNames(a.key, b.key));
+}
+
+export function suggestSkillUnlocks(ranked, limit = 3) {
+  const counts = new Map();
+  for (const r of ranked) {
+    if (!r.needsLevel && r.missing.length === 1) counts.set(r.missing[0], (counts.get(r.missing[0]) || 0) + 1);
+  }
+  return [...counts]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || compareNames(a.name, b.name))
+    .slice(0, limit);
+}
+
+export function buildSkillRoutes(game, target, skills, owned, level = 0) {
+  const all = (1 << skills.length) - 1;
+  const mask = test => skills.reduce((m, sk, i) => (test(sk) ? m | (1 << i) : m), 0);
+  const memo = fn => {
+    const seen = new Map();
+    return name => {
+      if (!seen.has(name)) seen.set(name, fn(name));
+      return seen.get(name);
+    };
+  };
+  const learned = memo(name => mask(sk => game.learns(name, sk)));
+  const accepted = memo(name => mask(sk => game.accepts(name, sk)));
+  const recipes = memo(name => game.recipesFor(name).map(r => [...r].sort(compareNames)));
+  if (!all || accepted(target) !== all) return [];
+
+  const ways = new Map();
+  function waysToCarry(name, want) {
+    const id = `${want}|${name}`;
+    if (ways.has(id)) return ways.get(id);
+    const pass = want & ~learned(name);
+    let list = [];
+    if (!pass) list = [null];
+    else if ((accepted(name) & pass) === pass) {
+      list = recipes(name).filter(r => !r.includes(target) && (r.reduce((m, n) => m | learned(n), 0) & pass) === pass);
+      if (skills.length > 1 && list.length > 2) {
+        list = rankSkillRoutes(list.map(r => ({
+          key: r.join(' + '), recipe: r, ingredients: r, fusions: 1,
+          cost: r.reduce((t, n) => t + game.cost(n), 0),
+          level: Math.max(...r.map(game.level))
+        })), owned, level).slice(0, 2).map(r => r.recipe);
+      }
+    }
+    ways.set(id, list);
+    return list;
+  }
+
+  function partsOf(recipe, pass) {
+    let left = pass;
+    return recipe.map(name => {
+      const learns = learned(name) & left;
+      left &= ~learns;
+      return { name, learns, carries: 0 };
+    });
+  }
+
+  const routes = [];
+  const seen = new Set();
+  function add(recipe, want, how) {
+    const steps = [];
+    const leaves = [];
+    let top = game.level(target);
+    recipe.forEach((name, i) => {
+      top = Math.max(top, game.level(name));
+      if (!how[i]) { leaves.push(name); return; }
+      const pass = want[i] & ~learned(name);
+      steps.push({ result: name, parts: partsOf(how[i], pass), passes: pass });
+      how[i].forEach(n => { leaves.push(n); top = Math.max(top, game.level(n)); });
+    });
+    steps.push({
+      result: target, passes: all,
+      parts: recipe.map((name, i) => ({ name, learns: want[i] & learned(name), carries: want[i] & ~learned(name) }))
+    });
+    const key = steps.map(s => `${s.parts.map(p => p.name).join(' + ')} = ${s.result}`).join('; ');
+    if (seen.has(key)) return;
+    seen.add(key);
+    routes.push({
+      key, steps, ingredients: [...new Set(leaves)], fusions: steps.length,
+      cost: leaves.reduce((t, n) => t + game.cost(n), 0), level: top
+    });
+  }
+
+  for (const recipe of recipes(target)) {
+    const carriers = skills.map((_, s) => {
+      const direct = recipe.findIndex(n => (learned(n) >> s) & 1);
+      return direct >= 0 ? [direct] : recipe.map((_, i) => i).filter(i => (accepted(recipe[i]) >> s) & 1);
+    });
+    const want = recipe.map(() => 0);
+    const how = recipe.map(() => null);
+    const choose = i => {
+      if (i === recipe.length) { add(recipe, want, how); return; }
+      for (const way of waysToCarry(recipe[i], want[i])) { how[i] = way; choose(i + 1); }
+    };
+    const assign = s => {
+      if (s === skills.length) { choose(0); return; }
+      for (const i of carriers[s]) { want[i] |= 1 << s; assign(s + 1); want[i] &= ~(1 << s); }
+    };
+    assign(0);
+  }
+  return routes;
+}
+
+export function planSkills({ fusionIndex, skillsList, targetName, skillNames, owned = new Set(), level = 0, limit = 10 }) {
+  const { personaMap, gameId } = fusionIndex;
+  const target = personaMap[targetName];
+  const wanted = (skillNames || []).filter(Boolean);
+  if (!target || !wanted.length) return null;
+
+  const info = {};
+  for (const sk of skillsList || []) info[sk.name] ||= sk;
+  const at = (name, sk) => personaMap[name]?.skills?.[sk];
+  const accepts = (name, sk) => canInheritSkill(gameId, personaMap[name]?.inherits, info[sk]);
+  const learnLevelText = v => (v < 1 ? 'Innate' : v >= SPECIAL_SKILL_LEVEL ? 'Special' : `Lv. ${Math.floor(v)}`);
+
+  const naturalSkills = [];
+  const needed = [];
+  const itemizers = {};
+  for (const sk of wanted) {
+    if (at(targetName, sk) !== undefined) naturalSkills.push({ skill: sk, atLevel: learnLevelText(at(targetName, sk)) });
+    else needed.push(sk);
+    for (const [name, p] of Object.entries(personaMap)) {
+      if (p.item === sk || p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: p.item !== sk });
+    }
+  }
+
+  const planned = needed.slice(0, MAX_PLANNED_SKILLS);
+  const notPlanned = needed.slice(MAX_PLANNED_SKILLS);
+  const recipeCache = new Map();
+  const game = {
+    recipesFor: name => {
+      if (!recipeCache.has(name)) recipeCache.set(name, calcFusionRecipes(fusionIndex, name).map(r => r.map(i => i.name)));
+      return recipeCache.get(name);
+    },
+    learns: (name, sk) => at(name, sk) < SPECIAL_SKILL_LEVEL,
+    accepts,
+    level: name => fusionLevel(personaMap[name]),
+    cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
+  };
+
+  const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level);
+  const blocked = planned.filter(sk => !accepts(targetName, sk));
+  const unlearned = planned.filter(sk => !Object.keys(personaMap).some(n => game.learns(n, sk)));
+  return {
+    targetName,
+    naturalSkills,
+    planned,
+    notPlanned,
+    blocked,
+    unlearned,
+    itemizers,
+    unlocks: suggestSkillUnlocks(ranked),
+    totalRoutes: ranked.length,
+    routes: ranked.slice(0, limit)
+  };
+}

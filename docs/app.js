@@ -2396,6 +2396,9 @@ function buildSettingsScreen() {
             <button class="action-btn" onclick="document.getElementById('webBackupInput').click()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.85rem;cursor:pointer">
                 <span>Restore Backup (JSON)</span>
             </button>
+            <button class="action-btn" onclick="openCloudSyncDialog()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--velvet-3);border:1px solid var(--brass);border-radius:6px;color:var(--brass);font-size:0.85rem;font-weight:600;cursor:pointer">
+                <span>Cloud Sync Code</span>
+            </button>
             <input type="file" id="webBackupInput" aria-label="Backup file" accept=".json,application/json" style="display:none" onchange="importWebBackup(event)">
         </div>
         <div id="backupStatusMsg" style="font-size:0.8rem;margin-top:8px;color:var(--brass);display:none"></div>
@@ -2590,7 +2593,25 @@ async function exportWebBackup() {
         msg.style.display = 'block';
         A11y.announce(msg.textContent);
     }
+    const backupData = await buildWebBackupData();
+    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const dateStr = new Date().toISOString().split('T')[0];
+    a.download = `persona_companion_backup_${dateStr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (msg) {
+        msg.textContent = 'Backup exported successfully.';
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 4000);
+    }
+}
 
+async function buildWebBackupData() {
     const favEntries = Array.from(S.favorites || []);
     const reqEntries = Array.from(S.completedRequests || []);
     const gameIdsToLoad = new Set();
@@ -2680,21 +2701,7 @@ async function exportWebBackup() {
             show_episode_aigis: String(!!S.settings.showEpisodeAigis)
         }
     };
-    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const dateStr = new Date().toISOString().split('T')[0];
-    a.download = `persona_companion_backup_${dateStr}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    if (msg) {
-        msg.textContent = 'Backup exported successfully.';
-        msg.style.display = 'block';
-        setTimeout(() => { msg.style.display = 'none'; }, 4000);
-    }
+    return backupData;
 }
 
 function importWebBackup(event) {
@@ -2704,6 +2711,16 @@ function importWebBackup(event) {
     reader.onload = async function(e) {
         try {
             const parsed = JSON.parse(e.target.result);
+            await applyWebBackupData(parsed);
+        } catch (err) {
+            alert('Failed to parse backup JSON: ' + err.message);
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+async function applyWebBackupData(parsed) {
             if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON format');
             const slots = await PlaythroughStore.prepareRestore(parsed);
             const data = slots.data;
@@ -2840,12 +2857,100 @@ function importWebBackup(event) {
                 A11y.announce(msg.textContent);
                 setTimeout(() => { msg.style.display = 'none'; }, skippedSlots.length ? 15000 : 4000);
             }
-        } catch (err) {
-            alert('Failed to parse backup JSON: ' + err.message);
+            return restoredCount;
+}
+
+/* ── Cloud Sync Code (AI / Discord / Telegram / Cross-Device Vault) ───────── */
+function openCloudSyncDialog() {
+    let dialog = document.getElementById('cloudSyncDialog');
+    if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'cloudSyncDialog';
+        dialog.className = 'pt-dialog';
+        dialog.setAttribute('aria-labelledby', 'cloudSyncTitle');
+        dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => { if (typeof A11y !== 'undefined') A11y.closeDialog(dialog); });
+        document.body.appendChild(dialog);
+    }
+    const savedUrl = localStorage.getItem('cloud_sync_url') || 'https://persona-companion-api.workers.dev';
+    const savedKey = localStorage.getItem('cloud_sync_key') || '';
+    dialog.innerHTML = `<div class="pt-body">
+        <h2 id="cloudSyncTitle" tabindex="-1">Cloud Sync Code</h2>
+        <div class="hint" style="margin-bottom:10px">Sync your day-by-day playthrough progress with Gemini, ChatGPT, Claude, Discord (<code>/sync</code>), and Telegram (<code>/sync</code>) using the same backup format as Android.</div>
+        <div style="margin-bottom:10px">
+            <label for="cloudSyncUrl" style="display:block;font-size:0.78rem;color:var(--text3);margin-bottom:4px">API Endpoint URL</label>
+            <input id="cloudSyncUrl" type="url" value="${escHtml(savedUrl)}" placeholder="https://persona-companion-api.workers.dev" style="width:100%;padding:8px 10px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.84rem">
+        </div>
+        <div style="margin-bottom:10px">
+            <label for="cloudSyncKey" style="display:block;font-size:0.78rem;color:var(--text3);margin-bottom:4px">Private Sync Key (pc_...)</label>
+            <input id="cloudSyncKey" type="text" value="${escHtml(savedKey)}" placeholder="Leave blank to generate a new key" style="width:100%;padding:8px 10px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.84rem;font-family:monospace">
+        </div>
+        <div id="cloudSyncStatus" style="font-size:0.8rem;min-height:1.2em;color:var(--brass);margin-bottom:10px"></div>
+        <div class="pt-foot" style="flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn-quiet" onclick="cloudSyncAction('create')">New Key &amp; Push</button>
+            <button type="button" class="btn-quiet" onclick="cloudSyncAction('push')">Push</button>
+            <button type="button" class="btn-primary" onclick="cloudSyncAction('pull')">Pull</button>
+            <button type="button" class="btn-quiet" onclick="document.getElementById('cloudSyncDialog').close()">Close</button>
+        </div>
+    </div>`;
+    if (!dialog.open) dialog.showModal();
+    if (typeof A11y !== 'undefined') A11y.openDialog(dialog);
+}
+
+async function cloudSyncAction(mode) {
+    const urlInput = document.getElementById('cloudSyncUrl');
+    const keyInput = document.getElementById('cloudSyncKey');
+    const status = document.getElementById('cloudSyncStatus');
+    const base = (urlInput?.value || '').trim().replace(/\/+$/, '');
+    let key = (keyInput?.value || '').trim();
+    if (!base) { if (status) status.textContent = 'Enter an API Endpoint URL first.'; return; }
+    localStorage.setItem('cloud_sync_url', base);
+    if (key) localStorage.setItem('cloud_sync_key', key);
+
+    const setStatus = text => { if (status) status.textContent = text; if (typeof A11y !== 'undefined') A11y.announce(text); };
+
+    try {
+        if (mode === 'create') {
+            setStatus('Creating Cloud Vault and uploading backup...');
+            const backup = await buildWebBackupData();
+            const res = await fetch(`${base}/api/v1/vault`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ backup })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.syncKey) throw new Error(data.error || `HTTP ${res.status}`);
+            key = data.syncKey;
+            if (keyInput) keyInput.value = key;
+            localStorage.setItem('cloud_sync_key', key);
+            setStatus(`Created Vault! Save your key: ${key}`);
+        } else if (mode === 'push') {
+            if (!key) { setStatus('Paste your pc_... Sync Key or click "New Key & Push".'); return; }
+            setStatus('Pushing local progress to Cloud Vault...');
+            const backup = await buildWebBackupData();
+            const res = await fetch(`${base}/api/v1/vault/backup`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', 'x-vault-key': key },
+                body: JSON.stringify({ backup })
+            });
+            const data = await res.json();
+            if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+            setStatus(`Synced to Cloud Vault (v${data.version || 1}).`);
+        } else if (mode === 'pull') {
+            if (!key) { setStatus('Paste your pc_... Sync Key first.'); return; }
+            setStatus('Pulling progress from Cloud Vault...');
+            const res = await fetch(`${base}/api/v1/vault/backup`, {
+                method: 'GET',
+                headers: { 'x-vault-key': key }
+            });
+            const data = await res.json();
+            if (!res.ok || !data.backup) throw new Error(data.error || `HTTP ${res.status}`);
+            const count = await applyWebBackupData(data.backup);
+            setStatus(`Pulled & merged ${count} records from Cloud Vault (v${data.version || 1}).`);
         }
-    };
-    reader.readAsText(file);
-    event.target.value = '';
+    } catch (err) {
+        setStatus(`Sync failed: ${err.message}`);
+    }
 }
 
 

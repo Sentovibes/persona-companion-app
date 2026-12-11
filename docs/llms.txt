@@ -1,0 +1,31 @@
+# Persona Companion Open Platform
+
+> Comprehensive Persona 3 / 4 / 5 Compendium, Fusion Calculator, Skill Route Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI Assistants, Discord Bots, Telegram Bots, Android, and Web.
+
+## Supported Games
+- `p3fes` — Persona 3 FES
+- `p3p` — Persona 3 Portable (Male & Female MC routes)
+- `p3r` — Persona 3 Reload (+ Episode Aigis)
+- `p4` — Persona 4
+- `p4g` — Persona 4 Golden
+- `p5` — Persona 5
+- `p5r` — Persona 5 Royal
+
+## Zero-Limit Local MCP Server (stdio)
+Run locally with zero rate limits and offline compressed datasets (~0.89 MB `.json.gz`):
+```bash
+npx -y persona-companion-mcp
+```
+Source: `platform/mcp/`
+
+## Public Edge API & Stateless Remote MCP (Cloudflare Workers + D1)
+- Stateless Streamable HTTP MCP: `POST /mcp` (optional `x-vault-key: pc_...` header)
+- OpenAPI 3.1 Spec (Gemini / ChatGPT Actions): `GET /openapi.json`
+- Cloud Progress Vault: `POST /api/v1/vault`, `GET/PATCH /api/v1/vault/progress`, `GET/POST /api/v1/vault/backup`
+- Discord & Telegram Serverless Webhooks: `POST /webhooks/discord`, `POST /webhooks/telegram`
+Source: `platform/worker/`
+
+## Static Datasets
+- Canonical JSON datasets: `docs/data/`
+- Web PWA: https://sentovibes.github.io/persona-companion-app/
+- Repository: https://github.com/Sentovibes/persona-companion-app

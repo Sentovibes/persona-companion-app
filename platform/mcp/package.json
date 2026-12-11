@@ -1,0 +1,23 @@
+{
+  "name": "persona-companion-mcp",
+  "version": "1.0.0",
+  "description": "Zero-limit local MCP server (stdio & HTTP) for Persona 3/4/5 Compendium, Fusion Calculator, Skill Planner, and Day-by-Day Progress Vault",
+  "type": "module",
+  "bin": {
+    "persona-companion-mcp": "./src/stdio.js"
+  },
+  "scripts": {
+    "pack:data": "node ./scripts/pack-data.mjs",
+    "start": "node ./src/stdio.js",
+    "start:http": "node ./src/http.js",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

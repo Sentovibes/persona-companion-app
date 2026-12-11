@@ -1,0 +1,292 @@
+import {
+  createFetchDataLoader,
+  createMemoryVaultStore,
+  createPersonaToolkit,
+  createVaultService,
+  handleMcpMessage
+} from '../../core/src/index.js';
+import { createD1VaultStore } from './d1-store.js';
+import { buildOpenApiSpec } from './openapi.js';
+import { handleDiscordWebhook } from './bots/discord.js';
+import { handleTelegramWebhook } from './bots/telegram.js';
+
+const MAX_BODY_BYTES = 256 * 1024; // 256 KB cap on vault & MCP write payloads
+const DEFAULT_ALLOWED_ORIGINS = ['https://sentovibes.github.io'];
+
+const CACHE_PUBLIC = 'public, max-age=86400, s-maxage=86400';
+const CACHE_PRIVATE = 'no-store';
+
+function isAllowedVaultOrigin(origin, env) {
+  if (!origin) return false;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return true;
+  const configured = String(env?.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+  const allowlist = configured.length ? configured : DEFAULT_ALLOWED_ORIGINS;
+  return allowlist.includes('*') || allowlist.includes(origin);
+}
+
+function corsHeadersFor(request, env, isVaultRoute) {
+  const base = {
+    'access-control-allow-headers': 'content-type, authorization, x-vault-key',
+    'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS'
+  };
+  if (!isVaultRoute) {
+    return { 'access-control-allow-origin': '*', ...base };
+  }
+  const origin = request.headers.get('origin');
+  if (origin && isAllowedVaultOrigin(origin, env)) {
+    return { 'access-control-allow-origin': origin, vary: 'Origin', ...base };
+  }
+  return { vary: 'Origin', ...base };
+}
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', ...extraHeaders }
+  });
+}
+
+function getSyncKey(request) {
+  const header = request.headers.get('x-vault-key');
+  if (header) return header.trim();
+  const auth = request.headers.get('authorization') || '';
+  const m = /^Bearer\s+(.+)$/i.exec(auth);
+  return m ? m[1].trim() : null;
+}
+
+async function readJsonWithCap(request, maxBytes = MAX_BODY_BYTES) {
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared > maxBytes) {
+    const err = new Error(`Payload exceeds ${Math.floor(maxBytes / 1024)} KB limit.`);
+    err.status = 413;
+    throw err;
+  }
+  const text = await request.text();
+  const actualBytes = new TextEncoder().encode(text).byteLength;
+  if (actualBytes > maxBytes) {
+    const err = new Error(`Payload exceeds ${Math.floor(maxBytes / 1024)} KB limit.`);
+    err.status = 413;
+    throw err;
+  }
+  if (!text.trim()) return {};
+  return JSON.parse(text);
+}
+
+/**
+ * Factory for the Cloudflare Worker fetch handler.
+ * Accepts optional overrides for testing (in-memory D1 store, custom asset fetcher, custom mint rate limit).
+ */
+export function createWorkerHandler({ storeOverride = null, fetcherOverride = null, mintLimitPerMinute = 5 } = {}) {
+  let cachedAssetsBinding = null;
+  let cachedDataLoader = null;
+  const fallbackMintBuckets = new Map();
+
+  async function checkMintRateLimit(request, env) {
+    const ip = request.headers.get('cf-connecting-ip')
+      || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+      || 'anonymous';
+
+    if (env?.VAULT_MINT_LIMITER && typeof env.VAULT_MINT_LIMITER.limit === 'function') {
+      const outcome = await env.VAULT_MINT_LIMITER.limit({ key: `mint:${ip}` });
+      return Boolean(outcome?.success);
+    }
+
+    const now = Date.now();
+    const windowMs = 60_000;
+    const recent = (fallbackMintBuckets.get(ip) || []).filter(ts => now - ts < windowMs);
+    if (recent.length >= mintLimitPerMinute) {
+      fallbackMintBuckets.set(ip, recent);
+      return false;
+    }
+    recent.push(now);
+    fallbackMintBuckets.set(ip, recent);
+    return true;
+  }
+
+  function getToolkit(env) {
+    // Inject env.ASSETS.fetch directly so reads stay internal to the edge runtime (no self-fetch loop!)
+    if (!cachedDataLoader || cachedAssetsBinding !== env?.ASSETS) {
+      cachedAssetsBinding = env?.ASSETS || null;
+      const fetcher = fetcherOverride || (req => env.ASSETS.fetch(req));
+      cachedDataLoader = createFetchDataLoader({ fetcher, baseUrl: 'https://assets.local' });
+    }
+    const store = storeOverride || (env?.VAULT_DB ? createD1VaultStore(env.VAULT_DB) : createMemoryVaultStore());
+    const vaultService = createVaultService(store);
+    return createPersonaToolkit({ dataLoader: cachedDataLoader, vaultService });
+  }
+
+  return async function fetch(request, env = {}) {
+    const url = new URL(request.url);
+    const { pathname, searchParams } = url;
+    const isVaultRoute = pathname.startsWith('/api/v1/vault');
+    const cors = corsHeadersFor(request, env, isVaultRoute);
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: cors });
+    }
+
+    const syncKey = getSyncKey(request);
+
+    try {
+      if (pathname === '/health') {
+        return json({ ok: true, service: 'persona-companion-api', statelessMcp: true }, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+
+      if (pathname === '/openapi.json') {
+        return json(buildOpenApiSpec(url.origin), 200, { ...cors, 'cache-control': CACHE_PUBLIC });
+      }
+
+      if (pathname === '/llms.txt') {
+        const text = [
+          '# Persona Companion Open Platform',
+          '',
+          `OpenAPI 3.1: ${url.origin}/openapi.json`,
+          `Stateless Remote MCP (Streamable HTTP — Tools, Resources & Prompts): POST ${url.origin}/mcp`,
+          'Local Zero-Limit stdio MCP: npx -y persona-companion-mcp',
+          '',
+          'Supports Persona 3 FES, P3P, P3R (+ Episode Aigis), P4, P4G, P5, P5R.',
+          'Create a Cloud Progress Vault via POST /api/v1/vault to get a pc_... Sync Key (rotate anytime via POST /api/v1/vault/rotate-key).'
+        ].join('\n');
+        return new Response(text, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', ...cors, 'cache-control': CACHE_PUBLIC } });
+      }
+
+      const toolkit = getToolkit(env);
+
+      // Bot Webhooks (Discord & Telegram)
+      if (pathname === '/webhooks/discord' && request.method === 'POST') {
+        return handleDiscordWebhook(request, env, toolkit);
+      }
+      if (pathname === '/webhooks/telegram' && request.method === 'POST') {
+        return handleTelegramWebhook(request, env, toolkit);
+      }
+
+      // Stateless Streamable HTTP MCP endpoint (Tools, Resources & Prompts; sessionIdGenerator: undefined semantics)
+      if (pathname === '/mcp' && request.method === 'POST') {
+        const body = await readJsonWithCap(request);
+        const reply = await handleMcpMessage(toolkit, body, { syncKey });
+        if (reply === null) return new Response(null, { status: 202, headers: cors });
+        return json(reply, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+
+      // Cloud Progress Vault REST endpoints (explicit CORS allowlist + 256 KB cap + mint rate limit)
+      if (pathname === '/api/v1/vault' && request.method === 'POST') {
+        const allowed = await checkMintRateLimit(request, env);
+        if (!allowed) {
+          return json({ error: 'Rate limit exceeded for new vault creation. Try again in a minute.' }, 429, {
+            ...cors,
+            'cache-control': CACHE_PRIVATE,
+            'retry-after': '60'
+          });
+        }
+        const body = await readJsonWithCap(request);
+        const created = await toolkit.vaultService.createVault(body?.backup || null);
+        return json({ vaultId: created.vaultId, syncKey: created.syncKey, version: created.version }, 201, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+
+      if (pathname === '/api/v1/vault/rotate-key' && request.method === 'POST') {
+        const data = await toolkit.callTool('rotate_sync_key', {}, { syncKey });
+        return json(data, data.error ? 401 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+
+      if (pathname === '/api/v1/vault/progress') {
+        if (request.method === 'GET') {
+          const data = await toolkit.callTool('get_progress', { game: searchParams.get('game') || undefined }, { syncKey });
+          return json(data, data.error ? 401 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
+        if (request.method === 'PATCH' || request.method === 'POST') {
+          const body = await readJsonWithCap(request);
+          const data = await toolkit.callTool('update_progress', body, { syncKey });
+          return json(data, data.error ? 400 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
+      }
+
+      if (pathname === '/api/v1/vault/backup') {
+        if (request.method === 'GET') {
+          const data = await toolkit.callTool('sync_backup', { action: 'export' }, { syncKey });
+          return json(data, data.error ? 401 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
+        if (request.method === 'POST') {
+          const body = await readJsonWithCap(request);
+          const backup = body?.backup || body;
+          const data = await toolkit.callTool('sync_backup', { action: 'import', backup }, { syncKey });
+          return json(data, data.error ? 400 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
+      }
+
+      // Edge-cached Read-Only Game REST endpoints: /api/v1/:game/...
+      const m = /^\/api\/v1\/([a-z0-9]+)\/([a-z-]+)(?:\/(.+))?$/i.exec(pathname);
+      if (m && request.method === 'GET') {
+        const game = m[1];
+        const resource = m[2];
+        const param = m[3] ? decodeURIComponent(m[3]) : null;
+        const cacheHeader = syncKey ? CACHE_PRIVATE : CACHE_PUBLIC;
+        const bool = k => searchParams.get(k) === 'true' || searchParams.get(k) === '1';
+
+        let data;
+        if (resource === 'search') {
+          data = await toolkit.callTool('search_game_data', {
+            game, query: searchParams.get('q') || '', category: searchParams.get('category') || 'all',
+            aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'personas' && param) {
+          data = await toolkit.callTool('get_persona', { game, name: param, aigis: bool('aigis') }, { syncKey });
+        } else if (resource === 'fuse') {
+          const ing = searchParams.get('ingredients');
+          data = await toolkit.callTool('fuse_personas', {
+            game,
+            ingredients: ing ? ing.split(',').map(s => s.trim()).filter(Boolean) : undefined,
+            target: searchParams.get('target') || undefined,
+            includeTriangle: bool('includeTriangle'),
+            ownedOnly: bool('ownedOnly'),
+            aigis: bool('aigis'),
+            limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'skill-plan') {
+          const skills = (searchParams.get('skills') || '').split(',').map(s => s.trim()).filter(Boolean);
+          data = await toolkit.callTool('plan_skill_route', {
+            game, target: searchParams.get('target') || '', skills,
+            playerLevel: searchParams.get('playerLevel'), aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'weapon-fusion') {
+          data = await toolkit.callTool('get_weapon_fusion', {
+            query: searchParams.get('q') || undefined, aigis: bool('aigis'), limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'enemies' && param) {
+          data = await toolkit.callTool('get_enemy_or_boss', { game, name: param, revealSpoilers: bool('revealSpoilers') }, { syncKey });
+        } else if (resource === 'links' && param) {
+          data = await toolkit.callTool('get_social_link', {
+            game, arcanaOrName: param, rank: searchParams.get('rank') ? Number(searchParams.get('rank')) : undefined,
+            femc: bool('femc'), revealSpoilers: bool('revealSpoilers')
+          }, { syncKey });
+        } else if (resource === 'classroom') {
+          data = await toolkit.callTool('get_classroom_answer', {
+            game, date: searchParams.get('date') || undefined, query: searchParams.get('q') || undefined, limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'items') {
+          data = await toolkit.callTool('get_shop_or_item', {
+            game, query: searchParams.get('q') || undefined, shop: searchParams.get('shop') || undefined,
+            category: searchParams.get('category') || undefined, limit: searchParams.get('limit')
+          }, { syncKey });
+        } else if (resource === 'today') {
+          data = await toolkit.callTool('get_today_plan', {
+            game, date: searchParams.get('date') || undefined, femc: bool('femc')
+          }, { syncKey });
+        } else {
+          return json({ error: 'Unknown API endpoint.' }, 404, cors);
+        }
+
+        return json(data, data?.error ? 404 : 200, { ...cors, 'cache-control': cacheHeader });
+      }
+
+      return json({ error: 'Not found. See /openapi.json or /llms.txt.' }, 404, cors);
+    } catch (err) {
+      const status = err?.status || 400;
+      return json({ error: err?.message || 'Internal server error' }, status, { ...cors, 'cache-control': CACHE_PRIVATE });
+    }
+  };
+}
+
+export default { fetch: createWorkerHandler() };

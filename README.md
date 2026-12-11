@@ -154,6 +154,37 @@ node --test tests/*.test.mjs
 
 ---
 
+## Open Platform: MCP, Cloud Progress Vault, REST API & Bots
+
+Persona Companion ships a runtime-agnostic open platform under `platform/` so **AI assistants** (Claude Desktop, Cursor, Antigravity, Gemini, ChatGPT) and **Discord / Telegram bots** can query all 7 games and **save day-by-day playthrough progress** using the exact same backup format as the Android app and Web PWA.
+
+### 1. Local Zero-Limit MCP Server (`platform/mcp/`)
+Runs 100% locally with **zero rate limits**, gzipped datasets (`~0.89 MB`), and a local progress vault (`~/.persona-companion/vault.json`):
+```json
+{
+  "mcpServers": {
+    "persona-companion": {
+      "command": "npx",
+      "args": ["-y", "persona-companion-mcp"]
+    }
+  }
+}
+```
+To pack the compressed datasets locally: `node platform/mcp/scripts/pack-data.mjs`
+
+### 2. Free-Tier Cloudflare Worker API, Stateless Remote MCP & Bots (`platform/worker/`)
+- **Edge-Cached REST API + OpenAPI 3.1**: `/openapi.json` and `/api/v1/{game}/*` (ready for **Gemini Gems / Function Calling** and **ChatGPT Custom GPT Actions**), reading `docs/data/` via `env.ASSETS.fetch` with 0 D1 reads.
+- **Stateless Streamable HTTP MCP**: `POST /mcp` (works seamlessly across edge isolates).
+- **Cloud Progress Vault (Cloudflare D1)**: Mint a private `pc_...` Sync Key (`POST /api/v1/vault` or via **Settings → Cloud Sync Code** in the Web PWA) with optimistic version locking and monotonic merge rules.
+- **Serverless Discord & Telegram Bots**: HTTP webhook adapters at `/webhooks/discord` and `/webhooks/telegram` (`/today`, `/done`, `/rank`, `/fuse`, `/weakness`, `/class`, `/sync`) sharing the same Cloud Vault.
+
+```bash
+# Run platform tests (core, stdio MCP, Worker, D1 optimistic locking, Discord & Telegram)
+node --test platform/core/test/*.test.mjs platform/mcp/test/*.test.mjs platform/worker/test/*.test.mjs
+```
+
+---
+
 ## Roadmap: What is Next?
 - [x] **Universal JSON Backup & Restore**: Cross-platform transfer of favorites, quest checkmarks, and notes between Android and Web PWA.
 - [ ] **Mayoido Antiques Weapon Fusion Directory**: Nihil weapon and heart item crafting tables for Persona 3 Reload and Episode Aigis.
