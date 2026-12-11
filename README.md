@@ -182,10 +182,24 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 ---
 
 ## Roadmap: What is Next?
-- [x] **Universal JSON Backup & Restore**: Cross-platform transfer of favorites, quest checkmarks, and notes between Android and Web PWA.
-- [ ] **Mayoido Antiques Weapon Fusion Directory**: Nihil weapon and heart item crafting tables for Persona 3 Reload and Episode Aigis.
-- [x] **Skill Inheritance Rules Matrix**: Display incompatible elements and inheritance slot caps in the compendium.
+
+**Shipped**
+- [x] **Universal JSON Backup & Restore**: Move favorites, quest checkmarks and progress between Android and the web app.
+- [x] **Skill Inheritance Rules Matrix**: Incompatible elements and inheritance slot caps in the compendium.
+- [x] **Playthroughs & New Game+** (v9.0.0): Several playthroughs per game, with undo for resets.
+- [x] **Skill Planner** (v9.0.0): Fusion routes for up to four skills, ranked by the Personas you own.
+- [x] **Mayoido Antiques for Persona 3 Reload** (v9.0.0): Every trade with its materials, plus weapon fusion lookups for AI assistants.
+- [x] **AI Assistant Platform**: MCP server, Open API and Cloud Progress Vault.
+
+**Coming in v9.1.0**
+- [ ] **Cloud Sync on Android**, with delete-anytime cloud data.
+- [ ] **Persona 5 TV Quiz** answers on Android and the web.
+- [ ] **Five-button game menu** on Android and the web.
+
+**Next**
+- [ ] **Mayoido Antiques for Episode Aigis**: Nihil weapon and heart item trades for the Episode Aigis item list.
 - [ ] **Custom Persona Build Planner**: Teammate 8-skill build planner with Jazz Jin and bike skill recommendations.
+- [ ] **Persona 4 Revival compendium**: Personas, fusion and Shadow weaknesses once the game is out and the data is published.
 
 ---
 
