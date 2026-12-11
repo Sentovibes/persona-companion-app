@@ -153,6 +153,21 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         return new Response(text, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', ...cors, 'cache-control': CACHE_PUBLIC } });
       }
 
+      if (pathname === '/favicon.ico' || pathname === '/icon.webp' || pathname === '/apple-touch-icon.png' || pathname === '/logo.png') {
+        const iconRes = await fetch('https://sentovibes.github.io/persona-companion-app/icon.webp');
+        if (iconRes.ok) {
+          return new Response(iconRes.body, {
+            status: 200,
+            headers: {
+              'content-type': iconRes.headers.get('content-type') || 'image/webp',
+              'cache-control': CACHE_PUBLIC,
+              ...cors
+            }
+          });
+        }
+        return Response.redirect('https://sentovibes.github.io/persona-companion-app/icon.webp', 302);
+      }
+
       const toolkit = getToolkit(env);
 
       // Bot Webhooks (Discord & Telegram)
@@ -164,11 +179,16 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
       }
 
       // Stateless Streamable HTTP MCP endpoint (Tools, Resources & Prompts; sessionIdGenerator: undefined semantics)
-      if (pathname === '/mcp' && request.method === 'POST') {
-        const body = await readJsonWithCap(request);
-        const reply = await handleMcpMessage(toolkit, body, { syncKey });
-        if (reply === null) return new Response(null, { status: 202, headers: cors });
-        return json(reply, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+      if (pathname === '/mcp') {
+        if (request.method === 'GET') {
+          return new Response(null, { status: 405, headers: { ...cors, allow: 'POST, OPTIONS' } });
+        }
+        if (request.method === 'POST') {
+          const body = await readJsonWithCap(request);
+          const reply = await handleMcpMessage(toolkit, body, { syncKey });
+          if (reply === null) return new Response(null, { status: 202, headers: cors });
+          return json(reply, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+        }
       }
 
       // Cloud Progress Vault REST endpoints (explicit CORS allowlist + 256 KB cap + mint rate limit)

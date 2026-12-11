@@ -4,7 +4,16 @@ export const MCP_PROTOCOL_VERSION = '2025-03-26';
 
 export const MCP_SERVER_INFO = {
   name: 'persona-companion-mcp',
-  version: '1.1.0'
+  title: 'Persona Companion',
+  version: '1.1.0',
+  websiteUrl: 'https://sentovibes.github.io/persona-companion-app/',
+  icons: [
+    {
+      src: 'https://sentovibes.github.io/persona-companion-app/icon.webp',
+      mimeType: 'image/webp',
+      sizes: ['360x360']
+    }
+  ]
 };
 
 export const MCP_RESOURCES = [
