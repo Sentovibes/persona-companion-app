@@ -61,6 +61,15 @@ android {
             buildConfigField "boolean", "ENABLE_DEBUG_FEATURES", "false"
             buildConfigField "boolean", "INCLUDE_IMAGES", "true"
         }
+        // Shrunk like release but signed with the debug key, so test builds are small
+        // and install alongside the Play Store app: ./gradlew assemblePreview
+        preview {
+            initWith release
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".preview"
+            versionNameSuffix "-preview"
+            matchingFallbacks = ['release']
+        }
     }
     
     lintOptions {
