@@ -345,3 +345,75 @@ test('Smart v1.2 tools: get_skill, get_requests, get_negotiation, recommend_pers
   assert.ok(Array.isArray(today.unlockingRequests));
 });
 
+test('Global hybrid skill-build optimizer (optimalPlans) and verification/traceability envelopes', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService });
+
+  // 1. Alice build with Skills that have Electric Chair / Alarm itemizers
+  const aliceBuild = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Spell Master', 'Repel Bless']
+  });
+  assert.ok(Array.isArray(aliceBuild.optimalPlans) && aliceBuild.optimalPlans.length > 0, 'Should produce globally optimized hybrid plans');
+  assert.equal(aliceBuild.verification.kind, 'bounded_optimization');
+  assert.equal(aliceBuild.verification.optimality, 'exact_within_depth_and_beam');
+  assert.equal(aliceBuild.verification.summonCostModel.type, 'level_formula_estimate');
+  assert.equal(aliceBuild.meta.engineVersion, '1.3.0');
+  assert.equal(aliceBuild.meta.variant, 'p5r');
+
+  // 2. allowAlarm: false excludes any Fusion Alarm skill cards
+  const noAlarmBuild = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Spell Master', 'Repel Bless'],
+    allowAlarm: false
+  });
+  assert.equal(noAlarmBuild.allowAlarm, false);
+  assert.ok(noAlarmBuild.optimalPlans.every(p => !p.requiresFusionAlarm), 'allowAlarm: false must exclude Alarm-only plans');
+
+  // 3. Owning Alice in Vault unlocks 0-fusion skill_cards_on_owned_target strategy
+  const { syncKey } = await vaultService.createVault();
+  await toolkit.callTool('update_progress', {
+    game: 'p5r',
+    syncKey,
+    addOwnedPersonas: ['Alice', 'Tsukiyomi Picaro', 'Raphael']
+  });
+  const ownedAliceBuild = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Spell Master', 'Repel Bless'],
+    syncKey
+  });
+  assert.ok(
+    ownedAliceBuild.optimalPlans.some(p => p.strategy === 'skill_cards_on_owned_target' && p.fusions === 0),
+    'Owning target Persona should unlock 0-fusion skill card application strategy'
+  );
+  assert.ok(
+    ownedAliceBuild.optimalPlans[0].outOfPocketCostYen < aliceBuild.optimalPlans[0].compendiumCostYen,
+    'Owned Personas should strictly reduce outOfPocketCostYen'
+  );
+
+  // 4. Reverse fusion includes owned outOfPocketCostYen and exact verification label
+  const siegfried = await toolkit.callTool('fuse_personas', { game: 'p5r', target: 'Siegfried', limit: 3 });
+  assert.equal(siegfried.verification.kind, 'deterministic_calculation');
+  assert.equal(siegfried.verification.optimality, 'exact');
+  assert.equal(typeof siegfried.recipes[0].outOfPocketCostYen, 'number');
+
+  // 5. Database facts vs heuristic recommendations are cleanly distinguished
+  const pixie = await toolkit.callTool('get_persona', { game: 'p5r', name: 'Pixie' });
+  assert.equal(pixie.verification.kind, 'database_fact');
+  assert.deepEqual(pixie.meta.dataSources, ['personas']);
+
+  const bossPrep = await toolkit.callTool('prepare_for_boss', { game: 'p4g', boss: "Yosuke's Shadow", playerLevel: 5, revealSpoilers: true });
+  assert.equal(bossPrep.verification.kind, 'heuristic_recommendation');
+  assert.equal(bossPrep.verification.optimality, 'ranked_heuristic');
+  assert.equal(bossPrep.verification.summonCostModel.type, 'level_formula_estimate');
+
+  // 6. find_fusion_path distinguishes exact (<=2 steps) vs bounded (3-4 steps)
+  const longPath = await toolkit.callTool('find_fusion_path', { game: 'p5r', from: 'Pixie', to: 'Alice', includeDlc: false });
+  assert.equal(longPath.verification.optimality, 'exact_within_depth_and_beam');
+  assert.equal(longPath.verification.summonCostModel.type, 'level_formula_estimate');
+});
+
+

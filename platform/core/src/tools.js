@@ -19,6 +19,7 @@ import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
 import { hidesBoss, hidesBossGuide, hidesLink } from './spoilers.js';
 import { createImageResolver } from './images.js';
+import { buildTrace } from './provenance.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
@@ -192,7 +193,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'plan_skill_route',
-    description: 'Find optimal multi-step fusion routes to put up to 4 skills onto a target Persona, ranked by owned Personas and player level.',
+    description: 'Globally optimize putting up to 4 skills onto a target Persona by combining fusion inheritance, owned Vault Personas, shared material accounting, and Electric Chair / Fusion Alarm skill cards.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -201,6 +202,7 @@ export const TOOL_DEFINITIONS = [
         skills: { type: 'array', items: { type: 'string' }, description: 'Up to 4 desired skill names' },
         playerLevel: { type: 'integer', description: 'Optional player level cap (1-99)' },
         includeDlc: { type: 'boolean', description: 'Include DLC Personas in skill routes (falls back to Vault preference, default true)' },
+        allowAlarm: { type: 'boolean', description: 'Allow Fusion Alarm skill cards in optimalPlans (default true)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis compendium' },
         limit: { type: 'integer', description: 'Max routes returned (default 5)' },
         syncKey: { type: 'string', description: 'Optional Vault Sync Key to rank by owned Personas & DLC preference' }
@@ -491,6 +493,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       ? bundle.personas
       : filterCompendiumMap(bundle.personas, { includeDlc: false, ownedSet, pinnedNames });
     const idx = indexFusionData(gameId, personaMap, bundle.special, bundle.chart, bundle.gemChart);
+    idx.isAigis = Boolean(aigis && gameId === 'p3r');
     // Bound cache size for custom owned/pinned non-DLC views
     if (fusionCache.size > 48) fusionCache.clear();
     fusionCache.set(cacheKey, idx);
@@ -630,25 +633,40 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         heartItem: found.heart || null,
         itemization: found.item || found.itemr ? { normal: found.item || null, alarm: found.itemr || null } : null,
         skills: found.skills || {},
-        image: (await images()).persona(found.name)
+        image: (await images()).persona(found.name),
+        ...buildTrace({
+          game,
+          aigis: Boolean(args.aigis),
+          method: 'direct_compendium_lookup',
+          kind: 'database_fact',
+          optimality: 'not_applicable',
+          dataSources: ['personas']
+        })
       };
     },
 
     async fuse_personas(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = Boolean(args.aigis);
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
       const pinned = [args.target, args.from, ...(args.ingredients || [])].filter(Boolean);
-      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const resolvedPinned = pinned.map(n => findByName(fullIdx.personaMap, n)?.name || n);
       const idx = effectiveIncludeDlc
         ? fullIdx
-        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: resolvedPinned });
+        : await getFusionIndex(game, { aigis, includeDlc: false, ownedSet: owned, pinnedNames: resolvedPinned });
       const limit = clampLimit(args.limit, 8, 25);
       const maxLevel = Number(args.maxLevel) || 99;
 
       if (args.craftableFromOwned) {
+        const trace = buildTrace({
+          game, aigis, method: 'exhaustive_owned_pairs_and_specials',
+          kind: 'deterministic_calculation', optimality: 'exact',
+          includeDlc: effectiveIncludeDlc, usesCostEstimate: true,
+          dataSources: ['personas', 'fusion_chart', 'special_fusions']
+        });
         if (owned.size < 2) {
           return {
             game,
@@ -656,24 +674,40 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             includeDlc: effectiveIncludeDlc,
             ownedCount: owned.size,
             craftable: [],
-            note: 'Register at least 2 Personas in your Vault (via update_progress) to see what you can fuse right now.'
+            note: 'Register at least 2 Personas in your Vault (via update_progress) to see what you can fuse right now.',
+            ...trace
           };
         }
         const craftable = calcCraftableFromOwned(idx, owned, { maxLevel, limit });
-        return { game, mode: 'craftable_from_owned', includeDlc: effectiveIncludeDlc, ownedCount: owned.size, maxLevel, totalShown: craftable.length, craftable };
+        return { game, mode: 'craftable_from_owned', includeDlc: effectiveIncludeDlc, ownedCount: owned.size, maxLevel, totalShown: craftable.length, craftable, ...trace };
       }
 
       if (args.from) {
         const found = findByName(idx.personaMap, args.from);
         if (!found) return { error: `Persona "${args.from}" not found in ${GAME_LABELS[game]}.` };
         const outputs = calcForwardFusionsFrom(idx, found.name, { owned, limit });
-        return { game, mode: 'forward_from', includeDlc: effectiveIncludeDlc, source: found.name, totalShown: outputs.length, fusions: outputs };
+        return {
+          game, mode: 'forward_from', includeDlc: effectiveIncludeDlc, source: found.name,
+          totalShown: outputs.length, fusions: outputs,
+          ...buildTrace({
+            game, aigis, method: 'exhaustive_forward_partners',
+            kind: 'deterministic_calculation', optimality: 'exact',
+            includeDlc: effectiveIncludeDlc, usesCostEstimate: true,
+            dataSources: ['personas', 'fusion_chart', 'special_fusions']
+          })
+        };
       }
 
       if (Array.isArray(args.ingredients) && args.ingredients.length >= 2) {
         const resolved = args.ingredients.map(n => findByName(idx.personaMap, n)?.name || n);
         const result = fuseForward(idx, resolved);
-        if (!result) return { game, mode: 'forward', includeDlc: effectiveIncludeDlc, ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.' };
+        const trace = buildTrace({
+          game, aigis, method: 'forward_fusion_formula',
+          kind: 'deterministic_calculation', optimality: 'exact',
+          includeDlc: effectiveIncludeDlc,
+          dataSources: ['personas', 'fusion_chart', 'special_fusions']
+        });
+        if (!result) return { game, mode: 'forward', includeDlc: effectiveIncludeDlc, ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.', ...trace };
         return {
           game,
           mode: 'forward',
@@ -686,7 +720,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             isSpecial: result.isSpecial,
             isDlc: isDlcPersona(result.data),
             affinities: decodeResists(game, result.data.resists)
-          }
+          },
+          ...trace
         };
       }
 
@@ -695,16 +730,27 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         if (!found) return { error: `Persona "${args.target}" not found in ${GAME_LABELS[game]}.` };
         if (args.buildTree) {
           const tree = buildFusionTree(idx, found.name, { owned, maxDepth: 2, maxLevel });
-          return { game, mode: 'tree', includeDlc: effectiveIncludeDlc, target: found.name, maxLevel, tree };
+          return {
+            game, mode: 'tree', includeDlc: effectiveIncludeDlc, target: found.name, maxLevel, tree,
+            ...buildTrace({
+              game, aigis, method: 'owned_aware_fusion_tree',
+              kind: 'bounded_optimization', optimality: 'exact_within_depth_and_beam',
+              bounds: { maxDepth: 2, candidatesPerNode: 6, maxLevel },
+              includeDlc: effectiveIncludeDlc, usesCostEstimate: true,
+              dataSources: ['personas', 'fusion_chart', 'special_fusions']
+            })
+          };
         }
         let recipes = calcFusionRecipes(idx, found.name);
-        if (args.includeTriangle && !idx.isTriangular) {
-          recipes = [...recipes, ...calcTriangleRecipes(idx, found.name, 40)]
-            .sort((a, b) => getRecipeTotalCost(a) - getRecipeTotalCost(b));
+        const usedTriangle = Boolean(args.includeTriangle && !idx.isTriangular);
+        if (usedTriangle) {
+          recipes = [...recipes, ...calcTriangleRecipes(idx, found.name, 40)];
         }
         if (args.ownedOnly) {
           recipes = recipes.filter(r => r.every(ing => owned.has(ing.name)));
         }
+        const oopCost = r => r.reduce((sum, ing) => sum + (owned.has(ing.name) ? 0 : estimatePersonaCost(fusionLevel(ing.data))), 0);
+        recipes = [...recipes].sort((a, b) => oopCost(a) - oopCost(b) || getRecipeTotalCost(a) - getRecipeTotalCost(b));
         return {
           game,
           mode: 'reverse',
@@ -714,8 +760,19 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           totalRecipes: recipes.length,
           recipes: recipes.slice(0, limit).map(r => ({
             ingredients: r.map(ing => ({ name: ing.name, level: fusionLevel(ing.data), owned: owned.has(ing.name) })),
-            costYen: getRecipeTotalCost(r)
-          }))
+            costYen: getRecipeTotalCost(r),
+            outOfPocketCostYen: oopCost(r)
+          })),
+          ...buildTrace({
+            game, aigis,
+            method: usedTriangle ? 'reverse_pairs_and_capped_triangle' : 'exhaustive_reverse_recipes',
+            kind: usedTriangle ? 'bounded_optimization' : 'deterministic_calculation',
+            optimality: usedTriangle ? 'exact_within_depth_and_beam' : 'exact',
+            ...(usedTriangle ? { bounds: { triangleCap: 40 } } : {}),
+            includeDlc: effectiveIncludeDlc,
+            usesCostEstimate: true,
+            dataSources: ['personas', 'fusion_chart', 'special_fusions']
+          })
         };
       }
 
@@ -753,15 +810,17 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async plan_skill_route(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = Boolean(args.aigis);
+      const allowAlarm = args.allowAlarm !== false;
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
-      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const target = findByName(fullIdx.personaMap, args.target);
       if (!target) return { error: `Persona "${args.target}" not found in ${GAME_LABELS[game]}.` };
       const idx = effectiveIncludeDlc
         ? fullIdx
-        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: [target.name] });
+        : await getFusionIndex(game, { aigis, includeDlc: false, ownedSet: owned, pinnedNames: [target.name] });
       const skillsList = await dataLoader.getSkills(game);
       const plan = planSkills({
         fusionIndex: idx,
@@ -770,18 +829,21 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         skillNames: args.skills,
         owned,
         level: Number(args.playerLevel) || 0,
+        allowAlarm,
         limit: clampLimit(args.limit, 5, 15)
       });
       if (!plan) return { error: 'Could not build skill plan; provide at least 1 valid skill.' };
       return {
         game,
         includeDlc: effectiveIncludeDlc,
+        allowAlarm,
         target: plan.targetName,
         naturalSkills: plan.naturalSkills,
         planned: plan.planned,
         notPlanned: plan.notPlanned,
         blocked: plan.blocked,
         unlearned: plan.unlearned,
+        optimalPlans: plan.optimalPlans,
         itemizers: plan.itemizers,
         unlocks: plan.unlocks,
         totalRoutes: plan.totalRoutes,
@@ -789,10 +851,32 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           route: r.key,
           fusions: r.fusions,
           costYen: r.cost,
+          outOfPocketCostYen: r.outOfPocketCostYen,
           maxLevel: r.level,
           needsLevel: r.needsLevel,
           missing: r.missing
-        }))
+        })),
+        ...buildTrace({
+          game,
+          aigis,
+          method: 'hybrid_fusion_and_skill_card_optimizer',
+          kind: 'bounded_optimization',
+          optimality: 'exact_within_depth_and_beam',
+          bounds: {
+            maxPlannedSkills: 4,
+            fusionMaxDepth: 2,
+            intermediateCarrierBeam: 2,
+            fusionCardSplitsEvaluated: 1 << plan.planned.length,
+            allowAlarm,
+            playerLevelCap: Number(args.playerLevel) || 99
+          },
+          includeDlc: effectiveIncludeDlc,
+          usesCostEstimate: true,
+          dataSources: ['personas', 'skills', 'fusion_chart', 'special_fusions'],
+          notes: [
+            'optimalPlans accounts for owned Vault Personas (first copy ¥0), duplicate-material re-summon costs, Electric Chair vs Fusion Alarm itemizers, and blocked inheritance bypassed by Skill Cards.'
+          ]
+        })
       };
     },
 
@@ -843,7 +927,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           party: guide.party || null,
           strategy: guide.strategy,
           buildPrep: guide.buildPrep || null
-        } : null
+        } : null,
+        ...buildTrace({
+          game,
+          method: 'direct_enemy_and_boss_guide_lookup',
+          kind: 'database_fact',
+          optimality: 'not_applicable',
+          dataSources: [enemy ? 'enemies' : null, guide && !guideHidden ? 'boss_guides' : null].filter(Boolean)
+        })
       };
     },
 
@@ -1191,7 +1282,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         totalLearners: learners.length,
         learnedBy: learners.slice(0, limit).map(({ learnLevelNum, ...rest }) => rest),
         skillCardItemizers: itemizers,
-        skillCardLocation: cardItem?.location || null
+        skillCardLocation: cardItem?.location || null,
+        ...buildTrace({
+          game,
+          aigis: Boolean(args.aigis),
+          method: 'direct_skill_and_compendium_scan',
+          kind: 'database_fact',
+          optimality: 'not_applicable',
+          dataSources: ['skills', 'personas', 'items']
+        })
       };
     },
 
@@ -1364,7 +1463,18 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         levelCap: { value: levelCap, basis: playerLevel ? 'your level' : (bossLevel ? 'boss level (pass playerLevel for your own)' : 'none') },
         yourPersonas,
         fuseNext,
-        checklist
+        checklist,
+        ...buildTrace({
+          game,
+          aigis: Boolean(args.aigis),
+          method: 'boss_counter_synthesis_and_cheapest_recipe',
+          kind: 'heuristic_recommendation',
+          optimality: 'ranked_heuristic',
+          includeDlc: rec.includeDlc,
+          usesCostEstimate: true,
+          dataSources: ['enemies', 'boss_guides', 'personas', 'skills', 'fusion_chart'],
+          notes: ['Boss stats, affinities, and guide text are database facts; counter rankings and checklist items are heuristic recommendations.']
+        })
       };
     },
 
@@ -1485,7 +1595,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         includeDlc: effectiveIncludeDlc,
         ...(enemySummary ? { counterTarget: enemySummary } : {}),
         totalMatches: candidates.length,
-        recommendations: candidates.slice(0, limit)
+        recommendations: candidates.slice(0, limit),
+        ...buildTrace({
+          game,
+          aigis: Boolean(args.aigis),
+          method: 'affinity_and_skill_counter_scoring',
+          kind: 'heuristic_recommendation',
+          optimality: 'ranked_heuristic',
+          includeDlc: effectiveIncludeDlc,
+          dataSources: ['personas', 'skills', ...(args.counterEnemy ? ['enemies', 'boss_guides'] : [])]
+        })
       };
     },
 

@@ -75,9 +75,11 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
             gameParam,
             { name: 'target', in: 'query', required: true, schema: { type: 'string' } },
             { name: 'skills', in: 'query', required: true, schema: { type: 'string' }, description: 'Comma-separated skill names (max 4)' },
-            { name: 'playerLevel', in: 'query', schema: { type: 'integer' } }
+            { name: 'playerLevel', in: 'query', schema: { type: 'integer' } },
+            { name: 'includeDlc', in: 'query', schema: { type: 'boolean' } },
+            { name: 'allowAlarm', in: 'query', schema: { type: 'boolean' } }
           ],
-          responses: { '200': { description: 'Ranked fusion routes' } }
+          responses: { '200': { description: 'Globally optimized hybrid fusion + skill-card plans and fusion routes' } }
         }
       },
       '/api/v1/{game}/enemies/{name}': {

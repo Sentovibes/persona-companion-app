@@ -15,6 +15,7 @@ export const MCP_INSTRUCTIONS = [
   'Respect No Spoilers Mode: do not reveal concealed boss or link names unless the user asks.',
   'For "how do I beat this boss" questions, call prepare_for_boss once instead of several lookups.',
   'Results may include image.url: artwork hosted on the public GitHub Pages site. When the user asks to see a Persona, enemy or boss, show it as a markdown image ![name](url). If image is null there is no artwork; say so instead of inventing a link.',
+  'When planning skill builds with plan_skill_route, prefer `optimalPlans` (which jointly optimizes fusion inheritance, owned Personas, shared materials, and Electric Chair / Alarm skill cards). Respect `verification.optimality` and `verification.summonCostModel`: do not claim a bounded search or level-formula cost estimate is an exact in-game Compendium minimum.',
   'Save everything the user reports doing in one update_progress call, using `batch` for several changes.'
 ].join(' ');
 

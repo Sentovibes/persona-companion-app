@@ -1,5 +1,6 @@
 import { filterCompendiumMap, resolveIncludeDlc } from './dlc.js';
 import { calcFusionRecipes, estimatePersonaCost, fusePair, fusionArcana, fusionLevel } from './fusion.js';
+import { buildTrace } from './provenance.js';
 
 /**
  * Finds the cheapest 1-to-4-step fusion paths from `fromName` to `toName`.
@@ -228,6 +229,26 @@ export function findFusionPaths({
       a.totalSummonCostYen - b.totalSummonCostYen
   );
 
+  const aigis = Boolean(fusionIndex.isAigis);
+  const topSteps = completed[0]?.steps ?? clampedSteps;
+  const trace = buildTrace({
+    game: fusionIndex.gameId,
+    aigis,
+    method: topSteps <= 2 ? 'forward_collapsed_frontier' : 'bidirectional_meet_in_the_middle',
+    kind: topSteps <= 2 ? 'deterministic_calculation' : 'bounded_optimization',
+    optimality: topSteps <= 2 ? 'exact' : 'exact_within_depth_and_beam',
+    bounds: {
+      maxSteps: clampedSteps,
+      reverseBeamPerIntermediate: 4,
+      intermediateSpecialFusionsSkipped: true,
+      finalTwoWaySpecialAllowed: true,
+      playerLevelCap: maxLvl
+    },
+    includeDlc: effectiveIncludeDlc,
+    usesCostEstimate: true,
+    dataSources: ['personas', 'fusion_chart', 'special_fusions']
+  });
+
   return {
     game: fusionIndex.gameId,
     from: fromName,
@@ -236,6 +257,7 @@ export function findFusionPaths({
     ownedOnly,
     playerLevel: maxLvl,
     totalPathsFound: completed.length,
-    paths: completed.slice(0, clampedLimit)
+    paths: completed.slice(0, clampedLimit),
+    ...trace
   };
 }

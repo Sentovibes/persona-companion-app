@@ -66,13 +66,22 @@ export function inheritanceText(gameId, inherits) {
   return { label, rule: blocked.length ? `Cannot inherit: ${blocked.join(', ')} skills` : 'Can inherit every skill type' };
 }
 
-export function rankSkillRoutes(routes, owned, level = 0) {
+export function rankSkillRoutes(routes, owned, level = 0, costOf = null) {
   return routes.map(route => {
     const missing = route.ingredients.filter(n => !owned.has(n));
-    return { ...route, missing, group: Math.min(missing.length, 2), needsLevel: level > 0 && route.level > level ? route.level : 0 };
+    const outOfPocketCostYen = costOf
+      ? missing.reduce((t, n) => t + costOf(n), 0)
+      : route.cost;
+    return {
+      ...route,
+      missing,
+      outOfPocketCostYen,
+      group: Math.min(missing.length, 2),
+      needsLevel: level > 0 && route.level > level ? route.level : 0
+    };
   }).sort((a, b) =>
-    (a.needsLevel > 0) - (b.needsLevel > 0) || a.group - b.group || a.fusions - b.fusions ||
-    a.cost - b.cost || a.level - b.level || compareNames(a.key, b.key));
+    (a.needsLevel > 0) - (b.needsLevel > 0) || a.group - b.group || a.outOfPocketCostYen - b.outOfPocketCostYen ||
+    a.fusions - b.fusions || a.cost - b.cost || a.level - b.level || compareNames(a.key, b.key));
 }
 
 export function suggestSkillUnlocks(ranked, limit = 3) {
@@ -115,7 +124,7 @@ export function buildSkillRoutes(game, target, skills, owned, level = 0) {
           key: r.join(' + '), recipe: r, ingredients: r, fusions: 1,
           cost: r.reduce((t, n) => t + game.cost(n), 0),
           level: Math.max(...r.map(game.level))
-        })), owned, level).slice(0, 2).map(r => r.recipe);
+        })), owned, level, game.cost).slice(0, 2).map(r => r.recipe);
       }
     }
     ways.set(id, list);
@@ -152,7 +161,7 @@ export function buildSkillRoutes(game, target, skills, owned, level = 0) {
     if (seen.has(key)) return;
     seen.add(key);
     routes.push({
-      key, steps, ingredients: [...new Set(leaves)], fusions: steps.length,
+      key, steps, ingredients: [...new Set(leaves)], leaves, fusions: steps.length,
       cost: leaves.reduce((t, n) => t + game.cost(n), 0), level: top
     });
   }
@@ -177,7 +186,204 @@ export function buildSkillRoutes(game, target, skills, owned, level = 0) {
   return routes;
 }
 
-export function planSkills({ fusionIndex, skillsList, targetName, skillNames, owned = new Set(), level = 0, limit = 10 }) {
+/**
+ * Globally optimizes a multi-skill build across ALL 2^k (k <= 4) splits of:
+ *   - Fusion inheritance (up to 2 steps, or 0 fusions if target is already owned)
+ *   - Electric Chair / Fusion Alarm Skill Cards (including blocked skills!)
+ * Accounts for already-owned Personas (first copy ¥0 out-of-pocket), shared
+ * materials across fusion & itemization (re-summon cost when consumed twice),
+ * DLC pool filtering, protagonist level cap, and Fusion Alarm toggle.
+ */
+function optimizeGlobalSkillBuild({
+  game,
+  targetName,
+  planned,
+  itemizers,
+  owned,
+  level = 0,
+  allowAlarm = true,
+  limit = 4
+}) {
+  if (!planned.length) return [];
+
+  // Score an individual itemizer Persona for a given skill under an Alarm mode
+  function bestItemizer(skill, permitAlarm, reservedOwned) {
+    const candidates = (itemizers[skill] || []).filter(c => permitAlarm || !c.isAlarm);
+    if (!candidates.length) return null;
+    const scored = candidates.map(c => {
+      const lv = game.level(c.name);
+      const summonCost = game.cost(c.name);
+      const canUseOwned = owned.has(c.name) && !reservedOwned.has(c.name);
+      const oopCost = canUseOwned ? 0 : summonCost;
+      const needsLv = level > 0 && lv > level ? lv : 0;
+      return {
+        skill,
+        persona: c.name,
+        level: lv,
+        isAlarm: c.isAlarm,
+        owned: canUseOwned,
+        summonCostYen: summonCost,
+        outOfPocketCostYen: oopCost,
+        needsLevel: needsLv
+      };
+    });
+    scored.sort((a, b) =>
+      (a.needsLevel > 0) - (b.needsLevel > 0) ||
+      a.outOfPocketCostYen - b.outOfPocketCostYen ||
+      Number(a.isAlarm) - Number(b.isAlarm) ||
+      a.summonCostYen - b.summonCostYen ||
+      compareNames(a.persona, b.persona)
+    );
+    return scored[0];
+  }
+
+  // Cheapest plain fusion of targetName (when 0 skills need to be inherited via fusion)
+  function cheapestBaseFusion() {
+    const baseRecipes = game.recipesFor(targetName).map(r => {
+      const sorted = [...r].sort(compareNames);
+      return {
+        key: `${sorted.join(' + ')} = ${targetName}`,
+        ingredients: [...new Set(sorted)],
+        leaves: sorted,
+        fusions: 1,
+        cost: sorted.reduce((t, n) => t + game.cost(n), 0),
+        level: Math.max(game.level(targetName), ...sorted.map(game.level))
+      };
+    });
+    return rankSkillRoutes(baseRecipes, owned, level, game.cost)[0] || null;
+  }
+
+  const baseFusion = cheapestBaseFusion();
+  const totalMasks = 1 << planned.length;
+  const alarmModes = allowAlarm ? [false, true] : [false];
+  const plans = [];
+  const seenPlanKeys = new Set();
+
+  for (const permitAlarm of alarmModes) {
+    for (let fusionMask = 0; fusionMask < totalMasks; fusionMask++) {
+      const fusedSkills = [];
+      const cardSkills = [];
+      for (let i = 0; i < planned.length; i++) {
+        if ((fusionMask >> i) & 1) fusedSkills.push(planned[i]);
+        else cardSkills.push(planned[i]);
+      }
+
+      // Skip masks trying to fuse skills the target cannot inherit
+      if (fusedSkills.some(sk => !game.accepts(targetName, sk))) continue;
+
+      // Evaluate base fusion candidate(s) for fusedSkills
+      const fusionOptions = [];
+      if (fusedSkills.length === 0) {
+        if (owned.has(targetName)) {
+          fusionOptions.push({ mode: 'owned_target', route: null, leaves: [], fusions: 0, maxLevel: game.level(targetName) });
+        }
+        if (baseFusion) {
+          fusionOptions.push({ mode: 'base_fusion', route: baseFusion, leaves: baseFusion.leaves, fusions: 1, maxLevel: baseFusion.level });
+        }
+      } else {
+        const subRoutes = rankSkillRoutes(buildSkillRoutes(game, targetName, fusedSkills, owned, level), owned, level, game.cost);
+        for (const r of subRoutes.slice(0, 2)) {
+          fusionOptions.push({ mode: 'skill_fusion', route: r, leaves: r.leaves || r.ingredients, fusions: r.fusions, maxLevel: r.level });
+        }
+      }
+      if (!fusionOptions.length) continue;
+
+      for (const fOpt of fusionOptions) {
+        // Track stock usage: first use of an owned Persona costs ¥0; second use requires re-summoning
+        const usedCounts = new Map();
+        const consumedOwned = new Set();
+        for (const leaf of fOpt.leaves) {
+          usedCounts.set(leaf, (usedCounts.get(leaf) || 0) + 1);
+          if (owned.has(leaf)) consumedOwned.add(leaf);
+        }
+
+        const chosenCards = [];
+        let possible = true;
+        for (const sk of cardSkills) {
+          const picked = bestItemizer(sk, permitAlarm, consumedOwned);
+          if (!picked) { possible = false; break; }
+          usedCounts.set(picked.persona, (usedCounts.get(picked.persona) || 0) + 1);
+          if (picked.owned) consumedOwned.add(picked.persona);
+          chosenCards.push(picked);
+        }
+        if (!possible) continue;
+
+        let compendiumCostYen = 0;
+        let outOfPocketCostYen = 0;
+        const ownedMaterials = [];
+        const missingMaterials = [];
+        const sharedMaterials = [];
+
+        for (const [name, count] of usedCounts.entries()) {
+          const unitCost = game.cost(name);
+          compendiumCostYen += unitCost * count;
+          if (owned.has(name)) {
+            ownedMaterials.push(name);
+            // First copy is free from stock; extra copies require Compendium re-summon
+            if (count > 1) outOfPocketCostYen += unitCost * (count - 1);
+          } else {
+            missingMaterials.push(name);
+            outOfPocketCostYen += unitCost * count;
+          }
+          if (count > 1) sharedMaterials.push({ persona: name, copiesNeeded: count });
+        }
+
+        const requiresFusionAlarm = chosenCards.some(c => c.isAlarm);
+        const maxLevel = Math.max(fOpt.maxLevel, ...chosenCards.map(c => c.level));
+        const needsLevel = level > 0 && maxLevel > level ? maxLevel : 0;
+
+        const strategy = fOpt.mode === 'owned_target'
+          ? 'skill_cards_on_owned_target'
+          : cardSkills.length === 0
+            ? 'pure_fusion'
+            : fusedSkills.length === 0
+              ? 'base_fusion_plus_skill_cards'
+              : 'hybrid_fusion_and_cards';
+
+        const sig = `${strategy}|${fOpt.route?.key || 'owned'}|${chosenCards.map(c => `${c.skill}:${c.persona}:${c.isAlarm ? 1 : 0}`).sort().join(',')}`;
+        if (seenPlanKeys.has(sig)) continue;
+        seenPlanKeys.add(sig);
+
+        plans.push({
+          strategy,
+          compendiumCostYen,
+          outOfPocketCostYen,
+          fusions: fOpt.fusions,
+          requiresFusionAlarm,
+          maxLevel,
+          needsLevel,
+          fusedSkills,
+          fusionRoute: fOpt.route ? fOpt.route.key : null,
+          skillCards: chosenCards.map(({ needsLevel: _nl, ...c }) => c),
+          ownedMaterials: ownedMaterials.sort(compareNames),
+          missingMaterials: missingMaterials.sort(compareNames),
+          ...(sharedMaterials.length ? { sharedMaterials } : {})
+        });
+      }
+    }
+  }
+
+  plans.sort((a, b) =>
+    (a.needsLevel > 0) - (b.needsLevel > 0) ||
+    a.outOfPocketCostYen - b.outOfPocketCostYen ||
+    Number(a.requiresFusionAlarm) - Number(b.requiresFusionAlarm) ||
+    a.fusions - b.fusions ||
+    a.compendiumCostYen - b.compendiumCostYen
+  );
+
+  return plans.slice(0, limit);
+}
+
+export function planSkills({
+  fusionIndex,
+  skillsList,
+  targetName,
+  skillNames,
+  owned = new Set(),
+  level = 0,
+  allowAlarm = true,
+  limit = 10
+}) {
   const { personaMap, gameId } = fusionIndex;
   const target = personaMap[targetName];
   const wanted = (skillNames || []).filter(Boolean);
@@ -196,7 +402,8 @@ export function planSkills({ fusionIndex, skillsList, targetName, skillNames, ow
     if (at(targetName, sk) !== undefined) naturalSkills.push({ skill: sk, atLevel: learnLevelText(at(targetName, sk)) });
     else needed.push(sk);
     for (const [name, p] of Object.entries(personaMap)) {
-      if (p.item === sk || p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: p.item !== sk });
+      if (p.item === sk) (itemizers[sk] ||= []).push({ name, isAlarm: false, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
+      if (p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: true, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name) });
     }
   }
 
@@ -214,9 +421,20 @@ export function planSkills({ fusionIndex, skillsList, targetName, skillNames, ow
     cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
   };
 
-  const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level);
+  const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level, game.cost);
   const blocked = planned.filter(sk => !accepts(targetName, sk));
   const unlearned = planned.filter(sk => !Object.keys(personaMap).some(n => game.learns(n, sk)));
+  const optimalPlans = optimizeGlobalSkillBuild({
+    game,
+    targetName,
+    planned,
+    itemizers,
+    owned,
+    level,
+    allowAlarm,
+    limit: Math.min(limit, 5)
+  });
+
   return {
     targetName,
     naturalSkills,
@@ -226,7 +444,9 @@ export function planSkills({ fusionIndex, skillsList, targetName, skillNames, ow
     unlearned,
     itemizers,
     unlocks: suggestSkillUnlocks(ranked),
+    optimalPlans,
     totalRoutes: ranked.length,
     routes: ranked.slice(0, limit)
   };
 }
+

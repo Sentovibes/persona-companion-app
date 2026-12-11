@@ -291,6 +291,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           data = await toolkit.callTool('plan_skill_route', {
             game, target: searchParams.get('target') || '', skills: csv('skills') || [],
             playerLevel: searchParams.get('playerLevel'), includeDlc: optBool('includeDlc'),
+            allowAlarm: optBool('allowAlarm'),
             aigis: bool('aigis'), limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'skills' && param) {
