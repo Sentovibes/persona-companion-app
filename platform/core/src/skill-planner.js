@@ -241,9 +241,12 @@ function optimizeGlobalSkillBuild({
 }) {
   if (!planned.length) return [];
 
-  // Score an individual itemizer Persona for a given skill under an Alarm mode
+  // Score an individual itemizer Persona for a given skill under an Alarm mode & level cap
   function bestItemizer(skill, permitAlarm, reservedOwned) {
-    const candidates = (itemizers[skill] || []).filter(c => permitAlarm || !c.isAlarm);
+    const hasCap = level > 0 && level < 99;
+    const candidates = (itemizers[skill] || []).filter(c =>
+      (permitAlarm || !c.isAlarm) && (!hasCap || c.level <= level || owned.has(c.name))
+    );
     if (!candidates.length) return null;
     const scored = candidates.map(c => {
       const lv = game.level(c.name);
@@ -437,8 +440,10 @@ export function planSkills({
   const accepts = (name, sk) => canInheritSkill(gameId, personaMap[name]?.inherits, info[sk]);
   const learnLevelText = v => (v < 1 ? 'Innate' : v >= SPECIAL_SKILL_LEVEL ? 'Special' : `Lv. ${Math.floor(v)}`);
 
+  const hasLevelCap = level > 0 && level < 99;
   const naturalSkills = [];
   const needed = [];
+  const allItemizers = {};
   const itemizers = {};
   const inheritanceAudit = [];
   for (const sk of wanted) {
@@ -453,26 +458,44 @@ export function planSkills({
       inheritanceAudit.push({ skill: sk, element: audit.element, natural: false, inheritable: audit.inheritable, reason: audit.reason });
     }
     for (const [name, p] of Object.entries(personaMap)) {
-      if (p.item === sk) (itemizers[sk] ||= []).push({ name, isAlarm: false, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name), isDlc: isDlcPersona(p) });
-      if (p.itemr === sk) (itemizers[sk] ||= []).push({ name, isAlarm: true, level: fusionLevel(p), summonCostYen: estimatePersonaCost(fusionLevel(p)), owned: owned.has(name), isDlc: isDlcPersona(p) });
+      const lv = fusionLevel(p);
+      const entryBase = { name, level: lv, summonCostYen: estimatePersonaCost(lv), owned: owned.has(name), isDlc: isDlcPersona(p) };
+      if (p.item === sk) (allItemizers[sk] ||= []).push({ ...entryBase, isAlarm: false });
+      if (p.itemr === sk) (allItemizers[sk] ||= []).push({ ...entryBase, isAlarm: true });
+    }
+    if (allItemizers[sk]) {
+      const filtered = allItemizers[sk].filter(c => allowAlarm || !c.isAlarm);
+      if (filtered.length) itemizers[sk] = filtered;
     }
   }
 
   const planned = needed.slice(0, MAX_PLANNED_SKILLS);
   const notPlanned = needed.slice(MAX_PLANNED_SKILLS);
-  const recipeCache = new Map();
-  const game = {
-    recipesFor: name => {
-      if (!recipeCache.has(name)) recipeCache.set(name, calcFusionRecipes(fusionIndex, name).map(r => r.map(i => i.name)));
-      return recipeCache.get(name);
-    },
-    personaData: name => personaMap[name],
-    learns: (name, sk) => at(name, sk) < SPECIAL_SKILL_LEVEL,
-    accepts,
-    level: name => fusionLevel(personaMap[name]),
-    cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
+
+  const makeGame = cap => {
+    const cache = new Map();
+    const withinCap = name => !cap || fusionLevel(personaMap[name]) <= cap || owned.has(name);
+    return {
+      recipesFor: name => {
+        if (!cache.has(name)) {
+          let recs = calcFusionRecipes(fusionIndex, name).map(r => r.map(i => i.name));
+          if (cap) {
+            if (!withinCap(name)) recs = [];
+            else recs = recs.filter(r => r.every(withinCap));
+          }
+          cache.set(name, recs);
+        }
+        return cache.get(name);
+      },
+      personaData: name => personaMap[name],
+      learns: (name, sk) => at(name, sk) < SPECIAL_SKILL_LEVEL,
+      accepts,
+      level: name => fusionLevel(personaMap[name]),
+      cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
+    };
   };
 
+  const game = makeGame(hasLevelCap ? level : 0);
   const ranked = rankSkillRoutes(buildSkillRoutes(game, targetName, planned, owned, level), owned, level, game.cost).map(r => ({
     ...r,
     requiredDlc: [...new Set([
@@ -486,7 +509,7 @@ export function planSkills({
     game,
     targetName,
     planned,
-    itemizers,
+    itemizers: allItemizers,
     owned,
     level,
     allowAlarm,
@@ -500,13 +523,39 @@ export function planSkills({
     const suggestions = [];
     const targetRecipes = game.recipesFor(targetName);
 
-    if (targetRecipes.length === 0 && !owned.has(targetName)) {
-      constraintsTriggered.push(`${targetName} has no fusion recipes in the active pool (base-only, Treasure Demon, or DLC-filtered) and is not registered as owned.`);
+    if (hasLevelCap && optimalPlans.length === 0) {
+      if (fusionLevel(target) > level && !owned.has(targetName)) {
+        constraintsTriggered.push(`Target ${targetName} is Lv. ${fusionLevel(target)}, above playerLevel cap (${level}).`);
+        suggestions.push(`Raise playerLevel to at least ${fusionLevel(target)} (or register ${targetName} as owned if already fused via Strength Confidant).`);
+      } else {
+        const uncappedGame = makeGame(0);
+        const uncappedPlans = optimizeGlobalSkillBuild({
+          game: uncappedGame,
+          targetName,
+          planned,
+          itemizers: allItemizers,
+          owned,
+          level: 0,
+          allowAlarm,
+          limit: 1
+        });
+        if (uncappedPlans.length > 0) {
+          const minNeededLevel = uncappedPlans[0].maxLevel;
+          constraintsTriggered.push(`All valid routes/skill cards for [${planned.join(', ')}] on ${targetName} exceed playerLevel (${level}); lowest uncapped plan requires Lv. ${minNeededLevel}.`);
+          suggestions.push(`Raise playerLevel to at least ${minNeededLevel} (or omit playerLevel) to unlock ${uncappedPlans[0].strategy} (${uncappedPlans[0].fusionRoute || 'skill cards'}).`);
+          if (!allowAlarm) suggestions.push('Or pass allowAlarm: true to check if lower-level Fusion Alarm Skill Cards exist.');
+          if (!includeDlc) suggestions.push('Or pass includeDlc: true to check if lower-level DLC learners/itemizers exist.');
+        }
+      }
+    }
+
+    if (targetRecipes.length === 0 && !owned.has(targetName) && !(hasLevelCap && fusionLevel(target) > level)) {
+      constraintsTriggered.push(`${targetName} has no fusion recipes in the active pool (base-only, Treasure Demon, level-capped, or DLC-filtered) and is not registered as owned.`);
       if (!includeDlc) suggestions.push('Pass includeDlc: true if DLC Personas are available.');
       suggestions.push(`If you already own ${targetName}, register it via update_progress (addOwnedPersonas) to plan Skill Cards with 0 fusions.`);
     }
     for (const sk of blocked) {
-      const allCards = itemizers[sk] || [];
+      const allCards = allItemizers[sk] || [];
       const nonAlarmCards = allCards.filter(c => !c.isAlarm);
       const alarmCards = allCards.filter(c => c.isAlarm);
       if (!allowAlarm && nonAlarmCards.length === 0 && alarmCards.length > 0) {
@@ -521,7 +570,7 @@ export function planSkills({
     }
     for (const sk of unlearned) {
       if (!blocked.includes(sk)) {
-        const allCards = itemizers[sk] || [];
+        const allCards = allItemizers[sk] || [];
         constraintsTriggered.push(`No Persona in the active pool learns "${sk}" as an inheritable level-up skill.${allCards.length ? ' Available via Skill Card.' : ''}`);
         if (!includeDlc) suggestions.push('Try includeDlc: true if a DLC Persona learns or itemizes this skill.');
       }

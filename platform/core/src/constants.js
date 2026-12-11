@@ -126,7 +126,7 @@ export const RESIST_LABELS = {
 };
 
 export const SPOILER_BOSS_REGEX = /adachi|sagiri|marie|kusumi|izanami|akechi|shido|yaldabaoth|maruki|azathoth|kadmon|lavenza|nyx|erebus|ryoji/i;
-export const SPOILER_LINK_REGEX = /jester|hunger|councillor|faith|judgment|judgement|akechi|maruki|adachi|kasumi|sumire|nyx|pharos|ryoji/i;
+export const SPOILER_LINK_REGEX = /aeon|jester|hunger|councillor|faith|judgment|judgement|akechi|maruki|adachi|kasumi|sumire|nyx|pharos|ryoji/i;
 
 export function normalizeGameId(raw) {
   const s = String(raw || '').trim().toLowerCase();

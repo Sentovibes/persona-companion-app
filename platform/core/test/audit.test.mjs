@@ -226,3 +226,91 @@ test('Audit 5: API reliability, invalid inputs, limit clamping, and 20-tool cont
   const clamped = await toolkit.callTool('fuse_personas', { game: 'p5r', target: 'Siegfried', limit: 99999 });
   assert.ok(clamped.recipes.length <= 25, 'fuse_personas limit must clamp at <= 25');
 });
+
+test('Audit 6: Regressions — playerLevel cap, ownedOnly intermediates, spoiler leaks, allowAlarm itemizers, Rank 1 Auto, Vault dedup & date ranges', async () => {
+  const { vaultService, toolkit } = makeToolkit();
+
+  // 1. plan_skill_route strictly enforces playerLevel cap (no Lv. 93 Lucifer when playerLevel=85)
+  const cappedAlice = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Repel Bless', 'Spell Master', 'Concentrate'],
+    playerLevel: 85,
+    allowAlarm: false,
+    includeDlc: false
+  });
+  for (const p of cappedAlice.optimalPlans) {
+    assert.ok(p.maxLevel <= 85, `optimalPlan exceeded playerLevel 85: maxLevel=${p.maxLevel}`);
+    assert.equal(p.needsLevel, 0);
+  }
+  for (const r of cappedAlice.routes) {
+    assert.ok(r.maxLevel <= 85, `route exceeded playerLevel 85: maxLevel=${r.maxLevel}`);
+  }
+  // 4. allowAlarm: false filters Alarm-only itemizers out of returned itemizers map
+  for (const list of Object.values(cappedAlice.itemizers || {})) {
+    assert.ok(list.every(item => !item.isAlarm), 'allowAlarm: false must exclude isAlarm itemizers from returned itemizers');
+  }
+  if (cappedAlice.optimalPlans.length === 0) {
+    assert.ok(cappedAlice.diagnostics?.constraintsTriggered.some(c => /playerLevel \(85\)/i.test(c)));
+  }
+
+  // 2. find_fusion_path with ownedOnly: true allows unowned intermediate fusions (e.g. Naga / Mothman -> Ose)
+  const { syncKey } = await vaultService.createVault();
+  await toolkit.callTool('update_progress', {
+    game: 'p3r',
+    syncKey,
+    currentDay: '6/9',
+    addOwnedPersonas: ['Pixie', 'Rakshasa', 'Saki Mitama']
+  });
+  const osePath = await toolkit.callTool('find_fusion_path', {
+    game: 'p3r',
+    from: 'Rakshasa',
+    to: 'Ose',
+    ownedOnly: true,
+    syncKey
+  });
+  assert.ok(osePath.totalPathsFound > 0, 'Should find ownedOnly path through unowned intermediate (Naga/Mothman)');
+  assert.equal(osePath.paths[0].outOfPocketCostYen, 0, 'All summoned partners in ownedOnly path are owned (¥0 OOP)');
+
+  // 3. No Spoilers Mode hides P3R Aeon at 6/9, P5R Faith ranks 6-10 before 1/13, and Great Seal Nyx text
+  const p3rAeon = await toolkit.callTool('get_social_link', { game: 'p3r', arcanaOrName: 'Aeon', syncKey });
+  assert.equal(p3rAeon.spoilerHidden, true, 'P3R Aeon must be concealed on 6/9 (unlocks 1/8)');
+
+  const nyxSearch = await toolkit.callTool('search_game_data', { game: 'p3r', query: 'Nyx', syncKey });
+  assert.ok(nyxSearch.results.length > 0);
+  for (const item of nyxSearch.results) {
+    assert.doesNotMatch(JSON.stringify(item), /\bNyx\b/i, `search_game_data leaked "Nyx" in ${item.type}: ${JSON.stringify(item)}`);
+  }
+
+  await toolkit.callTool('update_progress', { game: 'p5r', syncKey, currentDay: '7/1' });
+  const p5rFaithLate = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Faith', rank: 8, syncKey });
+  assert.equal(p5rFaithLate.spoilerHidden, true, 'P5R Faith Rank 8 must be concealed before 1/13');
+  const p5rFaithEarly = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Faith', rank: 2, syncKey });
+  assert.equal(p5rFaithEarly.spoilerHidden, undefined);
+  assert.ok(p5rFaithEarly.details, 'P5R Faith Rank 2 should be visible on 7/1');
+
+  // 5. get_social_link rank: 1 resolves "Rank 1: Auto" and falls back cleanly on links starting at Rank 2
+  const femcFortune1 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Fortune', femc: true, rank: 1 });
+  assert.ok(femcFortune1.details && femcFortune1.details['Rank 1: Auto'], 'Should resolve "Rank 1: Auto" under Rank Up Progression');
+  const p5rChariot1 = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', rank: 1 });
+  assert.ok(p5rChariot1.details, 'Rank 1 should return automatic-unlock fallback instead of null');
+
+  // 6a. Duplicate SERIES_PREFIX ownedPersonas (p3_p3r_Pixie + p3r_Pixie) deduplicate cleanly in get_progress
+  await toolkit.callTool('sync_backup', {
+    action: 'import',
+    syncKey,
+    backup: { ownedPersonas: ['p3_p3r_Pixie', 'p3_p3r_Rakshasa', 'p3_p3r_Saki Mitama'] }
+  });
+  const prog = await toolkit.callTool('get_progress', { game: 'p3r', syncKey });
+  assert.equal(prog.counts.ownedPersonas, 3, 'Duplicate series-prefixed ownedPersonas must collapse to 3, not 6');
+  assert.equal(prog.ownedPersonas.length, 3);
+
+  // 6b. Date range input "6/8..6/15" returns clean validation error instead of silently truncating
+  const rangeErr = await toolkit.callTool('get_today_plan', { game: 'p3r', date: '6/8..6/15' });
+  assert.match(rangeErr.error, /Date ranges/i);
+
+  // 6c. P3R 6/8 guide no longer mentions legacy P3/FES Yukari unavailability
+  const p3r68 = await toolkit.callTool('get_today_plan', { game: 'p3r', date: '6/8' });
+  assert.doesNotMatch(p3r68.guide.description, /P3\/FES Yukari is unavailable/i);
+});
+

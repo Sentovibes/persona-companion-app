@@ -17,7 +17,7 @@ import { findFusionPaths } from './fusion-path.js';
 import { DayPlanner, LinkAvailability } from './planner.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
-import { hidesBoss, hidesBossGuide, hidesLink } from './spoilers.js';
+import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText } from './spoilers.js';
 import { createImageResolver } from './images.js';
 import { buildTrace } from './provenance.js';
 
@@ -579,16 +579,31 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (category === 'all' || category === 'skills') {
         const skills = await dataLoader.getSkills(game);
         for (const s of skills) {
-          if (matches(s.name) || matches(s.effect || s.description)) {
-            results.push({ type: 'skill', name: s.name, element: s.element || s.type || '', cost: s.cost || '', effect: s.effect || s.description || '' });
+          const effect = s.effect || s.description || '';
+          if (matches(s.name) || matches(effect)) {
+            const hidden = hidesSpoilerText({ enabled: sp.enabled, gameId: game, text: `${s.name} ${effect}`, currentDate: sp.currentDate, spoilerDates });
+            results.push({
+              type: 'skill',
+              name: hidden ? '[Spoiler Skill]' : s.name,
+              element: s.element || s.type || '',
+              cost: s.cost || '',
+              effect: hidden ? 'Concealed by No Spoilers Mode until late-game story progress.' : effect
+            });
           }
         }
       }
       if (category === 'all' || category === 'items') {
         const items = await dataLoader.getItems(game);
         for (const i of items) {
-          if (matches(i.name) || matches(i.effect || i.description)) {
-            results.push({ type: 'item', name: i.name, category: i.category || '', effect: i.effect || i.description || '' });
+          const effect = i.effect || i.description || '';
+          if (matches(i.name) || matches(effect)) {
+            const hidden = hidesSpoilerText({ enabled: sp.enabled, gameId: game, text: `${i.name} ${effect}`, currentDate: sp.currentDate, spoilerDates });
+            results.push({
+              type: 'item',
+              name: hidden ? '[Spoiler Item]' : i.name,
+              category: i.category || '',
+              effect: hidden ? 'Concealed by No Spoilers Mode until late-game story progress.' : effect
+            });
           }
         }
       }
@@ -991,29 +1006,78 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       }
 
       const savedRank = vault?.payload?.socialLinkRanks?.[`${game}_${arcana}`] || 0;
+      const rankCutoff = hiddenRankCutoff({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate });
+      const rankNumOfKey = k => {
+        const m = /^Rank\s*(\d+)\b/i.exec(k);
+        return m ? Number(m[1]) : null;
+      };
+
+      const filterLateRanks = obj => {
+        if (!rankCutoff || !obj || typeof obj !== 'object') return obj;
+        const copy = { ...obj };
+        if (copy['Rank Up Progression'] && typeof copy['Rank Up Progression'] === 'object') {
+          const kept = {};
+          for (const [k, v] of Object.entries(copy['Rank Up Progression'])) {
+            const rn = rankNumOfKey(k);
+            if (rn !== null && rn >= rankCutoff.minHiddenRank) continue;
+            kept[k] = v;
+          }
+          copy['Rank Up Progression'] = kept;
+        }
+        return copy;
+      };
+
       if (args.rank && data && typeof data === 'object') {
-        const rStr = String(args.rank);
-        const rankEntry = Object.entries(data).find(([k]) => new RegExp(`\\bRank\\s*${rStr}\\b`, 'i').test(k));
+        const reqRank = Number(args.rank);
+        if (rankCutoff && reqRank >= rankCutoff.minHiddenRank) {
+          return {
+            game,
+            arcana,
+            requestedRank: reqRank,
+            spoilerHidden: true,
+            message: `${arcana} Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate} (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
+          };
+        }
+        const rankSource = (data['Rank Up Progression'] && typeof data['Rank Up Progression'] === 'object')
+          ? data['Rank Up Progression']
+          : data;
+        const rankRe = new RegExp(`^Rank\\s*${reqRank}\\b`, 'i');
+        const matchedEntries = Object.entries(rankSource).filter(([k]) => rankRe.test(k));
+        let details = null;
+        if (matchedEntries.length) {
+          details = Object.fromEntries(matchedEntries);
+        } else if (reqRank === 1) {
+          details = {
+            automatic: true,
+            note: 'Rank 1 unlocks automatically when starting this Social Link / Confidant.',
+            ...(data.Details ? { unlockDetails: data.Details } : {})
+          };
+        }
         return {
           game,
           arcana,
           savedRank,
-          requestedRank: args.rank,
-          details: rankEntry ? { [rankEntry[0]]: rankEntry[1] } : null
+          requestedRank: reqRank,
+          details
         };
       }
 
+      const safeData = filterLateRanks(data);
       return {
         game,
         arcana,
         savedRank,
-        ranks: Object.keys(data || {}),
-        data
+        ...(rankCutoff ? { spoilerNote: `Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate}. Pass revealSpoilers: true to view.` } : {}),
+        ranks: Object.keys(safeData?.['Rank Up Progression'] || safeData || {}),
+        data: safeData
       };
     },
 
     async get_classroom_answer(args) {
       const game = requireGame(args.game);
+      if (args.date && /\d{1,2}\/\d{1,2}\s*(?:\.\.|-|–|to)\s*\d{1,2}\/\d{1,2}/i.test(String(args.date))) {
+        return { game, error: `Date ranges like "${args.date}" are not supported. Pass a single M/D date (e.g. "6/8") or omit date and use query.` };
+      }
       const [questions, crosswords, tvQuizzes] = await Promise.all([
         dataLoader.getClassroom(game),
         dataLoader.getCrosswords(game),
@@ -1093,6 +1157,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_today_plan(args, ctx) {
       const game = requireGame(args.game);
+      if (args.date && /\d{1,2}\/\d{1,2}\s*(?:\.\.|-|–|to)\s*\d{1,2}\/\d{1,2}/i.test(String(args.date))) {
+        return {
+          game,
+          error: `Date ranges like "${args.date}" are not supported by get_today_plan. Pass a single M/D date (e.g. "6/8"); the response automatically includes upcoming events.`
+        };
+      }
       const vault = await loadVaultContext(args, ctx);
       const date = DayPlanner.normalize(args.date || vault?.payload?.currentDays?.[game]);
       if (!date) {

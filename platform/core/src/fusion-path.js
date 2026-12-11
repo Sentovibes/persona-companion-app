@@ -43,17 +43,18 @@ export function findFusionPaths({
   const clampedLimit = Math.min(Math.max(1, Number(limit) || 3), 8);
   const maxLvl = Math.min(Math.max(1, Number(playerLevel) || 99), 99);
 
-  // Build eligible partner pool respecting DLC & ownedOnly
+  // Build eligible compendium pool (DLC-filtered) for intermediate fused results,
+  // and restrict summoned partner ingredients strictly to ownedSet when ownedOnly is true.
   const dlcFiltered = filterCompendiumMap(personaMap, {
     includeDlc: effectiveIncludeDlc,
     ownedSet,
     pinnedNames: [fromName, toName]
   });
 
-  const poolNames = Object.keys(dlcFiltered).filter(
-    name => !ownedOnly || ownedSet.has(name) || name === fromName || name === toName
-  );
-  const poolSet = new Set(poolNames);
+  const eligibleSet = new Set(Object.keys(dlcFiltered));
+  const partnerPool = ownedOnly
+    ? Object.keys(dlcFiltered).filter(name => ownedSet.has(name))
+    : Object.keys(dlcFiltered);
 
   const summonCost = name => estimatePersonaCost(fusionLevel(personaMap[name]));
   const outOfPocket = name => (ownedSet.has(name) ? 0 : summonCost(name));
@@ -74,12 +75,11 @@ export function findFusionPaths({
     const next = new Map();
 
     for (const state of prev.values()) {
-      for (const partner of poolNames) {
+      for (const partner of partnerPool) {
         if (partner === state.name) continue;
-        if (ownedOnly && !ownedSet.has(partner) && partner !== fromName) continue;
         const resultName = fusePair(fusionIndex, state.name, partner);
         if (!resultName || !personaMap[resultName] || !withinLevel(resultName)) continue;
-        if (!poolSet.has(resultName) && resultName !== toName) continue;
+        if (!eligibleSet.has(resultName) && resultName !== toName) continue;
 
         const nextCost = state.cost + summonCost(partner);
         const nextOop = state.oopCost + outOfPocket(partner);
@@ -156,7 +156,7 @@ export function findFusionPaths({
       if (rec.length !== 2) continue;
       const a = rec[0].name;
       const b = rec[1].name;
-      if (!poolSet.has(a) || !poolSet.has(b)) continue;
+      if (!eligibleSet.has(a) || !eligibleSet.has(b)) continue;
 
       for (const [keep, buy] of (a === b ? [[a, b]] : [[a, b], [b, a]])) {
         if (ownedOnly && !ownedSet.has(buy)) continue;
@@ -195,7 +195,7 @@ export function findFusionPaths({
           if (rec.length !== 2) continue;
           const a = rec[0].name;
           const b = rec[1].name;
-          if (!poolSet.has(a) || !poolSet.has(b)) continue;
+          if (!eligibleSet.has(a) || !eligibleSet.has(b)) continue;
           const midData = personaMap[midName];
 
           for (const [keep, buy] of (a === b ? [[a, b]] : [[a, b], [b, a]])) {

@@ -44,7 +44,8 @@ export function cleanProgress(raw, game) {
   const src = obj(raw);
   const out = emptyProgress();
   for (const f of LISTS) {
-    out[f] = uniq(arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game));
+    const rawList = arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game);
+    out[f] = uniq(f === 'ownedPersonas' ? rawList.map(v => v.replace(SERIES_PREFIX, '')) : rawList);
   }
   for (const [key, v] of Object.entries(obj(src.socialLinkRanks))) {
     if (isPlainText(key) && gameOfKey(key) === game && Number.isInteger(v) && v >= 1 && v <= 10) {
@@ -146,7 +147,9 @@ export function mergeBackups(base, incoming) {
   }
   out.completedRequests = [...reqMap.values()];
 
-  out.ownedPersonas = uniq([...arr(a.ownedPersonas), ...arr(b.ownedPersonas)].filter(v => isPlainText(v) && gameOfPersona(v)));
+  out.ownedPersonas = uniq([...arr(a.ownedPersonas), ...arr(b.ownedPersonas)]
+    .filter(v => isPlainText(v) && gameOfPersona(v))
+    .map(v => v.replace(SERIES_PREFIX, '')));
   out.completedDayTasks = uniq([...arr(a.completedDayTasks), ...arr(b.completedDayTasks)]
     .filter(v => isPlainText(v))
     .map(DayPlanner.migrateDayKey)

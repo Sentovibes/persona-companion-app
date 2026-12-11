@@ -266,21 +266,23 @@ export function createVaultService(store) {
     for (const [k, v] of Object.entries(p.socialLinkRanks)) {
       ranks[k.replace(`${gameId}_`, '')] = v;
     }
+    const ownedPersonas = [...new Set(p.ownedPersonas.map(k => k.replace(/^p[345]_/, '').replace(`${gameId}_`, '')))];
+    const completedDays = [...new Set(p.completedDayTasks.map(k => k.split('|')[1] || k))];
     return {
       gameId,
       currentDay: p.currentDay,
       noSpoilersMode: payload?.preferences?.no_spoilers_mode !== 'false',
       includeDlc: payload?.preferences?.show_dlc !== 'false',
       counts: {
-        ownedPersonas: p.ownedPersonas.length,
+        ownedPersonas: ownedPersonas.length,
         linksStarted: Object.keys(ranks).length,
         linksMaxed: p.maxedSocialLinks.length,
-        daysCompleted: p.completedDayTasks.length,
+        daysCompleted: completedDays.length,
         requestsCompleted: p.requestKeys.length
       },
       socialLinkRanks: ranks,
-      ownedPersonas: p.ownedPersonas.map(k => k.replace(/^p[345]_/, '').replace(`${gameId}_`, '')),
-      completedDays: p.completedDayTasks.map(k => k.split('|')[1] || k)
+      ownedPersonas,
+      completedDays
     };
   }
 
