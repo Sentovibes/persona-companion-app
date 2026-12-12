@@ -433,9 +433,9 @@
       {
         "id": "62",
         "title": "Fusion Series #4: 06.0Lovers, Titania",
-        "requirement": "Black Frost (with Matarukaja) + Dominion / Throne; Unlocks #71",
+        "requirement": "Black Frost (with Matarukaja) + Throne (Dominion only works once leveled up); Unlocks #71",
         "reward": "Male Uniforms (S)",
-        "walkthrough": "Instructions: Black Frost (with Matarukaja) + Dominion / Throne; Unlocks #71.\n\nAvailable from: 9/10. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Male Uniforms (S)."
+        "walkthrough": "Instructions: Black Frost (with Matarukaja) + Throne (Dominion only works once leveled up); Unlocks #71.\n\nAvailable from: 9/10. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Male Uniforms (S)."
       },
       {
         "id": "63",
@@ -2552,7 +2552,7 @@
         "title": "Rank 1: Ippon-Datara with Sukukaja",
         "requirement": "Ippon-Datara (Hermit) with Sukukaja",
         "reward": "Empress Social Link Rank 1",
-        "walkthrough": "Fuse Sylph (Temperance) with Archangel (Justice). Sylph learns Sukukaja at level 12, so level Sylph up first, then perform the fusion."
+        "walkthrough": "Fuse Sylph (Temperance) with Archangel (Justice). Sylph already knows Sukukaja, so inherit it during the fusion."
       },
       {
         "id": "2",
@@ -2587,14 +2587,14 @@
         "title": "Rank 6: Yatagarasu with Megido",
         "requirement": "Yatagarasu (Sun) with Megido",
         "reward": "Empress Social Link Rank 6",
-        "walkthrough": "Fuse Taotie (who has Megido naturally) with Cu Chulainn to get Yatagarasu. Make sure to inherit Megido."
+        "walkthrough": "Fuse Thoth (Emperor, knows Megido) with Mithra (Temperance) or Nigi Mitama to get Yatagarasu. Make sure to inherit Megido."
       },
       {
         "id": "7",
-        "title": "Rank 7: Yatsufusa with Mediarahan",
-        "requirement": "Yatsufusa (Hanged Man) with Mediarahan",
+        "title": "Rank 7: Yatsufusa with Mediarama",
+        "requirement": "Yatsufusa (Hanged Man) with Mediarama",
         "reward": "Empress Social Link Rank 7",
-        "walkthrough": "Special pentagram fusion: Thoth + Orthrus + Makami + Mot + Neko Shogun. First, fuse Alraune (who has Mediarahan naturally) with Triglav to get Mot, inheriting Mediarahan. Then complete the fusion."
+        "walkthrough": "Special pentagram fusion: Thoth + Orthrus + Makami + Narasimha + Mothman. First fuse Alraune (who knows Mediarama) with Triglav to get Narasimha, inheriting Mediarama. Then complete the fusion and inherit Mediarama into Yatsufusa."
       },
       {
         "id": "8",
@@ -3186,7 +3186,7 @@
         "title": "Rank 1: Ippon-Datara with Sukukaja",
         "requirement": "Ippon-Datara (Hermit) with Sukukaja",
         "reward": "Empress Social Link Rank 1",
-        "walkthrough": "Fuse Sylph (Temperance) with Archangel (Justice). Sylph learns Sukukaja at level 12, so level Sylph up first, then perform the fusion."
+        "walkthrough": "Fuse Sylph (Temperance) with Archangel (Justice). Sylph already knows Sukukaja, so inherit it during the fusion."
       },
       {
         "id": "2",
@@ -3221,14 +3221,14 @@
         "title": "Rank 6: Yatagarasu with Megido",
         "requirement": "Yatagarasu (Sun) with Megido",
         "reward": "Empress Social Link Rank 6",
-        "walkthrough": "Fuse Taotie (who has Megido naturally) with Cu Chulainn to get Yatagarasu. Make sure to inherit Megido."
+        "walkthrough": "Fuse Thoth (Emperor, knows Megido) with Mithra (Temperance) or Nigi Mitama to get Yatagarasu. Make sure to inherit Megido."
       },
       {
         "id": "7",
-        "title": "Rank 7: Yatsufusa with Mediarahan",
-        "requirement": "Yatsufusa (Hanged Man) with Mediarahan",
+        "title": "Rank 7: Yatsufusa with Mediarama",
+        "requirement": "Yatsufusa (Hanged Man) with Mediarama",
         "reward": "Empress Social Link Rank 7",
-        "walkthrough": "Special pentagram fusion: Thoth + Orthrus + Makami + Mot + Neko Shogun. First, fuse Alraune (who has Mediarahan naturally) with Triglav to get Mot, inheriting Mediarahan. Then complete the fusion."
+        "walkthrough": "Special pentagram fusion: Thoth + Orthrus + Makami + Narasimha + Mothman. First fuse Alraune (who knows Mediarama) with Triglav to get Narasimha, inheriting Mediarama. Then complete the fusion and inherit Mediarama into Yatsufusa."
       },
       {
         "id": "8",
