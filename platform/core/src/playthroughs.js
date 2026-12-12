@@ -196,12 +196,21 @@ export function mergeBackups(base, incoming) {
   }
   out.currentDays = currentDays;
 
-  // Merge playthrough slots per game
+  // Merge playthrough slots per game and keep the active slot synced with top-level state
+  const hasProgress = p => Boolean(
+    p && (
+      p.currentDay
+      || Object.keys(p.socialLinkRanks || {}).length
+      || LISTS.some(f => Array.isArray(p[f]) && p[f].length > 0)
+    )
+  );
   out.playthroughs = {};
   for (const g of VALID_GAMES) {
     const recA = obj(a.playthroughs)[g];
     const recB = obj(b.playthroughs)[g];
-    if (!recA && !recB) continue;
+    const topProg = extractGameProgress(out, g);
+    const hasTop = hasProgress(topProg);
+    if (!recA && !recB && !hasTop) continue;
     const slots = [];
     const byId = new Map();
     for (const s of [...arr(recA?.slots), ...arr(recB?.slots)]) {
@@ -216,8 +225,17 @@ export function mergeBackups(base, incoming) {
         existing.progress = existing.progress ? mergeProgress(existing.progress, cleanProgress(s.progress, g)) : cleanProgress(s.progress, g);
       }
     }
+    if (!slots.length && hasTop) {
+      const mainSlot = { id: MAIN, name: MAIN_NAME, progress: topProg };
+      slots.push(mainSlot);
+      byId.set(MAIN, mainSlot);
+    }
     if (slots.length) {
       const active = recB?.active && byId.has(recB.active) ? recB.active : (recA?.active && byId.has(recA.active) ? recA.active : slots[0].id);
+      if (hasTop) {
+        const activeSlot = byId.get(active) || slots[0];
+        activeSlot.progress = activeSlot.progress ? mergeProgress(activeSlot.progress, topProg) : topProg;
+      }
       out.playthroughs[g] = { active, slots };
     }
   }

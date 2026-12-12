@@ -131,9 +131,18 @@ export function explainSkillInheritance(gameId, inherits, skill) {
 export function rankSkillRoutes(routes, owned, level = 0, costOf = null) {
   return routes.map(route => {
     const missing = route.ingredients.filter(n => !owned.has(n));
-    const outOfPocketCostYen = costOf
-      ? missing.reduce((t, n) => t + costOf(n), 0)
-      : route.cost;
+    let outOfPocketCostYen = route.cost;
+    if (costOf) {
+      const usedCounts = new Map();
+      for (const n of (route.leaves || route.ingredients)) {
+        usedCounts.set(n, (usedCounts.get(n) || 0) + 1);
+      }
+      outOfPocketCostYen = 0;
+      for (const [n, count] of usedCounts.entries()) {
+        const unitCost = costOf(n);
+        outOfPocketCostYen += owned.has(n) ? unitCost * (count - 1) : unitCost * count;
+      }
+    }
     return {
       ...route,
       missing,
@@ -494,14 +503,32 @@ export function planSkills({
   const accepts = (name, sk) => canInheritSkill(gameId, personaMap[name]?.inherits, info[sk]);
   const learnLevelText = v => (v < 1 ? 'Innate' : v >= SPECIAL_SKILL_LEVEL ? 'Special' : `Lv. ${Math.floor(v)}`);
 
+  const allPersonaSkills = new Set();
+  for (const p of Object.values(personaMap)) {
+    for (const skName of Object.keys(p?.skills || {})) allPersonaSkills.add(skName);
+  }
   const hasLevelCap = level > 0 && level < 99;
   const naturalSkills = [];
   const needed = [];
+  const unknownSkills = new Set();
   const allItemizers = {};
   const itemizers = {};
   const inheritanceAudit = [];
   for (const sk of resolvedWanted) {
     const natLevel = at(targetName, sk);
+    const existsInGame = Boolean(info[sk]) || allPersonaSkills.has(sk);
+    if (!existsInGame) {
+      unknownSkills.add(sk);
+      needed.push(sk);
+      inheritanceAudit.push({
+        skill: sk,
+        element: 'Unknown',
+        natural: false,
+        inheritable: false,
+        reason: `Skill "${sk}" not found in ${gameId}.`
+      });
+      continue;
+    }
     const audit = explainSkillInheritance(gameId, target.inherits, info[sk]);
     if (natLevel !== undefined) {
       const atLevel = learnLevelText(natLevel);
@@ -543,7 +570,7 @@ export function planSkills({
       },
       personaData: name => personaMap[name],
       learns: (name, sk) => at(name, sk) < SPECIAL_SKILL_LEVEL,
-      accepts,
+      accepts: (name, sk) => !unknownSkills.has(sk) && accepts(name, sk),
       level: name => fusionLevel(personaMap[name]),
       cost: name => estimatePersonaCost(fusionLevel(personaMap[name]))
     };
@@ -557,8 +584,9 @@ export function planSkills({
       ...r.ingredients.filter(n => isDlcPersona(personaMap[n]))
     ])].sort(compareNames)
   }));
-  const blocked = planned.filter(sk => !accepts(targetName, sk));
-  const unlearned = planned.filter(sk => !Object.keys(personaMap).some(n => game.learns(n, sk)));
+  const blocked = planned.filter(sk => !unknownSkills.has(sk) && !accepts(targetName, sk));
+  const blockedSet = new Set(blocked);
+  const unlearned = planned.filter(sk => !blockedSet.has(sk) && (unknownSkills.has(sk) || !Object.keys(personaMap).some(n => game.learns(n, sk))));
   const optimalPlans = optimizeGlobalSkillBuild({
     game,
     targetName,
@@ -623,7 +651,9 @@ export function planSkills({
       }
     }
     for (const sk of unlearned) {
-      if (!blocked.includes(sk)) {
+      if (unknownSkills.has(sk)) {
+        constraintsTriggered.push(`Skill "${sk}" was not found in ${gameId}.`);
+      } else if (!blockedSet.has(sk)) {
         const allCards = allItemizers[sk] || [];
         constraintsTriggered.push(`No Persona in the active pool learns "${sk}" as an inheritable level-up skill.${allCards.length ? ' Available via Skill Card.' : ''}`);
         if (!includeDlc) suggestions.push('Try includeDlc: true if a DLC Persona learns or itemizes this skill.');

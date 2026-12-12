@@ -255,7 +255,13 @@ export function createGameDataFacade(readJson) {
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
-      const raw = await readJson(SL_PATHS[key]);
+      let raw = await readJson(SL_PATHS[key]);
+      if (gameId === 'p5' || gameId === 'p5r') {
+        const s = JSON.stringify(raw);
+        if (s.includes('♥♥♥♥♥♥♥')) {
+          raw = JSON.parse(s.replace(/♥♥♥♥♥♥♥/g, 'asshole'));
+        }
+      }
       if (gameId === 'p4') {
         const out = {};
         for (const [arcana, data] of Object.entries(raw || {})) {
@@ -320,7 +326,18 @@ export function createGameDataFacade(readJson) {
     async getBossGuides(gameId) {
       const all = await readJson('guides/boss_guides.json');
       const entry = Array.isArray(all) ? all.find(g => g.gameId === gameId) : null;
-      return entry?.bosses || [];
+      const bosses = entry?.bosses || [];
+      if (gameId !== 'p3r') return bosses;
+      const fixP3rTerms = text => (typeof text === 'string'
+        ? text
+          .replace(/\bMind Charge\b/g, 'Concentrate')
+          .replace(/\bArmageddon Fusion Spell\b/g, 'Armageddon Theurgy')
+        : text);
+      return bosses.map(b => ({
+        ...b,
+        strategy: fixP3rTerms(b.strategy),
+        buildPrep: fixP3rTerms(b.buildPrep)
+      }));
     },
     async getQuestGuides(gameId) {
       const all = await readJson('guides/quest_guides.json');
@@ -328,7 +345,28 @@ export function createGameDataFacade(readJson) {
     },
     async getNegotiationData(series) {
       const all = await readJson('negotiation/negotiation_data.json');
-      return all?.[series] || null;
+      const raw = all?.[series] || null;
+      if (series === 'p3' && raw && Array.isArray(raw.dungeon_personas)) {
+        const cleanFloor = s => (typeof s === 'string'
+          ? s
+            .replace(/(\d+\s*-\s*\d+)\s+(?=\d+\s*-\s*\d+)/g, '$1; ')
+            .replace(/;+/g, ';')
+            .replace(/\s*;\s*/g, '; ')
+            .replace(/;\s*$/, '')
+            .trim()
+          : s);
+        const cleanNote = s => (typeof s === 'string' ? s.replace(/\b2st\b/gi, '2nd') : s);
+        return {
+          ...raw,
+          dungeon_personas: raw.dungeon_personas.map(block => ({
+            ...block,
+            personas: Array.isArray(block.personas)
+              ? block.personas.map(p => ({ ...p, floor: cleanFloor(p.floor), note: cleanNote(p.note) }))
+              : block.personas
+          }))
+        };
+      }
+      return raw;
     },
     async getLinkDeadlines(gameId) {
       const all = await readJson('guides/link_deadlines.json');

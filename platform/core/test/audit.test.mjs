@@ -1033,14 +1033,99 @@ test('Audit 14: recommend_personas & get_shop_or_item (Nuclear/Nuke, Healing, Ha
   assert.match(frei.skillCardLocation || '', /6\/7\+,/);
 });
 
+test('Audit 15: Adversarial stress-test fixes (Elizabeth rule, multi-copy OOP cost, date/rank/Counselor validation, femc warnings, slot sync, unknown skills, data hygiene)', async () => {
+  const { toolkit, vaultService } = makeToolkit();
 
+  // 1. P3R Elizabeth Resist-only recommendations & updated P3R terminology
+  const eliz = await toolkit.callTool('prepare_for_boss', { game: 'p3r', boss: 'Elizabeth', revealSpoilers: true });
+  assert.ok(eliz.fuseNext.length > 0, 'Elizabeth must return Resist-only fuseNext recommendations');
+  for (const p of eliz.fuseNext) {
+    const vals = Object.values(p.affinities || {});
+    assert.ok(!vals.some(v => v === 'Nu' || v === 'Rp' || v === 'Dr'), `${p.name} has lethal Nu/Rp/Dr affinity against Elizabeth`);
+  }
+  assert.equal(eliz.fuseNext[0].name, 'Orpheus Telos', 'Orpheus Telos should rank #1 for Elizabeth');
+  assert.ok(eliz.checklist.some(c => /STRICT RULE/i.test(c) && /Never equip/i.test(c)));
+  assert.ok(!eliz.checklist.some(c => /resists or nulls them/i.test(c)));
+  assert.doesNotMatch(eliz.team.prep || '', /Mind Charge|Armageddon Fusion Spell/i);
+  assert.match(eliz.team.prep || '', /Concentrate/);
+  assert.match(eliz.team.prep || '', /Armageddon Theurgy/);
 
+  // 2. plan_skill_route routes[].outOfPocketCostYen matches multi-copy accounting
+  const alice = await toolkit.callTool('plan_skill_route', {
+    game: 'p5r',
+    target: 'Alice',
+    skills: ['Die For Me!', 'Megidolaon', 'Spell Master', 'Repel Bless'],
+    allowAlarm: false
+  });
+  assert.ok(alice.routes.length > 0);
+  // With 0 owned Personas, outOfPocketCostYen must equal compendium costYen even when a leaf Persona (e.g. Lucifer) is used twice
+  for (const r of alice.routes) {
+    assert.equal(r.outOfPocketCostYen, r.costYen, `Route "${r.route}" undercounted multi-copy outOfPocketCostYen`);
+  }
 
+  // 3. Invalid dates rejected across get_classroom_answer & get_requests
+  const badClass = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '2/30' });
+  assert.match(badClass.error || '', /Invalid in-game date/i);
+  const badReq = await toolkit.callTool('get_requests', { game: 'p3r', date: '13/45' });
+  assert.match(badReq.error || '', /Invalid in-game date/i);
 
+  // 4. get_social_link Counselor alias & strict rank validation (1-10)
+  const counselor = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Counselor', revealSpoilers: true });
+  assert.equal(counselor.arcana, 'Councillor');
+  const rank15 = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', rank: 15 });
+  assert.match(rank15.error || '', /Invalid rank/i);
+  const rank0 = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', rank: 0 });
+  assert.match(rank0.error || '', /Invalid rank/i);
 
+  // 5. femc: true warns on non-P3P games across get_today_plan, get_social_link, get_requests
+  const femcToday = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '5/10', femc: true });
+  assert.ok(femcToday.warnings?.some(w => /femc: true only applies to Persona 3 Portable/i.test(w)));
+  const femcLink = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', femc: true });
+  assert.ok(femcLink.warnings?.some(w => /femc: true only applies to Persona 3 Portable/i.test(w)));
+  const femcReq = await toolkit.callTool('get_requests', { game: 'p5r', femc: true, limit: 3 });
+  assert.ok(femcReq.warnings?.some(w => /femc: true only applies to Persona 3 Portable/i.test(w)));
 
+  // 6. sync_backup export keeps playthroughs[game].slots[active].progress synced with top-level state
+  const created = await vaultService.createVault();
+  await toolkit.callTool('update_progress', {
+    syncKey: created.syncKey,
+    game: 'p3r',
+    currentDay: '6/9',
+    completeRequests: ['Bring me a Muscle Drink.', 'Retrieve the first old document.']
+  });
+  await toolkit.callTool('update_progress', {
+    syncKey: created.syncKey,
+    game: 'p5r',
+    currentDay: '5/1'
+  });
+  const exported = await toolkit.callTool('sync_backup', { action: 'export', syncKey: created.syncKey });
+  assert.equal(exported.backup.playthroughs.p3r.slots[0].progress.requestKeys.length, 2);
+  assert.equal(exported.backup.playthroughs.p3r.slots[0].progress.currentDay, '6/9');
+  assert.equal(exported.backup.playthroughs.p5r.slots[0].progress.currentDay, '5/1');
 
+  // 7. Non-existent skills marked inheritable: false & blocked/unlearned mutually exclusive
+  const badSkills = await toolkit.callTool('plan_skill_route', {
+    game: 'p3r',
+    target: 'Orpheus',
+    skills: ['Megidolaon', 'Armageddon', 'Sinful Shell', 'FakeSkill999']
+  });
+  const fakeAudit = badSkills.inheritanceAudit.find(a => a.skill === 'FakeSkill999');
+  assert.equal(fakeAudit.inheritable, false);
+  assert.match(fakeAudit.reason, /not found in p3r/i);
+  assert.ok(badSkills.unlearned.includes('FakeSkill999'));
+  assert.ok(!badSkills.blocked.includes('FakeSkill999'));
+  assert.ok(badSkills.blocked.includes('Armageddon'));
+  assert.ok(!badSkills.unlearned.includes('Armageddon'), 'Armageddon must not be double-listed in both blocked and unlearned');
 
+  // 8. P3R negotiation floor/note hygiene
+  const p3rNeg = await toolkit.callTool('get_negotiation', { game: 'p3r' });
+  const allP3rFloors = (p3rNeg.data.dungeon_personas || []).flatMap(b => b.personas || []);
+  assert.ok(allP3rFloors.every(p => !/;;/.test(p.floor || '')), 'No double semicolons in P3R dungeon_personas');
+  assert.ok(allP3rFloors.every(p => !/227 - 245 227 - 261/.test(p.floor || '')), 'No glued Adamah floor ranges');
+  assert.ok(allP3rFloors.every(p => !/\b2st\b/i.test(p.note || '')), 'No "2st half" typo in P3R notes');
 
-
-
+  // 9. P5R Chariot Rank 5 Steam profanity mask cleaned
+  const chariot5 = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', rank: 5 });
+  assert.doesNotMatch(JSON.stringify(chariot5), /♥/);
+  assert.match(JSON.stringify(chariot5), /asshole/i);
+});

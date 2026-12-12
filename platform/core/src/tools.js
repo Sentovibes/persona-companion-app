@@ -193,6 +193,25 @@ function aigisWarningsFor(game, rawAigis) {
     : [];
 }
 
+function femcWarningsFor(game, rawFemc) {
+  return rawFemc === true && game !== 'p3p'
+    ? [`femc: true only applies to Persona 3 Portable (p3p); ignored for ${GAME_LABELS[game]}.`]
+    : [];
+}
+
+function validateDateInput(rawDate, game, hint = 'Pass a single M/D date (e.g. "6/8").') {
+  if (rawDate === undefined || rawDate === null || rawDate === '') return null;
+  const s = String(rawDate).trim();
+  if (!s) return null;
+  if (/\d{1,2}\/\d{1,2}\s*(?:\.\.|-|–|to)\s*\d{1,2}\/\d{1,2}/i.test(s)) {
+    return { game, error: `Date ranges like "${rawDate}" are not supported. ${hint}` };
+  }
+  if (!DayPlanner.normalize(s)) {
+    return { game, error: `Invalid in-game date "${rawDate}". Use M/D format like "6/8".` };
+  }
+  return null;
+}
+
 const ARCANA_CANON = {
   hangedman: 'hanged',
   highpriestess: 'priestess',
@@ -1223,6 +1242,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_social_link(args, ctx) {
       const game = requireGame(args.game);
+      const femcWarn = femcWarningsFor(game, args.femc);
       const [vault, spoilerDates] = await Promise.all([
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
@@ -1234,8 +1254,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
       const entries = Object.entries(links || {});
       const rawQ = normText(args.arcanaOrName);
+      const normQ = normArcana(args.arcanaOrName);
 
-      let match = entries.find(([arcana]) => normText(arcana) === rawQ);
+      let match = entries.find(([arcana]) => normText(arcana) === rawQ || (normQ && normArcana(arcana) === normQ));
       if (!match && game === 'p3p') {
         const routeKey = femc ? 'femc' : 'male';
         const otherKey = femc ? 'male' : 'femc';
@@ -1261,7 +1282,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           return { game, error: `"${args.arcanaOrName}" is exclusive to Persona 5 Royal. Use game: "p5r" to view.` };
         }
         const q = normText(resolveQueryAlias(args.arcanaOrName, 'link'));
-        match = entries.find(([arcana]) => normText(arcana) === q)
+        const qArc = normArcana(q);
+        match = entries.find(([arcana]) => normText(arcana) === q || (qArc && normArcana(arcana) === qArc))
           || entries.find(([arcana, data]) => normText(arcana).includes(q) || JSON.stringify(data).toLowerCase().includes(q));
       }
       if (!match) return { error: `Social Link / Confidant "${args.arcanaOrName}" not found in ${GAME_LABELS[game]}.` };
@@ -1273,6 +1295,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           game,
           ...(game === 'p3p' ? { route: femc ? 'FeMC' : 'Male' } : {}),
           spoilerHidden: true,
+          ...(femcWarn.length ? { warnings: femcWarn } : {}),
           message: `This Social Link is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
         };
       }
@@ -1301,8 +1324,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const p3pMeta = game === 'p3p' ? { route: femc ? 'FeMC' : 'Male', ...(character ? { character } : {}) } : {};
 
-      if (args.rank && data && typeof data === 'object') {
+      if (args.rank !== undefined && args.rank !== null && args.rank !== '' && data && typeof data === 'object') {
         const reqRank = Number(args.rank);
+        if (!Number.isInteger(reqRank) || reqRank < 1 || reqRank > 10) {
+          return {
+            game,
+            ...p3pMeta,
+            arcana,
+            error: `Invalid rank "${args.rank}". Social Link / Confidant rank must be an integer between 1 and 10.`
+          };
+        }
         if (rankCutoff && reqRank >= rankCutoff.minHiddenRank) {
           return {
             game,
@@ -1310,6 +1341,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             arcana,
             requestedRank: reqRank,
             spoilerHidden: true,
+            ...(femcWarn.length ? { warnings: femcWarn } : {}),
             message: `${arcana} Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate} (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
           };
         }
@@ -1340,7 +1372,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           arcana,
           savedRank,
           requestedRank: reqRank,
-          details
+          details,
+          ...(femcWarn.length ? { warnings: femcWarn } : {})
         };
       }
 
@@ -1351,6 +1384,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         arcana,
         savedRank,
         ...(rankCutoff ? { spoilerNote: `Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate}. Pass revealSpoilers: true to view.` } : {}),
+        ...(femcWarn.length ? { warnings: femcWarn } : {}),
         ranks: Object.keys(safeData?.['Rank Up Progression'] || safeData || {}),
         data: safeData
       };
@@ -1358,9 +1392,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_classroom_answer(args) {
       const game = requireGame(args.game);
-      if (args.date && /\d{1,2}\/\d{1,2}\s*(?:\.\.|-|–|to)\s*\d{1,2}\/\d{1,2}/i.test(String(args.date))) {
-        return { game, error: `Date ranges like "${args.date}" are not supported. Pass a single M/D date (e.g. "6/8") or omit date and use query.` };
-      }
+      const dateErr = validateDateInput(args.date, game, 'Pass a single M/D date (e.g. "6/8") or omit date and use query.');
+      if (dateErr) return dateErr;
       const [questions, crosswords, tvQuizzes] = await Promise.all([
         dataLoader.getClassroom(game),
         dataLoader.getCrosswords(game),
@@ -1473,18 +1506,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_today_plan(args, ctx) {
       const game = requireGame(args.game);
-      if (args.date && /\d{1,2}\/\d{1,2}\s*(?:\.\.|-|–|to)\s*\d{1,2}\/\d{1,2}/i.test(String(args.date))) {
-        return {
-          game,
-          error: `Date ranges like "${args.date}" are not supported by get_today_plan. Pass a single M/D date (e.g. "6/8"); the response automatically includes upcoming events.`
-        };
-      }
-      if (args.date && !DayPlanner.normalize(args.date)) {
-        return {
-          game,
-          error: `Invalid in-game date "${args.date}". Use M/D format like "6/8".`
-        };
-      }
+      const femcWarn = femcWarningsFor(game, args.femc);
+      const dateErr = validateDateInput(args.date, game, 'Pass a single M/D date (e.g. "6/8"); the response automatically includes upcoming events.');
+      if (dateErr) return dateErr;
       const vault = await loadVaultContext(args, ctx);
       const date = DayPlanner.normalize(args.date || vault?.payload?.currentDays?.[game]);
       if (!date) {
@@ -1594,7 +1618,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         availableLinks,
         unlockingRequests,
         upcoming,
-        deadlineWarnings: warnings
+        deadlineWarnings: warnings,
+        ...(femcWarn.length ? { warnings: femcWarn } : {})
       };
     },
 
@@ -1887,8 +1912,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_requests(args, ctx) {
       const game = requireGame(args.game);
+      const dateErr = validateDateInput(args.date, game, 'Pass a single M/D date (e.g. "6/8") or omit date.');
+      if (dateErr) return dateErr;
       const aigis = game === 'p3r' && Boolean(args.aigis);
-      const aigisWarn = aigisWarningsFor(game, args.aigis);
+      const reqWarnings = [...aigisWarningsFor(game, args.aigis), ...femcWarningsFor(game, args.femc)];
       const limit = clampLimit(args.limit, 12, 30);
       const [requests, questGuides, vault] = await Promise.all([
         dataLoader.getRequests(game, { aigis }),
@@ -2009,7 +2036,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         game: aigis ? 'p3r_aigis' : game,
         ...(hasExplicitRoute ? { route: args.femc ? 'FeMC' : 'Male' } : {}),
         ...(ignoredAigisDate ? { note: 'Episode Aigis takes place on a single looping day (3/31); Elizabeth\'s requests unlock by Abyss of Time progression and prerequisite completion rather than calendar dates, so the date filter was ignored.' } : {}),
-        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
+        ...(reqWarnings.length ? { warnings: reqWarnings } : {}),
         total: filteredEntries.length,
         completedCount: completedSet.size,
         requests: filteredEntries.slice(0, limit).map(({ r, idx, unlock }) => {
@@ -2177,10 +2204,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const weaknesses = rec.counterTarget?.weaknesses || [];
       const attacks = rec.counterTarget?.attackElements || [];
       const resistancesText = guide?.resistances || formatAffinitiesSummary(enemy?.affinities) || null;
+      const isElizabeth = (game === 'p3r' || game === 'p3fes' || game === 'p3p')
+        && /\belizabeth\b/i.test(guide?.name || enemy?.name || args.boss || '');
       const checklist = [];
       if (weaknesses.length) checklist.push(`Hit its weakness: ${weaknesses.join(', ')}.`);
       else checklist.push('No elemental weakness to exploit: use buffs, debuffs and your strongest attacks.');
-      if (attacks.length) checklist.push(`Guard against ${attacks.join(', ')}: switch to a Persona that resists or nulls them.`);
+      if (isElizabeth) {
+        checklist.push('STRICT RULE: Never equip a Persona that Nulls, Repels, or Drains Elizabeth\'s active attack element (triggers instant 99,999 Megidolaon). Use Resist-only Personas such as Orpheus Telos.');
+      } else if (attacks.length) {
+        checklist.push(`Guard against ${attacks.join(', ')}: switch to a Persona that resists or nulls them.`);
+      }
       if (resistancesText && !/^\s*none\b/i.test(resistancesText)) checklist.push(`Avoid attacks it resists/nulls/repels: ${resistancesText}.`);
       if (playerLevel && bossLevel) {
         const gap = bossLevel - playerLevel;
@@ -2388,6 +2421,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const IMMUNE = new Set(['Nu', 'Rp', 'Dr']);
       const RESIST = new Set(['Rs', 'Nu', 'Rp', 'Dr']);
+      const isElizabeth = (game === 'p3r' || game === 'p3fes' || game === 'p3p')
+        && /\belizabeth\b/i.test(enemySummary?.name || args.counterEnemy || '');
       const needNull = (args.nullOrBetter || []).map(e => resolveElementInput(e));
       const needRes = (args.resists || []).map(e => resolveElementInput(e));
       const wantElem = args.hasElement ? resolveElementInput(args.hasElement, { allowSkillCat: true }) : '';
@@ -2405,6 +2440,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
         const aff = decodeResists(game, p.resists);
         const affLower = Object.fromEntries(Object.entries(aff).map(([k, v]) => [normText(k), v]));
+        if (isElizabeth && Object.values(aff).some(v => IMMUNE.has(v))) continue;
         if (needNull.some(e => !IMMUNE.has(affLower[e]))) continue;
         if (needRes.some(e => !RESIST.has(affLower[e]))) continue;
         if ([...avoidWeaknesses].some(e => affLower[e] === 'Wk')) continue;
@@ -2415,8 +2451,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
         let score = 0;
         const weakCount = Object.values(aff).filter(v => v === 'Wk').length;
+        const resistCount = Object.values(aff).filter(v => v === 'Rs').length;
         const immuneCount = Object.values(aff).filter(v => IMMUNE.has(v)).length;
-        score += immuneCount * 4 - weakCount * 3;
+        score += isElizabeth
+          ? (resistCount * 5 - weakCount * 6)
+          : (immuneCount * 4 - weakCount * 3);
         if (owned.has(name)) score += 3;
 
         const hitsWeakness = [];
@@ -2425,7 +2464,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           if (hit) { score += 12; hitsWeakness.push(`${hit} (${w})`); }
         }
         for (const atkEl of avoidWeaknesses) {
-          if (IMMUNE.has(affLower[atkEl])) score += 8;
+          if (!isElizabeth && IMMUNE.has(affLower[atkEl])) score += 8;
           else if (affLower[atkEl] === 'Rs') score += 4;
         }
         if (hasBlockedElems) {
