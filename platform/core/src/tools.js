@@ -1158,8 +1158,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         const rankSource = (data['Rank Up Progression'] && typeof data['Rank Up Progression'] === 'object')
           ? data['Rank Up Progression']
           : data;
-        const rankRe = new RegExp(`^Rank\\s*${reqRank}\\b`, 'i');
-        const matchedEntries = Object.entries(rankSource).filter(([k]) => rankRe.test(k));
+        const rankRe = new RegExp(`^Rank\\s*${reqRank}\\b(?!\\s*[–-]\\s*\\d)`, 'i');
+        let matchedEntries = Object.entries(rankSource).filter(([k]) => rankRe.test(k));
+        if (!matchedEntries.length) {
+          matchedEntries = Object.entries(rankSource).filter(([k]) => {
+            const rm = /^Rank\s*(\d+)\s*[–-]\s*(\d+)\b/i.exec(k);
+            return rm && reqRank >= Number(rm[1]) && reqRank <= Number(rm[2]);
+          });
+        }
         let details = null;
         if (matchedEntries.length) {
           details = Object.fromEntries(matchedEntries);
@@ -1656,6 +1662,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
           .replace(/(?<=[A-Za-z])N\d+\b/g, '')
           .replace(/\s*†/g, '')
+          .replace(/\s*\*+$/g, '')
           .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
           .replace(/\u00a0/g, ' ')
           .trim();
@@ -1688,7 +1695,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           }
         };
 
-        if (/\b(?:Monad|NG\+)\b/i.test(avail) && monadOrdinal !== null) {
+        if (!aigis && /\b(?:Monad|NG\+)\b/i.test(avail) && monadOrdinal !== null) {
           consider(monadOrdinal, '1/1');
         }
 
@@ -1735,7 +1742,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const hasExplicitRoute = game === 'p3p' && typeof args.femc === 'boolean';
       const formatReward = raw => {
         if (!raw) return undefined;
-        const s = cleanWikiText(raw);
+        const s = cleanWikiText(raw).replace(/Lacross Stick\b/g, 'Lacrosse Stick');
         const splitMatch = /^(.+?x\d+)([A-Z].+?x\d+)$/.exec(s);
         if (splitMatch && hasExplicitRoute) {
           return args.femc ? splitMatch[2] : splitMatch[1];

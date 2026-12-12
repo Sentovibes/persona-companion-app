@@ -707,7 +707,22 @@ test('Audit 9: Vanilla P4 vs P4G and Vanilla P5 vs P5R isolation (all 10 version
   // 10. p4 search_game_data for "Marie" returns 0 results (Shell of Denial excluded from vanilla p4)
   const p4Marie = await toolkit.callTool('search_game_data', { game: 'p4', query: 'Marie', revealSpoilers: true });
   assert.equal(p4Marie.results.length, 0, 'Vanilla P4 must not contain P4G Marie skill Shell of Denial');
+
+  // 11. Ranged rank-key lookup ("Rank 1–10") on vanilla P5 Justice + cosmetic request cleanups + Aigis Monad Door
+  const p5JusticeR2 = await toolkit.callTool('get_social_link', { game: 'p5', arcanaOrName: 'Justice', rank: 2, revealSpoilers: true });
+  assert.ok(p5JusticeR2.details && p5JusticeR2.details['Rank 1–10'], 'rank: 2 must match ranged key "Rank 1–10"');
+
+  const p3rMaid = await toolkit.callTool('get_requests', { game: 'p3r', query: 'Mothman' });
+  assert.equal(p3rMaid.requests[0].reward, 'Maid Outfit', 'Trailing " *" footnote must be stripped from P3R rewards');
+
+  const p3pLacrosse = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Bronze Medal', femc: true });
+  assert.equal(p3pLacrosse.requests[0].reward, 'Lacrosse Stick x1', 'P3P Request #21 typo must be corrected to Lacrosse Stick x1');
+
+  const aigisMonad = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, query: 'Monad' });
+  assert.ok(aigisMonad.requests.length > 0);
+  assert.equal(aigisMonad.requests[0].effectiveUnlockDate, undefined, 'Episode Aigis Monad Door must not inherit base P3R 1/1 date');
 });
+
 
 
 
