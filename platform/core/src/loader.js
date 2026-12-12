@@ -4,6 +4,7 @@ import {
 } from './constants.js';
 
 const AIGIS_REQUEST_BACKFILL = {
+  1: { remarks: 'Buy from Aohige Pharmacy; Unlocks #2' },
   6: { available: 'Complete #5', reward: 'Endure Skill Card' },
   7: { available: 'Reach Antenora', reward: 'Quality Nihil Ore x1' },
   8: { available: 'Complete #6', reward: 'Multi-Target Boost Skill Card' },
@@ -232,7 +233,8 @@ export function createGameDataFacade(readJson) {
           return {
             ...r,
             available: r.available?.trim() ? r.available : (patch.available || '-'),
-            reward: r.reward?.trim() ? r.reward : (patch.reward || '')
+            reward: r.reward?.trim() ? r.reward : (patch.reward || ''),
+            ...(patch.remarks ? { remarks: patch.remarks } : {})
           };
         });
       }

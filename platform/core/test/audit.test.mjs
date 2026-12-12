@@ -785,6 +785,8 @@ test('Audit 10: P3R Episode Aigis isolation, boss prep, spoilers, request backfi
     assert.ok(String(r.available || '').trim().length > 0, `Request #${r.id} missing available`);
     assert.ok(String(r.reward || '').trim().length > 0, `Request #${r.id} missing reward`);
   }
+  const req1 = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, query: 'Muscle Drink' });
+  assert.equal(req1.requests[0]?.description, 'Buy from Aohige Pharmacy; Unlocks #2');
   const req58 = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, query: 'Dreamfest' });
   assert.equal(req58.requests[0]?.reward, 'Bus Stop Sign x1');
   assert.ok(req58.requests[0]?.description?.length > 0);
