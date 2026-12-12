@@ -265,6 +265,8 @@ export const LinkAvailability = {
       }
     }
     for (const t of deadlines?.targets || []) {
+      if (t.protagonist === 'FEMC' && !femc) continue;
+      if (t.protagonist === 'MALE' && femc) continue;
       const a = t.arcana || t.link;
       if (a === 'Faith') continue; // Faith resumes Ranks 6-10 in P5R 3rd semester
       const d = DayPlanner.ordinal(t.by || t.deadline);
@@ -321,12 +323,14 @@ export const LinkAvailability = {
       .sort((a, b) => GROUP_ORDER[a.group] - GROUP_ORDER[b.group] || Number(b.pinned) - Number(a.pinned) ||
         Number(Boolean(a.warning)) - Number(Boolean(b.warning)) || b.rank - a.rank || a.arcana.localeCompare(b.arcana));
   },
-  deadlineWarnings(gameId, date, deadlinesData, socialLinkRanks = {}, maxedSocialLinks = []) {
+  deadlineWarnings(gameId, date, deadlinesData, socialLinkRanks = {}, maxedSocialLinks = [], { femc = false } = {}) {
     if (!deadlinesData) return [];
     const today = DayPlanner.ordinal(date);
     if (today === null) return [];
     const warnings = [];
     for (const target of deadlinesData.targets || []) {
+      if (target.protagonist === 'FEMC' && !femc) continue;
+      if (target.protagonist === 'MALE' && femc) continue;
       const arcana = target.arcana || target.link;
       if (!arcana) continue;
       const key = `${gameId}_${arcana}`;
@@ -345,7 +349,7 @@ export const LinkAvailability = {
           targetRank: wantRank,
           deadline: target.by || target.deadline,
           daysLeft,
-          note: target.note || ''
+          note: target.note || target.why || ''
         });
       }
     }

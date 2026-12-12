@@ -602,7 +602,27 @@ test('Audit 8: P3P Male vs. FeMC route isolation (8 swapped links, character que
   const explicitMale = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Magician', femc: false, syncKey, revealSpoilers: true });
   assert.equal(explicitMale.route, 'Male');
   assert.match(explicitMale.character, /Kenji/);
+
+  // 7. P3P 11/10 Male hides FeMC Fortune guide, upcoming 12/1 deadline & deadlineWarnings (FeMC keeps them)
+  const nov10Male = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '11/10', femc: false });
+  assert.equal(nov10Male.guide, null, '11/10 Male must not show FeMC Fortune guide');
+  assert.ok(!nov10Male.upcoming.some(u => /FeMC|Fortune Link/i.test(u.title || '')), '11/10 Male must not include FeMC 12/1 upcoming deadline');
+  assert.ok(!nov10Male.deadlineWarnings.some(w => w.arcana === 'Fortune'), '11/10 Male must not warn that Fortune expires 12/1');
+
+  const nov10Femc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '11/10', femc: true });
+  assert.match(nov10Femc.guide?.title || '', /Fortune Social Link \(FeMC\)/);
+  assert.ok(nov10Femc.deadlineWarnings.some(w => w.arcana === 'Fortune' && w.deadline === '12/1'), '11/10 FeMC should warn about Fortune 12/1 deadline');
+
+  // 8. P3P get_requests date filter excludes late-game "Complete #N" chains on 5/10 and strips trailing "sic"
+  const may10Reqs = await toolkit.callTool('get_requests', { game: 'p3p', date: '5/10', femc: false, limit: 30 });
+  const may10Names = may10Reqs.requests.map(r => r.name);
+  assert.ok(!may10Names.some(n => /Daisoujou|Alice|Loki|Lilith|Girimehkala/i.test(n)), '5/10 requests must not leak late-game Complete #N chains');
+  assert.ok(may10Names.some(n => /Valkyrie/i.test(n)), '5/10 should still include early #8 Create Valkyrie');
+  assert.ok(!may10Names.some(n => /\bsic\b/i.test(n) || /\u00a0/.test(n)), 'Request names must not contain scraped "\\u00a0sic" artifacts');
+  const snakeReq = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Snake Scale', femc: false });
+  assert.equal(snakeReq.requests[0].name, 'Retrieve 3 Snake Scale.');
 });
+
 
 
 
