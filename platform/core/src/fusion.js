@@ -110,6 +110,7 @@ export function fusePair(index, name1, name2) {
   const p1 = personaMap[name1];
   const p2 = personaMap[name2];
   if (!p1 || !p2 || name1 === name2) return null;
+  if (gemNames.has(name1) && gemNames.has(name2)) return null;
   const special = findSpecialFusion(index, [name1, name2]);
   if (special) return special;
   if (gemNames.has(name1) !== gemNames.has(name2)) {
@@ -155,7 +156,7 @@ export function fuseForward(index, names) {
   const result = valid.length === 2
     ? fusePair(index, valid[0], valid[1])
     : findSpecialFusion(index, valid) || (valid.length === 3 ? fuseTriangle(index, valid) : null);
-  return result ? { name: result, data: index.personaMap[result], isSpecial: Boolean(index.specialData[result]) } : null;
+  return result ? { name: result, data: index.personaMap[result], isSpecial: Boolean(index.specialData[result]?.length) } : null;
 }
 
 export function calcFusionRecipes(index, targetName) {

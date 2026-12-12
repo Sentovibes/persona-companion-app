@@ -39,12 +39,39 @@ export const INHERIT_FAMILY = { p3fes: 'p3', p3p: 'p3', p3r: 'p3r', p4: 'p4', p4
 export const MAX_PLANNED_SKILLS = 4;
 export const SPECIAL_SKILL_LEVEL = 100;
 const UNIQUE_SKILL_RANK = 90;
+const EXCLUSIVE_SKILLS = new Set([
+  'hassou tobi', 'die for me!', 'samsara', 'morning star', 'sinful shell',
+  'myriad truths', 'black viper', 'pralaya', "heaven's blade", 'maralagidyne',
+  'shining arrows', 'cross slash', 'magatsu mandala', 'rebellion blade',
+  'masquerade', 'great seal', 'armageddon', 'cadenza', 'oratorio',
+  'scarlet havoc', 'king and i', 'best friends', 'trickster', 'justice',
+  'jack brothers', 'ardha', 'abyssal wings', 'door of hades', 'ayamyur',
+  'phantom show', 'beast weaver', 'titanomachia', 'blazing hell', 'ice age',
+  'wild thunder', 'vacuum wave', 'cosmic flare'
+]);
+// In P3R, P4, and P4G, rank === 0 marks exclusive signature / enemy / nav skills
+const RANK_ZERO_IS_EXCLUSIVE = new Set(['p3r', 'p4', 'p4g']);
 const compareNames = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function isExclusiveSkill(gameId, skill) {
+  if (!skill) return false;
+  const base = String(gameId).split('_')[0];
+  const family = INHERIT_FAMILY[base];
+  const nameLower = String(skill.name || '').trim().toLowerCase();
+  if (family === 'p5' && Number(skill.rank) >= UNIQUE_SKILL_RANK) return true;
+  if (RANK_ZERO_IS_EXCLUSIVE.has(base) && Number(skill.rank) === 0) return true;
+  if (EXCLUSIVE_SKILLS.has(nameLower)) {
+    // Severe 4th-tier elementals (Blazing Hell, Ice Age, etc.) are inheritable in P5/P5R (rank < 90)
+    if (family === 'p5' && Number(skill.rank) > 0 && Number(skill.rank) < UNIQUE_SKILL_RANK) return false;
+    return true;
+  }
+  return false;
+}
 
 export function canInheritSkill(gameId, inherits, skill) {
   const family = INHERIT_FAMILY[String(gameId).split('_')[0]];
   if (!family || !skill) return true;
-  if (family === 'p5' && Number(skill.rank) >= UNIQUE_SKILL_RANK) return false;
+  if (isExclusiveSkill(gameId, skill)) return false;
   const type = String(inherits || '').trim();
   const [elements, types] = INHERIT_TABLES[family];
   const row = type && types.split(' ').find(t => t.startsWith(`${type}:`));
@@ -74,8 +101,8 @@ export function explainSkillInheritance(gameId, inherits, skill) {
   if (!family || !skill) {
     return { element, inheritable: true, reason: 'No inheritance restriction applies' };
   }
-  if (family === 'p5' && Number(skill.rank) >= UNIQUE_SKILL_RANK) {
-    return { element, inheritable: false, reason: 'Exclusive/unique skill (rank >= 90) cannot be inherited via fusion' };
+  if (isExclusiveSkill(gameId, skill)) {
+    return { element, inheritable: false, reason: 'Exclusive/unique signature skill cannot be inherited via fusion' };
   }
   const type = String(inherits || '').trim();
   if (type === 'none') {
@@ -435,7 +462,32 @@ export function planSkills({
   if (!target || !wanted.length) return null;
 
   const info = {};
-  for (const sk of skillsList || []) info[sk.name] ||= sk;
+  const canonicalByLower = new Map();
+  const canonicalByLoose = new Map();
+  const looseSkill = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const sk of skillsList || []) {
+    if (!sk?.name) continue;
+    info[sk.name] ||= sk;
+    const lc = sk.name.toLowerCase();
+    if (!canonicalByLower.has(lc)) canonicalByLower.set(lc, sk.name);
+    const ls = looseSkill(sk.name);
+    if (!canonicalByLoose.has(ls)) canonicalByLoose.set(ls, sk.name);
+  }
+  for (const p of Object.values(personaMap)) {
+    for (const skName of Object.keys(p?.skills || {})) {
+      const lc = skName.toLowerCase();
+      if (!canonicalByLower.has(lc)) canonicalByLower.set(lc, skName);
+      const ls = looseSkill(skName);
+      if (!canonicalByLoose.has(ls)) canonicalByLoose.set(ls, skName);
+    }
+  }
+  const resolveSkillName = raw => {
+    const s = String(raw || '').trim();
+    if (!s) return null;
+    if (info[s]) return s;
+    return canonicalByLower.get(s.toLowerCase()) || canonicalByLoose.get(looseSkill(s)) || s;
+  };
+  const resolvedWanted = [...new Set(wanted.map(resolveSkillName).filter(Boolean))];
   const at = (name, sk) => personaMap[name]?.skills?.[sk];
   const accepts = (name, sk) => canInheritSkill(gameId, personaMap[name]?.inherits, info[sk]);
   const learnLevelText = v => (v < 1 ? 'Innate' : v >= SPECIAL_SKILL_LEVEL ? 'Special' : `Lv. ${Math.floor(v)}`);
@@ -446,7 +498,7 @@ export function planSkills({
   const allItemizers = {};
   const itemizers = {};
   const inheritanceAudit = [];
-  for (const sk of wanted) {
+  for (const sk of resolvedWanted) {
     const natLevel = at(targetName, sk);
     const audit = explainSkillInheritance(gameId, target.inherits, info[sk]);
     if (natLevel !== undefined) {

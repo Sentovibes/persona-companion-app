@@ -88,12 +88,19 @@ export function createGameDataFacade(readJson) {
       return map;
     },
     async getFusionBundle(gameId, { aigis = false } = {}) {
-      const [personas, chart, special, gemChart] = await Promise.all([
+      const [personas, chart, rawSpecial, gemChart] = await Promise.all([
         this.getPersonas(gameId, { aigis }),
         readJson(FUSION_CHART_PATHS[gameId]),
         readJson(SPECIAL_FUSION_PATHS[gameId]),
         GEM_CHART_PATHS[gameId] ? readJson(GEM_CHART_PATHS[gameId]) : Promise.resolve(null)
       ]);
+      let special = rawSpecial;
+      if ((gameId === 'p3fes' || gameId === 'p3p') && personas['Orpheus Telos'] && !rawSpecial['Orpheus Telos']) {
+        special = {
+          ...rawSpecial,
+          'Orpheus Telos': [['Thanatos', 'Asura', 'Chi You', 'Metatron', 'Helel', 'Messiah']]
+        };
+      }
       return { personas, chart, special, gemChart };
     },
     async getEnemies(gameId) {

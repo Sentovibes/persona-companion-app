@@ -1,4 +1,4 @@
-import { ELEMENTS, GAME_LABELS, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
+import { ELEMENTS, GAME_LABELS, SPOILER_BOSS_REGEX, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
 import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
 import {
   buildFusionTree,
@@ -15,6 +15,7 @@ import {
 } from './fusion.js';
 import { findFusionPaths } from './fusion-path.js';
 import { DayPlanner, LinkAvailability } from './planner.js';
+import { emptyBackupPayload, mergeBackups } from './playthroughs.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
 import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText } from './spoilers.js';
@@ -23,7 +24,8 @@ import { buildTrace } from './provenance.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
-const normText = s => String(s || '').trim().toLowerCase();
+const stripDiacritics = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const normText = s => stripDiacritics(s).trim().toLowerCase();
 const looseNorm = s => normText(s).replace(/[^a-z0-9]/g, '');
 
 const PERSONA_ALIASES = {
@@ -88,14 +90,33 @@ function findByName(mapOrList, query, nameOf = x => x.name, aliasKind = 'persona
   if (!q) return null;
   if (!Array.isArray(mapOrList)) {
     const entries = Object.entries(mapOrList);
-    const exact = entries.find(([k]) => k.toLowerCase() === q || looseNorm(k) === lq);
+    const exact = entries.find(([k]) => normText(k) === q || looseNorm(k) === lq);
     if (exact) return { name: exact[0], ...exact[1] };
-    const partial = entries.find(([k]) => k.toLowerCase().includes(q) || looseNorm(k).includes(lq));
+    const partial = entries.find(([k]) => normText(k).includes(q) || looseNorm(k).includes(lq));
     return partial ? { name: partial[0], ...partial[1] } : null;
   }
   return mapOrList.find(x => normText(nameOf(x)) === q || looseNorm(nameOf(x)) === lq)
     || mapOrList.find(x => normText(nameOf(x)).includes(q) || looseNorm(nameOf(x)).includes(lq))
     || null;
+}
+
+/** Handles P4/P4G "Shadow Yukiko" <-> "Yukiko's Shadow" naming differences across enemies & boss_guides. */
+function bossQueryVariants(query) {
+  const raw = String(query || '').trim();
+  const variants = [raw];
+  const mPrefix = /^shadow\s+(.+)$/i.exec(raw);
+  if (mPrefix) variants.push(`${mPrefix[1]}'s Shadow`, `${mPrefix[1]} Shadow`);
+  const mPoss = /^(.+?)['’]s\s+shadow$/i.exec(raw);
+  if (mPoss) variants.push(`Shadow ${mPoss[1]}`, mPoss[1]);
+  return [...new Set(variants.filter(Boolean))];
+}
+
+function findBossEntry(list, query) {
+  for (const variant of bossQueryVariants(query)) {
+    const found = findByName(list, variant);
+    if (found) return found;
+  }
+  return null;
 }
 
 // Boss guides name elements in prose ("Elec (Weak)", "Slash/Strike/Pierce"); P5 guides say Light/Dark for Bless/Curse.
@@ -641,6 +662,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         arcana: fusionArcana(found),
         level: fusionLevel(found),
         owned,
+        isDlc: isDlcPersona(found),
         summonCostYen: estimatePersonaCost(fusionLevel(found)),
         stats: found.stats || null,
         affinities: decodeResists(game, found.resists),
@@ -790,7 +812,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           mode: 'reverse',
           includeDlc: effectiveIncludeDlc,
           target: found.name,
-          isSpecial: Boolean(idx.specialData[found.name]),
+          isSpecial: Boolean(idx.specialData[found.name]?.length),
+          isTreasureDemon: idx.gemNames.has(found.name),
           totalRecipes: recipes.length,
           recipes: recipes.slice(0, limit).map(r => ({
             ingredients: r.map(ing => ({ name: ing.name, level: fusionLevel(ing.data), owned: owned.has(ing.name), isDlc: isDlcPersona(ing.data) })),
@@ -933,8 +956,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         dataLoader.getSpoilerDates()
       ]);
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
-      const enemy = findByName(enemies, args.name);
-      const guide = findByName(bossGuides, args.name);
+      const enemy = findBossEntry(enemies, args.name);
+      const guide = findBossEntry(bossGuides, args.name);
       if (!enemy && !guide) return { error: `Enemy or boss "${args.name}" not found in ${GAME_LABELS[game]}.` };
 
       const enemyHidden = enemy && hidesBoss({ enabled: sp.enabled, gameId: game, name: enemy.name, currentDate: sp.currentDate, spoilerDates });
@@ -1163,6 +1186,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           error: `Date ranges like "${args.date}" are not supported by get_today_plan. Pass a single M/D date (e.g. "6/8"); the response automatically includes upcoming events.`
         };
       }
+      if (args.date && !DayPlanner.normalize(args.date)) {
+        return {
+          game,
+          error: `Invalid in-game date "${args.date}". Use M/D format like "6/8".`
+        };
+      }
       const vault = await loadVaultContext(args, ctx);
       const date = DayPlanner.normalize(args.date || vault?.payload?.currentDays?.[game]);
       if (!date) {
@@ -1194,14 +1223,29 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const availableLinks = LinkAvailability.forDay(game, todayEntry, timeline, links, {
         rankOf: arcana => (maxed.includes(`${game}_${arcana}`) ? 10 : (ranks[`${game}_${arcana}`] || 0)),
         isPinned: arcana => pinned.includes(`${game}_${arcana}`),
-        isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates })
+        isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates }),
+        deadlines
       });
 
       const unlockingRequests = (requests || [])
         .filter(r => DayPlanner.parseRequestDate(r.available)?.date === date)
-        .map(r => ({ name: r.name, target: r.target || undefined, deadline: r.deadline || undefined, reward: r.reward || undefined }));
+        .map(r => ({
+          name: r.name,
+          target: r.target || undefined,
+          deadline: r.deadline || undefined,
+          reward: r.reward ? String(r.reward).replace(/(x\d+)(?=[A-Z])/g, '$1, ') : undefined
+        }));
 
       const warnings = LinkAvailability.deadlineWarnings(game, date, deadlines, ranks, maxed);
+      const rawUpcoming = DayPlanner.upcoming(timeline, date);
+      const upcoming = sp.enabled
+        ? rawUpcoming.map(u => {
+          const text = `${u.title || ''} ${u.description || ''}`;
+          const hidden = hidesSpoilerText({ enabled: true, gameId: game, text, currentDate: date, spoilerDates })
+            || hidesBossGuide({ enabled: true, gameId: game, title: u.title || '', currentDate: date, spoilerDates });
+          return hidden ? { ...u, title: '[Spoiler Event]', description: 'Concealed by No Spoilers Mode until in-game date.' } : u;
+        })
+        : rawUpcoming;
 
       return {
         game,
@@ -1215,7 +1259,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ...(tvQuizzes.length ? { tvQuiz: tvQuizzes.find(t => DayPlanner.normalize(t.date) === date) || null } : {}),
         availableLinks,
         unlockingRequests,
-        upcoming: DayPlanner.upcoming(timeline, date),
+        upcoming,
         deadlineWarnings: warnings
       };
     },
@@ -1256,12 +1300,51 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (!vault) {
         return { error: 'No Vault Sync Key provided. Pass syncKey ("pc_...") or createIfMissing: true to start a new cloud save.' };
       }
-      const updated = await vaultService.applyProgressPatch(vault.vaultId, game, args);
+
+      // Validate Social Link / Confidant Arcana keys and rank bounds (1-10) before persisting
+      const warnings = [];
+      const sanitizeLinkPatch = async (patchObj, targetGame) => {
+        if (!patchObj || typeof patchObj !== 'object') return patchObj;
+        if (!patchObj.setLinkRanks || typeof patchObj.setLinkRanks !== 'object') return patchObj;
+        const [maleLinks, femcLinks] = await Promise.all([
+          dataLoader.getSocialLinks(targetGame),
+          targetGame === 'p3p' ? dataLoader.getSocialLinks(targetGame, { femc: true }) : Promise.resolve({})
+        ]);
+        const validKeys = [...new Set([...Object.keys(maleLinks || {}), ...Object.keys(femcLinks || {})])];
+        const validByNorm = new Map(validKeys.map(k => [looseNorm(k), k]));
+        const cleaned = {};
+        for (const [rawKey, rawRank] of Object.entries(patchObj.setLinkRanks)) {
+          const stripped = String(rawKey || '').replace(new RegExp(`^${targetGame}_`, 'i'), '').trim();
+          const aliased = resolveQueryAlias(stripped, 'link');
+          const canonical = validByNorm.get(looseNorm(stripped)) || validByNorm.get(looseNorm(aliased));
+          const rankNum = Number(rawRank);
+          if (!canonical) {
+            warnings.push(`Ignored unknown Arcana "${rawKey}" for ${GAME_LABELS[targetGame]}. Valid: ${validKeys.join(', ')}.`);
+            continue;
+          }
+          if (!Number.isInteger(rankNum) || rankNum < 1 || rankNum > 10) {
+            warnings.push(`Ignored out-of-range rank ${rawRank} for "${canonical}" (must be integer 1-10).`);
+            continue;
+          }
+          cleaned[canonical] = rankNum;
+        }
+        return { ...patchObj, setLinkRanks: cleaned };
+      };
+
+      const sanitizedArgs = await sanitizeLinkPatch(args, game);
+      if (Array.isArray(sanitizedArgs.batch)) {
+        sanitizedArgs.batch = await Promise.all(
+          sanitizedArgs.batch.map(item => sanitizeLinkPatch(item, item?.game ? requireGame(item.game) : game))
+        );
+      }
+
+      const updated = await vaultService.applyProgressPatch(vault.vaultId, game, sanitizedArgs);
       const summary = vaultService.summarizeGame(updated.payload, game);
       return {
         ok: true,
         version: updated.version,
         ...(mintedSyncKey || vault.newSyncKey ? { syncKey: mintedSyncKey || vault.newSyncKey, note: 'Save this syncKey to reuse your playthrough across Gemini, ChatGPT, Claude, and the Web PWA.' } : {}),
+        ...(warnings.length ? { warnings } : {}),
         progress: summary
       };
     },
@@ -1292,10 +1375,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           from: n.from || undefined,
           heartPersonas: heartSources.get(n.name) || undefined
         }));
+        const rawEffect = e.item.effect || e.item.description || '';
+        const effect = rawEffect.replace(/\s+For\s*\.$/i, '').trim();
         return {
           name: e.item.name,
           category: e.item.category || g.title,
-          effect: e.item.effect || e.item.description || '',
+          effect,
           price: e.item.price || '',
           isNihil: /Nihil/i.test(e.item.price || '') || materials.some(m => /Nihil/i.test(m.name)),
           materials
@@ -1335,14 +1420,25 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     async get_skill(args, ctx) {
       const game = requireGame(args.game);
       const limit = clampLimit(args.limit, 15, 30);
-      const [skills, personas, items, vault] = await Promise.all([
+      const [skills, personas, items, vault, spoilerDates] = await Promise.all([
         dataLoader.getSkills(game),
         dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) }),
         dataLoader.getItems(game),
-        loadVaultContext(args, ctx)
+        loadVaultContext(args, ctx),
+        dataLoader.getSpoilerDates()
       ]);
       const sk = findByName(skills, args.name);
       if (!sk) return { error: `Skill "${args.name}" not found in ${GAME_LABELS[game]}.` };
+
+      const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
+      const skEffect = sk.effect || sk.description || '';
+      if (hidesSpoilerText({ enabled: sp.enabled, gameId: game, text: `${sk.name} ${skEffect}`, currentDate: sp.currentDate, spoilerDates })) {
+        return {
+          game,
+          spoilerHidden: true,
+          message: `This skill is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
+        };
+      }
 
       const owned = ownedSetFor(vault?.payload, game);
       const learners = [];
@@ -1447,7 +1543,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             shadow: r.demon_form || undefined,
             weakness: r.weakness || undefined,
             location: r.location || undefined,
-            reward: r.reward || undefined,
+            reward: r.reward ? String(r.reward).replace(/(x\d+)(?=[A-Z])/g, '$1, ') : undefined,
             description: r.description || g?.solution || g?.guide || undefined,
             completed: completedSet.has(looseNorm(r.name))
           };
@@ -1457,17 +1553,69 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_negotiation(args) {
       const game = requireGame(args.game);
-      const series = seriesOf(game);
+      const series = (game === 'p3fes' || game === 'p3p') ? 'p3_classic' : seriesOf(game);
       const data = await dataLoader.getNegotiationData(series);
       if (!data) return { error: `No negotiation / shuffle data found for ${GAME_LABELS[game]}.` };
+
+      let cleanShadows = null;
+      if (Array.isArray(data.shadows) && (game === 'p5' || game === 'p5r')) {
+        const personas = await dataLoader.getPersonas(game);
+        cleanShadows = data.shadows.flatMap(s => {
+          if (!s?.persona_name) return [];
+          if (/^(Shadow |Justine|Caroline|Lavenza)/i.test(s.name || '')) return [];
+          if (SPOILER_BOSS_REGEX.test(`${s.name || ''} ${s.persona_name || ''}`)) return [];
+          const canonicalName = Object.hasOwn(personas, s.persona_name)
+            ? s.persona_name
+            : (s.persona_name === 'Koropokguru' && Object.hasOwn(personas, 'Koropokkuru') ? 'Koropokkuru' : null);
+          if (!canonicalName) return [];
+          return [{
+            ...s,
+            persona_name: canonicalName,
+            arcana: fusionArcana(personas[canonicalName])
+          }];
+        });
+      }
+
       const q = normText(args.query);
-      if (!q) return { game, series, data };
+      if (!q) {
+        return {
+          game,
+          series,
+          data: cleanShadows ? { ...data, shadows: cleanShadows } : data
+        };
+      }
 
       // Check personality matrix match (e.g. Upbeat, Timid, Gloomy, Irritable)
       const matrix = data.personality_matrix || {};
       const pMatch = Object.entries(matrix).find(([k]) => k.toLowerCase().includes(q));
       if (pMatch) {
         return { game, personality: pMatch[0], guide: pMatch[1], sunPerks: data.sun_confidant_perks || undefined };
+      }
+
+      // Filter P5/P5R recruitable shadows by shadow name, persona name, arcana, or area
+      if (cleanShadows) {
+        const ql = looseNorm(args.query);
+        const matched = cleanShadows.filter(s =>
+          normText(s.name).includes(q)
+          || normText(s.persona_name).includes(q)
+          || looseNorm(s.name) === ql
+          || looseNorm(s.persona_name) === ql
+          || normText(s.arcana) === q
+          || (s.area && normText(s.area) !== 'unknown' && normText(s.area).includes(q))
+        );
+        if (matched.length) {
+          return {
+            game,
+            series,
+            query: args.query,
+            totalMatches: matched.length,
+            shadows: matched.slice(0, 15).map(s => ({
+              ...s,
+              personalityGuide: matrix[s.personality] || null
+            })),
+            sunPerks: data.sun_confidant_perks || undefined
+          };
+        }
       }
 
       // Check enemy/shadow personality lookup if present
@@ -1479,6 +1627,17 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           enemy: enemy.name,
           personality: enemy.personality,
           guide: matrix[enemy.personality] || null
+        };
+      }
+
+      if (cleanShadows) {
+        return {
+          game,
+          series,
+          query: args.query,
+          totalMatches: 0,
+          shadows: [],
+          note: `No recruitable Shadow matching "${args.query}" found in ${GAME_LABELS[game]}.`
         };
       }
       return { game, series, query: args.query, data };
@@ -1501,7 +1660,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const rec = await handlers.recommend_personas({ ...shared, counterEnemy: args.boss, maxLevel: levelCap, limit: 20 }, ctx);
       if (rec.error || rec.spoilerHidden) return rec;
       const all = rec.recommendations || [];
-      const art = await images();
+      const [art, idx] = await Promise.all([
+        images(),
+        getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: rec.includeDlc })
+      ]);
       const brief = p => ({
         name: p.name, arcana: p.arcana, level: p.level, affinities: p.affinities, image: art.persona(p.name),
         ...(p.exploitsWeakness ? { exploitsWeakness: p.exploitsWeakness } : {}),
@@ -1509,12 +1671,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       });
       const yourPersonas = all.filter(p => p.owned).slice(0, limit).map(brief);
       const fuseNext = [];
-      for (const p of all.filter(c => !c.owned).slice(0, limit)) {
+      for (const p of all.filter(c => !c.owned && !idx.gemNames.has(c.name))) {
+        if (fuseNext.length >= limit) break;
         const fusion = await handlers.fuse_personas({ ...shared, target: p.name, limit: 1 }, ctx);
         const recipe = fusion?.recipes?.[0];
+        if (!recipe) continue;
         fuseNext.push({
           ...brief(p),
-          recipe: recipe ? { ingredients: recipe.ingredients.map(i => i.name + (i.owned ? ' (owned)' : '')), costYen: recipe.costYen } : null,
+          recipe: { ingredients: recipe.ingredients.map(i => i.name + (i.owned ? ' (owned)' : '')), costYen: recipe.costYen },
           ...(fusion?.isSpecial ? { specialFusion: true } : {})
         });
       }
@@ -1597,8 +1761,13 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         : filterCompendiumMap(personas, { includeDlc: false, ownedSet: owned });
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
       const skillElemMap = new Map();
+      const skillElemLowerMap = new Map();
       for (const s of skillsList) {
-        if (s.name) skillElemMap.set(s.name, s.element || s.type || '');
+        if (s.name) {
+          const el = s.element || s.type || '';
+          skillElemMap.set(s.name, el);
+          skillElemLowerMap.set(normText(s.name), el);
+        }
       }
 
       let targetWeaknesses = [];
@@ -1606,11 +1775,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       let enemySummary = null;
 
       if (args.counterEnemy) {
-        const enemy = findByName(enemies, args.counterEnemy);
-        const guide = findByName(bossGuides, args.counterEnemy);
+        const enemy = findBossEntry(enemies, args.counterEnemy);
+        const guide = findBossEntry(bossGuides, args.counterEnemy);
         if (!enemy && !guide) return { error: `Enemy or boss "${args.counterEnemy}" not found in ${GAME_LABELS[game]}.` };
         const hidden = (enemy && hidesBoss({ enabled: sp.enabled, gameId: game, name: enemy.name, currentDate: sp.currentDate, spoilerDates }))
-          || (!enemy && guide && hidesBossGuide({ enabled: sp.enabled, gameId: game, title: guide.name, currentDate: sp.currentDate, spoilerDates }));
+          || (guide && hidesBossGuide({ enabled: sp.enabled, gameId: game, title: guide.name, currentDate: sp.currentDate, spoilerDates }));
         if (hidden) {
           return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
         }
@@ -1620,15 +1789,37 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         if (!targetWeaknesses.length && guide?.weaknesses && !/^\s*none\b/i.test(guide.weaknesses)) {
           targetWeaknesses = elementsInText(game, guide.weaknesses);
         }
+        const NON_DEFENSIVE_ELEM = /support|recovery|healing|passive|almighty|ailment|special/i;
         for (const skName of enemy?.skills || []) {
           const el = skillElemMap.get(skName);
-          if (el && !/support|recovery|healing|passive|almighty|ailment/i.test(el)) {
+          if (el && !NON_DEFENSIVE_ELEM.test(el)) {
             avoidWeaknesses.add(normText(el));
           }
         }
+        // Fallback when enemy entry omits skills (e.g. P4G Shadow Yukiko): infer boss attack elements from guide text
+        if (guide && !avoidWeaknesses.size) {
+          const elemPat = '(?:fire|ice|elec(?:tric)?|wind|phys(?:ical)?|slash|strike|pierce|gun|psy(?:chic)?|nuke|nuclear|light|bless|dark|curse)';
+          const strat = String(guide.strategy || '');
+          const prep = String(guide.buildPrep || '');
+          const matchedChunks = [];
+          const dmgRe = new RegExp(`(?:heavy|massive|severe|strong|devastating|aoe|multi-hit|party-wide|high)?\\s*${elemPat}\\s+(?:damage|attacks?|skills?|magic|spells?)`, 'gi');
+          const prepDefRe1 = new RegExp(`(?:null|resist|drain|repel|absorb|block|immune\\s+to)\\s+${elemPat}`, 'gi');
+          const prepDefRe2 = new RegExp(`${elemPat}\\s+(?:resist|null|drain|repel|immunity)`, 'gi');
+          for (const m of strat.matchAll(dmgRe)) matchedChunks.push(m[0]);
+          for (const m of prep.matchAll(prepDefRe1)) matchedChunks.push(m[0]);
+          for (const m of prep.matchAll(prepDefRe2)) matchedChunks.push(m[0]);
+          for (const el of elementsInText(game, matchedChunks.join(' '))) {
+            if (!NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normText(el));
+          }
+          const castRe = /(?:casts?|uses?|opens with|spams?|unleashes?|knocked down by)\s+['"]?([A-Z][A-Za-z0-9'-]+(?:\s+[A-Z][A-Za-z0-9'-]+)?)['"]?/g;
+          for (const m of strat.matchAll(castRe)) {
+            const el = skillElemLowerMap.get(normText(m[1]));
+            if (el && !NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normText(el));
+          }
+        }
         enemySummary = {
-          name: enemy?.name || guide?.name,
-          level: enemy?.level ?? guide?.level,
+          name: guide?.name || enemy?.name,
+          level: guide?.level ?? enemy?.level,
           weaknesses: targetWeaknesses,
           attackElements: [...avoidWeaknesses]
         };
@@ -1711,7 +1902,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const vault = await loadVaultContext(args, ctx);
       if (!vault) return { error: 'No Vault found. Pass syncKey ("pc_...").' };
       if (args.action === 'export') {
-        return { version: vault.version, backup: vault.payload };
+        return { version: vault.version, backup: mergeBackups(emptyBackupPayload(), vault.payload) };
       }
       if (args.action === 'import') {
         if (!args.backup || typeof args.backup !== 'object') return { error: 'Provide a valid backup JSON object.' };

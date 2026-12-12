@@ -28,14 +28,33 @@ export function findFusionPaths({
 
   const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc, vault });
   if (fromName === toName) {
+    const trace = buildTrace({
+      game: fusionIndex.gameId,
+      aigis: Boolean(fusionIndex.isAigis),
+      method: 'trivial_identity_path',
+      kind: 'deterministic_calculation',
+      optimality: 'exact',
+      includeDlc: effectiveIncludeDlc,
+      usesCostEstimate: false,
+      dataSources: ['personas']
+    });
     return {
       game: fusionIndex.gameId,
       from: fromName,
       to: toName,
       includeDlc: effectiveIncludeDlc,
       ownedOnly,
+      playerLevel: Math.min(Math.max(1, Number(playerLevel) || 99), 99),
       totalPathsFound: 1,
-      paths: [{ steps: 0, totalSummonCostYen: 0, outOfPocketCostYen: 0, route: fromName, chain: [] }]
+      paths: [{
+        steps: 0,
+        totalSummonCostYen: 0,
+        outOfPocketCostYen: 0,
+        requiredDlc: isDlcPersona(startData) ? [fromName] : [],
+        route: fromName,
+        chain: []
+      }],
+      ...trace
     };
   }
 
@@ -45,6 +64,7 @@ export function findFusionPaths({
 
   // Build eligible compendium pool (DLC-filtered) for intermediate fused results,
   // and restrict summoned partner ingredients strictly to ownedSet when ownedOnly is true.
+  // Never allow the target Persona (`toName`) to be used as an ingredient to fuse itself!
   const dlcFiltered = filterCompendiumMap(personaMap, {
     includeDlc: effectiveIncludeDlc,
     ownedSet,
@@ -52,9 +72,10 @@ export function findFusionPaths({
   });
 
   const eligibleSet = new Set(Object.keys(dlcFiltered));
-  const partnerPool = ownedOnly
+  const partnerPool = (ownedOnly
     ? Object.keys(dlcFiltered).filter(name => ownedSet.has(name))
-    : Object.keys(dlcFiltered);
+    : Object.keys(dlcFiltered)
+  ).filter(name => name !== toName);
 
   const summonCost = name => estimatePersonaCost(fusionLevel(personaMap[name]));
   const outOfPocket = name => (ownedSet.has(name) ? 0 : summonCost(name));
@@ -75,6 +96,8 @@ export function findFusionPaths({
     const next = new Map();
 
     for (const state of prev.values()) {
+      // Do not expand past the goal Persona once reached
+      if (state.name === toName) continue;
       for (const partner of partnerPool) {
         if (partner === state.name) continue;
         const resultName = fusePair(fusionIndex, state.name, partner);
@@ -156,6 +179,7 @@ export function findFusionPaths({
       if (rec.length !== 2) continue;
       const a = rec[0].name;
       const b = rec[1].name;
+      if (a === toName || b === toName) continue;
       if (!eligibleSet.has(a) || !eligibleSet.has(b)) continue;
 
       for (const [keep, buy] of (a === b ? [[a, b]] : [[a, b], [b, a]])) {
@@ -178,6 +202,7 @@ export function findFusionPaths({
 
     // Join Forward_2 x Reverse_1 => 3-step paths
     for (const [midName, fState] of forward[2].entries()) {
+      if (midName === toName) continue;
       const rMatches = rev1.get(midName);
       if (!rMatches) continue;
       for (const r of rMatches) {
@@ -189,12 +214,13 @@ export function findFusionPaths({
     if (clampedSteps === 4) {
       const rev2 = new Map();
       for (const [midName, r1List] of rev1.entries()) {
-        if (specialData[midName] || !withinLevel(midName)) continue;
+        if (midName === toName || specialData[midName]?.length || !withinLevel(midName)) continue;
         const bestR1 = r1List[0];
         for (const rec of calcFusionRecipes(fusionIndex, midName)) {
           if (rec.length !== 2) continue;
           const a = rec[0].name;
           const b = rec[1].name;
+          if (a === toName || b === toName) continue;
           if (!eligibleSet.has(a) || !eligibleSet.has(b)) continue;
           const midData = personaMap[midName];
 

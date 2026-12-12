@@ -314,3 +314,168 @@ test('Audit 6: Regressions — playerLevel cap, ownedOnly intermediates, spoiler
   assert.doesNotMatch(p3r68.guide.description, /P3\/FES Yukari is unavailable/i);
 });
 
+test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive skills, Boss aliases, Negotiation, Spoilers, Vault & Hygiene)', async () => {
+  const { toolkit, vaultService } = makeToolkit();
+  // 1. P3FES & P3P Orpheus Telos is a 6-way Special Fusion (not triangle-fusable)
+  for (const g of ['p3fes', 'p3p']) {
+    const ot = await toolkit.callTool('fuse_personas', { game: g, target: 'Orpheus Telos', includeTriangle: true });
+    assert.equal(ot.isSpecial, true, `${g} Orpheus Telos must be a Special Fusion`);
+    assert.equal(ot.recipes.length, 1);
+    assert.deepEqual(
+      ot.recipes[0].ingredients.map(i => i.name),
+      ['Thanatos', 'Asura', 'Chi You', 'Metatron', 'Helel', 'Messiah']
+    );
+  }
+
+  // 2. P5 & P5R Treasure Demon + Treasure Demon fusion returns null
+  for (const g of ['p5', 'p5r']) {
+    const gemFuse = await toolkit.callTool('fuse_personas', { game: g, ingredients: ['Regent', "Queen's Necklace"] });
+    assert.equal(gemFuse.result, null, `${g} Treasure Demon + Treasure Demon must not fuse`);
+  }
+
+  // 3 & 9. Exclusive skills blocked outside P5R + case-insensitive skill lookup
+  const p3rExcl = await toolkit.callTool('plan_skill_route', {
+    game: 'p3r',
+    target: 'Siegfried',
+    skills: ['Sinful Shell', 'Morning Star']
+  });
+  for (const audit of p3rExcl.inheritanceAudit) {
+    assert.equal(audit.inheritable, false, `P3R ${audit.skill} must be non-inheritable exclusive`);
+    assert.match(audit.reason, /exclusive|unique/i);
+  }
+
+  const p4gExcl = await toolkit.callTool('plan_skill_route', {
+    game: 'p4g',
+    target: 'Izanagi',
+    skills: ['Hassou Tobi', 'Die For Me!', 'Morning Star'] // Note capital 'F' in 'Die For Me!'
+  });
+  for (const audit of p4gExcl.inheritanceAudit) {
+    assert.equal(audit.inheritable, false, `P4G ${audit.skill} must be non-inheritable exclusive`);
+    assert.notEqual(audit.element, 'Unknown', `Case-insensitive lookup must resolve ${audit.skill}`);
+  }
+  assert.ok(p4gExcl.inheritanceAudit.some(a => a.skill === 'Die for Me!'), 'Die For Me! should canonicalize to Die for Me!');
+
+  // 4. P4G Shadow Yukiko matches Yukiko's Shadow boss guide and excludes Fire-weak counters
+  const yukiko = await toolkit.callTool('prepare_for_boss', { game: 'p4g', boss: 'Shadow Yukiko', revealSpoilers: true });
+  assert.ok(yukiko.team.strategy, 'Shadow Yukiko must resolve Yukiko\'s Shadow guide');
+  assert.ok(yukiko.boss.weaknesses.includes('Ice'));
+  assert.ok(yukiko.boss.attackElements.includes('fire'), 'Must infer Fire attacks from guide');
+  for (const p of [...yukiko.yourPersonas, ...yukiko.fuseNext]) {
+    assert.notEqual(p.affinities?.Fire, 'Wk', `Recommended counter ${p.name} must not be Weak to Fire`);
+  }
+
+  // 5. find_fusion_path never uses target Persona as an ingredient in its own fusion chain
+  const arsenePath = await toolkit.callTool('find_fusion_path', {
+    game: 'p5r',
+    from: 'Orpheus',
+    to: 'Arsene',
+    includeDlc: false
+  });
+  assert.ok(arsenePath.paths.length > 0);
+  for (const path of arsenePath.paths) {
+    for (const step of path.chain) {
+      assert.notEqual(step.left, 'Arsene', 'Target Arsene must never be used as left ingredient');
+      assert.notEqual(step.right, 'Arsene', 'Target Arsene must never be used as right ingredient');
+    }
+  }
+
+  // 6. get_negotiation filters P5/P5R shadows by query, splits P5 vs P5R, and excludes bosses/Mementos targets
+  const p5Jack = await toolkit.callTool('get_negotiation', { game: 'p5', query: 'Jack Frost' });
+  assert.equal(p5Jack.totalMatches, 1);
+  assert.equal(p5Jack.shadows[0].persona_name, 'Jack Frost');
+
+  const p5All = await toolkit.callTool('get_negotiation', { game: 'p5' });
+  const p5Shadows = p5All.data.shadows;
+  assert.ok(p5Shadows.length > 50);
+  assert.ok(p5Shadows.every(s => !/^(Shadow |Justine|Caroline|Lavenza)/i.test(s.name)), 'Must exclude bosses & Mementos targets');
+  assert.ok(p5Shadows.every(s => s.arcana !== 'Councillor' && s.arcana !== 'Faith'), 'Vanilla P5 must not leak Councillor/Faith arcanas');
+  assert.ok(p5Shadows.every(s => s.persona_name !== 'Hastur' && s.persona_name !== 'Fafnir'), 'Vanilla P5 must not leak Royal Personas');
+
+  // 7. get_negotiation for P3FES / P3P uses classic Shuffle Time (no P3R Theurgy/Arcana Burst/Monad/J-Q-K)
+  for (const g of ['p3fes', 'p3p']) {
+    const shuf = await toolkit.callTool('get_negotiation', { game: g });
+    assert.equal(shuf.series, 'p3_classic');
+    const serialized = JSON.stringify(shuf.data);
+    assert.doesNotMatch(serialized, /Theurgy|Arcana Burst|Monad Passage|Rank J|Rank Q|Rank K/i, `${g} Shuffle Time must not leak P3R mechanics`);
+  }
+
+  // 8. prepare_for_boss never suggests unfusable Treasure Demons (e.g. Queen's Necklace) in fuseNext
+  const madarame = await toolkit.callTool('prepare_for_boss', { game: 'p5', boss: 'Shadow Madarame', revealSpoilers: true });
+  for (const p of madarame.fuseNext) {
+    assert.notEqual(p.name, "Queen's Necklace", 'Unfusable Treasure Demon must not appear in fuseNext');
+    assert.ok(p.recipe && p.recipe.ingredients.length >= 2, `fuseNext entry ${p.name} must have a valid recipe`);
+  }
+
+  // 10 & 11 & 12 & 13. Spoilers on 12/25 upcoming & Great Seal get_skill + Confidant unlock/cutoff + Arcana validation + Invalid date
+  const { syncKey } = await vaultService.createVault();
+  await toolkit.callTool('update_progress', { game: 'p5r', syncKey, currentDay: '12/25', noSpoilersMode: true });
+  const dec25 = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '12/25', syncKey });
+  assert.doesNotMatch(JSON.stringify(dec25.upcoming), /Maruki/i, '12/25 upcoming must mask 3rd-semester Maruki Palace spoiler');
+
+  const may1 = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '5/1' });
+  const may1Arcanas = new Set(may1.availableLinks.map(l => l.arcana));
+  for (const locked of ['Emperor', 'Priestess', 'Fortune', 'Hermit', 'Hanged', 'Hanged Man', 'Sun']) {
+    assert.ok(!may1Arcanas.has(locked), `P5R ${locked} must not be available on 5/1 before unlock date`);
+  }
+  const jan15 = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '1/15' });
+  assert.ok(!jan15.availableLinks.some(l => l.arcana === 'Sun'), 'P5R Sun must not appear on 1/15 past 11/13 deadline');
+
+  await toolkit.callTool('update_progress', { game: 'p3r', syncKey, currentDay: '6/9', noSpoilersMode: true });
+  const greatSeal = await toolkit.callTool('get_skill', { game: 'p3r', name: 'Great Seal', syncKey });
+  assert.equal(greatSeal.spoilerHidden, true, 'get_skill must conceal Great Seal on 6/9 under No Spoilers Mode');
+  assert.doesNotMatch(JSON.stringify(greatSeal), /\bNyx\b/i);
+
+  const badLinkPatch = await toolkit.callTool('update_progress', {
+    game: 'p5r',
+    syncKey,
+    setLinkRanks: { Chariot: 99, FakeArcana: 5, Lovers: 3 }
+  });
+  assert.ok(badLinkPatch.warnings?.length >= 2, 'Should return warnings for FakeArcana and out-of-range Chariot: 99');
+  assert.equal(badLinkPatch.progress.socialLinkRanks.FakeArcana, undefined, 'FakeArcana must not persist');
+  assert.equal(badLinkPatch.progress.socialLinkRanks.Chariot, undefined, 'Out-of-range Chariot: 99 must not persist');
+  assert.equal(badLinkPatch.progress.socialLinkRanks.Lovers, 3, 'Valid Lovers: 3 should persist');
+
+  const badDate = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '13/45' });
+  assert.match(badDate.error, /Invalid in-game date/i, 'Invalid date 13/45 must return explicit invalid-date error');
+
+  // 14. get_persona diacritic normalization ("Arsène") and isDlc flag ("Kaguya")
+  const arsene = await toolkit.callTool('get_persona', { game: 'p5r', name: 'Arsène' });
+  assert.equal(arsene.name, 'Arsene');
+  assert.equal(arsene.isDlc, false);
+  const kaguya = await toolkit.callTool('get_persona', { game: 'p5r', name: 'Kaguya' });
+  assert.equal(kaguya.isDlc, true);
+
+  // 15. find_fusion_path steps: 0 includes meta/verification & sync_backup export canonicalizes ownedPersonas
+  const selfPath = await toolkit.callTool('find_fusion_path', { game: 'p5r', from: 'Pixie', to: 'Pixie' });
+  assert.equal(selfPath.totalPathsFound, 1);
+  assert.equal(selfPath.paths[0].steps, 0);
+  assert.ok(selfPath.meta && selfPath.verification, 'steps: 0 self-path must include meta and verification');
+
+  await toolkit.callTool('update_progress', { game: 'p3r', syncKey, addOwnedPersonas: ['Orpheus'] });
+  await toolkit.callTool('sync_backup', { action: 'import', syncKey, backup: { ownedPersonas: ['p3_p3r_Orpheus'] } });
+  const exported = await toolkit.callTool('sync_backup', { action: 'export', syncKey });
+  assert.deepEqual(
+    exported.backup.ownedPersonas.filter(k => /Orpheus$/.test(k)),
+    ['p3r_Orpheus'],
+    'sync_backup export must canonicalize p3_p3r_Orpheus and p3r_Orpheus to a single entry'
+  );
+
+  // 16. Dataset hygiene: P4G Shuffle Time, P3FES Priestess no "special" resist, Amakuni no "For .", P3P Request #3 comma separator
+  const p4gShuf = await toolkit.callTool('get_negotiation', { game: 'p4g' });
+  const p4gText = JSON.stringify(p4gShuf.data);
+  assert.doesNotMatch(p4gText, /Black Frost|Trumpeter|Beelzebub|Victory Cry|Morning Star|Slash\/Strike/i);
+
+  const priestess = await toolkit.callTool('prepare_for_boss', { game: 'p3fes', boss: 'Priestess', revealSpoilers: true });
+  assert.ok(!priestess.boss.attackElements.includes('special'), 'Priestess attackElements must exclude "special"');
+  assert.doesNotMatch(priestess.checklist.join(' '), /Guard against.*\bspecial\b/i);
+
+  const amakuni = await toolkit.callTool('get_weapon_fusion', { aigis: true, query: 'Amakuni' });
+  assert.ok(amakuni.recipes.length > 0);
+  assert.doesNotMatch(amakuni.recipes[0].effect, /\bFor\s*\.$/i, 'Amakuni effect must not end with dangling "For ."');
+
+  const p3pReq = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Dark Jacket' });
+  assert.ok(p3pReq.requests.length > 0);
+  assert.match(p3pReq.requests[0].reward, /Dark Jacket x1, Angora Sweater x1/);
+});
+
+

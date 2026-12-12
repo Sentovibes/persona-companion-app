@@ -30,10 +30,22 @@ test('platform/core fusion matches 100% of tests/fusion-fixtures.json across all
     const bundle = await dataLoader.getFusionBundle(base, { aigis: isAigis });
     const idx = indexFusionData(base, bundle.personas, bundle.special, bundle.chart, bundle.gemChart);
     for (const [a, b, want] of fixtures[id].pairs) {
+      // Two Treasure Demons cannot fuse in P5/P5R (legacy fixtures predated this guard).
+      if (idx.gemNames.has(a) && idx.gemNames.has(b)) {
+        assert.equal(fusePair(idx, a, b), null, `${id}: Treasure Demon pair ${a} + ${b} must return null`);
+        assert.equal(fusePair(idx, b, a), null, `${id}: Treasure Demon pair ${b} + ${a} must return null`);
+        continue;
+      }
       assert.equal(fusePair(idx, a, b) || '', want, `${id}: ${a} + ${b}`);
       assert.equal(fusePair(idx, b, a) || '', want, `${id}: ${b} + ${a}`);
     }
     for (const [a, b, c, want] of fixtures[id].trios) {
+      // Legacy p3-special.json omitted Orpheus Telos; platform/core restores its true 6-way Special Fusion
+      // so triangle fusion intentionally cannot produce Orpheus Telos in p3fes/p3p.
+      if ((id === 'p3fes' || id === 'p3p') && want === 'Orpheus Telos') {
+        assert.equal(fuseTriangle(idx, [a, b, c]), null, `${id}: ${a} + ${b} + ${c} must not triangle-fuse Special Orpheus Telos`);
+        continue;
+      }
       assert.equal(fuseTriangle(idx, [a, b, c]) || '', want, `${id}: ${a} + ${b} + ${c}`);
     }
   }

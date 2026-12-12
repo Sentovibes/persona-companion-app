@@ -139,6 +139,38 @@ function schoolWarning(timeline, today) {
   return gap('July', 'September') || gap('December', 'January') ? 'School may be out' : '';
 }
 
+const P5_CONFIDANT_UNLOCKS = {
+  Magician: '4/15',
+  Chariot: '4/12',
+  Lovers: '4/15',
+  Hierophant: '4/20',
+  Death: '4/18',
+  Moon: '5/6',
+  Sun: '5/6',
+  'Hanged-Man': '5/6',
+  'Hanged Man': '5/6',
+  Councillor: '5/13',
+  Strength: '5/18',
+  Temperance: '5/24',
+  Faith: '5/30',
+  Justice: '6/10',
+  Emperor: '6/18',
+  Fortune: '6/22',
+  Devil: '6/23',
+  Priestess: '6/24',
+  Star: '6/25',
+  Judgement: '7/9',
+  Hermit: '8/31',
+  Tower: '9/4',
+  Empress: '10/30'
+};
+
+const P5_CONFIDANT_CUTOFFS = {
+  Sun: '11/13',
+  Councillor: '11/17',
+  Justice: '11/17'
+};
+
 export const LinkAvailability = {
   scheduledDays(schedule, date) {
     const text = String(schedule || '').trim();
@@ -163,12 +195,27 @@ export const LinkAvailability = {
     const days = this.scheduledDays(linkInfo.schedule || linkInfo.availability, date);
     return days ? days.has(weekday) : false;
   },
-  forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false } = {}) {
+  forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false, deadlines = null } = {}) {
     if (dayEntry?.guide && BUSY_CATS.has((dayEntry.guide.category || 'story').toLowerCase())) return [];
     const today = DayPlanner.ordinal(dayEntry?.date);
     const weekday = DayPlanner.weekday(gameId, dayEntry?.date);
     if (today === null || weekday === null) return [];
     const warning = schoolWarning(timeline, today);
+    const cutoffByArcana = new Map();
+    if (gameId === 'p5' || gameId === 'p5r') {
+      for (const [a, dateStr] of Object.entries(P5_CONFIDANT_CUTOFFS)) {
+        const d = DayPlanner.ordinal(dateStr);
+        if (d !== null) cutoffByArcana.set(a, d);
+      }
+    }
+    for (const t of deadlines?.targets || []) {
+      const a = t.arcana || t.link;
+      if (a === 'Faith') continue; // Faith resumes Ranks 6-10 in P5R 3rd semester
+      const d = DayPlanner.ordinal(t.by || t.deadline);
+      if (a && d !== null && (!cutoffByArcana.has(a) || d < cutoffByArcana.get(a))) {
+        cutoffByArcana.set(a, d);
+      }
+    }
     const entries = Object.entries(linksObj || {});
     const options = [];
     for (const [arcana, data] of entries) {
@@ -183,8 +230,15 @@ export const LinkAvailability = {
       const rank = rankOf(arcana);
       if (rank >= 10) continue;
       const startMatch = START_RE.exec(details.Trigger || '');
-      const startAt = startMatch ? wordDate(startMatch[1]) : null;
+      let startAt = startMatch ? wordDate(startMatch[1]) : null;
+      if (startAt === null && (gameId === 'p5' || gameId === 'p5r')) {
+        const knownStart = P5_CONFIDANT_UNLOCKS[arcana] || P5_CONFIDANT_UNLOCKS[arcana.split('(')[0].trim()];
+        if (knownStart) startAt = DayPlanner.ordinal(knownStart);
+      }
       if (rank === 0 && startAt !== null && today < startAt) continue;
+      const baseArcana = arcana.split('(')[0].trim();
+      const cutoffAt = cutoffByArcana.get(arcana) ?? cutoffByArcana.get(baseArcana) ?? null;
+      if (cutoffAt !== null && today > cutoffAt) continue;
       const pinned = Boolean(isPinned(arcana));
       const time = details['Time of Day'] || '';
       const atSchool = SCHOOL_RE.test(details.Location || '') || /Exams|School Days/i.test(schedule);
