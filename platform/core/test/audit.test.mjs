@@ -880,6 +880,67 @@ test('Audit 11: P5 & P5R classroom, crosswords & Leblanc TV quizzes (backfilled 
   assert.ok(idx510 >= 0 && idx511 > idx510 && idx516 > idx511, `May Midterms out of order: ${dates.join(', ')}`);
 });
 
+test('Audit 12: P3FES/P3P/P3R/P4/P4G classroom audit fixes (Dec Month, Choice null, 7/23 finals, 2/10 entry, teammate topics & typos)', async () => {
+  const { toolkit } = makeToolkit();
+
+  // 1. P4 & P4G 12/1-12/3 finals have Month: "December" and appear in query: "December"
+  for (const g of ['p4', 'p4g']) {
+    const dec = await toolkit.callTool('get_classroom_answer', { game: g, query: 'December', limit: 25 });
+    const decDates = dec.classroom.map(r => r.Date);
+    assert.ok(decDates.includes('12/1') && decDates.includes('12/2') && decDates.includes('12/3'), `${g} query "December" must include 12/1-12/3 finals`);
+    assert.ok(dec.classroom.every(r => r.Month === 'December'));
+  }
+
+  // 2. No P4/P4G classroom row uses 0 as a Choice sentinel (null instead; valid 1..4 preserved)
+  const p4gAll = await dataLoader.getClassroom('p4g');
+  assert.ok(p4gAll.every(r => r.Choice !== 0), 'P4G must not use Choice: 0');
+  const may26 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '5/26' });
+  assert.equal(may26.classroom[0]?.Choice, 3);
+  assert.doesNotMatch(may26.classroom[0]?.Question || '', /disproven!\/Something/);
+
+  // 3. P4 & P4G 7/23 says "Final day of finals" (not midterms)
+  for (const g of ['p4', 'p4g']) {
+    const jul23 = await toolkit.callTool('get_classroom_answer', { game: g, date: '7/23' });
+    assert.equal(jul23.classroom[0]?.Question, 'Final day of finals');
+  }
+
+  // 4. P4G 2/10 final exam day exists (and vanilla P4 stays empty in Feb)
+  const p4gFeb10 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '2/10' });
+  assert.equal(p4gFeb10.classroom[0]?.Question, 'Final day of finals');
+  assert.equal(p4gFeb10.classroom[0]?.Answer, 'Automatic based on Knowledge stat');
+  assert.equal(p4gFeb10.classroom[0]?.Choice, null);
+  const p4Feb10 = await toolkit.callTool('get_classroom_answer', { game: 'p4', date: '2/10' });
+  assert.equal(p4Feb10.classroom.length, 0);
+
+  // 5. Teammate help prompts are searchable by topic keywords
+  const adam = await toolkit.callTool('get_classroom_answer', { game: 'p4g', query: "Adam's apple" });
+  assert.equal(adam.classroom[0]?.Date, '9/28');
+  const kanko = await toolkit.callTool('get_classroom_answer', { game: 'p4g', query: 'kanko-dori' });
+  assert.ok(kanko.classroom.some(r => r.Date === '11/4'));
+  const murakami = await toolkit.callTool('get_classroom_answer', { game: 'p4g', query: 'Murakami' });
+  assert.equal(murakami.classroom[0]?.Date, '4/20');
+
+  // 6. P3FES/P3P 11/7 replaces raw <protagonist> tag
+  for (const g of ['p3fes', 'p3p']) {
+    const nov7 = await toolkit.callTool('get_classroom_answer', { game: g, date: '11/7' });
+    assert.doesNotMatch(nov7.classroom[0]?.Question || '', /<protagonist>/i);
+    assert.match(nov7.classroom[0]?.Question || '', /Protagonist/);
+  }
+
+  // 7. Static typos cleaned across P4/P4G/P3R/P3FES/P3P
+  const p4Apr18 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '4/18' });
+  assert.doesNotMatch(p4Apr18.classroom[0]?.Question || '', /\bthe the\b/i);
+  const p4Jul14 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '7/14' });
+  assert.match(p4Jul14.classroom[0]?.Question || '', /Heian-era/);
+  const p3rDec16 = await toolkit.callTool('get_classroom_answer', { game: 'p3r', date: '12/16' });
+  assert.match(p3rDec16.classroom[0]?.Question || '', /Which Roman goddess/);
+  const p3rJul16 = await toolkit.callTool('get_classroom_answer', { game: 'p3r', date: '7/16' });
+  assert.equal(p3rJul16.classroom[0]?.Answer, 'Taira no Masakado');
+  const p3fesJul11 = await toolkit.callTool('get_classroom_answer', { game: 'p3fes', date: '7/11' });
+  assert.match(p3fesJul11.classroom[0]?.Question || '', /Taira no Masakado/);
+});
+
+
 
 
 

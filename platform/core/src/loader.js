@@ -15,6 +15,15 @@ const P5_TV_QUIZ_QUESTIONS = {
   '12/15': 'What is true regarding voluntary surrender (turning yourself in for a reduced sentence)?'
 };
 
+const P4_TEAMMATE_CONTEXT = {
+  '4/20': "[Topic: How many parts are in Haruki Murakami's The Wind-Up Bird Chronicle?]",
+  '9/28': "[Topic: What part of the body is the Adam's apple located in?]",
+  '10/5': '[Topic: Where is Japan located on a foreign world map?]',
+  '11/4': '[Topic: What kind of bird is a kanko-dori?]',
+  '12/17': '[Topic: What is the meaning of the Japanese proverb about compassion?]',
+  '12/21': '[Topic: Which Roman numeral represents 7 (VII)?]'
+};
+
 function cleanClassroomText(text) {
   if (typeof text !== 'string') return text;
   return text
@@ -22,7 +31,13 @@ function cleanClassroomText(text) {
     .replace(/\b1:1:618\b/g, '1:1.618')
     .replace(/\bNagarasawa\b/g, 'Nagaragawa')
     .replace(/\bCrows eyes\b/g, "Crow's eyes")
-    .replace(/\bTsukini:/g, 'Tsukimi:');
+    .replace(/\bTsukini:/g, 'Tsukimi:')
+    .replace(/<protagonist>/gi, 'Protagonist')
+    .replace(/\bthe the\b/gi, 'the')
+    .replace(/disproven!\/Something about laborers\?/i, 'disproven?')
+    .replace(/\bHeian-ero\b/g, 'Heian-era')
+    .replace(/\bWhich roman goddess\b/g, 'Which Roman goddess')
+    .replace(/\bTaira No Masakado\b/g, 'Taira no Masakado');
 }
 
 const AIGIS_REQUEST_BACKFILL = {
@@ -182,11 +197,25 @@ export function createGameDataFacade(readJson) {
       return normalizeList(await readJson(ITEM_PATHS[gameId]), 'items');
     },
     async getClassroom(gameId) {
-      let rows = flattenClassroom(await readJson(CLASSROOM_PATHS[gameId])).map(q => ({
-        ...q,
-        Question: cleanClassroomText(q.Question),
-        Answer: cleanClassroomText(q.Answer)
-      }));
+      const isP4 = gameId === 'p4' || gameId === 'p4g';
+      let rows = flattenClassroom(await readJson(CLASSROOM_PATHS[gameId])).map(q => {
+        const normDate = DayPlanner.normalize(q.Date);
+        const derivedMonth = normDate ? DayPlanner.monthName(normDate) : null;
+        let question = cleanClassroomText(q.Question);
+        if (isP4 && normDate === '7/23' && /^Final day of midterms$/i.test(question)) {
+          question = 'Final day of finals';
+        }
+        if (isP4 && normDate && P4_TEAMMATE_CONTEXT[normDate] && !question.includes('[Topic:')) {
+          question = `${question} ${P4_TEAMMATE_CONTEXT[normDate]}`;
+        }
+        return {
+          ...q,
+          Month: derivedMonth || q.Month,
+          Question: question,
+          Answer: cleanClassroomText(q.Answer),
+          Choice: q.Choice === 0 ? null : (q.Choice ?? null)
+        };
+      });
       if (gameId === 'p4') {
         // Vanilla PS2 Persona 4 skips from December to 3/20 (Jan-Feb winter term is P4G-exclusive)
         rows = rows.filter(q => {
@@ -195,6 +224,16 @@ export function createGameDataFacade(readJson) {
           const mo = Number(m[1]);
           const day = Number(m[2]);
           return !(mo === 1 || mo === 2 || (mo === 3 && day < 20));
+        });
+      }
+      if (gameId === 'p4g' && !rows.some(r => DayPlanner.normalize(r.Date) === '2/10')) {
+        rows.push({
+          Month: 'February',
+          Type: 'Exam',
+          Date: '2/10',
+          Question: 'Final day of finals',
+          Answer: 'Automatic based on Knowledge stat',
+          Choice: null
         });
       }
       // Sort chronologically by in-game date (keeps Exam rows in date order instead of after month's Classroom rows)
