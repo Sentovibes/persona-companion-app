@@ -1316,19 +1316,34 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const matchedQ = questions.filter(row => {
         if (date && DayPlanner.normalize(row.Date) !== date) return false;
-        if (q && !normText(row.Question).includes(q) && !normText(row.Answer).includes(q) && !normText(row.Date).includes(q)) return false;
+        if (q
+          && !normText(row.Question).includes(q)
+          && !normText(row.Answer).includes(q)
+          && !normText(row.Date).includes(q)
+          && !normText(row.Month).includes(q)
+          && !normText(row.Type).includes(q)
+          && !(q === 'exams' && normText(row.Type).includes('exam'))) return false;
         return true;
       }).slice(0, limit);
 
       const matchedC = crosswords.filter(c => {
         if (date && DayPlanner.normalize(c.date) !== date) return false;
-        if (q && !normText(c.clue).includes(q) && !normText(c.answer).includes(q)) return false;
+        if (q
+          && !normText(c.clue).includes(q)
+          && !normText(c.answer).includes(q)
+          && !normText(c.date).includes(q)
+          && !normText(DayPlanner.monthName(c.date)).includes(q)) return false;
         return true;
       }).slice(0, limit);
 
       const matchedTv = tvQuizzes.filter(t => {
         if (date && DayPlanner.normalize(t.date) !== date) return false;
-        if (q && !normText(t.question).includes(q) && !normText(t.answer).includes(q)) return false;
+        if (q
+          && !normText(t.question).includes(q)
+          && !normText(t.answer).includes(q)
+          && !normText(t.date).includes(q)
+          && !normText(DayPlanner.monthName(t.date)).includes(q)
+          && !(t.alsoWorded || []).some(w => normText(w).includes(q))) return false;
         return true;
       }).slice(0, limit);
 

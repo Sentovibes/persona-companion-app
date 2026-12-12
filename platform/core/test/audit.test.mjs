@@ -837,6 +837,50 @@ test('Audit 10: P3R Episode Aigis isolation, boss prep, spoilers, request backfi
   assert.match(aigisCraftable.note || '', /shared p3r Vault Compendium/i);
 });
 
+test('Audit 11: P5 & P5R classroom, crosswords & Leblanc TV quizzes (backfilled questions, Month/Type queries, typos & chronological order)', async () => {
+  const { toolkit } = makeToolkit();
+
+  // 1. All 11 Leblanc TV quizzes have non-null question strings and match prompt keywords
+  const allP5r = await toolkit.callTool('get_classroom_answer', { game: 'p5r', limit: 25 });
+  assert.equal(allP5r.tvQuizzes.length, 11);
+  for (const tv of allP5r.tvQuizzes) {
+    assert.ok(typeof tv.question === 'string' && tv.question.trim().length > 0, `TV quiz ${tv.date} missing question`);
+  }
+  const defamation = await toolkit.callTool('get_classroom_answer', { game: 'p5r', query: 'defamation' });
+  assert.equal(defamation.tvQuizzes[0]?.date, '9/29');
+
+  // 2. query matches Month and Type (classroom, crosswords & TV quizzes)
+  const june = await toolkit.callTool('get_classroom_answer', { game: 'p5r', query: 'June', limit: 25 });
+  assert.ok(june.classroom.length >= 6, `Expected June classroom questions, got ${june.classroom.length}`);
+  assert.ok(june.crosswords.length >= 3, `Expected June crosswords, got ${june.crosswords.length}`);
+  assert.ok(june.tvQuizzes.length >= 2, `Expected June TV quizzes, got ${june.tvQuizzes.length}`);
+  const exams = await toolkit.callTool('get_classroom_answer', { game: 'p5r', query: 'Exams', limit: 25 });
+  assert.ok(exams.classroom.length >= 10, 'query: "Exams" must match Type: Exams');
+
+  // 3. All 5 P5R classroom & crossword typos are cleaned
+  const apr27 = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '4/27' });
+  assert.equal(apr27.classroom[0]?.Answer, 'Four Color Theorem.');
+  const may21 = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '5/21' });
+  assert.match(may21.classroom[0]?.Question || '', /1:1\.618/);
+  assert.doesNotMatch(may21.classroom[0]?.Question || '', /1:1:618/);
+  const sep19 = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '9/19' });
+  assert.match(sep19.crosswords[0]?.clue || '', /Tsukimi:/);
+  const oct18 = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '10/18' });
+  assert.doesNotMatch(JSON.stringify(oct18.classroom), /Nagarasawa/);
+  assert.match(JSON.stringify(oct18.classroom), /Nagaragawa/);
+  const nov10 = await toolkit.callTool('get_classroom_answer', { game: 'p5r', date: '11/10' });
+  assert.equal(nov10.classroom[0]?.Answer, "Crow's eyes are hard to see.");
+
+  // 4. May Midterm Exams (5/11-5/13) appear chronologically between 5/10 and 5/16
+  const p5List = await toolkit.callTool('get_classroom_answer', { game: 'p5', limit: 25 });
+  const dates = p5List.classroom.map(r => r.Date);
+  const idx510 = dates.indexOf('5/10');
+  const idx511 = dates.indexOf('5/11');
+  const idx516 = dates.indexOf('5/16');
+  assert.ok(idx510 >= 0 && idx511 > idx510 && idx516 > idx511, `May Midterms out of order: ${dates.join(', ')}`);
+});
+
+
 
 
 

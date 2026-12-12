@@ -2,6 +2,28 @@ import {
   PERSONA_PATHS, FUSION_CHART_PATHS, SPECIAL_FUSION_PATHS, GEM_CHART_PATHS,
   ENEMY_PATHS, SKILL_PATHS, ITEM_PATHS, CLASSROOM_PATHS, SL_PATHS, REQUEST_PATHS
 } from './constants.js';
+import { DayPlanner } from './planner.js';
+
+const P5_TV_QUIZ_QUESTIONS = {
+  '6/23': 'Which of these acts is considered a crime of fraud?',
+  '8/4': 'Which of these acts is considered theft under the law?',
+  '9/22': 'What is the maximum penalty for theft under the Penal Code?',
+  '9/29': 'Which of these acts is considered defamation under the law?',
+  '11/10': 'Who is eligible to serve as a lay judge in a criminal trial?',
+  '11/24': 'What happens when a vote in the National Diet ends in a tie?',
+  '12/8': 'What crime is charged when someone acts with intent to kill, even if the victim survives?',
+  '12/15': 'What is true regarding voluntary surrender (turning yourself in for a reduced sentence)?'
+};
+
+function cleanClassroomText(text) {
+  if (typeof text !== 'string') return text;
+  return text
+    .replace(/\bFour Color Therom\b/g, 'Four Color Theorem')
+    .replace(/\b1:1:618\b/g, '1:1.618')
+    .replace(/\bNagarasawa\b/g, 'Nagaragawa')
+    .replace(/\bCrows eyes\b/g, "Crow's eyes")
+    .replace(/\bTsukini:/g, 'Tsukimi:');
+}
 
 const AIGIS_REQUEST_BACKFILL = {
   1: { remarks: 'Buy from Aohige Pharmacy; Unlocks #2' },
@@ -160,10 +182,14 @@ export function createGameDataFacade(readJson) {
       return normalizeList(await readJson(ITEM_PATHS[gameId]), 'items');
     },
     async getClassroom(gameId) {
-      const rows = flattenClassroom(await readJson(CLASSROOM_PATHS[gameId]));
+      let rows = flattenClassroom(await readJson(CLASSROOM_PATHS[gameId])).map(q => ({
+        ...q,
+        Question: cleanClassroomText(q.Question),
+        Answer: cleanClassroomText(q.Answer)
+      }));
       if (gameId === 'p4') {
         // Vanilla PS2 Persona 4 skips from December to 3/20 (Jan-Feb winter term is P4G-exclusive)
-        return rows.filter(q => {
+        rows = rows.filter(q => {
           const m = /^(\d{1,2})\/(\d{1,2})/.exec(String(q?.Date || '').trim());
           if (!m) return true;
           const mo = Number(m[1]);
@@ -171,15 +197,22 @@ export function createGameDataFacade(readJson) {
           return !(mo === 1 || mo === 2 || (mo === 3 && day < 20));
         });
       }
-      return rows;
+      // Sort chronologically by in-game date (keeps Exam rows in date order instead of after month's Classroom rows)
+      return rows.sort((a, b) => (DayPlanner.ordinal(a.Date) ?? Infinity) - (DayPlanner.ordinal(b.Date) ?? Infinity));
     },
     async getCrosswords(gameId) {
       if (gameId !== 'p5r') return [];
-      return normalizeList(await readJson('classroom/p5_crossword_answers.json'), 'crosswords');
+      return normalizeList(await readJson('classroom/p5_crossword_answers.json'), 'crosswords').map(c => ({
+        ...c,
+        clue: cleanClassroomText(c.clue)
+      }));
     },
     async getTvQuizzes(gameId) {
       if (gameId !== 'p5' && gameId !== 'p5r') return [];
-      return normalizeList(await readJson('classroom/p5_tv_quiz_answers.json'), 'quizzes');
+      return normalizeList(await readJson('classroom/p5_tv_quiz_answers.json'), 'quizzes').map(q => ({
+        ...q,
+        question: q.question || P5_TV_QUIZ_QUESTIONS[q.date] || null
+      }));
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
