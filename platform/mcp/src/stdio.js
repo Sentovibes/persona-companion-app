@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-limit local stdio MCP server for Persona Companion App.
- * Works offline with Claude Desktop, Cursor, Antigravity, VS Code, and Windsurf.
+ * Works offline with Cursor, Antigravity, VS Code, Windsurf, and other MCP-compatible clients.
  */
 import fs from 'node:fs';
 import os from 'node:os';

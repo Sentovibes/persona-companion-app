@@ -169,7 +169,7 @@ node --test tests/*.test.mjs
 
 ## Open Platform: MCP Server, Cloud Progress Vault & Open API
 
-Persona Companion ships a runtime-agnostic open platform under `platform/` so **AI assistants** (Gemini, Claude, ChatGPT, Cursor, Antigravity) can query all 7 games with 100% verified math and **save day-by-day playthrough progress** using the exact same backup format as the Android app and Web PWA.
+Persona Companion ships a runtime-agnostic open platform under `platform/` so **AI assistants** (Gemini, ChatGPT, Cursor, Antigravity) can query all 7 games with 100% verified math and **save day-by-day playthrough progress** using the exact same backup format as the Android app and Web PWA.
 
 - **Live Remote Stateless MCP (Streamable HTTP):** `https://persona-companion-api.sentovibes.workers.dev/mcp`
 - **Live OpenAPI 3.1 Spec (ChatGPT Actions / Gemini / Devs):** `https://persona-companion-api.sentovibes.workers.dev/openapi.json`

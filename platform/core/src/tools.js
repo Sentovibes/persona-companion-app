@@ -1348,7 +1348,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         ok: true,
         version: updated.version,
-        ...(mintedSyncKey || vault.newSyncKey ? { syncKey: mintedSyncKey || vault.newSyncKey, note: 'Save this syncKey to reuse your playthrough across Gemini, ChatGPT, Claude, and the Web PWA.' } : {}),
+        ...(mintedSyncKey || vault.newSyncKey ? { syncKey: mintedSyncKey || vault.newSyncKey, note: 'Save this syncKey to reuse your playthrough across Gemini, ChatGPT, and the Web PWA.' } : {}),
         ...(warnings.length ? { warnings } : {}),
         progress: summary
       };
