@@ -8,12 +8,22 @@ const EXTRA_SPOILER_LINK_DATES = {
   p4g: { Aeon: '4/18', Hunger: '11/1' }
 };
 
+// Route-exclusive spoiler links for P3P Female Protagonist (FeMC)
+const P3P_FEMC_SPOILER_LINK_DATES = {
+  Fortune: '11/9', // Ryoji Mochizuki
+  Moon: '9/7'      // Shinjiro Aragaki
+};
+
 // Late-game rank lock cutoffs for links that start early but hide endgame story ranks
 const LATE_RANK_CUTOFFS = {
   p5r: {
     Faith: { minHiddenRank: 6, unlockDate: '1/13' },
     Councillor: { minHiddenRank: 6, unlockDate: '9/20' }
   }
+};
+
+const P3P_FEMC_LATE_RANK_CUTOFFS = {
+  Moon: { minHiddenRank: 10, unlockDate: '10/4' } // Shinjiro Pocket Watch survival spoiler
 };
 
 const GENERIC_BOSS_WORDS = new Set([
@@ -45,7 +55,10 @@ export function guideSpoilerDate(title, bosses) {
   return best;
 }
 
-export function spoilerDateOf(spoilerDates, gameId, kind, name) {
+export function spoilerDateOf(spoilerDates, gameId, kind, name, { femc = false } = {}) {
+  if (kind === 'links' && gameId === 'p3p' && femc && Object.hasOwn(P3P_FEMC_SPOILER_LINK_DATES, name)) {
+    return P3P_FEMC_SPOILER_LINK_DATES[name];
+  }
   const dates = spoilerDates?.[gameId]?.[kind];
   if (dates && Object.hasOwn(dates, name)) return dates[name];
   if (kind === 'links' && EXTRA_SPOILER_LINK_DATES[gameId] && Object.hasOwn(EXTRA_SPOILER_LINK_DATES[gameId], name)) {
@@ -62,8 +75,8 @@ export function hidesBossGuide({ enabled, gameId, title, currentDate, spoilerDat
   return isSpoilerNow(enabled, SPOILER_BOSS_REGEX.test(title), guideSpoilerDate(title, spoilerDates?.[gameId]?.bosses), currentDate);
 }
 
-export function hidesLink({ enabled, gameId, arcana, characterName = '', currentDate, spoilerDates }) {
-  const date = spoilerDateOf(spoilerDates, gameId, 'links', arcana);
+export function hidesLink({ enabled, gameId, arcana, characterName = '', currentDate, spoilerDates, femc = false }) {
+  const date = spoilerDateOf(spoilerDates, gameId, 'links', arcana, { femc });
   const matched = SPOILER_LINK_REGEX.test(arcana) || SPOILER_LINK_REGEX.test(characterName) || Boolean(date);
   return matched && isSpoilerNow(enabled, true, date, currentDate);
 }
@@ -72,9 +85,10 @@ export function hidesLink({ enabled, gameId, arcana, characterName = '', current
  * Returns the minimum hidden rank (e.g., 6 for P5R Faith before 1/13) if a link's
  * late-game story ranks should be concealed at `currentDate`, otherwise null.
  */
-export function hiddenRankCutoff({ enabled, gameId, arcana, currentDate }) {
+export function hiddenRankCutoff({ enabled, gameId, arcana, currentDate, femc = false }) {
   if (!enabled) return null;
-  const rule = LATE_RANK_CUTOFFS[gameId]?.[arcana];
+  const rule = (gameId === 'p3p' && femc && P3P_FEMC_LATE_RANK_CUTOFFS[arcana])
+    || LATE_RANK_CUTOFFS[gameId]?.[arcana];
   if (!rule) return null;
   return isSpoilerNow(true, true, rule.unlockDate, currentDate) ? rule : null;
 }

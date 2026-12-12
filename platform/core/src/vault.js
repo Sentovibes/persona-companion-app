@@ -270,6 +270,7 @@ export function createVaultService(store) {
     const completedDays = [...new Set(p.completedDayTasks.map(k => k.split('|')[1] || k))];
     return {
       gameId,
+      ...(gameId === 'p3p' ? { p3pProtagonist: payload?.preferences?.p3p_protagonist || 'MALE' } : {}),
       currentDay: p.currentDay,
       noSpoilersMode: payload?.preferences?.no_spoilers_mode !== 'false',
       includeDlc: payload?.preferences?.show_dlc !== 'false',

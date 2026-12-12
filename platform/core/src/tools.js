@@ -83,6 +83,61 @@ export function resolveQueryAlias(query, kind = 'persona') {
   return PERSONA_ALIASES[q] || PERSONA_ALIASES[lq] || query;
 }
 
+const P3P_SHARED_CHARACTERS = {
+  Fool: 'SEES',
+  Priestess: 'Fuuka Yamagishi',
+  Empress: 'Mitsuru Kirijo',
+  Emperor: 'Hidetoshi Odagiri',
+  Hierophant: 'Bunkichi & Mitsuko',
+  Lovers: 'Yukari Takeba',
+  'Hanged-Man': 'Maiko Oohashi',
+  Death: 'Pharos',
+  Temperance: 'Bebe (Andre Laurent Jean Geraux)',
+  Devil: 'President Tanaka',
+  Tower: 'Mutatsu',
+  Sun: 'Akinari Kamiki',
+  Judgement: 'Nyx Annihilation Team',
+  Aeon: 'Aigis'
+};
+
+const P3P_LINK_CHARACTERS = {
+  male: {
+    ...P3P_SHARED_CHARACTERS,
+    Magician: 'Kenji Tomochika',
+    Chariot: 'Kazushi Miyamoto',
+    Justice: 'Chihiro Fushimi',
+    Hermit: 'Maya',
+    Fortune: 'Keisuke Hiraga',
+    Strength: 'Yuko Nishiwaki',
+    Moon: 'Nozomi Suemitsu',
+    Star: 'Mamoru Hayase'
+  },
+  femc: {
+    ...P3P_SHARED_CHARACTERS,
+    Magician: 'Junpei Iori',
+    Chariot: 'Rio Iwasaki',
+    Justice: 'Ken Amada',
+    Hermit: 'Saori Hasegawa',
+    Fortune: 'Ryoji Mochizuki',
+    Strength: 'Koromaru',
+    Moon: 'Shinjiro Aragaki',
+    Star: 'Akihiko Sanada'
+  }
+};
+
+function findP3pCharacterArcana(query, routeKey) {
+  const q = normText(query);
+  if (!q || q.length < 2) return null;
+  const map = P3P_LINK_CHARACTERS[routeKey] || {};
+  for (const [arcana, charName] of Object.entries(map)) {
+    const cn = normText(charName);
+    if (cn === q) return { arcana, character: charName };
+    const tokens = cn.split(/[^a-z0-9]+/).filter(Boolean);
+    if (tokens.includes(q)) return { arcana, character: charName };
+  }
+  return null;
+}
+
 function findByName(mapOrList, query, nameOf = x => x.name, aliasKind = 'persona') {
   const resolved = resolveQueryAlias(query, aliasKind);
   const q = normText(resolved);
@@ -390,6 +445,7 @@ export const TOOL_DEFINITIONS = [
         date: { type: 'string', description: 'Optional in-game date (e.g. "5/7") to filter requests available on or before that date' },
         pendingOnly: { type: 'boolean', description: 'Hide requests already marked complete in your Vault' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis requests' },
+        femc: { type: 'boolean', description: 'Use P3P Female Protagonist (FeMC) route rewards (Naginatas/female outfits instead of Male 1H Swords/male outfits)' },
         limit: { type: 'integer', description: 'Max requests returned (default 12)' },
         syncKey: { type: 'string', description: 'Optional Vault Sync Key to track completed requests' }
       },
@@ -1007,29 +1063,56 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_social_link(args, ctx) {
       const game = requireGame(args.game);
-      const [links, vault, spoilerDates] = await Promise.all([
-        dataLoader.getSocialLinks(game, { femc: Boolean(args.femc) }),
+      const [vault, spoilerDates] = await Promise.all([
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
       ]);
+      const femc = game === 'p3p'
+        ? (typeof args.femc === 'boolean' ? args.femc : vault?.payload?.preferences?.p3p_protagonist === 'FEMC')
+        : false;
+      const links = await dataLoader.getSocialLinks(game, { femc });
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
       const entries = Object.entries(links || {});
-      const q = normText(resolveQueryAlias(args.arcanaOrName, 'link'));
-      const match = entries.find(([arcana]) => arcana.toLowerCase() === q)
-        || entries.find(([arcana, data]) => arcana.toLowerCase().includes(q) || JSON.stringify(data).toLowerCase().includes(q));
+      const rawQ = normText(args.arcanaOrName);
+
+      let match = entries.find(([arcana]) => normText(arcana) === rawQ);
+      if (!match && game === 'p3p') {
+        const routeKey = femc ? 'femc' : 'male';
+        const otherKey = femc ? 'male' : 'femc';
+        const activeChar = findP3pCharacterArcana(args.arcanaOrName, routeKey);
+        if (activeChar) {
+          match = entries.find(([arcana]) => arcana === activeChar.arcana);
+        } else {
+          const otherChar = findP3pCharacterArcana(args.arcanaOrName, otherKey);
+          if (otherChar && P3P_LINK_CHARACTERS[routeKey][otherChar.arcana] !== otherChar.character) {
+            return {
+              game,
+              route: femc ? 'FeMC' : 'Male',
+              error: `"${otherChar.character}" (${otherChar.arcana}) is exclusive to the Persona 3 Portable ${femc ? 'Male' : 'Female (FeMC)'} Protagonist route. Pass femc: ${!femc} to view.`
+            };
+          }
+        }
+      }
+      if (!match) {
+        const q = normText(resolveQueryAlias(args.arcanaOrName, 'link'));
+        match = entries.find(([arcana]) => normText(arcana) === q)
+          || entries.find(([arcana, data]) => normText(arcana).includes(q) || JSON.stringify(data).toLowerCase().includes(q));
+      }
       if (!match) return { error: `Social Link / Confidant "${args.arcanaOrName}" not found in ${GAME_LABELS[game]}.` };
 
       const [arcana, data] = match;
-      if (hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate, spoilerDates })) {
+      const character = game === 'p3p' ? (P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][arcana] || undefined) : undefined;
+      if (hidesLink({ enabled: sp.enabled, gameId: game, arcana, characterName: character || '', currentDate: sp.currentDate, spoilerDates, femc })) {
         return {
           game,
+          ...(game === 'p3p' ? { route: femc ? 'FeMC' : 'Male' } : {}),
           spoilerHidden: true,
           message: `This Social Link is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
         };
       }
 
       const savedRank = vault?.payload?.socialLinkRanks?.[`${game}_${arcana}`] || 0;
-      const rankCutoff = hiddenRankCutoff({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate });
+      const rankCutoff = hiddenRankCutoff({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate, femc });
       const rankNumOfKey = k => {
         const m = /^Rank\s*(\d+)\b/i.exec(k);
         return m ? Number(m[1]) : null;
@@ -1050,11 +1133,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return copy;
       };
 
+      const p3pMeta = game === 'p3p' ? { route: femc ? 'FeMC' : 'Male', ...(character ? { character } : {}) } : {};
+
       if (args.rank && data && typeof data === 'object') {
         const reqRank = Number(args.rank);
         if (rankCutoff && reqRank >= rankCutoff.minHiddenRank) {
           return {
             game,
+            ...p3pMeta,
             arcana,
             requestedRank: reqRank,
             spoilerHidden: true,
@@ -1078,6 +1164,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
         return {
           game,
+          ...p3pMeta,
           arcana,
           savedRank,
           requestedRank: reqRank,
@@ -1088,6 +1175,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const safeData = filterLateRanks(data);
       return {
         game,
+        ...p3pMeta,
         arcana,
         savedRank,
         ...(rankCutoff ? { spoilerNote: `Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate}. Pass revealSpoilers: true to view.` } : {}),
@@ -1201,7 +1289,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         };
       }
       const sp = spoilerSettings(vault?.payload, game);
-      const femc = Boolean(args.femc) || vault?.payload?.preferences?.p3p_protagonist === 'FEMC';
+      const femc = game === 'p3p'
+        ? (typeof args.femc === 'boolean' ? args.femc : vault?.payload?.preferences?.p3p_protagonist === 'FEMC')
+        : false;
       const [months, questions, crosswords, deadlines, links, requests, spoilerDates, tvQuizzes] = await Promise.all([
         dataLoader.getDayGuides(game),
         dataLoader.getClassroom(game),
@@ -1220,12 +1310,21 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const maxed = vault?.payload?.maxedSocialLinks || [];
       const pinned = vault?.payload?.pinnedSocialLinks || [];
 
-      const availableLinks = LinkAvailability.forDay(game, todayEntry, timeline, links, {
+      const rawAvailableLinks = LinkAvailability.forDay(game, todayEntry, timeline, links, {
         rankOf: arcana => (maxed.includes(`${game}_${arcana}`) ? 10 : (ranks[`${game}_${arcana}`] || 0)),
         isPinned: arcana => pinned.includes(`${game}_${arcana}`),
-        isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates }),
-        deadlines
+        isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates, femc }),
+        deadlines,
+        femc
       });
+      const availableLinks = game === 'p3p'
+        ? rawAvailableLinks.map(l => ({
+          ...l,
+          ...(P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana]
+            ? { character: P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana] }
+            : {})
+        }))
+        : rawAvailableLinks;
 
       const unlockingRequests = (requests || [])
         .filter(r => DayPlanner.parseRequestDate(r.available)?.date === date)
@@ -1254,6 +1353,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       return {
         game,
+        ...(game === 'p3p' ? { route: femc ? 'FeMC' : 'Male' } : {}),
         date,
         month: todayEntry.month,
         weekday: weekdayIdx !== null ? DayPlanner.WEEKDAYS[weekdayIdx] : null,
@@ -1533,8 +1633,20 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return true;
       });
 
+      const hasExplicitRoute = game === 'p3p' && typeof args.femc === 'boolean';
+      const formatReward = raw => {
+        if (!raw) return undefined;
+        const s = String(raw);
+        const splitMatch = /^(.+?x\d+)([A-Z].+?x\d+)$/.exec(s);
+        if (splitMatch && hasExplicitRoute) {
+          return args.femc ? splitMatch[2] : splitMatch[1];
+        }
+        return s.replace(/(x\d+)(?=[A-Z])/g, '$1, ');
+      };
+
       return {
         game: aigis && game === 'p3r' ? 'p3r_aigis' : game,
+        ...(hasExplicitRoute ? { route: args.femc ? 'FeMC' : 'Male' } : {}),
         total: filtered.length,
         completedCount: completedSet.size,
         requests: filtered.slice(0, limit).map(r => {
@@ -1548,7 +1660,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             shadow: r.demon_form || undefined,
             weakness: r.weakness || undefined,
             location: r.location || undefined,
-            reward: r.reward ? String(r.reward).replace(/(x\d+)(?=[A-Z])/g, '$1, ') : undefined,
+            reward: formatReward(r.reward),
             description: r.description || g?.solution || g?.guide || undefined,
             completed: completedSet.has(looseNorm(r.name))
           };

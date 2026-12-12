@@ -178,7 +178,7 @@ test('Audit 4: Cross-game separation across all 7 games + Episode Aigis', async 
   }
 
   // P3P FeMC route returns distinct FeMC social links (Shinjiro in Dorm Lounge vs Male MC Nozomi in Paulownia Mall)
-  const femcMoon = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true });
+  const femcMoon = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true, revealSpoilers: true });
   const maleMoon = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: false });
   assert.equal(femcMoon.data.Details.Location, 'Dorm Lounge');
   assert.notEqual(maleMoon.data.Details.Location, 'Dorm Lounge');
@@ -290,7 +290,7 @@ test('Audit 6: Regressions — playerLevel cap, ownedOnly intermediates, spoiler
   assert.ok(p5rFaithEarly.details, 'P5R Faith Rank 2 should be visible on 7/1');
 
   // 5. get_social_link rank: 1 resolves "Rank 1: Auto" and falls back cleanly on links starting at Rank 2
-  const femcFortune1 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Fortune', femc: true, rank: 1 });
+  const femcFortune1 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Fortune', femc: true, rank: 1, revealSpoilers: true });
   assert.ok(femcFortune1.details && femcFortune1.details['Rank 1: Auto'], 'Should resolve "Rank 1: Auto" under Rank Up Progression');
   const p5rChariot1 = await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Chariot', rank: 1 });
   assert.ok(p5rChariot1.details, 'Rank 1 should return automatic-unlock fallback instead of null');
@@ -492,5 +492,117 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
   assert.ok(p3pReq.requests.length > 0);
   assert.match(p3pReq.requests[0].reward, /Dark Jacket x1, Angora Sweater x1/);
 });
+
+test('Audit 8: P3P Male vs. FeMC route isolation (8 swapped links, character queries, spoilers, schedules, requests & Vault)', async () => {
+  const { toolkit, vaultService } = makeToolkit();
+  const { syncKey } = await vaultService.createVault();
+  await toolkit.callTool('update_progress', { game: 'p3p', syncKey, currentDay: '6/9', noSpoilersMode: true });
+
+  const SWAPS = [
+    ['Magician', 'Kenji', 'Junpei'],
+    ['Chariot', 'Kazushi', 'Rio'],
+    ['Justice', 'Chihiro', 'Ken'],
+    ['Hermit', 'Maya', 'Saori'],
+    ['Fortune', 'Keisuke', 'Ryoji'],
+    ['Strength', 'Yuko', 'Koromaru'],
+    ['Moon', 'Nozomi', 'Shinjiro'],
+    ['Star', 'Mamoru', 'Akihiko']
+  ];
+
+  // 1. All 8 swapped Social Links isolate cleanly in both directions + Rank 1 works
+  for (const [arcana, maleName, femcName] of SWAPS) {
+    const male = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: arcana, femc: false, revealSpoilers: true });
+    const femc = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: arcana, femc: true, revealSpoilers: true });
+    assert.equal(male.route, 'Male');
+    assert.equal(femc.route, 'FeMC');
+    assert.ok(male.character.includes(maleName) && !JSON.stringify(male).includes(femcName), `${arcana} Male must resolve ${maleName} without ${femcName}`);
+    assert.ok(femc.character.includes(femcName) && !JSON.stringify(femc).includes(maleName), `${arcana} FeMC must resolve ${femcName} without ${maleName}`);
+
+    const r1m = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: arcana, femc: false, rank: 1, revealSpoilers: true });
+    const r1f = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: arcana, femc: true, rank: 1, revealSpoilers: true });
+    assert.ok(r1m.details && !r1m.error);
+    assert.ok(r1f.details && !r1f.error);
+  }
+
+  // 2. Character-name lookups resolve on their own route and reject opposite-route characters cleanly
+  const junpeiFemc = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Junpei', femc: true, revealSpoilers: true });
+  assert.equal(junpeiFemc.arcana, 'Magician');
+  assert.match(junpeiFemc.character, /Junpei/);
+  const junpeiMale = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Junpei', femc: false, revealSpoilers: true });
+  assert.match(junpeiMale.error, /exclusive to.*Female/i);
+  assert.doesNotMatch(JSON.stringify(junpeiMale), /Kenji/);
+
+  const shinjiroMale = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Shinjiro', femc: false, revealSpoilers: true });
+  assert.match(shinjiroMale.error, /exclusive to.*Female/i);
+  assert.doesNotMatch(JSON.stringify(shinjiroMale), /Nozomi/);
+
+  const kenjiFemc = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Kenji', femc: true, revealSpoilers: true });
+  assert.match(kenjiFemc.error, /exclusive to.*Male/i);
+  assert.doesNotMatch(JSON.stringify(kenjiFemc), /Junpei/);
+
+  // 3. FeMC Fortune (Ryoji) & Moon (Shinjiro) spoiler-gated on 6/9 without hiding Male Keisuke/Nozomi
+  const ryoji69 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Fortune', femc: true, syncKey });
+  assert.equal(ryoji69.spoilerHidden, true);
+  const keisuke69 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Fortune', femc: false, syncKey });
+  assert.equal(keisuke69.spoilerHidden, undefined);
+  assert.match(keisuke69.character, /Keisuke/);
+
+  const shinji69 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true, syncKey });
+  assert.equal(shinji69.spoilerHidden, true);
+  const nozomi69 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: false, syncKey });
+  assert.equal(nozomi69.spoilerHidden, undefined);
+
+  // Shinjiro Rank 10 Pocket Watch survival spoiler gated on 9/15 (between 9/7 unlock and 10/4 cutoff)
+  await toolkit.callTool('update_progress', { game: 'p3p', syncKey, currentDay: '9/15' });
+  const shinjiR10 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true, rank: 10, syncKey });
+  assert.equal(shinjiR10.spoilerHidden, true);
+  const shinjiR3 = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Moon', femc: true, rank: 3, syncKey });
+  assert.equal(shinjiR3.spoilerHidden, undefined);
+
+  // 4. Schedules: 10/10 Moon cutoff, 5/13 no pre-unlock Moon/Strength, Sunday vs Tue Hermit, Star 5/26 vs 8/5, Ryoji 11/15 Sun
+  const oct10Femc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '10/10', femc: true });
+  assert.ok(!oct10Femc.availableLinks.some(l => l.arcana === 'Moon'), 'FeMC 10/10 must hide Moon past 10/4 cutoff');
+  const oct10Male = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '10/10', femc: false });
+  assert.ok(oct10Male.availableLinks.some(l => l.arcana === 'Moon' && /Nozomi/.test(l.character)), 'Male 10/10 keeps Moon (Nozomi)');
+
+  const may13Femc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '5/13', femc: true });
+  assert.ok(!may13Femc.availableLinks.some(l => l.arcana === 'Moon' || l.arcana === 'Strength'), 'FeMC 5/13 must hide Moon (9/7) and Strength (8/11)');
+
+  const sunMale = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '5/10', femc: false });
+  const sunFemc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '5/10', femc: true });
+  assert.ok(sunMale.availableLinks.some(l => l.arcana === 'Hermit' && /Maya/.test(l.character)));
+  assert.ok(!sunFemc.availableLinks.some(l => l.arcana === 'Hermit'));
+
+  const tueFemc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '5/12', femc: true });
+  const tueMale = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '5/12', femc: false });
+  assert.ok(tueFemc.availableLinks.some(l => l.arcana === 'Hermit' && /Saori/.test(l.character)));
+  assert.ok(!tueMale.availableLinks.some(l => l.arcana === 'Hermit'));
+
+  const jun1Femc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '6/1', femc: true });
+  const jun1Male = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '6/1', femc: false });
+  assert.ok(jun1Femc.availableLinks.some(l => l.arcana === 'Star' && /Akihiko/.test(l.character)));
+  assert.ok(!jun1Male.availableLinks.some(l => l.arcana === 'Star'));
+
+  const nov15Femc = await toolkit.callTool('get_today_plan', { game: 'p3p', date: '11/15', femc: true });
+  assert.ok(nov15Femc.availableLinks.some(l => l.arcana === 'Fortune' && /Ryoji/.test(l.character)), 'FeMC 11/15 (Sun) must include Fortune (Ryoji)');
+
+  // 5. P3P Requests gender-specific reward splitting
+  const reqMale = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Muscle Drink', femc: false });
+  const reqFemc = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Muscle Drink', femc: true });
+  assert.equal(reqMale.requests[0].reward, 'Dark Jacket x1');
+  assert.equal(reqFemc.requests[0].reward, 'Angora Sweater x1');
+
+  // 6. Vault p3pProtagonist preference auto-routes get_social_link & explicit femc: false overrides it
+  await toolkit.callTool('update_progress', { game: 'p3p', syncKey, p3pProtagonist: 'FEMC' });
+  const prog = await toolkit.callTool('get_progress', { game: 'p3p', syncKey });
+  assert.equal(prog.p3pProtagonist, 'FEMC');
+  const autoFemc = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Magician', syncKey, revealSpoilers: true });
+  assert.equal(autoFemc.route, 'FeMC');
+  assert.match(autoFemc.character, /Junpei/);
+  const explicitMale = await toolkit.callTool('get_social_link', { game: 'p3p', arcanaOrName: 'Magician', femc: false, syncKey, revealSpoilers: true });
+  assert.equal(explicitMale.route, 'Male');
+  assert.match(explicitMale.character, /Kenji/);
+});
+
 
 

@@ -171,12 +171,62 @@ const P5_CONFIDANT_CUTOFFS = {
   Justice: '11/17'
 };
 
+const P3P_MALE_UNLOCKS = {
+  Magician: '4/23',
+  Chariot: '4/24',
+  Strength: '4/24',
+  Hierophant: '4/25',
+  Emperor: '4/27',
+  Moon: '4/28',
+  Hermit: '4/29',
+  'Hanged-Man': '5/6',
+  Justice: '5/7',
+  Tower: '5/21',
+  Temperance: '5/22',
+  Devil: '5/28',
+  Fortune: '6/17',
+  Priestess: '6/19',
+  Lovers: '7/24',
+  Star: '8/5',
+  Sun: '8/9',
+  Empress: '11/21',
+  Aeon: '1/8'
+};
+
+const P3P_FEMC_UNLOCKS = {
+  Magician: '4/23',
+  Chariot: '4/24',
+  Hierophant: '4/25',
+  Emperor: '4/27',
+  'Hanged-Man': '5/6',
+  Hermit: '5/8',
+  Tower: '5/21',
+  Temperance: '5/22',
+  Star: '5/26',
+  Devil: '5/28',
+  Priestess: '6/19',
+  Lovers: '7/24',
+  Sun: '8/9',
+  Strength: '8/11',
+  Justice: '9/1',
+  Moon: '9/7',
+  Fortune: '11/9',
+  Empress: '11/21',
+  Aeon: '1/8'
+};
+
+const P3P_FEMC_CUTOFFS = {
+  Moon: '10/4',
+  Fortune: '12/31'
+};
+
 export const LinkAvailability = {
   scheduledDays(schedule, date) {
     const text = String(schedule || '').trim();
     if (!text) return null;
     if (/^(every|any) day/i.test(text)) return new Set([0, 1, 2, 3, 4, 5, 6]);
-    const days = dayNames(text.split('(')[0].split(' - ')[0].split('/')[0].split('. ')[0]);
+    const base = text.split('. ')[0].replace(/\([^)]*\)/g, ' ').split(' - ')[0];
+    const days = dayNames(base);
     const extra = /Also available during (.+?) until ([A-Z][a-z]+ \d{1,2})/.exec(text);
     if (extra) {
       const until = wordDate(extra[2]);
@@ -195,7 +245,7 @@ export const LinkAvailability = {
     const days = this.scheduledDays(linkInfo.schedule || linkInfo.availability, date);
     return days ? days.has(weekday) : false;
   },
-  forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false, deadlines = null } = {}) {
+  forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false, deadlines = null, femc = false } = {}) {
     if (dayEntry?.guide && BUSY_CATS.has((dayEntry.guide.category || 'story').toLowerCase())) return [];
     const today = DayPlanner.ordinal(dayEntry?.date);
     const weekday = DayPlanner.weekday(gameId, dayEntry?.date);
@@ -204,6 +254,12 @@ export const LinkAvailability = {
     const cutoffByArcana = new Map();
     if (gameId === 'p5' || gameId === 'p5r') {
       for (const [a, dateStr] of Object.entries(P5_CONFIDANT_CUTOFFS)) {
+        const d = DayPlanner.ordinal(dateStr);
+        if (d !== null) cutoffByArcana.set(a, d);
+      }
+    }
+    if (gameId === 'p3p' && femc) {
+      for (const [a, dateStr] of Object.entries(P3P_FEMC_CUTOFFS)) {
         const d = DayPlanner.ordinal(dateStr);
         if (d !== null) cutoffByArcana.set(a, d);
       }
@@ -231,12 +287,17 @@ export const LinkAvailability = {
       if (rank >= 10) continue;
       const startMatch = START_RE.exec(details.Trigger || '');
       let startAt = startMatch ? wordDate(startMatch[1]) : null;
+      const baseArcana = arcana.split('(')[0].trim();
       if (startAt === null && (gameId === 'p5' || gameId === 'p5r')) {
-        const knownStart = P5_CONFIDANT_UNLOCKS[arcana] || P5_CONFIDANT_UNLOCKS[arcana.split('(')[0].trim()];
+        const knownStart = P5_CONFIDANT_UNLOCKS[arcana] || P5_CONFIDANT_UNLOCKS[baseArcana];
+        if (knownStart) startAt = DayPlanner.ordinal(knownStart);
+      }
+      if (startAt === null && gameId === 'p3p') {
+        const p3pMap = femc ? P3P_FEMC_UNLOCKS : P3P_MALE_UNLOCKS;
+        const knownStart = p3pMap[arcana] || p3pMap[baseArcana];
         if (knownStart) startAt = DayPlanner.ordinal(knownStart);
       }
       if (rank === 0 && startAt !== null && today < startAt) continue;
-      const baseArcana = arcana.split('(')[0].trim();
       const cutoffAt = cutoffByArcana.get(arcana) ?? cutoffByArcana.get(baseArcana) ?? null;
       if (cutoffAt !== null && today > cutoffAt) continue;
       const pinned = Boolean(isPinned(arcana));
