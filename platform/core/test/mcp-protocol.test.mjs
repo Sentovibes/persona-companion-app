@@ -110,3 +110,13 @@ test('artwork links point at GitHub Pages, only for files that exist, and never 
   assert.equal(hidden.spoilerHidden, true);
   assert.equal(hidden.image, undefined);
 });
+
+test('vanilla P5 Twins requests differ from Royal at ranks 2-5', async () => {
+  const p5 = JSON.stringify(await toolkit.callTool('get_social_link', { game: 'p5', arcanaOrName: 'Strength' }));
+  const p5r = JSON.stringify(await toolkit.callTool('get_social_link', { game: 'p5r', arcanaOrName: 'Strength' }));
+  assert.match(p5, /Shiisaa with Frei/);
+  assert.match(p5, /Ame-no-Uzume with Dodge Psy/);
+  assert.doesNotMatch(p5, /Phoenix with Counter/);
+  assert.match(p5r, /Ame-no-Uzume with Frei/);
+  assert.match(p5r, /Phoenix with Counter/);
+});

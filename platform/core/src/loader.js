@@ -15,6 +15,13 @@ const P5_TV_QUIZ_QUESTIONS = {
   '12/15': 'What is true regarding voluntary surrender (turning yourself in for a reduced sentence)?'
 };
 
+const P5_VANILLA_TWINS_REQUESTS = {
+  'Rank 2': { Task: 'Have a Shiisaa with Frei', Guide: 'Jack Frost + Makami (knows Frei) = Shiisaa; inherit Frei.' },
+  'Rank 3': { Task: 'Have a Matador with Magaru', Guide: 'Nekomata (knows Magaru) + Obariyon = Matador; inherit Magaru.' },
+  'Rank 4': { Task: 'Have a Flauros with Tarukaja', Guide: 'Advanced Guillotine fusion: Berith + Andras + Eligor (knows Tarukaja) = Flauros; inherit Tarukaja.' },
+  'Rank 5': { Task: 'Have an Ame-no-Uzume with Dodge Psy', Guide: 'Kin-Ki (learns Dodge Psy at Lv 27) + Sui-Ki = Ame-no-Uzume; inherit Dodge Psy.' }
+};
+
 const P4_TEAMMATE_CONTEXT = {
   '4/20': "[Topic: How many parts are in Haruki Murakami's The Wind-Up Bird Chronicle?]",
   '9/28': "[Topic: What part of the body is the Adam's apple located in?]",
@@ -294,6 +301,15 @@ export function createGameDataFacade(readJson) {
                 'Rank 1–10': 'In vanilla Persona 5, Goro Akechi (Justice) advances automatically through story events from June 10 through November/December. Dialogue choices do not grant Confidant points; manual hangouts and Rank 1–8 dialogue choices are exclusive to Persona 5 Royal (use game: "p5r").'
               }
             };
+            continue;
+          }
+          if (arcana === 'Strength' && data?.['Rank Up Progression']) {
+            // The shared P5/P5R file lists Royal's Twins requests; vanilla P5 asks for different ones at ranks 2-5.
+            const ranks = { ...data['Rank Up Progression'] };
+            for (const [rank, v] of Object.entries(P5_VANILLA_TWINS_REQUESTS)) {
+              if (ranks[rank]) ranks[rank] = { ...ranks[rank], ...v };
+            }
+            out[arcana] = { ...data, 'Rank Up Progression': ranks };
             continue;
           }
           out[arcana] = data;
