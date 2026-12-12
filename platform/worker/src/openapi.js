@@ -89,6 +89,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
           parameters: [
             gameParam,
             { name: 'name', in: 'path', required: true, schema: { type: 'string' } },
+            { name: 'aigis', in: 'query', schema: { type: 'boolean' }, description: 'Use P3R Episode Aigis enemy table' },
             { name: 'revealSpoilers', in: 'query', schema: { type: 'boolean' } }
           ],
           responses: { '200': { description: 'Enemy or boss guide' } }

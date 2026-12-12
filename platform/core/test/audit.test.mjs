@@ -484,7 +484,7 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
   assert.ok(!priestess.boss.attackElements.includes('special'), 'Priestess attackElements must exclude "special"');
   assert.doesNotMatch(priestess.checklist.join(' '), /Guard against.*\bspecial\b/i);
 
-  const amakuni = await toolkit.callTool('get_weapon_fusion', { aigis: true, query: 'Amakuni' });
+  const amakuni = await toolkit.callTool('get_weapon_fusion', { aigis: false, query: 'Amakuni' });
   assert.ok(amakuni.recipes.length > 0);
   assert.doesNotMatch(amakuni.recipes[0].effect, /\bFor\s*\.$/i, 'Amakuni effect must not end with dangling "For ."');
 
@@ -722,6 +722,119 @@ test('Audit 9: Vanilla P4 vs P4G and Vanilla P5 vs P5R isolation (all 10 version
   assert.ok(aigisMonad.requests.length > 0);
   assert.equal(aigisMonad.requests[0].effectiveUnlockDate, undefined, 'Episode Aigis Monad Door must not inherit base P3R 1/1 date');
 });
+
+test('Audit 10: P3R Episode Aigis isolation, boss prep, spoilers, request backfill, Mayoido gear & schema polish', async () => {
+  const { toolkit, vaultService } = makeToolkit();
+  const { syncKey } = await vaultService.createVault();
+  await toolkit.callTool('update_progress', {
+    game: 'p3r',
+    syncKey,
+    currentDay: '6/9',
+    noSpoilersMode: true,
+    addOwnedPersonas: ['Orpheus', 'Pixie']
+  });
+
+  // 1. "???" must NOT collide with base Priestess boss guide via empty looseNorm("")
+  const qEnemy = await toolkit.callTool('get_enemy_or_boss', { game: 'p3r', aigis: true, name: '???', revealSpoilers: true });
+  assert.equal(qEnemy.enemy?.name, '???');
+  assert.equal(qEnemy.enemy?.level, 90);
+  assert.equal(qEnemy.bossGuide, null, '"???" must not merge with Priestess guide');
+
+  const qPrep = await toolkit.callTool('prepare_for_boss', { game: 'p3r', aigis: true, boss: '???', revealSpoilers: true });
+  assert.equal(qPrep.boss.name, '???');
+  assert.equal(qPrep.boss.level, 90);
+  assert.match(qPrep.boss.resistances || '', /Repel: Slash, Strike/i);
+  assert.match(qPrep.boss.resistances || '', /Null: Pierce/i);
+  assert.doesNotMatch(JSON.stringify(qPrep), /Monorail|Priestess/i);
+
+  // 2. Erebus prepare_for_boss derives resistances from affinities and avoids pure-magic casters whose spells bounce
+  const erebusPrep = await toolkit.callTool('prepare_for_boss', { game: 'p3r', aigis: true, boss: 'Erebus', revealSpoilers: true });
+  assert.match(erebusPrep.boss.resistances || '', /Repel: Fire, Ice, Elec, Wind, Light, Dark/i);
+  assert.ok(erebusPrep.checklist.some(line => /resists\/nulls\/repels/i.test(line)));
+  const recNames = erebusPrep.fuseNext.map(p => p.name);
+  assert.ok(!recNames.includes('Alilat'), `Erebus must not recommend pure-magic Alilat; got ${recNames.join(', ')}`);
+  assert.ok(!recNames.includes('Sandalphon'), `Erebus must not recommend Light-heavy Sandalphon; got ${recNames.join(', ')}`);
+
+  // 3. Episode Aigis endgame bosses are spoiler-gated under noSpoilersMode (6/9), while non-boss gear prose stays visible
+  const spoilerBosses = ['???', 'Akihiko', 'Ken', 'Junpei', 'Koromaru', 'Yukari', 'Mitsuru', 'Erebus', 'Joker'];
+  for (const name of spoilerBosses) {
+    const aigisHidden = await toolkit.callTool('get_enemy_or_boss', { game: 'p3r', aigis: true, name, syncKey });
+    assert.equal(aigisHidden.spoilerHidden, true, `${name} must be hidden when aigis: true on 6/9`);
+    const baseHidden = await toolkit.callTool('get_enemy_or_boss', { game: 'p3r', aigis: false, name, syncKey });
+    assert.equal(baseHidden.spoilerHidden, true, `${name} must stay spoiler-hidden when queried without aigis: true`);
+    const searched = await toolkit.callTool('search_game_data', { game: 'p3r', aigis: true, category: 'enemies', query: name, syncKey });
+    assert.ok(searched.results.length > 0 && searched.results.every(r => r.name === '[Spoiler Boss]'), `search_game_data must mask ${name}`);
+  }
+  const flaringFlair = await toolkit.callTool('search_game_data', { game: 'p3r', aigis: true, category: 'items', query: 'Flaring Flair', syncKey });
+  assert.equal(flaringFlair.results[0]?.name, 'Flaring Flair', 'Non-spoiler "For Yukari" armor must not be falsely redacted');
+
+  // 4. Base vs Aigis enemy scoping on search_game_data & get_enemy_or_boss
+  const baseErebusSearch = await toolkit.callTool('search_game_data', { game: 'p3r', aigis: false, category: 'enemies', query: 'Erebus' });
+  assert.equal(baseErebusSearch.total, 0, 'Base P3R enemy search must exclude Episode Aigis enemies');
+  const baseErebusErr = await toolkit.callTool('get_enemy_or_boss', { game: 'p3r', aigis: false, name: 'Erebus', revealSpoilers: true });
+  assert.match(baseErebusErr.error || '', /aigis:\s*true/i, 'Base P3R get_enemy_or_boss must point Aigis enemies to aigis: true');
+  const aigisErebus = await toolkit.callTool('get_enemy_or_boss', { game: 'p3r', aigis: true, name: 'Erebus', revealSpoilers: true });
+  assert.equal(aigisErebus.enemy?.name, 'Erebus');
+  assert.ok(Array.isArray(aigisErebus.enemy?.phases) && aigisErebus.enemy.phases.length > 0);
+  assert.equal(aigisErebus.meta.variant, 'p3r_aigis');
+
+  // 5. All 59 Episode Aigis requests have non-empty available, reward, and description
+  const aigisReqAll = await dataLoader.getRequests('p3r', { aigis: true });
+  assert.equal(aigisReqAll.length, 59);
+  for (const r of aigisReqAll) {
+    assert.ok(String(r.available || '').trim().length > 0, `Request #${r.id} missing available`);
+    assert.ok(String(r.reward || '').trim().length > 0, `Request #${r.id} missing reward`);
+  }
+  const req58 = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, query: 'Dreamfest' });
+  assert.equal(req58.requests[0]?.reward, 'Bus Stop Sign x1');
+  assert.ok(req58.requests[0]?.description?.length > 0);
+  const req59 = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, query: 'Bloody Button' });
+  assert.equal(req59.requests[0]?.reward, 'Divine Pillar x1');
+
+  // 6. search_game_data(aigis: true, category: 'links') suppresses base-game Social Links
+  const aigisLinks = await toolkit.callTool('search_game_data', { game: 'p3r', aigis: true, category: 'links', query: 'Magician' });
+  assert.equal(aigisLinks.total, 0);
+  assert.match(aigisLinks.note || '', /does not have Social Links/i);
+
+  // 7. get_weapon_fusion(aigis: true) returns Metis weapons/armor, strips Tartarus floors, and excludes base Protagonist swords
+  const metisGear = await toolkit.callTool('get_weapon_fusion', { aigis: true, query: 'Metis', limit: 25 });
+  assert.ok(metisGear.total >= 15, `Expected Metis gear recipes, got ${metisGear.total}`);
+  const metisNames = metisGear.recipes.map(r => r.name);
+  assert.ok(metisNames.includes("Charun's Hammer (Metis)"));
+  assert.ok(metisNames.includes('Hephaestus Hammer'));
+  assert.ok(metisNames.includes('Joruri Tengu'));
+  assert.ok(metisNames.includes('Mjolnir'));
+  assert.match(metisGear.note || '', /Episode Aigis/i);
+  for (const r of metisGear.recipes) {
+    for (const m of r.materials) {
+      assert.doesNotMatch(m.from || '', /\b(Thebel|Arqa|Yabbashah|Tziah|Harabah|Adamah|Tartarus)\b/i, `${r.name} material ${m.name} leaked Tartarus floor`);
+    }
+  }
+  const aigisAmakuni = await toolkit.callTool('get_weapon_fusion', { aigis: true, query: 'Amakuni' });
+  assert.equal(aigisAmakuni.total, 0, 'Base-game Protagonist sword Amakuni must be excluded when aigis: true');
+  const baseMetis = await toolkit.callTool('get_weapon_fusion', { aigis: false, query: 'Metis' });
+  assert.equal(baseMetis.total, 0, 'Metis gear must be excluded when aigis: false');
+
+  // 8. get_requests(aigis: true, date: '5/10') explains looping 3/31 day and ignores calendar filter
+  const aigisDatedReqs = await toolkit.callTool('get_requests', { game: 'p3r', aigis: true, date: '5/10' });
+  assert.equal(aigisDatedReqs.total, 59);
+  assert.match(aigisDatedReqs.note || '', /3\/31|Abyss of Time/i);
+
+  // 9. get_persona maps 5217 Theurgy / 3883 Fusion Spell sentinels to "Special"
+  const aigisOrpheus = await toolkit.callTool('get_persona', { game: 'p3r', aigis: true, name: 'Orpheus' });
+  assert.equal(aigisOrpheus.skills.Cadenza, 'Special');
+  const baseOrpheus = await toolkit.callTool('get_persona', { game: 'p3r', aigis: false, name: 'Orpheus' });
+  assert.equal(baseOrpheus.skills.Cadenza, 'Special');
+  const p3fesAnanta = await toolkit.callTool('get_persona', { game: 'p3fes', name: 'Ananta' });
+  assert.equal(p3fesAnanta.skills.Infinity, 'Special');
+
+  // 10. Non-p3r aigis: true emits warnings; Episode Aigis craftableFromOwned documents shared p3r Vault pool
+  const p5rAigis = await toolkit.callTool('get_persona', { game: 'p5r', aigis: true, name: 'Arsene' });
+  assert.match((p5rAigis.warnings || []).join(' '), /only applies to Persona 3 Reload/i);
+  const aigisCraftable = await toolkit.callTool('fuse_personas', { game: 'p3r', aigis: true, craftableFromOwned: true, syncKey });
+  assert.match(aigisCraftable.note || '', /shared p3r Vault Compendium/i);
+});
+
 
 
 

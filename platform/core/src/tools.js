@@ -145,13 +145,13 @@ function findByName(mapOrList, query, nameOf = x => x.name, aliasKind = 'persona
   if (!q) return null;
   if (!Array.isArray(mapOrList)) {
     const entries = Object.entries(mapOrList);
-    const exact = entries.find(([k]) => normText(k) === q || looseNorm(k) === lq);
+    const exact = entries.find(([k]) => normText(k) === q || (lq.length > 0 && looseNorm(k) === lq));
     if (exact) return { name: exact[0], ...exact[1] };
-    const partial = entries.find(([k]) => normText(k).includes(q) || looseNorm(k).includes(lq));
+    const partial = entries.find(([k]) => normText(k).includes(q) || (lq.length >= 2 && looseNorm(k).includes(lq)));
     return partial ? { name: partial[0], ...partial[1] } : null;
   }
-  return mapOrList.find(x => normText(nameOf(x)) === q || looseNorm(nameOf(x)) === lq)
-    || mapOrList.find(x => normText(nameOf(x)).includes(q) || looseNorm(nameOf(x)).includes(lq))
+  return mapOrList.find(x => normText(nameOf(x)) === q || (lq.length > 0 && looseNorm(nameOf(x)) === lq))
+    || mapOrList.find(x => normText(nameOf(x)).includes(q) || (lq.length >= 2 && looseNorm(nameOf(x)).includes(lq)))
     || null;
 }
 
@@ -173,6 +173,39 @@ function findBossEntry(list, query) {
   }
   return null;
 }
+
+function formatAffinitiesSummary(aff) {
+  if (!aff || typeof aff !== 'object') return null;
+  const groups = { Rp: [], Dr: [], Nu: [], Rs: [] };
+  for (const [el, val] of Object.entries(aff)) {
+    if (groups[val]) groups[val].push(el);
+  }
+  const labels = { Rp: 'Repel', Dr: 'Drain', Nu: 'Null', Rs: 'Resist' };
+  const parts = Object.entries(groups)
+    .filter(([, list]) => list.length)
+    .map(([code, list]) => `${labels[code]}: ${list.join(', ')}`);
+  return parts.length ? parts.join('; ') : null;
+}
+
+function aigisWarningsFor(game, rawAigis) {
+  return rawAigis && game !== 'p3r'
+    ? [`aigis: true only applies to Persona 3 Reload (p3r); ignored for ${GAME_LABELS[game]}.`]
+    : [];
+}
+
+const AIGIS_METIS_RECIPES = [
+  { name: 'Hephaestus Hammer', category: 'Weapon', price: 'AS Refined Material x1, Soul Sea Drop x2, Diamond x5', effect: 'For Metis. Attack 420, Accuracy 90. Endurance +5 / Ignore enemy resistances' },
+  { name: 'Magne-Torso', category: 'Armor', price: 'Ergotite Shard x1, Soul Sea Driblet x2, Onyx x10', effect: 'For Metis. Defense 133. Orgia duration +1 turn' },
+  { name: 'Smart Pied', category: 'Armor', price: 'Ergotite Shard x1, Soul Sea Driblet x1, Black Quartz x2', effect: 'For Metis. Evasion 64. Regenerate 1' },
+  { name: 'Slayer Torso', category: 'Armor', price: 'Quality Nihil Cloth x1, Silver Quartz x2, Malachite x10', effect: 'For Metis. Defense 217. +50 HP' },
+  { name: 'Oceanus Scale', category: 'Armor', price: 'Ergotite Chunk x1, Soul Sea Droplet x2, Emerald x5', effect: 'For Metis. Defense 257. Reduce magic dmg (med)' },
+  { name: 'Exhaust Pied', category: 'Armor', price: 'Ergotite Chunk x1, Soul Sea Droplet x2, Topaz x5', effect: 'For Metis. Evasion 38. Faster overheat recovery' },
+  { name: 'Black Unit', category: 'Armor', price: 'Prime Nihil Cloth x1, Emerald x3, Opal x3', effect: 'For Metis. Evasion 28. Null Light' },
+  { name: 'Meseauzer', category: 'Armor', price: 'AS Refined Material x1, Soul Sea Drop x2, Gold Quartz x3', effect: 'For Metis. Defense 355. Orgia duration +1 turn' },
+  { name: "Ella's Slippers", category: 'Armor', price: 'AS Refined Material x1, Soul Sea Drop x2, Gold Quartz x3', effect: 'For Metis. Evasion 100. Faster overheat recovery' },
+  { name: 'Joruri Tengu', category: 'Armor', price: "Nihil Black Model x1, Susano-o's Cloth x1, Diamond x10, Ruby x3", effect: 'For Metis. Defense 398. Reduce Slash dmg (high)' },
+  { name: "Leonidas' Vine", category: 'Armor', price: 'Nihil White Model x1, Sacrifice God Wrap x1, Diamond x10, Ruby x3', effect: 'For Metis. Evasion 122. Magic evasion (high)' }
+];
 
 // Boss guides name elements in prose ("Elec (Weak)", "Slash/Strike/Pierce"); P5 guides say Light/Dark for Bless/Curse.
 const ELEMENT_ALIASES = {
@@ -294,6 +327,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         name: { type: 'string', description: 'Enemy or boss name' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis (Abyss of Time) enemy table' },
         revealSpoilers: { type: 'boolean', description: 'Explicitly reveal late-game boss spoilers' },
         syncKey: { type: 'string', description: 'Optional Vault Sync Key for date-based spoiler filtering' }
       },
@@ -620,6 +654,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
   const handlers = {
     async search_game_data(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const resolvedQuery = resolveQueryAlias(args.query);
       const q = normText(resolvedQuery);
       const lq = looseNorm(resolvedQuery);
@@ -636,7 +672,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const results = [];
 
       if (category === 'all' || category === 'personas') {
-        const personas = await dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) });
+        const personas = await dataLoader.getPersonas(game, { aigis });
         const owned = ownedSetFor(vault?.payload, game);
         for (const [name, p] of Object.entries(personas)) {
           if (matches(name) || matches(fusionArcana(p))) {
@@ -645,7 +681,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
       if (category === 'all' || category === 'enemies') {
-        const enemies = await dataLoader.getEnemies(game);
+        const enemies = await dataLoader.getEnemies(game, game === 'p3r' ? { aigis } : undefined);
         for (const e of enemies) {
           if (matches(e.name) || matches(e.area || e.location)) {
             const hidden = hidesBoss({ enabled: sp.enabled, gameId: game, name: e.name, currentDate: sp.currentDate, spoilerDates });
@@ -684,7 +720,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           }
         }
       }
-      if (category === 'all' || category === 'links') {
+      if ((category === 'all' || category === 'links') && !aigis) {
         const links = await dataLoader.getSocialLinks(game);
         for (const arcana of Object.keys(links || {})) {
           if (matches(arcana)) {
@@ -694,24 +730,43 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
       if (category === 'all' || category === 'requests') {
-        const reqs = await dataLoader.getRequests(game, { aigis: Boolean(args.aigis) });
+        const reqs = await dataLoader.getRequests(game, { aigis });
         for (const r of reqs) {
-          if (matches(r.name) || matches(r.target || r.description)) {
+          if (matches(r.name) || matches(r.target || r.description || r.remarks)) {
             results.push({ type: 'request', name: r.name, available: r.available || '', reward: r.reward || '' });
           }
         }
       }
 
-      return { game, query: args.query, resolvedQuery: resolvedQuery !== args.query ? resolvedQuery : undefined, total: results.length, results: results.slice(0, limit) };
+      const aigisLinksNote = aigis && category === 'links'
+        ? 'Persona 3 Reload: Episode Aigis does not have Social Links (the epilogue takes place on a single looping day, 3/31). Omit aigis: true to search base Persona 3 Reload Social Links.'
+        : null;
+
+      return {
+        game,
+        query: args.query,
+        resolvedQuery: resolvedQuery !== args.query ? resolvedQuery : undefined,
+        total: results.length,
+        ...(aigisLinksNote ? { note: aigisLinksNote } : {}),
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
+        results: results.slice(0, limit)
+      };
     },
 
     async get_persona(args, ctx) {
       const game = requireGame(args.game);
-      const personas = await dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) });
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
+      const personas = await dataLoader.getPersonas(game, { aigis });
       const found = findByName(personas, args.name);
       if (!found) return { error: `Persona "${args.name}" not found in ${GAME_LABELS[game]}.` };
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game).has(found.name);
+      const formattedSkills = {};
+      for (const [skillName, rawLv] of Object.entries(found.skills || {})) {
+        const num = Number(rawLv);
+        formattedSkills[skillName] = Number.isFinite(num) && num >= 100 ? 'Special' : rawLv;
+      }
       return {
         game,
         name: found.name,
@@ -725,11 +780,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         inheritance: inheritanceText(game, found.inherits),
         heartItem: found.heart || null,
         itemization: found.item || found.itemr ? { normal: found.item || null, alarm: found.itemr || null } : null,
-        skills: found.skills || {},
+        skills: formattedSkills,
         image: (await images()).persona(found.name),
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
-          aigis: Boolean(args.aigis),
+          aigis,
           method: 'direct_compendium_lookup',
           kind: 'database_fact',
           optimality: 'not_applicable',
@@ -740,7 +796,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async fuse_personas(args, ctx) {
       const game = requireGame(args.game);
-      const aigis = Boolean(args.aigis);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
@@ -768,11 +825,23 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             ownedCount: owned.size,
             craftable: [],
             note: 'Register at least 2 Personas in your Vault (via update_progress) to see what you can fuse right now.',
+            ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
             ...trace
           };
         }
         const craftable = calcCraftableFromOwned(idx, owned, { maxLevel, limit });
-        return { game, mode: 'craftable_from_owned', includeDlc: effectiveIncludeDlc, ownedCount: owned.size, maxLevel, totalShown: craftable.length, craftable, ...trace };
+        return {
+          game,
+          mode: 'craftable_from_owned',
+          includeDlc: effectiveIncludeDlc,
+          ownedCount: owned.size,
+          maxLevel,
+          ...(aigis ? { note: 'Episode Aigis craftableFromOwned reads your shared p3r Vault Compendium pool (compatible with carrying over base P3R Compendium entries into Episode Aigis).' } : {}),
+          ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
+          totalShown: craftable.length,
+          craftable,
+          ...trace
+        };
       }
 
       if (args.from) {
@@ -782,6 +851,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return {
           game, mode: 'forward_from', includeDlc: effectiveIncludeDlc, source: found.name,
           totalShown: outputs.length, fusions: outputs,
+          ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
           ...buildTrace({
             game, aigis, method: 'exhaustive_forward_partners',
             kind: 'deterministic_calculation', optimality: 'exact',
@@ -800,7 +870,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           includeDlc: effectiveIncludeDlc,
           dataSources: ['personas', 'fusion_chart', 'special_fusions']
         });
-        if (!result) return { game, mode: 'forward', includeDlc: effectiveIncludeDlc, ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.', ...trace };
+        if (!result) return { game, mode: 'forward', includeDlc: effectiveIncludeDlc, ingredients: resolved, result: null, note: 'No valid fusion result for these ingredients.', ...(aigisWarn.length ? { warnings: aigisWarn } : {}), ...trace };
         return {
           game,
           mode: 'forward',
@@ -814,6 +884,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             isDlc: isDlcPersona(result.data),
             affinities: decodeResists(game, result.data.resists)
           },
+          ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
           ...trace
         };
       }
@@ -825,6 +896,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           const tree = buildFusionTree(idx, found.name, { owned, maxDepth: 2, maxLevel });
           return {
             game, mode: 'tree', includeDlc: effectiveIncludeDlc, target: found.name, maxLevel, tree,
+            ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
             ...buildTrace({
               game, aigis, method: 'owned_aware_fusion_tree',
               kind: 'bounded_optimization', optimality: 'exact_within_depth_and_beam',
@@ -881,6 +953,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             ])].sort()
           })),
           ...(diagnostics ? { diagnostics } : {}),
+          ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
           ...buildTrace({
             game, aigis,
             method: usedTriangle ? 'reverse_pairs_and_capped_triangle' : 'exhaustive_reverse_recipes',
@@ -899,10 +972,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async find_fusion_path(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
-      const fullIdx = await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: true });
+      const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const start = findByName(fullIdx.personaMap, args.from);
       const goal = findByName(fullIdx.personaMap, args.to);
       if (!start) return { error: `Unknown starting Persona "${args.from}" in ${GAME_LABELS[game]}.` };
@@ -910,9 +985,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const idx = effectiveIncludeDlc
         ? fullIdx
-        : await getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: false, ownedSet: owned, pinnedNames: [start.name, goal.name] });
+        : await getFusionIndex(game, { aigis, includeDlc: false, ownedSet: owned, pinnedNames: [start.name, goal.name] });
 
-      return findFusionPaths({
+      const res = findFusionPaths({
         fusionIndex: idx,
         fromName: start.name,
         toName: goal.name,
@@ -924,11 +999,13 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ownedSet: owned,
         limit: args.limit ?? 3
       });
+      return aigisWarn.length && !res.error ? { ...res, warnings: aigisWarn } : res;
     },
 
     async plan_skill_route(args, ctx) {
       const game = requireGame(args.game);
-      const aigis = Boolean(args.aigis);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const allowAlarm = game === 'p5r' && args.allowAlarm !== false;
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
@@ -979,6 +1056,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           needsLevel: r.needsLevel,
           missing: r.missing
         })),
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
           aigis,
@@ -1007,16 +1085,37 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_enemy_or_boss(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const [enemies, bossGuides, vault, spoilerDates] = await Promise.all([
-        dataLoader.getEnemies(game),
-        dataLoader.getBossGuides(game),
+        dataLoader.getEnemies(game, game === 'p3r' ? { aigis } : undefined),
+        aigis ? Promise.resolve([]) : dataLoader.getBossGuides(game),
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
       ]);
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
       const enemy = findBossEntry(enemies, args.name);
       const guide = findBossEntry(bossGuides, args.name);
-      if (!enemy && !guide) return { error: `Enemy or boss "${args.name}" not found in ${GAME_LABELS[game]}.` };
+      if (!enemy && !guide) {
+        if (game === 'p3r' && !aigis) {
+          const aigisEnemies = await dataLoader.getEnemies('p3r', { aigis: true });
+          const aigisMatch = findBossEntry(aigisEnemies, args.name);
+          if (aigisMatch) {
+            if (hidesBoss({ enabled: sp.enabled, gameId: game, name: aigisMatch.name, currentDate: sp.currentDate, spoilerDates })) {
+              return {
+                game,
+                spoilerHidden: true,
+                message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`
+              };
+            }
+            return {
+              game,
+              error: `"${aigisMatch.name}" is an Episode Aigis (The Answer) enemy/boss. Pass aigis: true to view.`
+            };
+          }
+        }
+        return { error: `Enemy or boss "${args.name}" not found in ${GAME_LABELS[game]}.` };
+      }
 
       const enemyHidden = enemy && hidesBoss({ enabled: sp.enabled, gameId: game, name: enemy.name, currentDate: sp.currentDate, spoilerDates });
       const guideHidden = guide && hidesBossGuide({ enabled: sp.enabled, gameId: game, title: guide.name, currentDate: sp.currentDate, spoilerDates });
@@ -1041,6 +1140,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           area: enemy.area || enemy.location || '',
           affinities: decodeResists(game, enemy.resists),
           skills: enemy.skills || [],
+          ...(Array.isArray(enemy.phases) && enemy.phases.length ? { phases: enemy.phases } : {}),
           drops: enemy.drops || enemy.drop || null
         } : null,
         bossGuide: guide && !guideHidden ? {
@@ -1053,8 +1153,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           strategy: guide.strategy,
           buildPrep: guide.buildPrep || null
         } : null,
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
+          aigis,
           method: 'direct_enemy_and_boss_guide_lookup',
           kind: 'database_fact',
           optimality: 'not_applicable',
@@ -1510,25 +1612,83 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
 
+      const itemByName = new Map(items.map(i => [i.name, i]));
+      const resolveMatFrom = (matName, fallbackFrom) => {
+        const locLines = String(itemByName.get(matName)?.location || '')
+          .split('\n').map(s => s.trim()).filter(Boolean);
+        if (aigis) {
+          const aigisLoc = locLines.find(l => /Abyss of Time/i.test(l));
+          if (aigisLoc) return aigisLoc;
+          const baseLoc = fallbackFrom || locLines[0] || '';
+          if (/\b(?:Thebel|Arqa|Yabbashah|Tziah|Harabah|Adamah|Tartarus)\b|\d+F\b/i.test(baseLoc)) {
+            return 'Abyss of Time chests / Monad Doors (Episode Aigis)';
+          }
+          return baseLoc || undefined;
+        }
+        return fallbackFrom || locLines[0] || undefined;
+      };
+
+      const cleanGearEffect = raw => String(raw || '')
+        .replace(/\s+For\s*\.$/i, '')
+        .replace(/Electricsic/g, 'to Electric')
+        .trim();
+
       const mayoido = Shops.guide('p3r', items).find(s => s.shop === 'Mayoido Antiques');
-      const allEntries = (mayoido?.groups || []).flatMap(g => g.entries.map(e => {
+      let allEntries = (mayoido?.groups || []).flatMap(g => g.entries.map(e => {
         const materials = e.needs.map(n => ({
           name: n.name,
           count: n.count,
-          from: n.from || undefined,
+          from: resolveMatFrom(n.name, n.from),
           heartPersonas: heartSources.get(n.name) || undefined
         }));
-        const rawEffect = e.item.effect || e.item.description || '';
-        const effect = rawEffect.replace(/\s+For\s*\.$/i, '').trim();
+        const effect = cleanGearEffect(e.item.effect || e.item.description);
+        const price = e.item.price || '';
         return {
           name: e.item.name,
           category: e.item.category || g.title,
           effect,
-          price: e.item.price || '',
-          isNihil: /Nihil/i.test(e.item.price || '') || materials.some(m => /Nihil/i.test(m.name)),
+          price,
+          isNihil: /Nihil/i.test(price) || materials.some(m => /Nihil/i.test(m.name)),
           materials
         };
-      })).filter(r => r.isNihil || r.materials.some(m => m.heartPersonas?.length));
+      })).filter(r =>
+        r.isNihil
+        || r.materials.some(m => m.heartPersonas?.length)
+        || /AS (?:Generic|Refined) Material|Ergotite|Dead Moon/i.test(r.price)
+      );
+
+      if (aigis) {
+        allEntries = allEntries
+          .filter(r => !/\bFor Protagonist\b/i.test(r.effect) && r.name !== "Charun's Hammer")
+          .map(r => (/\bFor Shinjiro\b/i.test(r.effect)
+            ? { ...r, effect: r.effect.replace(/\bFor Shinjiro\b/gi, 'For Metis') }
+            : r));
+        const seenNames = new Set(allEntries.map(r => r.name));
+        for (const rec of AIGIS_METIS_RECIPES) {
+          if (seenNames.has(rec.name)) continue;
+          const materials = rec.price.split(',').map(p => p.trim()).map(part => {
+            const m = /^(.+?)\s+x(\d+)$/.exec(part);
+            if (!m) return null;
+            return {
+              name: m[1],
+              count: Number(m[2]),
+              from: resolveMatFrom(m[1]),
+              heartPersonas: heartSources.get(m[1]) || undefined
+            };
+          }).filter(Boolean);
+          allEntries.push({
+            name: rec.name,
+            category: rec.category,
+            effect: rec.effect,
+            price: rec.price,
+            isNihil: /Nihil/i.test(rec.price) || materials.some(m => /Nihil/i.test(m.name)),
+            materials
+          });
+        }
+        allEntries.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        allEntries = allEntries.filter(r => !/\bFor Metis\b/i.test(r.effect) && !/\(Metis\)/i.test(r.name));
+      }
 
       const q = normText(resolveQueryAlias(args.query || ''));
       const matched = q
@@ -1542,6 +1702,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         game: aigis ? 'p3r_aigis' : 'p3r',
         shop: 'Mayoido Antiques',
+        ...(aigis ? { note: 'Episode Aigis Mayoido Antiques: uses Episode Aigis Persona Heart Items, includes Metis weapons/armor, and excludes base-game Protagonist-only swords.' } : {}),
         total: matched.length,
         recipes: matched.slice(0, limit)
       };
@@ -1562,10 +1723,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_skill(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const limit = clampLimit(args.limit, 15, 30);
       const [skills, personas, items, vault, spoilerDates] = await Promise.all([
         dataLoader.getSkills(game),
-        dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) }),
+        dataLoader.getPersonas(game, { aigis }),
         dataLoader.getItems(game),
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
@@ -1621,9 +1784,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         learnedBy: learners.slice(0, limit).map(({ learnLevelNum, ...rest }) => rest),
         skillCardItemizers: itemizers,
         skillCardLocation: cardItem?.location || null,
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
-          aigis: Boolean(args.aigis),
+          aigis,
           method: 'direct_skill_and_compendium_scan',
           kind: 'database_fact',
           optimality: 'not_applicable',
@@ -1634,7 +1798,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_requests(args, ctx) {
       const game = requireGame(args.game);
-      const aigis = Boolean(args.aigis);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const limit = clampLimit(args.limit, 12, 30);
       const [requests, questGuides, vault] = await Promise.all([
         dataLoader.getRequests(game, { aigis }),
@@ -1648,7 +1813,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       );
 
       const q = normText(args.query);
-      const byDate = args.date ? DayPlanner.ordinal(args.date) : null;
+      const ignoredAigisDate = Boolean(aigis && args.date);
+      const byDate = (!ignoredAigisDate && args.date) ? DayPlanner.ordinal(args.date) : null;
       const guideMap = new Map();
       for (const group of questGuides || []) {
         for (const qItem of group.quests || []) {
@@ -1733,7 +1899,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         const unlock = effectiveUnlockInfo(idx);
         if (byDate !== null && unlock.ord !== null && unlock.ord > byDate) return;
         if (q) {
-          const hay = `${cleanWikiText(r.name) || ''} ${r.available || ''} ${r.target || ''} ${r.target_enemy || ''} ${r.demon_form || ''} ${r.location || ''} ${r.description || ''} ${r.reward || ''}`.toLowerCase();
+          const hay = `${cleanWikiText(r.name) || ''} ${r.available || ''} ${r.target || ''} ${r.target_enemy || ''} ${r.demon_form || ''} ${r.location || ''} ${r.description || ''} ${r.remarks || ''} ${r.reward || ''}`.toLowerCase();
           if (!hay.includes(q)) return;
         }
         filteredEntries.push({ r, idx, unlock });
@@ -1751,8 +1917,10 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       };
 
       return {
-        game: aigis && game === 'p3r' ? 'p3r_aigis' : game,
+        game: aigis ? 'p3r_aigis' : game,
         ...(hasExplicitRoute ? { route: args.femc ? 'FeMC' : 'Male' } : {}),
+        ...(ignoredAigisDate ? { note: 'Episode Aigis takes place on a single looping day (3/31); Elizabeth\'s requests unlock by Abyss of Time progression and prerequisite completion rather than calendar dates, so the date filter was ignored.' } : {}),
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         total: filteredEntries.length,
         completedCount: completedSet.size,
         requests: filteredEntries.slice(0, limit).map(({ r, idx, unlock }) => {
@@ -1769,7 +1937,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             weakness: cleanWikiText(r.weakness),
             location: cleanWikiText(r.location),
             reward: formatReward(r.reward),
-            description: cleanWikiText(r.description || g?.solution || g?.guide),
+            description: cleanWikiText(r.description || r.remarks || g?.solution || g?.guide),
             completed: completedSet.has(looseNorm(r.name))
           };
         })
@@ -1877,9 +2045,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async prepare_for_boss(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       if (!args.boss) return { error: 'Name the boss to prepare for.' };
       const limit = clampLimit(args.limit, 3, 6);
-      const shared = { game, aigis: args.aigis, includeDlc: args.includeDlc, revealSpoilers: args.revealSpoilers, syncKey: args.syncKey };
+      const shared = { game, aigis, includeDlc: args.includeDlc, revealSpoilers: args.revealSpoilers, syncKey: args.syncKey };
 
       const info = await handlers.get_enemy_or_boss({ ...shared, name: args.boss }, ctx);
       if (info.error || info.spoilerHidden) return info;
@@ -1894,7 +2064,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const all = rec.recommendations || [];
       const [art, idx] = await Promise.all([
         images(),
-        getFusionIndex(game, { aigis: Boolean(args.aigis), includeDlc: rec.includeDlc })
+        getFusionIndex(game, { aigis, includeDlc: rec.includeDlc })
       ]);
       const brief = p => ({
         name: p.name, arcana: p.arcana, level: p.level, affinities: p.affinities, image: art.persona(p.name),
@@ -1917,11 +2087,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const weaknesses = rec.counterTarget?.weaknesses || [];
       const attacks = rec.counterTarget?.attackElements || [];
+      const resistancesText = guide?.resistances || formatAffinitiesSummary(enemy?.affinities) || null;
       const checklist = [];
       if (weaknesses.length) checklist.push(`Hit its weakness: ${weaknesses.join(', ')}.`);
       else checklist.push('No elemental weakness to exploit: use buffs, debuffs and your strongest attacks.');
       if (attacks.length) checklist.push(`Guard against ${attacks.join(', ')}: switch to a Persona that resists or nulls them.`);
-      if (guide?.resistances && !/^\s*none\b/i.test(guide.resistances)) checklist.push(`Avoid attacks it resists: ${guide.resistances}.`);
+      if (resistancesText && !/^\s*none\b/i.test(resistancesText)) checklist.push(`Avoid attacks it resists/nulls/repels: ${resistancesText}.`);
       if (playerLevel && bossLevel) {
         const gap = bossLevel - playerLevel;
         if (gap >= 3) checklist.push(`You are ${gap} levels below the boss (Lv ${bossLevel}). Grind a few levels or bring more healing.`);
@@ -1945,7 +2116,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           image: info.image,
           weaknesses,
           weaknessNotes: guide?.weaknesses || null,
-          resistances: guide?.resistances || null,
+          resistances: resistancesText,
           attackElements: attacks,
           ...(enemy?.affinities && Object.keys(enemy.affinities).length ? { affinities: enemy.affinities } : {}),
           ...(enemy?.hp ? { hp: enemy.hp } : {})
@@ -1959,15 +2130,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         yourPersonas,
         fuseNext,
         checklist,
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
-          aigis: Boolean(args.aigis),
+          aigis,
           method: 'boss_counter_synthesis_and_cheapest_recipe',
           kind: 'heuristic_recommendation',
           optimality: 'ranked_heuristic',
           includeDlc: rec.includeDlc,
           usesCostEstimate: true,
-          dataSources: ['enemies', 'boss_guides', 'personas', 'skills', 'fusion_chart'],
+          dataSources: ['enemies', ...(aigis ? [] : ['boss_guides']), 'personas', 'skills', 'fusion_chart'],
           notes: ['Boss stats, affinities, and guide text are database facts; counter rankings and checklist items are heuristic recommendations.']
         })
       };
@@ -1975,13 +2147,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async recommend_personas(args, ctx) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const limit = clampLimit(args.limit, 8, 20);
       const maxLevel = Number(args.maxLevel) || 99;
       const [personas, skillsList, enemies, bossGuides, vault, spoilerDates] = await Promise.all([
-        dataLoader.getPersonas(game, { aigis: Boolean(args.aigis) }),
+        dataLoader.getPersonas(game, { aigis }),
         dataLoader.getSkills(game),
-        args.counterEnemy ? dataLoader.getEnemies(game) : Promise.resolve([]),
-        args.counterEnemy ? dataLoader.getBossGuides(game) : Promise.resolve([]),
+        args.counterEnemy ? dataLoader.getEnemies(game, game === 'p3r' ? { aigis } : undefined) : Promise.resolve([]),
+        (args.counterEnemy && !aigis) ? dataLoader.getBossGuides(game) : Promise.resolve([]),
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
       ]);
@@ -2005,17 +2179,33 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       let targetWeaknesses = [];
       let avoidWeaknesses = new Set((args.notWeakTo || []).map(normText));
       let enemySummary = null;
+      let enemyAffLower = {};
+      let hasBlockedElems = false;
 
       if (args.counterEnemy) {
         const enemy = findBossEntry(enemies, args.counterEnemy);
         const guide = findBossEntry(bossGuides, args.counterEnemy);
-        if (!enemy && !guide) return { error: `Enemy or boss "${args.counterEnemy}" not found in ${GAME_LABELS[game]}.` };
+        if (!enemy && !guide) {
+          if (game === 'p3r' && !aigis) {
+            const aigisEnemies = await dataLoader.getEnemies('p3r', { aigis: true });
+            const aigisMatch = findBossEntry(aigisEnemies, args.counterEnemy);
+            if (aigisMatch) {
+              if (hidesBoss({ enabled: sp.enabled, gameId: game, name: aigisMatch.name, currentDate: sp.currentDate, spoilerDates })) {
+                return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
+              }
+              return { game, error: `"${aigisMatch.name}" is an Episode Aigis (The Answer) enemy/boss. Pass aigis: true to view.` };
+            }
+          }
+          return { error: `Enemy or boss "${args.counterEnemy}" not found in ${GAME_LABELS[game]}.` };
+        }
         const hidden = (enemy && hidesBoss({ enabled: sp.enabled, gameId: game, name: enemy.name, currentDate: sp.currentDate, spoilerDates }))
           || (guide && hidesBossGuide({ enabled: sp.enabled, gameId: game, title: guide.name, currentDate: sp.currentDate, spoilerDates }));
         if (hidden) {
           return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
         }
         const enemyAff = enemy ? decodeResists(game, enemy.resists) : {};
+        enemyAffLower = Object.fromEntries(Object.entries(enemyAff).map(([k, v]) => [normText(k), v]));
+        hasBlockedElems = Object.values(enemyAff).some(v => v === 'Nu' || v === 'Rp' || v === 'Dr');
         targetWeaknesses = Object.entries(enemyAff).filter(([, v]) => v === 'Wk').map(([e]) => e);
         // Many bosses have no affinity data; their guide names the weaknesses in text
         if (!targetWeaknesses.length && guide?.weaknesses && !/^\s*none\b/i.test(guide.weaknesses)) {
@@ -2049,10 +2239,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             if (el && !NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normText(el));
           }
         }
+        const resistancesText = guide?.resistances || formatAffinitiesSummary(enemyAff) || null;
         enemySummary = {
           name: guide?.name || enemy?.name,
           level: guide?.level ?? enemy?.level,
           weaknesses: targetWeaknesses,
+          ...(resistancesText ? { resistances: resistancesText } : {}),
           attackElements: [...avoidWeaknesses]
         };
       }
@@ -2097,6 +2289,25 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           if (IMMUNE.has(affLower[atkEl])) score += 8;
           else if (affLower[atkEl] === 'Rs') score += 4;
         }
+        if (hasBlockedElems) {
+          const NON_OFFENSIVE = /support|recovery|healing|passive|ailment|special/i;
+          let repelDrainOff = 0;
+          let nullOff = 0;
+          let resistOff = 0;
+          let usableOff = 0;
+          for (const skName of pSkills) {
+            const el = normText(skillElemMap.get(skName));
+            if (!el || NON_OFFENSIVE.test(el)) continue;
+            const affVal = enemyAffLower[el];
+            if (affVal === 'Rp' || affVal === 'Dr') repelDrainOff++;
+            else if (affVal === 'Nu') nullOff++;
+            else if (affVal === 'Rs') resistOff++;
+            else usableOff++;
+          }
+          score -= repelDrainOff * 7 + nullOff * 5 + resistOff * 1;
+          score += Math.min(usableOff, 3) * 5;
+          if (usableOff === 0 && (repelDrainOff + nullOff) > 0) score -= 25;
+        }
 
         candidates.push({
           name,
@@ -2118,14 +2329,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ...(enemySummary ? { counterTarget: enemySummary } : {}),
         totalMatches: candidates.length,
         recommendations: candidates.slice(0, limit),
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
-          aigis: Boolean(args.aigis),
+          aigis,
           method: 'affinity_and_skill_counter_scoring',
           kind: 'heuristic_recommendation',
           optimality: 'ranked_heuristic',
           includeDlc: effectiveIncludeDlc,
-          dataSources: ['personas', 'skills', ...(args.counterEnemy ? ['enemies', 'boss_guides'] : [])]
+          dataSources: ['personas', 'skills', ...(args.counterEnemy ? (aigis ? ['enemies'] : ['enemies', 'boss_guides']) : [])]
         })
       };
     },

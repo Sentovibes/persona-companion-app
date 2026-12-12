@@ -8,6 +8,20 @@ const EXTRA_SPOILER_LINK_DATES = {
   p4g: { Aeon: '4/18', Hunger: '11/1' }
 };
 
+const EXTRA_SPOILER_BOSS_DATES = {
+  p3r: {
+    '???': '3/31',
+    Akihiko: '3/31',
+    Ken: '3/31',
+    Junpei: '3/31',
+    Koromaru: '3/31',
+    Yukari: '3/31',
+    Mitsuru: '3/31',
+    Erebus: '3/31',
+    Joker: '3/31'
+  }
+};
+
 // Route-exclusive spoiler links for P3P Female Protagonist (FeMC)
 const P3P_FEMC_SPOILER_LINK_DATES = {
   Fortune: '11/9', // Ryoji Mochizuki
@@ -64,11 +78,15 @@ export function spoilerDateOf(spoilerDates, gameId, kind, name, { femc = false }
   if (kind === 'links' && EXTRA_SPOILER_LINK_DATES[gameId] && Object.hasOwn(EXTRA_SPOILER_LINK_DATES[gameId], name)) {
     return EXTRA_SPOILER_LINK_DATES[gameId][name];
   }
+  if (kind === 'bosses' && EXTRA_SPOILER_BOSS_DATES[gameId] && Object.hasOwn(EXTRA_SPOILER_BOSS_DATES[gameId], name)) {
+    return EXTRA_SPOILER_BOSS_DATES[gameId][name];
+  }
   return null;
 }
 
 export function hidesBoss({ enabled, gameId, name, currentDate, spoilerDates }) {
-  return isSpoilerNow(enabled, SPOILER_BOSS_REGEX.test(name), spoilerDateOf(spoilerDates, gameId, 'bosses', name), currentDate);
+  const date = spoilerDateOf(spoilerDates, gameId, 'bosses', name);
+  return isSpoilerNow(enabled, SPOILER_BOSS_REGEX.test(name) || Boolean(date), date, currentDate);
 }
 
 export function hidesBossGuide({ enabled, gameId, title, currentDate, spoilerDates }) {

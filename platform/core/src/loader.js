@@ -3,6 +3,44 @@ import {
   ENEMY_PATHS, SKILL_PATHS, ITEM_PATHS, CLASSROOM_PATHS, SL_PATHS, REQUEST_PATHS
 } from './constants.js';
 
+const AIGIS_REQUEST_BACKFILL = {
+  6: { available: 'Complete #5', reward: 'Endure Skill Card' },
+  7: { available: 'Reach Antenora', reward: 'Quality Nihil Ore x1' },
+  8: { available: 'Complete #6', reward: 'Multi-Target Boost Skill Card' },
+  9: { available: 'Reach Ptolomea', reward: 'Prime Nihil Ore x1' },
+  10: { available: 'Reach Judecca', reward: 'AS Refined Material x1' },
+  11: { available: 'Complete #8', reward: 'Nihil White Model x1' },
+  15: { reward: 'Magic Mirror x3' },
+  16: { reward: 'Atrophying Sutra x4' },
+  20: { reward: 'Debilitator Sutra x3' },
+  22: { reward: 'Maid Outfit (Metis)' },
+  23: { reward: 'Black Leotard (Metis)' },
+  24: { reward: 'Shujin Academy Uniform (Metis)' },
+  25: { reward: 'Yasogami High Uniform (Metis)' },
+  26: { reward: 'Velvet Outfit (Metis)' },
+  27: { available: 'Reach Caina', reward: 'Onyx x7' },
+  28: { reward: 'ASIII Custom Part x1' },
+  29: { available: 'Reach Ptolomea', reward: 'TE Custom Part x1' },
+  31: { available: 'Caina Monad Door', reward: 'Judgement Tarot x1' },
+  32: { available: 'Antenora Monad Door', reward: 'Devil Tarot x1' },
+  33: { available: 'Ptolomea Monad Door', reward: 'Temperance Tarot x1' },
+  34: { available: 'Ptolomea Monad Door', reward: 'Tower Tarot x1' },
+  35: { available: 'Judecca Monad Door', reward: 'Sun Tarot x1' },
+  36: { available: 'Judecca Monad Door', reward: 'Star Tarot x1' },
+  37: { available: 'Antenora Monad Door', reward: 'Book of Samech x1' },
+  38: { available: 'Ptolomea Monad Door', reward: 'Book of Ayin x1' },
+  39: { available: 'Ptolomea Monad Door', reward: 'Book of Pe x1' },
+  40: { available: 'Ptolomea Monad Door', reward: 'Book of Tsadi x1' },
+  41: { available: 'Ptolomea Monad Door', reward: 'Book of Qof x1' },
+  42: { available: 'Empyrean Monad Door', reward: 'Book of Resh x1' },
+  52: { reward: 'Precious Egg x2' },
+  54: { reward: 'AS Generic Material x3' },
+  55: { reward: 'Emerald x3' },
+  57: { reward: 'Homunculus x3' },
+  58: { available: 'Register Succubus & Incubus', reward: 'Bus Stop Sign x1' },
+  59: { available: 'Defeat The Reaper', reward: 'Divine Pillar x1' }
+};
+
 export function stripBom(text) {
   return typeof text === 'string' ? text.replace(/^\uFEFF/, '') : '';
 }
@@ -103,8 +141,12 @@ export function createGameDataFacade(readJson) {
       }
       return { personas, chart, special, gemChart };
     },
-    async getEnemies(gameId) {
-      return normalizeList(await readJson(ENEMY_PATHS[gameId]), 'enemies');
+    async getEnemies(gameId, { aigis } = {}) {
+      const list = normalizeList(await readJson(ENEMY_PATHS[gameId]), 'enemies');
+      if (gameId === 'p3r' && typeof aigis === 'boolean') {
+        return list.filter(e => Boolean(e?.episodeAigis) === aigis);
+      }
+      return list;
     },
     async getSkills(gameId) {
       const list = normalizeList(await readJson(SKILL_PATHS[gameId]), 'skills');
@@ -182,6 +224,17 @@ export function createGameDataFacade(readJson) {
           && !/^1\/1[34]\b/.test(r?.available || '')
           && !/final palace/i.test(r?.available || '')
         );
+      }
+      if (gameId === 'p3r' && aigis) {
+        return list.map(r => {
+          const patch = AIGIS_REQUEST_BACKFILL[Number(r?.id)];
+          if (!patch) return r;
+          return {
+            ...r,
+            available: r.available?.trim() ? r.available : (patch.available || '-'),
+            reward: r.reward?.trim() ? r.reward : (patch.reward || '')
+          };
+        });
       }
       return list;
     },

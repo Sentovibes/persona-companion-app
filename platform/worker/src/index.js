@@ -336,7 +336,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
             query: searchParams.get('q') || undefined, aigis: bool('aigis'), limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'enemies' && param) {
-          data = await toolkit.callTool('get_enemy_or_boss', { game, name: param, revealSpoilers: bool('revealSpoilers') }, { syncKey });
+          data = await toolkit.callTool('get_enemy_or_boss', { game, name: param, aigis: bool('aigis'), revealSpoilers: bool('revealSpoilers') }, { syncKey });
         } else if (resource === 'links' && param) {
           data = await toolkit.callTool('get_social_link', {
             game, arcanaOrName: param, rank: searchParams.get('rank') ? Number(searchParams.get('rank')) : undefined,
