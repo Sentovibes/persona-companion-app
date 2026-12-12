@@ -1637,10 +1637,10 @@
         "level": 43,
         "location": "Okumura's Palace - Production Facility",
         "party": "Joker, Haru, Morgana, Makoto",
-        "weaknesses": "Wave 1 (Blue): Fire/Wind | Wave 2 (Yellow): Psy/Ice | Wave 3 (Red): Elec/Nuclear | Wave 4 (Blue Corp): Wind/Bless | Wave 5 (Green Execs): Psy/Curse",
-        "resistances": "Each wave nulls/resists non-weak elements",
-        "strategy": "The most notorious battle in P5R! You have a strict 30-minute timer and each wave of 4 robots MUST BE DEFEATED SIMULTANEOUSLY in 2 turns, or the survivors will flee and reset the wave at full HP! Use single-target elemental items or spells to chain 4-stage Baton Passes to Joker/Haru, then finish with max-power multi-target spells (Mapsiodyne, Magarudyne).",
-        "buildPrep": "Stock 5+ elemental damage items for every element. Set difficulty to Merciless (deals 3x weakness damage, making the DPS check easier!). Fuse Personas with Psy, Curse, and Wind boosts (Red Rider, Hariti, Daisoujou)."
+        "weaknesses": "Wave 1 (Blue): Fire/Wind | Wave 2 (Yellow): Psy/Ice | Wave 3 (Red): Elec/Nuclear | Wave 4 (Blue Corp): Wind/Bless | Wave 5 (Green Execs): Psy/Curse | Execurobo MDL-ED: None",
+        "resistances": "Each corporate robot wave nulls/resists non-weak elements; Execurobo MDL-ED resists Phys/Gun",
+        "strategy": "You have a 30-minute real-time countdown to clear sequential waves of corporate robots, followed by the large black Execurobo MDL-ED and finally Shadow Okumura himself (who has minimal HP). Unlike Persona 5 Royal, waves do NOT flee and reset after 2 turns—focus on exploiting each wave's weakness with AoE magic and All-Out Attacks to stay ahead of the timer. Against Execurobo MDL-ED, keep Tarunda/Marakukaja up and Guard when it charges Big Bang Challenge (unless afflicted with Hunger, which heals instead).",
+        "buildPrep": "Cover all elements across Joker, Haru (Psy), Morgana (Wind), and Makoto (Nuclear/Healing). Bring Rakunda/Tarunda and SP recovery items to clear every wave quickly."
       },
       {
         "name": "Shadow Sae (Leviathan / Sae Niijima)",
@@ -1699,7 +1699,7 @@
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "In P5R, let the Reaper ambush YOU (so he gets only 1 action per turn instead of 2!). Cast Debilitate on him, maintain Marakukaja and Matarukaja, and pound him with Concentrate + Megidolaon or Hassou Tobi.",
+        "strategy": "In vanilla Persona 5, let the Reaper ambush YOU so he only takes 1 action per turn instead of 2 (and during November/December Flu Season days in vanilla P5, he can spawn afflicted with Despair and defeat himself in 3 turns). For a straight fight, cast Debilitate, maintain Marakukaja/Matarukaja, and burst him down with Concentrate + Megidolaon or Charge + Hassou Tobi.",
         "buildPrep": "Personas with Null Bless/Curse to avoid Hamaon/Mudoon, Concentrate, Charge, and Debilitate."
       }
     ]
