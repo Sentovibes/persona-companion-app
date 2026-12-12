@@ -38,7 +38,10 @@ data class SocialLinkRank(
     val requirements: String? = null,
     val benefit: SocialLinkBenefit? = null,
     val unlocks: List<String>? = null,
-    val dialogues: List<SocialLinkDialogue> = emptyList()
+    val dialogues: List<SocialLinkDialogue> = emptyList(),
+    val task: String? = null,       // P5 Strength: the Persona the Twins ask for
+    val guide: String? = null,      // fusion route for that request
+    val statBonus: String? = null   // P5: social stat gained at this rank
 ) {
     val isRomanceRoute: Boolean
         get() = rankName.contains("Romance", ignoreCase = true) || rankName.contains("Romantic", ignoreCase = true)

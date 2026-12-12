@@ -610,6 +610,18 @@ private fun RankCard(
                 }
             }
 
+            // Twins request (P5 Strength) and its fusion route
+            rank.task?.let { task ->
+                Spacer(Modifier.height(12.dp))
+                RequestCard(task = task, guide = rank.guide, color = primaryColor)
+            }
+
+            // Social stat gained at this rank (P5)
+            rank.statBonus?.let {
+                Spacer(Modifier.height(8.dp))
+                Text("Stat bonus: $it", style = MaterialTheme.typography.bodyMedium, color = AccentGreen.readable(), fontWeight = FontWeight.SemiBold)
+            }
+
             // Benefit Card (The new feature!)
             rank.benefit?.let { benefit ->
                 Spacer(Modifier.height(12.dp))
@@ -748,6 +760,37 @@ private fun BenefitCard(benefit: com.persona.companion.models.SocialLinkBenefit,
                 color = TextPrimary,
                 lineHeight = 20.sp
             )
+        }
+    }
+}
+
+@Composable
+private fun RequestCard(task: String, guide: String?, color: androidx.compose.ui.graphics.Color) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Surface.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+            .padding(12.dp)
+    ) {
+        Column {
+            Box(
+                modifier = Modifier
+                    .background(color.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    "Request",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = color.readable(),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(task, style = MaterialTheme.typography.bodyMedium, color = TextPrimary, fontWeight = FontWeight.SemiBold)
+            guide?.let {
+                Spacer(Modifier.height(6.dp))
+                Text(it, style = MaterialTheme.typography.bodySmall, color = TextSecondary, lineHeight = 18.sp)
+            }
         }
     }
 }

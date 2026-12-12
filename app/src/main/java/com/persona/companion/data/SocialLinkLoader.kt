@@ -109,6 +109,13 @@ object SocialLinkLoader {
                     val rankKey = rankIter.next()
                     val rankData = progression.optJSONObject(rankKey) ?: continue
 
+                    // Vanilla P5 shares the P5R file; its own Twins requests are stored as "P5 Task" / "P5 Guide".
+                    val isVanillaP5  = gameId == "p5"
+                    val task         = (if (isVanillaP5) rankData.optString("P5 Task") else "")
+                        .ifEmpty { rankData.optString("Task") }.takeIf { it.isNotEmpty() }
+                    val guide        = (if (isVanillaP5) rankData.optString("P5 Guide") else "")
+                        .ifEmpty { rankData.optString("Guide") }.takeIf { it.isNotEmpty() }
+                    val statBonus    = rankData.optString("Stat Bonus").takeIf { it.isNotEmpty() }
                     val nextPts      = rankData.optInt("Next Pts", 0)
                     val requirements = rankData.optString("Requirements").takeIf { it.isNotEmpty() }
                     val dialogues    = parseDialogues(rankData.optJSONArray("Dialogues"))
@@ -131,7 +138,10 @@ object SocialLinkLoader {
                             requirements   = requirements,
                             benefit        = benefit,
                             unlocks        = unlocks,
-                            dialogues      = dialogues
+                            dialogues      = dialogues,
+                            task           = task,
+                            guide          = guide,
+                            statBonus      = statBonus
                         )
                     )
                 }

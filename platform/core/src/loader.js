@@ -15,13 +15,6 @@ const P5_TV_QUIZ_QUESTIONS = {
   '12/15': 'What is true regarding voluntary surrender (turning yourself in for a reduced sentence)?'
 };
 
-const P5_VANILLA_TWINS_REQUESTS = {
-  'Rank 2': { Task: 'Have a Shiisaa with Frei', Guide: 'Jack Frost + Makami (knows Frei) = Shiisaa; inherit Frei.' },
-  'Rank 3': { Task: 'Have a Matador with Magaru', Guide: 'Nekomata (knows Magaru) + Obariyon = Matador; inherit Magaru.' },
-  'Rank 4': { Task: 'Have a Flauros with Tarukaja', Guide: 'Advanced Guillotine fusion: Berith + Andras + Eligor (knows Tarukaja) = Flauros; inherit Tarukaja.' },
-  'Rank 5': { Task: 'Have an Ame-no-Uzume with Dodge Psy', Guide: 'Kin-Ki (learns Dodge Psy at Lv 27) + Sui-Ki = Ame-no-Uzume; inherit Dodge Psy.' }
-};
-
 const P4_TEAMMATE_CONTEXT = {
   '4/20': "[Topic: How many parts are in Haruki Murakami's The Wind-Up Bird Chronicle?]",
   '9/28': "[Topic: What part of the body is the Adam's apple located in?]",
@@ -30,6 +23,35 @@ const P4_TEAMMATE_CONTEXT = {
   '12/17': '[Topic: What is the meaning of the Japanese proverb about compassion?]',
   '12/21': "[Topic: Which Cleopatra was known as one of the world's three great beauties?]"
 };
+
+// The shared P5/P5R confidant file stores vanilla-only text as "P5 Task" / "P5 Guide".
+function withVanillaP5Ranks(data) {
+  const ranks = data?.['Rank Up Progression'];
+  if (!ranks || typeof ranks !== 'object') return data;
+  const out = {};
+  for (const [rank, v] of Object.entries(ranks)) {
+    if (!v || typeof v !== 'object') { out[rank] = v; continue; }
+    const { 'P5 Task': task, 'P5 Guide': guide, ...rest } = v;
+    out[rank] = { ...rest, ...(task ? { Task: task } : {}), ...(guide ? { Guide: guide } : {}) };
+  }
+  return { ...data, 'Rank Up Progression': out };
+}
+
+function withoutVanillaP5Fields(raw) {
+  const out = {};
+  for (const [arcana, data] of Object.entries(raw || {})) {
+    const ranks = data?.['Rank Up Progression'];
+    if (!ranks || typeof ranks !== 'object') { out[arcana] = data; continue; }
+    const clean = {};
+    for (const [rank, v] of Object.entries(ranks)) {
+      if (!v || typeof v !== 'object') { clean[rank] = v; continue; }
+      const { 'P5 Task': _t, 'P5 Guide': _g, ...rest } = v;
+      clean[rank] = rest;
+    }
+    out[arcana] = { ...data, 'Rank Up Progression': clean };
+  }
+  return out;
+}
 
 function cleanClassroomText(text) {
   if (typeof text !== 'string') return text;
@@ -297,19 +319,11 @@ export function createGameDataFacade(readJson) {
             };
             continue;
           }
-          if (arcana === 'Strength' && data?.['Rank Up Progression']) {
-            // The shared P5/P5R file lists Royal's Twins requests; vanilla P5 asks for different ones at ranks 2-5.
-            const ranks = { ...data['Rank Up Progression'] };
-            for (const [rank, v] of Object.entries(P5_VANILLA_TWINS_REQUESTS)) {
-              if (ranks[rank]) ranks[rank] = { ...ranks[rank], ...v };
-            }
-            out[arcana] = { ...data, 'Rank Up Progression': ranks };
-            continue;
-          }
-          out[arcana] = data;
+          out[arcana] = withVanillaP5Ranks(data);
         }
         return out;
       }
+      if (gameId === 'p5r') return withoutVanillaP5Fields(raw);
       return raw;
     },
     async getRequests(gameId, { aigis = false } = {}) {

@@ -119,4 +119,5 @@ test('vanilla P5 Twins requests differ from Royal at ranks 2-5', async () => {
   assert.doesNotMatch(p5, /Phoenix with Counter/);
   assert.match(p5r, /Ame-no-Uzume with Frei/);
   assert.match(p5r, /Phoenix with Counter/);
+  assert.doesNotMatch(p5r, /P5 Task|P5 Guide|Shiisaa/);
 });

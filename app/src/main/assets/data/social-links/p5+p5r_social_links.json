@@ -5461,11 +5461,15 @@
       },
       "Rank 2": {
         "Task": "Have an Ame-no-Uzume with Frei (Lv 16 for Fusion)",
-        "Guide": "Hua Po + Berith = Suzaku -> Berith + Suzaku (Frei) = Ame no Uzume"
+        "Guide": "Hua Po + Berith = Suzaku -> Berith + Suzaku (Frei) = Ame no Uzume",
+        "P5 Task": "Have a Shiisaa with Frei",
+        "P5 Guide": "Jack Frost + Makami (knows Frei) = Shiisaa; inherit Frei."
       },
       "Rank 3": {
         "Task": "Have a Flauros with Tarukaja (Lv 19 for Fusion)",
         "Guide": "Berith + Regent = Orobas -> Jack-o'-Lantern + Angel = Eligor -> Berith + Orobas + Eligor (Tarukaja) = Flauros",
+        "P5 Task": "Have a Matador with Magaru",
+        "P5 Guide": "Nekomata (knows Magaru) + Obariyon = Matador; inherit Magaru.",
         "Benefit": {
           "Name": "Lockdown",
           "Description": "Allows you to leave a Persona in the Velvet Room to learn resistances."
@@ -5473,11 +5477,15 @@
       },
       "Rank 4": {
         "Task": "Have a Phoenix with Counter (Lv 21 for Fusion)",
-        "Guide": "Hua Po + Jack-o'-Lantern = Yaksini -> Kodama + Flauros = Oni -> Yaksini (Counter) + Oni (Counter) = Phoenix"
+        "Guide": "Hua Po + Jack-o'-Lantern = Yaksini -> Kodama + Flauros = Oni -> Yaksini (Counter) + Oni (Counter) = Phoenix",
+        "P5 Task": "Have a Flauros with Tarukaja",
+        "P5 Guide": "Advanced Guillotine fusion: Berith + Andras + Eligor (knows Tarukaja) = Flauros; inherit Tarukaja."
       },
       "Rank 5": {
         "Task": "Have a Setanta with Rakukaja (Lv 25 for Fusion)",
         "Guide": "Jack-o'-Lantern + Agathion = Silky -> Suzaku + Kaguya Picaro = Lamia -> Silky + Lamia (Rakukaja) = Setanta OR Berith (Rakukaja) + Hua Po = Suzaku (Rakukaja) -> Suzaku (Rakukaja) + Phoenix = Setanta",
+        "P5 Task": "Have an Ame-no-Uzume with Dodge Psy",
+        "P5 Guide": "Kin-Ki (learns Dodge Psy at Lv 27) + Sui-Ki = Ame-no-Uzume; inherit Dodge Psy.",
         "Benefit": {
           "Name": "Special Treatment",
           "Description": "Allows you to fuse Personas of a higher level than the protagonist for a fee."

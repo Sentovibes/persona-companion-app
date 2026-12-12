@@ -1610,6 +1610,10 @@ function buildSlDetailScreen() {
     if (data['Rank Up Progression'] && typeof data['Rank Up Progression'] === 'object') {
         Object.entries(data['Rank Up Progression']).forEach(([rankKey, rankVal]) => {
             if (typeof rankVal !== 'object') return;
+            // Vanilla P5 shares the P5R file; its own requests are stored as "P5 Task" / "P5 Guide".
+            if (S.game === 'p5' && (rankVal['P5 Task'] || rankVal['P5 Guide'])) {
+                rankVal = { ...rankVal, Task: rankVal['P5 Task'] || rankVal.Task, Guide: rankVal['P5 Guide'] || rankVal.Guide };
+            }
             html += `<div class="section-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
                     <div class="section-title" style="color:${color};margin-bottom:0">${rankKey}</div>
@@ -6756,7 +6760,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '682';
+const APP_BUILD_VERSION = '683';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
