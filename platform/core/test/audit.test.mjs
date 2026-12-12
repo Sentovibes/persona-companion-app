@@ -621,7 +621,19 @@ test('Audit 8: P3P Male vs. FeMC route isolation (8 swapped links, character que
   assert.ok(!may10Names.some(n => /\bsic\b/i.test(n) || /\u00a0/.test(n)), 'Request names must not contain scraped "\\u00a0sic" artifacts');
   const snakeReq = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Snake Scale', femc: false });
   assert.equal(snakeReq.requests[0].name, 'Retrieve 3 Snake Scale.');
+
+  // 9. P3P #14/#15 expose id + effectiveUnlockDate (6/10 monthly batch) & P3R Fusion Series strips "04.0" sort-prefix
+  const steelMedal = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Steel Medal' });
+  assert.equal(steelMedal.requests[0].id, 14);
+  assert.equal(steelMedal.requests[0].effectiveUnlockDate, '6/10');
+  const p3rFusionReqs = await toolkit.callTool('get_requests', { game: 'p3r', query: 'Fusion Series', limit: 15 });
+  assert.equal(p3rFusionReqs.requests.length, 10);
+  for (const req of p3rFusionReqs.requests) {
+    assert.doesNotMatch(req.name, /\b\d{2}\.0[A-Z]/, `P3R Fusion Series name leaked sort prefix: ${req.name}`);
+  }
+  assert.equal(p3rFusionReqs.requests[0].name, 'Fusion Series #1: Emperor, Oberon');
 });
+
 
 
 

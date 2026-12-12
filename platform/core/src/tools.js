@@ -1340,7 +1340,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const unlockingRequests = (requests || [])
         .filter(r => DayPlanner.parseRequestDate(r.available)?.date === date)
         .map(r => ({
-          name: String(r.name || '').replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '').replace(/\u00a0/g, ' ').trim(),
+          name: String(r.name || '')
+            .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+            .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
+            .replace(/\u00a0/g, ' ')
+            .trim(),
           target: r.target || undefined,
           deadline: r.deadline || undefined,
           reward: r.reward ? String(r.reward).replace(/(x\d+)(?=[A-Z])/g, '$1, ') : undefined
@@ -1632,65 +1636,81 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const cleanWikiText = raw => {
         if (!raw) return undefined;
         return String(raw)
+          .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
           .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
           .replace(/\u00a0/g, ' ')
           .trim();
       };
 
+      // Map explicit request id -> array index (falls back to 1-based position)
+      const indexById = new Map();
+      requests.forEach((r, i) => {
+        const numId = r?.id != null ? Number(r.id) : (i + 1);
+        if (Number.isInteger(numId) && !indexById.has(numId)) indexById.set(numId, i);
+      });
+
       // Resolve effective unlock date for chained requests ("Complete #N", "Monad", "NG+")
       const unlockMemo = new Map();
       const monadOrdinal = DayPlanner.ordinal('1/1');
-      const effectiveUnlockOrdinal = (index, visiting = new Set()) => {
-        if (index < 0 || index >= requests.length) return null;
+      const effectiveUnlockInfo = (index, visiting = new Set()) => {
+        if (index < 0 || index >= requests.length) return { ord: null, date: null };
         if (unlockMemo.has(index)) return unlockMemo.get(index);
-        if (visiting.has(index)) return null;
+        if (visiting.has(index)) return { ord: null, date: null };
         visiting.add(index);
         const r = requests[index];
         const avail = String(r?.available || '');
         const parsed = DayPlanner.parseRequestDate(avail);
-        let at = parsed ? DayPlanner.ordinal(parsed.date) : null;
+        let bestOrd = parsed ? DayPlanner.ordinal(parsed.date) : null;
+        let bestDate = parsed ? parsed.date : null;
+        const consider = (ord, dateStr) => {
+          if (ord !== null && (bestOrd === null || ord > bestOrd)) {
+            bestOrd = ord;
+            bestDate = dateStr;
+          }
+        };
 
         if (/\b(?:Monad|NG\+)\b/i.test(avail) && monadOrdinal !== null) {
-          at = at === null ? monadOrdinal : Math.max(at, monadOrdinal);
+          consider(monadOrdinal, '1/1');
         }
 
         const prereqMatch = /\bComplete\s*#(\d+)\b/i.exec(avail);
         if (prereqMatch) {
-          const pIdx = Number(prereqMatch[1]) - 1;
-          const pAt = effectiveUnlockOrdinal(pIdx, visiting);
-          if (pAt !== null) at = at === null ? pAt : Math.max(at, pAt);
+          const pNum = Number(prereqMatch[1]);
+          const pIdx = indexById.has(pNum) ? indexById.get(pNum) : (pNum - 1);
+          const pInfo = effectiveUnlockInfo(pIdx, visiting);
+          consider(pInfo.ord, pInfo.date);
         }
 
-        // For requests with no explicit M/D date (e.g. "Complete #42", "Complete 65 requests"),
-        // inherit the nearest preceding dated batch in the chronological request table.
+        // For requests with no explicit M/D date (e.g. "Complete #7" in P3P's 6/10 batch,
+        // "Complete #42" in 10/5 batch, or "Complete 65 requests"), inherit the nearest
+        // preceding dated monthly batch in the chronological request table.
         if (!parsed) {
           for (let j = index - 1; j >= 0; j--) {
             const prevParsed = DayPlanner.parseRequestDate(requests[j]?.available);
             if (prevParsed) {
-              const batchAt = DayPlanner.ordinal(prevParsed.date);
-              if (batchAt !== null) at = at === null ? batchAt : Math.max(at, batchAt);
+              consider(DayPlanner.ordinal(prevParsed.date), prevParsed.date);
               break;
             }
           }
         }
 
         visiting.delete(index);
-        unlockMemo.set(index, at);
-        return at;
+        const info = { ord: bestOrd, date: bestDate, hasExplicitDate: Boolean(parsed) };
+        unlockMemo.set(index, info);
+        return info;
       };
 
-      const filtered = requests.filter((r, idx) => {
+      const filteredEntries = [];
+      requests.forEach((r, idx) => {
         const done = completedSet.has(looseNorm(r.name));
-        if (args.pendingOnly && done) return false;
-        if (byDate !== null) {
-          const at = effectiveUnlockOrdinal(idx);
-          if (at !== null && at > byDate) return false;
-        }
+        if (args.pendingOnly && done) return;
+        const unlock = effectiveUnlockInfo(idx);
+        if (byDate !== null && unlock.ord !== null && unlock.ord > byDate) return;
         if (q) {
           const hay = `${cleanWikiText(r.name) || ''} ${r.available || ''} ${r.target || ''} ${r.target_enemy || ''} ${r.demon_form || ''} ${r.location || ''} ${r.description || ''} ${r.reward || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!hay.includes(q)) return;
         }
-        return true;
+        filteredEntries.push({ r, idx, unlock });
       });
 
       const hasExplicitRoute = game === 'p3p' && typeof args.femc === 'boolean';
@@ -1707,13 +1727,15 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         game: aigis && game === 'p3r' ? 'p3r_aigis' : game,
         ...(hasExplicitRoute ? { route: args.femc ? 'FeMC' : 'Male' } : {}),
-        total: filtered.length,
+        total: filteredEntries.length,
         completedCount: completedSet.size,
-        requests: filtered.slice(0, limit).map(r => {
+        requests: filteredEntries.slice(0, limit).map(({ r, idx, unlock }) => {
           const g = guideMap.get(looseNorm(r.name));
           return {
+            ...(r.id != null ? { id: Number(r.id) } : { id: idx + 1 }),
             name: cleanWikiText(r.name),
             available: cleanWikiText(r.available) || '',
+            ...(!unlock.hasExplicitDate && unlock.date ? { effectiveUnlockDate: unlock.date } : {}),
             deadline: cleanWikiText(r.deadline),
             target: cleanWikiText(r.target),
             targetEnemy: cleanWikiText(r.target_enemy),
