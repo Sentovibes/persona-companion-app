@@ -1355,8 +1355,13 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_shop_or_item(args) {
       const game = requireGame(args.game);
+      const aigisWarn = aigisWarningsFor(game, args.aigis);
       const items = await dataLoader.getItems(game);
       const limit = clampLimit(args.limit, 10, 25);
+      const cleanItemEffect = raw => String(raw || '')
+        .replace(/\s+For\s*\.$/i, '')
+        .replace(/Electricsic/g, 'to Electric')
+        .trim();
 
       if (args.shop) {
         const guides = Shops.guide(game, items);
@@ -1369,10 +1374,17 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           name: e.item.name,
           category: e.item.category,
           price: e.item.price,
-          effect: e.item.effect || e.item.description || '',
+          effect: cleanItemEffect(e.item.effect || e.item.description),
           needs: e.needs
         }))).filter(e => !q || normText(e.name).includes(q) || e.needs.some(n => normText(n.name).includes(q)));
-        return { game, shop: shop.title, note: shop.note, total: entries.length, items: entries.slice(0, limit) };
+        return {
+          game,
+          shop: shop.title,
+          note: shop.note,
+          ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
+          total: entries.length,
+          items: entries.slice(0, limit)
+        };
       }
 
       const filtered = ItemFilters.apply(items, { category: args.category || null });
@@ -1384,13 +1396,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       return {
         game,
+        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         total: matched.length,
         availableShops: Shops.SHOPS[game] || [],
         items: matched.slice(0, limit).map(i => ({
           name: i.name,
           category: i.category,
           price: i.price || '',
-          effect: i.effect || i.description || '',
+          effect: cleanItemEffect(i.effect || i.description),
           location: i.location || '',
           tradeUses: uses[i.name] || []
         }))
@@ -2163,17 +2176,52 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     async recommend_personas(args, ctx) {
       const game = requireGame(args.game);
       const aigis = game === 'p3r' && Boolean(args.aigis);
-      const aigisWarn = aigisWarningsFor(game, args.aigis);
+      const warnings = [...aigisWarningsFor(game, args.aigis)];
       const limit = clampLimit(args.limit, 8, 20);
-      const maxLevel = Number(args.maxLevel) || 99;
-      const [personas, skillsList, enemies, bossGuides, vault, spoilerDates] = await Promise.all([
+      let maxLevel = 99;
+      if (args.maxLevel !== undefined && args.maxLevel !== null) {
+        const rawMax = Number(args.maxLevel);
+        if (!Number.isFinite(rawMax) || rawMax < 1 || rawMax > 99) {
+          maxLevel = Math.min(99, Math.max(1, Number.isFinite(rawMax) ? Math.round(rawMax) : 1));
+          warnings.push(`maxLevel ${args.maxLevel} is out of range (1-99); clamped to ${maxLevel}.`);
+        } else {
+          maxLevel = Math.round(rawMax);
+        }
+      }
+
+      const series = seriesOf(game);
+      const validElems = (ELEMENTS[series] || []).map(normText);
+      const SKILL_CAT_ELEMS = new Set(['almighty', 'healing', 'recovery', 'support', 'passive', 'ailment', 'special']);
+      const resolveElementInput = (rawEl, { allowSkillCat = false } = {}) => {
+        const el = normText(rawEl);
+        if (!el) return '';
+        if (validElems.includes(el)) return el;
+        if (allowSkillCat && SKILL_CAT_ELEMS.has(el)) return el;
+        const aliasMap = series === 'p5'
+          ? { light: 'bless', dark: 'curse', electric: 'elec', psychic: 'psy', nuclear: 'nuke', physical: 'phys', slash: 'phys', strike: 'phys', pierce: 'phys' }
+          : series === 'p4'
+            ? { bless: 'light', curse: 'dark', electric: 'elec', physical: 'phys', slash: 'phys', strike: 'phys', pierce: 'phys' }
+            : { bless: 'light', curse: 'dark', electric: 'elec' };
+        if (aliasMap[el]) {
+          if (series !== 'p3' && (el === 'slash' || el === 'strike' || el === 'pierce')) {
+            warnings.push(`Element "${rawEl}" does not exist in ${GAME_LABELS[game]}; aliased to "Phys".`);
+          }
+          return aliasMap[el];
+        }
+        warnings.push(`Element "${rawEl}" does not exist in ${GAME_LABELS[game]}. Valid elements: ${(ELEMENTS[series] || []).join(', ')}.`);
+        return el;
+      };
+
+      const [personas, skillsList, enemies, bossGuides, vault, spoilerDates, fusionIdx] = await Promise.all([
         dataLoader.getPersonas(game, { aigis }),
         dataLoader.getSkills(game),
         args.counterEnemy ? dataLoader.getEnemies(game, game === 'p3r' ? { aigis } : undefined) : Promise.resolve([]),
         (args.counterEnemy && !aigis) ? dataLoader.getBossGuides(game) : Promise.resolve([]),
         loadVaultContext(args, ctx),
-        dataLoader.getSpoilerDates()
+        dataLoader.getSpoilerDates(),
+        getFusionIndex(game, { aigis, includeDlc: true })
       ]);
+      const gemNames = fusionIdx?.gemNames || new Set();
 
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
@@ -2192,7 +2240,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       }
 
       let targetWeaknesses = [];
-      let avoidWeaknesses = new Set((args.notWeakTo || []).map(normText));
+      let avoidWeaknesses = new Set((args.notWeakTo || []).map(e => resolveElementInput(e)));
       let enemySummary = null;
       let enemyAffLower = {};
       let hasBlockedElems = false;
@@ -2266,14 +2314,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const IMMUNE = new Set(['Nu', 'Rp', 'Dr']);
       const RESIST = new Set(['Rs', 'Nu', 'Rp', 'Dr']);
-      const needNull = (args.nullOrBetter || []).map(normText);
-      const needRes = (args.resists || []).map(normText);
-      const wantElem = normText(args.hasElement);
+      const needNull = (args.nullOrBetter || []).map(e => resolveElementInput(e));
+      const needRes = (args.resists || []).map(e => resolveElementInput(e));
+      const wantElem = args.hasElement ? resolveElementInput(args.hasElement, { allowSkillCat: true }) : '';
       const wantSkill = normText(args.hasSkill);
       const wantArcana = normText(args.arcana);
 
       const candidates = [];
       for (const [name, p] of Object.entries(eligiblePersonas)) {
+        // Never recommend unfusable / non-equippable Treasure Demons as combat Personas
+        if (p?.rare || gemNames.has(name)) continue;
         const level = fusionLevel(p);
         if (level > maxLevel) continue;
         if (args.ownedOnly && !owned.has(name)) continue;
@@ -2344,7 +2394,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ...(enemySummary ? { counterTarget: enemySummary } : {}),
         totalMatches: candidates.length,
         recommendations: candidates.slice(0, limit),
-        ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
+        ...(warnings.length ? { warnings } : {}),
         ...buildTrace({
           game,
           aigis,

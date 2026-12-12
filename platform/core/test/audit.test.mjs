@@ -942,6 +942,52 @@ test('Audit 12: P3FES/P3P/P3R/P4/P4G classroom audit fixes (Dec Month, Choice nu
   assert.match(p3fesJul11.classroom[0]?.Question || '', /Taira no Masakado/);
 });
 
+test('Audit 13: get_shop_or_item & recommend_personas edge cases (Treasure Demons, maxLevel clamping, element aliases & item hygiene)', async () => {
+  const { toolkit } = makeToolkit();
+
+  // 1. recommend_personas never recommends Treasure Demons in P5 or P5R
+  const TREASURE = new Set(["Regent", "Queen's Necklace", "Stone of Scone", "Koh-i-Noor", "Orlov", "Emperor's Amulet", "Hope Diamond", "Crystal Skull", "Orichalcum"]);
+  for (const g of ['p5', 'p5r']) {
+    for (const maxLevel of [50, 99]) {
+      const rec = await toolkit.callTool('recommend_personas', { game: g, maxLevel, includeDlc: false });
+      assert.ok(rec.recommendations.length > 0);
+      assert.ok(rec.recommendations.every(p => !TREASURE.has(p.name)), `${g} maxLevel=${maxLevel} leaked Treasure Demon: ${rec.recommendations.map(p => p.name).join(', ')}`);
+    }
+  }
+
+  // 2. Out-of-bounds maxLevel (0, -10, 150) clamps into [1, 99] with explicit warning
+  const lowZero = await toolkit.callTool('recommend_personas', { game: 'p5r', maxLevel: 0 });
+  assert.equal(lowZero.maxLevel, 1);
+  assert.match((lowZero.warnings || []).join(' '), /out of range.*clamped to 1/i);
+  const lowNeg = await toolkit.callTool('recommend_personas', { game: 'p3r', maxLevel: -10 });
+  assert.equal(lowNeg.maxLevel, 1);
+  assert.match((lowNeg.warnings || []).join(' '), /out of range.*clamped to 1/i);
+  const highOver = await toolkit.callTool('recommend_personas', { game: 'p4g', maxLevel: 150 });
+  assert.equal(highOver.maxLevel, 99);
+  assert.match((highOver.warnings || []).join(' '), /out of range.*clamped to 99/i);
+
+  // 3. Cross-game element aliasing (Light<->Bless, Dark<->Curse, Slash->Phys) & impossible-element warnings (Psy in P4G)
+  const p5rLight = await toolkit.callTool('recommend_personas', { game: 'p5r', maxLevel: 50, nullOrBetter: ['Light'] });
+  assert.ok(p5rLight.recommendations.length > 0, 'p5r nullOrBetter: ["Light"] must alias to Bless');
+  const p3rBless = await toolkit.callTool('recommend_personas', { game: 'p3r', maxLevel: 50, nullOrBetter: ['Bless'] });
+  assert.ok(p3rBless.recommendations.length > 0, 'p3r nullOrBetter: ["Bless"] must alias to Light');
+  const p4gPsy = await toolkit.callTool('recommend_personas', { game: 'p4g', maxLevel: 50, hasElement: 'Psy' });
+  assert.equal(p4gPsy.recommendations.length, 0);
+  assert.match((p4gPsy.warnings || []).join(' '), /does not exist in Persona 4 Golden/i);
+  const p5Slash = await toolkit.callTool('recommend_personas', { game: 'p5', maxLevel: 50, hasElement: 'Slash' });
+  assert.ok(p5Slash.recommendations.length > 0, 'p5 hasElement: "Slash" must alias to Phys');
+  assert.match((p5Slash.warnings || []).join(' '), /aliased to "Phys"/i);
+
+  // 4. get_shop_or_item cleans P3R "For ." / "Electricsic" artifacts and warns on non-p3r aigis: true
+  const p3rAmakuni = await toolkit.callTool('get_shop_or_item', { game: 'p3r', query: 'Amakuni' });
+  assert.doesNotMatch(p3rAmakuni.items[0]?.effect || '', /\bFor\s*\.$/i);
+  const p3rThunder = await toolkit.callTool('get_shop_or_item', { game: 'p3r', query: 'Thunder Knuckles' });
+  assert.doesNotMatch(p3rThunder.items[0]?.effect || '', /Electricsic/i);
+  const p5rShopWarn = await toolkit.callTool('get_shop_or_item', { game: 'p5r', aigis: true, query: 'Soma' });
+  assert.match((p5rShopWarn.warnings || []).join(' '), /only applies to Persona 3 Reload/i);
+});
+
+
 
 
 
