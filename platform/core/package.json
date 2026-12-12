@@ -1,6 +1,6 @@
 {
   "name": "@sentovibes/persona-core",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Runtime-agnostic Persona Companion data engine, fusion calculator, skill planner, and playthrough vault",
   "type": "module",
   "exports": {

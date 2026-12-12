@@ -22,7 +22,7 @@ export const MCP_INSTRUCTIONS = [
 export const MCP_SERVER_INFO = {
   name: 'persona-companion-mcp',
   title: 'Persona Companion',
-  version: '1.3.0',
+  version: '1.5.0',
   websiteUrl: 'https://sentovibes.github.io/persona-companion-app/',
   icons: [
     {

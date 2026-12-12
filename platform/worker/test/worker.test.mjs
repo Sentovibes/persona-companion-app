@@ -33,7 +33,7 @@ test('Worker uses env.ASSETS.fetch internally, serves OpenAPI 3.1, and edge-cach
   assert.equal(openApiRes.status, 200);
   const spec = await openApiRes.json();
   assert.equal(spec.openapi, '3.1.0');
-  assert.equal(spec.info.version, '1.2.0');
+  assert.equal(spec.info.version, '1.5.0');
   assert.ok(spec.paths['/api/v1/{game}/today']);
   assert.ok(spec.paths['/api/v1/{game}/fusion-path']);
   assert.ok(spec.paths['/api/v1/{game}/skills/{name}']);

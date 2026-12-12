@@ -13,7 +13,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
     openapi: '3.1.0',
     info: {
       title: 'Persona Companion Open API',
-      version: '1.2.0',
+      version: '1.5.0',
       description: 'Open, edge-cached Persona 3/4/5 Compendium, Fusion Calculator, Multi-Step Pathfinder, Skill Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI assistants (Gemini, ChatGPT) and the Web PWA.'
     },
     servers: [{ url: origin }],

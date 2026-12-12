@@ -371,7 +371,7 @@ test('Global hybrid skill-build optimizer (optimalPlans) and verification/tracea
   assert.equal(aliceBuild.verification.kind, 'bounded_optimization');
   assert.equal(aliceBuild.verification.optimality, 'exact_within_depth_and_beam');
   assert.equal(aliceBuild.verification.summonCostModel.type, 'level_formula_estimate');
-  assert.equal(aliceBuild.meta.engineVersion, '1.3.0');
+  assert.equal(aliceBuild.meta.engineVersion, '1.5.0');
   assert.equal(aliceBuild.meta.variant, 'p5r');
 
   // 2. allowAlarm: false excludes any Fusion Alarm skill cards

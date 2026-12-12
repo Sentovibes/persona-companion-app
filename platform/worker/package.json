@@ -1,6 +1,6 @@
 {
   "name": "@sentovibes/persona-worker",
-  "version": "1.2.0",
+  "version": "1.5.0",
   "description": "Free-tier Cloudflare Worker for Persona Companion REST API, Stateless Remote MCP, and D1 Progress Vault",
   "type": "module",
   "scripts": {
