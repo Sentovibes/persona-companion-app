@@ -2499,6 +2499,17 @@ async function ensureGamePersonasLoaded(gameId) {
     }
 }
 
+// Older data had wiki leftovers in request names ("04.0Emperor", "Name*", "sic");
+// backups made before they were cleaned still carry them.
+function legacyRequestName(name) {
+    return String(name || '')
+        .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+        .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/\s*\*+$/g, '')
+        .trim();
+}
+
 // P3R and Episode Aigis requests reuse the same ids and some names
 function requestKey(gameId, req) {
     return `${gameId}_req_${req.aigis ? 'aigis_' : ''}${req.id || req.name}`;
@@ -2789,7 +2800,8 @@ async function applyWebBackupData(parsed) {
                         ...(S.rawData[`requests_${gameId}_main`] || []),
                         ...(S.rawData[`requests_${gameId}_aigis`] || [])
                     ];
-                    const sameRequest = item => item.name === r.name || String(item.id) === r.name;
+                    const sameRequest = item => item.name === r.name || String(item.id) === r.name
+                        || legacyRequestName(item.name) === legacyRequestName(r.name);
                     const matched = pool.find(item => !!item.aigis === !!r.episodeAigis && sameRequest(item))
                         || (r.episodeAigis === undefined ? pool.find(sameRequest) : undefined);
                     const key = matched
@@ -6760,7 +6772,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '683';
+const APP_BUILD_VERSION = '684';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

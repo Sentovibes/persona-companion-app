@@ -2697,7 +2697,7 @@
             "name": "Apsaras",
             "arcana": "Priestess",
             "level": 2,
-            "floor": "2 (forced Persona);; 2 - 10; 15 & 16 (1 enemy combo);; 7 - 16;",
+            "floor": "2 (forced Persona); 2 - 10; 15 & 16 (1 enemy combo); 7 - 16;",
             "chance": "100%/20%/25%",
             "note": ""
           },
@@ -2705,7 +2705,7 @@
             "name": "Pixie",
             "arcana": "Lovers",
             "level": 2,
-            "floor": "2 - 10; 15 & 16 (1 enemy combo);; 7 - 16;; 12 - 20",
+            "floor": "2 - 10; 15 & 16 (1 enemy combo); 7 - 16; 12 - 20",
             "chance": "50%/25%/15%",
             "note": "Recommended, 'cause this is the first Elec Specialist in the game (training required, though)"
           },
@@ -2713,7 +2713,7 @@
             "name": "Angel",
             "arcana": "Justice",
             "level": 4,
-            "floor": "2 - 10; 15 & 16 (1 enemy combo);; 7 - 16;",
+            "floor": "2 - 10; 15 & 16 (1 enemy combo); 7 - 16;",
             "chance": "30%/35%",
             "note": "Recommended, 'cause this is the first Wind Specialist in the game"
           },
@@ -2721,7 +2721,7 @@
             "name": "Silky",
             "arcana": "Lovers",
             "level": 5,
-            "floor": "7 - 16;; 12 - 20",
+            "floor": "7 - 16; 12 - 20",
             "chance": "15%/20%",
             "note": ""
           },
@@ -2759,7 +2759,7 @@
             "name": "Forneus",
             "arcana": "Emperor",
             "level": 7,
-            "floor": "23 - 24;; 23 - 31 (except strong shadows);",
+            "floor": "23 - 24; 23 - 31 (except strong shadows);",
             "chance": "15%",
             "note": "Needed for Best Friends Theurgy unlocking"
           },
@@ -2767,7 +2767,7 @@
             "name": "Omoikane",
             "arcana": "Hierophant",
             "level": 7,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -2783,7 +2783,7 @@
             "name": "Lilim",
             "arcana": "Devil",
             "level": 8,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows);",
             "chance": "10%",
             "note": ""
           },
@@ -2791,15 +2791,15 @@
             "name": "Onmoraki",
             "arcana": "Hermit",
             "level": 8,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows);",
             "chance": "10%/15%",
-            "note": "Recommended, if you don't have Dark specialist yet (for rare shadows from 2st half of Arqa)"
+            "note": "Recommended, if you don't have Dark specialist yet (for rare shadows from 2nd half of Arqa)"
           },
           {
             "name": "Chimera",
             "arcana": "Chariot",
             "level": 9,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);; 37 - 41 (all shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows); 37 - 41 (all shadows);",
             "chance": "15%/10%",
             "note": ""
           },
@@ -2807,7 +2807,7 @@
             "name": "Archangel",
             "arcana": "Justice",
             "level": 10,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);; 37 - 41 (all shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows); 37 - 41 (all shadows);",
             "chance": "15%/20%",
             "note": "Recommended, if you don't have Light specialist yet (for rare shadows from 1st half of Arqa)"
           },
@@ -2815,7 +2815,7 @@
             "name": "Inugami",
             "arcana": "Hanged",
             "level": 10,
-            "floor": "37 - 41 (all shadows);; 44 - 56 (except strong shadows);",
+            "floor": "37 - 41 (all shadows); 44 - 56 (except strong shadows);",
             "chance": "15%/10%",
             "note": ""
           },
@@ -2823,7 +2823,7 @@
             "name": "Valkyrie",
             "arcana": "Strength",
             "level": 10,
-            "floor": "29 - 38; 23 - 34 (strong shadows);; 37 - 41 (all shadows);",
+            "floor": "29 - 38; 23 - 34 (strong shadows); 37 - 41 (all shadows);",
             "chance": "20%",
             "note": ""
           },
@@ -2831,7 +2831,7 @@
             "name": "Unicorn",
             "arcana": "Priestess",
             "level": 11,
-            "floor": "23 - 31 (except strong shadows);; 29 - 38; 23 - 34 (strong shadows);; 37 - 41 (all shadows);",
+            "floor": "23 - 31 (except strong shadows); 29 - 38; 23 - 34 (strong shadows); 37 - 41 (all shadows);",
             "chance": "15%/10%",
             "note": "Recommended, if you don't have Light specialist yet (for rare shadows from 1st half of Arqa)"
           },
@@ -2839,7 +2839,7 @@
             "name": "Nigi Mitama",
             "arcana": "Temperance",
             "level": 12,
-            "floor": "37 - 41 (all shadows);; 44 - 56 (except strong shadows);; 51 - 57; 44 - 54 (strong shadows);",
+            "floor": "37 - 41 (all shadows); 44 - 56 (except strong shadows); 51 - 57; 44 - 54 (strong shadows);",
             "chance": "10%/15%",
             "note": ""
           },
@@ -2847,7 +2847,7 @@
             "name": "Slime",
             "arcana": "Fool",
             "level": 12,
-            "floor": "37 - 41 (all shadows);; 44 - 56 (except strong shadows);",
+            "floor": "37 - 41 (all shadows); 44 - 56 (except strong shadows);",
             "chance": "15%/20%",
             "note": ""
           },
@@ -2855,7 +2855,7 @@
             "name": "Berith",
             "arcana": "Hierophant",
             "level": 13,
-            "floor": "44 - 56 (except strong shadows);; 51 - 57; 44 - 54 (strong shadows);",
+            "floor": "44 - 56 (except strong shadows); 51 - 57; 44 - 54 (strong shadows);",
             "chance": "15%/13%",
             "note": ""
           },
@@ -2863,7 +2863,7 @@
             "name": "Tam Lin",
             "arcana": "Lovers",
             "level": 13,
-            "floor": "44 - 56 (except strong shadows);; 51 - 57; 44 - 54 (strong shadows);",
+            "floor": "44 - 56 (except strong shadows); 51 - 57; 44 - 54 (strong shadows);",
             "chance": "15%/12%",
             "note": ""
           },
@@ -2871,15 +2871,15 @@
             "name": "Gurulu",
             "arcana": "Moon",
             "level": 14,
-            "floor": "44 - 56 (except strong shadows);; 51 - 57; 44 - 54 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "44 - 56 (except strong shadows); 51 - 57; 44 - 54 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "15%/13%/10%",
-            "note": "Recommended, if you don't have Dark specialist yet (for rare shadows from 2st half of Arqa)"
+            "note": "Recommended, if you don't have Dark specialist yet (for rare shadows from 2nd half of Arqa)"
           },
           {
             "name": "Zouchouten",
             "arcana": "Chariot",
             "level": 14,
-            "floor": "44 - 56 (except strong shadows);; 51 - 57; 44 - 54 (strong shadows);; 55 - 61; 55 - 67 (strong shadows);",
+            "floor": "44 - 56 (except strong shadows); 51 - 57; 44 - 54 (strong shadows); 55 - 61; 55 - 67 (strong shadows);",
             "chance": "10%/13%/12%",
             "note": ""
           },
@@ -2887,7 +2887,7 @@
             "name": "Jack-o'-Lantern",
             "arcana": "Magician",
             "level": 15,
-            "floor": "51 - 57; 44 - 54 (strong shadows);; 55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "51 - 57; 44 - 54 (strong shadows); 55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "15%/12%",
             "note": "Needed for Jack Brothers Theurgy unlocking"
           },
@@ -2895,7 +2895,7 @@
             "name": "Rakshasa",
             "arcana": "Strength",
             "level": 15,
-            "floor": "51 - 57; 44 - 54 (strong shadows);; 55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "51 - 57; 44 - 54 (strong shadows); 55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "12%/15%",
             "note": ""
           },
@@ -2903,7 +2903,7 @@
             "name": "Oberon",
             "arcana": "Emperor",
             "level": 16,
-            "floor": "51 - 57; 44 - 54 (strong shadows);; 55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "51 - 57; 44 - 54 (strong shadows); 55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "12%/16%/13%",
             "note": "Needed for Elizabeth's request (learns Mazio naturally)"
           },
@@ -2911,7 +2911,7 @@
             "name": "Principality",
             "arcana": "Justice",
             "level": 16,
-            "floor": "55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "18%/13%",
             "note": ""
           },
@@ -2919,7 +2919,7 @@
             "name": "Naga",
             "arcana": "Hermit",
             "level": 17,
-            "floor": "55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "12%/15%",
             "note": ""
           },
@@ -2927,7 +2927,7 @@
             "name": "Neko Shogun",
             "arcana": "Star",
             "level": 17,
-            "floor": "55 - 61; 55 - 67 (strong shadows);; 59 - 68 (except strong shadows);",
+            "floor": "55 - 61; 55 - 67 (strong shadows); 59 - 68 (except strong shadows);",
             "chance": "12%/15%",
             "note": ""
           },
@@ -2989,7 +2989,7 @@
             "name": "High Pixie",
             "arcana": "Priestess",
             "level": 20,
-            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12);; 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);",
+            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12); 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows);",
             "chance": "15%/5%",
             "note": ""
           },
@@ -2997,7 +2997,7 @@
             "name": "Take-Minakata",
             "arcana": "Hanged",
             "level": 20,
-            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12);; 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);",
+            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12); 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);",
             "chance": "20%/10%",
             "note": ""
           },
@@ -3005,7 +3005,7 @@
             "name": "Leanan Sidhe",
             "arcana": "Empress",
             "level": 21,
-            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12);; 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);",
+            "floor": "70 - 79; 70 - 89 (strong shadows, or sequence 12); 91 (Monad Passage, or sequence 12); 78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows);",
             "chance": "10%/20%",
             "note": ""
           },
@@ -3013,7 +3013,7 @@
             "name": "Mitra",
             "arcana": "Temperance",
             "level": 22,
-            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);",
+            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows);",
             "chance": "20%/15%",
             "note": ""
           },
@@ -3021,7 +3021,7 @@
             "name": "Narcissus",
             "arcana": "Lovers",
             "level": 23,
-            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);; 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);",
+            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows); 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);",
             "chance": "10%/20%/8%",
             "note": ""
           },
@@ -3029,7 +3029,7 @@
             "name": "Shiisaa",
             "arcana": "Hierophant",
             "level": 23,
-            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);",
+            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows);",
             "chance": "15%",
             "note": ""
           },
@@ -3037,7 +3037,7 @@
             "name": "Take-Mikazuchi",
             "arcana": "Emperor",
             "level": 23,
-            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11);; 83 - 89 (except strong shadows);; 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);",
+            "floor": "78 - 84; 70 - 89 (strong shadows, or sequence 11); 81 - 90 (Monads); 91 (Monad Passage, or sequence 11); 83 - 89 (except strong shadows); 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);",
             "chance": "10%/15%/8%",
             "note": ""
           },
@@ -3045,7 +3045,7 @@
             "name": "Mithras",
             "arcana": "Chariot",
             "level": 24,
-            "floor": "83 - 89 (except strong shadows);; 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
+            "floor": "83 - 89 (except strong shadows); 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
             "chance": "10%/8%",
             "note": "Needed for Elizabeth's request"
           },
@@ -3053,7 +3053,7 @@
             "name": "Yatagarasu",
             "arcana": "Sun",
             "level": 24,
-            "floor": "83 - 89 (except strong shadows);; 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
+            "floor": "83 - 89 (except strong shadows); 93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
             "chance": "10%/15%/8%",
             "note": ""
           },
@@ -3061,7 +3061,7 @@
             "name": "Lamia",
             "arcana": "Hermit",
             "level": 25,
-            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
+            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
             "chance": "12%/10%",
             "note": ""
           },
@@ -3069,7 +3069,7 @@
             "name": "Power",
             "arcana": "Justice",
             "level": 25,
-            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
+            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
             "chance": "15%/10%",
             "note": ""
           },
@@ -3077,7 +3077,7 @@
             "name": "Yamata-no-Orochi",
             "arcana": "Moon",
             "level": 25,
-            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
+            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);",
             "chance": "12%/10%",
             "note": ""
           },
@@ -3085,7 +3085,7 @@
             "name": "Legion",
             "arcana": "Fool",
             "level": 26,
-            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);; 106 - 116 (except strong shadows);",
+            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14); 106 - 116 (except strong shadows);",
             "chance": "10%/12%/8%",
             "note": ""
           },
@@ -3093,7 +3093,7 @@
             "name": "Orthrus",
             "arcana": "Hanged",
             "level": 27,
-            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);; 106 - 116 (except strong shadows);",
+            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14); 106 - 116 (except strong shadows);",
             "chance": "10%/11%",
             "note": ""
           },
@@ -3101,7 +3101,7 @@
             "name": "Kushi Mitama",
             "arcana": "Fortune",
             "level": 28,
-            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);; 106 - 116 (except strong shadows);",
+            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14); 106 - 116 (except strong shadows);",
             "chance": "10%",
             "note": ""
           },
@@ -3109,7 +3109,7 @@
             "name": "Queen Medb",
             "arcana": "Lovers",
             "level": 28,
-            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);; 106 - 116 (except strong shadows);",
+            "floor": "100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14); 106 - 116 (except strong shadows);",
             "chance": "10%",
             "note": ""
           },
@@ -3117,7 +3117,7 @@
             "name": "Jikokuten",
             "arcana": "Strength",
             "level": 29,
-            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15);; 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14);; 106 - 116 (except strong shadows);",
+            "floor": "93 - 103; 93 - 116 (strong shadows, or sequence 15); 117 (Monad Passage, or sequence 15); 100 - 107; 93 - 116 (strong shadows, or sequence 14); 93 - 116 (Monads); 117 (Monad Passage, or sequence 14); 106 - 116 (except strong shadows);",
             "chance": "10%/12%/8%",
             "note": ""
           },
@@ -3179,7 +3179,7 @@
             "name": "Baphomet",
             "arcana": "Devil",
             "level": 30,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "13%/5%",
             "note": ""
           },
@@ -3203,7 +3203,7 @@
             "name": "Oni",
             "arcana": "Chariot",
             "level": 31,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "13%/5%",
             "note": ""
           },
@@ -3211,7 +3211,7 @@
             "name": "Sarasvati",
             "arcana": "Priestess",
             "level": 32,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "10%",
             "note": ""
           },
@@ -3219,7 +3219,7 @@
             "name": "Virtue",
             "arcana": "Justice",
             "level": 32,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "13%/10%",
             "note": ""
           },
@@ -3227,7 +3227,7 @@
             "name": "Yakshini",
             "arcana": "Empress",
             "level": 32,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "10%",
             "note": ""
           },
@@ -3235,7 +3235,7 @@
             "name": "Thunderbird",
             "arcana": "Sun",
             "level": 35,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "8%/10%/5%",
             "note": ""
           },
@@ -3243,7 +3243,7 @@
             "name": "Hanuman",
             "arcana": "Strength",
             "level": 36,
-            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18);; 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
+            "floor": "119 - 131; 119 - 142 (strong shadows, or sequence 18); 143 (Monad Passage, or sequence 18); 127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);",
             "chance": "10%",
             "note": ""
           },
@@ -3251,7 +3251,7 @@
             "name": "Saki Mitama",
             "arcana": "Lovers",
             "level": 36,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "9%/8%",
             "note": ""
           },
@@ -3259,7 +3259,7 @@
             "name": "Clotho",
             "arcana": "Fortune",
             "level": 37,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "8%/10%",
             "note": ""
           },
@@ -3267,7 +3267,7 @@
             "name": "Incubus",
             "arcana": "Devil",
             "level": 37,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -3275,7 +3275,7 @@
             "name": "Dakini",
             "arcana": "Hermit",
             "level": 38,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "8%/10%",
             "note": ""
           },
@@ -3283,7 +3283,7 @@
             "name": "Seiryu",
             "arcana": "Temperance",
             "level": 38,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -3291,7 +3291,7 @@
             "name": "Vasuki",
             "arcana": "Hanged",
             "level": 38,
-            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17);; 137 - 142 (except strong shadows);",
+            "floor": "127 - 138; 119 - 142 (strong shadows, or sequence 17); 119 - 142 (Monads); 143 (Monad Passage, or sequence 17); 137 - 142 (except strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -3299,7 +3299,7 @@
             "name": "Girimekhala",
             "arcana": "Moon",
             "level": 39,
-            "floor": "137 - 142 (except strong shadows);; 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
+            "floor": "137 - 142 (except strong shadows); 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
             "chance": "9%/6%",
             "note": ""
           },
@@ -3307,7 +3307,7 @@
             "name": "Orobas",
             "arcana": "Magician",
             "level": 39,
-            "floor": "137 - 142 (except strong shadows);; 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
+            "floor": "137 - 142 (except strong shadows); 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
             "chance": "9%/6%",
             "note": ""
           },
@@ -3315,7 +3315,7 @@
             "name": "Anubis",
             "arcana": "Judgement",
             "level": 40,
-            "floor": "137 - 142 (except strong shadows);; 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
+            "floor": "137 - 142 (except strong shadows); 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
             "chance": "7%",
             "note": ""
           },
@@ -3323,7 +3323,7 @@
             "name": "Cu Chulainn",
             "arcana": "Tower",
             "level": 40,
-            "floor": "137 - 142 (except strong shadows);; 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
+            "floor": "137 - 142 (except strong shadows); 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
             "chance": "7%",
             "note": ""
           },
@@ -3331,7 +3331,7 @@
             "name": "Ganga",
             "arcana": "Priestess",
             "level": 41,
-            "floor": "137 - 142 (except strong shadows);; 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
+            "floor": "137 - 142 (except strong shadows); 145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);",
             "chance": "5%/9%",
             "note": ""
           },
@@ -3339,7 +3339,7 @@
             "name": "Ose",
             "arcana": "Fool",
             "level": 41,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "9%/5%",
             "note": ""
           },
@@ -3347,7 +3347,7 @@
             "name": "Dominion",
             "arcana": "Justice",
             "level": 42,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "10%/5%",
             "note": ""
           },
@@ -3355,7 +3355,7 @@
             "name": "Kaiwan",
             "arcana": "Star",
             "level": 42,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "10%/5%",
             "note": ""
           },
@@ -3363,7 +3363,7 @@
             "name": "Naga Raja",
             "arcana": "Emperor",
             "level": 43,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "10%/6%",
             "note": ""
           },
@@ -3371,7 +3371,7 @@
             "name": "Lachesis",
             "arcana": "Fortune",
             "level": 44,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "8%/9%",
             "note": ""
           },
@@ -3379,7 +3379,7 @@
             "name": "Okuninushi",
             "arcana": "Temperance",
             "level": 44,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);",
             "chance": "8%/9%",
             "note": ""
           },
@@ -3387,7 +3387,7 @@
             "name": "Quetzalcoatl",
             "arcana": "Sun",
             "level": 45,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -3395,7 +3395,7 @@
             "name": "Shiki-Ouji",
             "arcana": "Chariot",
             "level": 45,
-            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23);; 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "145 - 157; 145 - 168 (strong shadows, or sequence 23); 171 (Monad Passage, or sequence 23); 156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "5%/10%",
             "note": ""
           },
@@ -3403,7 +3403,7 @@
             "name": "Kurama Tengu",
             "arcana": "Hermit",
             "level": 46,
-            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "11%/9%",
             "note": ""
           },
@@ -3411,7 +3411,7 @@
             "name": "White Rider",
             "arcana": "Strength",
             "level": 46,
-            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "11%/9%",
             "note": ""
           },
@@ -3419,7 +3419,7 @@
             "name": "Hecatoncheires",
             "arcana": "Hanged",
             "level": 47,
-            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "7%/12%",
             "note": ""
           },
@@ -3427,7 +3427,7 @@
             "name": "Succubus",
             "arcana": "Devil",
             "level": 47,
-            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "7%/12%",
             "note": ""
           },
@@ -3435,7 +3435,7 @@
             "name": "Hariti",
             "arcana": "Empress",
             "level": 48,
-            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22);; 162 - 168 (except strong shadows);",
+            "floor": "156 - 163; 145 - 168 (strong shadows, or sequence 22); 145 - 168 (Monads); 171 (Monad Passage, or sequence 22); 162 - 168 (except strong shadows);",
             "chance": "5%/13%",
             "note": ""
           },
@@ -3535,7 +3535,7 @@
             "name": "Titania",
             "arcana": "Lovers",
             "level": 49,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
             "chance": "12%/5%",
             "note": "Needed for Elizabeth's request"
           },
@@ -3543,7 +3543,7 @@
             "name": "Rangda",
             "arcana": "Magician",
             "level": 50,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
             "chance": "15%/8%",
             "note": "Needed for Elizabeth's request"
           },
@@ -3551,7 +3551,7 @@
             "name": "Ganesha",
             "arcana": "Star",
             "level": 51,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
             "chance": "10%",
             "note": ""
           },
@@ -3559,7 +3559,7 @@
             "name": "Koumokuten",
             "arcana": "Chariot",
             "level": 52,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);",
             "chance": "10%",
             "note": ""
           },
@@ -3567,7 +3567,7 @@
             "name": "Throne",
             "arcana": "Justice",
             "level": 52,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);; 189 - 197 (except strong shadows);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25); 189 - 197 (except strong shadows);",
             "chance": "10%/15%/11%",
             "note": ""
           },
@@ -3575,7 +3575,7 @@
             "name": "Belphegor",
             "arcana": "Emperor",
             "level": 53,
-            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26);; 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);; 189 - 197 (except strong shadows);",
+            "floor": "173 - 190; 173 - 196 (strong shadows, or sequence 26); 197 (Monad Passage, or sequence 26); 180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25); 189 - 197 (except strong shadows);",
             "chance": "5%/17%/13%",
             "note": ""
           },
@@ -3583,7 +3583,7 @@
             "name": "Siegfried",
             "arcana": "Strength",
             "level": 54,
-            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);; 189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
+            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25); 189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
             "chance": "15%/14%/5%",
             "note": "Needed for Scarlet Havoc Theurgy unlocking; Needed for Elizabeth's request"
           },
@@ -3591,7 +3591,7 @@
             "name": "Jatayu",
             "arcana": "Sun",
             "level": 55,
-            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);; 189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
+            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25); 189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
             "chance": "10%/14%/7%",
             "note": ""
           },
@@ -3599,7 +3599,7 @@
             "name": "Suzaku",
             "arcana": "Temperance",
             "level": 55,
-            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25);; 189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
+            "floor": "180 - 190; 173 - 196 (strong shadows, or sequence 25); 173 - 196 (Monads); 197 (Monad Passage, or sequence 25); 189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
             "chance": "10%/13%/7%",
             "note": ""
           },
@@ -3607,7 +3607,7 @@
             "name": "Atropos",
             "arcana": "Fortune",
             "level": 56,
-            "floor": "189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
+            "floor": "189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);",
             "chance": "11%/9%",
             "note": ""
           },
@@ -3615,7 +3615,7 @@
             "name": "Chernobog",
             "arcana": "Moon",
             "level": 56,
-            "floor": "189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);",
+            "floor": "189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);",
             "chance": "9%/7%",
             "note": ""
           },
@@ -3623,7 +3623,7 @@
             "name": "Pazuzu",
             "arcana": "Devil",
             "level": 56,
-            "floor": "189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);",
+            "floor": "189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);",
             "chance": "11%/9%/5%",
             "note": ""
           },
@@ -3631,7 +3631,7 @@
             "name": "Daisoujou",
             "arcana": "Hierophant",
             "level": 59,
-            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "10%/9%/4%",
             "note": "Needed for Elizabeth's request"
           },
@@ -3639,7 +3639,7 @@
             "name": "Trumpeter",
             "arcana": "Judgement",
             "level": 59,
-            "floor": "189 - 197 (except strong shadows);; 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "189 - 197 (except strong shadows); 199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "4%/10%/9%",
             "note": ""
           },
@@ -3647,7 +3647,7 @@
             "name": "Bishamonten",
             "arcana": "Tower",
             "level": 60,
-            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "9%/11%/8%",
             "note": ""
           },
@@ -3655,7 +3655,7 @@
             "name": "Raphael",
             "arcana": "Lovers",
             "level": 60,
-            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "9%/11%/8%",
             "note": ""
           },
@@ -3663,7 +3663,7 @@
             "name": "Kikuri-Hime",
             "arcana": "Priestess",
             "level": 61,
-            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "8%/10%",
             "note": ""
           },
@@ -3671,7 +3671,7 @@
             "name": "Kumbhanda",
             "arcana": "Hermit",
             "level": 61,
-            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29);; 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "199 - 214; 199 - 224 (strong shadows, or sequence 29); 225 (Monad Passage, or sequence 29); 213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "8%/10%",
             "note": ""
           },
@@ -3679,7 +3679,7 @@
             "name": "Gabriel",
             "arcana": "Empress",
             "level": 62,
-            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "8%/12%",
             "note": ""
           },
@@ -3687,7 +3687,7 @@
             "name": "Seth",
             "arcana": "Moon",
             "level": 62,
-            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "8%/12%",
             "note": ""
           },
@@ -3695,7 +3695,7 @@
             "name": "Barong",
             "arcana": "Emperor",
             "level": 63,
-            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "5%/11%",
             "note": ""
           },
@@ -3703,7 +3703,7 @@
             "name": "Kali",
             "arcana": "Strength",
             "level": 63,
-            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "5%/11%",
             "note": ""
           },
@@ -3711,7 +3711,7 @@
             "name": "Garuda",
             "arcana": "Star",
             "level": 64,
-            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28);; 219 - 224 (except strong shadows);",
+            "floor": "213 - 220; 199 - 224 (strong shadows, or sequence 28); 199 - 224 (Monads); 225 (Monad Passage, or sequence 28); 219 - 224 (except strong shadows);",
             "chance": "2%/10%",
             "note": ""
           }
@@ -3749,7 +3749,7 @@
             "name": "Gabriel",
             "arcana": "Empress",
             "level": 62,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);",
             "chance": "10%",
             "note": ""
           },
@@ -3757,7 +3757,7 @@
             "name": "Seth",
             "arcana": "Moon",
             "level": 62,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads);",
             "chance": "10%",
             "note": ""
           },
@@ -3765,7 +3765,7 @@
             "name": "Barong",
             "arcana": "Emperor",
             "level": 63,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads);",
             "chance": "10%/12%",
             "note": ""
           },
@@ -3773,7 +3773,7 @@
             "name": "Kali",
             "arcana": "Strength",
             "level": 63,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "12%/10%",
             "note": ""
           },
@@ -3781,7 +3781,7 @@
             "name": "Garuda",
             "arcana": "Star",
             "level": 64,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "14%/15%/11%",
             "note": ""
           },
@@ -3789,7 +3789,7 @@
             "name": "Qitian Dasheng",
             "arcana": "Tower",
             "level": 67,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);",
             "chance": "10%/14%",
             "note": ""
           },
@@ -3797,7 +3797,7 @@
             "name": "Skadi",
             "arcana": "Empress",
             "level": 68,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "8%/14%/16%/15%",
             "note": ""
           },
@@ -3805,7 +3805,7 @@
             "name": "Loki",
             "arcana": "Fool",
             "level": 69,
-            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32);; 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "227 - 245 227 - 261 (strong shadows, or sequence 32); 255 (Monad Passage, or sequence 32); Reaper (any Block, or sequence 32); 237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "6%/10%/16%/20%",
             "note": "Needed for Trickster Theurgy unlocking; Needed for Elizabeth's request"
           },
@@ -3813,7 +3813,7 @@
             "name": "Baal Zebul",
             "arcana": "Moon",
             "level": 72,
-            "floor": "237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31);; 248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "237 - 249; 227 - 261 (strong shadows, or sequence 31); 255 (Monad Passage, or sequence 31); Reaper (any Block, or sequence 31); 248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "4%/13%/20%",
             "note": ""
           },
@@ -3821,7 +3821,7 @@
             "name": "Abaddon",
             "arcana": "Devil",
             "level": 76,
-            "floor": "248 - 252 (except strong shadows); 227 - 252 (Monads);; 257 - 261 (except strong shadows);",
+            "floor": "248 - 252 (except strong shadows); 227 - 252 (Monads); 257 - 261 (except strong shadows);",
             "chance": "6%/18%",
             "note": ""
           },

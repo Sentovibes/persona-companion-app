@@ -37,7 +37,7 @@
       "4/27": [
         {
           "Question": "Do you know the name of the theorem named after this number?",
-          "Answer": "Four Color Therom.",
+          "Answer": "Four Color Theorem.",
           "Choice": 2
         }
       ],
@@ -92,7 +92,7 @@
       ],
       "5/21": [
         {
-          "Question": "The golden ratio is 1:1:618, but do you know the silver ratio?",
+          "Question": "The golden ratio is 1:1.618, but do you know the silver ratio?",
           "Answer": "1 : 1.414.",
           "Choice": 2
         }
@@ -487,7 +487,7 @@
           "Choice": 3
         },
         {
-          "Question": "What is the reason that most people cannot become a commercial fisherman of Nagarasawa?",
+          "Question": "What is the reason that most people cannot become a commercial fisherman of Nagaragawa?",
           "Answer": "It’s a hereditary profession.",
           "Choice": 2
         }
@@ -532,7 +532,7 @@
       "11/10": [
         {
           "Question": "Do you know why [an extra line is] missing in the character for “crow”?",
-          "Answer": "Crows eyes are hard to see.",
+          "Answer": "Crow's eyes are hard to see.",
           "Choice": 2
         }
       ],

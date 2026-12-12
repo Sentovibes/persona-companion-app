@@ -490,7 +490,7 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
 
   const p3pReq = await toolkit.callTool('get_requests', { game: 'p3p', query: 'Dark Jacket' });
   assert.ok(p3pReq.requests.length > 0);
-  assert.match(p3pReq.requests[0].reward, /Dark Jacket x1, Angora Sweater x1/);
+  assert.equal(p3pReq.requests[0].reward, 'Dark Jacket x1 (male) / Angora Sweater x1 (female)');
 });
 
 test('Audit 8: P3P Male vs. FeMC route isolation (8 swapped links, character queries, spoilers, schedules, requests & Vault)', async () => {

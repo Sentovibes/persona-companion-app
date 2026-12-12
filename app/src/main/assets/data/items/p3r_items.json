@@ -2951,7 +2951,7 @@
     {
       "name": "Jack Jumper",
       "category": "Armor",
-      "description": "Comfy clothing featuring a cute mascot for .",
+      "description": "Comfy clothing featuring a cute mascot.",
       "effect": "For Protagonist. Defense 120. +Null Ice",
       "price": "Ergotite Shard x1, Jacktite x1, Black Quartz x3, Malachite x10",
       "sellPrice": "¥3,930",
@@ -4605,7 +4605,7 @@
       "effect": "A dish cooked with Yukari. Restores 100 HP to all allies.",
       "price": "",
       "sellPrice": "",
-      "location": "Cook with Yukari (6/26 - , Hangout 1 & 2)",
+      "location": "Cook with Yukari (6/26+, Hangout 1 & 2)",
       "attack": null,
       "accuracy": null
     },
@@ -4858,7 +4858,7 @@
       "effect": "Aragaki's special pork cutlet bowl. Fully restores HP to 1 ally.",
       "price": "",
       "sellPrice": "",
-      "location": "Cook with Shinjiro (8/26 - , Hangout 1 & 2)",
+      "location": "Cook with Shinjiro (8/26+, Hangout 1 & 2)",
       "attack": null,
       "accuracy": null
     },
@@ -5155,7 +5155,7 @@
       "effect": "A manly meal cooked with Sanada. Raises party's Attack for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Cook with Akihiko (6/17 - , Hangout 1 & 2)",
+      "location": "Cook with Akihiko (6/17+, Hangout 1 & 2)",
       "attack": null,
       "accuracy": null
     },
@@ -5716,7 +5716,7 @@
       "effect": "Coffee brewed with Amada. Restores 100 SP to 1 ally.",
       "price": "",
       "sellPrice": "",
-      "location": "Cook with Ken (6/26 - , Hangout 1 & 2)",
+      "location": "Cook with Ken (6/26+, Hangout 1 & 2)",
       "attack": null,
       "accuracy": null
     },
@@ -7300,7 +7300,7 @@
       "effect": "A quartz with a beautiful purple color.",
       "price": "",
       "sellPrice": "",
-      "location": "Thebel Block: Grave Beetle, Frivolous Maya\nArqa Block: Heat Balance, Black Raven, Wild Beast, Steel Gigas, Venus Eagle,, Enslaved Beast, Vicious Raven, Sky Balance,, Clairvoyant Relic, Adamant Beetle, Killing Hand\nYabbashah Block: Killer Twins, Ardent Dancer, Devoted Cupid, Dogmatic Tower,, Ice Raven, Wild Drive, Furious Gigas, Almighty Hand\nMonad Passage (85F; x3)\nMonad Door (87F; x3)\nTreasure Chest (88F; x3)\nMonad Passage (104F; x3)\nTreasure Chest (108F; x3)\nTreasure Chest (115F; x3)\nTziah Block: Death Twins, Killer Drive, Brave Wheel, Growth Relic\nMonad Passage (131F; x3)\nHarabah Block: Mighty Beast, Pistil Mother\nAdamah Block: Wrathful Book, Royal Dancer\nMalebolge: Stoic Snake, Wild Beast\nTreasure Chest (B4; x3)\nElizabeth's Request #44 (x5)\nWalk Koromaru (8/15)*",
+      "location": "Thebel Block: Grave Beetle, Frivolous Maya\nArqa Block: Heat Balance, Black Raven, Wild Beast, Steel Gigas, Venus Eagle, Enslaved Beast, Vicious Raven, Sky Balance, Clairvoyant Relic, Adamant Beetle, Killing Hand\nYabbashah Block: Killer Twins, Ardent Dancer, Devoted Cupid, Dogmatic Tower, Ice Raven, Wild Drive, Furious Gigas, Almighty Hand\nMonad Passage (85F; x3)\nMonad Door (87F; x3)\nTreasure Chest (88F; x3)\nMonad Passage (104F; x3)\nTreasure Chest (108F; x3)\nTreasure Chest (115F; x3)\nTziah Block: Death Twins, Killer Drive, Brave Wheel, Growth Relic\nMonad Passage (131F; x3)\nHarabah Block: Mighty Beast, Pistil Mother\nAdamah Block: Wrathful Book, Royal Dancer\nMalebolge: Stoic Snake, Wild Beast\nTreasure Chest (B4; x3)\nElizabeth's Request #44 (x5)\nWalk Koromaru (8/15)*",
       "attack": null,
       "accuracy": null
     },
@@ -7531,7 +7531,7 @@
       "effect": "A deep violet gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Tziah Block: Conviction Sword, Mighty Cyclops, Minotaur II\nHarabah Block: Imprudent Maya, Apostate Tower, Mighty Beast,, Scarlet Turret, Ruinous Idol, Battle Wheel,, Hell Knight, Desirous Maya, Power Castle, Fate Seeker,, Perpetual Sand, Judgment Sword, Jotun of Blood, Stasis Giant, Prime Magus\nAdamah Block: Amenti Raven, Doom Sword, Onnen Musha, Eternal Eagle, Noble Seeker\nElizabeth's Request #76 (x5)",
+      "location": "Tziah Block: Conviction Sword, Mighty Cyclops, Minotaur II\nHarabah Block: Imprudent Maya, Apostate Tower, Mighty Beast, Scarlet Turret, Ruinous Idol, Battle Wheel, Hell Knight, Desirous Maya, Power Castle, Fate Seeker, Perpetual Sand, Judgment Sword, Jotun of Blood, Stasis Giant, Prime Magus\nAdamah Block: Amenti Raven, Doom Sword, Onnen Musha, Eternal Eagle, Noble Seeker\nElizabeth's Request #76 (x5)",
       "attack": null,
       "accuracy": null
     },
@@ -7630,7 +7630,7 @@
       "effect": "A deep green stone with beautiful stripes that is said to bring harmony.",
       "price": "",
       "sellPrice": "",
-      "location": "Thebel Block: Cowardly Maya, Muttering Tiara, Obsessed Cupid\nArqa Block: Laughing Table, Grieving Tiara, Wild Beast,, Corrupt Tower, Soul Dancer, Heretic Magus, Bronze Dice,, Haughty Maya, Maniacal Book, Crying Table, Dark Eagle\nTreasure Chest (63F; x3)\nYabbashah Block: Indolent Maya, Lustful Snake, Golden Beetle, Dogmatic Tower, Insidious Maya\nTreasure Chest (93F; x3)\nTziah Block: Ill-fated Maya, Constancy Relic, Visceral Maya\nHarabah Block: Imprudent Maya, Desirous Maya, Judgment Sword\nAdamah Block: Devious Maya\nMalebolge: Insidious Maya, Corrupt Tower, Stoic Snake, Wild Beast\nTreasure Chest (B3; x3)\nTreasure Chest (B4; x3)",
+      "location": "Thebel Block: Cowardly Maya, Muttering Tiara, Obsessed Cupid\nArqa Block: Laughing Table, Grieving Tiara, Wild Beast, Corrupt Tower, Soul Dancer, Heretic Magus, Bronze Dice, Haughty Maya, Maniacal Book, Crying Table, Dark Eagle\nTreasure Chest (63F; x3)\nYabbashah Block: Indolent Maya, Lustful Snake, Golden Beetle, Dogmatic Tower, Insidious Maya\nTreasure Chest (93F; x3)\nTziah Block: Ill-fated Maya, Constancy Relic, Visceral Maya\nHarabah Block: Imprudent Maya, Desirous Maya, Judgment Sword\nAdamah Block: Devious Maya\nMalebolge: Insidious Maya, Corrupt Tower, Stoic Snake, Wild Beast\nTreasure Chest (B3; x3)\nTreasure Chest (B4; x3)",
       "attack": null,
       "accuracy": null
     },
@@ -7707,7 +7707,7 @@
       "effect": "A black natural rock with a name that means \"claw\" in Greek.",
       "price": "",
       "sellPrice": "",
-      "location": "Arqa Block: Bestial Wheel, Phantom Master, Enslaved Beast, Killer Twins\nYabbashah Block: Lustful Snake, Ardent Dancer, Mach Wheel, Jupiter Eagle,, Avenger Knight, Justice Sword, Mind Dice, Wild Drive,, Furious Gigas, Minotaur IV, Phantom Lord\nMonad Passage (80F; x2)\nTreasure Chest (97F; x3)\nTziah Block: Blue Sigil, Constancy Relic, Tranquil Idol, Flowing Sand, Wondrous Magus\nHarabah Block: Gracious Cupid, Angry Table\nAdamah Block: Wrathful Book, Amenti Raven\nElizabeth's Request #36 (x7)",
+      "location": "Arqa Block: Bestial Wheel, Phantom Master, Enslaved Beast, Killer Twins\nYabbashah Block: Lustful Snake, Ardent Dancer, Mach Wheel, Jupiter Eagle, Avenger Knight, Justice Sword, Mind Dice, Wild Drive, Furious Gigas, Minotaur IV, Phantom Lord\nMonad Passage (80F; x2)\nTreasure Chest (97F; x3)\nTziah Block: Blue Sigil, Constancy Relic, Tranquil Idol, Flowing Sand, Wondrous Magus\nHarabah Block: Gracious Cupid, Angry Table\nAdamah Block: Wrathful Book, Amenti Raven\nElizabeth's Request #36 (x7)",
       "attack": null,
       "accuracy": null
     },
@@ -7795,7 +7795,7 @@
       "effect": "A deep red gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Adamah Block: Death Dice, Emperor Beetle, Eternal Eagle,, Minotaur I, Jotun of Evil, Glorious Hand, Divine Mother,, Wicked Turret, Vehement Idol, Grand Magus,, Harmony Giant, Hedonistic Sinner, Tenjin Musha\nElizabeth's Request #97 (x3)",
+      "location": "Adamah Block: Death Dice, Emperor Beetle, Eternal Eagle, Minotaur I, Jotun of Evil, Glorious Hand, Divine Mother, Wicked Turret, Vehement Idol, Grand Magus, Harmony Giant, Hedonistic Sinner, Tenjin Musha\nElizabeth's Request #97 (x3)",
       "attack": null,
       "accuracy": null
     },
@@ -7927,7 +7927,7 @@
       "effect": "A pale brown gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Yabbashah Block: Phantom Lord, Jotun of Power, Champion Knight\nTreasure Chest (104F, 106F)\nTziah Block: Tranquil Idol, Killer Drive, Elegant Mother, Writhing Tiara,, Brave Wheel, Death Seeker, Magical Magus,, Hakurou Musha, Flowing Sand, Solid Castle, Conviction Sword\nHarabah Block: Crazy Twins, Ruinous Idol, Scarlet Turret, Red Sigil, Curse Dice, Iron Dice\nAdamah Block: Light Balance\nElizabeth's Request #64 (x7)",
+      "location": "Yabbashah Block: Phantom Lord, Jotun of Power, Champion Knight\nTreasure Chest (104F, 106F)\nTziah Block: Tranquil Idol, Killer Drive, Elegant Mother, Writhing Tiara, Brave Wheel, Death Seeker, Magical Magus, Hakurou Musha, Flowing Sand, Solid Castle, Conviction Sword\nHarabah Block: Crazy Twins, Ruinous Idol, Scarlet Turret, Red Sigil, Curse Dice, Iron Dice\nAdamah Block: Light Balance\nElizabeth's Request #64 (x7)",
       "attack": null,
       "accuracy": null
     },
@@ -7938,7 +7938,7 @@
       "effect": "A blue-green gemstone beloved by numerous civilizations.",
       "price": "",
       "sellPrice": "",
-      "location": "Thebel Block: Merciless Maya, Magic Hand, Trance Twins\nArqa Block: Heat Balance, Grieving Tiara, Spurious Book, Phantom Mage,, Slaughter Twins, Dancing Hand, Bronze Dice, Sky Balance, Maniacal Book,, Crying Table, Steel Gigas, Jealous Cupid\nTreasure Chest (45F, 51F, 56F; x3)\nYabbashah Block: Creation Relic, Golden Beetle, Silent Book, Mind Dice, Shouting Tiara\nTreasure Chest (84F; x3)\nTreasure Chest (116F; x3)\nTziah Block: Ill-fated Maya, Writhing Tiara, Regal Mother\nHarabah Block: Kaiden Musha, Apostate Tower, Red Sigil, Curse Dice\nAdamah Block: Bigoted Maya, Green Sigil\nMalebolge: Spurious Book, Justice Sword, Stoic Snake\nTreasure Chest (B2; x3)\nElizabeth's Request #58 (x20)",
+      "location": "Thebel Block: Merciless Maya, Magic Hand, Trance Twins\nArqa Block: Heat Balance, Grieving Tiara, Spurious Book, Phantom Mage, Slaughter Twins, Dancing Hand, Bronze Dice, Sky Balance, Maniacal Book, Crying Table, Steel Gigas, Jealous Cupid\nTreasure Chest (45F, 51F, 56F; x3)\nYabbashah Block: Creation Relic, Golden Beetle, Silent Book, Mind Dice, Shouting Tiara\nTreasure Chest (84F; x3)\nTreasure Chest (116F; x3)\nTziah Block: Ill-fated Maya, Writhing Tiara, Regal Mother\nHarabah Block: Kaiden Musha, Apostate Tower, Red Sigil, Curse Dice\nAdamah Block: Bigoted Maya, Green Sigil\nMalebolge: Spurious Book, Justice Sword, Stoic Snake\nTreasure Chest (B2; x3)\nElizabeth's Request #58 (x20)",
       "attack": null,
       "accuracy": null
     },
@@ -13632,8 +13632,8 @@
     {
       "name": "Amakuni",
       "category": "Weapon",
-      "description": "A sword that changes attack affinity to Light. For .",
-      "effect": "For Protagonist. A sword that changes attack affinity to Light. For .",
+      "description": "A sword that changes attack affinity to Light..",
+      "effect": "For Protagonist. A sword that changes attack affinity to Light..",
       "price": "Ergotite Chunk x1, Soul Sea Drop x2, Garnet x5",
       "sellPrice": "¥6,700",
       "location": "Mayoido Antiques",
@@ -13687,7 +13687,7 @@
     {
       "name": "Aroundight",
       "category": "Weapon",
-      "description": "A sturdy sword that emits spiritual energy. For .",
+      "description": "A sturdy sword that emits spiritual energy..",
       "effect": "For Protagonist. +10 SP",
       "price": "¥10,900 / ¥8,720 (discounted)",
       "sellPrice": "¥2,730",
@@ -14149,7 +14149,7 @@
     {
       "name": "Deus Xiphos",
       "category": "Weapon",
-      "description": "A reddish-gold sword that cuts through resistances. For .",
+      "description": "A reddish-gold sword that cuts through resistances..",
       "effect": "For Protagonist. Strength +7 / Ignore enemy resistances",
       "price": "Archangel Wings x1, Gold Quartz x5, Ruby x3",
       "sellPrice": "¥17,800",
@@ -14226,7 +14226,7 @@
     {
       "name": "Dual Sword",
       "category": "Weapon",
-      "description": "A Western sword inhabited by spirits. For .",
+      "description": "A Western sword inhabited by spirits..",
       "effect": "For Protagonist. +30 SP",
       "price": "¥41,700",
       "sellPrice": "¥10,430",
@@ -14270,7 +14270,7 @@
     {
       "name": "Envenomed Blade",
       "category": "Weapon",
-      "description": "A short sword imbued with poisons. For .",
+      "description": "A short sword imbued with poisons..",
       "effect": "For Protagonist. +Poison (med)",
       "price": "¥35,900",
       "sellPrice": "¥8,980",
@@ -14314,7 +14314,7 @@
     {
       "name": "Excalibur",
       "category": "Weapon",
-      "description": "A holy sword favored by a knight-king of legend. For .",
+      "description": "A holy sword favored by a knight-king of legend..",
       "effect": "For Protagonist. +100 SP",
       "price": "",
       "sellPrice": "¥13,000",
@@ -14325,7 +14325,7 @@
     {
       "name": "Fatal Blade",
       "category": "Weapon",
-      "description": "A cursed sword seeped in blood. For .",
+      "description": "A cursed sword seeped in blood..",
       "effect": "For Protagonist. +Random ailment (med)",
       "price": "Quality Nihil Blade x1, Silver Quartz x2",
       "sellPrice": "¥7,250",
@@ -14413,8 +14413,8 @@
     {
       "name": "Fudo Masamune",
       "category": "Weapon",
-      "description": "An artistic, masterfully crafted shortsword. For .",
-      "effect": "For Protagonist. An artistic, masterfully crafted shortsword. For .",
+      "description": "An artistic, masterfully crafted shortsword..",
+      "effect": "For Protagonist. An artistic, masterfully crafted shortsword..",
       "price": "¥7,500 / ¥6,000 (discounted)",
       "sellPrice": "¥1,880",
       "location": "Police Station (5/10)",
@@ -14479,8 +14479,8 @@
     {
       "name": "Gimlet",
       "category": "Weapon",
-      "description": "A Western sword with a sharp tip. For .",
-      "effect": "For Protagonist. A Western sword with a sharp tip. For .",
+      "description": "A Western sword with a sharp tip..",
+      "effect": "For Protagonist. A Western sword with a sharp tip..",
       "price": "¥46,500",
       "sellPrice": "¥11,630",
       "location": "Police Station (1/1)",
@@ -14490,7 +14490,7 @@
     {
       "name": "Gladius",
       "category": "Weapon",
-      "description": "A short sword designed for thrusting. For .",
+      "description": "A short sword designed for thrusting..",
       "effect": "For Protagonist. +10 HP",
       "price": "¥2,600 / ¥2,080 (discounted)",
       "sellPrice": "¥650",
@@ -14688,8 +14688,8 @@
     {
       "name": "Holy Knight Sword",
       "category": "Weapon",
-      "description": "A sword that changes attack affinity to Light. For .",
-      "effect": "For Protagonist. A sword that changes attack affinity to Light. For .",
+      "description": "A sword that changes attack affinity to Light..",
+      "effect": "For Protagonist. A sword that changes attack affinity to Light..",
       "price": "Black Sword x1, Black Quartz x5",
       "sellPrice": "¥3,000",
       "location": "Mayoido Antiques",
@@ -14765,7 +14765,7 @@
     {
       "name": "Iron Edge",
       "category": "Weapon",
-      "description": "A sturdy, curved sword that can cut through iron. For .",
+      "description": "A sturdy, curved sword that can cut through iron..",
       "effect": "For Protagonist. Endurance +1",
       "price": "¥6,100 / ¥4,880 (discounted)",
       "sellPrice": "¥1,530",
@@ -14853,7 +14853,7 @@
     {
       "name": "Kaneshige",
       "category": "Weapon",
-      "description": "High likelihood to Repel physical attacks. For .",
+      "description": "High likelihood to Repel physical attacks..",
       "effect": "For Protagonist. +High Counter",
       "price": "Prime Nihil Blade x1, Gold Quartz x2",
       "sellPrice": "¥9,800",
@@ -14919,8 +14919,8 @@
     {
       "name": "Kogarasumaru",
       "category": "Weapon",
-      "description": "A Japanese sword passed down by the Taira clan. For .",
-      "effect": "For Protagonist. A Japanese sword passed down by the Taira clan. For .",
+      "description": "A Japanese sword passed down by the Taira clan..",
+      "effect": "For Protagonist. A Japanese sword passed down by the Taira clan..",
       "price": "¥28,600",
       "sellPrice": "¥7,150",
       "location": "Police Station (10/6)",
@@ -14996,7 +14996,7 @@
     {
       "name": "Long Wakizashi",
       "category": "Weapon",
-      "description": "A traditional Japanese sword. For .",
+      "description": "A traditional Japanese sword..",
       "effect": "For Protagonist. Magic +1 / Agility +1",
       "price": "",
       "sellPrice": "¥1,250",
@@ -15018,7 +15018,7 @@
     {
       "name": "Lucifer's Blade",
       "category": "Weapon",
-      "description": "A sword that strengthens magic attacks. For .",
+      "description": "A sword that strengthens magic attacks..",
       "effect": "For Protagonist. All stats +7 / +Magic Ability",
       "price": "Fallen Angel Wing x1, Gold Quartz x10, Ruby x10",
       "sellPrice": "¥22,500",
@@ -15183,7 +15183,7 @@
     {
       "name": "Myohou Muramasa",
       "category": "Weapon",
-      "description": "A sword that changes attack affinity to Dark. For .",
+      "description": "A sword that changes attack affinity to Dark..",
       "effect": "For Protagonist. +Dark Amp",
       "price": "",
       "sellPrice": "¥10,000",
@@ -15194,7 +15194,7 @@
     {
       "name": "Nameless Katana",
       "category": "Weapon",
-      "description": "A fusion sword that is simple but well-forged. For .",
+      "description": "A fusion sword that is simple but well-forged..",
       "effect": "For Protagonist. All stats +1",
       "price": "Black Sword x1, Malachite x1",
       "sellPrice": "¥3,100",
@@ -15238,7 +15238,7 @@
     {
       "name": "Nikkari Aoe",
       "category": "Weapon",
-      "description": "A sword said to have slayed ancient demons. For .",
+      "description": "A sword said to have slayed ancient demons..",
       "effect": "For Protagonist. +Fear (high)",
       "price": "Black Sword x1, Malachite x3, Black Quartz x2",
       "sellPrice": "¥3,630",
@@ -15315,7 +15315,7 @@
     {
       "name": "Omokage",
       "category": "Weapon",
-      "description": "A sharp sword with a reflective polish. For .",
+      "description": "A sharp sword with a reflective polish..",
       "effect": "For Protagonist. +Light evasion (low)",
       "price": "¥20,300",
       "sellPrice": "¥5,080",
@@ -15326,7 +15326,7 @@
     {
       "name": "Onimaru Kunitsuna",
       "category": "Weapon",
-      "description": "A short sword whose slash brings disaster. For .",
+      "description": "A short sword whose slash brings disaster..",
       "effect": "For Protagonist. +Random ailment (low)",
       "price": "",
       "sellPrice": "¥100",
@@ -15370,7 +15370,7 @@
     {
       "name": "Outenta Mitsuyo",
       "category": "Weapon",
-      "description": "Medium likelihood to Repel physical attacks. For .",
+      "description": "Medium likelihood to Repel physical attacks..",
       "effect": "For Protagonist. +Counterstrike",
       "price": "Nihil Blade x1, Black Quartz x5",
       "sellPrice": "¥5,330",
@@ -15480,7 +15480,7 @@
     {
       "name": "Pulsing Blade",
       "category": "Weapon",
-      "description": "A curved sword that seems to pulsate. For .",
+      "description": "A curved sword that seems to pulsate..",
       "effect": "For Protagonist. +30 HP",
       "price": "¥25,300",
       "sellPrice": "¥6,330",
@@ -15491,8 +15491,8 @@
     {
       "name": "Qi Xing Dao",
       "category": "Weapon",
-      "description": "A ceremonial katana powered by the stars. For .",
-      "effect": "For Protagonist. A ceremonial katana powered by the stars. For .",
+      "description": "A ceremonial katana powered by the stars..",
+      "effect": "For Protagonist. A ceremonial katana powered by the stars..",
       "price": "¥34,000",
       "sellPrice": "¥8,500",
       "location": "Police Station (11/6)",
@@ -15678,8 +15678,8 @@
     {
       "name": "Saber",
       "category": "Weapon",
-      "description": "A curved, easy-to-use sword. For .",
-      "effect": "For Protagonist. A curved, easy-to-use sword. For .",
+      "description": "A curved, easy-to-use sword..",
+      "effect": "For Protagonist. A curved, easy-to-use sword..",
       "price": "¥3,200 / ¥2,560 (discounted)",
       "sellPrice": "¥800",
       "location": "Police Station (4/21)",
@@ -15843,8 +15843,8 @@
     {
       "name": "Shishiou",
       "category": "Weapon",
-      "description": "A short sword made in the Heian period. For .",
-      "effect": "For Protagonist. A short sword made in the Heian period. For .",
+      "description": "A short sword made in the Heian period..",
+      "effect": "For Protagonist. A short sword made in the Heian period..",
       "price": "¥18,400 / ¥14,720 (discounted)",
       "sellPrice": "¥4,600",
       "location": "Police Station (8/8)",
@@ -15887,7 +15887,7 @@
     {
       "name": "Silver Saber",
       "category": "Weapon",
-      "description": "A Western sword with a silver blade. For .",
+      "description": "A Western sword with a silver blade..",
       "effect": "For Protagonist. Magic +2",
       "price": "¥8,150 / ¥6,520 (discounted)",
       "sellPrice": "¥2,040",
@@ -15898,8 +15898,8 @@
     {
       "name": "Sin Blade",
       "category": "Weapon",
-      "description": "An elegant sword with moon-like decorations. For .",
-      "effect": "For Protagonist. An elegant sword with moon-like decorations. For .",
+      "description": "An elegant sword with moon-like decorations..",
+      "effect": "For Protagonist. An elegant sword with moon-like decorations..",
       "price": "¥23,800",
       "sellPrice": "¥5,950",
       "location": "Police Station (9/7)",
@@ -16041,7 +16041,7 @@
     {
       "name": "Tajikarao Sword",
       "category": "Weapon",
-      "description": "A rugged sword blessed by the god of power. For .",
+      "description": "A rugged sword blessed by the god of power..",
       "effect": "For Protagonist. Strength +3",
       "price": "¥29,400",
       "sellPrice": "¥7,350",
@@ -16052,8 +16052,8 @@
     {
       "name": "Thunder Knuckles",
       "category": "Weapon",
-      "description": "Electrified gloves that change attack affinity Electricsic. For Sanada.",
-      "effect": "For Akihiko. Electrified gloves that change attack affinity Electricsic. For Sanada.",
+      "description": "Electrified gloves that change attack affinity to Electric. For Sanada.",
+      "effect": "For Akihiko. Electrified gloves that change attack affinity to Electric. For Sanada.",
       "price": "Ergotite Shard x1, Soul Sea Droplet x1, Topaz x5",
       "sellPrice": "¥4,400",
       "location": "Mayoido Antiques",
@@ -16074,8 +16074,8 @@
     {
       "name": "Tizona",
       "category": "Weapon",
-      "description": "A Western sword with a design inspired by a hero. For .",
-      "effect": "For Protagonist. A Western sword with a design inspired by a hero. For .",
+      "description": "A Western sword with a design inspired by a hero..",
+      "effect": "For Protagonist. A Western sword with a design inspired by a hero..",
       "price": "¥13,200 / ¥10,560 (discounted)",
       "sellPrice": "¥3,300",
       "location": "Police Station (7/18)",
@@ -16118,8 +16118,8 @@
     {
       "name": "Translucent Blade",
       "category": "Weapon",
-      "description": "A long sword that is almost see-through. For .",
-      "effect": "For Protagonist. A long sword that is almost see-through. For .",
+      "description": "A long sword that is almost see-through..",
+      "effect": "For Protagonist. A long sword that is almost see-through..",
       "price": "¥39,800",
       "sellPrice": "¥9,950",
       "location": "Police Station (12/10)",
@@ -16261,7 +16261,7 @@
     {
       "name": "Yggdrasword",
       "category": "Weapon",
-      "description": "A Western sword found inside a great tree. For .",
+      "description": "A Western sword found inside a great tree..",
       "effect": "For Protagonist. +Reduce Wind dmg (low)",
       "price": "¥15,200 / ¥12,160 (discounted)",
       "sellPrice": "¥3,800",

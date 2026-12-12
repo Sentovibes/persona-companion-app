@@ -1356,7 +1356,7 @@
     {
       "name": "Blue Shorts *",
       "category": "Armor",
-      "description": "A bathing suit for .",
+      "description": "A bathing suit.",
       "effect": "For Protagonist. Defense 80",
       "price": "¥300,000 / ¥225,000 (discounted)",
       "sellPrice": "¥75,000",
@@ -2478,7 +2478,7 @@
     {
       "name": "S.Outfit Main *",
       "category": "Armor",
-      "description": "Summer clothes for .",
+      "description": "Summer clothes.",
       "effect": "For Protagonist. Defense 95",
       "price": "",
       "sellPrice": "",
@@ -2797,7 +2797,7 @@
     {
       "name": "W.Outfit Main *",
       "category": "Armor",
-      "description": "Winter outfit for .",
+      "description": "Winter outfit.",
       "effect": "For Protagonist. Defense 60. +30 SP",
       "price": "",
       "sellPrice": "",

@@ -1922,10 +1922,23 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         dataLoader.getQuestGuides(game),
         loadVaultContext(args, ctx)
       ]);
+      const cleanWikiText = raw => {
+        if (!raw) return undefined;
+        return String(raw)
+          .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+          .replace(/(?<=[A-Za-z])N\d+\b/g, '')
+          .replace(/\s*†/g, '')
+          .replace(/\s*\*+$/g, '')
+          .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
+          .replace(/\u00a0/g, ' ')
+          .trim();
+      };
+      // Request names lost wiki leftovers ("04.0", "*", "sic") in the data; match old saved names too.
+      const requestNameKey = name => looseNorm(cleanWikiText(name) || '');
       const completedSet = new Set(
         (vault?.payload?.completedRequests || [])
           .filter(r => r.gameId === game && Boolean(r.episodeAigis) === aigis && r.isCompleted !== false)
-          .map(r => looseNorm(r.name))
+          .map(r => requestNameKey(r.name))
       );
 
       const q = normText(args.query);
@@ -1938,17 +1951,6 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
 
-      const cleanWikiText = raw => {
-        if (!raw) return undefined;
-        return String(raw)
-          .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
-          .replace(/(?<=[A-Za-z])N\d+\b/g, '')
-          .replace(/\s*†/g, '')
-          .replace(/\s*\*+$/g, '')
-          .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
-          .replace(/\u00a0/g, ' ')
-          .trim();
-      };
 
       // Map explicit request id -> array index (falls back to 1-based position)
       const indexById = new Map();
@@ -2010,7 +2012,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const filteredEntries = [];
       requests.forEach((r, idx) => {
-        const done = completedSet.has(looseNorm(r.name));
+        const done = completedSet.has(requestNameKey(r.name));
         if (args.pendingOnly && done) return;
         const unlock = effectiveUnlockInfo(idx);
         if (byDate !== null && unlock.ord !== null && unlock.ord > byDate) return;
@@ -2025,6 +2027,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const formatReward = raw => {
         if (!raw) return undefined;
         const s = cleanWikiText(raw).replace(/Lacross Stick\b/g, 'Lacrosse Stick');
+        // P3P rewards that differ by route are stored as "<male> (male) / <female> (female)".
+        const routeMatch = /^(.+?) \(male\) \/ (.+?) \(female\)$/.exec(s);
+        if (routeMatch && hasExplicitRoute) {
+          return args.femc ? routeMatch[2] : routeMatch[1];
+        }
         const splitMatch = /^(.+?x\d+)([A-Z].+?x\d+)$/.exec(s);
         if (splitMatch && hasExplicitRoute) {
           return args.femc ? splitMatch[2] : splitMatch[1];
@@ -2054,7 +2061,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
             location: cleanWikiText(r.location),
             reward: formatReward(r.reward),
             description: cleanWikiText(r.description || r.remarks || g?.solution || g?.guide),
-            completed: completedSet.has(looseNorm(r.name))
+            completed: completedSet.has(requestNameKey(r.name))
           };
         })
       };

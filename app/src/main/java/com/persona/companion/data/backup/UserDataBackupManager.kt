@@ -257,9 +257,10 @@ object UserDataBackupManager {
                     val aigis = obj.get("episodeAigis")?.takeIf { it.isJsonPrimitive }?.asBoolean
 
                     if (db.requestDao().getRequestCount(gameId) > 0) {
-                        val updated = db.requestDao().updateCompletion(name, gameId, aigis == true, completed)
+                        val current = db.requestDao().currentName(gameId, name)
+                        val updated = db.requestDao().updateCompletion(current, gameId, aigis == true, completed)
                         if (updated == 0 && aigis == null) {
-                            db.requestDao().updateCompletion(name, gameId, true, completed)
+                            db.requestDao().updateCompletion(current, gameId, true, completed)
                         }
                     } else {
                         val key = (if (aigis == true) RequestRepository.PENDING_AIGIS_PREFIX else RequestRepository.PENDING_PREFIX) + gameId

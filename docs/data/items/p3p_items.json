@@ -1378,7 +1378,7 @@
     {
       "name": "Blue Shorts*",
       "category": "Armor",
-      "description": "A bathing suit for .",
+      "description": "A bathing suit.",
       "effect": "For Male protagonist. Defense 80",
       "price": "¥300,000 / ¥225,000 (discounted)",
       "sellPrice": "¥150,000",
@@ -1554,7 +1554,7 @@
     {
       "name": "Dark Jacket*",
       "category": "Armor",
-      "description": "Winter outfit for .",
+      "description": "Winter outfit.",
       "effect": "For Male protagonist. Defense 60. +30 SP",
       "price": "",
       "sellPrice": "¥5,000",
@@ -2434,7 +2434,7 @@
     {
       "name": "S.Outfit Main*",
       "category": "Armor",
-      "description": "Summer clothes for .",
+      "description": "Summer clothes.",
       "effect": "For Male protagonist. Defense 95",
       "price": "",
       "sellPrice": "¥150,000",
@@ -5408,7 +5408,7 @@
       "effect": "A shiny, purple gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Arqa: Grieving Tiara, Maniacal Book,, Venus Eagle, Bestial Wheel,, Jealous Cupid, Phantom Mage, Phantom Master\nTanaka's Amazing Commodities - ¥5,980 (7/26; x3)\nYabbashah: Creation Relic, Insidious Maya, Ardent Dancer, Jupiter Eagle\nTziah: Growth Relic, Tranquil Idol\nHarabah: Hell Knight, Angry Table",
+      "location": "Arqa: Grieving Tiara, Maniacal Book, Venus Eagle, Bestial Wheel, Jealous Cupid, Phantom Mage, Phantom Master\nTanaka's Amazing Commodities - ¥5,980 (7/26; x3)\nYabbashah: Creation Relic, Insidious Maya, Ardent Dancer, Jupiter Eagle\nTziah: Growth Relic, Tranquil Idol\nHarabah: Hell Knight, Angry Table",
       "attack": null,
       "accuracy": null
     },
@@ -5419,7 +5419,7 @@
       "effect": "A transparent, turquoise gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Arqa: Frivolous Maya, Black Raven, Lustful Snake, Vicious Raven,, Adamant Beetle, Laughing Table,, Crying Table, Soul Dancer\nYabbashah: Lustful Snake, Shouting Tiara, Jupiter Eagle\nTziah: Liberating Idol, Writhing Tiara\nHarabah: Crazy Twins, Ruinous Idol\nAdamah: Light Balance",
+      "location": "Arqa: Frivolous Maya, Black Raven, Lustful Snake, Vicious Raven, Adamant Beetle, Laughing Table, Crying Table, Soul Dancer\nYabbashah: Lustful Snake, Shouting Tiara, Jupiter Eagle\nTziah: Liberating Idol, Writhing Tiara\nHarabah: Crazy Twins, Ruinous Idol\nAdamah: Light Balance",
       "attack": null,
       "accuracy": null
     },
@@ -5441,7 +5441,7 @@
       "effect": "A sparkling, green gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Yabbashah: Furious Gigas, Avenger Knight\nTanaka's Amazing Commodities - ¥4,980 (6/14; x3)\nMissing person reward (8/3; x6)\nTziah: Solid Castle, Order Giant,, Ill-fated Maya, Elegant Mother\nHarabah: Desirous Maya, Red Sigil\nAdamah: Wrathful Book, Death Castle",
+      "location": "Yabbashah: Furious Gigas, Avenger Knight\nTanaka's Amazing Commodities - ¥4,980 (6/14; x3)\nMissing person reward (8/3; x6)\nTziah: Solid Castle, Order Giant, Ill-fated Maya, Elegant Mother\nHarabah: Desirous Maya, Red Sigil\nAdamah: Wrathful Book, Death Castle",
       "attack": null,
       "accuracy": null
     },
@@ -5463,7 +5463,7 @@
       "effect": "A deep green gem, said to bring harmony.",
       "price": "",
       "sellPrice": "",
-      "location": "Arqa: Frivolous Maya, Killing Hand, Dancing Hand, Grieving Tiara,, Phantom Mage, Laughing Table, Spurious Book, Venus Eagle,, Vicious Raven, Haughty Maya, Maniacal Book, Dark Eagle,, Adamant Beetle, Crying Table\nMissing person reward (x20)\nElizabeth's Request #70 (x15)\nYabbashah: Creation Relic, Golden Beetle, Champion Knight, Silent Book, Avenger Knight, Shouting Tiara, Almighty Hand\nTziah: Constancy Relic, Tranquil Idol, Champion Knight, Magical Magus, Liberating Idol, Writhing Tiara, Elegant Mother, Regal Mother, Growth Relic, Wondrous Magus\nHarabah: Ruinous Idol, Hell Knight, Pistil Mother, Angry Table\nAdamah: Death Castle, Amenti Raven, Eternal Eagle, Wrathful Book, Emperor Beetle",
+      "location": "Arqa: Frivolous Maya, Killing Hand, Dancing Hand, Grieving Tiara, Phantom Mage, Laughing Table, Spurious Book, Venus Eagle, Vicious Raven, Haughty Maya, Maniacal Book, Dark Eagle, Adamant Beetle, Crying Table\nMissing person reward (x20)\nElizabeth's Request #70 (x15)\nYabbashah: Creation Relic, Golden Beetle, Champion Knight, Silent Book, Avenger Knight, Shouting Tiara, Almighty Hand\nTziah: Constancy Relic, Tranquil Idol, Champion Knight, Magical Magus, Liberating Idol, Writhing Tiara, Elegant Mother, Regal Mother, Growth Relic, Wondrous Magus\nHarabah: Ruinous Idol, Hell Knight, Pistil Mother, Angry Table\nAdamah: Death Castle, Amenti Raven, Eternal Eagle, Wrathful Book, Emperor Beetle",
       "attack": null,
       "accuracy": null
     },
@@ -5562,7 +5562,7 @@
       "effect": "Black gemstone. It's Greek for \"claw.\"",
       "price": "",
       "sellPrice": "",
-      "location": "Arqa: Wild Beast, Dancing Hand, Enslaved Beast, Heat Balance,, Spurious Book, Sky Balance, Killing Hand, Haughty Maya, Sky Balance\nTanaka's Amazing Commodities - ¥12,800 (8/17; x3)\nYabbashah: Silent Book, Justice Sword,, Devoted Cupid, Almighty Hand\nTziah: Magical Magus, Wondrous Magus\nHarabah: Pistil Mother, Apostate Tower",
+      "location": "Arqa: Wild Beast, Dancing Hand, Enslaved Beast, Heat Balance, Spurious Book, Sky Balance, Killing Hand, Haughty Maya, Sky Balance\nTanaka's Amazing Commodities - ¥12,800 (8/17; x3)\nYabbashah: Silent Book, Justice Sword, Devoted Cupid, Almighty Hand\nTziah: Magical Magus, Wondrous Magus\nHarabah: Pistil Mother, Apostate Tower",
       "attack": null,
       "accuracy": null
     },
@@ -5573,7 +5573,7 @@
       "effect": "White gemstone that reflects many colors.",
       "price": "",
       "sellPrice": "",
-      "location": "Yabbashah: Phantom Lord, Killer Twins\nTanaka's Amazing Commodities - ¥9,980 (8/23; x2)\nElizabeth's Request #69 (x3)\nPriestess Door - Vision Quest (x20, x5)\nTziah: Hakurou Musha, Killer Drive,, Mighty Cyclops, Death Twins\nHarabah: Apostate Tower, Iron Dice,, Hakurou Musha, Immoral Snake\nAdamah: Infinite Sand, Royal Dancer, Emperor Beetle",
+      "location": "Yabbashah: Phantom Lord, Killer Twins\nTanaka's Amazing Commodities - ¥9,980 (8/23; x2)\nElizabeth's Request #69 (x3)\nPriestess Door - Vision Quest (x20, x5)\nTziah: Hakurou Musha, Killer Drive, Mighty Cyclops, Death Twins\nHarabah: Apostate Tower, Iron Dice, Hakurou Musha, Immoral Snake\nAdamah: Infinite Sand, Royal Dancer, Emperor Beetle",
       "attack": null,
       "accuracy": null
     },
@@ -5606,7 +5606,7 @@
       "effect": "Deep blue gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Yabbashah: Magical Magus (x2), Jotun of Power\nTanaka's Amazing Commodities - ¥19,800 (11/8; x2)\nThe Hierophant Door - Vision Quest (x20, x5)\nTziah: Brave Wheel, Minotaur III, Flowing Sand, Scarlet Turret\nHarabah: Perpetual Sand, Scarlet Turret\nAdamah: Doom Sword, Devious Maya,, Onnen Musha, Wicked Turret",
+      "location": "Yabbashah: Magical Magus (x2), Jotun of Power\nTanaka's Amazing Commodities - ¥19,800 (11/8; x2)\nThe Hierophant Door - Vision Quest (x20, x5)\nTziah: Brave Wheel, Minotaur III, Flowing Sand, Scarlet Turret\nHarabah: Perpetual Sand, Scarlet Turret\nAdamah: Doom Sword, Devious Maya, Onnen Musha, Wicked Turret",
       "attack": null,
       "accuracy": null
     },
@@ -5617,7 +5617,7 @@
       "effect": "Pale brown gemstone.",
       "price": "",
       "sellPrice": "",
-      "location": "Yabbashah: Dogmatic Tower, Mind Dice\nTanaka's Amazing Commodities - ¥45,000 (10/18; x3)\nThe Hermit Door - Vision Quest (x20, x5)\nTziah: Death Seeker, Blue Sigil\nHarabah: Judgement Sword, Curse Dice, Battle Wheel\nAdamah: Bigoted Maya, Slaughter Drive,, Harmony Giant, Carnal Snake",
+      "location": "Yabbashah: Dogmatic Tower, Mind Dice\nTanaka's Amazing Commodities - ¥45,000 (10/18; x3)\nThe Hermit Door - Vision Quest (x20, x5)\nTziah: Death Seeker, Blue Sigil\nHarabah: Judgement Sword, Curse Dice, Battle Wheel\nAdamah: Bigoted Maya, Slaughter Drive, Harmony Giant, Carnal Snake",
       "attack": null,
       "accuracy": null
     },
@@ -8614,7 +8614,7 @@
       "accuracy": "100"
     },
     {
-      "name": "Lacross Stick",
+      "name": "Lacrosse Stick",
       "category": "Weapon",
       "description": "A sturdy wooden stick.",
       "effect": "For Female protagonist. +Crit rate up (high)",

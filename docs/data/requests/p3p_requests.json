@@ -33,7 +33,7 @@
         "available": "4/30",
         "deadline": "-",
         "details": "Have you tried a Muscle Drink? I am curious how it tastes. Can you please bring me one?",
-        "reward": "Dark Jacket x1Angora Sweater x1",
+        "reward": "Dark Jacket x1 (male) / Angora Sweater x1 (female)",
         "difficulty": "★☆☆☆☆",
         "notes": "Aohige Pharmacy (4/22); Tanaka's Amazing Commodities (5/3 / 6/21); Common chests within Tartarus and Monad",
         "sortOrder": 2
@@ -120,7 +120,7 @@
         "category": "List of Requests",
         "subcategory": "Persona 3 Portable",
         "id": "10",
-        "name": "Retrieve 3 Snake Scale. sic",
+        "name": "Retrieve 3 Snake Scale.",
         "available": "6/13",
         "deadline": "7/5",
         "details": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.",
@@ -163,7 +163,7 @@
         "available": "6/10",
         "deadline": "-",
         "details": "I heard there's a creepy-looking model in your world that's used for scientific study. I'd like to see it.",
-        "reward": "Legendary Cleaver x1Beam Naginata x1",
+        "reward": "Legendary Cleaver x1 (male) / Beam Naginata x1 (female)",
         "difficulty": "★★★☆☆",
         "notes": "Retrieve the Anatomical Model from the school Laboratory",
         "sortOrder": 12
@@ -215,7 +215,7 @@
         "available": "Complete #13",
         "deadline": "-",
         "details": "I'd like to listen to a song that is associated with your school...",
-        "reward": "Raglan T-Shirt x1Orange Cutsew x1",
+        "reward": "Raglan T-Shirt x1 (male) / Orange Cutsew x1 (female)",
         "difficulty": "★☆☆☆☆",
         "notes": "Retrieve from the school PA Room",
         "sortOrder": 16
@@ -267,7 +267,7 @@
         "available": "Complete #14",
         "deadline": "-",
         "details": "Defeat the Supreme Hand, a rare monster in the 3rd block, Yabbashah, to retrieve 1 Bronze Medal.",
-        "reward": "Steel Pipe x1Lacross Stick x1",
+        "reward": "Steel Pipe x1 (male) / Lacrosse Stick x1 (female)",
         "difficulty": "★★★★☆",
         "notes": "-",
         "sortOrder": 20
@@ -432,7 +432,7 @@
         "category": "List of Requests",
         "subcategory": "Persona 3 Portable",
         "id": "34",
-        "name": "Retrieve 3 Gold Handguard. sic",
+        "name": "Retrieve 3 Gold Handguard.",
         "available": "9/6",
         "deadline": "10/2",
         "details": "Defeat Hakurou Mushas in the 4th block, Tziah, that are surrounded by a red glow to retrieve 3 Gold Handguards.",
@@ -490,7 +490,7 @@
         "details": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...",
         "reward": "Scrub Brush x1",
         "difficulty": "★★★★☆",
-        "notes": "Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64",
+        "notes": "Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64",
         "sortOrder": 37
     },
     {
@@ -631,7 +631,7 @@
         "available": "12/4",
         "deadline": "12/29",
         "details": "Defeat Perpetual Sands on floors 202-210 of the 5th block, Harabah, to retrieve 3 Sand of Time.",
-        "reward": "Amakuni x1Atlus Stick x1",
+        "reward": "Amakuni x1 (male) / Atlus Stick x1 (female)",
         "difficulty": "★★★☆☆",
         "notes": "-",
         "sortOrder": 48
@@ -787,7 +787,7 @@
         "available": "10/5",
         "deadline": "-",
         "details": "I would like to see the \"helm\" from the Sengoku era... I heard that there is one who is never without it.",
-        "reward": "Final Armor x1Knee-High Maid x1",
+        "reward": "Final Armor x1 (male) / Knee-High Maid x1 (female)",
         "difficulty": "★★★☆☆",
         "notes": "Accept the request, then visit the Faculty Office seven times",
         "sortOrder": 60

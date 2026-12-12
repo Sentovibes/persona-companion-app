@@ -117,7 +117,7 @@
       },
       {
         "id": "17",
-        "title": "Fusion Series #1: 04.0Emperor, Oberon",
+        "title": "Fusion Series #1: Emperor, Oberon",
         "requirement": "Silky + Archangel = Oberon (with Mazio); Unlocks #25 & #31",
         "reward": "Female Uniforms (W)",
         "walkthrough": "Instructions: Silky + Archangel = Oberon (with Mazio); Unlocks #25 & #31.\n\nAvailable from: Complete #5. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Female Uniforms (W)."
@@ -173,7 +173,7 @@
       },
       {
         "id": "25",
-        "title": "Fusion Series #2: 07.0Chariot, Mithras",
+        "title": "Fusion Series #2: Chariot, Mithras",
         "requirement": "Jack-o'-Lantern + Tam Lin; Level to 26 via Social Links or battles; Unlocks #35",
         "reward": "Male Winter Garb",
         "walkthrough": "Instructions: Jack-o'-Lantern + Tam Lin; Level to 26 via Social Links or battles; Unlocks #35.\n\nAvailable from: Complete #17. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Male Winter Garb."
@@ -243,9 +243,9 @@
       },
       {
         "id": "35",
-        "title": "Fusion Series #3: 09.0Hermit, Mothman",
+        "title": "Fusion Series #3: Hermit, Mothman",
         "requirement": "Hua Po (with Agilao) + Flauros\nMatador + Queen Medb; Use an Agilao Skill Card on Mothman",
-        "reward": "Maid Outfit *",
+        "reward": "Maid Outfit",
         "walkthrough": "Instructions: Hua Po (with Agilao) + Flauros\nMatador + Queen Medb; Use an Agilao Skill Card on Mothman.\n\nAvailable from: Complete #25. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Maid Outfit *."
       },
       {
@@ -378,7 +378,7 @@
         "id": "54",
         "title": "Attempt a hundred shrine visits.",
         "requirement": "Pray at Naganaki Shrine on three separate days; Does not use up any time; Unlocks #67",
-        "reward": "Lime Swimwear *",
+        "reward": "Lime Swimwear",
         "walkthrough": "Instructions: Pray at Naganaki Shrine on three separate days; Does not use up any time; Unlocks #67.\n\nAvailable from: 8/8. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Lime Swimwear *."
       },
       {
@@ -432,14 +432,14 @@
       },
       {
         "id": "62",
-        "title": "Fusion Series #4: 06.0Lovers, Titania",
+        "title": "Fusion Series #4: Lovers, Titania",
         "requirement": "Black Frost (with Matarukaja) + Throne (Dominion only works once leveled up); Unlocks #71",
         "reward": "Male Uniforms (S)",
         "walkthrough": "Instructions: Black Frost (with Matarukaja) + Throne (Dominion only works once leveled up); Unlocks #71.\n\nAvailable from: 9/10. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Male Uniforms (S)."
       },
       {
         "id": "63",
-        "title": "Fusion Series #5: 01.0Magician, Rangda",
+        "title": "Fusion Series #5: Magician, Rangda",
         "requirement": "Thoth + Girimekhala; Level to 54+ via Social Links or battle; Unlocks #72",
         "reward": "Female Summer Garb",
         "walkthrough": "Instructions: Thoth + Girimekhala; Level to 54+ via Social Links or battle; Unlocks #72.\n\nAvailable from: 9/10. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Female Summer Garb."
@@ -495,16 +495,16 @@
       },
       {
         "id": "71",
-        "title": "Fusion Series #6: 11.0Strength, Siegfried",
+        "title": "Fusion Series #6: Strength, Siegfried",
         "requirement": "Hanuman (with Endure) + Atavaka\nHecatoncheires (Lvl 48 with Endure) + Shiki-Ouji",
-        "reward": "Sky Sundress *",
+        "reward": "Sky Sundress",
         "walkthrough": "Instructions: Hanuman (with Endure) + Atavaka\nHecatoncheires (Lvl 48 with Endure) + Shiki-Ouji.\n\nAvailable from: Complete #62. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Sky Sundress *."
       },
       {
         "id": "72",
-        "title": "Fusion Series #7: 05.0Hierophant, Daisoujou",
+        "title": "Fusion Series #7: Hierophant, Daisoujou",
         "requirement": "Rangda + Succubus = Suzaku; Level to 56 via Social Links or battle; Suzaku (with Regenerate 3) + Hariti / Hecatoncheires\nQitian Dasheng (with Regenerate 3) + Thunderbird",
-        "reward": "Blue Shorts *",
+        "reward": "Blue Shorts",
         "walkthrough": "Instructions: Rangda + Succubus = Suzaku; Level to 56 via Social Links or battle; Suzaku (with Regenerate 3) + Hariti / Hecatoncheires\nQitian Dasheng (with Regenerate 3) + Thunderbird.\n\nAvailable from: Complete #63. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Blue Shorts *."
       },
       {
@@ -600,14 +600,14 @@
       },
       {
         "id": "86",
-        "title": "Fusion Series #8: 13.0Death, Alice",
+        "title": "Fusion Series #8: Death, Alice",
         "requirement": "Special Fusion: Pixie + Lilim + Narcissus + Titania",
-        "reward": "Maid Outfit *",
+        "reward": "Maid Outfit",
         "walkthrough": "Instructions: Special Fusion: Pixie + Lilim + Narcissus + Titania.\n\nAvailable from: 11/6. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Maid Outfit *."
       },
       {
         "id": "87",
-        "title": "Fusion Series #9: 00.0Fool, Loki",
+        "title": "Fusion Series #9: Fool, Loki",
         "requirement": "Succubus + Seth; Level to 75 via Social Links or battle; Allows the creation of Masakado",
         "reward": "Masakados",
         "walkthrough": "Instructions: Succubus + Seth; Level to 75 via Social Links or battle; Allows the creation of Masakado.\n\nAvailable from: 11/6. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Masakados."
@@ -644,14 +644,14 @@
         "id": "92",
         "title": "Go clean a restroom.",
         "requirement": "Head to Port Island Station and clean the restroom above the cinema (select \"Scrub hard\" twice)",
-        "reward": "Maid Outfit *",
+        "reward": "Maid Outfit",
         "walkthrough": "Instructions: Head to Port Island Station and clean the restroom above the cinema (select \"Scrub hard\" twice).\n\nAvailable from: 11/6. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Maid Outfit *."
       },
       {
         "id": "93",
         "title": "Go water the flowers.",
         "requirement": "Interact with the flowers on the school rooftop",
-        "reward": "Maid Outfit *",
+        "reward": "Maid Outfit",
         "walkthrough": "Instructions: Interact with the flowers on the school rooftop.\n\nAvailable from: 11/6. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Maid Outfit *."
       },
       {
@@ -684,7 +684,7 @@
       },
       {
         "id": "98",
-        "title": "Fusion Series #10: 16.0Tower, Masakado",
+        "title": "Fusion Series #10: Tower, Masakado",
         "requirement": "Setanta (Lvl 31 with Charge) + Jack-o'-Lantern = Jikokuten; Jikokuten + Zouchouten + Koumokuten + Bishamonten",
         "reward": "Nihil White Model x2",
         "walkthrough": "Instructions: Setanta (Lvl 31 with Charge) + Jack-o'-Lantern = Jikokuten; Jikokuten + Zouchouten + Koumokuten + Bishamonten.\n\nAvailable from: Complete all fusion-related tasks. Deadline: -.\n\nReturn to Elizabeth in the Velvet Room once completed to claim your reward: Nihil White Model x2."
@@ -781,7 +781,7 @@
       },
       {
         "id": "10",
-        "title": "Retrieve 3 Snake Scale. sic",
+        "title": "Retrieve 3 Snake Scale.",
         "requirement": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.",
         "reward": "¥46,000",
         "walkthrough": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.\nAvailable: 06/10 | Deadline: 07/06"
@@ -1139,9 +1139,9 @@
       {
         "id": "61",
         "title": "Perform Cadenza.",
-        "requirement": "Please perform the Fusion Skill Cadenza sic. You will need Apsaras and a Persona that's an expert harpist.",
+        "requirement": "Please perform the Fusion Skill Cadenza. You will need Apsaras and a Persona that's an expert harpist.",
         "reward": "Agilao Gem x5",
-        "walkthrough": "Please perform the Fusion Skill Cadenza sic. You will need Apsaras and a Persona that's an expert harpist.\n\nTip & Location: With both Apsaras and Orpheus in stock, perform Cadenza in battle\nAvailable: 04/30 | Deadline: -"
+        "walkthrough": "Please perform the Fusion Skill Cadenza. You will need Apsaras and a Persona that's an expert harpist.\n\nTip & Location: With both Apsaras and Orpheus in stock, perform Cadenza in battle\nAvailable: 04/30 | Deadline: -"
       },
       {
         "id": "62",
@@ -1433,7 +1433,7 @@
         "id": "3",
         "title": "I'd like to sip a Muscle Drink.",
         "requirement": "Have you tried a Muscle Drink? I am curious how it tastes. Can you please bring me one?",
-        "reward": "Dark Jacket x1Angora Sweater x1",
+        "reward": "Dark Jacket x1",
         "walkthrough": "Have you tried a Muscle Drink? I am curious how it tastes. Can you please bring me one?\n\nGuide & Location: Aohige Pharmacy (4/22); Tanaka's Amazing Commodities (5/3 / 6/21); Common chests within Tartarus and Monad\nAvailable: 4/30 | Deadline: -"
       },
       {
@@ -1480,7 +1480,7 @@
       },
       {
         "id": "10",
-        "title": "Retrieve 3 Snake Scale. sic",
+        "title": "Retrieve 3 Snake Scale.",
         "requirement": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.",
         "reward": "¥46,000",
         "walkthrough": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.\nAvailable: 6/13 | Deadline: 7/5"
@@ -1503,7 +1503,7 @@
         "id": "13",
         "title": "Retrieve the shell of a man.",
         "requirement": "I heard there's a creepy-looking model in your world that's used for scientific study. I'd like to see it.",
-        "reward": "Legendary Cleaver x1Beam Naginata x1",
+        "reward": "Legendary Cleaver x1",
         "walkthrough": "I heard there's a creepy-looking model in your world that's used for scientific study. I'd like to see it.\n\nGuide & Location: Retrieve the Anatomical Model from the school Laboratory\nAvailable: 6/10 | Deadline: -"
       },
       {
@@ -1531,7 +1531,7 @@
         "id": "17",
         "title": "I'd like some funky school music.",
         "requirement": "I'd like to listen to a song that is associated with your school...",
-        "reward": "Raglan T-Shirt x1Orange Cutsew x1",
+        "reward": "Raglan T-Shirt x1",
         "walkthrough": "I'd like to listen to a song that is associated with your school...\n\nGuide & Location: Retrieve from the school PA Room\nAvailable: Complete #13 | Deadline: -"
       },
       {
@@ -1559,7 +1559,7 @@
         "id": "21",
         "title": "Retrieve 1 Bronze Medal.",
         "requirement": "Defeat the Supreme Hand, a rare monster in the 3rd block, Yabbashah, to retrieve 1 Bronze Medal.",
-        "reward": "Steel Pipe x1Lacross Stick x1",
+        "reward": "Steel Pipe x1",
         "walkthrough": "Defeat the Supreme Hand, a rare monster in the 3rd block, Yabbashah, to retrieve 1 Bronze Medal.\nAvailable: Complete #14 | Deadline: -"
       },
       {
@@ -1648,7 +1648,7 @@
       },
       {
         "id": "34",
-        "title": "Retrieve 3 Gold Handguard. sic",
+        "title": "Retrieve 3 Gold Handguard.",
         "requirement": "Defeat Hakurou Mushas in the 4th block, Tziah, that are surrounded by a red glow to retrieve 3 Gold Handguards.",
         "reward": "Bus Stop Sign",
         "walkthrough": "Defeat Hakurou Mushas in the 4th block, Tziah, that are surrounded by a red glow to retrieve 3 Gold Handguards.\nAvailable: 9/6 | Deadline: 10/2"
@@ -1679,7 +1679,7 @@
         "title": "I'd like to try sushi.",
         "requirement": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...",
         "reward": "Scrub Brush x1",
-        "walkthrough": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...\n\nGuide & Location: Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64\nAvailable: 10/5 | Deadline: -"
+        "walkthrough": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...\n\nGuide & Location: Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64\nAvailable: 10/5 | Deadline: -"
       },
       {
         "id": "39",
@@ -1755,7 +1755,7 @@
         "id": "49",
         "title": "Retrieve 3 Sand of Time.",
         "requirement": "Defeat Perpetual Sands on floors 202-210 of the 5th block, Harabah, to retrieve 3 Sand of Time.",
-        "reward": "Amakuni x1Atlus Stick x1",
+        "reward": "Amakuni x1",
         "walkthrough": "Defeat Perpetual Sands on floors 202-210 of the 5th block, Harabah, to retrieve 3 Sand of Time.\nAvailable: 12/4 | Deadline: 12/29"
       },
       {
@@ -1839,7 +1839,7 @@
         "id": "61",
         "title": "Bring me a Sengoku-era helm.",
         "requirement": "I would like to see the \"helm\" from the Sengoku era... I heard that there is one who is never without it.",
-        "reward": "Final Armor x1Knee-High Maid x1",
+        "reward": "Final Armor x1",
         "walkthrough": "I would like to see the \"helm\" from the Sengoku era... I heard that there is one who is never without it.\n\nGuide & Location: Accept the request, then visit the Faculty Office seven times\nAvailable: 10/5 | Deadline: -"
       },
       {
@@ -1999,7 +1999,7 @@
         "id": "3",
         "title": "I'd like to sip a Muscle Drink.",
         "requirement": "Have you tried a Muscle Drink? I am curious how it tastes. Can you please bring me one?",
-        "reward": "Dark Jacket x1Angora Sweater x1",
+        "reward": "Angora Sweater x1",
         "walkthrough": "Have you tried a Muscle Drink? I am curious how it tastes. Can you please bring me one?\n\nGuide & Location: Aohige Pharmacy (4/22); Tanaka's Amazing Commodities (5/3 / 6/21); Common chests within Tartarus and Monad\nAvailable: 4/30 | Deadline: -"
       },
       {
@@ -2046,7 +2046,7 @@
       },
       {
         "id": "10",
-        "title": "Retrieve 3 Snake Scale. sic",
+        "title": "Retrieve 3 Snake Scale.",
         "requirement": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.",
         "reward": "¥46,000",
         "walkthrough": "Defeat the Lustful Snakes in the 2nd block, Arqa, that are surrounded by a red glow to retrieve 3 Snake Scales.\nAvailable: 6/13 | Deadline: 7/5"
@@ -2069,7 +2069,7 @@
         "id": "13",
         "title": "Retrieve the shell of a man.",
         "requirement": "I heard there's a creepy-looking model in your world that's used for scientific study. I'd like to see it.",
-        "reward": "Legendary Cleaver x1Beam Naginata x1",
+        "reward": "Beam Naginata x1",
         "walkthrough": "I heard there's a creepy-looking model in your world that's used for scientific study. I'd like to see it.\n\nGuide & Location: Retrieve the Anatomical Model from the school Laboratory\nAvailable: 6/10 | Deadline: -"
       },
       {
@@ -2097,7 +2097,7 @@
         "id": "17",
         "title": "I'd like some funky school music.",
         "requirement": "I'd like to listen to a song that is associated with your school...",
-        "reward": "Raglan T-Shirt x1Orange Cutsew x1",
+        "reward": "Orange Cutsew x1",
         "walkthrough": "I'd like to listen to a song that is associated with your school...\n\nGuide & Location: Retrieve from the school PA Room\nAvailable: Complete #13 | Deadline: -"
       },
       {
@@ -2125,7 +2125,7 @@
         "id": "21",
         "title": "Retrieve 1 Bronze Medal.",
         "requirement": "Defeat the Supreme Hand, a rare monster in the 3rd block, Yabbashah, to retrieve 1 Bronze Medal.",
-        "reward": "Steel Pipe x1Lacross Stick x1",
+        "reward": "Lacrosse Stick x1",
         "walkthrough": "Defeat the Supreme Hand, a rare monster in the 3rd block, Yabbashah, to retrieve 1 Bronze Medal.\nAvailable: Complete #14 | Deadline: -"
       },
       {
@@ -2214,7 +2214,7 @@
       },
       {
         "id": "34",
-        "title": "Retrieve 3 Gold Handguard. sic",
+        "title": "Retrieve 3 Gold Handguard.",
         "requirement": "Defeat Hakurou Mushas in the 4th block, Tziah, that are surrounded by a red glow to retrieve 3 Gold Handguards.",
         "reward": "Bus Stop Sign",
         "walkthrough": "Defeat Hakurou Mushas in the 4th block, Tziah, that are surrounded by a red glow to retrieve 3 Gold Handguards.\nAvailable: 9/6 | Deadline: 10/2"
@@ -2245,7 +2245,7 @@
         "title": "I'd like to try sushi.",
         "requirement": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...",
         "reward": "Scrub Brush x1",
-        "walkthrough": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...\n\nGuide & Location: Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64\nAvailable: 10/5 | Deadline: -"
+        "walkthrough": "I've heard there's a food in your world called \"sushi.\" I'd like to try it someday...\n\nGuide & Location: Get Inari Sushi from Naganaki Shrine, requires high Academics ; Unlocks #64\nAvailable: 10/5 | Deadline: -"
       },
       {
         "id": "39",
@@ -2321,7 +2321,7 @@
         "id": "49",
         "title": "Retrieve 3 Sand of Time.",
         "requirement": "Defeat Perpetual Sands on floors 202-210 of the 5th block, Harabah, to retrieve 3 Sand of Time.",
-        "reward": "Amakuni x1Atlus Stick x1",
+        "reward": "Atlus Stick x1",
         "walkthrough": "Defeat Perpetual Sands on floors 202-210 of the 5th block, Harabah, to retrieve 3 Sand of Time.\nAvailable: 12/4 | Deadline: 12/29"
       },
       {
@@ -2405,7 +2405,7 @@
         "id": "61",
         "title": "Bring me a Sengoku-era helm.",
         "requirement": "I would like to see the \"helm\" from the Sengoku era... I heard that there is one who is never without it.",
-        "reward": "Final Armor x1Knee-High Maid x1",
+        "reward": "Knee-High Maid x1",
         "walkthrough": "I would like to see the \"helm\" from the Sengoku era... I heard that there is one who is never without it.\n\nGuide & Location: Accept the request, then visit the Faculty Office seven times\nAvailable: 10/5 | Deadline: -"
       },
       {
@@ -3760,21 +3760,21 @@
     "quests": [
       {
         "id": "01",
-        "title": "Beware the Clingy Ex-boyfriend*",
+        "title": "Beware the Clingy Ex-boyfriend",
         "requirement": "Target: Natsuhiko Nakanohara (Obariyon) | Area: Qimranut: Area 1",
         "reward": "Attachment Pearl (accessory)",
         "walkthrough": "Target Name: Natsuhiko Nakanohara\nDemon Form: Obariyon\nLocation: Qimranut: Area 1\nWeakness: Elec\nDifficulty: D\nAvailable Date / Trigger: 5/7\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "02",
-        "title": "The Bark and Bite of a Bully*",
+        "title": "The Bark and Bite of a Bully",
         "requirement": "Target: Daisuke Takanashi (Jack Frost) | Area: Aiyatsbus: Area 2",
         "reward": "Protein (consumable)",
         "walkthrough": "Target Name: Daisuke Takanashi\nDemon Form: Jack Frost\nLocation: Aiyatsbus: Area 2\nWeakness: None\nDifficulty: D\nAvailable Date / Trigger: 5/9\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "03",
-        "title": "One Who Bullies Bullies*",
+        "title": "One Who Bullies Bullies",
         "requirement": "Target: Yoshimori Sakoda (Black Frost) | Area: Aiyatsbus: Area 5",
         "reward": "Evil Snow Crystal (key item)",
         "walkthrough": "Target Name: Yoshimori Sakoda\nDemon Form: Black Frost\nLocation: Aiyatsbus: Area 5\nWeakness: Bless\nDifficulty: D\nAvailable Date / Trigger: Complete previous mission, Moon Confidant rank 3\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
@@ -3788,14 +3788,14 @@
       },
       {
         "id": "05",
-        "title": "Sadism Is Just a Sign of Love*",
+        "title": "Sadism Is Just a Sign of Love",
         "requirement": "Target: Hikari Shimizu (Yaksini) | Area: Aiyatsbus: Area 7",
         "reward": "Whip Sword (weapon)",
         "walkthrough": "Target Name: Hikari Shimizu\nDemon Form: Yaksini\nLocation: Aiyatsbus: Area 7\nWeakness: Fire/Bless\nDifficulty: D\nAvailable Date / Trigger: 6/6\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire/Bless or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "06",
-        "title": "Part-time Job, Full-time Hell*",
+        "title": "Part-time Job, Full-time Hell",
         "requirement": "Target: Nozomi Odo (Setanta) | Area: Chemdah: Area 1",
         "reward": "Chinese Sweets (book)",
         "walkthrough": "Target Name: Nozomi Odo\nDemon Form: Setanta\nLocation: Chemdah: Area 1\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 6/6\nStrategy: Find the Shadow on the indicated Mementos floor, exploit elemental attacks or use physical crits to knock them down for an All-Out Attack."
@@ -3823,14 +3823,14 @@
       },
       {
         "id": "10",
-        "title": "The Lovesick Cyberstalking Girl*",
+        "title": "The Lovesick Cyberstalking Girl",
         "requirement": "Target: Yumeko Mogami (Bugs) | Area: Chemdah: Area 8",
         "reward": "Sticky Hairball (key item)",
         "walkthrough": "Target Name: Yumeko Mogami\nDemon Form: Bugs\nLocation: Chemdah: Area 8\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 7/10\nStrategy: Find the Shadow on the indicated Mementos floor, exploit elemental attacks or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "11",
-        "title": "Calling for Justice for Cats*",
+        "title": "Calling for Justice for Cats",
         "requirement": "Target: Kazuo Tsuboi (Pisaca) | Area: Kaitul: Area 1",
         "reward": "Blood Scimitar (weapon)",
         "walkthrough": "Target Name: Kazuo Tsuboi\nDemon Form: Pisaca\nLocation: Kaitul: Area 1\nWeakness: Fire\nDifficulty: C\nAvailable Date / Trigger: 8/11, Moon Confidant Rank 5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire or use physical crits to knock them down for an All-Out Attack."
@@ -3851,14 +3851,14 @@
       },
       {
         "id": "14",
-        "title": "Who's Been Assaulting People?*",
+        "title": "Who's Been Assaulting People?",
         "requirement": "Target: Taizo Naguri (Kin-Ki) | Area: Kaitul: Area 5",
         "reward": "Charge (card)",
         "walkthrough": "Target Name: Taizo Naguri\nDemon Form: Kin-Ki\nLocation: Kaitul: Area 5\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 8/5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "15",
-        "title": "We Aren't Just Your Slaves*",
+        "title": "We Aren't Just Your Slaves",
         "requirement": "Target: Shinsuke Kishi (Kumbhanda) | Area: Kaitul: Area 8",
         "reward": "Theme Park Escort (book)",
         "walkthrough": "Target Name: Shinsuke Kishi\nDemon Form: Kumbhanda\nLocation: Kaitul: Area 8\nWeakness: Bless\nDifficulty: C\nAvailable Date / Trigger: 8/2\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
@@ -3872,14 +3872,14 @@
       },
       {
         "id": "17",
-        "title": "Who's Muscling in Yongen-Jaya?*",
+        "title": "Who's Muscling in Yongen-Jaya?",
         "requirement": "Target: Yasuo Jochi (Ippon-Datara) | Area: Kaitul: Area 10",
         "reward": "Shitamachi Reborn (book)",
         "walkthrough": "Target Name: Yasuo Jochi\nDemon Form: Ippon-Datara\nLocation: Kaitul: Area 10\nWeakness: Elec\nDifficulty: C\nAvailable Date / Trigger: 8/30\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "18",
-        "title": "Man of Many Faces and Debts*",
+        "title": "Man of Many Faces and Debts",
         "requirement": "Target: Fumio Akitsu (Legion) | Area: Akzeriyyuth: Area 3",
         "reward": "Thermopylae (card)",
         "walkthrough": "Target Name: Fumio Akitsu\nDemon Form: Legion\nLocation: Akzeriyyuth: Area 3\nWeakness: Elec\nDifficulty: B\nAvailable Date / Trigger: 9/19\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
@@ -3900,7 +3900,7 @@
       },
       {
         "id": "21",
-        "title": "The Killer Who Cleans Up Trash*",
+        "title": "The Killer Who Cleans Up Trash",
         "requirement": "Target: Yohei Kiritani (Rakshasa) | Area: Akzeriyyuth: Area 12",
         "reward": "High Counter (card)",
         "walkthrough": "Target Name: Yohei Kiritani\nDemon Form: Rakshasa\nLocation: Akzeriyyuth: Area 12\nWeakness: None\nDifficulty: B\nAvailable Date / Trigger: 10/14\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
@@ -3928,35 +3928,35 @@
       },
       {
         "id": "25",
-        "title": "Swindling Old Folk is Pretty Low*",
+        "title": "Swindling Old Folk is Pretty Low",
         "requirement": "Target: Yoshihito Wakasa (Chernobog) | Area: Adyeshach: Area 13",
         "reward": "Haten Robe (armor)",
         "walkthrough": "Target Name: Yoshihito Wakasa\nDemon Form: Chernobog\nLocation: Adyeshach: Area 13\nWeakness: None\nDifficulty: A\nAvailable Date / Trigger: 11/25\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "26",
-        "title": "The Head Honcho in Showbiz*",
+        "title": "The Head Honcho in Showbiz",
         "requirement": "Target: Shiro Asakura (Mara) | Area: Sheriruth: Area 14",
         "reward": "Immortal Vest (armor)",
-        "walkthrough": "Target Name: Shiro Asakura\nDemon Form: Mara\nLocation: Sheriruth: Area 14\nWeakness: Nuke\nDifficulty: S\nAvailable Date / Trigger: 12/3†\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Nuke or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Shiro Asakura\nDemon Form: Mara\nLocation: Sheriruth: Area 14\nWeakness: Nuke\nDifficulty: S\nAvailable Date / Trigger: 12/3\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Nuke or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "27",
         "title": "If Cats Disappeared from the City",
         "requirement": "Target: Ryoko Aino (Nekomata) | Area: Aiyatsbus: Area 6",
         "reward": "Cat Brooch (accessory)",
-        "walkthrough": "Target Name: Ryoko Aino\nDemon Form: Nekomata\nLocation: Aiyatsbus: Area 6\nWeakness: WindN1\nDifficulty: D\nAvailable Date / Trigger: 5/23†\nStrategy: Find the Shadow on the indicated Mementos floor, exploit WindN1 or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Ryoko Aino\nDemon Form: Nekomata\nLocation: Aiyatsbus: Area 6\nWeakness: Wind\nDifficulty: D\nAvailable Date / Trigger: 5/23\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Wind or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "28",
         "title": "An Elderly's Meaning of Life",
         "requirement": "Target: Heiji Ono (Koropokkuru) | Area: Aiyatsbus: Area 3",
         "reward": "Nuisance Belt (accessory)",
-        "walkthrough": "Target Name: Heiji Ono\nDemon Form: Koropokkuru\nLocation: Aiyatsbus: Area 3\nWeakness: Fire/Electricity†/Nuclear†\nDifficulty: D\nAvailable Date / Trigger: 6/5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire/Electricity†/Nuclear† or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Heiji Ono\nDemon Form: Koropokkuru\nLocation: Aiyatsbus: Area 3\nWeakness: Fire/Electricity/Nuclear\nDifficulty: D\nAvailable Date / Trigger: 6/5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire/Electricity/Nuclear or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "29",
-        "title": "Lady-Killer's Ballad*",
+        "title": "Lady-Killer's Ballad",
         "requirement": "Target: Hikaru Arihara (Tam Lin) | Area: Sheriruth: Area 8",
         "reward": "Agitation Crown (accessory)",
         "walkthrough": "Target Name: Hikaru Arihara\nDemon Form: Tam Lin\nLocation: Sheriruth: Area 8\nWeakness: None\nDifficulty: A\nAvailable Date / Trigger: 12/10\nStrategy: Find the Shadow on the indicated Mementos floor, exploit elemental attacks or use physical crits to knock them down for an All-Out Attack."
@@ -3980,14 +3980,14 @@
         "title": "An Idol and a Unicorn",
         "requirement": "Target: Anji Fuwa (Unicorn) | Area: Da'at: Area 13",
         "reward": "One-shot Kill (card)",
-        "walkthrough": "Target Name: Anji Fuwa\nDemon Form: Unicorn\nLocation: Da'at: Area 13\nWeakness: CurseN2\nDifficulty: S\nAvailable Date / Trigger: Next day after clearing final palace †\nStrategy: Find the Shadow on the indicated Mementos floor, exploit CurseN2 or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Anji Fuwa\nDemon Form: Unicorn\nLocation: Da'at: Area 13\nWeakness: Curse\nDifficulty: S\nAvailable Date / Trigger: Next day after clearing final palace\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Curse or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "33",
         "title": "Fake-Man Show",
         "requirement": "Target: Izuo Amasaki (Macabre) | Area: Da'at: Area 15",
         "reward": "Eccentric Belt (accessory)",
-        "walkthrough": "Target Name: Izuo Amasaki\nDemon Form: Macabre\nLocation: Da'at: Area 15\nWeakness: Bless\nDifficulty: S\nAvailable Date / Trigger: Next day after clearing final palace†\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Izuo Amasaki\nDemon Form: Macabre\nLocation: Da'at: Area 15\nWeakness: Bless\nDifficulty: S\nAvailable Date / Trigger: Next day after clearing final palace\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
       }
     ]
   },
@@ -4073,21 +4073,21 @@
     "quests": [
       {
         "id": "01",
-        "title": "Beware the Clingy Ex-boyfriend*",
+        "title": "Beware the Clingy Ex-boyfriend",
         "requirement": "Target: Natsuhiko Nakanohara (Obariyon) | Area: Qimranut: Area 1",
         "reward": "Attachment Pearl (accessory)",
         "walkthrough": "Target Name: Natsuhiko Nakanohara\nDemon Form: Obariyon\nLocation: Qimranut: Area 1\nWeakness: Elec\nDifficulty: D\nAvailable Date / Trigger: 5/7\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "02",
-        "title": "The Bark and Bite of a Bully*",
+        "title": "The Bark and Bite of a Bully",
         "requirement": "Target: Daisuke Takanashi (Jack Frost) | Area: Aiyatsbus: Area 2",
         "reward": "Protein (consumable)",
         "walkthrough": "Target Name: Daisuke Takanashi\nDemon Form: Jack Frost\nLocation: Aiyatsbus: Area 2\nWeakness: None\nDifficulty: D\nAvailable Date / Trigger: 5/9\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "03",
-        "title": "One Who Bullies Bullies*",
+        "title": "One Who Bullies Bullies",
         "requirement": "Target: Yoshimori Sakoda (Black Frost) | Area: Aiyatsbus: Area 5",
         "reward": "Evil Snow Crystal (key item)",
         "walkthrough": "Target Name: Yoshimori Sakoda\nDemon Form: Black Frost\nLocation: Aiyatsbus: Area 5\nWeakness: Bless\nDifficulty: D\nAvailable Date / Trigger: Complete previous mission, Moon Confidant rank 3\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
@@ -4101,14 +4101,14 @@
       },
       {
         "id": "05",
-        "title": "Sadism Is Just a Sign of Love*",
+        "title": "Sadism Is Just a Sign of Love",
         "requirement": "Target: Hikari Shimizu (Yaksini) | Area: Aiyatsbus: Area 7",
         "reward": "Whip Sword (weapon)",
         "walkthrough": "Target Name: Hikari Shimizu\nDemon Form: Yaksini\nLocation: Aiyatsbus: Area 7\nWeakness: Fire/Bless\nDifficulty: D\nAvailable Date / Trigger: 6/6\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire/Bless or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "06",
-        "title": "Part-time Job, Full-time Hell*",
+        "title": "Part-time Job, Full-time Hell",
         "requirement": "Target: Nozomi Odo (Setanta) | Area: Chemdah: Area 1",
         "reward": "Chinese Sweets (book)",
         "walkthrough": "Target Name: Nozomi Odo\nDemon Form: Setanta\nLocation: Chemdah: Area 1\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 6/6\nStrategy: Find the Shadow on the indicated Mementos floor, exploit elemental attacks or use physical crits to knock them down for an All-Out Attack."
@@ -4136,14 +4136,14 @@
       },
       {
         "id": "10",
-        "title": "The Lovesick Cyberstalking Girl*",
+        "title": "The Lovesick Cyberstalking Girl",
         "requirement": "Target: Yumeko Mogami (Bugs) | Area: Chemdah: Area 8",
         "reward": "Sticky Hairball (key item)",
         "walkthrough": "Target Name: Yumeko Mogami\nDemon Form: Bugs\nLocation: Chemdah: Area 8\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 7/10\nStrategy: Find the Shadow on the indicated Mementos floor, exploit elemental attacks or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "11",
-        "title": "Calling for Justice for Cats*",
+        "title": "Calling for Justice for Cats",
         "requirement": "Target: Kazuo Tsuboi (Pisaca) | Area: Kaitul: Area 1",
         "reward": "Blood Scimitar (weapon)",
         "walkthrough": "Target Name: Kazuo Tsuboi\nDemon Form: Pisaca\nLocation: Kaitul: Area 1\nWeakness: Fire\nDifficulty: C\nAvailable Date / Trigger: 8/11, Moon Confidant Rank 5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Fire or use physical crits to knock them down for an All-Out Attack."
@@ -4164,14 +4164,14 @@
       },
       {
         "id": "14",
-        "title": "Who's Been Assaulting People?*",
+        "title": "Who's Been Assaulting People?",
         "requirement": "Target: Taizo Naguri (Kin-Ki) | Area: Kaitul: Area 5",
         "reward": "Charge (card)",
         "walkthrough": "Target Name: Taizo Naguri\nDemon Form: Kin-Ki\nLocation: Kaitul: Area 5\nWeakness: None\nDifficulty: C\nAvailable Date / Trigger: 8/5\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "15",
-        "title": "We Aren't Just Your Slaves*",
+        "title": "We Aren't Just Your Slaves",
         "requirement": "Target: Shinsuke Kishi (Kumbhanda) | Area: Kaitul: Area 8",
         "reward": "Theme Park Escort (book)",
         "walkthrough": "Target Name: Shinsuke Kishi\nDemon Form: Kumbhanda\nLocation: Kaitul: Area 8\nWeakness: Bless\nDifficulty: C\nAvailable Date / Trigger: 8/2\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Bless or use physical crits to knock them down for an All-Out Attack."
@@ -4185,14 +4185,14 @@
       },
       {
         "id": "17",
-        "title": "Who's Muscling in Yongen-Jaya?*",
+        "title": "Who's Muscling in Yongen-Jaya?",
         "requirement": "Target: Yasuo Jochi (Ippon-Datara) | Area: Kaitul: Area 10",
         "reward": "Shitamachi Reborn (book)",
         "walkthrough": "Target Name: Yasuo Jochi\nDemon Form: Ippon-Datara\nLocation: Kaitul: Area 10\nWeakness: Elec\nDifficulty: C\nAvailable Date / Trigger: 8/30\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "18",
-        "title": "Man of Many Faces and Debts*",
+        "title": "Man of Many Faces and Debts",
         "requirement": "Target: Fumio Akitsu (Legion) | Area: Akzeriyyuth: Area 3",
         "reward": "Thermopylae (card)",
         "walkthrough": "Target Name: Fumio Akitsu\nDemon Form: Legion\nLocation: Akzeriyyuth: Area 3\nWeakness: Elec\nDifficulty: B\nAvailable Date / Trigger: 9/19\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Elec or use physical crits to knock them down for an All-Out Attack."
@@ -4213,7 +4213,7 @@
       },
       {
         "id": "21",
-        "title": "The Killer Who Cleans Up Trash*",
+        "title": "The Killer Who Cleans Up Trash",
         "requirement": "Target: Yohei Kiritani (Rakshasa) | Area: Akzeriyyuth: Area 12",
         "reward": "High Counter (card)",
         "walkthrough": "Target Name: Yohei Kiritani\nDemon Form: Rakshasa\nLocation: Akzeriyyuth: Area 12\nWeakness: None\nDifficulty: B\nAvailable Date / Trigger: 10/14\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
@@ -4241,17 +4241,17 @@
       },
       {
         "id": "25",
-        "title": "Swindling Old Folk is Pretty Low*",
+        "title": "Swindling Old Folk is Pretty Low",
         "requirement": "Target: Yoshihito Wakasa (Chernobog) | Area: Adyeshach: Area 13",
         "reward": "Haten Robe (armor)",
         "walkthrough": "Target Name: Yoshihito Wakasa\nDemon Form: Chernobog\nLocation: Adyeshach: Area 13\nWeakness: None\nDifficulty: A\nAvailable Date / Trigger: 11/25\nStrategy: Find the Shadow on the indicated Mementos floor, exploit None or use physical crits to knock them down for an All-Out Attack."
       },
       {
         "id": "26",
-        "title": "The Head Honcho in Showbiz*",
+        "title": "The Head Honcho in Showbiz",
         "requirement": "Target: Shiro Asakura (Mara) | Area: Sheriruth: Area 14",
         "reward": "Immortal Vest (armor)",
-        "walkthrough": "Target Name: Shiro Asakura\nDemon Form: Mara\nLocation: Sheriruth: Area 14\nWeakness: Nuke\nDifficulty: S\nAvailable Date / Trigger: 12/3†\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Nuke or use physical crits to knock them down for an All-Out Attack."
+        "walkthrough": "Target Name: Shiro Asakura\nDemon Form: Mara\nLocation: Sheriruth: Area 14\nWeakness: Nuke\nDifficulty: S\nAvailable Date / Trigger: 12/3\nStrategy: Find the Shadow on the indicated Mementos floor, exploit Nuke or use physical crits to knock them down for an All-Out Attack."
       }
     ]
   }
