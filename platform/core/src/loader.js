@@ -21,7 +21,7 @@ const P4_TEAMMATE_CONTEXT = {
   '10/5': '[Topic: Where is Japan located on a foreign world map?]',
   '11/4': '[Topic: What kind of bird is a kanko-dori?]',
   '12/17': '[Topic: What is the meaning of the Japanese proverb about compassion?]',
-  '12/21': '[Topic: Which Roman numeral represents 7 (VII)?]'
+  '12/21': "[Topic: Which Cleopatra was known as one of the world's three great beauties?]"
 };
 
 function cleanClassroomText(text) {

@@ -919,6 +919,8 @@ test('Audit 12: P3FES/P3P/P3R/P4/P4G classroom audit fixes (Dec Month, Choice nu
   assert.ok(kanko.classroom.some(r => r.Date === '11/4'));
   const murakami = await toolkit.callTool('get_classroom_answer', { game: 'p4g', query: 'Murakami' });
   assert.equal(murakami.classroom[0]?.Date, '4/20');
+  const cleopatra = await toolkit.callTool('get_classroom_answer', { game: 'p4g', query: 'Cleopatra' });
+  assert.equal(cleopatra.classroom[0]?.Date, '12/21');
 
   // 6. P3FES/P3P 11/7 replaces raw <protagonist> tag
   for (const g of ['p3fes', 'p3p']) {
