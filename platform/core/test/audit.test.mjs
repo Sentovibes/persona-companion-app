@@ -846,6 +846,9 @@ test('Audit 11: P5 & P5R classroom, crosswords & Leblanc TV quizzes (backfilled 
   for (const tv of allP5r.tvQuizzes) {
     assert.ok(typeof tv.question === 'string' && tv.question.trim().length > 0, `TV quiz ${tv.date} missing question`);
   }
+  // Only the 3 sourced questions are exact; the reconstructed ones must say so.
+  assert.equal(allP5r.tvQuizzes.filter(tv => tv.questionApproximate === false).length, 3);
+  assert.ok(allP5r.tvQuizzes.filter(tv => tv.questionApproximate).every(tv => tv.questionNote));
   const defamation = await toolkit.callTool('get_classroom_answer', { game: 'p5r', query: 'defamation' });
   assert.equal(defamation.tvQuizzes[0]?.date, '9/29');
 

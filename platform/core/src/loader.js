@@ -248,10 +248,18 @@ export function createGameDataFacade(readJson) {
     },
     async getTvQuizzes(gameId) {
       if (gameId !== 'p5' && gameId !== 'p5r') return [];
-      return normalizeList(await readJson('classroom/p5_tv_quiz_answers.json'), 'quizzes').map(q => ({
-        ...q,
-        question: q.question || P5_TV_QUIZ_QUESTIONS[q.date] || null
-      }));
+      // Only 3 of the 11 questions are sourced. The others in P5_TV_QUIZ_QUESTIONS were
+      // reconstructed from the known answers, so they are flagged as approximate.
+      return normalizeList(await readJson('classroom/p5_tv_quiz_answers.json'), 'quizzes').map(q => {
+        if (q.question) return { ...q, questionApproximate: false };
+        const approx = P5_TV_QUIZ_QUESTIONS[q.date] || null;
+        return {
+          ...q,
+          question: approx,
+          questionApproximate: Boolean(approx),
+          ...(approx ? { questionNote: 'Reconstructed from the answer, not the exact in-game wording. Pick the choice that matches the answer text.' } : {})
+        };
+      });
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
