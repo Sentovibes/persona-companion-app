@@ -193,6 +193,61 @@ function aigisWarningsFor(game, rawAigis) {
     : [];
 }
 
+const ARCANA_CANON = {
+  hangedman: 'hanged',
+  highpriestess: 'priestess',
+  counselor: 'councillor',
+  judgment: 'judgement'
+};
+
+function normArcana(raw) {
+  const k = looseNorm(raw);
+  return ARCANA_CANON[k] || k;
+}
+
+function cleanItemName(raw) {
+  return String(raw || '').replace(/\*+$/g, '').trim();
+}
+
+function cleanItemEffect(raw) {
+  return String(raw || '')
+    .replace(/\s+For\s*\.$/i, '')
+    .replace(/\.\s*For Amada\.$/i, '.')
+    .replace(/Electricsic/g, 'to Electric')
+    .trim();
+}
+
+function cleanLocationText(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .split('\n')
+    .map(line => {
+      let s = line
+        .replace(/\*+$/g, '')
+        .replace(/(\d{1,2}\/\d{1,2})\s*-\s*,/g, '$1+,')
+        .replace(/,{2,}/g, ',')
+        .replace(/\s+,\s*/g, ', ')
+        .trim();
+      const colonIdx = s.indexOf(': ');
+      if (colonIdx > 0) {
+        const prefix = s.slice(0, colonIdx + 2);
+        const rest = s.slice(colonIdx + 2);
+        const parts = rest.split(',').map(p => p.trim()).filter(Boolean);
+        const seen = new Set();
+        const deduped = parts.filter(p => {
+          const k = p.toLowerCase();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+        s = `${prefix}${deduped.join(', ')}`;
+      }
+      return s;
+    })
+    .filter(Boolean)
+    .join('\n');
+}
+
 const AIGIS_METIS_RECIPES = [
   { name: 'Hephaestus Hammer', category: 'Weapon', price: 'AS Refined Material x1, Soul Sea Drop x2, Diamond x5', effect: 'For Metis. Attack 420, Accuracy 90. Endurance +5 / Ignore enemy resistances' },
   { name: 'Magne-Torso', category: 'Armor', price: 'Ergotite Shard x1, Soul Sea Driblet x2, Onyx x10', effect: 'For Metis. Defense 133. Orgia duration +1 turn' },
@@ -374,6 +429,7 @@ export const TOOL_DEFINITIONS = [
         query: { type: 'string', description: 'Item name, material name, or shop name' },
         shop: { type: 'string', description: 'Optional shop name to browse (e.g. "Mayoido Antiques", "Daidara Metalworks")' },
         category: { type: 'string', description: 'Optional item category filter (Weapon, Armor, Accessory, Skill Card, Material, etc.)' },
+        aigis: { type: 'boolean', description: 'Use P3R Episode Aigis items (includes Metis gear; defaults to false for base P3R)' },
         limit: { type: 'integer', description: 'Max entries returned (default 10)' }
       },
       required: ['game']
@@ -1355,13 +1411,18 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_shop_or_item(args) {
       const game = requireGame(args.game);
+      const aigis = game === 'p3r' && Boolean(args.aigis);
       const aigisWarn = aigisWarningsFor(game, args.aigis);
-      const items = await dataLoader.getItems(game);
+      let items = await dataLoader.getItems(game);
+      if (game === 'p3r') {
+        items = items.filter(i => {
+          const isMetis = /\bFor Metis\b/i.test(i.effect || i.description || '') || /\(Metis\)/i.test(i.name || '');
+          if (!aigis && isMetis) return false;
+          if (aigis && /\bFor Protagonist\b/i.test(i.effect || i.description || '')) return false;
+          return true;
+        });
+      }
       const limit = clampLimit(args.limit, 10, 25);
-      const cleanItemEffect = raw => String(raw || '')
-        .replace(/\s+For\s*\.$/i, '')
-        .replace(/Electricsic/g, 'to Electric')
-        .trim();
 
       if (args.shop) {
         const guides = Shops.guide(game, items);
@@ -1371,14 +1432,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         const q = normText(args.query);
         const entries = shop.groups.flatMap(g => g.entries.map(e => ({
           group: g.title,
-          name: e.item.name,
+          name: cleanItemName(e.item.name),
           category: e.item.category,
           price: e.item.price,
           effect: cleanItemEffect(e.item.effect || e.item.description),
-          needs: e.needs
+          needs: (e.needs || []).map(n => ({ ...n, from: cleanLocationText(n.from) }))
         }))).filter(e => !q || normText(e.name).includes(q) || e.needs.some(n => normText(n.name).includes(q)));
         return {
-          game,
+          game: aigis ? 'p3r_aigis' : game,
           shop: shop.title,
           note: shop.note,
           ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
@@ -1390,21 +1451,21 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const filtered = ItemFilters.apply(items, { category: args.category || null });
       const q = normText(args.query);
       const matched = q
-        ? filtered.filter(i => normText(i.name).includes(q) || normText(i.effect || i.description).includes(q))
+        ? filtered.filter(i => normText(cleanItemName(i.name)).includes(q) || normText(cleanItemEffect(i.effect || i.description)).includes(q))
         : filtered;
       const uses = Shops.uses(game, items);
 
       return {
-        game,
+        game: aigis ? 'p3r_aigis' : game,
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         total: matched.length,
         availableShops: Shops.SHOPS[game] || [],
         items: matched.slice(0, limit).map(i => ({
-          name: i.name,
+          name: cleanItemName(i.name),
           category: i.category,
           price: i.price || '',
           effect: cleanItemEffect(i.effect || i.description),
-          location: i.location || '',
+          location: cleanLocationText(i.location),
           tradeUses: uses[i.name] || []
         }))
       };
@@ -1811,7 +1872,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         totalLearners: learners.length,
         learnedBy: learners.slice(0, limit).map(({ learnLevelNum, ...rest }) => rest),
         skillCardItemizers: itemizers,
-        skillCardLocation: cardItem?.location || null,
+        skillCardLocation: cardItem?.location ? cleanLocationText(cardItem.location) : null,
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
@@ -2191,10 +2252,23 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const series = seriesOf(game);
       const validElems = (ELEMENTS[series] || []).map(normText);
-      const SKILL_CAT_ELEMS = new Set(['almighty', 'healing', 'recovery', 'support', 'passive', 'ailment', 'special']);
+      const SKILL_CAT_ELEMS = new Set(['almighty', 'recovery', 'support', 'passive', 'ailment', 'special']);
+      const SKILL_ELEM_NORM = {
+        nuclear: 'nuke',
+        psychic: 'psy',
+        electric: 'elec',
+        physical: 'phys',
+        healing: 'recovery',
+        heal: 'recovery'
+      };
+      const normSkillElem = raw => {
+        const k = normText(raw);
+        return SKILL_ELEM_NORM[k] || k;
+      };
       const resolveElementInput = (rawEl, { allowSkillCat = false } = {}) => {
         const el = normText(rawEl);
         if (!el) return '';
+        if (allowSkillCat && (el === 'healing' || el === 'heal')) return 'recovery';
         if (validElems.includes(el)) return el;
         if (allowSkillCat && SKILL_CAT_ELEMS.has(el)) return el;
         const aliasMap = series === 'p5'
@@ -2278,7 +2352,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         for (const skName of enemy?.skills || []) {
           const el = skillElemMap.get(skName);
           if (el && !NON_DEFENSIVE_ELEM.test(el)) {
-            avoidWeaknesses.add(normText(el));
+            avoidWeaknesses.add(normSkillElem(el));
           }
         }
         // Fallback when enemy entry omits skills (e.g. P4G Shadow Yukiko): infer boss attack elements from guide text
@@ -2294,12 +2368,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           for (const m of prep.matchAll(prepDefRe1)) matchedChunks.push(m[0]);
           for (const m of prep.matchAll(prepDefRe2)) matchedChunks.push(m[0]);
           for (const el of elementsInText(game, matchedChunks.join(' '))) {
-            if (!NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normText(el));
+            if (!NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normSkillElem(el));
           }
           const castRe = /(?:casts?|uses?|opens with|spams?|unleashes?|knocked down by)\s+['"]?([A-Z][A-Za-z0-9'-]+(?:\s+[A-Z][A-Za-z0-9'-]+)?)['"]?/g;
           for (const m of strat.matchAll(castRe)) {
             const el = skillElemLowerMap.get(normText(m[1]));
-            if (el && !NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normText(el));
+            if (el && !NON_DEFENSIVE_ELEM.test(el)) avoidWeaknesses.add(normSkillElem(el));
           }
         }
         const resistancesText = guide?.resistances || formatAffinitiesSummary(enemyAff) || null;
@@ -2318,7 +2392,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const needRes = (args.resists || []).map(e => resolveElementInput(e));
       const wantElem = args.hasElement ? resolveElementInput(args.hasElement, { allowSkillCat: true }) : '';
       const wantSkill = normText(args.hasSkill);
-      const wantArcana = normText(args.arcana);
+      const wantArcana = args.arcana ? normArcana(args.arcana) : '';
 
       const candidates = [];
       for (const [name, p] of Object.entries(eligiblePersonas)) {
@@ -2327,7 +2401,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         const level = fusionLevel(p);
         if (level > maxLevel) continue;
         if (args.ownedOnly && !owned.has(name)) continue;
-        if (wantArcana && normText(fusionArcana(p)) !== wantArcana) continue;
+        if (wantArcana && normArcana(fusionArcana(p)) !== wantArcana) continue;
 
         const aff = decodeResists(game, p.resists);
         const affLower = Object.fromEntries(Object.entries(aff).map(([k, v]) => [normText(k), v]));
@@ -2337,7 +2411,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
         const pSkills = Object.keys(p.skills || {});
         if (wantSkill && !pSkills.some(s => normText(s).includes(wantSkill))) continue;
-        if (wantElem && !pSkills.some(s => normText(skillElemMap.get(s)).includes(wantElem))) continue;
+        if (wantElem && !pSkills.some(s => normSkillElem(skillElemMap.get(s)) === wantElem)) continue;
 
         let score = 0;
         const weakCount = Object.values(aff).filter(v => v === 'Wk').length;

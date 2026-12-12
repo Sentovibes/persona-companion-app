@@ -128,7 +128,8 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
             gameParam,
             { name: 'q', in: 'query', schema: { type: 'string' } },
             { name: 'shop', in: 'query', schema: { type: 'string' } },
-            { name: 'category', in: 'query', schema: { type: 'string' } }
+            { name: 'category', in: 'query', schema: { type: 'string' } },
+            { name: 'aigis', in: 'query', schema: { type: 'boolean' }, description: 'Use P3R Episode Aigis item table' }
           ],
           responses: { '200': { description: 'Items or shop guide' } }
         }

@@ -152,8 +152,9 @@ export const ItemFilters = {
     return m ? m[1].trim() : '';
   },
   apply(items, f = {}) {
+    const wantCat = f.category ? String(f.category).trim().toLowerCase() : null;
     const out = items.filter(i =>
-      (!f.category || i.category === f.category) &&
+      (!wantCat || String(i.category || '').trim().toLowerCase() === wantCat) &&
       (!f.equip || this.equip(i) === f.equip) &&
       (!f.source || this.sources(i).includes(f.source))
     );

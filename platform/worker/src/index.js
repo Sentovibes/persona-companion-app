@@ -349,7 +349,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         } else if (resource === 'items') {
           data = await toolkit.callTool('get_shop_or_item', {
             game, query: searchParams.get('q') || undefined, shop: searchParams.get('shop') || undefined,
-            category: searchParams.get('category') || undefined, limit: searchParams.get('limit')
+            category: searchParams.get('category') || undefined, aigis: bool('aigis'), limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'today') {
           data = await toolkit.callTool('get_today_plan', {

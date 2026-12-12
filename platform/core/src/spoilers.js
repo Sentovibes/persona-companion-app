@@ -86,7 +86,8 @@ export function spoilerDateOf(spoilerDates, gameId, kind, name, { femc = false }
 
 export function hidesBoss({ enabled, gameId, name, currentDate, spoilerDates }) {
   const date = spoilerDateOf(spoilerDates, gameId, 'bosses', name);
-  return isSpoilerNow(enabled, SPOILER_BOSS_REGEX.test(name) || Boolean(date), date, currentDate);
+  const isExtraEndgame = Boolean(EXTRA_SPOILER_BOSS_DATES[gameId] && Object.hasOwn(EXTRA_SPOILER_BOSS_DATES[gameId], name));
+  return isSpoilerNow(enabled, SPOILER_BOSS_REGEX.test(name) || isExtraEndgame, date, currentDate);
 }
 
 export function hidesBossGuide({ enabled, gameId, title, currentDate, spoilerDates }) {

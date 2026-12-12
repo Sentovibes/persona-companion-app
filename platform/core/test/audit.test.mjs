@@ -987,6 +987,53 @@ test('Audit 13: get_shop_or_item & recommend_personas edge cases (Treasure Demon
   assert.match((p5rShopWarn.warnings || []).join(' '), /only applies to Persona 3 Reload/i);
 });
 
+test('Audit 14: recommend_personas & get_shop_or_item (Nuclear/Nuke, Healing, Hanged-Man, Shadow Yukiko, category case, P3R aigis items & hygiene)', async () => {
+  const { toolkit } = makeToolkit();
+
+  // 1. P5/P5R Nuclear & Nuke both match Frei/Nuclear Personas
+  for (const el of ['Nuclear', 'Nuke']) {
+    const res = await toolkit.callTool('recommend_personas', { game: 'p5r', hasElement: el, maxLevel: 50 });
+    assert.ok(res.totalMatches > 0, `p5r hasElement: "${el}" must return Nuclear Personas`);
+  }
+
+  // 2. hasElement: "Healing" aliases to Recovery
+  const heal = await toolkit.callTool('recommend_personas', { game: 'p5r', hasElement: 'Healing', maxLevel: 50 });
+  assert.ok(heal.totalMatches > 0, 'hasElement: "Healing" must alias to Recovery');
+
+  // 3. Arcana aliases ("Hanged-Man", "Hanged Man", "High Priestess") match cleanly
+  for (const arc of ['Hanged-Man', 'Hanged Man', 'Hanged']) {
+    const res = await toolkit.callTool('recommend_personas', { game: 'p5r', arcana: arc });
+    assert.ok(res.totalMatches >= 8, `arcana: "${arc}" must match Hanged Personas`);
+  }
+
+  // 4. Early-game boss Shadow Yukiko is NOT falsely spoiler-hidden when no syncKey/date is passed
+  const yukiko = await toolkit.callTool('recommend_personas', { game: 'p4g', counterEnemy: 'Shadow Yukiko', maxLevel: 15 });
+  assert.equal(yukiko.spoilerHidden, undefined, 'Shadow Yukiko must not be hidden without an early Vault date');
+  assert.ok(yukiko.recommendations.length > 0);
+
+  // 5. get_shop_or_item category filter is case-insensitive
+  const lowerCat = await toolkit.callTool('get_shop_or_item', { game: 'p5r', category: 'skill card' });
+  assert.ok(lowerCat.total > 200, '"skill card" must match "Skill Card" case-insensitively');
+
+  // 6. get_shop_or_item P3R aigis scoping excludes Metis items from base P3R and includes them when aigis: true
+  const baseMetis = await toolkit.callTool('get_shop_or_item', { game: 'p3r', query: 'Metis' });
+  assert.equal(baseMetis.total, 0, 'Base P3R get_shop_or_item must exclude Metis gear');
+  const aigisMetis = await toolkit.callTool('get_shop_or_item', { game: 'p3r', aigis: true, query: 'Metis' });
+  assert.ok(aigisMetis.total > 0, 'Episode Aigis get_shop_or_item must include Metis gear');
+
+  // 7. Static dataset hygiene across get_shop_or_item & get_skill
+  const blessed = await toolkit.callTool('get_shop_or_item', { game: 'p3r', query: 'Blessed Lance' });
+  assert.doesNotMatch(blessed.items[0]?.effect || '', /For Amada/i);
+  const oneUp = await toolkit.callTool('get_shop_or_item', { game: 'p3r', query: '1 Up' });
+  assert.ok(oneUp.items.every(i => !/\*$/.test(i.name) && !/\*$/.test(i.location)));
+  const p3pOnyx = await toolkit.callTool('get_shop_or_item', { game: 'p3p', query: 'Onyx' });
+  assert.doesNotMatch(p3pOnyx.items[0]?.location || '', /,,/);
+  const frei = await toolkit.callTool('get_skill', { game: 'p5r', name: 'Frei' });
+  assert.doesNotMatch(frei.skillCardLocation || '', /6\/7\s*-\s*,/);
+  assert.match(frei.skillCardLocation || '', /6\/7\+,/);
+});
+
+
 
 
 
