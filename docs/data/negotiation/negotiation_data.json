@@ -88,6 +88,20 @@
         "desc": "If you negotiate with a Persona already in your stock, they skip conversation immediately and grant bonus EXP to that Persona."
       }
     ],
+    "mechanics_p5": [
+      {
+        "title": "1. Hold Up & Personality Negotiation",
+        "desc": "Knock down all Shadows to trigger a Hold Up. Answer two questions matching the Shadow's personality (Upbeat, Timid, Gloomy, Irritable) to recruit its Persona, or demand money/items instead."
+      },
+      {
+        "title": "2. Chariot Rank 7 (Insta-Kill)",
+        "desc": "In vanilla Persona 5, ambushing a weak Shadow (10+ levels below Joker) has a chance to defeat it immediately and grant a random Persona mask—without awarding EXP or Yen."
+      },
+      {
+        "title": "3. Already Owned Personas",
+        "desc": "If you negotiate with a Persona already in your stock, they skip conversation immediately and grant bonus EXP to that Persona."
+      }
+    ],
     "shadows": [
       {
         "name": "Beguiling Girl",
@@ -4548,6 +4562,45 @@
       {
         "suit": "Cup",
         "effect": "Restores protagonist/party HP or cures ailments."
+      }
+    ]
+  },
+  "p4_classic": {
+    "game_scope": "Persona 4 (PS2 Original)",
+    "mechanics": [
+      {
+        "title": "1. Classic Shuffle Time (Moving / Spinning Card Minigame)",
+        "desc": "After winning a battle in the TV World (higher odds after an All-Out Attack), cards appear face-up and then flip and move, spin, or flash. Track and pick one card before the timer ends—there is no All-Clear Sweep Bonus or Major Arcana deck in vanilla PS2 Persona 4."
+      },
+      {
+        "title": "2. Card Types (Persona, Blank, Penalty)",
+        "desc": "Persona cards recruit a new Persona directly into your stock (or convert to bonus stats/EXP if full). Blank cards give no reward, and Penalty / Death cards forfeit battle EXP and Yen rewards."
+      },
+      {
+        "title": "3. Arcana Chance (High-Risk / High-Reward)",
+        "desc": "Occasionally triggers after Shuffle Time, presenting a spinning Major Arcana card that lands either upright (party heal, EXP/money boost, stat bonus) or reversed (HP/SP drain, forfeited EXP/money). Press at the right moment or skip to avoid reversed penalties."
+      },
+      {
+        "title": "4. No Skill Cards in Vanilla Persona 4",
+        "desc": "Skill Card Swords, Marie's Velvet Room Skill Card shop, and Golden Sweep Bonuses were introduced in Persona 4 Golden (use game: \"p4g\" for P4G Shuffle Time)."
+      }
+    ],
+    "card_types": [
+      {
+        "card": "Persona Card",
+        "effect": "Recruit the shown TV World Persona into your stock."
+      },
+      {
+        "card": "Blank Card",
+        "effect": "No bonus reward from Shuffle Time."
+      },
+      {
+        "card": "Penalty Card",
+        "effect": "Cancels all battle EXP and Yen gained from the fight."
+      },
+      {
+        "card": "Arcana Chance",
+        "effect": "Optional bonus spin (upright = buff/heal/EXP/Yen boost; reversed = penalty)."
       }
     ]
   }

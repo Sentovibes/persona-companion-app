@@ -929,7 +929,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     async plan_skill_route(args, ctx) {
       const game = requireGame(args.game);
       const aigis = Boolean(args.aigis);
-      const allowAlarm = args.allowAlarm !== false;
+      const allowAlarm = game === 'p5r' && args.allowAlarm !== false;
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
@@ -997,7 +997,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           usesCostEstimate: true,
           dataSources: ['personas', 'skills', 'fusion_chart', 'special_fusions'],
           notes: [
-            'optimalPlans accounts for owned Vault Personas (first copy ¥0), duplicate-material re-summon costs, Electric Chair vs Fusion Alarm itemizers, and blocked inheritance bypassed by Skill Cards.'
+            game === 'p5r'
+              ? 'optimalPlans accounts for owned Vault Personas (first copy ¥0), duplicate-material re-summon costs, Electric Chair vs Fusion Alarm itemizers, and blocked inheritance bypassed by Skill Cards.'
+              : 'optimalPlans accounts for owned Vault Personas (first copy ¥0), duplicate-material re-summon costs, Skill Card itemizers where available, and blocked inheritance bypassed by Skill Cards.'
           ]
         })
       };
@@ -1094,6 +1096,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
       if (!match) {
+        if (game === 'p4' && /^(aeon|jester|hunger|marie|adachi)$/i.test(rawQ)) {
+          return { game, error: `"${args.arcanaOrName}" is exclusive to Persona 4 Golden. Use game: "p4g" to view.` };
+        }
+        if (game === 'p5' && /^(faith|councillor|counselor|sumire|kasumi|maruki)$/i.test(rawQ)) {
+          return { game, error: `"${args.arcanaOrName}" is exclusive to Persona 5 Royal. Use game: "p5r" to view.` };
+        }
         const q = normText(resolveQueryAlias(args.arcanaOrName, 'link'));
         match = entries.find(([arcana]) => normText(arcana) === q)
           || entries.find(([arcana, data]) => normText(arcana).includes(q) || JSON.stringify(data).toLowerCase().includes(q));
@@ -1366,6 +1374,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         })
         : rawUpcoming;
 
+      const dateOrd = DayPlanner.ordinal(date);
+      let calendarNote = null;
+      if (game === 'p5' && dateOrd !== null && dateOrd > DayPlanner.ordinal('12/24')) {
+        calendarNote = 'Vanilla Persona 5 ends on 12/24 (the January–February Third Semester calendar is exclusive to Persona 5 Royal; use game: "p5r").';
+      } else if (game === 'p4' && dateOrd !== null && dateOrd > DayPlanner.ordinal('12/24') && dateOrd < DayPlanner.ordinal('3/20')) {
+        calendarNote = 'Vanilla Persona 4 skips from December directly to 3/20 (the January–February winter term is exclusive to Persona 4 Golden; use game: "p4g").';
+      }
+
       return {
         game,
         ...(game === 'p3p' ? { route: femc ? 'FeMC' : 'Male' } : {}),
@@ -1373,6 +1389,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         month: todayEntry.month,
         weekday: weekdayIdx !== null ? DayPlanner.WEEKDAYS[weekdayIdx] : null,
         completed,
+        ...(calendarNote ? { note: calendarNote } : {}),
         guide: todayEntry.guide,
         classroomAnswers: todayEntry.questions,
         crosswords: todayEntry.crosswords,
@@ -1637,6 +1654,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         if (!raw) return undefined;
         return String(raw)
           .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+          .replace(/(?<=[A-Za-z])N\d+\b/g, '')
+          .replace(/\s*†/g, '')
           .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
           .replace(/\u00a0/g, ' ')
           .trim();
@@ -1752,9 +1771,16 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
     async get_negotiation(args) {
       const game = requireGame(args.game);
-      const series = (game === 'p3fes' || game === 'p3p') ? 'p3_classic' : seriesOf(game);
-      const data = await dataLoader.getNegotiationData(series);
-      if (!data) return { error: `No negotiation / shuffle data found for ${GAME_LABELS[game]}.` };
+      const series = (game === 'p3fes' || game === 'p3p')
+        ? 'p3_classic'
+        : (game === 'p4' ? 'p4_classic' : seriesOf(game));
+      const rawData = await dataLoader.getNegotiationData(series);
+      if (!rawData) return { error: `No negotiation / shuffle data found for ${GAME_LABELS[game]}.` };
+
+      const { mechanics_p5: p5Mechanics, ...baseData } = rawData;
+      const data = (game === 'p5' && Array.isArray(p5Mechanics))
+        ? { ...baseData, mechanics: p5Mechanics }
+        : baseData;
 
       let cleanShadows = null;
       if (Array.isArray(data.shadows) && (game === 'p5' || game === 'p5r')) {

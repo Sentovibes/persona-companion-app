@@ -634,6 +634,82 @@ test('Audit 8: P3P Male vs. FeMC route isolation (8 swapped links, character que
   assert.equal(p3rFusionReqs.requests[0].name, 'Fusion Series #1: Emperor, Oberon');
 });
 
+test('Audit 9: Vanilla P4 vs P4G and Vanilla P5 vs P5R isolation (all 10 version-leak fixes)', async () => {
+  const { toolkit } = makeToolkit();
+
+  // 1. p4 rejects P4G-exclusive Social Links (Aeon, Jester) and points to p4g
+  for (const name of ['Aeon', 'Jester', 'Marie', 'Adachi']) {
+    const res = await toolkit.callTool('get_social_link', { game: 'p4', arcanaOrName: name, revealSpoilers: true });
+    assert.match(res.error || '', /Persona 4 Golden|p4g/i, `p4 must reject P4G-exclusive "${name}"`);
+  }
+
+  // 2. p5 rejects P5R-exclusive Confidants (Faith, Councillor) and serves automatic Justice
+  for (const name of ['Faith', 'Councillor', 'Sumire', 'Maruki']) {
+    const res = await toolkit.callTool('get_social_link', { game: 'p5', arcanaOrName: name, revealSpoilers: true });
+    assert.match(res.error || '', /Persona 5 Royal|p5r/i, `p5 must reject P5R-exclusive "${name}"`);
+  }
+  const p5Justice = await toolkit.callTool('get_social_link', { game: 'p5', arcanaOrName: 'Justice', revealSpoilers: true });
+  assert.match(JSON.stringify(p5Justice), /automatic/i, 'Vanilla P5 Justice must be automatic story progression');
+  assert.doesNotMatch(JSON.stringify(p5Justice), /Detective's Gaze|Darts Bar/i, 'Vanilla P5 Justice must not leak P5R Kichijoji manual dialogue');
+
+  // 3. p4 uses classic PS2 Shuffle Time (no Sweep Bonus, Major Arcana deck, or Skill Card Swords)
+  const p4Shuf = await toolkit.callTool('get_negotiation', { game: 'p4' });
+  assert.equal(p4Shuf.series, 'p4_classic');
+  assert.doesNotMatch(JSON.stringify(p4Shuf.data), /minor_arcana_details|major_arcana|dungeon_personas/i);
+
+  // 4. p5 get_requests excludes Da'at / 3rd-semester requests (#30-#33) and strips N1/N2/† footnotes
+  const p5Daat = await toolkit.callTool('get_requests', { game: 'p5', query: "Da'at" });
+  assert.equal(p5Daat.total, 0, 'Vanilla P5 must not include Royal Da\'at requests');
+  const p5AllReqs = await toolkit.callTool('get_requests', { game: 'p5', limit: 30 });
+  assert.equal(p5AllReqs.total, 29, 'Vanilla P5 has 29 Mementos requests (excluding 4 Da\'at requests)');
+  assert.doesNotMatch(JSON.stringify(p5AllReqs), /†|CurseN2|WindN1/, 'Requests must not contain † or N1/N2 wiki footnotes');
+  const p5rDaat = await toolkit.callTool('get_requests', { game: 'p5r', query: "Da'at" });
+  assert.equal(p5rDaat.total, 4, 'P5R keeps all 4 Da\'at requests');
+  assert.doesNotMatch(JSON.stringify(p5rDaat), /†|CurseN2/, 'P5R Da\'at requests also strip † and CurseN2 footnotes');
+
+  // 5. p5 gates post-12/24 Confidants and returns crosswords: []
+  const p5Jan15 = await toolkit.callTool('get_today_plan', { game: 'p5', date: '1/15' });
+  assert.deepEqual(p5Jan15.availableLinks, [], 'Vanilla P5 1/15 must have 0 active Confidants');
+  assert.match(p5Jan15.note || '', /12\/24|Persona 5 Royal/i);
+  const p5May10 = await toolkit.callTool('get_today_plan', { game: 'p5', date: '5/10' });
+  assert.deepEqual(p5May10.crosswords, [], 'Vanilla P5 must return empty crosswords');
+  const p5Class510 = await toolkit.callTool('get_classroom_answer', { game: 'p5', date: '5/10' });
+  assert.deepEqual(p5Class510.crosswords, []);
+  const p5rMay10 = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '5/10' });
+  assert.ok(p5rMay10.crosswords.length > 0, 'P5R keeps Leblanc Crosswords');
+
+  // 6. p4 excludes P4G Jan-Feb classroom answers & daytime links
+  const p4Feb13 = await toolkit.callTool('get_today_plan', { game: 'p4', date: '2/13' });
+  assert.deepEqual(p4Feb13.availableLinks, [], 'Vanilla P4 2/13 must have 0 Social Links');
+  assert.match(p4Feb13.note || '', /3\/20|Persona 4 Golden/i);
+  const p4Jan14Class = await toolkit.callTool('get_classroom_answer', { game: 'p4', date: '1/14' });
+  assert.deepEqual(p4Jan14Class.classroom, [], 'Vanilla P4 1/14 must not return P4G Toso question');
+  const p4gJan14Class = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '1/14' });
+  assert.ok(p4gJan14Class.classroom.length > 0, 'P4G keeps 1/14 Toso classroom question');
+
+  // 7. p5 get_negotiation excludes P5R Disaster Shadows & Royal Insta-Kill text
+  const p5Neg = await toolkit.callTool('get_negotiation', { game: 'p5' });
+  assert.doesNotMatch(JSON.stringify(p5Neg.data.mechanics), /Disaster Shadows|Red Aura/i);
+  assert.equal(p5Neg.data.mechanics_p5, undefined, 'Internal mechanics_p5 helper key must not leak');
+
+  // 8. p5 prepare_for_boss Shadow Okumura & Reaper use vanilla P5 guides (no P5R 2-turn simultaneous wipe)
+  const p5Okumura = await toolkit.callTool('prepare_for_boss', { game: 'p5', boss: 'Shadow Okumura', revealSpoilers: true });
+  assert.doesNotMatch(p5Okumura.team.strategy || '', /most notorious battle in P5R|MUST BE DEFEATED SIMULTANEOUSLY in 2 turns/i);
+  const p5Reaper = await toolkit.callTool('prepare_for_boss', { game: 'p5', boss: 'The Reaper', revealSpoilers: true });
+  assert.doesNotMatch(p5Reaper.team.strategy || '', /In P5R/i);
+
+  // 9. p5 plan_skill_route clamps allowAlarm: false and omits Fusion Alarm wording
+  const p5Alice = await toolkit.callTool('plan_skill_route', { game: 'p5', target: 'Alice', skills: ['Repel Bless', 'Spell Master'] });
+  assert.equal(p5Alice.allowAlarm, false);
+  assert.equal(p5Alice.verification.bounds.allowAlarm, false);
+  assert.doesNotMatch(JSON.stringify(p5Alice.verification.notes), /Fusion Alarm/i);
+
+  // 10. p4 search_game_data for "Marie" returns 0 results (Shell of Denial excluded from vanilla p4)
+  const p4Marie = await toolkit.callTool('search_game_data', { game: 'p4', query: 'Marie', revealSpoilers: true });
+  assert.equal(p4Marie.results.length, 0, 'Vanilla P4 must not contain P4G Marie skill Shell of Denial');
+});
+
+
 
 
 

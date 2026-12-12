@@ -107,16 +107,31 @@ export function createGameDataFacade(readJson) {
       return normalizeList(await readJson(ENEMY_PATHS[gameId]), 'enemies');
     },
     async getSkills(gameId) {
-      return normalizeList(await readJson(SKILL_PATHS[gameId]), 'skills');
+      const list = normalizeList(await readJson(SKILL_PATHS[gameId]), 'skills');
+      if (gameId === 'p4') {
+        return list.filter(s => !/Shell of Denial/i.test(s?.name || '') && !/\bMarie\b|Hollow Forest/i.test(s?.effect || s?.description || ''));
+      }
+      return list;
     },
     async getItems(gameId) {
       return normalizeList(await readJson(ITEM_PATHS[gameId]), 'items');
     },
     async getClassroom(gameId) {
-      return flattenClassroom(await readJson(CLASSROOM_PATHS[gameId]));
+      const rows = flattenClassroom(await readJson(CLASSROOM_PATHS[gameId]));
+      if (gameId === 'p4') {
+        // Vanilla PS2 Persona 4 skips from December to 3/20 (Jan-Feb winter term is P4G-exclusive)
+        return rows.filter(q => {
+          const m = /^(\d{1,2})\/(\d{1,2})/.exec(String(q?.Date || '').trim());
+          if (!m) return true;
+          const mo = Number(m[1]);
+          const day = Number(m[2]);
+          return !(mo === 1 || mo === 2 || (mo === 3 && day < 20));
+        });
+      }
+      return rows;
     },
     async getCrosswords(gameId) {
-      if (gameId !== 'p5' && gameId !== 'p5r') return [];
+      if (gameId !== 'p5r') return [];
       return normalizeList(await readJson('classroom/p5_crossword_answers.json'), 'crosswords');
     },
     async getTvQuizzes(gameId) {
@@ -125,11 +140,50 @@ export function createGameDataFacade(readJson) {
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
-      return readJson(SL_PATHS[key]);
+      const raw = await readJson(SL_PATHS[key]);
+      if (gameId === 'p4') {
+        const out = {};
+        for (const [arcana, data] of Object.entries(raw || {})) {
+          if (data?.['P4G Exclusive'] || data?.Details?.['P4G Exclusive']) continue;
+          out[arcana] = data;
+        }
+        return out;
+      }
+      if (gameId === 'p5') {
+        const out = {};
+        for (const [arcana, data] of Object.entries(raw || {})) {
+          if (data?.['P5R Exclusive'] || data?.Details?.['P5R Exclusive']) continue;
+          if (arcana === 'Justice' && (data?.['P5R Reworked'] || data?.Details?.['P5R Reworked'])) {
+            out[arcana] = {
+              Details: {
+                Trigger: 'Automatic on June 10 (main story progression)',
+                Schedule: 'Automatic (Story Progression)',
+                'Time of Day': 'Story Events',
+                Location: 'Main Story (Manual Kichijoji hangouts were added in Persona 5 Royal)'
+              },
+              'Rank Up Progression': {
+                'Rank 1–10': 'In vanilla Persona 5, Goro Akechi (Justice) advances automatically through story events from June 10 through November/December. Dialogue choices do not grant Confidant points; manual hangouts and Rank 1–8 dialogue choices are exclusive to Persona 5 Royal (use game: "p5r").'
+              }
+            };
+            continue;
+          }
+          out[arcana] = data;
+        }
+        return out;
+      }
+      return raw;
     },
     async getRequests(gameId, { aigis = false } = {}) {
       const key = gameId === 'p3r' && aigis ? 'p3r_aigis' : gameId;
-      return normalizeList(await readJson(REQUEST_PATHS[key]), 'requests');
+      const list = normalizeList(await readJson(REQUEST_PATHS[key]), 'requests');
+      if (gameId === 'p5') {
+        return list.filter(r =>
+          !/\bDa'at\b/i.test(r?.location || '')
+          && !/^1\/1[34]\b/.test(r?.available || '')
+          && !/final palace/i.test(r?.available || '')
+        );
+      }
+      return list;
     },
     async getDayGuides(gameId) {
       const all = await readJson('guides/day_guides.json');

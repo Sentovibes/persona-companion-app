@@ -250,6 +250,8 @@ export const LinkAvailability = {
     const today = DayPlanner.ordinal(dayEntry?.date);
     const weekday = DayPlanner.weekday(gameId, dayEntry?.date);
     if (today === null || weekday === null) return [];
+    if (gameId === 'p5' && today > DayPlanner.ordinal('12/22')) return [];
+    if (gameId === 'p4' && today > DayPlanner.ordinal('12/24') && today < DayPlanner.ordinal('3/20')) return [];
     const warning = schoolWarning(timeline, today);
     const cutoffByArcana = new Map();
     if (gameId === 'p5' || gameId === 'p5r') {

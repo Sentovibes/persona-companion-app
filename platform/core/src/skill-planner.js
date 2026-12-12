@@ -457,6 +457,8 @@ export function planSkills({
   limit = 10
 }) {
   const { personaMap, gameId } = fusionIndex;
+  const supportsAlarm = gameId === 'p5r';
+  const effectiveAllowAlarm = supportsAlarm && Boolean(allowAlarm);
   const target = personaMap[targetName];
   const wanted = (skillNames || []).filter(Boolean);
   if (!target || !wanted.length) return null;
@@ -513,10 +515,10 @@ export function planSkills({
       const lv = fusionLevel(p);
       const entryBase = { name, level: lv, summonCostYen: estimatePersonaCost(lv), owned: owned.has(name), isDlc: isDlcPersona(p) };
       if (p.item === sk) (allItemizers[sk] ||= []).push({ ...entryBase, isAlarm: false });
-      if (p.itemr === sk) (allItemizers[sk] ||= []).push({ ...entryBase, isAlarm: true });
+      if (supportsAlarm && p.itemr === sk) (allItemizers[sk] ||= []).push({ ...entryBase, isAlarm: true });
     }
     if (allItemizers[sk]) {
-      const filtered = allItemizers[sk].filter(c => allowAlarm || !c.isAlarm);
+      const filtered = allItemizers[sk].filter(c => effectiveAllowAlarm || !c.isAlarm);
       if (filtered.length) itemizers[sk] = filtered;
     }
   }
@@ -564,7 +566,7 @@ export function planSkills({
     itemizers: allItemizers,
     owned,
     level,
-    allowAlarm,
+    allowAlarm: effectiveAllowAlarm,
     limit: Math.min(limit, 5)
   });
 
@@ -588,14 +590,14 @@ export function planSkills({
           itemizers: allItemizers,
           owned,
           level: 0,
-          allowAlarm,
+          allowAlarm: effectiveAllowAlarm,
           limit: 1
         });
         if (uncappedPlans.length > 0) {
           const minNeededLevel = uncappedPlans[0].maxLevel;
           constraintsTriggered.push(`All valid routes/skill cards for [${planned.join(', ')}] on ${targetName} exceed playerLevel (${level}); lowest uncapped plan requires Lv. ${minNeededLevel}.`);
           suggestions.push(`Raise playerLevel to at least ${minNeededLevel} (or omit playerLevel) to unlock ${uncappedPlans[0].strategy} (${uncappedPlans[0].fusionRoute || 'skill cards'}).`);
-          if (!allowAlarm) suggestions.push('Or pass allowAlarm: true to check if lower-level Fusion Alarm Skill Cards exist.');
+          if (supportsAlarm && !effectiveAllowAlarm) suggestions.push('Or pass allowAlarm: true to check if lower-level Fusion Alarm Skill Cards exist.');
           if (!includeDlc) suggestions.push('Or pass includeDlc: true to check if lower-level DLC learners/itemizers exist.');
         }
       }
@@ -610,7 +612,7 @@ export function planSkills({
       const allCards = allItemizers[sk] || [];
       const nonAlarmCards = allCards.filter(c => !c.isAlarm);
       const alarmCards = allCards.filter(c => c.isAlarm);
-      if (!allowAlarm && nonAlarmCards.length === 0 && alarmCards.length > 0) {
+      if (supportsAlarm && !effectiveAllowAlarm && nonAlarmCards.length === 0 && alarmCards.length > 0) {
         constraintsTriggered.push(`"${sk}" cannot be inherited by ${targetName} and its only Skill Card requires Fusion Alarm (${alarmCards.map(c => c.name).join(', ')}), while allowAlarm is false.`);
         suggestions.push('Pass allowAlarm: true to allow Fusion Alarm Electric Chair Skill Cards.');
       } else if (allCards.length === 0) {
@@ -629,7 +631,7 @@ export function planSkills({
     }
     if (optimalPlans.length === 0 && constraintsTriggered.length === 0) {
       constraintsTriggered.push(`No 1-to-2-step fusion or hybrid Skill Card plan could place [${planned.join(', ')}] onto ${targetName} within current constraints.`);
-      if (!allowAlarm) suggestions.push('Try allowAlarm: true to unlock Fusion Alarm Skill Cards.');
+      if (supportsAlarm && !effectiveAllowAlarm) suggestions.push('Try allowAlarm: true to unlock Fusion Alarm Skill Cards.');
       if (!includeDlc) suggestions.push('Try includeDlc: true to expand donor and itemizer pools.');
       suggestions.push('Consider using find_fusion_path for a 3-to-4-step fusion chain to move skills onto an intermediate ingredient first.');
     }
