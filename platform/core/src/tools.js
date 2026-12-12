@@ -18,7 +18,7 @@ import { DayPlanner, LinkAvailability } from './planner.js';
 import { emptyBackupPayload, mergeBackups } from './playthroughs.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
-import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText } from './spoilers.js';
+import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText, hidesUpcomingEvent } from './spoilers.js';
 import { createImageResolver } from './images.js';
 import { buildTrace } from './provenance.js';
 
@@ -1240,9 +1240,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const rawUpcoming = DayPlanner.upcoming(timeline, date);
       const upcoming = sp.enabled
         ? rawUpcoming.map(u => {
-          const text = `${u.title || ''} ${u.description || ''}`;
-          const hidden = hidesSpoilerText({ enabled: true, gameId: game, text, currentDate: date, spoilerDates })
-            || hidesBossGuide({ enabled: true, gameId: game, title: u.title || '', currentDate: date, spoilerDates });
+          const hidden = hidesUpcomingEvent({
+            enabled: true,
+            gameId: game,
+            title: u.title || '',
+            description: u.description || '',
+            currentDate: date,
+            spoilerDates
+          });
           return hidden ? { ...u, title: '[Spoiler Event]', description: 'Concealed by No Spoilers Mode until in-game date.' } : u;
         })
         : rawUpcoming;

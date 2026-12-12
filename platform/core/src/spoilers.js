@@ -96,3 +96,41 @@ export function hidesSpoilerText({ enabled, gameId, text, currentDate, spoilerDa
   if (!currentDate && SPOILER_BOSS_REGEX.test(text)) return true;
   return false;
 }
+
+// Calendar reveal dates for Palace / calling-card deadlines (earlier than the final boss battle date)
+const PALACE_REVEAL_DATES = {
+  p5: [
+    { re: /\bMadarame\b/i, date: '5/15' },
+    { re: /\bKaneshiro\b/i, date: '6/19' },
+    { re: /\bOkumura\b/i, date: '9/15' },
+    { re: /\bSae\b/i, date: '10/29' },
+    { re: /\bShido\b/i, date: '11/24' }
+  ],
+  p5r: [
+    { re: /\bMadarame\b/i, date: '5/15' },
+    { re: /\bKaneshiro\b/i, date: '6/19' },
+    { re: /\bOkumura\b/i, date: '9/15' },
+    { re: /\bSae\b/i, date: '10/29' },
+    { re: /\bShido\b/i, date: '11/24' },
+    { re: /\bMaruki\b/i, date: '1/9' }
+  ]
+};
+
+/**
+ * Checks whether an upcoming calendar event/deadline should be masked at `currentDate`.
+ * Palace/deadline events unlock once the Palace ruler is revealed in story (e.g. 1/9 for Maruki's Palace),
+ * rather than waiting until the final boss battle date (2/3).
+ */
+export function hidesUpcomingEvent({ enabled, gameId, title = '', description = '', currentDate, spoilerDates }) {
+  if (!enabled) return false;
+  const text = `${title} ${description}`;
+  const reveals = PALACE_REVEAL_DATES[gameId] || [];
+  for (const rule of reveals) {
+    if (rule.re.test(text)) {
+      return isSpoilerNow(true, true, rule.date, currentDate);
+    }
+  }
+  return hidesSpoilerText({ enabled: true, gameId, text, currentDate, spoilerDates })
+    || hidesBossGuide({ enabled: true, gameId, title, currentDate, spoilerDates });
+}
+

@@ -3973,7 +3973,7 @@
             "Mabufu (Light Area Ice)",
             "Mazio (Light Area Elec)",
             "Magaru (Light Area Wind)",
-            "Twin Phys (Light Phys 2x)",
+            "Twin Slash (Light Phys 2x)",
             "Sonic Punch (Light Phys)",
             "Tarukaja (Buff Atk)",
             "Rakukaja (Buff Def)",
@@ -3994,7 +3994,7 @@
             "Bufula (Medium Ice)",
             "Zionga (Medium Elec)",
             "Garula (Medium Wind)",
-            "Power Phys (Medium Phys)",
+            "Power Slash (Medium Phys)",
             "Double Fangs (Medium Phys 2x)",
             "Media (Party Light Heal)",
             "Poison Mist (Inflict Poison)",
@@ -4054,7 +4054,7 @@
             "Maziodyne (Heavy Area Elec)",
             "Magarudyne (Heavy Area Wind)",
             "Deathbound (Heavy Area Phys)",
-            "Tempest Phys (1-2x Heavy Phys)",
+            "Tempest Slash (1-2x Heavy Phys)",
             "Mind Charge (2.5x Next Magic)",
             "Power Charge (2.5x Next Phys)",
             "Megido (Medium Almighty)",
@@ -4371,12 +4371,6 @@
             "arcana": "Priestess",
             "level": 48,
             "floor": "B4 - B7"
-          },
-          {
-            "name": "Yatsufusa",
-            "arcana": "Hanged",
-            "level": 49,
-            "floor": "B5 - B8"
           },
           {
             "name": "Ganesha",

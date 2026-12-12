@@ -8,6 +8,13 @@ const MAIN_NAME = 'Playthrough 1';
 const SLOT_ID = /^[a-z0-9]{1,24}$/;
 const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
 const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
+const VALID_LINK_ARCANAS = new Set([
+  'fool', 'magician', 'priestess', 'empress', 'emperor', 'hierophant', 'lovers',
+  'chariot', 'justice', 'hermit', 'fortune', 'strength', 'hanged', 'hanged man',
+  'hanged-man', 'death', 'temperance', 'devil', 'tower', 'star', 'moon', 'sun',
+  'judgement', 'judgment', 'aeon', 'world', 'universe', 'jester', 'hunger',
+  'faith', 'councillor', 'counselor'
+]);
 
 const uniq = list => [...new Set(list)];
 const arr = v => (Array.isArray(v) ? v : []);
@@ -17,6 +24,13 @@ const isPlainText = (v, max = 160) => typeof v === 'string' && v.length > 0 && v
 export function gameOfKey(key) {
   const m = /^(p3fes|p3p|p3r|p4g|p4|p5r|p5)[_|]/.exec(String(key || ''));
   return m ? m[1] : null;
+}
+
+export function isValidLinkKey(key) {
+  const g = gameOfKey(key);
+  if (!g) return false;
+  const arcana = String(key).slice(g.length + 1).split('(')[0].trim().toLowerCase();
+  return VALID_LINK_ARCANAS.has(arcana);
 }
 
 const gameOfPersona = key => gameOfKey(String(key || '').replace(SERIES_PREFIX, ''));
@@ -44,11 +58,12 @@ export function cleanProgress(raw, game) {
   const src = obj(raw);
   const out = emptyProgress();
   for (const f of LISTS) {
-    const rawList = arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game);
+    const isLinkList = f === 'pinnedSocialLinks' || f === 'maxedSocialLinks';
+    const rawList = arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game && (!isLinkList || isValidLinkKey(v)));
     out[f] = uniq(f === 'ownedPersonas' ? rawList.map(v => v.replace(SERIES_PREFIX, '')) : rawList);
   }
   for (const [key, v] of Object.entries(obj(src.socialLinkRanks))) {
-    if (isPlainText(key) && gameOfKey(key) === game && Number.isInteger(v) && v >= 1 && v <= 10) {
+    if (isPlainText(key) && gameOfKey(key) === game && isValidLinkKey(key) && Number.isInteger(v) && v >= 1 && v <= 10) {
       out.socialLinkRanks[key] = v;
     }
   }
@@ -158,7 +173,7 @@ export function mergeBackups(base, incoming) {
   const ranks = {};
   for (const src of [obj(a.socialLinkRanks), obj(b.socialLinkRanks)]) {
     for (const [k, v] of Object.entries(src)) {
-      if (isPlainText(k) && gameOfKey(k) && Number.isInteger(v) && v >= 1 && v <= 10) {
+      if (isPlainText(k) && isValidLinkKey(k) && Number.isInteger(v) && v >= 1 && v <= 10) {
         ranks[k] = Math.max(v, ranks[k] || 0);
       }
     }
@@ -166,9 +181,9 @@ export function mergeBackups(base, incoming) {
   out.socialLinkRanks = ranks;
 
   const topRanks = Object.keys(ranks).filter(k => ranks[k] === 10);
-  out.maxedSocialLinks = uniq([...arr(a.maxedSocialLinks), ...arr(b.maxedSocialLinks), ...topRanks].filter(v => isPlainText(v) && gameOfKey(v)));
+  out.maxedSocialLinks = uniq([...arr(a.maxedSocialLinks), ...arr(b.maxedSocialLinks), ...topRanks].filter(v => isPlainText(v) && isValidLinkKey(v)));
   out.pinnedSocialLinks = uniq([...arr(a.pinnedSocialLinks), ...arr(b.pinnedSocialLinks)]
-    .filter(v => isPlainText(v) && gameOfKey(v) && !out.maxedSocialLinks.includes(v)));
+    .filter(v => isPlainText(v) && isValidLinkKey(v) && !out.maxedSocialLinks.includes(v)));
 
   const currentDays = {};
   for (const g of VALID_GAMES) {

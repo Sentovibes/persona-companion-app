@@ -419,6 +419,7 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
   }
   const jan15 = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '1/15' });
   assert.ok(!jan15.availableLinks.some(l => l.arcana === 'Sun'), 'P5R Sun must not appear on 1/15 past 11/13 deadline');
+  assert.match(JSON.stringify(jan15.upcoming), /Maruki/i, '1/15 upcoming should show 2/2 Maruki Palace deadline after 1/9 reveal');
 
   await toolkit.callTool('update_progress', { game: 'p3r', syncKey, currentDay: '6/9', noSpoilersMode: true });
   const greatSeal = await toolkit.callTool('get_skill', { game: 'p3r', name: 'Great Seal', syncKey });
@@ -434,6 +435,16 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
   assert.equal(badLinkPatch.progress.socialLinkRanks.FakeArcana, undefined, 'FakeArcana must not persist');
   assert.equal(badLinkPatch.progress.socialLinkRanks.Chariot, undefined, 'Out-of-range Chariot: 99 must not persist');
   assert.equal(badLinkPatch.progress.socialLinkRanks.Lovers, 3, 'Valid Lovers: 3 should persist');
+
+  // Legacy invalid Arcana keys imported from older backups are auto-scrubbed during merge/export
+  await toolkit.callTool('sync_backup', {
+    action: 'import',
+    syncKey,
+    backup: { socialLinkRanks: { p5r_FakeArcana: 5, p5r_Death: 4 } }
+  });
+  const cleanedProg = await toolkit.callTool('get_progress', { game: 'p5r', syncKey });
+  assert.equal(cleanedProg.socialLinkRanks.FakeArcana, undefined, 'Legacy p5r_FakeArcana must be auto-scrubbed');
+  assert.equal(cleanedProg.socialLinkRanks.Death, 4, 'Valid imported p5r_Death must remain');
 
   const badDate = await toolkit.callTool('get_today_plan', { game: 'p5r', date: '13/45' });
   assert.match(badDate.error, /Invalid in-game date/i, 'Invalid date 13/45 must return explicit invalid-date error');
@@ -459,11 +470,15 @@ test('Audit 7: 16 cross-game stress-test regressions (Specials, Gems, Exclusive 
     ['p3r_Orpheus'],
     'sync_backup export must canonicalize p3_p3r_Orpheus and p3r_Orpheus to a single entry'
   );
+  assert.equal(exported.backup.socialLinkRanks.p5r_FakeArcana, undefined, 'sync_backup export must omit legacy p5r_FakeArcana');
 
   // 16. Dataset hygiene: P4G Shuffle Time, P3FES Priestess no "special" resist, Amakuni no "For .", P3P Request #3 comma separator
   const p4gShuf = await toolkit.callTool('get_negotiation', { game: 'p4g' });
   const p4gText = JSON.stringify(p4gShuf.data);
-  assert.doesNotMatch(p4gText, /Black Frost|Trumpeter|Beelzebub|Victory Cry|Morning Star|Slash\/Strike/i);
+  assert.doesNotMatch(p4gText, /Black Frost|Trumpeter|Beelzebub|Yatsufusa|Victory Cry|Morning Star|Slash\/Strike|Twin Phys|Power Phys|Tempest Phys/i);
+  assert.match(p4gText, /Twin Slash \(Light Phys 2x\)/);
+  assert.match(p4gText, /Power Slash \(Medium Phys\)/);
+  assert.match(p4gText, /Tempest Slash \(1-2x Heavy Phys\)/);
 
   const priestess = await toolkit.callTool('prepare_for_boss', { game: 'p3fes', boss: 'Priestess', revealSpoilers: true });
   assert.ok(!priestess.boss.attackElements.includes('special'), 'Priestess attackElements must exclude "special"');
