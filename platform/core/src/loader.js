@@ -270,13 +270,7 @@ export function createGameDataFacade(readJson) {
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
-      let raw = await readJson(SL_PATHS[key]);
-      if (gameId === 'p5' || gameId === 'p5r') {
-        const s = JSON.stringify(raw);
-        if (s.includes('♥♥♥♥♥♥♥')) {
-          raw = JSON.parse(s.replace(/♥♥♥♥♥♥♥/g, 'asshole'));
-        }
-      }
+      const raw = await readJson(SL_PATHS[key]);
       if (gameId === 'p4') {
         const out = {};
         for (const [arcana, data] of Object.entries(raw || {})) {
