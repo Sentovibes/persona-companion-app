@@ -3729,7 +3729,7 @@
         "title": "Rank 7: Lachesis with Tetraja",
         "requirement": "Lachesis (Fortune) with Tetraja",
         "reward": "Strength Social Link Rank 7",
-        "walkthrough": "Fuse Clotho (Fortune) at level 28 (learns Tetraja) with Regent (Emperor) OR Clotho with Stone of Scone OR fuse Principality with Succubus to get Lilim, then Lilim with Take-Minataka."
+        "walkthrough": "Fuse Clotho (Fortune) with Stone of Scone OR Clotho with Fortuna. Clotho learns Tetraja at level 28; level her up first and inherit it."
       },
       {
         "id": "8",
@@ -3750,7 +3750,7 @@
         "title": "Rank 10: Seth with High Counter",
         "requirement": "Seth (Tower) with High Counter",
         "reward": "Strength Social Link Rank 10, Unlocks VIP Treatment & Zaou-Gongen",
-        "walkthrough": "Advanced Guillotine fusion: Isis + Thoth + Anubis + Horus. Use a High Counter Skill Card from 'The Killer Who Cleans Up Trash' request OR fuse Pazuzu and Dakini (with High Counter) to make Horus, and inherit High Counter."
+        "walkthrough": "Advanced Guillotine fusion: Isis + Thoth + Anubis + Horus. Use a High Counter Skill Card from the Mementos request 'The Killer Who Cleans Up Trash' OR fuse Cerberus (learns High Counter at level 57) with Decarabia to make Horus, and inherit High Counter."
       }
     ]
   },
@@ -4028,7 +4028,7 @@
         "title": "Rank 5: Ame-no-Uzume with Dodge Psy",
         "requirement": "Ame-no-Uzume (Lovers) with Dodge Psy",
         "reward": "Strength Social Link Rank 5, Unlocks Guillotine Booster",
-        "walkthrough": "Fuse Kin-Ki (Chariot) with Sui-Ki (Moon) OR Okuninushi with Sadama OR Arsene with Norn. Kin-Ki learns Dodge Psy at level 27."
+        "walkthrough": "Fuse Kin-Ki (Chariot) with Sui-Ki (Moon) OR Arsene with Norn. Kin-Ki learns Dodge Psy at level 27; level him up first and inherit it."
       },
       {
         "id": "6",
@@ -4042,7 +4042,7 @@
         "title": "Rank 7: Lachesis with Tetraja",
         "requirement": "Lachesis (Fortune) with Tetraja",
         "reward": "Strength Social Link Rank 7",
-        "walkthrough": "Fuse Clotho (Fortune) at level 28 (learns Tetraja) with Regent OR Clotho with Stone of Scone OR fuse Principality with Succubus to get Lilim, then Lilim with Take-Minataka."
+        "walkthrough": "Fuse Clotho (Fortune) with Stone of Scone OR Clotho with Fortuna. Clotho learns Tetraja at level 27; level her up first and inherit it."
       },
       {
         "id": "8",
@@ -4063,7 +4063,7 @@
         "title": "Rank 10: Seth with High Counter",
         "requirement": "Seth (Tower) with High Counter",
         "reward": "Strength Social Link Rank 10, Unlocks Zaou-Gongen",
-        "walkthrough": "Advanced Guillotine fusion: Isis + Thoth + Anubis + Horus. Use a High Counter Skill Card from 'The Killer Who Cleans Up Trash' request OR fuse Pazuzu and Dakini (with High Counter) to make Horus, and inherit High Counter."
+        "walkthrough": "Advanced Guillotine fusion: Isis + Thoth + Anubis + Horus. Use a High Counter Skill Card from the Mementos request 'The Killer Who Cleans Up Trash' OR fuse Pazuzu with Dakini (learns High Counter at level 52) to make Horus, and inherit High Counter."
       }
     ]
   },
