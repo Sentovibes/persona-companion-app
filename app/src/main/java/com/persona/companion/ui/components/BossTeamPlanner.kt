@@ -84,7 +84,7 @@ fun BossTeamPlanner(
                 skillElements = skillElements,
                 owned = owned,
                 levelCap = level,
-                canFuse = { fusionVm.cheapestRecipe(it, level) != null }
+                recipeFor = { fusionVm.cheapestRecipe(it, level) }
             )
         }
     }
@@ -109,41 +109,42 @@ fun BossTeamPlanner(
             }
 
             val current = plan
+            // No early return here: returning out of an inline Column corrupts Compose state (crash)
             if (current == null) {
                 LinearProgressIndicator(color = accentColor, trackColor = SurfaceRaised, modifier = Modifier.fillMaxWidth())
-                return@Column
-            }
-            if (current.weaknesses.isNotEmpty()) {
-                PlanLine("Hit", current.weaknesses.joinToString(", "), AccentGreen)
             } else {
-                PlanLine("Hit", "No weakness. Use buffs, debuffs and your strongest attacks", TextSecondary)
-            }
-            if (current.attackElements.isNotEmpty()) {
-                PlanLine("Guard against", current.attackElements.joinToString(", "), AccentRed)
-            }
+                if (current.weaknesses.isNotEmpty()) {
+                    PlanLine("Hit", current.weaknesses.joinToString(", "), AccentGreen)
+                } else {
+                    PlanLine("Hit", "No weakness. Use buffs, debuffs and your strongest attacks", TextSecondary)
+                }
+                if (current.attackElements.isNotEmpty()) {
+                    PlanLine("Guard against", current.attackElements.joinToString(", "), AccentRed)
+                }
 
-            HorizontalDivider(color = Divider, thickness = 1.dp)
-            Text("Your Personas", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-            if (current.yours.isEmpty()) {
-                Text(
-                    if (owned.isEmpty()) "Register the Personas you own in the Compendium to see which of yours fit."
-                    else "None of your registered Personas up to level ${current.levelCap} counter this boss. Fuse one below.",
-                    color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
-                )
-            } else {
-                current.yours.forEach { CounterRow(it, null, onPersonaClick) }
-            }
-
-            if (current.toFuse.isNotEmpty()) {
                 HorizontalDivider(color = Divider, thickness = 1.dp)
-                Text("Fuse next", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-                current.toFuse.forEach { counter ->
-                    val recipe = remember(counter.persona.name, level) { fusionVm.cheapestRecipe(counter.persona, level) }
-                    val text = recipe?.let { r ->
-                        r.personas.joinToString(" + ") { p -> p.name + if (p.name in owned) " (owned)" else "" } +
-                            "  ·  about ¥" + "%,d".format(fusionVm.recipeCost(r))
+                Text("Your Personas", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+                if (current.yours.isEmpty()) {
+                    Text(
+                        if (owned.isEmpty()) "Register the Personas you own in the Compendium to see which of yours fit."
+                        else "None of your registered Personas up to level ${current.levelCap} counter this boss. Fuse one below.",
+                        color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
+                    )
+                } else {
+                    current.yours.forEach { CounterRow(it, null, onPersonaClick) }
+                }
+
+                if (current.toFuse.isNotEmpty()) {
+                    HorizontalDivider(color = Divider, thickness = 1.dp)
+                    Text("Fuse next", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+                    current.toFuse.forEach { counter ->
+                        val recipe = counter.recipe
+                        val text = recipe?.let { r ->
+                            r.personas.joinToString(" + ") { p -> p.name + if (p.name in owned) " (owned)" else "" } +
+                                "  ·  about ¥" + "%,d".format(fusionVm.recipeCost(r))
+                        }
+                        CounterRow(counter, text, onPersonaClick)
                     }
-                    CounterRow(counter, text, onPersonaClick)
                 }
             }
         }

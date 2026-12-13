@@ -12,7 +12,9 @@ data class BossCounter(
     /** Skills that hit the boss's weakness, e.g. "Zio (Elec)". */
     val hits: List<String>,
     /** Boss attack elements this Persona resists, nulls, repels or drains. */
-    val guards: List<String>
+    val guards: List<String>,
+    /** Cheapest recipe the player can make now; only set for Personas to fuse. */
+    val recipe: FusionRecipe? = null
 )
 
 data class BossPlan(
@@ -132,7 +134,8 @@ object BossCounterPlanner {
         skillElements: Map<String, String>,
         owned: Set<String>,
         levelCap: Int,
-        canFuse: (Persona) -> Boolean,
+        /** Cheapest recipe the player can make now, or null. Only asked for the few shown. */
+        recipeFor: (Persona) -> FusionRecipe?,
         limit: Int = 3
     ): BossPlan {
         val enemyAff = enemyAffinities(gameId, enemy?.resists)
@@ -194,7 +197,11 @@ object BossCounterPlanner {
             attackElements = attacks.toList(),
             levelCap = cap,
             yours = candidates.filter { it.owned }.take(limit),
-            toFuse = candidates.filter { !it.owned && canFuse(it.persona) }.take(limit)
+            toFuse = candidates.asSequence()
+                .filter { !it.owned }
+                .mapNotNull { c -> recipeFor(c.persona)?.let { c.copy(recipe = it) } }
+                .take(limit)
+                .toList()
         )
     }
 }

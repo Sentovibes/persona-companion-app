@@ -167,7 +167,7 @@
         "name": "Hermit (Arcana Boss)",
         "level": 41,
         "location": "Club Escapade Underground (9/5 Full Moon)",
-        "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
+        "party": "Protagonist, Akihiko, Mitsuru, Shinjiro",
         "weaknesses": "None",
         "resistances": "Elec/Wind/Dark (Null)",
         "strategy": "Hermit charges electricity with Giga Spark, dealing immense damage next turn. When he starts charging, have the entire party Guard immediately. Use physical powerhouses like Shinjiro (Fatal End) and Akihiko's debuffs (Tarunda, Rakunda) to tear through his defense.",
@@ -233,10 +233,10 @@
         "level": 57,
         "location": "Moonlight Bridge (11/3 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Aigis",
-        "weaknesses": "Hanged Man: none | Starting statues: Left Strike/Ice, Middle Slash/Elec, Right Pierce/Dark | Re-summoned: Left Slash/Fire, Middle Strike/Wind, Right Pierce/Dark",
+        "weaknesses": "Hanged Man: none | Starting statues: Left Strike/Ice, Middle Slash/Elec, Right Pierce/Light | Re-summoned: Left Slash/Fire, Middle Strike/Wind, Right Pierce/Dark",
         "resistances": "Hanged Man: Strike (Resist), Fire (Null), Dark (Repel) | statues resist everything except their two weaknesses | large statue resists all",
         "strategy": "Break the three statues by hitting each one's two weaknesses (they resist everything else); they are re-summoned with new weaknesses, and later a large statue that resists all. The Hanged Man (Lv57, 8,000 HP) uses Grim Transcendence for three actions a turn, Mudo/Mudoon, Debilitate, Dekaja and Megidola. Don't use Fire or Dark on it.",
-        "buildPrep": "Full elemental and physical coverage for the statue weaknesses (Slash/Strike/Pierce, Fire/Ice/Elec/Wind, Dark), Dark-resistant Personas or Homunculi against Mudoon, and Dekunda.",
+        "buildPrep": "Full elemental and physical coverage for the statue weaknesses (Slash/Strike/Pierce, Fire/Ice/Elec/Wind, Light/Dark), Dark-resistant Personas or Homunculi against Mudoon, and Dekunda.",
         "prep": {
           "recommendedLevel": 57,
           "bring": [
@@ -248,7 +248,7 @@
             "Buy the newest weapons/armor at Tatsumi Police Station (Paulownia Mall), 25% off Mondays"
           ],
           "skills": [
-            "Cover Slash/Strike/Pierce, Fire/Ice/Elec/Wind and Dark for statue weaknesses",
+            "Cover Slash/Strike/Pierce, Fire/Ice/Elec/Wind, Light and Dark for statue weaknesses",
             "Dekunda vs Marakunda/Debilitate; Dekaja vs Heat Riser",
             "Media-tier healing; Almighty to chip the all-resist large statue"
           ],
@@ -1406,7 +1406,7 @@
         "weaknesses": "None",
         "resistances": "Nulls/Repels all elements if you break her rules",
         "strategy": "Rules of Engagement: 1) SOLO ONLY. 2) DO NOT EQUIP PERSONAS WITH NULL/REPEL/DRAIN against her current elemental phase or she will cast 99,999 Megidolaon! 3) Keep exact track of her 8-turn element cycle (Surt -> Jack Frost -> Thor -> Cu Chulainn -> Metatron -> Alice -> Nebiros -> Masakado). 4) When her HP drops below 10,000, cast Armageddon immediately before she heals to full with Diarahan and Megidolaons you!",
-        "buildPrep": "Orpheus Telos with Resist All, High Counter, Mind Charge, Spell Master, Unshaken Will, and Salvation. Enduring Soul (survives one 99,999 Megidolaon). Armageddon Fusion Spell.",
+        "buildPrep": "Orpheus Telos with Resist All, Mind Charge, Spell Master, Unshaken Will, and Salvation. Enduring Soul (survives one 99,999 Megidolaon). Armageddon Fusion Spell.",
         "prep": {
           "recommendedLevel": 95,
           "bring": [
@@ -1627,7 +1627,7 @@
         "name": "Hermit (Arcana Boss)",
         "level": 39,
         "location": "Club Escapade Underground (9/5 Full Moon)",
-        "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
+        "party": "Protagonist, Akihiko, Mitsuru, Shinjiro",
         "weaknesses": "None",
         "resistances": "Elec (Drain), Light/Dark (Null)",
         "strategy": "Hermit charges electricity with Giga Spark, dealing immense damage next turn. When he starts charging, have the entire party Guard immediately. Use physical powerhouses like Shinjiro (Fatal End) and Akihiko's debuffs (Tarunda, Rakunda) to tear through his defense.",
@@ -1781,7 +1781,7 @@
         "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
         "resistances": "Death Phase: Null Light/Dark, High Defense",
         "strategy": "Nyx Avatar cycles through 14 distinct phases representing the Major Arcana, each with different weaknesses and affinities. During the final Death phase, Nyx casts 'Moonless Gown' which REPELLS ALL ATTACKS; you MUST pass/heal during Moonless Gown or you will wipe! When Moonless Gown fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
-        "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Debilitate, Heat Riser, and Unshaken Will.",
+        "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Mind Charge/Power Charge, and Unshaken Will.",
         "prep": {
           "recommendedLevel": 80,
           "bring": [
@@ -1901,7 +1901,7 @@
         "name": "Change Relic",
         "level": 17,
         "location": "Tartarus - Arqa 36F",
-        "party": "Protagonist, Yukari, Junpei, Akihiko",
+        "party": "Protagonist, Yukari, Akihiko, Mitsuru",
         "weaknesses": "None",
         "resistances": "Wind/Light/Dark (Null)",
         "strategy": "Change Relic uses Magarula and Poisma. Have Akihiko debuff its attack with Tarunda and hit it with Zio or heavy physical attacks. Keep party health topped up to survive Magarula.",
@@ -2156,7 +2156,7 @@
         "name": "Jotun of Grief",
         "level": 73,
         "location": "Tartarus - Adamah 252F",
-        "party": "Protagonist, Yukari, Akihiko, Aigis",
+        "party": "Protagonist, Yukari, Aigis, Ken",
         "weaknesses": "None",
         "resistances": "Slash/Strike/Fire/Ice/Elec/Wind (Drain), Light/Dark (Null)",
         "strategy": "Jotun of Grief drains all elemental spells! You MUST use Pierce attacks (Primal Force, Pulinpa, Arrow Rain) or Almighty spells. Have Aigis use Pierce physicals while Protagonist buffs.",
@@ -2338,7 +2338,7 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null), High Stats",
-        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Debilitate and Heat Riser up, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
+        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
         "buildPrep": "Armageddon Fusion Spell (instant 9,999 damage) or Helel / Satan / Lucifer with Spell Master, Mind Charge, and Victory Cry.",
         "prep": {
           "recommendedLevel": 90,
@@ -2642,7 +2642,7 @@
         "name": "Hermit (Arcana Boss)",
         "level": 39,
         "location": "Club Escapade Underground (9/5 Full Moon)",
-        "party": "Protagonist, Yukari, Akihiko, Shinjiro / Mitsuru",
+        "party": "Protagonist, Akihiko, Mitsuru, Shinjiro",
         "weaknesses": "None",
         "resistances": "Elec (Drain), Light/Dark (Null)",
         "strategy": "Hermit charges electricity with Giga Spark, dealing immense damage next turn. When he starts charging, have the entire party Guard immediately. Use physical powerhouses like Shinjiro (Fatal End) and Akihiko's debuffs (Tarunda, Rakunda) to tear through his defense.",
@@ -2796,7 +2796,7 @@
         "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
         "resistances": "Death Phase: Null Light/Dark, High Defense",
         "strategy": "Nyx Avatar cycles through 14 distinct phases representing the Major Arcana, each with different weaknesses and affinities. During the final Death phase, Nyx casts 'Moonless Gown' which REPELLS ALL ATTACKS; you MUST pass/heal during Moonless Gown or you will wipe! When Moonless Gown fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
-        "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Debilitate, Heat Riser, and Unshaken Will.",
+        "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Mind Charge/Power Charge, and Unshaken Will.",
         "prep": {
           "recommendedLevel": 80,
           "bring": [
@@ -2916,7 +2916,7 @@
         "name": "Change Relic",
         "level": 17,
         "location": "Tartarus - Arqa 36F",
-        "party": "Protagonist, Yukari, Junpei, Akihiko",
+        "party": "Protagonist, Yukari, Akihiko, Mitsuru",
         "weaknesses": "None",
         "resistances": "Wind/Light/Dark (Null)",
         "strategy": "Change Relic uses Magarula and Poisma. Have Akihiko debuff its attack with Tarunda and hit it with Zio or heavy physical attacks. Keep party health topped up to survive Magarula.",
@@ -3171,7 +3171,7 @@
         "name": "Jotun of Grief",
         "level": 73,
         "location": "Tartarus - Adamah 252F",
-        "party": "Protagonist, Yukari, Akihiko, Aigis",
+        "party": "Protagonist, Yukari, Aigis, Ken",
         "weaknesses": "None",
         "resistances": "Slash/Strike/Fire/Ice/Elec/Wind (Drain), Light/Dark (Null)",
         "strategy": "Jotun of Grief drains all elemental spells! You MUST use Pierce attacks (Primal Force, Pulinpa, Arrow Rain) or Almighty spells. Have Aigis use Pierce physicals while Protagonist buffs.",
@@ -3353,7 +3353,7 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null), High Stats",
-        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Debilitate and Heat Riser up, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
+        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
         "buildPrep": "Armageddon Fusion Spell (instant 9,999 damage) or Helel / Satan / Lucifer with Spell Master, Mind Charge, and Victory Cry.",
         "prep": {
           "recommendedLevel": 90,
@@ -3549,7 +3549,7 @@
         "party": "Yu Narukami & Yosuke",
         "weaknesses": "Wind (Weak)",
         "resistances": "Physical (Resist), Light/Dark (Null)",
-        "strategy": "Chie's Shadow uses Mazio, Bufu, Swift Strike and Bottomless Greed. She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
+        "strategy": "Chie's Shadow uses Mazio, Mabufu, Green Wall and Bottomless Envy. She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
         "buildPrep": "Persona with Garu or physical skills. Yosuke equipped with Garu. Stock 4-5 Medicines.",
         "prep": {
           "recommendedLevel": 6,
@@ -3613,8 +3613,8 @@
         "party": "Yu Narukami, Yosuke, Chie",
         "weaknesses": "Shadow Yukiko: Ice | Charming Prince: Elec",
         "resistances": "Shadow Yukiko: Fire (Drain), Light/Dark (Null) | Charming Prince: Wind (Resist), Light/Dark (Null)",
-        "strategy": "Yukiko's Shadow casts Burn to Ash (heavy fire damage) and White Wall (boosts ice defense). When she summons the 'Charming Prince', focus fire on the Prince immediately because he heals her with Dia and casts White Wall. When she uses 'Shivering Glance' (locking onto Chie), HAVE CHIE GUARD IMMEDIATELY to prevent her from being knocked down by Agilao.",
-        "buildPrep": "Fusing Senri (Null Fire) is the MVP strategy for Yu, making you immune to Burn to Ash. Chie equipped with Bufu/Mabufu. Stock 5+ Ice Cubes or Revival Beads.",
+        "strategy": "Yukiko's Shadow opens with Burn to Ashes (heavy Fire damage to the whole party), so Guard on the first turn. She uses Terror Voice to inflict Fear, then Shivering Rondo, which deals massive damage to anyone who is Feared: cure Fear right away. She casts White Wall to cut Ice damage for three turns. Around half HP she summons the Charming Prince, who heals her with Diarama and Silences with Makajam; kill him first with Elec (his weakness).",
+        "buildPrep": "Fusing Senri (Null Fire) is the MVP strategy for Yu, making you immune to Burn to Ashes. Chie equipped with Bufu/Mabufu. Stock 5+ Ice Cubes or Revival Beads.",
         "prep": {
           "recommendedLevel": 15,
           "bring": [
@@ -3648,8 +3648,8 @@
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
         "resistances": "Physical/Almighty (Resist), Fire (Drain), Wind/Light/Dark (Null)",
-        "strategy": "One of the most dangerous optional bosses in the early game! He opens with Rampage (dealing devastating physical strike damage that can wipe a party under level 30). You MUST cast Tarunda to lower his attack, Marakukaja to boost party defense, and have party members Guard if their HP is below 70%. Deal damage using Elec (Zio) or Ice (Bufu).",
-        "buildPrep": "Recommended Level 32-35+. Personas with high Endurance and Physical Resist (Eligor, Rakshasa). Equip Red Wall on Chie.",
+        "strategy": "One of the most dangerous optional bosses in the early game! He opens with Rampage (dealing devastating physical strike damage that can wipe an under-leveled party). You MUST cast Tarunda to lower his attack, Marakukaja to boost party defense, and have party members Guard if their HP is below 70%. Deal damage using Elec (Zio) or Ice (Bufu).",
+        "buildPrep": "Recommended Level 20-22. Personas with high Endurance and Physical Resist (Eligor, Rakshasa). Equip Red Wall on Chie.",
         "prep": {
           "recommendedLevel": 22,
           "bring": [
@@ -3750,7 +3750,7 @@
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "Elec (Weak)",
         "resistances": "Almighty (Resist), Light/Dark (Null)",
-        "strategy": "Uses Single Shot, Poison Arrow, Bufula and Garula. Exploit its Elec weakness with Kanji's or Yu's Zio to keep it knocked down, and carry Dis-Poison for Poison Arrow.",
+        "strategy": "Uses Single Shot, Poison Arrow, Bufula and Garula. Exploit its Elec weakness with Yu's Zio (Kanji has Zio too but is weak to its Garula) to keep it knocked down, and carry Dis-Poison for Poison Arrow.",
         "buildPrep": "Persona with Zionga/Mazionga and Elec Boost (Take-Mikazuchi, Thoth).",
         "prep": {
           "recommendedLevel": 30,
@@ -3811,7 +3811,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Shifts affinities each turn via Analysis",
-        "strategy": "Phase 1: Rise attacks with all four elemental spells. When her HP reaches 50%, she uses 'Supreme Analysis' making all attacks miss. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
+        "strategy": "Phase 1: Rise attacks with all four elemental spells. Once roughly half to two-thirds of her HP is gone, she uses 'Supreme Insight', making her impossible to hit. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
         "buildPrep": "Personas covering multiple elements without severe weaknesses. Keep Mediarama ready.",
         "prep": {
           "recommendedLevel": 35,
@@ -3844,7 +3844,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Ice (Drain), Light/Dark (Null)",
-        "strategy": "Shadow Teddie attacks twice per turn and casts Mind Charge, Mabufula, and Heat Wave. Watch out for two key telegraphs: 1) 'Ultra Charge' (charges glowing orb): You have 1 turn to hit him, then EVERY PARTY MEMBER MUST GUARD on the next turn to survive 'Nihil Hand' (massive Almighty damage). 2) 'Nullity Curl' (inflicts Dizzy on entire party): Immediately cure dizzy allies before Nihil Hand hits.",
+        "strategy": "Shadow Teddie attacks twice per turn and casts Mind Charge, Mabufula, and Heat Wave. Watch out for two key telegraphs: 1) 'Ultra Charge' (charges glowing orb): You have 1 turn to hit him, then EVERY PARTY MEMBER MUST GUARD on the next turn to survive 'Nihil Hand' (massive Almighty damage). 2) 'Nullity Guidance' (Almighty damage and Dizzy on one ally, plus an extra turn for Teddie): Immediately cure the dizzy ally before Nihil Hand hits, since it kills anyone who is dizzy.",
         "buildPrep": "Fusing Dis or King Frost with Media and Energy Drop. Keep Yukiko on constant heal duty and Kanji for physical burst.",
         "prep": {
           "recommendedLevel": 35,
@@ -3932,7 +3932,7 @@
         "location": "Void Quest 10F (Top)",
         "party": "Yu, Yosuke, Kanji/Teddie, Yukiko",
         "weaknesses": "None",
-        "resistances": "Shifts Wall defenses (Red/White/Blue/Green Wall)",
+        "resistances": "Physical/Almighty (Resist), Light/Dark (Null) | Red/White/Blue/Green Wall add a temporary Fire/Ice/Elec/Wind resist",
         "strategy": "Two-Phase Boss Fight: 1) 'Mitsuo the Hero' (8-bit outer shell): Attack with heavy physicals and magic. When the shell breaks, Shadow Mitsuo is exposed. 2) 'Shadow Mitsuo' Core: Unload your highest damage skills (Black Frost's Mind Charge + Agidyne, Kanji's Fatal End) while he is knocked down. When he starts chanting to rebuild the shell ('Whisper' -> 'Chant' -> 'Prayer'), deal enough damage to interrupt the chant and stun him again! Beware: When he inflicts Fear, CURE IT IMMEDIATELY or he will cast 'Ghastly Wail' for an instant wipe!",
         "buildPrep": "MVP Persona: Black Frost (has Mind Charge, Agidyne, Fire Amp, and no elemental weaknesses). Stock 10+ Sedative / Dis-Fear items. Keep Mediarama active every turn.",
         "prep": {
@@ -4216,7 +4216,7 @@
         "location": "Magatsu Inaba - Magatsu Mandala 6F",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
-        "resistances": "Physical (Resist), Light/Dark (Null)",
+        "resistances": "Light/Dark (Null)",
         "strategy": "Adachi uses Evil Smile (Fear) -> Ghastly Wail (Instant Death combo), Heat Riser, Ziodyne, and Mudoon. Keep Dekaja ready to immediately strip his Heat Riser buffs! Equip Null Fear accessories on your party. Use Debilitate on Adachi and blast him with Hassou Tobi or severe spells. When Adachi's HP drops to 0, the battle immediately transitions into Ameno-sagiri with NO rest!",
         "buildPrep": "Trumpeter with Debilitate, Yoshitsune with Hassou Tobi, Yukiko with Amrita and Mediarahan. Dis-Fear / Sedative items.",
         "prep": {
@@ -4437,7 +4437,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) ATTACKS TWICE PER TURN.\n2) 50-TURN ENRAGE TIMER: If the battle exceeds 50 turns, Margaret casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Cu Chulainn) -> Wind (Helel) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
+        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) ATTACKS TWICE PER TURN.\n2) 50-ACTION ENRAGE TIMER: Because she acts twice per turn, about turn 25 (her 50th action) she casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
         "buildPrep": "Recommended Level 95-99. Yoshitsune with Hassou Tobi, Power Charge, Enduring Soul, and Arms Master. Trumpeter with Debilitate and Heat Riser. Yukiko with Salvation and Spell Master.",
         "prep": {
           "recommendedLevel": 90,
@@ -4585,7 +4585,7 @@
         "party": "Yu Narukami & Yosuke",
         "weaknesses": "Wind (Weak)",
         "resistances": "Physical (Resist), Light/Dark (Null)",
-        "strategy": "Chie's Shadow uses Mazio, Bufu, Swift Strike and Bottomless Greed. She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
+        "strategy": "Chie's Shadow uses Mazio, Mabufu, Green Wall and Bottomless Envy. She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
         "buildPrep": "Persona with Garu or physical skills. Yosuke equipped with Garu. Stock 4-5 Medicines.",
         "prep": {
           "recommendedLevel": 6,
@@ -4617,7 +4617,7 @@
         "party": "Yu, Yosuke, Chie",
         "weaknesses": "None",
         "resistances": "Physical (Resist), Light/Dark (Null)",
-        "strategy": "Avenger Knight buffs himself with Power Charge and delivers heavy physical strikes. He is weak to Fire; however, avoid using Chie's physical attacks as he resists them. Use Fire spells or items to knock him down for All-Out Attacks.",
+        "strategy": "Avenger Knight uses Skewer and Poison Skewer. In the original P4 it has no weakness and resists Physical, so Chie's and Yosuke's melee does little: rely on magic (Agi/Zio/Garu/Bufu), keep Poison cured, and debuff it with Tarunda.",
         "buildPrep": "Persona with Agi (Senri, Orobas). Chie and Yosuke on support/healing duty.",
         "prep": {
           "recommendedLevel": 12,
@@ -4638,7 +4638,7 @@
           ],
           "tips": [
             "Guard the turn after Power Charge",
-            "If Red Wall blocks Fire, just attack physically until it wears off"
+            "It resists Physical in the original P4: stick to magic for damage"
           ]
         }
       },
@@ -4649,8 +4649,8 @@
         "party": "Yu Narukami, Yosuke, Chie",
         "weaknesses": "Shadow Yukiko: None | Charming Prince: Ice",
         "resistances": "Shadow Yukiko: Fire (Drain), Light/Dark (Null) | Charming Prince: Wind (Resist), Light/Dark (Null)",
-        "strategy": "Yukiko's Shadow casts Burn to Ash (heavy fire damage) and White Wall (boosts ice defense). When she summons the 'Charming Prince', focus fire on the Prince immediately because he heals her with Dia and casts White Wall. When she uses 'Shivering Glance' (locking onto Chie), HAVE CHIE GUARD IMMEDIATELY to prevent her from being knocked down by Agilao.",
-        "buildPrep": "Fusing Senri (Null Fire) is the MVP strategy for Yu, making you immune to Burn to Ash. Chie equipped with Bufu/Mabufu. Stock 5+ Ice Cubes or Revival Beads.",
+        "strategy": "Yukiko's Shadow opens with Burn to Ashes (heavy Fire damage to the whole party), so Guard on the first turn. She uses Terror Voice to inflict Fear, then Shivering Rondo, which deals massive damage to anyone who is Feared: cure Fear right away. She casts White Wall to cut Ice damage for three turns. When she summons the Charming Prince, focus him first: he heals her with Diarama and Silences with Makajam.",
+        "buildPrep": "Fusing Senri (Null Fire) is the MVP strategy for Yu, making you immune to Burn to Ashes. Chie equipped with Bufu/Mabufu. Stock 5+ Ice Cubes or Revival Beads.",
         "prep": {
           "recommendedLevel": 15,
           "bring": [
@@ -4683,8 +4683,8 @@
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
         "resistances": "Physical/Almighty (Resist), Fire (Drain), Wind/Light/Dark (Null)",
-        "strategy": "One of the most dangerous optional bosses in the early game! He opens with Rampage (dealing devastating physical strike damage that can wipe a party under level 30). You MUST cast Tarunda to lower his attack, Marakukaja to boost party defense, and have party members Guard if their HP is below 70%. Deal damage using Elec (Zio) or Ice (Bufu).",
-        "buildPrep": "Recommended Level 32-35+. Personas with high Endurance and Physical Resist (Eligor, Rakshasa). Equip Red Wall on Chie.",
+        "strategy": "One of the most dangerous optional bosses in the early game! He opens with Rampage (dealing devastating physical strike damage that can wipe an under-leveled party). You MUST cast Tarunda to lower his attack, Marakukaja to boost party defense, and have party members Guard if their HP is below 70%. Deal damage using Elec (Zio) or Ice (Bufu).",
+        "buildPrep": "Recommended Level 20-22. Personas with high Endurance and Physical Resist (Eligor, Rakshasa). Equip Red Wall on Chie.",
         "prep": {
           "recommendedLevel": 22,
           "bring": [
@@ -4783,7 +4783,7 @@
         "party": "Yu, Yosuke, Chie, Yukiko",
         "weaknesses": "Elec (Weak)",
         "resistances": "Almighty (Resist), Light/Dark (Null)",
-        "strategy": "Uses Single Shot, Poison Arrow, Bufula and Garula. Exploit its Elec weakness with Kanji's or Yu's Zio to keep it knocked down, and carry Dis-Poison for Poison Arrow.",
+        "strategy": "Uses Single Shot, Poison Arrow, Bufula and Garula. Exploit its Elec weakness with Yu's Zio (Kanji has Zio too but is weak to its Garula) to keep it knocked down, and carry Dis-Poison for Poison Arrow.",
         "buildPrep": "Persona with Zionga/Mazionga and Elec Boost (Take-Mikazuchi, Thoth).",
         "prep": {
           "recommendedLevel": 30,
@@ -4844,7 +4844,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Shifts affinities each turn via Analysis",
-        "strategy": "Phase 1: Rise attacks with all four elemental spells. When her HP reaches 50%, she uses 'Supreme Analysis' making all attacks miss. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
+        "strategy": "Phase 1: Rise attacks with all four elemental spells. Once roughly half to two-thirds of her HP is gone, she uses 'Supreme Insight', making her impossible to hit. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
         "buildPrep": "Personas covering multiple elements without severe weaknesses. Keep Mediarama ready.",
         "prep": {
           "recommendedLevel": 35,
@@ -4877,7 +4877,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Ice (Drain), Light/Dark (Null)",
-        "strategy": "Shadow Teddie attacks twice per turn and casts Mind Charge, Mabufula, and Heat Wave. Watch out for two key telegraphs: 1) 'Ultra Charge' (charges glowing orb): You have 1 turn to hit him, then EVERY PARTY MEMBER MUST GUARD on the next turn to survive 'Nihil Hand' (massive Almighty damage). 2) 'Nullity Curl' (inflicts Dizzy on entire party): Immediately cure dizzy allies before Nihil Hand hits.",
+        "strategy": "Shadow Teddie attacks twice per turn and casts Mind Charge, Mabufula, and Heat Wave. Watch out for two key telegraphs: 1) 'Ultra Charge' (charges glowing orb): You have 1 turn to hit him, then EVERY PARTY MEMBER MUST GUARD on the next turn to survive 'Nihil Hand' (massive Almighty damage). 2) 'Nullity Guidance' (Almighty damage and Dizzy on one ally, plus an extra turn for Teddie): Immediately cure the dizzy ally before Nihil Hand hits, since it kills anyone who is dizzy.",
         "buildPrep": "Fusing Dis or King Frost with Media and Energy Drop. Keep Yukiko on constant heal duty and Kanji for physical burst.",
         "prep": {
           "recommendedLevel": 35,
@@ -5374,7 +5374,7 @@
         "weaknesses": "None",
         "resistances": "Physical (Resist), Light/Dark (Null)",
         "strategy": "Phase 1: Izanami uses Megidolaon, Mabufudyne, and Magarudyne. When her HP reaches 0, she will enter an invulnerable state where your attacks do 0 damage. Continue to GUARD AND ATTACK for 3 turns until the story sequence triggers, revealing her true form: Izanami-no-Okami!",
-        "buildPrep": "Party Level 80+. Third Awakening skills unlocked (Youthful Wind for Yosuke, Burning Petals for Yukiko, Dragon Hustle for Chie). Personas with Debilitate and Mind Charge.",
+        "buildPrep": "Party Level 80+. Party Personas evolved via maxed Social Links (Susano-o, Amaterasu, Suzuka Gongen, Rokuten Maoh). Personas with Debilitate and Mind Charge.",
         "prep": {
           "recommendedLevel": 85,
           "bring": [
@@ -5470,7 +5470,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) ATTACKS TWICE PER TURN.\n2) 50-TURN ENRAGE TIMER: If the battle exceeds 50 turns, Margaret casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Cu Chulainn) -> Wind (Helel) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
+        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) Acts once per turn (the twice-per-turn version is Golden-only).\n2) 50-TURN ENRAGE TIMER: If the battle exceeds 50 turns, Margaret casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
         "buildPrep": "Recommended Level 95-99. Yoshitsune with Hassou Tobi, Power Charge, Enduring Soul, and Arms Master. Trumpeter with Debilitate and Heat Riser. Yukiko with Salvation and Spell Master.",
         "prep": {
           "recommendedLevel": 90,
@@ -5490,7 +5490,7 @@
             "Yoshitsune: top physical damage"
           ],
           "tips": [
-            "Win within ~25 turns; 50 of her actions trigger 9999 Megidolaon",
+            "Win within 50 turns; on turn 50 she casts a 9999 Megidolaon",
             "Drain/null the element of the Persona she just summoned"
           ]
         }
@@ -5998,7 +5998,7 @@
         "level": 90,
         "location": "Maruki's Palace - Garden of Eden (3rd Semester Final Boss)",
         "party": "Joker, Sumire (Kasumi), Akechi, Makoto",
-        "weaknesses": "Azathoth: none | Tentacles: Assistant weak Fire/Ice/Elec; Healing weak Nuke/Bless/Curse; Protective weak Phys",
+        "weaknesses": "Azathoth: none | Tentacles (phase 1): Assistant weak Fire/Ice/Elec/Wind; Healing weak Psy/Nuke/Bless/Curse; Protective weak Phys",
         "resistances": "Azathoth takes no damage while its three tentacles are out; tentacles regenerate. Adam Kadmon phase: only Maruki can be damaged.",
         "strategy": "Phase 1: Maruki restricts specific actions each turn (e.g. No Healing, No Baton Pass, No Magic). Exploit the Tendrils' weaknesses to Baton Pass to Joker for max damage on Azathoth. Phase 2: Azathoth uses True Barrier and severe Almighty. Burst down Azathoth. Phase 3: Maruki summons gigantic Adam Kadmon. Survive Adam Kadmon's giant swings, keep shields up, and land the final strike to break his crown.",
         "buildPrep": "Yoshitsune (Hassou Tobi), Maria or another Mediarahan/Salvation healer, Debilitate, and One Shot Kill users. Izanagi-no-Okami Picaro is paid DLC in P5R; without it, use Yoshitsune/Satanael (NG+ only).",
@@ -6012,7 +6012,7 @@
             "Best endgame armour; Demon Chaos and Soul Activity are severe Almighty"
           ],
           "skills": [
-            "Fire/Ice/Elec for the Assistant tentacle, Phys for the Protective one",
+            "Fire/Ice/Elec/Wind for the Assistant tentacle, Psy/Nuke/Bless/Curse for the Healing one, Phys for the Protective one",
             "Baton Pass chains to Joker to break tentacles in one hit",
             "Haru's -karn shields; Mediarahan healer; Debilitate on Azathoth"
           ],
@@ -6035,7 +6035,7 @@
         "party": "Joker, Sumire, Akechi, Makoto",
         "weaknesses": "Shifts every phase",
         "resistances": "Must fulfill phase DPS and gimmick checks",
-        "strategy": "4 Strict Phases: Phase 1: Deal 5,000 damage with opposing elements (Fire vs Ice, Elec vs Wind). Phase 2: Land a Technical hit EVERY SINGLE TURN (Inflict Sleep/Dizzy then strike). Phase 3: Land a Critical hit EVERY SINGLE TURN (Sumire with Brave Step + Apt Pupil Sword Dance). Phase 4: Full DPS race before she casts Megidolaon for 9,999 wipe.",
+        "strategy": "4 Strict Phases: Phase 1: Deal 5,000 damage with opposing elements (Fire vs Ice, Elec vs Wind). Phase 2: Land a Technical hit EVERY SINGLE TURN (Inflict Sleep/Dizzy then strike). Phase 3: Land a Critical hit EVERY SINGLE TURN (Sumire with Brave Step + Apt Pupil Sword Dance). Phase 4: Full DPS race; roughly every 6th turn she switches to Lucifer and casts Concentrate + Megidolaon for thousands of damage (not a fixed 9,999), so swap to an Endure/Enduring Soul Persona just before it.",
         "buildPrep": "Yoshitsune, Satanael (NG+), Maria for support, high-crit setups (Sumire Brave Step/Sword Dance, One Shot Kill), Sleep Bottles from Jose, Endure passives. Izanagi-no-Okami Picaro is DLC.",
         "prep": {
           "recommendedLevel": 99,

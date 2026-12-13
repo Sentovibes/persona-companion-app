@@ -133,14 +133,15 @@ class FusionCalculator(
         }
     }
 
-    fun calculateTripleFusionsFor(target: Persona): List<FusionRecipe> {
+    /** [maxLevel] limits ingredients to that level, which also keeps the search small. */
+    fun calculateTripleFusionsFor(target: Persona, maxLevel: Int = Int.MAX_VALUE): List<FusionRecipe> {
         if (!supportsTriangle || target.name in specialFusions) return emptyList()
         val targetArcana = target.arcana ?: return emptyList()
         val recipes = mutableListOf<FusionRecipe>()
 
         // Sorted so the third ingredient always comes first
         val pool = allPersonas
-            .filter { it.name !in gemNames && it.name != target.name }
+            .filter { it.name !in gemNames && it.name != target.name && (it.level ?: 0) <= maxLevel }
             .sortedWith(tripleOrder())
 
         for (i in pool.indices) {

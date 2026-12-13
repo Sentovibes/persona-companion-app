@@ -288,7 +288,7 @@ class FusionViewModel : ViewModel() {
         val calculator = fusionCalculator ?: return null
         fun ok(r: FusionRecipe) = r.personas.all { (it.level ?: 0) <= maxLevel }
         return calculator.calculateFusionsFor(target).firstOrNull(::ok)
-            ?: calculator.calculateTripleFusionsFor(target).firstOrNull(::ok)
+            ?: calculator.calculateTripleFusionsFor(target, maxLevel).firstOrNull()
     }
 
     fun recipeCost(recipe: FusionRecipe): Int =

@@ -62,7 +62,7 @@ class BossCounterPlannerTest {
         val plan = BossCounterPlanner.plan(
             gameId = "p4g", bossLevel = 3, weaknessText = "Elec (Weak)", strategyText = "",
             enemy = enemy, personas = list, skillElements = skillElements("skills/p4g_skills.json"),
-            owned = setOf("Izanagi"), levelCap = 8, canFuse = { it.name != "Izanagi" }
+            owned = setOf("Izanagi"), levelCap = 8, recipeFor = { if (it.name != "Izanagi") FusionRecipe(listOf(it)) else null }
         )
         assertEquals(listOf("Elec"), plan.weaknesses)
         assertTrue(plan.toFuse.isNotEmpty())
@@ -79,7 +79,7 @@ class BossCounterPlannerTest {
         val plan = BossCounterPlanner.plan(
             gameId = "p5r", bossLevel = 30, weaknessText = "None", strategyText = "It spams heavy Fire attacks.",
             enemy = null, personas = list, skillElements = skillElements("skills/p5r_skills.json"),
-            owned = emptySet(), levelCap = 30, canFuse = { true }
+            owned = emptySet(), levelCap = 30, recipeFor = { FusionRecipe(listOf(it)) }
         )
         assertEquals(listOf("Fire"), plan.attackElements)
         assertTrue(plan.toFuse.none { "Fire" in it.persona.weaknesses })

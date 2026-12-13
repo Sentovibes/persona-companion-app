@@ -11,3 +11,6 @@ app/src/main/assets/images/
 
 # Built APKs
 *.apk
+
+# Robolectric Android runtime (downloaded, ~150 MB)
+.robolectric/

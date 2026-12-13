@@ -1,0 +1,107 @@
+package com.persona.companion
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import androidx.test.core.app.ApplicationProvider
+import com.persona.companion.data.SeriesData
+import com.persona.companion.navigation.GameSection
+import com.persona.companion.navigation.GameSections
+import com.persona.companion.navigation.NavGraph
+import com.persona.companion.navigation.Screen
+import com.persona.companion.ui.theme.PersonaCompanionTheme
+import com.persona.companion.utils.JsonLoader
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * Opens every game screen on the JVM, so a crash shows up in the unit tests instead of on a phone.
+ * A crash in composition or in a launched effect fails the test with its stack trace.
+ *
+ * Needs Robolectric's Android 14 runtime in `.robolectric/` at the repo root (skipped without it):
+ * curl -L -o .robolectric/android-all-instrumented-14-robolectric-10818077-i7.jar \
+ *   https://maven-central.storage-download.googleapis.com/maven2/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+class ScreenSmokeTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private lateinit var nav: NavHostController
+
+    private fun start() {
+        val dir = System.getProperty("robolectric.dependency.dir")
+        org.junit.Assume.assumeTrue(
+            "Robolectric runtime missing; see the class comment",
+            dir != null && java.io.File(dir).listFiles().orEmpty().any { it.name.endsWith(".jar") && it.length() > 1_000_000 }
+        )
+        compose.setContent {
+            PersonaCompanionTheme {
+                nav = rememberNavController()
+                NavGraph(nav)
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun open(route: String) {
+        try {
+            compose.runOnUiThread { nav.navigate(route) }
+            compose.waitForIdle()
+            compose.mainClock.advanceTimeBy(2_000)
+            compose.waitForIdle()
+        } catch (t: Throwable) {
+            throw AssertionError("Crash opening $route", t)
+        }
+    }
+
+    private val games = SeriesData.allSeries.flatMap { s -> s.games.map { s.id to it.id } }
+
+    @Test
+    fun everyGameSectionOpens() {
+        start()
+        for ((series, game) in games) {
+            open(Screen.Category.createRoute(series, game))
+            for (section in GameSection.entries) {
+                for (femc in listOf(false, true)) {
+                    for (part in GameSections.parts(section, series, game, femc)) open(part.route)
+                }
+            }
+            open(Screen.GuidesHub.createRoute(series, game))
+            open(Screen.DayGuide.createRoute(series, game))
+        }
+    }
+
+    @Test
+    fun everyBossDetailOpens() {
+        start()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val guides = JsonLoader.loadBossGuides(context, "data/guides/boss_guides.json")
+        for ((series, game) in games) {
+            val bosses = guides.firstOrNull { it.gameId == game }?.bosses.orEmpty()
+            for (boss in bosses) open(Screen.BossDetail.createRoute(series, game, boss.name))
+        }
+    }
+
+    @Test
+    fun bossTeamPlanFinishes() {
+        start()
+        for ((series, game, boss) in listOf(
+            Triple("p4", "p4g", "Yosuke's Shadow"),
+            Triple("p3", "p3r", "Priestess (Arcana Boss)"),
+            Triple("p5", "p5r", "Shadow Kamoshida (Asmodeus / Captain Kamoshida)")
+        )) {
+            open(Screen.BossDetail.createRoute(series, game, boss))
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Your Personas", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.waitForIdle()
+        }
+    }
+}
