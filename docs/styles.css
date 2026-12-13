@@ -2712,3 +2712,16 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .boss-prep-title { font-weight: 700; font-size: .82rem; margin-top: 6px; }
 .boss-prep-list { margin: 2px 0 0; padding-left: 18px; font-size: .88rem; line-height: 1.45; color: var(--text2, inherit); }
 .boss-prep-list li { margin: 2px 0; }
+
+/* Persona Build Planner */
+.build-plan-intro { font-size: .85rem; color: var(--text2); margin-bottom: 8px; }
+.build-plan-roles { display: flex; flex-wrap: wrap; gap: 6px; }
+.build-plan-slots { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: slot; }
+.build-plan-slot { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--hairline-soft); border-radius: var(--r-sm); padding: 8px 10px; counter-increment: slot; }
+.build-plan-slot::before { content: counter(slot); color: var(--text3); font-size: .8rem; width: 14px; }
+.build-plan-skill { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.build-plan-remove { background: transparent; border: none; color: var(--text3); font-size: 1.2rem; cursor: pointer; width: 32px; height: 32px; }
+.build-plan-add { display: flex; gap: 8px; }
+.build-plan-add input { flex: 1; padding: 6px 8px; background: var(--card); color: inherit; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); font: inherit; }
+.build-plan-add-btn { width: auto; padding: 0 12px; }
+.build-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }

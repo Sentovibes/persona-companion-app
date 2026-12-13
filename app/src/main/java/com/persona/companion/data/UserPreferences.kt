@@ -190,6 +190,26 @@ class UserPreferences(context: Context) {
         prefs.edit().putString("skill_planner_level", gson.toJson(levels)).apply()
     }
 
+    // Persona Build Planner - saved builds by "game/persona": role and chosen skills
+    data class SavedBuild(val role: String = "balanced", val skills: List<String>? = null)
+
+    private fun getPersonaBuilds(): Map<String, SavedBuild> {
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, SavedBuild::class.java).type
+        return try {
+            gson.fromJson<Map<String, SavedBuild>>(prefs.getString("persona_builds", "{}"), type) ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun getPersonaBuild(gameId: String, persona: String): SavedBuild? = getPersonaBuilds()["$gameId/$persona"]
+
+    fun setPersonaBuild(gameId: String, persona: String, build: SavedBuild?) {
+        val builds = getPersonaBuilds().toMutableMap()
+        if (build == null) builds.remove("$gameId/$persona") else builds["$gameId/$persona"] = build
+        prefs.edit().putString("persona_builds", gson.toJson(builds)).apply()
+    }
+
     // What's New version tracking
     fun getLastSeenVersionCode(): Int = prefs.getInt("last_seen_version_code", 0)
     fun setLastSeenVersionCode(versionCode: Int) = prefs.edit().putInt("last_seen_version_code", versionCode).apply()

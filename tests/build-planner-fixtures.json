@@ -1,0 +1,593 @@
+{
+  "suggestions": [
+    {
+      "game": "p5r",
+      "persona": "Jack Frost",
+      "level": 20,
+      "role": "damage",
+      "main": "Ice",
+      "skills": [
+        "Bufula",
+        "Mabufu",
+        "Double Shot",
+        "Divine Grace",
+        "Endure",
+        "Bufu",
+        "Gluttonmouth",
+        "Intense Focus"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Jack Frost",
+      "level": 20,
+      "role": "healer",
+      "main": "Ice",
+      "skills": [
+        "Mediarama",
+        "Neo Cadenza",
+        "Amrita Shower",
+        "Marakukaja",
+        "Dekaja",
+        "Bufula",
+        "Divine Grace",
+        "Endure"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Jack Frost",
+      "level": 20,
+      "role": "support",
+      "main": "Ice",
+      "skills": [
+        "Marakukaja",
+        "Dekaja",
+        "Rebellion",
+        "Marakunda",
+        "Dekunda",
+        "Mediarama",
+        "Bufula",
+        "Divine Grace"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Jack Frost",
+      "level": 20,
+      "role": "balanced",
+      "main": "Ice",
+      "skills": [
+        "Bufula",
+        "Mabufu",
+        "Mediarama",
+        "Neo Cadenza",
+        "Marakukaja",
+        "Marakunda",
+        "Divine Grace",
+        "Bufu"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Alilat",
+      "level": 85,
+      "role": "damage",
+      "main": "Ice",
+      "skills": [
+        "Diamond Dust",
+        "Mabufudyne",
+        "Ice Boost",
+        "Concentrate",
+        "Brave Blade",
+        "Unshaken Will",
+        "Almighty Boost",
+        "Bufudyne"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Alilat",
+      "level": 85,
+      "role": "healer",
+      "main": "Ice",
+      "skills": [
+        "Salvation",
+        "Mediarahan",
+        "Diarahan",
+        "Heat Riser",
+        "Makarakarn",
+        "Diamond Dust",
+        "Unshaken Will",
+        "Almighty Boost"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Alilat",
+      "level": 85,
+      "role": "support",
+      "main": "Ice",
+      "skills": [
+        "Heat Riser",
+        "Makarakarn",
+        "Tetrakarn",
+        "Debilitate",
+        "Marakunda",
+        "Salvation",
+        "Diamond Dust",
+        "Unshaken Will"
+      ]
+    },
+    {
+      "game": "p5r",
+      "persona": "Alilat",
+      "level": 85,
+      "role": "balanced",
+      "main": "Ice",
+      "skills": [
+        "Diamond Dust",
+        "Mabufudyne",
+        "Salvation",
+        "Mediarahan",
+        "Heat Riser",
+        "Debilitate",
+        "Ice Boost",
+        "Unshaken Will"
+      ]
+    },
+    {
+      "game": "p5",
+      "persona": "Arsene",
+      "level": 1,
+      "role": "damage",
+      "main": "Phys",
+      "skills": [
+        "Eiha"
+      ]
+    },
+    {
+      "game": "p5",
+      "persona": "Arsene",
+      "level": 1,
+      "role": "healer",
+      "main": "Phys",
+      "skills": [
+        "Eiha"
+      ]
+    },
+    {
+      "game": "p5",
+      "persona": "Arsene",
+      "level": 1,
+      "role": "support",
+      "main": "Phys",
+      "skills": [
+        "Eiha"
+      ]
+    },
+    {
+      "game": "p5",
+      "persona": "Arsene",
+      "level": 1,
+      "role": "balanced",
+      "main": "Phys",
+      "skills": [
+        "Eiha"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Pixie",
+      "level": 10,
+      "role": "damage",
+      "main": "Elec",
+      "skills": [
+        "Zio",
+        "Hysterical Slap",
+        "Hama Boost",
+        "Resist Fire",
+        "Resist Physical",
+        "Resist Wind",
+        "Confuse Boost",
+        "Fear Boost"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Pixie",
+      "level": 10,
+      "role": "healer",
+      "main": "Elec",
+      "skills": [
+        "Me Patra",
+        "Media",
+        "Dia",
+        "Dekaja",
+        "Rakukaja",
+        "Zio",
+        "Hama Boost",
+        "Resist Fire"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Pixie",
+      "level": 10,
+      "role": "support",
+      "main": "Elec",
+      "skills": [
+        "Dekaja",
+        "Rakukaja",
+        "Sukukaja",
+        "Dekunda",
+        "Rakunda",
+        "Me Patra",
+        "Zio",
+        "Hama Boost"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Pixie",
+      "level": 10,
+      "role": "balanced",
+      "main": "Elec",
+      "skills": [
+        "Zio",
+        "Me Patra",
+        "Media",
+        "Dekaja",
+        "Dekunda",
+        "Hama Boost",
+        "Resist Fire",
+        "Resist Physical"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Yoshitsune",
+      "level": 0,
+      "role": "damage",
+      "main": "Phys",
+      "skills": [
+        "God's Hand",
+        "Primal Force",
+        "Power Charge",
+        "Demonic Judgment",
+        "Absorb Elec",
+        "Absorb Fire",
+        "Vorpal Blade",
+        "Brave Blade"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Yoshitsune",
+      "level": 0,
+      "role": "healer",
+      "main": "Phys",
+      "skills": [
+        "Salvation",
+        "Mediarahan",
+        "Diarahan",
+        "Makarakarn",
+        "Tetrakarn",
+        "God's Hand",
+        "Absorb Elec",
+        "Absorb Fire"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Yoshitsune",
+      "level": 0,
+      "role": "support",
+      "main": "Phys",
+      "skills": [
+        "Makarakarn",
+        "Tetrakarn",
+        "Marakukaja",
+        "Marakunda",
+        "Masukunda",
+        "Salvation",
+        "God's Hand",
+        "Absorb Elec"
+      ]
+    },
+    {
+      "game": "p4g",
+      "persona": "Yoshitsune",
+      "level": 0,
+      "role": "balanced",
+      "main": "Phys",
+      "skills": [
+        "God's Hand",
+        "Primal Force",
+        "Salvation",
+        "Mediarahan",
+        "Makarakarn",
+        "Marakunda",
+        "Absorb Elec",
+        "Vorpal Blade"
+      ]
+    },
+    {
+      "game": "p3r",
+      "persona": "Thor",
+      "level": 70,
+      "role": "damage",
+      "main": "Strike",
+      "skills": [
+        "Akasha Arts",
+        "Gigantic Fist",
+        "Strike Amp",
+        "Strike Boost",
+        "Charge",
+        "Brave Blade",
+        "Ali Dance",
+        "Drain Elec"
+      ]
+    },
+    {
+      "game": "p3r",
+      "persona": "Thor",
+      "level": 70,
+      "role": "healer",
+      "main": "Strike",
+      "skills": [
+        "Salvation",
+        "Mediarahan",
+        "Amrita Shower",
+        "Heat Riser",
+        "Makarakarn",
+        "Akasha Arts",
+        "Ali Dance",
+        "Drain Elec"
+      ]
+    },
+    {
+      "game": "p3r",
+      "persona": "Thor",
+      "level": 70,
+      "role": "support",
+      "main": "Strike",
+      "skills": [
+        "Heat Riser",
+        "Makarakarn",
+        "Marakukaja",
+        "Debilitate",
+        "Marakunda",
+        "Salvation",
+        "Akasha Arts",
+        "Ali Dance"
+      ]
+    },
+    {
+      "game": "p3r",
+      "persona": "Thor",
+      "level": 70,
+      "role": "balanced",
+      "main": "Strike",
+      "skills": [
+        "Akasha Arts",
+        "Gigantic Fist",
+        "Salvation",
+        "Mediarahan",
+        "Heat Riser",
+        "Debilitate",
+        "Strike Amp",
+        "Ali Dance"
+      ]
+    },
+    {
+      "game": "p3fes",
+      "persona": "Odin",
+      "level": 60,
+      "role": "damage",
+      "main": "Elec",
+      "skills": [
+        "Maziodyne",
+        "Ziodyne",
+        "Elec Amp",
+        "Elec Boost",
+        "Mind Charge",
+        "Arrow Rain",
+        "Ailment Boost",
+        "Divine Grace"
+      ]
+    },
+    {
+      "game": "p3fes",
+      "persona": "Odin",
+      "level": 60,
+      "role": "healer",
+      "main": "Elec",
+      "skills": [
+        "Mediarahan",
+        "Recarmdra",
+        "Amrita",
+        "Dekaja",
+        "Marakukaja",
+        "Maziodyne",
+        "Ailment Boost",
+        "Divine Grace"
+      ]
+    },
+    {
+      "game": "p3fes",
+      "persona": "Odin",
+      "level": 60,
+      "role": "support",
+      "main": "Elec",
+      "skills": [
+        "Dekaja",
+        "Marakukaja",
+        "Masukukaja",
+        "Marakunda",
+        "Masukunda",
+        "Mediarahan",
+        "Maziodyne",
+        "Ailment Boost"
+      ]
+    },
+    {
+      "game": "p3fes",
+      "persona": "Odin",
+      "level": 60,
+      "role": "balanced",
+      "main": "Elec",
+      "skills": [
+        "Maziodyne",
+        "Ziodyne",
+        "Mediarahan",
+        "Recarmdra",
+        "Dekaja",
+        "Marakunda",
+        "Elec Amp",
+        "Ailment Boost"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "game": "p5r",
+      "persona": "Jack Frost",
+      "level": 20,
+      "chosen": [
+        "Bufula",
+        "Mabufu",
+        "Agilao",
+        "Salvation",
+        "Ice Boost",
+        "Ice Amp",
+        "Charge",
+        "Mapsio",
+        "Diamond Dust",
+        "Megidolaon"
+      ],
+      "slots": [
+        {
+          "skill": "Bufula",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Negotiation: Belphegor"
+        },
+        {
+          "skill": "Mabufu",
+          "source": "natural",
+          "learnAt": 12,
+          "card": "Negotiation: Sui-Ki"
+        },
+        {
+          "skill": "Agilao",
+          "source": "card",
+          "learnAt": null,
+          "card": "Negotiation: Hua Po"
+        },
+        {
+          "skill": "Salvation",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Electric Chair (fusion alarm): Izanagi-no-Okami Picaro"
+        },
+        {
+          "skill": "Ice Boost",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Electric Chair: Lilim"
+        },
+        {
+          "skill": "Ice Amp",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Negotiation: Yamata-no-Orochi"
+        },
+        {
+          "skill": "Charge",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Electric Chair: Athena Picaro"
+        },
+        {
+          "skill": "Mapsio",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Skill card"
+        }
+      ],
+      "inherited": [
+        "Bufula",
+        "Salvation",
+        "Ice Boost",
+        "Ice Amp",
+        "Charge",
+        "Mapsio"
+      ],
+      "warnings": [
+        "Only 8 skills fit. The last 2 are left out.",
+        "6 inherited skills: plan them in two fusions or use skill cards for some.",
+        "It also learns 5 skills you didn't pick. Forget them as they come."
+      ]
+    },
+    {
+      "game": "p3r",
+      "persona": "Thor",
+      "level": 70,
+      "chosen": [
+        "Ziodyne",
+        "Maziodyne",
+        "Elec Amp",
+        "Elec Boost",
+        "Concentrate",
+        "Salvation"
+      ],
+      "slots": [
+        {
+          "skill": "Ziodyne",
+          "source": "natural",
+          "learnAt": 64,
+          "card": "Shuffle Time: Sword 10"
+        },
+        {
+          "skill": "Maziodyne",
+          "source": "natural",
+          "learnAt": 64,
+          "card": "Shuffle Time: Sword Jack"
+        },
+        {
+          "skill": "Elec Amp",
+          "source": "natural",
+          "learnAt": 68,
+          "card": "Shuffle Time: Sword Queen"
+        },
+        {
+          "skill": "Elec Boost",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Shuffle Time: Sword 5"
+        },
+        {
+          "skill": "Concentrate",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Shuffle Time: Sword Queen"
+        },
+        {
+          "skill": "Salvation",
+          "source": "inherit",
+          "learnAt": null,
+          "card": "Missing Person reward"
+        }
+      ],
+      "inherited": [
+        "Elec Boost",
+        "Concentrate",
+        "Salvation"
+      ],
+      "warnings": [
+        "It also learns 3 skills you didn't pick. Forget them as they come."
+      ]
+    }
+  ]
+}

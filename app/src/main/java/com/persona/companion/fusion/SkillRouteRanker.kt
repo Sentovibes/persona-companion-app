@@ -4,7 +4,7 @@ import com.google.gson.JsonParser
 import com.persona.companion.models.Persona
 
 /** What the planner needs to know about a skill. */
-data class SkillInfo(val element: String, val rank: Double)
+data class SkillInfo(val element: String, val rank: Double, val effect: String = "")
 
 /** [learns] and [carries] are bit sets over the planned skills. */
 data class SkillRoutePart(val name: String, val learns: Int, val carries: Int)
@@ -137,7 +137,10 @@ object SkillRouteRanker {
             val entry = value.asJsonObject
             val name = entry.get("name")?.asString ?: continue
             val element = entry.get("element")?.asString ?: continue
-            if (name !in skills) skills[name] = SkillInfo(element, entry.get("rank")?.asDouble ?: 0.0)
+            if (name !in skills) skills[name] = SkillInfo(
+                element, entry.get("rank")?.asDouble ?: 0.0,
+                entry.get("effect")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+            )
         }
         return skills
     }

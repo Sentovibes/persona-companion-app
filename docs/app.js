@@ -2022,6 +2022,8 @@ function renderPersonaDetailHtml(name, p, color) {
         html += `</div>`;
     }
 
+    if (p.skills && INHERIT_FAMILY[S.game]) html += buildPlannerSectionHtml(name, color);
+
     return html;
 }
 
@@ -7048,7 +7050,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '689';
+const APP_BUILD_VERSION = '690';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -7197,7 +7199,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

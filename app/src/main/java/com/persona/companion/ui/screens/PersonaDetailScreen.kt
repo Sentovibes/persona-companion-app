@@ -192,6 +192,18 @@ fun PersonaDetailScreen(
                     skillsMap = skillsMap,
                     onImageClick = { showFullImage = true }
                 )
+                Spacer(modifier = Modifier.height(16.dp))
+                com.persona.companion.ui.components.PersonaBuildPlanner(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    persona = p,
+                    accentColor = series.color,
+                    onPlanInherited = { skills ->
+                        navController.navigate(
+                            Screen.Fusion.createRoute(seriesId, gameId, p.name, skill = skills.joinToString("|"))
+                        )
+                    }
+                )
             },
             imageContent = {
                 if (shouldLoadImages) {

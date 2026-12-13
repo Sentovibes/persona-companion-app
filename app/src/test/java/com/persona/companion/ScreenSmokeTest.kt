@@ -2,6 +2,9 @@ package com.persona.companion
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -102,6 +105,29 @@ class ScreenSmokeTest {
                 compose.onAllNodesWithText("Your Personas", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
             compose.waitForIdle()
+        }
+    }
+
+    @Test
+    fun buildPlannerOpensAndHandsOff() {
+        start()
+        for ((series, game, persona) in listOf(
+            Triple("p5", "p5r", "Jack Frost"),
+            Triple("p4", "p4g", "Pixie"),
+            Triple("p3", "p3r", "Thor")
+        )) {
+            open(Screen.PersonaDetail.createRoute(series, game, persona))
+            compose.onNodeWithText("Plan a build").performScrollTo().performClick()
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Your level:", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.waitForIdle()
+            if (compose.onAllNodesWithText("Plan inherited skills").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithText("Plan inherited skills").performScrollTo().performClick()
+                compose.waitForIdle()
+                compose.mainClock.advanceTimeBy(2_000)
+                compose.waitForIdle()
+            }
         }
     }
 }

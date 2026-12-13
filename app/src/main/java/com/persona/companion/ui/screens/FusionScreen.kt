@@ -79,7 +79,12 @@ fun FusionScreen(
     LaunchedEffect(skillHandled, state.allAvailableSkills) {
         if (!skillHandled && initialSkill != null && state.allAvailableSkills.isNotEmpty()) {
             viewModel.setCalculatorMode(CalculatorMode.SKILL_ROUTES)
-            if (initialSkill in state.allAvailableSkills) viewModel.addSkillRouteSkill(initialSkill)
+            // One skill, or several from the Build Planner joined by '|', for that Persona
+            val skills = initialSkill.split('|').filter { it in state.allAvailableSkills }
+            if (initialPersonaName != null) {
+                state.personas.firstOrNull { it.name == initialPersonaName }?.let { viewModel.setSkillRouteTarget(it) }
+            }
+            skills.take(com.persona.companion.fusion.SkillRouteRanker.MAX_PLANNED_SKILLS).forEach { viewModel.addSkillRouteSkill(it) }
             skillHandled = true
         }
     }
