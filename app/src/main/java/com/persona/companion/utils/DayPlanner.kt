@@ -12,7 +12,8 @@ data class PlannedDay(
     val month: String,
     val guide: DayGuideDay?,
     val questions: List<ClassroomQuestion>,
-    val crosswords: List<CrosswordPuzzle>
+    val crosswords: List<CrosswordPuzzle>,
+    val tvQuizzes: List<com.persona.companion.models.TvQuiz> = emptyList()
 )
 
 /** One square of the month grid. [planned] is null on dates the guide has nothing for. */
@@ -97,7 +98,8 @@ object DayPlanner {
     fun buildTimeline(
         months: List<DayGuideMonth>,
         questions: List<ClassroomQuestion>,
-        crosswords: List<CrosswordPuzzle>
+        crosswords: List<CrosswordPuzzle>,
+        tvQuizzes: List<com.persona.companion.models.TvQuiz> = emptyList()
     ): List<PlannedDay> {
         val guideByDate = months.flatMap { it.days }
             .mapNotNull { day -> normalizeDate(day.date)?.let { it to day } }
@@ -105,8 +107,9 @@ object DayPlanner {
         val guideMonths = guideByDate.keys.mapNotNull { monthName(it) }.toSet()
         val questionsByDate = questions.groupBy { normalizeDate(it.date) }
         val crosswordsByDate = crosswords.groupBy { normalizeDate(it.date) }
+        val quizzesByDate = tvQuizzes.groupBy { normalizeDate(it.date) }
 
-        return (guideByDate.keys + questionsByDate.keys + crosswordsByDate.keys)
+        return (guideByDate.keys + questionsByDate.keys + crosswordsByDate.keys + quizzesByDate.keys)
             .filterNotNull()
             // Answer files are shared, so vanilla P4 and P5 would otherwise gain Golden and Royal months.
             .filter { it in guideByDate || monthName(it) in guideMonths }
@@ -117,7 +120,8 @@ object DayPlanner {
                     month = monthName(date).orEmpty(),
                     guide = guideByDate[date],
                     questions = questionsByDate[date].orEmpty(),
-                    crosswords = crosswordsByDate[date].orEmpty()
+                    crosswords = crosswordsByDate[date].orEmpty(),
+                    tvQuizzes = quizzesByDate[date].orEmpty()
                 )
             }
     }

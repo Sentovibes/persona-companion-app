@@ -112,7 +112,7 @@ fun DayByDayGuideScreen(
             val links = SocialLinkLoader.loadSocialLinks(context, gameId)?.socialLinks.orEmpty()
             GuideContent(
                 loaded,
-                DayPlanner.buildTimeline(loaded, questions, crosswords),
+                DayPlanner.buildTimeline(loaded, questions, crosswords, JsonLoader.loadTvQuizzes(context, gameId)),
                 links,
                 JsonLoader.loadLinkRules(context, gameId)
             )

@@ -48,7 +48,7 @@ const DayPlanner = (() => {
         return category === 'deadline' && /mission start/i.test(guide.title || '') ? 'unlock' : category;
     }
 
-    function buildTimeline(months, questions, crosswords) {
+    function buildTimeline(months, questions, crosswords, tvQuizzes) {
         const guides = new Map();
         months.forEach(m => (m.days || []).forEach(d => {
             const date = normalize(d.date);
@@ -58,7 +58,7 @@ const DayPlanner = (() => {
         const guideMonths = new Set([...guides.keys()].map(monthName));
         const days = new Map();
         const dayFor = date => {
-            if (!days.has(date)) days.set(date, { date, month: monthName(date), guide: guides.get(date) || null, questions: [], crosswords: [] });
+            if (!days.has(date)) days.set(date, { date, month: monthName(date), guide: guides.get(date) || null, questions: [], crosswords: [], tvQuizzes: [] });
             return days.get(date);
         };
         guides.forEach((_, date) => dayFor(date));
@@ -68,6 +68,7 @@ const DayPlanner = (() => {
         });
         join(questions, q => q.Date, 'questions');
         join(crosswords, c => c.date, 'crosswords');
+        join(tvQuizzes || [], t => t.date, 'tvQuizzes');
         return [...days.values()].sort((a, b) => ordinal(a.date) - ordinal(b.date));
     }
 
@@ -434,13 +435,14 @@ async function loadPlan() {
     const game = S.game;
     const protagonist = S.settings.p3pProtagonist;
     if (S.plan.data && S.plan.game === game && S.plan.protagonist === protagonist) return S.plan.data;
-    const [guides, classroom, crosswords, links, requests, deadlines] = await Promise.all([
+    const [guides, classroom, crosswords, links, requests, deadlines, tvQuizzes] = await Promise.all([
         S.guidesData.day || plannerFetch('./data/guides/day_guides.json'),
         S.rawData[`classroom_${game}`] || plannerFetch(CLASSROOM_PATHS[game]),
         loadCrosswords(),
         plannerFetch(linkPath()),
         plannerFetch(REQUEST_PATHS[game]),
-        plannerFetch('./data/guides/link_deadlines.json').catch(() => ({}))
+        plannerFetch('./data/guides/link_deadlines.json').catch(() => ({})),
+        loadTvQuizzes().catch(() => [])
     ]);
     S.guidesData.day = guides;
     const expanded = game === 'p5r' || game === 'p4g';
@@ -448,7 +450,7 @@ async function loadPlan() {
     const months = guides.find(g => g.gameId === game)?.months || [];
     const data = {
         months,
-        timeline: DayPlanner.buildTimeline(months, questions, crosswords),
+        timeline: DayPlanner.buildTimeline(months, questions, crosswords, tvQuizzes),
         links: Object.entries(links).filter(([arcana, d]) => !arcana.startsWith('EXTRA:') &&
             !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4')),
         requests: requestsForGame(normalizeListData(requests, 'requests'), game),
@@ -564,6 +566,11 @@ function renderTodayCard(data, day, index) {
     }
     if (day.crosswords.length) {
         sections.push(plannerSection('Crossword', day.crosswords.map(c => answer(c.clue, c.answer)).join(''), go('crosswords', 'All puzzles')));
+    }
+    if (day.tvQuizzes.length) {
+        sections.push(plannerSection('TV quiz tonight', day.tvQuizzes.map(t => answer(
+            t.question || "Leblanc TV quiz show. Watch it at night; it doesn't use your time slot.",
+            `${t.choice ? t.choice + ': ' : ''}${t.answer} (${t.reward || 'Knowledge +1'})`)).join(''), go('tvquiz', 'All quizzes')));
     }
 
     sections.push(renderForecastSection(data, day));
@@ -755,6 +762,7 @@ document.addEventListener('click', event => {
             break;
         case 'classroom': S.listMode = 'classroom'; S.classroomFilter = 'all'; navigate('list'); break;
         case 'crosswords': S.listMode = 'classroom'; S.classroomFilter = 'crosswords'; navigate('list'); break;
+        case 'tvquiz': S.listMode = 'classroom'; S.classroomFilter = 'tvquiz'; navigate('list'); break;
         case 'requests': S.listMode = 'requests'; navigate('requests'); break;
     }
 });

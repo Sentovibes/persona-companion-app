@@ -241,6 +241,17 @@ private fun DayContent(
             }
         }
 
+        if (day.tvQuizzes.isNotEmpty()) {
+            Section("TV quiz tonight", "All quizzes", onOpenClassroom) {
+                day.tvQuizzes.forEach { quiz ->
+                    AnswerBlock(
+                        quiz.question ?: "Leblanc TV quiz show. Watch it at night; it doesn't use your time slot.",
+                        listOfNotNull(quiz.choice, quiz.answer).joinToString(": ") + "  (${quiz.reward})"
+                    )
+                }
+            }
+        }
+
         if (forecast.isNotEmpty()) ForecastSection(forecast, hideStoryTitles, onOpenLink)
 
         if (links.isNotEmpty()) LinksSection(links, irregularLinks, linkWord, onOpenLink)

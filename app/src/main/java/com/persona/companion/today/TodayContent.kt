@@ -38,7 +38,7 @@ data class TodayContent(val game: Game?, val summary: TodaySummary?) {
             val summary = TodaySummaryBuilder.build(
                 gameId = game.id,
                 savedDate = savedDate,
-                timeline = DayPlanner.buildTimeline(months, questions, crosswords),
+                timeline = DayPlanner.buildTimeline(months, questions, crosswords, JsonLoader.loadTvQuizzes(context, game.id)),
                 links = links,
                 rankOf = { arcana ->
                     val key = prefs.getSocialLinkKey(game.id, arcana)
