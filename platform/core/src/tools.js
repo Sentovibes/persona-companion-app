@@ -1,4 +1,4 @@
-import { ELEMENTS, GAME_LABELS, SPOILER_BOSS_REGEX, VALID_GAMES, decodeResists, normalizeGameId, seriesOf } from './constants.js';
+import { ELEMENTS, GAME_LABELS, SPOILER_BOSS_REGEX, VALID_GAMES, decodeEnemyResists, decodeResists, normalizeGameId, seriesOf } from './constants.js';
 import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
 import {
   buildFusionTree,
@@ -1213,7 +1213,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           hp: enemy.hp,
           sp: enemy.sp,
           area: enemy.area || enemy.location || '',
-          affinities: decodeResists(game, enemy.resists),
+          affinities: decodeEnemyResists(game, enemy.resists),
           skills: enemy.skills || [],
           ...(Array.isArray(enemy.phases) && enemy.phases.length ? { phases: enemy.phases } : {}),
           drops: enemy.drops || enemy.drop || null
@@ -2380,9 +2380,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         if (hidden) {
           return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
         }
-        const enemyAff = enemy ? decodeResists(game, enemy.resists) : {};
+        const enemyAff = enemy ? decodeEnemyResists(game, enemy.resists) : {};
         enemyAffLower = Object.fromEntries(Object.entries(enemyAff).map(([k, v]) => [normText(k), v]));
-        hasBlockedElems = Object.values(enemyAff).some(v => v === 'Nu' || v === 'Rp' || v === 'Dr');
+        hasBlockedElems = Object.values(enemyAff).some(v => v === 'Rs' || v === 'Nu' || v === 'Rp' || v === 'Dr');
         targetWeaknesses = Object.entries(enemyAff).filter(([, v]) => v === 'Wk').map(([e]) => e);
         // Many bosses have no affinity data; their guide names the weaknesses in text
         if (!targetWeaknesses.length && guide?.weaknesses && !/^\s*none\b/i.test(guide.weaknesses)) {
@@ -2492,6 +2492,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           score -= repelDrainOff * 7 + nullOff * 5 + resistOff * 1;
           score += Math.min(usableOff, 3) * 5;
           if (usableOff === 0 && (repelDrainOff + nullOff) > 0) score -= 25;
+          else if (usableOff === 0 && resistOff > 0) score -= 15;
         }
 
         candidates.push({

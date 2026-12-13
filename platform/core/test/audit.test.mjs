@@ -743,13 +743,14 @@ test('Audit 10: P3R Episode Aigis isolation, boss prep, spoilers, request backfi
   const qPrep = await toolkit.callTool('prepare_for_boss', { game: 'p3r', aigis: true, boss: '???', revealSpoilers: true });
   assert.equal(qPrep.boss.name, '???');
   assert.equal(qPrep.boss.level, 90);
-  assert.match(qPrep.boss.resistances || '', /Repel: Slash, Strike/i);
+  // Enemy files use r = Resist and p = Repel (Persona files use s and r)
+  assert.match(qPrep.boss.resistances || '', /Resist: Slash, Strike/i);
   assert.match(qPrep.boss.resistances || '', /Null: Pierce/i);
   assert.doesNotMatch(JSON.stringify(qPrep), /Monorail|Priestess/i);
 
   // 2. Erebus prepare_for_boss derives resistances from affinities and avoids pure-magic casters whose spells bounce
   const erebusPrep = await toolkit.callTool('prepare_for_boss', { game: 'p3r', aigis: true, boss: 'Erebus', revealSpoilers: true });
-  assert.match(erebusPrep.boss.resistances || '', /Repel: Fire, Ice, Elec, Wind, Light, Dark/i);
+  assert.match(erebusPrep.boss.resistances || '', /Resist: Fire, Ice, Elec, Wind, Light, Dark/i);
   assert.ok(erebusPrep.checklist.some(line => /resists\/nulls\/repels/i.test(line)));
   const recNames = erebusPrep.fuseNext.map(p => p.name);
   assert.ok(!recNames.includes('Alilat'), `Erebus must not recommend pure-magic Alilat; got ${recNames.join(', ')}`);

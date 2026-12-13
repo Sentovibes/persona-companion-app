@@ -151,6 +151,21 @@ export function seriesOf(gameId) {
   return null;
 }
 
+// Enemy files use a different code set from Persona files: r = Resist, p = Repel
+// (Persona files: s = Resist, r = Repel).
+export const ENEMY_RESIST_LABELS = { w: 'Wk', s: 'Rs', r: 'Rs', n: 'Nu', p: 'Rp', d: 'Dr', '-': '-' };
+
+export function decodeEnemyResists(gameId, resistsStr) {
+  const elems = ELEMENTS[seriesOf(gameId)] || [];
+  const raw = String(resistsStr || '');
+  const out = {};
+  for (let i = 0; i < elems.length && i < raw.length; i++) {
+    const label = ENEMY_RESIST_LABELS[raw[i].toLowerCase()] || '-';
+    if (label !== '-') out[elems[i]] = label;
+  }
+  return out;
+}
+
 export function decodeResists(gameId, resistsStr) {
   const series = seriesOf(gameId);
   const elems = ELEMENTS[series] || [];
