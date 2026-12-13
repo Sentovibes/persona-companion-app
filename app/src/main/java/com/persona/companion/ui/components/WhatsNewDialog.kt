@@ -25,6 +25,21 @@ private data class ChangeGroup(val heading: String, val changes: List<Change>)
 // Written for people who play the games: say what changed and where to find it.
 private val changes = listOf(
     ChangeGroup(
+        "New planners",
+        listOf(
+            Change("Calendar: every month of the game on one screen, with filters for deadlines, exams, unlocks and story days, and how many free days you have left. Open a game, Today & Links, then Calendar in the bottom bar."),
+            Change("Build planner: plan a Persona's 8 skills for damage, healing or support at your level, and see where each skill comes from. Open any Persona and tap Plan a build."),
+            Change("Boss team plan: for any boss, your best Personas for the fight and what to fuse next. Open a boss in Battle, Bosses.")
+        )
+    ),
+    ChangeGroup(
+        "Day guide",
+        listOf(
+            Change("Almost every day now has its own advice instead of a generic line: class answers, who to see, rainy-day options and deadlines."),
+            Change("Links you can't start yet no longer show up on Today.")
+        )
+    ),
+    ChangeGroup(
         "Getting around",
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
