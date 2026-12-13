@@ -616,9 +616,22 @@ function selectGame(seriesId, gameId) {
     S.query=''; S.sort='arcana'; S.enemyTab='enemies'; S.itemView='items'; S.itemFilter=null;
     S.enemySort='level'; S.enemySortDir=1; resetListFilters(); S.favOnly=false; S.ownedFilter='all'; S.classroomFilter='all'; S.hideCompletedReq=false;
     S.fusion = { personas:null, query:'', selected:null, recipes:null, ownedOnly:false, mode:'reverse', forwardSubTab:'chamber', forwardSlots:[null,null,null], forwardSource:null, forwardQuery:'', activePickerSlot:null, skillRouteTarget:null, skillRouteSkill:null, skillRouteSkills:[], skillsList:null }; // reset on game change
+    resetDetailPanes();
     navigate('category');
 }
 
+// Side panes (tablet/desktop) must not keep showing the previous game's entry
+function resetDetailPanes() {
+    S.detail = null; S.slDetail = null; S.currentRequest = null;
+    [['listDetailPlaceholder','listDetailContent'], ['itemDetailPlaceholder','itemDetailContentWrap'],
+     ['skillDetailPlaceholder','skillDetailContentWrap'], ['requestDetailPlaceholder','requestDetailContentWrap'],
+     ['fusionDetailPlaceholder','fusionDetailContent'], ['slDetailPlaceholder','slDetailPaneContent']]
+        .forEach(([ph, ct]) => {
+            const p = document.getElementById(ph), c = document.getElementById(ct);
+            if (p) p.style.display = 'flex';
+            if (c) c.style.display = 'none';
+        });
+}
 
 
 /* ── Category Screen (mirrors Android CategoryScreen) ──────────────────────── */
@@ -6772,7 +6785,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '684';
+const APP_BUILD_VERSION = '685';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
