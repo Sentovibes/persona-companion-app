@@ -2708,3 +2708,7 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .boss-plan-name { font-weight: 700; }
 .boss-plan-lvl { font-weight: 500; color: var(--text3); font-size: .8rem; }
 .boss-plan-detail { font-size: .8rem; color: var(--text2, var(--text3)); }
+.boss-prep-level { font-weight: 700; font-size: .9rem; }
+.boss-prep-title { font-weight: 700; font-size: .82rem; margin-top: 6px; }
+.boss-prep-list { margin: 2px 0 0; padding-left: 18px; font-size: .88rem; line-height: 1.45; color: var(--text2, inherit); }
+.boss-prep-list li { margin: 2px 0; }

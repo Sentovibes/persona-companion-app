@@ -5436,10 +5436,10 @@ async function renderBossGuides(container, color) {
                                 <div class="boss-strategy-text">${b.strategy || b.tactics || 'Buff party defense and exploit elemental weaknesses.'}</div>
                             </div>
 
-                            ${b.buildPrep ? `
+                            ${b.buildPrep || b.prep ? `
                                 <div class="boss-section-block" style="border-color:${color};margin-top:2px">
                                     <div class="boss-section-label" style="color:${color}">Build & Equipment Prep</div>
-                                    <div class="boss-section-val">${b.buildPrep}</div>
+                                    ${renderBossPrep(b, color)}
                                 </div>
                             ` : ''}
                         </div>
@@ -5452,6 +5452,21 @@ async function renderBossGuides(container, color) {
     container.innerHTML = html;
     window._bossPlanList = filtered;
     filtered.forEach((b, idx) => { if (bossPlanOpen.has(bossPlanKey(b))) renderBossPlan(idx); });
+}
+
+/* Researched prep checklist, or the older one-line text when a boss has none. */
+const BOSS_PREP_SECTIONS = [['bring', 'Bring'], ['equip', 'Equip'], ['skills', 'Skills to have'], ['personas', 'Personas worth having'], ['tips', 'Tips']];
+function renderBossPrep(b, color) {
+    const prep = b.prep || {};
+    const sections = BOSS_PREP_SECTIONS
+        .map(([key, title]) => [title, (prep[key] || []).filter(x => String(x).trim())])
+        .filter(([, items]) => items.length);
+    const level = prep.recommendedLevel
+        ? `<div class="boss-prep-level">Aim for level ${prep.recommendedLevel}${b.level ? ` (boss is level ${b.level})` : ''}</div>` : '';
+    if (!sections.length) return `${level}<div class="boss-section-val">${escHtml(b.buildPrep || '')}</div>`;
+    return level + sections.map(([title, items]) => `
+        <div class="boss-prep-title" style="color:${color}">${title}</div>
+        <ul class="boss-prep-list">${items.map(i => `<li>${escHtml(i)}</li>`).join('')}</ul>`).join('');
 }
 
 /* ── Boss Team Planner ─────────────────────────────────────────────────────── */
@@ -7033,7 +7048,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '687';
+const APP_BUILD_VERSION = '688';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

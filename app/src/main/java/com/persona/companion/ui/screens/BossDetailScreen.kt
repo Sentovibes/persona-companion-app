@@ -277,12 +277,43 @@ fun BossDetailScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         HorizontalDivider(color = Divider, thickness = 1.dp)
                         Spacer(modifier = Modifier.height(12.dp))
-                        Text(
-                            text = boss.buildPrep,
-                            color = TextSecondary,
-                            fontSize = 14.sp,
-                            lineHeight = 22.sp
-                        )
+                        val prep = boss.prep
+                        val sections = prep?.sections().orEmpty()
+                        if (prep?.recommendedLevel != null) {
+                            Text(
+                                text = "Aim for level ${prep.recommendedLevel}" +
+                                    if (boss.level > 0) " (boss is level ${boss.level})" else "",
+                                color = TextPrimary,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                        }
+                        if (sections.isEmpty()) {
+                            Text(
+                                text = boss.buildPrep,
+                                color = TextSecondary,
+                                fontSize = 14.sp,
+                                lineHeight = 22.sp
+                            )
+                        }
+                        sections.forEachIndexed { i, (title, items) ->
+                            if (i > 0) Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = title,
+                                color = accentColor.readable(),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.asHeading()
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            items.forEach { item ->
+                                Row(modifier = Modifier.padding(vertical = 2.dp)) {
+                                    Text("•", color = accentColor.readable(), fontSize = 14.sp, modifier = Modifier.padding(end = 8.dp))
+                                    Text(item, color = TextSecondary, fontSize = 14.sp, lineHeight = 21.sp)
+                                }
+                            }
+                        }
                     }
                 }
 

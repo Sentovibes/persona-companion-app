@@ -37,8 +37,28 @@ data class BossGuideItem(
     val weaknesses: String,
     val resistances: String,
     val strategy: String,
-    val buildPrep: String
+    val buildPrep: String,
+    /** Researched checklist; older data has only [buildPrep]. Gson leaves it null when absent. */
+    val prep: BossPrep? = null
 )
+
+data class BossPrep(
+    val recommendedLevel: Int? = null,
+    val bring: List<String>? = null,
+    val equip: List<String>? = null,
+    val skills: List<String>? = null,
+    val personas: List<String>? = null,
+    val tips: List<String>? = null
+) {
+    /** Sections in display order, skipping empty ones. */
+    fun sections(): List<Pair<String, List<String>>> = listOf(
+        "Bring" to bring.orEmpty(),
+        "Equip" to equip.orEmpty(),
+        "Skills to have" to skills.orEmpty(),
+        "Personas worth having" to personas.orEmpty(),
+        "Tips" to tips.orEmpty()
+    ).map { (title, items) -> title to items.filter { it.isNotBlank() } }.filter { it.second.isNotEmpty() }
+}
 
 data class DayGuideGame(
     val gameId: String,

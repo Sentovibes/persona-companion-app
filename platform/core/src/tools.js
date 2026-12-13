@@ -1226,7 +1226,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           resistances: guide.resistances,
           party: guide.party || null,
           strategy: guide.strategy,
-          buildPrep: guide.buildPrep || null
+          buildPrep: guide.buildPrep || null,
+          ...(guide.prep ? { prepChecklist: guide.prep } : {})
         } : null,
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
@@ -2253,7 +2254,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         team: {
           suggestedParty: guide?.party || null,
           strategy: guide?.strategy || null,
-          prep: guide?.buildPrep || null
+          prep: guide?.buildPrep || null,
+          ...(guide?.prep ? { prepChecklist: guide.prep } : {})
         },
         levelCap: { value: levelCap, basis: playerLevel ? 'your level' : (bossLevel ? 'boss level (pass playerLevel for your own)' : 'none') },
         yourPersonas,
