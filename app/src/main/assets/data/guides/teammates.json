@@ -6116,5 +6116,2813 @@
         "notes": "The 8-slot build does not apply to a navigator. Join date is from a Golden guide; the story calendar is assumed to match."
       }
     ]
+  },
+  "p5r": {
+    "boosts": [
+      {
+        "name": "Jazz Jin (weekday cocktails)",
+        "how": "Kichijoji, evenings, 3,000 yen; unlocked by Akechi's Justice rank 4 phone choice (earliest 6/26). Invite one teammate.",
+        "effect": "Mon +1 level, +20 HP; Tue +1 St/En/Lu plus +1 to one of them; Wed +1 level, +10 SP; Thu +1 Ma/Ag/Lu plus +1 to one of them; Fri +1 to all stats, +10 HP, +5 SP; Sat a rotating weekday drink. Doubled on live-music nights. Bonuses carry into New Game+ (except Akechi's)."
+      },
+      {
+        "name": "Jazz Jin (Sunday cocktails)",
+        "how": "Same place, Sunday evenings; the skill on offer changes by date (e.g. 6/26 Tetrakarn, 9/4 Charge, 12/4 Heat Riser, 1/22 Arms Master, 1/29 Spell Master).",
+        "effect": "Teaches the invited teammate's Persona a support skill outside their normal learnset; Futaba gets Support Plus 1-3 and Support Rate Up by visit count instead."
+      },
+      {
+        "name": "Darts at Penguin Sniper",
+        "how": "Kichijoji; play darts with a teammate.",
+        "effect": "Raises that teammate's Baton Pass rank (rank 2 adds a small HP heal on a pass)."
+      },
+      {
+        "name": "Baton Pass",
+        "how": "Available to all party members by default in Royal.",
+        "effect": "After a 1 More, pass the turn to a teammate with a damage and recovery bonus."
+      },
+      {
+        "name": "Teammate Confidant abilities",
+        "how": "Rank up each party member's Confidant (ranks vary per member).",
+        "effect": "Follow Up, Harisen Recovery (cures ailments), Endure (survive at 1 HP), Protect (shield Joker); rank 10 evolves their Persona."
+      },
+      {
+        "name": "Third awakening",
+        "how": "Third semester: spend time with a teammate whose Confidant is at rank 10.",
+        "effect": "Third-tier Persona with a new unique skill and an upgraded trait."
+      },
+      {
+        "name": "Jose's stamps (EXP Up)",
+        "how": "Collect stamps in Mementos and spend them in the Cognition menu of Jose's shop.",
+        "effect": "Mementos-only EXP bonus, up to 200%; Money Up and Item Up options too."
+      },
+      {
+        "name": "Futaba's Moral Support",
+        "how": "Hermit Confidant ranks 1 and 6.",
+        "effect": "Futaba may cast buffs, heal the party, Charge, or restore SP during battle."
+      }
+    ],
+    "members": [
+      {
+        "name": "Ryuji Sakamoto",
+        "joins": "4/12",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Captain Kidd",
+            "how": "start (awakens 4/12)"
+          },
+          {
+            "name": "Seiten Taisei",
+            "how": "Chariot Confidant rank 10"
+          },
+          {
+            "name": "William",
+            "how": "Royal only: third awakening, spend time with Ryuji in the third semester with Chariot at rank 10"
+          }
+        ],
+        "role": "Physical and Elec attacker",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Elec"
+        ],
+        "skills": [
+          {
+            "name": "Zio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Lunge",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 9,
+            "how": "level"
+          },
+          {
+            "name": "Headbutt",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Adverse Resolve",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Rampage",
+            "level": 17,
+            "how": "level"
+          },
+          {
+            "name": "Mazio",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Memory Blow",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Zionga",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Shock Boost",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Elec Break",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Swift Strike",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Megaton Raid",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Charge",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Agneyastra",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Wind",
+            "level": null,
+            "how": "Chariot Confidant rank 10 (Seiten Taisei)"
+          },
+          {
+            "name": "Fighting Spirit",
+            "level": null,
+            "how": "third awakening (William)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Agneyastra",
+            "Charge",
+            "Fighting Spirit",
+            "Ziodyne",
+            "Maziodyne",
+            "Shock Boost",
+            "Elec Boost"
+          ],
+          "why": "Charge or Fighting Spirit into God's Hand/Agneyastra is his main damage; Ziodyne/Maziodyne with Shock Boost and Elec Boost cover Elec weaknesses.",
+          "forget": [
+            "Lunge",
+            "Zio",
+            "Headbutt",
+            "Tarukaja",
+            "Rampage",
+            "Mazio",
+            "Memory Blow",
+            "Assault Dive",
+            "Zionga",
+            "Swift Strike",
+            "Elec Break",
+            "Mazionga",
+            "Deathbound",
+            "Megaton Raid",
+            "Adverse Resolve",
+            "Matarukaja",
+            "Evade Wind"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Harisen Recovery (6), Insta-kill (7), Endure (8), Protect (9).",
+          "Trait Raging Temper (may boost allies' physical attacks by 40%) upgrades to Eccentric Temper (80%) with William.",
+          "Best weapons: Imprisoned Mjolnir (melee) and Megido Blaster (ranged); Tantric Oath R armor.",
+          "Evade Wind (rank 10) is an option if a fight leans on Wind; Arms Master from a Sunday Jazz Jin visit (1/22) can replace a passive.",
+          "Seiten Taisei/William: nulls Elec and resists Fire, still weak to Wind."
+        ],
+        "notes": "Royal levels for Zionga, Swift Strike, Shock Boost and Elec Break differ between sources (datamined list: 29/39/32/35; one guide: 28/32/35/39). Levels here follow the datamined list."
+      },
+      {
+        "name": "Morgana",
+        "joins": "4/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Zorro",
+            "how": "start (joins 4/11)"
+          },
+          {
+            "name": "Mercurius",
+            "how": "Magician Confidant rank 10 (story-driven, 12/23)"
+          },
+          {
+            "name": "Diego",
+            "how": "Royal only: third awakening in the third semester"
+          }
+        ],
+        "role": "Healer and Wind attacker",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind"
+        ],
+        "skills": [
+          {
+            "name": "Garu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Patra",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Media",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Lucky Punch",
+            "level": 13,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Pulinpa",
+            "level": 19,
+            "how": "level"
+          },
+          {
+            "name": "Me Patra",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Miracle Punch",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Wind Boost",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Masukunda",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Wind Amp",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Salvation",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Elec",
+            "level": null,
+            "how": "Magician Confidant rank 10 (Mercurius)"
+          },
+          {
+            "name": "Miracle Rush",
+            "level": null,
+            "how": "third awakening (Diego)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Salvation",
+            "Mediarahan",
+            "Diarahan",
+            "Samarecarm",
+            "Magarudyne",
+            "Garudyne",
+            "Wind Amp",
+            "Evade Elec"
+          ],
+          "why": "Main healer: Salvation and Mediarahan for the party, Diarahan and Samarecarm for emergencies, plus top Wind attacks; Evade Elec covers his weakness.",
+          "forget": [
+            "Patra",
+            "Garu",
+            "Dia",
+            "Lucky Punch",
+            "Media",
+            "Magaru",
+            "Pulinpa",
+            "Me Patra",
+            "Diarama",
+            "Garula",
+            "Recarm",
+            "Wind Break",
+            "Mediarama",
+            "Magarula",
+            "Miracle Punch",
+            "Masukunda",
+            "Wind Boost",
+            "Miracle Rush"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Pickpocket (5), Harisen Recovery (7), Endure (8), Protect (9); ranks come from story dates and Palaces, not hangouts.",
+          "Mercurius nulls Wind and resists Bless, still weak to Elec.",
+          "Trait Proud Presence upgrades to Majestic Presence with Diego.",
+          "Miracle Rush (Diego) is a strong multi-hit attack if you would rather drop Diarahan."
+        ]
+      },
+      {
+        "name": "Ann Takamaki",
+        "joins": "4/15",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Carmen",
+            "how": "start (awakens 4/15)"
+          },
+          {
+            "name": "Hecate",
+            "how": "Lovers Confidant rank 10"
+          },
+          {
+            "name": "Celestine",
+            "how": "Royal only: third awakening, spend time with Ann in the third semester with Lovers at rank 10"
+          }
+        ],
+        "role": "Fire mage and backup healer",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Fire"
+        ],
+        "skills": [
+          {
+            "name": "Agi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dormina",
+            "level": 7,
+            "how": "level"
+          },
+          {
+            "name": "Tarunda",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Maragi",
+            "level": 13,
+            "how": "level"
+          },
+          {
+            "name": "Dekaja",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Lullaby",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Ambient Aid",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Maragion",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Matarunda",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Burn Boost",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Concentrate",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Blazing Hell",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Evade Ice",
+            "level": null,
+            "how": "Lovers Confidant rank 10 (Hecate)"
+          },
+          {
+            "name": "High Energy",
+            "level": null,
+            "how": "third awakening (Celestine)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Blazing Hell",
+            "Agidyne",
+            "Maragidyne",
+            "Fire Amp",
+            "Fire Boost",
+            "Concentrate",
+            "High Energy",
+            "Diarahan"
+          ],
+          "why": "Concentrate or High Energy before Blazing Hell/Agidyne gives huge Fire damage; Diarahan makes her a backup healer.",
+          "forget": [
+            "Agi",
+            "Dia",
+            "Dormina",
+            "Tarunda",
+            "Maragi",
+            "Dekaja",
+            "Agilao",
+            "Fire Break",
+            "Diarama",
+            "Lullaby",
+            "Ambient Aid",
+            "Maragion",
+            "Matarunda",
+            "Burn Boost",
+            "Evade Ice"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Sexy Technique (4, chance to cancel an enemy attack), Harisen Recovery (6), Endure (8), Protect (9).",
+          "Trait Mastery of Magic upgrades to Pinnacle of Magic with Celestine.",
+          "Hecate nulls Fire and resists Elec, still weak to Ice."
+        ]
+      },
+      {
+        "name": "Yusuke Kitagawa",
+        "joins": "5/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Goemon",
+            "how": "start (awakens 5/20)"
+          },
+          {
+            "name": "Kamu Susano-o",
+            "how": "Emperor Confidant rank 10"
+          },
+          {
+            "name": "Gorokichi",
+            "how": "Royal only: third awakening, speak to Yusuke in the third semester with Emperor at rank 10"
+          }
+        ],
+        "role": "Physical and Ice attacker",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Ice"
+        ],
+        "skills": [
+          {
+            "name": "Bufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Giant Slice",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Vicious Strike",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Mabufu",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Rising Slash",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Dormin Rush",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Bufula",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Speed Master",
+            "level": 31,
+            "how": "level"
+          },
+          {
+            "name": "Tempest Slash",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Deadly Fury",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Myriad Slashes",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Evade Fire",
+            "level": null,
+            "how": "Emperor Confidant rank 10 (Kamu Susano-o)"
+          },
+          {
+            "name": "Hyakka Ryouran",
+            "level": null,
+            "how": "third awakening (Gorokichi)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Brave Blade",
+            "Vorpal Blade",
+            "Bufudyne",
+            "Mabufudyne",
+            "Hyakka Ryouran",
+            "High Counter",
+            "Evade Fire",
+            "Myriad Slashes"
+          ],
+          "why": "Physical and Ice attacker; Hyakka Ryouran gives the whole party Attack, Defense and Agility, and Evade Fire covers his weakness.",
+          "forget": [
+            "Bufu",
+            "Giant Slice",
+            "Sukukaja",
+            "Vicious Strike",
+            "Mabufu",
+            "Counter",
+            "Rising Slash",
+            "Dormin Rush",
+            "Bufula",
+            "Speed Master",
+            "Tempest Slash",
+            "Counterstrike",
+            "Mabufula",
+            "Heat Wave",
+            "Deadly Fury",
+            "Masukukaja"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Harisen Recovery (6), Endure (8), Protect (9); rank 1/5/7 abilities copy skill cards for Joker.",
+          "Trait Scoundrel Eyes upgrades to Unparalleled Eyes with Gorokichi.",
+          "Charge and Arms Master from Sunday Jazz Jin visits pair well with his physical skills.",
+          "Kamu Susano-o nulls Ice and resists Wind, still weak to Fire."
+        ],
+        "notes": "Join date is from a vanilla walkthrough; Royal date assumed the same (story calendar unchanged) but not separately confirmed."
+      },
+      {
+        "name": "Makoto Niijima",
+        "joins": "6/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Johanna",
+            "how": "start (awakens 6/20)"
+          },
+          {
+            "name": "Anat",
+            "how": "Priestess Confidant rank 10"
+          },
+          {
+            "name": "Agnes",
+            "how": "Royal only: third awakening, spend time with Makoto in the third semester with Priestess at rank 10"
+          }
+        ],
+        "role": "Nuke mage and healer",
+        "weak": [
+          "Psy"
+        ],
+        "resists": [
+          "Nuke"
+        ],
+        "skills": [
+          {
+            "name": "Frei",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mafrei",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Vajra Blast",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Diarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Makajama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Freila",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Energy Shower",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Flash Bomb",
+            "level": 31,
+            "how": "level"
+          },
+          {
+            "name": "Dekunda",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Defense Master",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mafreila",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Break",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Freidyne",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Mafreidyne",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Amp",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Atomic Flare",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Psy",
+            "level": null,
+            "how": "Priestess Confidant rank 10 (Anat)"
+          },
+          {
+            "name": "Checkmate",
+            "level": null,
+            "how": "third awakening (Agnes)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Atomic Flare",
+            "Freidyne",
+            "Mafreidyne",
+            "Nuke Amp",
+            "Nuke Boost",
+            "Mediarahan",
+            "Checkmate",
+            "Dekunda"
+          ],
+          "why": "Nuke attacker who also heals the party; Checkmate lowers all foes' Attack, Defense and Agility, and Dekunda clears enemy buffs.",
+          "forget": [
+            "Frei",
+            "Mafrei",
+            "Vajra Blast",
+            "Rakukaja",
+            "Makajama",
+            "Diarama",
+            "Freila",
+            "Energy Shower",
+            "Flash Bomb",
+            "Defense Master",
+            "Mafreila",
+            "Mediarama",
+            "Nuke Break",
+            "Marakukaja",
+            "Diarahan",
+            "Evade Psy"
+          ]
+        },
+        "tips": [
+          "Confidant: Shadow Calculus (rank 1), Follow Up (4), Harisen Recovery (6), Shadow Factorization (7), Endure (8), Protect (9).",
+          "Trait Gaia Pact upgrades to Gaia Blessing with Agnes.",
+          "Anat nulls Nuke and resists Curse, still weak to Psy."
+        ],
+        "notes": "The datamined list spells her Royal innate ailment skill 'Makajam'; the app and a guide use 'Makajama', used here."
+      },
+      {
+        "name": "Futaba Sakura",
+        "joins": "8/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Necronomicon",
+            "how": "start (awakens in her Palace)"
+          },
+          {
+            "name": "Prometheus",
+            "how": "Hermit Confidant rank 10"
+          },
+          {
+            "name": "Al Azif",
+            "how": "Royal only: third awakening in the third semester with Hermit at rank 10"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Subrecover HP",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover SP",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover HP EX",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover SP EX",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Moral Support",
+            "level": null,
+            "how": "Hermit Confidant rank 1"
+          },
+          {
+            "name": "Mementos Scan",
+            "level": null,
+            "how": "Hermit Confidant rank 2"
+          },
+          {
+            "name": "Position Hack",
+            "level": null,
+            "how": "Hermit Confidant rank 4"
+          },
+          {
+            "name": "Active Support",
+            "level": null,
+            "how": "Hermit Confidant rank 6"
+          },
+          {
+            "name": "Treasure Reboot",
+            "level": null,
+            "how": "Hermit Confidant rank 7"
+          },
+          {
+            "name": "Emergency Shift",
+            "level": null,
+            "how": "Hermit Confidant rank 9"
+          },
+          {
+            "name": "Final Guard",
+            "level": null,
+            "how": "Hermit Confidant rank 10"
+          },
+          {
+            "name": "Treasure Skimmer",
+            "level": null,
+            "how": "Hermit Confidant rank 10"
+          },
+          {
+            "name": "Ultimate Support",
+            "level": null,
+            "how": "third awakening (Al Azif)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Analysis",
+            "Moral Support",
+            "Active Support",
+            "Emergency Shift",
+            "Final Guard",
+            "Subrecover HP EX",
+            "Subrecover SP EX",
+            "Position Hack",
+            "Ultimate Support"
+          ],
+          "why": "Navigator skills do not use the 8-slot limit; push her Confidant for Moral/Active Support, Emergency Shift and Final Guard, which keep the party alive.",
+          "forget": []
+        },
+        "tips": [
+          "Hermit: Moral Support (1), Mementos Scan (2), Position Hack (4), Active Support (6), Treasure Reboot (7), Emergency Shift (9), Final Guard (10).",
+          "Her Confidant starts 8/31 in Akihabara.",
+          "Jazz Jin visits teach her Support Plus 1, 2, 3 and Support Rate Up instead of a cocktail skill.",
+          "Trait Explosive Scheme upgrades to Infinite Scheme with Al Azif."
+        ],
+        "notes": "Navigator: never fights, so the 8-skill limit does not apply. Treasure Skimmer is listed at rank 10 in datamined data but not confirmed by guides. Jazz Jin skills (Support Plus 1-3, Support Rate Up) and Ultimate Support are not in the app skill list."
+      },
+      {
+        "name": "Haru Okumura",
+        "joins": "9/19",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Milady",
+            "how": "start (joins during Okumura Palace)"
+          },
+          {
+            "name": "Astarte",
+            "how": "Empress Confidant rank 10"
+          },
+          {
+            "name": "Lucy",
+            "how": "Royal only: third awakening, spend time with Haru in the third semester with Empress at rank 10"
+          }
+        ],
+        "role": "Psy attacker and support",
+        "weak": [
+          "Nuke"
+        ],
+        "resists": [
+          "Psy"
+        ],
+        "skills": [
+          {
+            "name": "Psio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mapsio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Triple Down",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Amrita Drop",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Psy Break",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Fast Heal",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tetrakarn",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Psy Boost",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Makarakarn",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Climate Decorum",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Psiodyne",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Gun Boost",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "One-shot Kill",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Amrita Shower",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Mapsiodyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Gun Amp",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Psy Amp",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Heat Riser",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Nuke",
+            "level": null,
+            "how": "Empress Confidant rank 10 (Astarte)"
+          },
+          {
+            "name": "Life Wall",
+            "level": null,
+            "how": "third awakening (Lucy)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Psiodyne",
+            "Mapsiodyne",
+            "Psy Amp",
+            "Psy Boost",
+            "Heat Riser",
+            "Life Wall",
+            "One-shot Kill",
+            "Gun Amp"
+          ],
+          "why": "Psy attacker and party buffer: Heat Riser and Life Wall protect allies, and Gun Amp with One-shot Kill boosts her gun damage.",
+          "forget": [
+            "Psio",
+            "Mapsio",
+            "Triple Down",
+            "Tentarafoo",
+            "Amrita Drop",
+            "Psy Break",
+            "Fast Heal",
+            "Tetrakarn",
+            "Makarakarn",
+            "Climate Decorum",
+            "Gun Boost",
+            "Amrita Shower",
+            "Evade Nuke"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Harisen Recovery (6), Endure (8), Protect (9).",
+          "Trait Icy Glare upgrades to Cool Customer with Lucy.",
+          "Astarte nulls Psy and resists Ice, still weak to Nuke."
+        ]
+      },
+      {
+        "name": "Goro Akechi",
+        "joins": "10/29",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Robin Hood",
+            "how": "start (joins 10/29 for Sae's Palace)"
+          },
+          {
+            "name": "Loki",
+            "how": "Royal only: returns with Loki on 1/2 in the third semester"
+          },
+          {
+            "name": "Hereward",
+            "how": "Royal only: third-tier, on 2/2 choose to stop Maruki; needs \"I accept\" at Justice rank 8 and the rival choice earlier"
+          }
+        ],
+        "role": "Almighty and Bless/Curse attacker",
+        "weak": [
+          "Curse"
+        ],
+        "resists": [
+          "Bless"
+        ],
+        "skills": [
+          {
+            "name": "Megidola",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Megaton Raid",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Kouga",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Eiga",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Hamaon",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Mudoon",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Fortify Spirit",
+            "level": 0,
+            "how": "Robin Hood: innate"
+          },
+          {
+            "name": "Kougaon",
+            "level": 47,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Eigaon",
+            "level": 48,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Attack Master",
+            "level": 50,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 54,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Mahamaon",
+            "level": 59,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 62,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Megidolaon",
+            "level": 67,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Debilitate",
+            "level": 70,
+            "how": "Robin Hood: level"
+          },
+          {
+            "name": "Laevateinn",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Megidolaon",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Debilitate",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Riot Gun",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Eigaon",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Fortify Spirit",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Attack Master",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Evade Bless",
+            "level": null,
+            "how": "innate to Loki (third semester)"
+          },
+          {
+            "name": "Rebellion Blade",
+            "level": null,
+            "how": "Hereward (third semester, 2/2 choice)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Laevateinn",
+            "Rebellion Blade",
+            "Megidolaon",
+            "Debilitate",
+            "Riot Gun",
+            "Eigaon",
+            "Attack Master",
+            "Evade Bless"
+          ],
+          "why": "Third-semester build: Loki/Hereward skills are fixed, so drop Fortify Spirit for Rebellion Blade; Debilitate into Laevateinn or Rebellion Blade is huge single-target damage.",
+          "forget": [
+            "Fortify Spirit"
+          ]
+        },
+        "tips": [
+          "Robin Hood (Sae's Palace) uses the same learnset as vanilla; build it like the vanilla version.",
+          "Loki is weak to Bless and nulls Curse, unlike Robin Hood.",
+          "Justice: Sleuthing Instinct (2), Sleuthing Mastery (4), Baton Touch/Follow Up/Detective Talk (6), Harisen Recovery (7), Endure and Protect (10).",
+          "Rank 4 phone choice also unlocks Jazz Jin; Jazz Jin stat boosts on Akechi do not carry into New Game+.",
+          "Trait Tactical Spirit upgrades to Ingenious Spirit with Hereward."
+        ],
+        "notes": "Weak/resists are for Robin Hood. 'Laevateinn' is not in the app skill list. Hereward's unlock details come from a single guide."
+      },
+      {
+        "name": "Kasumi Yoshizawa",
+        "joins": "1/12",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Cendrillon",
+            "how": "start"
+          },
+          {
+            "name": "Vanadis",
+            "how": "Faith Confidant rank 10 (third semester)"
+          },
+          {
+            "name": "Ella",
+            "how": "third awakening late in the third semester (one guide: talk to her on 2/2)"
+          }
+        ],
+        "role": "Physical attacker with Bless and crit support",
+        "weak": [
+          "Curse"
+        ],
+        "resists": [
+          "Bless"
+        ],
+        "skills": [
+          {
+            "name": "Apt Pupil",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kougaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sword Dance",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Makougaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Diarahan",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bless Amp",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Ali Dance",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Brave Step",
+            "level": 80,
+            "how": "level"
+          },
+          {
+            "name": "Evade Curse",
+            "level": null,
+            "how": "Faith Confidant rank 10 (Vanadis)"
+          },
+          {
+            "name": "Masquerade",
+            "level": null,
+            "how": "third awakening (Ella)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Masquerade",
+            "Sword Dance",
+            "Vorpal Blade",
+            "Brave Step",
+            "Apt Pupil",
+            "Makougaon",
+            "Bless Amp",
+            "Ali Dance"
+          ],
+          "why": "Crit-focused physical build: Brave Step raises the party's crit rate and Apt Pupil doubles crit damage; Makougaon with Bless Amp covers groups.",
+          "forget": [
+            "Diarahan",
+            "Kougaon",
+            "Evade Curse"
+          ]
+        },
+        "tips": [
+          "Faith: Follow Up (rank 6), Harisen Recovery (7), Endure (8), Protect (9); rank 4 Chaines Hook and rank 2 Tumbling help in the field.",
+          "Trait Veil of Midnight (allies may avoid being knocked down) upgrades to Veil of Sunrise with Ella.",
+          "She nulls Bless but is weak to Curse; Ali Dance halves incoming hit rate."
+        ],
+        "notes": "Royal only. Datamined data lists her with eight innate skills at base level 75 and Brave Step at 80. 'Brave Step' and 'Veil of Sunrise' (a trait) are not in the app skill list. Ella's affinities come from one guide (nulls Bless, weak Curse)."
+      }
+    ]
+  },
+  "p5": {
+    "boosts": [
+      {
+        "name": "Baton Pass",
+        "how": "Unlocked through each teammate's Confidant (e.g. Ann rank 1, Yusuke/Haru rank 2).",
+        "effect": "After a 1 More, pass the turn to a teammate with a damage and recovery bonus."
+      },
+      {
+        "name": "Teammate Confidant abilities",
+        "how": "Rank up each party member's Confidant.",
+        "effect": "Follow Up, Harisen Recovery, Endure, Protect; rank 10 evolves their Persona."
+      },
+      {
+        "name": "Futaba's Moral Support",
+        "how": "Hermit Confidant ranks 1 and 6.",
+        "effect": "Futaba may cast buffs, heal the party, Charge, or restore SP during battle."
+      }
+    ],
+    "members": [
+      {
+        "name": "Ryuji Sakamoto",
+        "joins": "4/12",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Captain Kidd",
+            "how": "start (awakens 4/12)"
+          },
+          {
+            "name": "Seiten Taisei",
+            "how": "Chariot Confidant rank 10"
+          }
+        ],
+        "role": "Physical and Elec attacker",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Elec"
+        ],
+        "skills": [
+          {
+            "name": "Zio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Lunge",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 9,
+            "how": "level"
+          },
+          {
+            "name": "Headbutt",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Adverse Resolve",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Rampage",
+            "level": 17,
+            "how": "level"
+          },
+          {
+            "name": "Mazio",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Bad Beat",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Zionga",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Swift Strike",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Shock Boost",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Elec Break",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Megaton Raid",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Charge",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Agneyastra",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Wind",
+            "level": null,
+            "how": "Chariot Confidant rank 10 (Seiten Taisei)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Agneyastra",
+            "Charge",
+            "Ziodyne",
+            "Maziodyne",
+            "Shock Boost",
+            "Elec Boost",
+            "Matarukaja"
+          ],
+          "why": "Charge into God's Hand or Agneyastra is his best damage; Ziodyne/Maziodyne with both Elec passives hit Elec weaknesses, and Matarukaja buffs the party.",
+          "forget": [
+            "Lunge",
+            "Zio",
+            "Headbutt",
+            "Tarukaja",
+            "Rampage",
+            "Mazio",
+            "Bad Beat",
+            "Assault Dive",
+            "Zionga",
+            "Swift Strike",
+            "Elec Break",
+            "Mazionga",
+            "Deathbound",
+            "Megaton Raid",
+            "Adverse Resolve",
+            "Evade Wind"
+          ]
+        },
+        "tips": [
+          "Confidant gives Follow Up, Harisen Recovery, Insta-kill, Endure and Protect; rank 10 gives Seiten Taisei.",
+          "Seiten Taisei nulls Elec and resists Fire; Evade Wind (rank 10) softens his Wind weakness."
+        ],
+        "notes": "Vanilla levels follow a datamined list; one guide lists Zionga at 28 instead of 29."
+      },
+      {
+        "name": "Morgana",
+        "joins": "4/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Zorro",
+            "how": "start (joins 4/11)"
+          },
+          {
+            "name": "Mercurius",
+            "how": "Magician Confidant rank 10 (story-driven, 12/23)"
+          }
+        ],
+        "role": "Healer and Wind attacker",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind"
+        ],
+        "skills": [
+          {
+            "name": "Garu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Patra",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Media",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Lucky Punch",
+            "level": 13,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Me Patra",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Miracle Punch",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Wind Boost",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Masukunda",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Wind Amp",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Salvation",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Elec",
+            "level": null,
+            "how": "Magician Confidant rank 10 (Mercurius)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Salvation",
+            "Mediarahan",
+            "Diarahan",
+            "Samarecarm",
+            "Magarudyne",
+            "Garudyne",
+            "Wind Amp",
+            "Evade Elec"
+          ],
+          "why": "Main healer: Salvation and Mediarahan for the party, Diarahan and Samarecarm for emergencies, plus top Wind attacks; Evade Elec covers his weakness.",
+          "forget": [
+            "Patra",
+            "Garu",
+            "Dia",
+            "Lucky Punch",
+            "Media",
+            "Magaru",
+            "Me Patra",
+            "Diarama",
+            "Garula",
+            "Recarm",
+            "Wind Break",
+            "Mediarama",
+            "Magarula",
+            "Miracle Punch",
+            "Masukunda",
+            "Wind Boost"
+          ]
+        },
+        "tips": [
+          "Confidant: Follow Up (rank 3), Pickpocket (5), Harisen Recovery (7), Endure (8), Protect (9); ranks come from story dates and Palaces, not hangouts.",
+          "Mercurius nulls Wind and resists Bless, still weak to Elec."
+        ],
+        "notes": "Ability ranks are from a Royal guide; vanilla ranks were not separately confirmed."
+      },
+      {
+        "name": "Ann Takamaki",
+        "joins": "4/15",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Carmen",
+            "how": "start (awakens 4/15)"
+          },
+          {
+            "name": "Hecate",
+            "how": "Lovers Confidant rank 10"
+          }
+        ],
+        "role": "Fire mage and backup healer",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Fire"
+        ],
+        "skills": [
+          {
+            "name": "Agi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dormina",
+            "level": 7,
+            "how": "level"
+          },
+          {
+            "name": "Tarunda",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Maragi",
+            "level": 13,
+            "how": "level"
+          },
+          {
+            "name": "Dekaja",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Ambient Aid",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Maragion",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Matarunda",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Burn Boost",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Concentrate",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Blazing Hell",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Evade Ice",
+            "level": null,
+            "how": "Lovers Confidant rank 10 (Hecate)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Blazing Hell",
+            "Agidyne",
+            "Maragidyne",
+            "Fire Amp",
+            "Fire Boost",
+            "Concentrate",
+            "Diarahan",
+            "Matarunda"
+          ],
+          "why": "Concentrate into Blazing Hell or Agidyne is her big damage; Diarahan backs up the healer and Matarunda weakens bosses.",
+          "forget": [
+            "Agi",
+            "Dia",
+            "Dormina",
+            "Tarunda",
+            "Maragi",
+            "Dekaja",
+            "Agilao",
+            "Fire Break",
+            "Diarama",
+            "Tentarafoo",
+            "Ambient Aid",
+            "Maragion",
+            "Burn Boost",
+            "Evade Ice"
+          ]
+        },
+        "tips": [
+          "Confidant: Baton Pass (rank 1), Follow Up (3), Harisen Recovery (6), Sexy Technique (7, negotiation), Endure (8), Protect (9).",
+          "Hecate nulls Fire and resists Elec, still weak to Ice."
+        ]
+      },
+      {
+        "name": "Yusuke Kitagawa",
+        "joins": "5/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Goemon",
+            "how": "start (awakens 5/20)"
+          },
+          {
+            "name": "Kamu Susano-o",
+            "how": "Emperor Confidant rank 10"
+          }
+        ],
+        "role": "Physical and Ice attacker",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Ice"
+        ],
+        "skills": [
+          {
+            "name": "Bufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Giant Slice",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Vicious Strike",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Mabufu",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Rising Slash",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Mind Slice",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Bufula",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Speed Master",
+            "level": 31,
+            "how": "level"
+          },
+          {
+            "name": "Tempest Slash",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Deadly Fury",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Myriad Slashes",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Evade Fire",
+            "level": null,
+            "how": "Emperor Confidant rank 10 (Kamu Susano-o)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Brave Blade",
+            "Vorpal Blade",
+            "Bufudyne",
+            "Mabufudyne",
+            "High Counter",
+            "Evade Fire",
+            "Masukukaja",
+            "Myriad Slashes"
+          ],
+          "why": "Physical and Ice attacker with party Agility support; Evade Fire covers his weakness.",
+          "forget": [
+            "Bufu",
+            "Giant Slice",
+            "Sukukaja",
+            "Vicious Strike",
+            "Mabufu",
+            "Counter",
+            "Rising Slash",
+            "Mind Slice",
+            "Bufula",
+            "Speed Master",
+            "Tempest Slash",
+            "Counterstrike",
+            "Mabufula",
+            "Heat Wave",
+            "Deadly Fury"
+          ]
+        },
+        "tips": [
+          "Confidant: Baton Pass (rank 2), Follow Up (3), Harisen Recovery (6), Endure (8), Protect (9); ranks 1/5/7 duplicate skill cards for Joker.",
+          "Kamu Susano-o nulls Ice and resists Wind, still weak to Fire."
+        ]
+      },
+      {
+        "name": "Makoto Niijima",
+        "joins": "6/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Johanna",
+            "how": "start (awakens 6/20)"
+          },
+          {
+            "name": "Anat",
+            "how": "Priestess Confidant rank 10"
+          }
+        ],
+        "role": "Nuke mage and healer",
+        "weak": [
+          "Psy"
+        ],
+        "resists": [
+          "Nuke"
+        ],
+        "skills": [
+          {
+            "name": "Frei",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mafrei",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Vajra Blast",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Diarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Freila",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Energy Shower",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Flash Bomb",
+            "level": 31,
+            "how": "level"
+          },
+          {
+            "name": "Dekunda",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Defense Master",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mafreila",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Break",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Freidyne",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Mafreidyne",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Nuke Amp",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Atomic Flare",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Psy",
+            "level": null,
+            "how": "Priestess Confidant rank 10 (Anat)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Atomic Flare",
+            "Freidyne",
+            "Mafreidyne",
+            "Nuke Amp",
+            "Nuke Boost",
+            "Mediarahan",
+            "Marakukaja",
+            "Dekunda"
+          ],
+          "why": "Nuke attacker and second healer; Marakukaja and Dekunda help in boss fights.",
+          "forget": [
+            "Frei",
+            "Mafrei",
+            "Vajra Blast",
+            "Rakukaja",
+            "Diarama",
+            "Freila",
+            "Energy Shower",
+            "Flash Bomb",
+            "Defense Master",
+            "Mafreila",
+            "Mediarama",
+            "Nuke Break",
+            "Diarahan",
+            "Evade Psy"
+          ]
+        },
+        "tips": [
+          "Confidant gives Shadow Calculus, Baton Pass, Follow Up, Harisen Recovery, Shadow Factorization, Endure and Protect.",
+          "Anat nulls Nuke and resists Curse, still weak to Psy."
+        ],
+        "notes": "Join date is from a Royal walkthrough; vanilla assumed the same but not separately confirmed."
+      },
+      {
+        "name": "Futaba Sakura",
+        "joins": "8/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Necronomicon",
+            "how": "start (awakens in her Palace)"
+          },
+          {
+            "name": "Prometheus",
+            "how": "Hermit Confidant rank 10"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Subrecover HP",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover SP",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover HP EX",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Subrecover SP EX",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Moral Support",
+            "level": null,
+            "how": "Hermit Confidant rank 1"
+          },
+          {
+            "name": "Mementos Scan",
+            "level": null,
+            "how": "Hermit Confidant rank 2"
+          },
+          {
+            "name": "Position Hack",
+            "level": null,
+            "how": "Hermit Confidant rank 4"
+          },
+          {
+            "name": "Active Support",
+            "level": null,
+            "how": "Hermit Confidant rank 6"
+          },
+          {
+            "name": "Treasure Reboot",
+            "level": null,
+            "how": "Hermit Confidant rank 7"
+          },
+          {
+            "name": "Emergency Shift",
+            "level": null,
+            "how": "Hermit Confidant rank 9"
+          },
+          {
+            "name": "Final Guard",
+            "level": null,
+            "how": "Hermit Confidant rank 10"
+          },
+          {
+            "name": "Treasure Skimmer",
+            "level": null,
+            "how": "Hermit Confidant rank 10"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Analysis",
+            "Moral Support",
+            "Active Support",
+            "Emergency Shift",
+            "Final Guard",
+            "Subrecover HP EX",
+            "Subrecover SP EX",
+            "Position Hack"
+          ],
+          "why": "Navigator skills do not use the 8-slot limit; push her Confidant for Moral/Active Support, Emergency Shift and Final Guard, which keep the party alive.",
+          "forget": []
+        },
+        "tips": [
+          "Hermit: Moral Support (1), Mementos Scan (2), Position Hack (4), Active Support (6), Treasure Reboot (7), Emergency Shift (9), Final Guard (10).",
+          "Her Confidant starts 8/31 in Akihabara."
+        ],
+        "notes": "Navigator: never fights, so the 8-skill limit does not apply. Treasure Skimmer is listed at rank 10 in datamined data but not confirmed by guides."
+      },
+      {
+        "name": "Haru Okumura",
+        "joins": "9/19",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Milady",
+            "how": "start (joins during Okumura Palace)"
+          },
+          {
+            "name": "Astarte",
+            "how": "Empress Confidant rank 10"
+          }
+        ],
+        "role": "Psy attacker and support",
+        "weak": [
+          "Nuke"
+        ],
+        "resists": [
+          "Psy"
+        ],
+        "skills": [
+          {
+            "name": "Psio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mapsio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Triple Down",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Amrita Drop",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Fast Heal",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Psy Break",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tetrakarn",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Psy Boost",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Makarakarn",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Climate Decorum",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Psiodyne",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Snipe",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "One-shot Kill",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Amrita Shower",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Mapsiodyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Cripple",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Psy Amp",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Heat Riser",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Evade Nuke",
+            "level": null,
+            "how": "Empress Confidant rank 10 (Astarte)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Psiodyne",
+            "Mapsiodyne",
+            "Psy Amp",
+            "Psy Boost",
+            "Heat Riser",
+            "One-shot Kill",
+            "Amrita Shower",
+            "Evade Nuke"
+          ],
+          "why": "Psy attacker with Heat Riser support and party ailment cure; Evade Nuke covers her weakness.",
+          "forget": [
+            "Psio",
+            "Mapsio",
+            "Triple Down",
+            "Amrita Drop",
+            "Psy Break",
+            "Fast Heal",
+            "Tetrakarn",
+            "Makarakarn",
+            "Climate Decorum",
+            "Snipe",
+            "Cripple"
+          ]
+        },
+        "tips": [
+          "Confidant: Baton Pass (rank 2), Follow Up (3), Harisen Recovery (6), Endure (8), Protect (9).",
+          "Astarte nulls Psy and resists Ice, still weak to Nuke."
+        ]
+      },
+      {
+        "name": "Goro Akechi",
+        "joins": "10/29",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Robin Hood",
+            "how": "start (joins 10/29 for Sae's Palace only)"
+          }
+        ],
+        "role": "Bless/Curse and Almighty attacker (temporary)",
+        "weak": [
+          "Curse"
+        ],
+        "resists": [
+          "Bless"
+        ],
+        "skills": [
+          {
+            "name": "Megidola",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Megaton Raid",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kouga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Eiga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Hamaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudoon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Fortify Spirit",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kougaon",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Eigaon",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Attack Master",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Mahamaon",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Megidolaon",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Debilitate",
+            "level": 70,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Kougaon",
+            "Eigaon",
+            "Megidola",
+            "Megaton Raid",
+            "Attack Master",
+            "Mahamaon",
+            "Mamudoon",
+            "Samarecarm"
+          ],
+          "why": "He is only in the party for Sae's Palace, so build around what he learns by about level 60; Kougaon and Eigaon hit Bless and Curse weaknesses.",
+          "forget": [
+            "Kouga",
+            "Eiga",
+            "Hamaon",
+            "Mudoon",
+            "Fortify Spirit"
+          ]
+        },
+        "tips": [
+          "Leaves the party once Sae's Palace is cleared; do not invest in him long term.",
+          "Justice rank 6 (10/29) gives Baton Touch, Follow Up, Detective Talk and Harisen Recovery.",
+          "Megidolaon (67) and Debilitate (70) are usually out of reach before he leaves."
+        ]
+      }
+    ]
   }
 }
