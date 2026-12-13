@@ -8,3 +8,6 @@ local.properties
 
 # Copied from docs/assets/images by the Gradle sync task on every build
 app/src/main/assets/images/
+
+# Built APKs
+*.apk
