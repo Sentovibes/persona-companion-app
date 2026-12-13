@@ -185,7 +185,14 @@ const LinkAvailability = (() => {
     const baseName = arcana => arcana.split('(')[0].trim();
     const ORDER = { started: 0, canStart: 1, notTracked: 2 };
 
-    function forDay(gameId, day, timeline, links, rankOf, isPinned) {
+    /* Start dates from link_deadlines.json for links whose own data has none, by arcana. */
+    function startsFor(rules, protagonist) {
+        const out = {};
+        (rules?.starts || []).forEach(s => { if (!s.protagonist || s.protagonist === protagonist) out[s.arcana] = s; });
+        return out;
+    }
+
+    function forDay(gameId, day, timeline, links, rankOf, isPinned, starts = {}) {
         if (!day?.guide || BUSY.has((day.guide.category || 'story').toLowerCase())) return [];
         const today = DayPlanner.ordinal(day.date);
         const weekday = DayPlanner.weekday(gameId, day.date);
@@ -202,9 +209,12 @@ const LinkAvailability = (() => {
             if (except && wordDate(except[1]) === today) return;
             const rank = rankOf(arcana);
             if (rank >= 10) return;
-            const start = startOrdinal(details.Trigger);
-            if (rank === 0 && start !== null && today < start) return;
+            const extra = starts[arcana];
+            let start = startOrdinal(details.Trigger);
+            if (start === null && extra) start = DayPlanner.ordinal(extra.date);
             const pinned = isPinned(arcana);
+            // Not started and not yet possible to start: leave it out
+            if (rank === 0 && !pinned && start !== null && today < start) return;
             const time = details['Time of Day'] || '';
             const atSchool = SCHOOL.test(details.Location || '') || /Exams|School Days/i.test(schedule);
             options.push({
@@ -214,7 +224,7 @@ const LinkAvailability = (() => {
                 location: details.Location || '',
                 note: noteFor(schedule, time),
                 warning: atSchool ? warning : '',
-                requirement: rank === 0 ? details.Trigger || '' : ''
+                requirement: rank === 0 ? details.Trigger || extra?.condition || '' : ''
             });
         });
         // P4 offers two versions of some links. Once one is tracked the other is not an option.
@@ -232,7 +242,7 @@ const LinkAvailability = (() => {
         }).length;
     }
 
-    return { scheduledDays, startOrdinal, forDay, irregularCount };
+    return { scheduledDays, startOrdinal, startsFor, forDay, irregularCount };
 })();
 
 /* ── Can a link still be finished? ─────────────────────────────────────────── */
@@ -643,7 +653,8 @@ function renderForecastSection(data, day) {
 
 function renderLinksSection(data, day) {
     const visible = visibleLinks(data);
-    const options = LinkAvailability.forDay(S.game, day, data.timeline, visible, slRank, arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana)));
+    const starts = LinkAvailability.startsFor(data.rules, S.settings.p3pProtagonist);
+    const options = LinkAvailability.forDay(S.game, day, data.timeline, visible, slRank, arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana)), starts);
     if (!options.length) return '';
     const word = S.series === 'p5' ? 'Confidant' : 'Social Link';
     const started = options.filter(o => o.group === 'started');

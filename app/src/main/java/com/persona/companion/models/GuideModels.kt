@@ -101,7 +101,21 @@ data class SpoilerDates(
 /** When Social Links end in a game, and the ranks some of them must reach earlier. */
 data class LinkRules(
     val lastDay: String,
-    val targets: List<LinkTarget>
+    val targets: List<LinkTarget>,
+    /** Earliest day each link can start, for links whose data has no start date. Null in older data. */
+    val starts: List<LinkStart>? = null
+) {
+    /** Start dates that apply to this protagonist (P3P has two routes), by arcana. */
+    fun startsFor(protagonist: String?): Map<String, LinkStart> =
+        starts.orEmpty().filter { it.protagonist == null || it.protagonist == protagonist }.associateBy { it.arcana }
+}
+
+/** The earliest day a link can start, and anything else it needs first. */
+data class LinkStart(
+    val arcana: String,
+    val date: String,
+    val protagonist: String? = null,
+    val condition: String? = null
 )
 
 data class LinkTarget(

@@ -55,7 +55,7 @@ object TodaySummaryBuilder {
         val day = timeline.getOrNull(index) ?: return null
 
         val free = LinkAvailability
-            .forDay(gameId, day, timeline, visibleLinks(gameId, links, spoilers, rankOf), rankOf, isPinned)
+            .forDay(gameId, day, timeline, visibleLinks(gameId, links, spoilers, rankOf), rankOf, isPinned = isPinned)
             .filter { it.group == LinkGroup.STARTED }
             .sortedBy { it.warning != null }
             .take(MAX_LINKS)

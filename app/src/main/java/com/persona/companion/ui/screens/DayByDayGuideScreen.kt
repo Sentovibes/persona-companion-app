@@ -163,7 +163,8 @@ fun DayByDayGuideScreen(
     }
     val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
         viewedDay?.let { day ->
-            LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf) { arcana ->
+            val starts = content?.linkRules?.startsFor(userPrefs.getP3PProtagonist().name).orEmpty()
+            LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf, starts) { arcana ->
                 userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks
             }
         }.orEmpty()

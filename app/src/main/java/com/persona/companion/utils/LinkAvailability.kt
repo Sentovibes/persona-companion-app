@@ -66,6 +66,7 @@ object LinkAvailability {
         timeline: List<PlannedDay>,
         links: List<SocialLink>,
         rankOf: (String) -> Int,
+        starts: Map<String, com.persona.companion.models.LinkStart> = emptyMap(),
         isPinned: (String) -> Boolean
     ): List<LinkOption> {
         val guide = day.guide ?: return emptyList()
@@ -85,8 +86,10 @@ object LinkAvailability {
 
             val rank = rankOf(link.arcana)
             if (rank >= MAX_RANK) return@mapNotNull null
-            val start = startOrdinal(details.trigger)
-            if (rank == 0 && start != null && today < start) return@mapNotNull null
+            val extra = starts[link.arcana]
+            val start = startOrdinal(details.trigger) ?: extra?.let { DayPlanner.ordinal(it.date) }
+            // Not started and not yet possible to start: leave it out
+            if (rank == 0 && !isPinned(link.arcana) && start != null && today < start) return@mapNotNull null
 
             val pinned = isPinned(link.arcana)
             val group = when {
@@ -108,7 +111,7 @@ object LinkAvailability {
                 location = details.location?.takeIf { it.isNotBlank() },
                 note = note(schedule.orEmpty(), details.timeOfDay.orEmpty()),
                 warning = schoolNote.takeIf { meetsAtSchool },
-                requirement = details.trigger?.takeIf { rank == 0 && it.isNotBlank() }
+                requirement = (details.trigger?.takeIf { it.isNotBlank() } ?: extra?.condition)?.takeIf { rank == 0 }
             )
         }
 
