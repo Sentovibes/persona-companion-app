@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+      "name": "Metatronius",
+      "category": "Weapon",
+      "description": "A sacred gun that reduces the HP cost of physical skills by half. For Aigis.",
+      "effect": "For Aigis. All stats +5 / +Arms Master",
+      "price": "Dead Moon's Husk x1, Contract Angel Wing x1, Gold Quartz x5, Diamond x10",
+      "sellPrice": "¥18,250",
+      "location": "Mayoido Antiques",
+      "attack": "450",
+      "accuracy": "93"
+    },
+    {
+      "name": "Quintessence Bow",
+      "category": "Weapon",
+      "description": "A bow that strengthens the first magic attack of each battle. For Yukari.",
+      "effect": "For Yukari. +Auto Concentrate",
+      "price": "Nihil Black Model x1, Bull Warrior Horns x1, Gold Quartz x5, Ruby x3",
+      "sellPrice": "¥17,000",
+      "location": "Mayoido Antiques",
+      "attack": "400",
+      "accuracy": "98"
+    },
+    {
+      "name": "Masakado's Katana",
+      "category": "Weapon",
+      "description": "A dark red sword that doubles the user's critical rate. For Junpei.",
+      "effect": "For Junpei. All stats +5 / +Apt Pupil",
+      "price": "Dead Moon's Husk x1, Emperor's Sake Cup x1, Gold Quartz x5, Ruby x5",
+      "sellPrice": "¥17,750",
+      "location": "Mayoido Antiques",
+      "attack": "440",
+      "accuracy": "92"
+    },
+    {
+      "name": "Evil Gloves",
+      "category": "Weapon",
+      "description": "Magical gloves that temporarily boost all stats. For Sanada.",
+      "effect": "For Akihiko. +Auto Heat Riser",
+      "price": "Nihil White Model x1, Mara's Head x1, Gold Quartz x5, Ruby x3",
+      "sellPrice": "¥3,980",
+      "location": "Mayoido Antiques",
+      "attack": "410",
+      "accuracy": "97"
+    },
+    {
+      "name": "Kokuseki Senjin",
+      "category": "Weapon",
+      "description": "A jet-black short spear that strengthens magic attacks. For Mitsuru.",
+      "effect": "For Mitsuru. All stats +5 / +Magic Ability",
+      "price": "Dead Moon's Husk x1, Black Pillar Shard x1, Gold Quartz x5, Ruby x5",
+      "sellPrice": "¥16,980",
+      "location": "Mayoido Antiques",
+      "attack": "425",
+      "accuracy": "95"
+    },
+    {
+      "name": "Pinaka",
+      "category": "Weapon",
+      "description": "A trident imbued with the power of destruction and creation. For Amada.",
+      "effect": "For Ken. +100 HP and SP",
+      "price": "Nihil White Model x1, Destroyer's Drums x1, Gold Quartz x5, Ruby x3",
+      "sellPrice": "¥17,430",
+      "location": "Mayoido Antiques",
+      "attack": "440",
+      "accuracy": "94"
+    },
+    {
+      "name": "Vajra",
+      "category": "Weapon",
+      "description": "A tool that halves the hit rate of incoming attacks. For Koromaru.",
+      "effect": "For Koromaru. All stats +9 / +Ali Dance",
+      "price": "Dead Moon's Husk x1, Carnage King's Gear x1, Gold Quartz x5, Diamond x10",
+      "sellPrice": "¥16,850",
+      "location": "Mayoido Antiques",
+      "attack": "410",
+      "accuracy": "96"
+    },
+    {
+      "name": "Corpse Rod",
+      "category": "Weapon",
+      "description": "A staff that strengthens the first physical attack of each battle. For Metis in Episode Aigis.",
+      "effect": "For Metis. Agility +15 / +Auto Charge",
+      "price": "Nihil White Model x1, Lord of Flies Wings x1, Gold Quartz x5, Ruby x3",
+      "sellPrice": "¥17,800",
+      "location": "Mayoido Antiques",
+      "attack": "450",
+      "accuracy": "90"
+    },
+    {
+      "name": "Blazing Greatsword",
+      "category": "Weapon",
+      "description": "A heated sword that changes attack affinity to Fire. For Junpei.",
+      "effect": "A heated sword that changes attack affinity to Fire. For Junpei.",
+      "price": "Ergotite Shard x1, Soul Sea Droplet x1, Topaz x5",
+      "sellPrice": "¥5,130",
+      "location": "Mayoido Antiques",
+      "attack": "90",
+      "accuracy": "90"
+    },
+    {
+      "name": "Hazakura",
+      "category": "Weapon",
+      "description": "A blade that changes attack affinity to Wind. For Koromaru.",
+      "effect": "A blade that changes attack affinity to Wind. For Koromaru.",
+      "price": "Ergotite Shard x1, Soul Sea Droplet x2, Emerald x5",
+      "sellPrice": "¥5,380",
+      "location": "Mayoido Antiques",
+      "attack": "130",
+      "accuracy": "85"
+    },
+    {
+      "name": "Pandemonium",
+      "category": "Weapon",
+      "description": "A robust firearm that shoots through resistances. For Aigis.",
+      "effect": "For Aigis. Agility +7 / Ignore enemy resistances",
+      "price": "AS Refined Material x1, Soul Sea Drop x2, Diamond x5",
+      "sellPrice": "¥17,030",
+      "location": "Mayoido Antiques",
+      "attack": "400",
+      "accuracy": "93"
+    },
+    {
+      "name": "Invigorate 2",
+      "category": "Skill Card",
+      "description": "Teaches Invigorate 2 (Passive). Automatically recover 5 SP each turn in battle.",
+      "effect": "Teaches Invigorate 2 (Passive). Automatically recover 5 SP each turn in battle.",
+      "price": "Onyx x5, Turquoise x10",
+      "sellPrice": "",
+      "location": "Mayoido Antiques",
+      "attack": null,
+      "accuracy": null
+    },
+    {
+      "name": "Exhaust Pied",
+      "category": "Armor",
+      "description": "Leg armor for Metis.",
+      "effect": "For Metis. Evasion 38. Faster overheat recovery",
+      "price": "Soul Sea Droplet x2, Topaz x5",
+      "sellPrice": "",
+      "location": "Mayoido Antiques",
+      "attack": null,
+      "accuracy": null
+    }
+  ]
+}

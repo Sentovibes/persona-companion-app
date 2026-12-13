@@ -48,6 +48,7 @@ object SeriesData {
                     enemyPath = "data/enemies/p3r_enemies.json",
                     skillPath = "data/skills/p3r_skills.json",
                     itemPath = "data/items/p3r_items.json",
+                    aigisItemPath = "data/items/p3r_aigis_items.json",
                     socialLinkPath = "data/social-links/p3r_social_links.json",
                     requestPath = "data/requests/p3r_requests.json",
                     aigisRequestPath = "data/requests/aigis_requests.json"

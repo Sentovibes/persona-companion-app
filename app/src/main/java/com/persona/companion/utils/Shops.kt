@@ -55,6 +55,20 @@ object Shops {
 
     fun hasGuide(gameId: String): Boolean = gameId in SHOPS
 
+    /** Shown above the Episode Aigis shop guide: only part of its trade list is known. */
+    const val AIGIS_NOTE = "Episode Aigis trades confirmed so far. This is a partial list: other armor, accessories and cards may be traded too."
+
+    /**
+     * The items for the chosen P3R story. Episode Aigis entries replace main-story items with the
+     * same name there and are left out of the main story. docs/shops.js matches this.
+     */
+    fun forStory(items: List<Item>, aigis: Boolean): List<Item> {
+        val episode = items.filter { it.episodeAigis == true }
+        if (!aigis) return items.filter { it.episodeAigis != true }
+        val names = episode.map { it.name }.toSet()
+        return items.filter { it.episodeAigis != true && it.name !in names } + episode
+    }
+
     private fun lines(item: Item?): List<String> =
         item?.location.orEmpty().split('\n').map { it.trim() }.filter { it.isNotEmpty() }
 

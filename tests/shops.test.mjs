@@ -90,3 +90,19 @@ test('date, level and Palace groups are in game order', () => {
 test('shop summary matches the shared fixture', () => {
     for (const game of GAMES) assert.deepEqual(plain(summary(game)), fixtures[game], game);
 });
+
+test('Episode Aigis trades replace main-story items only in Aigis mode', () => {
+    const main = items('p3r');
+    const aigis = JSON.parse(text('app/src/main/assets/data/items/p3r_aigis_items.json')).items.map(it => ({ ...it, episodeAigis: true }));
+    assert.equal(text('app/src/main/assets/data/items/p3r_aigis_items.json'), text('docs/data/items/p3r_aigis_items.json'));
+    const all = main.concat(aigis);
+    assert.equal(Shops.forStory(all, false).length, main.length);
+    const story = Shops.forStory(all, true);
+    const overlap = aigis.filter(a => main.some(m => m.name === a.name)).length;
+    assert.equal(story.length, main.length - overlap + aigis.length);
+    assert.equal(new Set(story.map(it => it.name)).size, new Set(all.map(it => it.name)).size);
+    assert.ok(story.find(it => it.name === 'Metatronius').episodeAigis);
+    const guide = plain(Shops.guide('p3r', aigis));
+    assert.deepEqual(guide.map(s => s.title), ['Mayoido Antiques']);
+    assert.equal(guide[0].groups.reduce((n, g) => n + g.entries.length, 0), aigis.length);
+});

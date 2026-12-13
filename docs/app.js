@@ -4929,10 +4929,25 @@ async function buildItemsScreen() {
             S.rawData[key] = normalizeListData(raw, 'items');
         } catch(e) { showEmptyItem('Failed to load: '+e.message); return; }
     }
+    if (S.game === 'p3r' && isAigisMode() && !S.rawData.items_p3r_aigis) {
+        try {
+            const r = await fetch(AIGIS_ITEM_PATH);
+            if (!r.ok) throw new Error(r.statusText);
+            S.rawData.items_p3r_aigis = normalizeListData(await r.json(), 'items').map(it => ({ ...it, episodeAigis: true }));
+        } catch (_) { S.rawData.items_p3r_aigis = []; }
+    }
     renderItems(S.rawData[key], color);
 }
 
+/* P3R items for the chosen story: Episode Aigis trades replace the main-story items of the same name */
+const AIGIS_ITEM_PATH = './data/items/p3r_aigis_items.json';
+function storyItems(gameId, items) {
+    if (gameId !== 'p3r') return items;
+    return Shops.forStory(items.concat(S.rawData.items_p3r_aigis || []), isAigisMode());
+}
+
 function renderItems(data, color) {
+    data = storyItems(S.game, data);
     const q = S.itemQuery.toLowerCase();
     const el = document.getElementById('itemContent');
     const searchBox = document.getElementById('itemSearch');
@@ -4984,10 +4999,10 @@ function priceHint(it) {
 }
 
 function openItem(name, category) {
-    const key = `items_${S.game}`;
+    const list = storyItems(S.game, S.rawData[`items_${S.game}`] || []);
     // Skill cards and gear can share a name, so match the category when it is known
-    const it = S.rawData[key].find(i => i.name === name && (!category || i.category === category))
-        || S.rawData[key].find(i => i.name === name);
+    const it = list.find(i => i.name === name && (!category || i.category === category))
+        || list.find(i => i.name === name);
     if (!it) return;
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
@@ -7105,7 +7120,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '691';
+const APP_BUILD_VERSION = '692';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

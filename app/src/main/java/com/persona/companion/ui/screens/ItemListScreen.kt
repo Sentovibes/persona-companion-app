@@ -112,7 +112,7 @@ fun ItemListScreen(
     }
 
     val viewModel: ItemViewModel = viewModel()
-    val items by viewModel.items.collectAsState()
+    val loadedItems by viewModel.items.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val skillsByName by viewModel.skillsByName.collectAsState()
 
@@ -130,6 +130,10 @@ fun ItemListScreen(
         viewModel.loadSkills(game.skillPath)
     }
 
+    // Episode Aigis has its own antique shop trades; the main story never shows them
+    val aigis = gameId == "p3r" && com.persona.companion.data.EpisodeMode.isAigis
+    val allItems = loadedItems
+    val items = remember(allItems, aigis) { Shops.forStory(allItems, aigis) }
     val groups = remember(items, searchQuery, filter) {
         // The filter decides the order inside each category
         com.persona.companion.utils.ItemFilters.apply(items.filter { matches(it, searchQuery) }, filter)
@@ -137,8 +141,11 @@ fun ItemListScreen(
             .toSortedMap(compareBy<String> { categoryRank(it) }.thenBy { it })
     }
 
-    val guides = remember(items, gameId, showShops) {
-        if (hasShops && showShops) Shops.guide(gameId, items) else emptyList()
+    val guides = remember(items, gameId, showShops, aigis) {
+        if (hasShops && showShops) {
+            val guide = Shops.guide(gameId, if (aigis) items.filter { it.episodeAigis == true } else items)
+            if (aigis) guide.map { it.copy(note = Shops.AIGIS_NOTE + " " + it.note) } else guide
+        } else emptyList()
     }
     val shownGuides = remember(guides, searchQuery) {
         if (searchQuery.isBlank()) guides else guides.mapNotNull { guide ->

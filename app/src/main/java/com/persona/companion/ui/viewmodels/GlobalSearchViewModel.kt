@@ -182,7 +182,10 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                 // 4. Items
                 game.itemPath?.let { path ->
                     try {
-                        val itemList = itemRepo.getItems(game.id, path, game.aigisItemPath)
+                        val itemList = com.persona.companion.utils.Shops.forStory(
+                            itemRepo.getItems(game.id, path, game.aigisItemPath),
+                            game.id == "p3r" && com.persona.companion.data.EpisodeMode.isAigis
+                        )
                         itemList.forEach { itm ->
                             items.add(
                                 SearchResultItem(

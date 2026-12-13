@@ -58,4 +58,21 @@ class ShopsTest {
     @Test fun p4g() = check("p4g")
     @Test fun p5() = check("p5")
     @Test fun p5r() = check("p5r")
+
+    @Test fun episodeAigisTrades() {
+        val main = items("p3r")
+        val aigis = Gson().fromJson(
+            File(root, "app/src/main/assets/data/items/p3r_aigis_items.json").readText().removePrefix("\uFEFF"),
+            ItemData::class.java
+        ).items.map { it.copy(gameId = "p3r", episodeAigis = true) }
+        val all = main + aigis
+        assertEquals(main.size, Shops.forStory(all, false).size)
+        val story = Shops.forStory(all, true)
+        val overlap = aigis.count { a -> main.any { it.name == a.name } }
+        assertEquals(main.size - overlap + aigis.size, story.size)
+        assertEquals(true, story.first { it.name == "Metatronius" }.episodeAigis)
+        val guide = Shops.guide("p3r", aigis)
+        assertEquals(listOf("Mayoido Antiques"), guide.map { it.title })
+        assertEquals(aigis.size, guide.sumOf { s -> s.groups.sumOf { it.entries.size } })
+    }
 }
