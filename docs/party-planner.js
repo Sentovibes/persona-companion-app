@@ -182,7 +182,7 @@ const PartyPlanner = (() => {
         }
         const chosen = [], why = {};
         const take = (s, reason) => { if (chosen.length < 8 && !chosen.includes(s.name)) { chosen.push(s.name); why[s.name] = reason; } };
-        const byLevel = (a, b) => Number(b.level) - Number(a.level) || a.name.localeCompare(b.name);
+        const byLevel = (a, b) => Number(b.level) - Number(a.level) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
         for (const weak of fight.weaknesses) {
             usable.filter(s => element(s.name) === weak).sort(byLevel).slice(0, 2).forEach(s => take(s, 'weak'));
         }

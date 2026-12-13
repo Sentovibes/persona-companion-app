@@ -39,7 +39,9 @@ data class BossGuideItem(
     val strategy: String,
     val buildPrep: String,
     /** Researched checklist; older data has only [buildPrep]. Gson leaves it null when absent. */
-    val prep: BossPrep? = null
+    val prep: BossPrep? = null,
+    /** Story day of the fight ("6/4"), when the location doesn't say. */
+    val date: String? = null
 )
 
 data class BossPrep(

@@ -17,6 +17,13 @@ data class BossCounter(
     val recipe: FusionRecipe? = null
 )
 
+/** A boss's weaknesses, attack elements and the elements it resists, nulls, repels or drains (Rs/Nu/Rp/Dr). */
+data class BossFight(
+    val weaknesses: List<String>,
+    val attacks: List<String>,
+    val blocked: Map<String, String>
+)
+
 data class BossPlan(
     val weaknesses: List<String>,
     val attackElements: List<String>,
@@ -124,6 +131,28 @@ object BossCounterPlanner {
             .maxByOrNull { it.name.length }
     }
 
+    /** What a boss is weak to, what it casts and what it blocks. Enemy data first, then the guide text. */
+    fun fight(
+        gameId: String,
+        weaknessText: String?,
+        strategyText: String?,
+        enemy: Enemy?,
+        skillElements: Map<String, String>
+    ): BossFight {
+        val enemyAff = enemyAffinities(gameId, enemy?.resists)
+        val weaknesses = enemyAff.filterValues { it == WK }.keys.toList()
+            .ifEmpty { elementsInText(gameId, weaknessText) }
+        val attacks = LinkedHashSet<String>()
+        enemy?.skills.orEmpty().forEach { skill -> normalizeElement(gameId, skillElements[skill])?.let { attacks += it } }
+        if (attacks.isEmpty()) {
+            // Many bosses have no skill data; their guide names what they cast
+            Regex("(?i)\\b([A-Za-z]+)\\s+(?:damage|attacks?|skills?|magic|spells?)\\b")
+                .findAll(strategyText.orEmpty())
+                .forEach { m -> normalizeElement(gameId, m.groupValues[1])?.let { attacks += it } }
+        }
+        return BossFight(weaknesses, attacks.toList(), enemyAff.filterValues { it != WK })
+    }
+
     fun plan(
         gameId: String,
         bossLevel: Int,
@@ -138,20 +167,10 @@ object BossCounterPlanner {
         recipeFor: (Persona) -> FusionRecipe?,
         limit: Int = 3
     ): BossPlan {
-        val enemyAff = enemyAffinities(gameId, enemy?.resists)
-        val weaknesses = enemyAff.filterValues { it == WK }.keys.toList()
-            .ifEmpty { elementsInText(gameId, weaknessText) }
-
-        val attacks = LinkedHashSet<String>()
-        enemy?.skills.orEmpty().forEach { skill -> normalizeElement(gameId, skillElements[skill])?.let { attacks += it } }
-        if (attacks.isEmpty()) {
-            // Many bosses have no skill data; their guide names what they cast
-            Regex("(?i)\\b([A-Za-z]+)\\s+(?:damage|attacks?|skills?|magic|spells?)\\b")
-                .findAll(strategyText.orEmpty())
-                .forEach { m -> normalizeElement(gameId, m.groupValues[1])?.let { attacks += it } }
-        }
-
-        val blocked = enemyAff.filterValues { it != WK }
+        val f = fight(gameId, weaknessText, strategyText, enemy, skillElements)
+        val weaknesses = f.weaknesses
+        val attacks = LinkedHashSet(f.attacks)
+        val blocked = f.blocked
         val cap = levelCap.coerceIn(1, 99)
         val candidates = personas.mapNotNull { persona ->
             val level = persona.level ?: return@mapNotNull null

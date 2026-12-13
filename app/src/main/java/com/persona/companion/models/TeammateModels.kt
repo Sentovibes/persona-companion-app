@@ -24,7 +24,10 @@ data class Teammate(
     val tips: List<String>? = null,
     val notes: String? = null,
     val joins: String? = null,
-    val spoiler: Boolean? = null
+    val spoiler: Boolean? = null,
+    /** Day they leave the party, and the day they come back if they do. */
+    val leaves: String? = null,
+    val rejoins: String? = null
 )
 
 data class TeammatePersona(val name: String = "", val how: String? = null)

@@ -3,6 +3,7 @@ package com.persona.companion
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.navigation.NavHostController
@@ -128,6 +129,29 @@ class ScreenSmokeTest {
                 compose.mainClock.advanceTimeBy(2_000)
                 compose.waitForIdle()
             }
+        }
+    }
+
+    @Test
+    fun partyPlanForAFight() {
+        start()
+        for ((series, game, boss) in listOf(
+            Triple("p4", "p4g", "Yukiko's Shadow"),
+            Triple("p5", "p5r", "Shadow Madarame (Azazel) & False Artworks"),
+            Triple("p3", "p3r", "Hierophant (Arcana Boss)")
+        )) {
+            open(Screen.Party.createRoute(series, game))
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Final build (end of the game)", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText("Final build (end of the game)", useUnmergedTree = true).performClick()
+            compose.waitForIdle()
+            compose.onNodeWithText(boss, substring = true).performScrollTo().performClick()
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Skills for this fight", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithContentDescription("Raise level").assertExists()
+            compose.waitForIdle()
         }
     }
 }
