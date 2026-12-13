@@ -1,7 +1,34 @@
 {
   "p3fes": {
     "lastDay": "1/31",
-    "targets": []
+    "targets": [],
+    "starts": [
+      {
+        "arcana": "Priestess",
+        "date": "6/19",
+        "condition": "Needs max Courage (Badass) and Fortune rank 1 (join a club, from 6/17)."
+      },
+      {
+        "arcana": "Empress",
+        "date": "11/21",
+        "condition": "Needs Academics rank 6 (Genius); available after the Kyoto trip."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "4/27",
+        "condition": "Join the Student Council: after Mitsuru invites you on 4/27, talk to Ms. Toriumi in the Faculty Office."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/25",
+        "condition": "Talk to the couple at Bookworms until they mention the persimmon tree, take a leaf from the tree at school, and show it to them."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "7/25",
+        "condition": "Needs max Charm (Charismatic); after the Yakushima trip."
+      }
+    ]
   },
   "p3p": {
     "lastDay": "1/31",
@@ -13,6 +40,127 @@
         "by": "12/1",
         "why": "Last day for this link"
       }
+    ],
+    "starts": [
+      {
+        "arcana": "Priestess",
+        "date": "6/19",
+        "protagonist": "MALE",
+        "condition": "Needs max Courage (Badass); guides for P3/FES and this app's data also list Fortune rank 1 (join a club, from 6/17). If Portable's male route drops the Fortune requirement it could be 6/15."
+      },
+      {
+        "arcana": "Empress",
+        "date": "11/21",
+        "protagonist": "MALE",
+        "condition": "Needs Academics rank 6 (Genius); available after the Kyoto trip."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "4/27",
+        "protagonist": "MALE",
+        "condition": "Join the Student Council: after Mitsuru invites you on 4/27, talk to Ms. Toriumi in the Faculty Office. Some Portable guides only say 'early May'."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/25",
+        "protagonist": "MALE",
+        "condition": "Talk to the couple at Bookworms until they mention the persimmon tree, take a leaf from the tree at school, and show it to them."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "7/25",
+        "protagonist": "MALE",
+        "condition": "Needs max Charm (Charismatic)."
+      },
+      {
+        "arcana": "Priestess",
+        "date": "6/15",
+        "protagonist": "FEMC",
+        "condition": "Needs Courage rank 2 (Ordinary)."
+      },
+      {
+        "arcana": "Empress",
+        "date": "11/21",
+        "protagonist": "FEMC",
+        "condition": "Needs Academics rank 6 (Genius); available after the Kyoto trip."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "4/27",
+        "protagonist": "FEMC",
+        "condition": "Join the Student Council: after Mitsuru invites you on 4/27, talk to Ms. Toriumi in the Faculty Office. Some Portable guides only say 'early May'."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/25",
+        "protagonist": "FEMC",
+        "condition": "Talk to the couple at Bookworms until they mention the persimmon tree, take a leaf from the tree at school, and show it to them."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "4/28",
+        "protagonist": "FEMC",
+        "condition": "No Charm requirement on the female route (the Charm rank 6 in the data file is the male requirement)."
+      },
+      {
+        "arcana": "Justice",
+        "date": "9/1",
+        "protagonist": "FEMC",
+        "condition": "Needs max Courage (Badass)."
+      },
+      {
+        "arcana": "Strength",
+        "date": "8/15",
+        "protagonist": "FEMC",
+        "condition": "Needs Priestess (Fuuka) rank 1, which gives the Dog Food item."
+      },
+      {
+        "arcana": "Hanged-Man",
+        "date": "5/11",
+        "protagonist": "FEMC",
+        "condition": "Give Maiko a Weird Takoyaki and a Mad Bull first (from 5/6); the link starts the next time you talk to her on a later day."
+      },
+      {
+        "arcana": "Temperance",
+        "date": "5/29",
+        "protagonist": "FEMC",
+        "condition": "Needs Hierophant rank 3 and Academics rank 2 (to read the note on the Home Ec door)."
+      },
+      {
+        "arcana": "Devil",
+        "date": "6/11",
+        "protagonist": "FEMC",
+        "condition": "Needs Hermit (Saori) rank 2 and Charm rank 2; Saori mentions Tanaka on 6/4, then pay him 20,000 yen and 10,000 yen twice on three separate evenings. A 100% walkthrough starts it on 6/11 (6/9 may be possible); the wiki's 6/23 is later than what the walkthrough achieved."
+      },
+      {
+        "arcana": "Tower",
+        "date": "5/14",
+        "protagonist": "FEMC",
+        "condition": "Needs Chariot (Rio) rank 3 so she tells you about the monk at Club Escapade, plus Courage rank 4 (Tough); help the bartender take orders."
+      },
+      {
+        "arcana": "Star",
+        "date": "5/25",
+        "protagonist": "FEMC",
+        "condition": "Needs Charm rank 4 (Queen Bee); only after the Priestess Shadow full moon and Akihiko's return."
+      },
+      {
+        "arcana": "Moon",
+        "date": "9/7",
+        "protagonist": "FEMC",
+        "condition": "Only until 10/3."
+      },
+      {
+        "arcana": "Sun",
+        "date": "8/9",
+        "protagonist": "FEMC",
+        "condition": "Needs Academics rank 4 (Smart) and to have met Akinari in Hanged Man (Maiko) rank 3; hear about the pen on a Sunday, get it from Koromaru (joins 8/8), then talk to him again on a Sunday."
+      },
+      {
+        "arcana": "Aeon",
+        "date": "1/8",
+        "protagonist": "FEMC"
+      }
     ]
   },
   "p3r": {
@@ -21,7 +169,19 @@
   },
   "p4": {
     "lastDay": "12/23",
-    "targets": []
+    "targets": [],
+    "starts": [
+      {
+        "arcana": "Death",
+        "date": "6/5",
+        "condition": "Needs Devil (Sayoko) rank 4; Hisano is at the Samegawa Flood Plain on Sundays and holidays."
+      },
+      {
+        "arcana": "Moon",
+        "date": "5/13",
+        "condition": "Needs Strength (Kou or Daisuke) rank 4 and Courage rank 3 (Brave); talk to Ai after school first (flag from 4/27)."
+      }
+    ]
   },
   "p4g": {
     "lastDay": "2/5",
@@ -38,11 +198,110 @@
         "by": "12/23",
         "why": "Needed for the winter dungeon"
       }
+    ],
+    "starts": [
+      {
+        "arcana": "Death",
+        "date": "6/5",
+        "condition": "Needs Devil (Sayoko) rank 4; Hisano is at the Samegawa Flood Plain on Sundays and holidays."
+      },
+      {
+        "arcana": "Moon",
+        "date": "5/13",
+        "condition": "Needs Strength (Kou or Daisuke) rank 4 and Courage rank 3 (Brave); talk to Ai after school first (flag from 4/27)."
+      }
     ]
   },
   "p5": {
     "lastDay": "12/22",
-    "targets": []
+    "targets": [],
+    "starts": [
+      {
+        "arcana": "Priestess",
+        "date": "6/24",
+        "condition": "Clear Kaneshiro's Palace first and have Knowledge rank 3 (Scholarly); then talk to Makoto at the Student Council room."
+      },
+      {
+        "arcana": "Empress",
+        "date": "10/30",
+        "condition": "Talk to Haru on the Shujin rooftop (front gate on days off) from 10/30."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "6/18",
+        "condition": "Starts with a fixed event with Yusuke on 6/18."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/20",
+        "condition": "Talk to Sojiro at Leblanc from 4/20; starts automatically on 5/6 if not started."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "4/15"
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/12"
+      },
+      {
+        "arcana": "Justice",
+        "date": "6/10"
+      },
+      {
+        "arcana": "Hermit",
+        "date": "8/31"
+      },
+      {
+        "arcana": "Fortune",
+        "date": "6/28",
+        "condition": "First meet Chihaya in Shinjuku at night (from 6/22), buy the Holy Stone for 100,000 yen on a later day, then clear the Mementos request 'Ending the Boyfriend's Abuse'."
+      },
+      {
+        "arcana": "Strength",
+        "date": "5/18",
+        "condition": "Show the twins a Jack Frost with Mabufu in the Velvet Room."
+      },
+      {
+        "arcana": "Hanged-Man",
+        "date": "5/6",
+        "condition": "Needs Guts rank 4 (Dauntless) to ask Iwai about the model gun."
+      },
+      {
+        "arcana": "Death",
+        "date": "4/18",
+        "condition": "Visit Takemi's clinic, overhear the 'special medicine' talk, then ask her for it on a later visit."
+      },
+      {
+        "arcana": "Temperance",
+        "date": "5/25",
+        "condition": "Do Operation Maidwatch with Mishima (from 5/24), get Kawakami's number at school, then call her from Leblanc at night with Guts rank 3 (Staunch)."
+      },
+      {
+        "arcana": "Devil",
+        "date": "6/23",
+        "condition": "After Ryuji calls about her, visit Ohya at the Crossroads bar in Shinjuku at night."
+      },
+      {
+        "arcana": "Tower",
+        "date": "9/5",
+        "condition": "Take Mishima's request 'Winners Don't Use Cheats' (from 9/4), find Shinya at the Akihabara arcade, then relay his message via Futaba."
+      },
+      {
+        "arcana": "Star",
+        "date": "6/25",
+        "condition": "Clear Kaneshiro's Palace and have Charm rank 3 (Suave); then visit Hifumi at Kanda Church."
+      },
+      {
+        "arcana": "Moon",
+        "date": "5/6"
+      },
+      {
+        "arcana": "Sun",
+        "date": "5/10",
+        "condition": "Work two night shifts at the Shibuya beef bowl shop, listen to one of Yoshida's speeches, then talk to him."
+      }
+    ]
   },
   "p5r": {
     "lastDay": "2/1",
@@ -64,6 +323,103 @@
         "rank": 5,
         "by": "12/17",
         "why": "Needed to continue in the third semester"
+      }
+    ],
+    "starts": [
+      {
+        "arcana": "Priestess",
+        "date": "6/24",
+        "condition": "Clear Kaneshiro's Palace first and have Knowledge rank 3 (Scholarly); then talk to Makoto at the Student Council room."
+      },
+      {
+        "arcana": "Empress",
+        "date": "10/30",
+        "condition": "Talk to Haru on the Shujin rooftop (front gate on days off) from 10/30."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "6/18",
+        "condition": "Starts with a fixed event with Yusuke on 6/18."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/20",
+        "condition": "Talk to Sojiro at Leblanc from 4/20; starts automatically on 5/6 if not started."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "4/15"
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/12"
+      },
+      {
+        "arcana": "Justice",
+        "date": "6/10"
+      },
+      {
+        "arcana": "Hermit",
+        "date": "8/31"
+      },
+      {
+        "arcana": "Fortune",
+        "date": "6/28",
+        "condition": "First meet Chihaya in Shinjuku at night (from 6/22), buy the Holy Stone for 100,000 yen on a later day, then clear the Mementos request 'Ending the Boyfriend's Abuse'."
+      },
+      {
+        "arcana": "Strength",
+        "date": "5/18",
+        "condition": "Show the twins a Jack Frost with Mabufu in the Velvet Room."
+      },
+      {
+        "arcana": "Hanged-Man",
+        "date": "5/6",
+        "condition": "Needs Guts rank 4 (Dauntless) to ask Iwai about the model gun."
+      },
+      {
+        "arcana": "Death",
+        "date": "4/18",
+        "condition": "Visit Takemi's clinic, overhear the 'special medicine' talk, then ask her for it on a later visit."
+      },
+      {
+        "arcana": "Temperance",
+        "date": "5/25",
+        "condition": "Do Operation Maidwatch with Mishima (from 5/24), get Kawakami's number at school, then call her from Leblanc at night with Guts rank 3 (Staunch)."
+      },
+      {
+        "arcana": "Devil",
+        "date": "6/23",
+        "condition": "After Ryuji calls about her, visit Ohya at the Crossroads bar in Shinjuku at night."
+      },
+      {
+        "arcana": "Tower",
+        "date": "9/5",
+        "condition": "Take Mishima's request 'Winners Don't Use Cheats' (from 9/4), find Shinya at the Akihabara arcade, then relay his message via Futaba."
+      },
+      {
+        "arcana": "Star",
+        "date": "6/25",
+        "condition": "Clear Kaneshiro's Palace and have Charm rank 3 (Suave); then visit Hifumi at Kanda Church."
+      },
+      {
+        "arcana": "Moon",
+        "date": "5/6"
+      },
+      {
+        "arcana": "Sun",
+        "date": "5/10",
+        "condition": "Work two night shifts at the Shibuya beef bowl shop, listen to one of Yoshida's speeches, then talk to him."
+      },
+      {
+        "arcana": "Faith",
+        "date": "5/30",
+        "condition": "Royal only."
+      },
+      {
+        "arcana": "Councillor",
+        "date": "5/13",
+        "condition": "Royal only."
       }
     ]
   }
