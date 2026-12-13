@@ -276,6 +276,13 @@ export const LinkAvailability = {
         cutoffByArcana.set(a, d);
       }
     }
+    const startByArcana = new Map();
+    for (const s of deadlines?.starts || []) {
+      if (s.protagonist === 'FEMC' && !femc) continue;
+      if (s.protagonist === 'MALE' && femc) continue;
+      const d = DayPlanner.ordinal(s.date);
+      if (s.arcana && d !== null) startByArcana.set(s.arcana, d);
+    }
     const entries = Object.entries(linksObj || {});
     const options = [];
     for (const [arcana, data] of entries) {
@@ -292,6 +299,10 @@ export const LinkAvailability = {
       const startMatch = START_RE.exec(details.Trigger || '');
       let startAt = startMatch ? wordDate(startMatch[1]) : null;
       const baseArcana = arcana.split('(')[0].trim();
+      if (startAt === null) {
+        const ruleStart = startByArcana.get(arcana) ?? startByArcana.get(baseArcana) ?? null;
+        if (ruleStart !== null) startAt = ruleStart;
+      }
       if (startAt === null && (gameId === 'p5' || gameId === 'p5r')) {
         const knownStart = P5_CONFIDANT_UNLOCKS[arcana] || P5_CONFIDANT_UNLOCKS[baseArcana];
         if (knownStart) startAt = DayPlanner.ordinal(knownStart);

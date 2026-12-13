@@ -13,7 +13,7 @@ import {
 } from './constants.js';
 
 export const ENGINE_VERSION = '1.5.0';
-export const DATASET_VERIFIED_DATE = '2026-12-12';
+export const DATASET_VERIFIED_DATE = '2026-12-13';
 export const PUBLIC_DATA_BASE_URL = 'https://sentovibes.github.io/persona-companion-app/data';
 
 export const COST_MODEL_ESTIMATE = {
