@@ -205,7 +205,6 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 **In progress for v9.5**
 - [x] **Persona Build Planner**: Plan a Persona's 8 skills for a role at your level, see where each skill comes from, and send the inherited ones to the Skill Planner.
 - [x] **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
-- [ ] **Social Link answer helper**: The best answers for your next rank, from the day planner.
 
 **Next**
 - [ ] **Mayoido Antiques for Episode Aigis**: Nihil weapon and heart item trades for the Episode Aigis item list.
