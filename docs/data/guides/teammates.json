@@ -1,1 +1,6120 @@
-{}
+{
+  "p3r": {
+    "notes": "Theurgy and characteristic skills do not take normal skill slots, so they are left out of \"keep\". Linked Episodes for Akihiko, Ken and Shinjiro reward the protagonist, not the teammate. No permanent teammate stat item named \"Chewing Soul\" exists; Chewing Soul only restores SP.",
+    "boosts": [
+      {
+        "name": "Persona evolutions",
+        "how": "Automatic story events: Akihiko 10/5, Ken 10/6, Fuuka 10/20, Yukari 11/5, Mitsuru 11/18, Junpei 11/22, Aigis 12/30",
+        "effect": "Evolved Persona; their resisted element becomes null and a second Theurgy unlocks"
+      },
+      {
+        "name": "Theurgy",
+        "how": "Unlocked in June (tutorial 6/13); each member fills the gauge their own way",
+        "effect": "Powerful free skill that often ignores resistances"
+      },
+      {
+        "name": "Combat characteristics",
+        "how": "Spend dorm evenings with a teammate (movies, cooking, reading, gardening)",
+        "effect": "Unique passive per teammate, upgraded on the third hangout"
+      },
+      {
+        "name": "Junpei Linked Episode 1",
+        "how": "5/12-7/3, daytime",
+        "effect": "+3 Strength to Junpei's Persona"
+      },
+      {
+        "name": "Koromaru Linked Episode",
+        "how": "From 9/5, daytime outside the dorm",
+        "effect": "+3 Agility to Koromaru's Persona"
+      },
+      {
+        "name": "Incense items",
+        "how": "Exam rewards, Mayoido Antiques, some requests; Master Incense from Elizabeth",
+        "effect": "Permanently raise one stat of any Persona by 1-3, including a teammate's"
+      },
+      {
+        "name": "Null-element accessories",
+        "how": "Craft at Mayoido Antiques with Heart Items",
+        "effect": "Blazing Flame (Null Fire), Frozen Stone (Null Ice), Lightning Gloves (Null Elec), Storm Ring (Null Wind), Radiant Halo (Null Light), Ring of Darkness (Null Dark); equip on a teammate to cancel a weakness"
+      }
+    ],
+    "members": [
+      {
+        "name": "Yukari Takeba",
+        "joins": "4/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Io",
+            "how": "start"
+          },
+          {
+            "name": "Isis",
+            "how": "evolves by story on 11/5"
+          }
+        ],
+        "role": "Wind attacker and main healer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Garu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Patra",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Pulinpa",
+            "level": 8,
+            "how": "level"
+          },
+          {
+            "name": "Media",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Sukunda",
+            "level": 17,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Me Patra",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Poison Mist",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Amrita Drop",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Masukunda",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Amrita Shower",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 66,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Wind Amp",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Healing Master",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Healing Apex",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Cyclone Arrow",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Tranquility",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Magarudyne",
+            "Garudyne",
+            "Wind Amp",
+            "Mediarahan",
+            "Diarahan",
+            "Samarecarm",
+            "Amrita Shower",
+            "Masukunda"
+          ],
+          "why": "Full party heals, revives and cures plus her strongest Wind spells. Healing also fills her Theurgy gauge.",
+          "forget": [
+            "Garu",
+            "Dia",
+            "Patra",
+            "Pulinpa",
+            "Media",
+            "Magaru",
+            "Sukunda",
+            "Garula",
+            "Diarama",
+            "Recarm",
+            "Me Patra",
+            "Poison Mist",
+            "Magarula",
+            "Amrita Drop",
+            "Mediarama",
+            "Wind Break"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when she heals anyone.",
+          "Cyclone Arrow ignores resistances; Tranquility (after Isis) more than doubles everyone's next magic attack.",
+          "Healing Master and Healing Apex cut her healing SP cost; unlock them by spending dorm evenings with her.",
+          "Weak to Elec: Lightning Gloves (Null Elec) from Mayoido Antiques covers it.",
+          "Evolving turns her Wind resist into Wind null."
+        ]
+      },
+      {
+        "name": "Junpei Iori",
+        "joins": "4/20",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Hermes",
+            "how": "start"
+          },
+          {
+            "name": "Trismegistus",
+            "how": "evolves by story on 11/22"
+          }
+        ],
+        "role": "Physical attacker with Fire",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Fire (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Power Slash",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agi",
+            "level": 4,
+            "how": "level"
+          },
+          {
+            "name": "Bash",
+            "level": 6,
+            "how": "level"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 9,
+            "how": "level"
+          },
+          {
+            "name": "Vacuum Slash",
+            "level": 13,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Maragi",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Torrent Shot",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Shift Boost",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Gigantic Fist",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Regenerate 3",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Critical Boost",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Critical Amp",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Hack n' Blast",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Blaze of Life",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Vorpal Blade",
+            "Brave Blade",
+            "Deathbound",
+            "Agidyne",
+            "Fire Break",
+            "Marakukaja",
+            "High Counter",
+            "Regenerate 3"
+          ],
+          "why": "Strong single and multi-target Slash plus a Fire option. Crits fill his Theurgy, so keep him hitting.",
+          "forget": [
+            "Power Slash",
+            "Agi",
+            "Bash",
+            "Rakukaja",
+            "Vacuum Slash",
+            "Counter",
+            "Assault Dive",
+            "Maragi",
+            "Torrent Shot",
+            "Agilao",
+            "Counterstrike",
+            "Blade of Fury",
+            "Shift Boost",
+            "Gigantic Fist",
+            "Vile Assault"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when he lands critical hits.",
+          "Blaze of Life (after Trismegistus) hits with Fire and fully heals him.",
+          "Critical Boost/Critical Amp come from dorm evenings with him.",
+          "His first Linked Episode gives his Persona +3 Strength.",
+          "Weak to Wind: Storm Ring (Null Wind) from Mayoido Antiques covers it."
+        ]
+      },
+      {
+        "name": "Akihiko Sanada",
+        "joins": "5/23",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Polydeuces",
+            "how": "start"
+          },
+          {
+            "name": "Caesar",
+            "how": "evolves by story on 10/5"
+          }
+        ],
+        "role": "Elec attacker and debuffer",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Elec (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Zio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sonic Punch",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mazio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarunda",
+            "level": 15,
+            "how": "level"
+          },
+          {
+            "name": "Shock Boost",
+            "level": 17,
+            "how": "level"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Zionga",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Elec Break",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Gigantic Fist",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Matarunda",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Evade Ice",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "Elec Amp",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Buff Boost",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Buff Amp",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Lightning Spike",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Electric Onslaught",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maziodyne",
+            "Ziodyne",
+            "God's Hand",
+            "Elec Amp",
+            "Elec Boost",
+            "Masukukaja",
+            "Matarunda",
+            "Diarahan"
+          ],
+          "why": "Elec damage with both boosts, a big Strike hit, and buffs that also fill his Theurgy.",
+          "forget": [
+            "Zio",
+            "Dia",
+            "Sonic Punch",
+            "Mazio",
+            "Tarunda",
+            "Shock Boost",
+            "Sukukaja",
+            "Diarama",
+            "Zionga",
+            "Elec Break",
+            "Gigantic Fist",
+            "Mazionga",
+            "Evade Ice"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when he buffs himself.",
+          "Lightning Spike hits all foes; Electric Onslaught (after Caesar) hits one foe hard.",
+          "Buff Boost/Buff Amp come from dorm evenings with him.",
+          "Weak to Ice: Frozen Stone (Null Ice) from Mayoido Antiques covers it; Evade Ice is an alternative slot.",
+          "His Linked Episodes reward the protagonist, not his Persona."
+        ]
+      },
+      {
+        "name": "Mitsuru Kirijo",
+        "joins": "6/13",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Penthesilea",
+            "how": "start"
+          },
+          {
+            "name": "Artemisia",
+            "how": "evolves by story on 11/18"
+          }
+        ],
+        "role": "Ice attacker and ailment user",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Ice (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Bufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mabufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakunda",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Marin Karin",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufula",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Eerie Sound",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Fatal End",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Spirit Drain",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Ice Break",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Neuro Slash",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Freeze Boost",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Concentrate",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Marakunda",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Ailment Boost",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Diamond Dust",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Ailment Burst",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Ailment Surge",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Blizzard Edge",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Blade of Execution",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Diamond Dust",
+            "Mabufudyne",
+            "Concentrate",
+            "Marakunda",
+            "Ice Boost",
+            "Freeze Boost",
+            "Ailment Boost",
+            "Tentarafoo"
+          ],
+          "why": "Heavy Ice damage with Concentrate, plus ailments, which fill her Theurgy and set up crits.",
+          "forget": [
+            "Bufu",
+            "Mabufu",
+            "Rakunda",
+            "Marin Karin",
+            "Bufula",
+            "Eerie Sound",
+            "Fatal End",
+            "Spirit Drain",
+            "Ice Break",
+            "Mabufula",
+            "Neuro Slash",
+            "Bufudyne"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when she inflicts an ailment.",
+          "Blade of Execution (after Artemisia) is Almighty and lowers all of a foe's stats.",
+          "Ailment Burst/Ailment Surge come from dorm evenings with her.",
+          "Weak to Fire: Blazing Flame (Null Fire) from Mayoido Antiques covers it."
+        ],
+        "notes": "One guide lists 6/9 for her joining; another lists 6/13."
+      },
+      {
+        "name": "Fuuka Yamagishi",
+        "joins": "6/13",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Lucia",
+            "how": "start"
+          },
+          {
+            "name": "Juno",
+            "how": "evolves by story on 10/20"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Full Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Jamming",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sylphid Aura",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Shock Noise",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Escape Route",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Tartarus Search",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Weakness Buffer",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Weakness Mitigator",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Oracle",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Revelation",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Full Analysis",
+            "Jamming",
+            "Sylphid Aura",
+            "Shock Noise",
+            "Escape Route",
+            "Tartarus Search"
+          ],
+          "why": "She only has 6 navigation abilities, so keep all of them; she never fights.",
+          "forget": []
+        },
+        "tips": [
+          "Nav abilities: Full Analysis (reveal a foe's affinities), Jamming (avoid detection), Sylphid Aura (party buff for next battle), Shock Noise (Distress on floor foes), Escape Route (back to entrance), Tartarus Search (reveal floor and shortcut).",
+          "Theurgy fills through her battle advice and navigation; it grants random party buffs.",
+          "Weakness Buffer/Mitigator come from dorm evenings with her and reduce damage when a weakness is hit."
+        ],
+        "notes": "Theurgy order: data lists Oracle first and Revelation second (matches Revelation arriving with Juno); one guide lists them the other way round. One guide gives slightly different nav skill names/levels."
+      },
+      {
+        "name": "Aigis",
+        "joins": "7/24",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Palladion",
+            "how": "start"
+          },
+          {
+            "name": "Athena",
+            "how": "evolves by story on 12/30"
+          }
+        ],
+        "role": "Pierce attacker and buffer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Pierce (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Arrow Rain",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Swift Strike",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dekunda",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Cruel Attack",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Fast Heal",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Myriad Arrows",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Null Dizzy",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Insta-Heal",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Primal Force",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Enduring Soul",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "Resist Phys",
+            "level": 76,
+            "how": "level"
+          },
+          {
+            "name": "Phys Boost",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Phys Amp",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Orgia Mode",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Maximum Firepower",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Primal Force",
+            "Myriad Arrows",
+            "Akasha Arts",
+            "Matarukaja",
+            "Marakukaja",
+            "Dekunda",
+            "Enduring Soul",
+            "Resist Phys"
+          ],
+          "why": "Strong Pierce and Strike hits, party buffs, and survival passives.",
+          "forget": [
+            "Arrow Rain",
+            "Swift Strike",
+            "Tarukaja",
+            "Rakukaja",
+            "Cruel Attack",
+            "Diarama",
+            "Fast Heal",
+            "Null Dizzy",
+            "Heat Wave",
+            "Diarahan",
+            "Insta-Heal"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when she uses physical attacks.",
+          "Orgia Mode hits all foes for three turns but she ignores orders meanwhile; Maximum Firepower comes with Athena.",
+          "Phys Boost/Phys Amp come from dorm evenings with her.",
+          "Weak to Elec: Lightning Gloves (Null Elec) covers it.",
+          "She leaves the party for a while late in the year and returns 12/30."
+        ]
+      },
+      {
+        "name": "Koromaru",
+        "joins": "8/8",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Cerberus",
+            "how": "start (already evolved; no further evolution)"
+          }
+        ],
+        "role": "Dark and Fire attacker",
+        "weak": [
+          "Light"
+        ],
+        "resists": [
+          "Fire (null)",
+          "Dark (null)"
+        ],
+        "skills": [
+          {
+            "name": "Eiga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maeiga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mamudo",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maragion",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Revolution",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudoon",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Getsu-ei",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Virus Breath",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Eigaon",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Soul Shift",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Tempest Slash",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Maeigaon",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Dark Amp",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Debilitate",
+            "level": 77,
+            "how": "level"
+          },
+          {
+            "name": "Auto Sukunda",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Auto Masukunda",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Hound of Hades",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Power Howling",
+            "level": null,
+            "how": "Theurgy"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maeigaon",
+            "Eigaon",
+            "Maragidyne",
+            "Dark Amp",
+            "Fire Amp",
+            "Mamudoon",
+            "Masukukaja",
+            "Debilitate"
+          ],
+          "why": "Dark and Fire damage with both amps, an instakill backup, and a strong debuff.",
+          "forget": [
+            "Eiga",
+            "Maeiga",
+            "Mamudo",
+            "Maragion",
+            "Revolution",
+            "Mudoon",
+            "Getsu-ei",
+            "Virus Breath",
+            "Soul Shift",
+            "Tempest Slash"
+          ]
+        },
+        "tips": [
+          "Theurgy fills when he hits weaknesses.",
+          "He has both Theurgies from the start: Hound of Hades and Power Howling (doubles everyone's next physical attack).",
+          "Auto Sukunda/Auto Masukunda come from dorm evenings with him.",
+          "His Linked Episodes give Cerberus +3 Agility.",
+          "Weak to Light: Radiant Halo (Null Light) covers it."
+        ]
+      },
+      {
+        "name": "Ken Amada",
+        "joins": "8/28",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Nemesis",
+            "how": "start"
+          },
+          {
+            "name": "Kala-Nemi",
+            "how": "evolves by story on 10/6"
+          }
+        ],
+        "role": "Light attacker and healer",
+        "weak": [
+          "Dark"
+        ],
+        "resists": [
+          "Light (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Zionga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kougaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mediarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Makarakarn",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dekaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Makouga",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Tetrakarn",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Mahamaon",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Makougaon",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Light Amp",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "Heat Riser",
+            "level": 76,
+            "how": "level"
+          },
+          {
+            "name": "Spirit Refresh",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Spirit Restore",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Divine Retribution",
+            "level": null,
+            "how": "Theurgy"
+          },
+          {
+            "name": "Divine Intervention",
+            "level": null,
+            "how": "Theurgy (second)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Makougaon",
+            "Kougaon",
+            "Light Amp",
+            "Ziodyne",
+            "Mediarahan",
+            "Samarecarm",
+            "Heat Riser",
+            "Dekaja"
+          ],
+          "why": "Light damage with its amp, Elec coverage, full heals and revives, and a strong buff.",
+          "forget": [
+            "Zionga",
+            "Makouga",
+            "Mediarama",
+            "Makarakarn",
+            "Tetrakarn",
+            "Vile Assault",
+            "Mahamaon"
+          ]
+        },
+        "tips": [
+          "Theurgy fills while he fights with SP below half.",
+          "Divine Intervention (after Kala-Nemi) revives and fully heals the party and reflects one attack.",
+          "Spirit Refresh/Spirit Restore come from dorm evenings with him and restore SP.",
+          "Weak to Dark: Ring of Darkness (Null Dark) covers it."
+        ]
+      },
+      {
+        "name": "Shinjiro Aragaki",
+        "joins": "9/3",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Castor",
+            "how": "start (no evolution)"
+          }
+        ],
+        "role": "Heavy physical attacker",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Fatal End",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bloody Charge",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Endure",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Regenerate 3",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Debilitate",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 66,
+            "how": "level"
+          },
+          {
+            "name": "Firm Stance",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Auto Bolster",
+            "level": null,
+            "how": "characteristic (dorm hangout, first)"
+          },
+          {
+            "name": "Auto Heat Riser",
+            "level": null,
+            "how": "characteristic (dorm hangout, upgrade)"
+          },
+          {
+            "name": "Bleeding Fury",
+            "level": null,
+            "how": "Theurgy"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Heat Wave",
+            "Deathbound",
+            "Brave Blade",
+            "Blade of Fury",
+            "Bloody Charge",
+            "Endure",
+            "Regenerate 3",
+            "High Counter"
+          ],
+          "why": "Big physical damage with Bloody Charge. He leaves the party in early October, so later skills (Debilitate 59 and up) usually never arrive.",
+          "forget": [
+            "Fatal End",
+            "Counterstrike"
+          ]
+        },
+        "tips": [
+          "Theurgy fills while his HP is below half; he only has Bleeding Fury.",
+          "Auto Bolster/Auto Heat Riser come from dorm evenings with him.",
+          "No weaknesses or resistances.",
+          "Do not invest much: he leaves after 10/4."
+        ],
+        "notes": "He officially joins 9/2 but can first enter Tartarus 9/3."
+      }
+    ]
+  },
+  "p3p": {
+    "notes": "No item that permanently raises a teammate's Persona stats was found for this version (Incense items are a Reload feature). Teammate Personas are not changed by Social Links. Evolution dates for this version were not confirmed except where noted. Null-element accessories from Heart Items exist in the app's item data but were not confirmed from a web source, so they are not listed as boosts. The female route has the same party and learnsets.",
+    "boosts": [
+      {
+        "name": "Persona evolutions",
+        "how": "Story events later in the year",
+        "effect": "Evolved Persona; resisted element becomes null. Junpei also gains Spring of Life"
+      },
+      {
+        "name": "Spring of Life",
+        "how": "Junpei, when Hermes becomes Trismegistus",
+        "effect": "Restores his HP every turn in battle"
+      },
+      {
+        "name": "Weapon fusion",
+        "how": "Fuse a Persona into a Nihil weapon at Shinshoudo Antiques",
+        "effect": "Stronger or special weapons for teammates"
+      }
+    ],
+    "members": [
+      {
+        "name": "Yukari Takeba",
+        "joins": "4/21",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Io",
+            "how": "start"
+          },
+          {
+            "name": "Isis",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Wind attacker and main healer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Patra",
+            "level": 4,
+            "how": "level"
+          },
+          {
+            "name": "Garu",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Charmdi",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Media",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Me Patra",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 74,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Magarudyne",
+            "Garudyne",
+            "Mediarahan",
+            "Mediarama",
+            "Diarahan",
+            "Samarecarm",
+            "Recarm",
+            "Me Patra"
+          ],
+          "why": "Party heals and revives first, plus her best Wind spells.",
+          "forget": [
+            "Patra",
+            "Dia",
+            "Garu",
+            "Charmdi",
+            "Magaru",
+            "Media",
+            "Garula",
+            "Diarama",
+            "Magarula",
+            "Wind Break"
+          ]
+        },
+        "tips": [
+          "Weak to Elec.",
+          "Evolving turns her Wind resist into Wind null.",
+          "You can give her direct commands in this version."
+        ]
+      },
+      {
+        "name": "Junpei Iori",
+        "joins": "4/21",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Hermes",
+            "how": "start"
+          },
+          {
+            "name": "Trismegistus",
+            "how": "evolves after the Chidori story event"
+          }
+        ],
+        "role": "Physical attacker with Fire",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Fire (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Cleave",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agi",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 9,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Double Fangs",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Kill Rush",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Torrent Shot",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Gigantic Fist",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Spring of Life",
+            "level": null,
+            "how": "evolution (Trismegistus)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Vorpal Blade",
+            "Brave Blade",
+            "Agidyne",
+            "Gigantic Fist",
+            "Blade of Fury",
+            "Marakukaja",
+            "High Counter",
+            "Spring of Life"
+          ],
+          "why": "Best Slash attacks and Agidyne; Spring of Life heals him each turn once he evolves.",
+          "forget": [
+            "Cleave",
+            "Agi",
+            "Rakukaja",
+            "Assault Dive",
+            "Double Fangs",
+            "Kill Rush",
+            "Torrent Shot",
+            "Agilao",
+            "Counter",
+            "Counterstrike",
+            "Fire Break"
+          ]
+        },
+        "tips": [
+          "Weak to Wind.",
+          "Spring of Life arrives with Trismegistus.",
+          "Evolving turns his Fire resist into Fire null."
+        ]
+      },
+      {
+        "name": "Akihiko Sanada",
+        "joins": "5/23",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Polydeuces",
+            "how": "start"
+          },
+          {
+            "name": "Caesar",
+            "how": "evolves after a story event in October (reported as 10/5)"
+          }
+        ],
+        "role": "Elec attacker and debuffer",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Elec (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Sonic Punch",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarunda",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Mazio",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Rakunda",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Zionga",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Sukunda",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Matarunda",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Fist Master",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Marakunda",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Masukunda",
+            "level": 66,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Elec Amp",
+            "level": 76,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maziodyne",
+            "Ziodyne",
+            "Elec Amp",
+            "Elec Boost",
+            "Matarunda",
+            "Marakunda",
+            "Masukunda",
+            "Diarahan"
+          ],
+          "why": "Elec damage with both boosts and the three party-wide debuffs.",
+          "forget": [
+            "Sonic Punch",
+            "Dia",
+            "Zio",
+            "Tarunda",
+            "Mazio",
+            "Rakunda",
+            "Zionga",
+            "Sukunda",
+            "Diarama",
+            "Mazionga",
+            "Fist Master"
+          ]
+        },
+        "tips": [
+          "Weak to Ice.",
+          "Evolving turns his Elec resist into Elec null."
+        ]
+      },
+      {
+        "name": "Mitsuru Kirijo",
+        "joins": "6/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Penthesilea",
+            "how": "start"
+          },
+          {
+            "name": "Artemisia",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Ice attacker and ailment user",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Ice (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Bufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mabufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Marin Karin",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufula",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Spirit Drain",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Mind Charge",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Ice Break",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Ice Amp",
+            "level": 76,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Mabufudyne",
+            "Bufudyne",
+            "Ice Amp",
+            "Ice Boost",
+            "Mind Charge",
+            "Tentarafoo",
+            "Spirit Drain",
+            "Diarahan"
+          ],
+          "why": "Ice damage with both boosts and Mind Charge, plus an ailment and SP drain.",
+          "forget": [
+            "Bufu",
+            "Mabufu",
+            "Dia",
+            "Marin Karin",
+            "Bufula",
+            "Diarama",
+            "Mabufula",
+            "Ice Break"
+          ]
+        },
+        "tips": [
+          "Weak to Fire.",
+          "Evolving turns her Ice resist into Ice null.",
+          "She navigates until Fuuka joins."
+        ],
+        "notes": "Some sources give 6/13 instead of 6/11."
+      },
+      {
+        "name": "Fuuka Yamagishi",
+        "joins": "6/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Lucia",
+            "how": "start"
+          },
+          {
+            "name": "Juno",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Full Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Third Eye",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Healing Wave",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Oracle",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Escape Route",
+            "level": 62,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Full Analysis",
+            "Third Eye",
+            "Healing Wave",
+            "Oracle",
+            "Escape Route"
+          ],
+          "why": "She only has 5 navigation abilities, so keep all of them; she never fights.",
+          "forget": []
+        },
+        "tips": [
+          "Nav abilities: Full Analysis (enemy info), Third Eye (shows when an attack will be ineffective), Healing Wave (HP restore), Oracle (random effect), Escape Route (back to entrance)."
+        ],
+        "notes": "Some sources give 6/13 instead of 6/11."
+      },
+      {
+        "name": "Aigis",
+        "joins": "7/24",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Palladion",
+            "how": "start"
+          },
+          {
+            "name": "Athena",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Physical attacker and buffer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Pierce (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Kill Rush",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Swift Strike",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Fatal End",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Dekunda",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Akasha Arts",
+            "Matarukaja",
+            "Marakukaja",
+            "Masukukaja",
+            "Dekunda",
+            "Diarahan",
+            "Samarecarm"
+          ],
+          "why": "Strong Strike attacks, all three party buffs, and a heal and revive.",
+          "forget": [
+            "Kill Rush",
+            "Swift Strike",
+            "Sukukaja",
+            "Rakukaja",
+            "Tarukaja",
+            "Fatal End",
+            "Heat Wave"
+          ]
+        },
+        "tips": [
+          "Weak to Elec.",
+          "Evolving turns her Pierce resist into Pierce null."
+        ],
+        "notes": "Join date sources conflict (6/21, 7/21, 7/24); 7/24, right after the summer trip, is the best supported."
+      },
+      {
+        "name": "Koromaru",
+        "joins": "8/8",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Cerberus",
+            "how": "start (no evolution)"
+          }
+        ],
+        "role": "Fire attacker and Dark instakill",
+        "weak": [
+          "Light"
+        ],
+        "resists": [
+          "Fire (null)",
+          "Dark (null)"
+        ],
+        "skills": [
+          {
+            "name": "Agilao",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudo",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maragion",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Mamudo",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Mudoon",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Mudo Boost",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maragidyne",
+            "Agidyne",
+            "Fire Amp",
+            "Fire Boost",
+            "Mamudoon",
+            "Mudo Boost",
+            "Masukukaja",
+            "High Counter"
+          ],
+          "why": "Fire damage with both boosts and boosted Dark instakills.",
+          "forget": [
+            "Mudo",
+            "Sukukaja",
+            "Agilao",
+            "Maragion",
+            "Mamudo",
+            "Counterstrike",
+            "Mudoon"
+          ]
+        },
+        "tips": [
+          "Weak to Light; nulls Fire and Dark."
+        ]
+      },
+      {
+        "name": "Ken Amada",
+        "joins": "8/28",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Nemesis",
+            "how": "start"
+          },
+          {
+            "name": "Kala-Nemi",
+            "how": "evolves after a story event in October; exact date not confirmed"
+          }
+        ],
+        "role": "Healer with Elec, Light and Pierce",
+        "weak": [
+          "Dark"
+        ],
+        "resists": [
+          "Light (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Hama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Cruel Attack",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zionga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Diarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mediarama",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Hamaon",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Spear Master",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Primal Force",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 78,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Ziodyne",
+            "Hamaon",
+            "Primal Force",
+            "Vile Assault",
+            "Diarahan",
+            "Mediarama",
+            "Mediarahan",
+            "Samarecarm"
+          ],
+          "why": "Full heals and revives, Ziodyne, a Light instakill, and his best spear attacks.",
+          "forget": [
+            "Hama",
+            "Cruel Attack",
+            "Zionga",
+            "Diarama",
+            "Recarm",
+            "Spear Master"
+          ]
+        },
+        "tips": [
+          "Weak to Dark.",
+          "Evolving turns his Light resist into Light null."
+        ]
+      },
+      {
+        "name": "Shinjiro Aragaki",
+        "joins": "9/2",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Castor",
+            "how": "start (no evolution)"
+          }
+        ],
+        "role": "Heavy physical attacker",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Regenerate 1",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Fatal End",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Counter",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Evil Smile",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Power Charge",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Regenerate 2",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Heat Wave",
+            "Blade of Fury",
+            "Fatal End",
+            "Power Charge",
+            "Evil Smile",
+            "Counterstrike",
+            "Regenerate 1"
+          ],
+          "why": "Only 7: he leaves after 10/4, so plan around the skills he reaches by then (mostly level 55 or lower).",
+          "forget": [
+            "Counter"
+          ]
+        },
+        "tips": [
+          "No weaknesses or resistances.",
+          "Do not invest much: he leaves the party in early October."
+        ],
+        "notes": "He may only be usable in Tartarus from 9/3."
+      }
+    ]
+  },
+  "p3fes": {
+    "notes": "No item that permanently raises a teammate's Persona stats was found for this version (Incense items are a Reload feature). Teammate Personas are not changed by Social Links. Evolution dates for this version were not confirmed except where noted. Null-element accessories from Heart Items exist in the app's item data but were not confirmed from a web source, so they are not listed as boosts. Covers The Journey; The Answer uses different data.",
+    "boosts": [
+      {
+        "name": "Persona evolutions",
+        "how": "Story events later in the year",
+        "effect": "Evolved Persona; resisted element becomes null. Junpei also gains Spring of Life"
+      },
+      {
+        "name": "Spring of Life",
+        "how": "Junpei, when Hermes becomes Trismegistus",
+        "effect": "Restores his HP every turn in battle"
+      },
+      {
+        "name": "Weapon fusion",
+        "how": "Fuse a Persona into a weapon at Shinshoudo Antiques",
+        "effect": "Stronger or special weapons for teammates"
+      }
+    ],
+    "members": [
+      {
+        "name": "Yukari Takeba",
+        "joins": "4/21",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Io",
+            "how": "start"
+          },
+          {
+            "name": "Isis",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Wind attacker and main healer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Patra",
+            "level": 4,
+            "how": "level"
+          },
+          {
+            "name": "Garu",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Charmdi",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Media",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 28,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Me Patra",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 74,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Magarudyne",
+            "Garudyne",
+            "Mediarahan",
+            "Mediarama",
+            "Diarahan",
+            "Samarecarm",
+            "Recarm",
+            "Me Patra"
+          ],
+          "why": "Party heals and revives first, plus her best Wind spells.",
+          "forget": [
+            "Patra",
+            "Dia",
+            "Garu",
+            "Charmdi",
+            "Magaru",
+            "Media",
+            "Garula",
+            "Diarama",
+            "Magarula",
+            "Wind Break"
+          ]
+        },
+        "tips": [
+          "Weak to Elec.",
+          "Evolving turns her Wind resist into Wind null.",
+          "In FES you can only steer her with Tactics, so set her to Heal/Support in hard fights."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately."
+      },
+      {
+        "name": "Junpei Iori",
+        "joins": "4/21",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Hermes",
+            "how": "start"
+          },
+          {
+            "name": "Trismegistus",
+            "how": "evolves after the Chidori story event"
+          }
+        ],
+        "role": "Physical attacker with Fire",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Fire (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Cleave",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agi",
+            "level": 5,
+            "how": "level"
+          },
+          {
+            "name": "Re Patra",
+            "level": 7,
+            "how": "level"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 9,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Double Fangs",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Kill Rush",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Torrent Shot",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Gigantic Fist",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Spring of Life",
+            "level": null,
+            "how": "evolution (Trismegistus)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Vorpal Blade",
+            "Brave Blade",
+            "Agidyne",
+            "Gigantic Fist",
+            "Blade of Fury",
+            "Marakukaja",
+            "High Counter",
+            "Spring of Life"
+          ],
+          "why": "Best Slash attacks and Agidyne; Spring of Life heals him each turn once he evolves.",
+          "forget": [
+            "Cleave",
+            "Agi",
+            "Re Patra",
+            "Rakukaja",
+            "Assault Dive",
+            "Double Fangs",
+            "Kill Rush",
+            "Torrent Shot",
+            "Agilao",
+            "Counter",
+            "Counterstrike",
+            "Fire Break"
+          ]
+        },
+        "tips": [
+          "Weak to Wind.",
+          "Spring of Life arrives with Trismegistus.",
+          "Evolving turns his Fire resist into Fire null."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately."
+      },
+      {
+        "name": "Akihiko Sanada",
+        "joins": "5/23",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Polydeuces",
+            "how": "start"
+          },
+          {
+            "name": "Caesar",
+            "how": "evolves after a story event in October (reported as 10/5)"
+          }
+        ],
+        "role": "Elec attacker and debuffer",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Elec (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Sonic Punch",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarunda",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Mazio",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Rakunda",
+            "level": 25,
+            "how": "level"
+          },
+          {
+            "name": "Zionga",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Sukunda",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Matarunda",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Fist Master",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Marakunda",
+            "level": 57,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Masukunda",
+            "level": 66,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Elec Amp",
+            "level": 76,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maziodyne",
+            "Ziodyne",
+            "Elec Amp",
+            "Elec Boost",
+            "Matarunda",
+            "Marakunda",
+            "Masukunda",
+            "Diarahan"
+          ],
+          "why": "Elec damage with both boosts and the three party-wide debuffs.",
+          "forget": [
+            "Sonic Punch",
+            "Dia",
+            "Zio",
+            "Tarunda",
+            "Mazio",
+            "Rakunda",
+            "Zionga",
+            "Sukunda",
+            "Diarama",
+            "Mazionga",
+            "Fist Master"
+          ]
+        },
+        "tips": [
+          "Weak to Ice.",
+          "Evolving turns his Elec resist into Elec null."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately."
+      },
+      {
+        "name": "Mitsuru Kirijo",
+        "joins": "6/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Penthesilea",
+            "how": "start"
+          },
+          {
+            "name": "Artemisia",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Ice attacker and ailment user",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Ice (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Bufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mabufu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Marin Karin",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufula",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Spirit Drain",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Mind Charge",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Ice Break",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Ice Amp",
+            "level": 76,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Mabufudyne",
+            "Bufudyne",
+            "Ice Amp",
+            "Ice Boost",
+            "Mind Charge",
+            "Tentarafoo",
+            "Spirit Drain",
+            "Diarahan"
+          ],
+          "why": "Ice damage with both boosts and Mind Charge, plus an ailment and SP drain.",
+          "forget": [
+            "Bufu",
+            "Mabufu",
+            "Dia",
+            "Marin Karin",
+            "Bufula",
+            "Diarama",
+            "Mabufula",
+            "Ice Break"
+          ]
+        },
+        "tips": [
+          "Weak to Fire.",
+          "Evolving turns her Ice resist into Ice null.",
+          "She navigates until Fuuka joins."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. Some sources give 6/13 instead of 6/11."
+      },
+      {
+        "name": "Fuuka Yamagishi",
+        "joins": "6/11",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Lucia",
+            "how": "start"
+          },
+          {
+            "name": "Juno",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Full Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Support Scan",
+            "level": 23,
+            "how": "level"
+          },
+          {
+            "name": "Third Eye",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Healing Wave",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Oracle",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Escape Route",
+            "level": 62,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Full Analysis",
+            "Support Scan",
+            "Third Eye",
+            "Healing Wave",
+            "Oracle",
+            "Escape Route"
+          ],
+          "why": "She only has 6 navigation abilities, so keep all of them; she never fights.",
+          "forget": []
+        },
+        "tips": [
+          "Nav abilities: Full Analysis (enemy info), Support Scan, Third Eye (shows when an attack will be ineffective), Healing Wave (HP restore), Oracle (random effect), Escape Route (back to entrance)."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. Some sources give 6/13 instead of 6/11."
+      },
+      {
+        "name": "Aigis",
+        "joins": "7/24",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Palladion",
+            "how": "start"
+          },
+          {
+            "name": "Athena",
+            "how": "evolves after a story event later in the year; exact date not confirmed"
+          }
+        ],
+        "role": "Physical attacker and buffer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Pierce (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Kill Rush",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Swift Strike",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 32,
+            "how": "level"
+          },
+          {
+            "name": "Fatal End",
+            "level": 35,
+            "how": "level"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Dekunda",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 47,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Akasha Arts",
+            "Matarukaja",
+            "Marakukaja",
+            "Masukukaja",
+            "Dekunda",
+            "Diarahan",
+            "Samarecarm"
+          ],
+          "why": "Strong Strike attacks, all three party buffs, and a heal and revive.",
+          "forget": [
+            "Kill Rush",
+            "Swift Strike",
+            "Sukukaja",
+            "Rakukaja",
+            "Tarukaja",
+            "Fatal End",
+            "Heat Wave"
+          ]
+        },
+        "tips": [
+          "Weak to Elec.",
+          "Evolving turns her Pierce resist into Pierce null."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. Join date sources conflict (6/21, 7/21, 7/24); 7/24, right after the summer trip, is the best supported."
+      },
+      {
+        "name": "Koromaru",
+        "joins": "8/8",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Cerberus",
+            "how": "start (no evolution)"
+          }
+        ],
+        "role": "Fire attacker and Dark instakill",
+        "weak": [
+          "Light"
+        ],
+        "resists": [
+          "Fire (null)",
+          "Dark (null)"
+        ],
+        "skills": [
+          {
+            "name": "Agilao",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudo",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maragion",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Mamudo",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Mudoon",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Mudo Boost",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 71,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Maragidyne",
+            "Agidyne",
+            "Fire Amp",
+            "Fire Boost",
+            "Mamudoon",
+            "Mudo Boost",
+            "Masukukaja",
+            "High Counter"
+          ],
+          "why": "Fire damage with both boosts and boosted Dark instakills.",
+          "forget": [
+            "Mudo",
+            "Sukukaja",
+            "Agilao",
+            "Maragion",
+            "Mamudo",
+            "Counterstrike",
+            "Mudoon"
+          ]
+        },
+        "tips": [
+          "Weak to Light; nulls Fire and Dark."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately."
+      },
+      {
+        "name": "Ken Amada",
+        "joins": "8/28",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Nemesis",
+            "how": "start"
+          },
+          {
+            "name": "Kala-Nemi",
+            "how": "evolves after a story event in October; exact date not confirmed"
+          }
+        ],
+        "role": "Healer with Elec, Light and Pierce",
+        "weak": [
+          "Dark"
+        ],
+        "resists": [
+          "Light (null after evolving)"
+        ],
+        "skills": [
+          {
+            "name": "Hama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Cruel Attack",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zionga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Diarama",
+            "level": 37,
+            "how": "level"
+          },
+          {
+            "name": "Hamaon",
+            "level": 41,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Hama Boost",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Spear Master",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 78,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Ziodyne",
+            "Hamaon",
+            "Hama Boost",
+            "Vile Assault",
+            "Diarahan",
+            "Mediarama",
+            "Mediarahan",
+            "Samarecarm"
+          ],
+          "why": "Full heals and revives, Ziodyne, a Light instakill, and his best spear attacks.",
+          "forget": [
+            "Hama",
+            "Cruel Attack",
+            "Zionga",
+            "Diarama",
+            "Recarm",
+            "Spear Master"
+          ]
+        },
+        "tips": [
+          "Weak to Dark.",
+          "Evolving turns his Light resist into Light null."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately."
+      },
+      {
+        "name": "Shinjiro Aragaki",
+        "joins": "9/2",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Castor",
+            "how": "start (no evolution)"
+          }
+        ],
+        "role": "Heavy physical attacker",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Regenerate 1",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Fatal End",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Counter",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Evil Smile",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Power Charge",
+            "level": 50,
+            "how": "level"
+          },
+          {
+            "name": "Blade of Fury",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Deathbound",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Regenerate 2",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Akasha Arts",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 77,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Heat Wave",
+            "Blade of Fury",
+            "Fatal End",
+            "Power Charge",
+            "Evil Smile",
+            "Counterstrike",
+            "Regenerate 1"
+          ],
+          "why": "Only 7: he leaves after 10/4, so plan around the skills he reaches by then (mostly level 55 or lower).",
+          "forget": [
+            "Counter"
+          ]
+        },
+        "tips": [
+          "No weaknesses or resistances.",
+          "Do not invest much: he leaves the party in early October."
+        ],
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. He may only be usable in Tartarus from 9/3."
+      }
+    ]
+  },
+  "p4g": {
+    "boosts": [
+      {
+        "name": "Bike rides",
+        "how": "After the scooter unlocks (licence event around 6/8-6/9), invite a teammate waiting outside the Moel gas station in the Central Shopping District after school. Five rides per teammate.",
+        "effect": "Each ride teaches that teammate a new skill they cannot get any other way, in a fixed order, or lets them relearn a skill they forgot. Rides with Rise raise All-Out Attack damage instead (up to five times)."
+      },
+      {
+        "name": "Link rank skills",
+        "how": "Rank up each teammate's Social Link.",
+        "effect": "Ranks 2, 4, 6, 8 and max each teach a skill, and odd ranks add battle perks: follow-up attacks, waking downed allies, curing ailments, Endure, and covering the protagonist from a fatal hit."
+      },
+      {
+        "name": "Second awakening",
+        "how": "Max a teammate's Social Link (Teddie's ranks up through the story).",
+        "effect": "Their Persona evolves, with better resistances."
+      },
+      {
+        "name": "Third awakening",
+        "how": "Golden only: with the link maxed, talk to the teammate after 1/10 (needs the good ending route or better).",
+        "effect": "Their Persona evolves again and learns a signature skill, e.g. Youthful Wind, Dragon Hustle, Burning Petals."
+      },
+      {
+        "name": "Team-up follow-ups",
+        "how": "Golden only: bring Yosuke with Teddie, or Chie with Yukiko.",
+        "effect": "After an All-Out Attack that fails to finish a foe, the pair can do an extra joint attack (Junes Bomber, Twin Dragons)."
+      },
+      {
+        "name": "Elemental pins and eyes",
+        "how": "Equip on the teammate whose weakness matches; pins come from locked chests through the game, Eyes from the last dungeons.",
+        "effect": "Pins cut damage from one element by 10-50%; Eyes give Evade for that element."
+      }
+    ],
+    "members": [
+      {
+        "name": "Yosuke Hanamura",
+        "joins": "4/15",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Jiraiya",
+            "how": "start"
+          },
+          {
+            "name": "Susano-o",
+            "how": "Magician link rank 10"
+          },
+          {
+            "name": "Takehaya Susano-o",
+            "how": "Golden third awakening: max link, then talk to him after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Fast Wind caster, speed buffer and backup healer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Fire (null)",
+          "Wind (absorb)"
+        ],
+        "skills": [
+          {
+            "name": "Garu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bash",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 6,
+            "how": "level"
+          },
+          {
+            "name": "Makajam",
+            "level": 10,
+            "how": "level"
+          },
+          {
+            "name": "Sonic Punch",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 23,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Power Slash",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Wind Boost",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Wind Amp",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Trafuri",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Dekaja",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Auto-Sukukaja",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Diarama",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Evade Elec",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Confuse Boost",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Megido",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Green Wall",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "Makara Break",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Diarahan",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "Youthful Wind",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Magarudyne",
+            "Garudyne",
+            "Wind Amp",
+            "Masukukaja",
+            "Dekaja",
+            "Youthful Wind",
+            "Diarahan",
+            "Evade Elec"
+          ],
+          "why": "Wind damage for single and group targets, party-wide hit/evasion support, and enough healing to back up the main healer. Evade Elec covers his only weakness.",
+          "forget": [
+            "Garu",
+            "Bash",
+            "Dia",
+            "Sukukaja",
+            "Makajam",
+            "Sonic Punch",
+            "Magaru",
+            "Tentarafoo",
+            "Garula",
+            "Power Slash",
+            "Magarula",
+            "Wind Break",
+            "Trafuri",
+            "Auto-Sukukaja",
+            "Confuse Boost",
+            "Megido",
+            "Green Wall",
+            "Makara Break",
+            "Diarama",
+            "Wind Boost",
+            "Brave Blade"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Junes Bomber: with Teddie also in the party, an All-Out Attack that leaves a foe standing can trigger a joint follow-up.",
+          "Bike rides teach skills he cannot learn otherwise (Megido, Diarahan) and let him relearn a forgotten skill.",
+          "Elec weakness: Thunder/Spark/Volt/Lightning/Takefutsu Pin accessories cut Elec damage by 10-50% (they do not remove the weakness). Late game, Eye of Thunder (locked chests in the last dungeons) gives Evade Elec."
+        ],
+        "notes": "Weak/resists are for Takehaya Susano-o. Jiraiya: weak Elec, resists Wind. Susano-o: weak Elec, resists Fire, nulls Wind. Join date is the story date the member officially joins the team."
+      },
+      {
+        "name": "Chie Satonaka",
+        "joins": "4/17",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Tomoe",
+            "how": "start"
+          },
+          {
+            "name": "Suzuka Gongen",
+            "how": "Chariot link rank 10"
+          },
+          {
+            "name": "Haraedo-no-Okami",
+            "how": "Golden third awakening: max link, then talk to her after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Physical attacker",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Light (null)",
+          "Ice (absorb)"
+        ],
+        "skills": [
+          {
+            "name": "Skewer",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufu",
+            "level": 6,
+            "how": "level"
+          },
+          {
+            "name": "Skull Cracker",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Mabufu",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Rampage",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Gale Slash",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Apt Pupil",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Auto-Tarukaja",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Black Spot",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Power Charge",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Rainy Death",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Agneyastra",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Rebellion",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Ice Boost",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Revolution",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Bufula",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Evade Fire",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Hama",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Mind Slice",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Hamaon",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "Tetra Break",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Bufudyne",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "Dragon Hustle",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Agneyastra",
+            "Power Charge",
+            "Dragon Hustle",
+            "Apt Pupil",
+            "Auto-Tarukaja",
+            "Bufudyne",
+            "Evade Fire"
+          ],
+          "why": "Power Charge into God's Hand is her boss damage, Agneyastra clears groups, and the passives raise crits and attack for free. Bufudyne (bike ride 5) keeps an Ice option.",
+          "forget": [
+            "Skewer",
+            "Tarukaja",
+            "Bufu",
+            "Skull Cracker",
+            "Mabufu",
+            "Rampage",
+            "Assault Dive",
+            "Counter",
+            "Gale Slash",
+            "Black Spot",
+            "Counterstrike",
+            "Heat Wave",
+            "Rebellion",
+            "Ice Boost",
+            "Revolution",
+            "Bufula",
+            "Hama",
+            "Mind Slice",
+            "Hamaon",
+            "Tetra Break",
+            "Rainy Death",
+            "High Counter"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Twin Dragons: with Yukiko also in the party, an All-Out Attack that leaves a foe standing can trigger a joint follow-up.",
+          "Her bike rides teach Bufudyne, which is otherwise not in her learnset.",
+          "Fire weakness: Fire/Flame/Blaze/Oven/Kagutsuchi Pin accessories cut Fire damage by 10-50% (they do not remove the weakness). Late game, Eye of Flame (locked chests in the last dungeons) gives Evade Fire."
+        ],
+        "notes": "Weak/resists are for Haraedo-no-Okami. Tomoe: weak Fire, resists Ice. Suzuka Gongen: weak Fire, resists Light, nulls Ice. Join date is the story date the member officially joins the team."
+      },
+      {
+        "name": "Yukiko Amagi",
+        "joins": "4/30",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Konohana Sakuya",
+            "how": "start"
+          },
+          {
+            "name": "Amaterasu",
+            "how": "Priestess link rank 10"
+          },
+          {
+            "name": "Sumeo-Okami",
+            "how": "Golden third awakening: max link, then talk to her after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Healer and Fire caster",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Elec (null)",
+          "Fire (absorb)"
+        ],
+        "skills": [
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Me Patra",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maragi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Media",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Maragion",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Salvation",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 76,
+            "how": "level"
+          },
+          {
+            "name": "Mudo",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Divine Grace",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Amrita",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Mudoon",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Evade Ice",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Valiant Dance",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Matarunda",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Red Wall",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "Spirit Drain",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Mind Charge",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "Burning Petals",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Agidyne",
+            "Burning Petals",
+            "Fire Amp",
+            "Mind Charge",
+            "Mediarahan",
+            "Amrita",
+            "Samarecarm",
+            "Evade Ice"
+          ],
+          "why": "Strong Fire damage boosted by Mind Charge, plus a full party heal, ailment cure and revive. Use Maragidyne in the Burning Petals slot until her third awakening.",
+          "forget": [
+            "Dia",
+            "Agi",
+            "Me Patra",
+            "Maragi",
+            "Media",
+            "Agilao",
+            "Recarm",
+            "Fire Break",
+            "Diarama",
+            "Maragion",
+            "Mediarama",
+            "Mudo",
+            "Divine Grace",
+            "Mudoon",
+            "Valiant Dance",
+            "Matarunda",
+            "Red Wall",
+            "Spirit Drain",
+            "Fire Boost",
+            "Diarahan",
+            "Salvation",
+            "Maragidyne"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Twin Dragons: with Chie also in the party, an All-Out Attack that leaves a foe standing can trigger a joint follow-up.",
+          "Her link teaches Amrita (rank 6) and Divine Grace (rank 4); bike ride 5 teaches Mind Charge.",
+          "Ice weakness: Ice/Snow/Blizzard/Icicle/Kuraokami Pin accessories cut Ice damage by 10-50% (they do not remove the weakness). Late game, Eye of Ice (locked chests in the last dungeons) gives Evade Ice."
+        ],
+        "notes": "Weak/resists are for Sumeo-Okami. Konohana Sakuya: weak Ice, resists Fire. Amaterasu: weak Ice, resists Elec, nulls Fire. Join date is the story date the member officially joins the team."
+      },
+      {
+        "name": "Kanji Tatsumi",
+        "joins": "6/6",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Take-Mikazuchi",
+            "how": "start"
+          },
+          {
+            "name": "Rokuten Maoh",
+            "how": "Emperor link rank 10"
+          },
+          {
+            "name": "Takeji Zaiten",
+            "how": "Golden third awakening: max link, then talk to him after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Heavy physical and Elec attacker",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Phys",
+          "Elec (absorb)"
+        ],
+        "skills": [
+          {
+            "name": "Mazio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zionga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kill Rush",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Regenerate 1",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Fatal End",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Cruel Attack",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Torrent Shot",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Elec Break",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Primal Force",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Elec Amp",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Dizzy Boost",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Masukunda",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Power Charge",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Regenerate 3",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Evade Wind",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Media",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Atom Smasher",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Blue Wall",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "Fast Heal",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Mediarama",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "The Man's Way",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Primal Force",
+            "Power Charge",
+            "Ziodyne",
+            "Maziodyne",
+            "Elec Amp",
+            "Matarukaja",
+            "The Man's Way",
+            "Evade Wind"
+          ],
+          "why": "Power Charge into Primal Force is huge single-target damage, with Elec spells for weak foes and Matarukaja to raise party attack. Evade Wind covers his weakness.",
+          "forget": [
+            "Mazio",
+            "Zionga",
+            "Rakukaja",
+            "Kill Rush",
+            "Regenerate 1",
+            "Fatal End",
+            "Cruel Attack",
+            "Mazionga",
+            "Torrent Shot",
+            "Elec Break",
+            "Dizzy Boost",
+            "Masukunda",
+            "Media",
+            "Atom Smasher",
+            "Blue Wall",
+            "Fast Heal",
+            "Mediarama",
+            "Elec Boost",
+            "Vile Assault",
+            "Regenerate 3"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Power Charge comes from link rank 6, not from leveling.",
+          "Wind weakness: Wind/Gust/Storm/Gale/Shinatobe Pin accessories cut Wind damage by 10-50% (they do not remove the weakness). Late game, Eye of Wind (locked chests in the last dungeons) gives Evade Wind."
+        ],
+        "notes": "Weak/resists are for Takeji Zaiten. Take-Mikazuchi: weak Wind, resists Elec. Rokuten Maoh: weak Wind, nulls Elec. Join date is the story date the member officially joins the team."
+      },
+      {
+        "name": "Teddie",
+        "joins": "7/10",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Kintoki-Douji",
+            "how": "start"
+          },
+          {
+            "name": "Kamui",
+            "how": "Star link rank 10 (ranks up through the story)"
+          },
+          {
+            "name": "Kamui-Moshiri",
+            "how": "Golden third awakening: max link, then talk to him after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Healer, buffer and Ice caster",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind (null)",
+          "Dark (null)",
+          "Ice (absorb)"
+        ],
+        "skills": [
+          {
+            "name": "Mediarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufula",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Energy Shower",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Poison Skewer",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Re Patra",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Traesto",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Ice Break",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Amrita",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Gigantic Fist",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Ice Amp",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "Auto-Rakukaja",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Recarm",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Marakunda",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Samarecarm",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Evade Elec",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Dekunda",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Life Drain",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Mustard Bomb",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "White Wall",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Evade Physical",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "Kamui Miracle",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Mediarahan",
+            "Diarahan",
+            "Samarecarm",
+            "Amrita",
+            "Bufudyne",
+            "Mabufudyne",
+            "Ice Amp",
+            "Evade Elec"
+          ],
+          "why": "Full heals, revive and ailment cure make him a complete healer, with Ice damage when nobody needs healing. Samarecarm comes from link rank 8 in Golden.",
+          "forget": [
+            "Mediarama",
+            "Bufula",
+            "Energy Shower",
+            "Poison Skewer",
+            "Re Patra",
+            "Traesto",
+            "Mabufula",
+            "Ice Boost",
+            "Ice Break",
+            "Gigantic Fist",
+            "Auto-Rakukaja",
+            "Recarm",
+            "Marakunda",
+            "Dekunda",
+            "Life Drain",
+            "Mustard Bomb",
+            "White Wall",
+            "Evade Physical",
+            "Kamui Miracle",
+            "Marakukaja",
+            "Matarukaja"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Junes Bomber: with Yosuke also in the party, an All-Out Attack that leaves a foe standing can trigger a joint follow-up.",
+          "His link ranks up automatically through the story, so the rank skills come without extra time spent.",
+          "Elec weakness: Thunder/Spark/Volt/Lightning/Takefutsu Pin accessories cut Elec damage by 10-50% (they do not remove the weakness). Late game, Eye of Thunder (locked chests in the last dungeons) gives Evade Elec."
+        ],
+        "notes": "Weak/resists are for Kamui-Moshiri. Kintoki-Douji: weak Elec, resists Ice. Kamui: weak Elec, resists Wind and Dark, nulls Ice. Join date is the story date the member officially joins the team."
+      },
+      {
+        "name": "Naoto Shirogane",
+        "joins": "10/6",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Sukuna-Hikona",
+            "how": "start"
+          },
+          {
+            "name": "Yamato-Takeru",
+            "how": "Fortune link rank 10"
+          },
+          {
+            "name": "Yamato Sumeragi",
+            "how": "Golden third awakening: max link, then talk to her after 1/10 (good ending route)"
+          }
+        ],
+        "role": "All-element caster and support",
+        "weak": [],
+        "resists": [
+          "Fire (null)",
+          "Light (repel)",
+          "Dark (repel)"
+        ],
+        "skills": [
+          {
+            "name": "Tempest Slash",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agidyne",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Garudyne",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudoon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Hamaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Megidola",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Deathbound",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tetrakarn",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Blight",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Mudo Boost",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Hama Boost",
+            "level": 62,
+            "how": "level"
+          },
+          {
+            "name": "Makarakarn",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Mahamaon",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Megidolaon",
+            "level": 75,
+            "how": "level"
+          },
+          {
+            "name": "Invigorate 1",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Mind Charge",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Invigorate 2",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Heat Riser",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Invigorate 3",
+            "level": null,
+            "how": "link rank 10"
+          },
+          {
+            "name": "Bufudyne",
+            "level": null,
+            "how": "bike ride 1"
+          },
+          {
+            "name": "Ziodyne",
+            "level": null,
+            "how": "bike ride 2"
+          },
+          {
+            "name": "Tetraja",
+            "level": null,
+            "how": "bike ride 3"
+          },
+          {
+            "name": "Myriad Arrows",
+            "level": null,
+            "how": "bike ride 4"
+          },
+          {
+            "name": "Angelic Grace",
+            "level": null,
+            "how": "bike ride 5"
+          },
+          {
+            "name": "Shield of Justice",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Agidyne",
+            "Bufudyne",
+            "Ziodyne",
+            "Garudyne",
+            "Megidolaon",
+            "Mind Charge",
+            "Heat Riser",
+            "Invigorate 3"
+          ],
+          "why": "All four elements (Bufudyne and Ziodyne from bike rides) let her hit any weakness, Mind Charge and Megidolaon add burst, and Invigorate 3 keeps her SP up.",
+          "forget": [
+            "Tempest Slash",
+            "Mudoon",
+            "Hamaon",
+            "Deathbound",
+            "Tetrakarn",
+            "Blight",
+            "Mudo Boost",
+            "Hama Boost",
+            "Makarakarn",
+            "Vorpal Blade",
+            "Invigorate 1",
+            "Invigorate 2",
+            "Tetraja",
+            "Myriad Arrows",
+            "Angelic Grace",
+            "Shield of Justice",
+            "Mahamaon",
+            "Mamudoon",
+            "Megidola"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 wakes a downed ally, rank 3 follow-up attack, rank 5 cures severe ailments, rank 7 Endure (survives a fatal hit at 1 HP), rank 9 Protect (may take a fatal hit for you). Each even rank and max also teach a skill.",
+          "Shield of Justice (third awakening) blocks all damage to the party once; swap it in for a tough boss.",
+          "Light and Dark instant-kill skills do not work on most bosses; they are best for clearing normal fights."
+        ],
+        "notes": "Weak/resists are for Yamato Sumeragi. Sukuna-Hikona: no weakness, resists Light and Dark. Yamato-Takeru: resists Fire, nulls Light and Dark. Join date is the story date the member officially joins the team. Joins the day after the rescue deadline (10/5)."
+      },
+      {
+        "name": "Rise Kujikawa",
+        "joins": "7/10",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Himiko",
+            "how": "start"
+          },
+          {
+            "name": "Kanzeon",
+            "how": "Lovers link rank 10"
+          },
+          {
+            "name": "Kouzeon",
+            "how": "Golden third awakening: max link, then talk to her after 1/10 (good ending route)"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Analyze",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Treasure Radar",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Enemy Radar",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "Relaxing Wave",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Certain Escape",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Vigor Song",
+            "level": 79,
+            "how": "level"
+          },
+          {
+            "name": "Weakness Scan",
+            "level": null,
+            "how": "link rank 2"
+          },
+          {
+            "name": "Full Analysis",
+            "level": null,
+            "how": "link rank 3"
+          },
+          {
+            "name": "Third Eye",
+            "level": null,
+            "how": "link rank 4"
+          },
+          {
+            "name": "Healing Wave",
+            "level": null,
+            "how": "link rank 5"
+          },
+          {
+            "name": "Stamina Song",
+            "level": null,
+            "how": "link rank 8"
+          },
+          {
+            "name": "Complete Analysis",
+            "level": null,
+            "how": "third awakening (evolution)"
+          }
+        ],
+        "build": {
+          "keep": [],
+          "why": "Not applicable: she navigates and does not fight, and her support skills work automatically.",
+          "forget": []
+        },
+        "tips": [
+          "Golden link perks: rank 1 cheers during All-Out Attacks, rank 6 points out an unfound weakness you can hit, rank 7 may randomly buff, charge or cure the party, rank 9 may shield the party from a fatal attack, max rank revives the protagonist once per battle.",
+          "Bike rides with her raise All-Out Attack damage (up to five times) instead of teaching skills.",
+          "Stamina Song (rank 8) and Vigor Song (level 79) restore HP and SP after every battle."
+        ],
+        "notes": "The 8-slot build does not apply to a navigator. Her first skill is listed as \"Analysis\" in the source; it is written here as the app's \"Analyze\". Join date is the story date the member officially joins the team."
+      }
+    ]
+  },
+  "p4": {
+    "boosts": [
+      {
+        "name": "Link perks",
+        "how": "Rank up each teammate's Social Link.",
+        "effect": "Protect at rank 1, follow-up attacks at 3, waking downed allies at 5, curing ailments at 7, Endure at 9."
+      },
+      {
+        "name": "Second awakening",
+        "how": "Max a teammate's Social Link (Teddie's ranks up through the story).",
+        "effect": "Their Persona evolves, with better resistances."
+      },
+      {
+        "name": "Rise's link",
+        "how": "Rank up the Lovers link.",
+        "effect": "Treasure Radar at rank 3, Enemy Radar at 6, Weakness Scan at max."
+      },
+      {
+        "name": "Elemental pins",
+        "how": "Equip on the teammate whose weakness matches; found in locked chests.",
+        "effect": "Cut damage from one element by 10-50%."
+      }
+    ],
+    "members": [
+      {
+        "name": "Yosuke Hanamura",
+        "joins": "4/15",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Jiraiya",
+            "how": "start"
+          },
+          {
+            "name": "Susano-o",
+            "how": "Magician link rank 10"
+          }
+        ],
+        "role": "Fast Wind caster and speed buffer",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Fire",
+          "Wind (null)"
+        ],
+        "skills": [
+          {
+            "name": "Garu",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bash",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Sukukaja",
+            "level": 6,
+            "how": "level"
+          },
+          {
+            "name": "Dekaja",
+            "level": 10,
+            "how": "level"
+          },
+          {
+            "name": "Sonic Punch",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Magaru",
+            "level": 18,
+            "how": "level"
+          },
+          {
+            "name": "Tentarafoo",
+            "level": 23,
+            "how": "level"
+          },
+          {
+            "name": "Garula",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Magarula",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Wind Boost",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Wind Break",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Garudyne",
+            "level": 53,
+            "how": "level"
+          },
+          {
+            "name": "Masukukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Magarudyne",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Brave Blade",
+            "level": 69,
+            "how": "level"
+          },
+          {
+            "name": "Wind Amp",
+            "level": 73,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Garudyne",
+            "Magarudyne",
+            "Wind Boost",
+            "Wind Amp",
+            "Masukukaja",
+            "Dekaja",
+            "Diarama",
+            "Brave Blade"
+          ],
+          "why": "Wind damage with both boosts, party speed buff and enemy buff removal, plus a heal and a strong physical hit for Wind-immune foes.",
+          "forget": [
+            "Garu",
+            "Bash",
+            "Dia",
+            "Sukukaja",
+            "Sonic Punch",
+            "Magaru",
+            "Tentarafoo",
+            "Garula",
+            "Magarula",
+            "Wind Break"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Teammates cannot relearn a forgotten skill in this version, so think before replacing one.",
+          "Elec weakness: Thunder/Spark/Volt/Lightning/Takefutsu Pin accessories cut Elec damage by 10-50% (they do not remove the weakness). Late game, Eye of Thunder (locked chests in the last dungeons) gives Evade Elec."
+        ],
+        "notes": "Weak/resists are for Susano-o. Jiraiya: weak Elec, resists Wind. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Chie Satonaka",
+        "joins": "4/17",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Tomoe",
+            "how": "start"
+          },
+          {
+            "name": "Suzuka Gongen",
+            "how": "Chariot link rank 10"
+          }
+        ],
+        "role": "Physical attacker",
+        "weak": [
+          "Fire"
+        ],
+        "resists": [
+          "Light",
+          "Ice (null)"
+        ],
+        "skills": [
+          {
+            "name": "Skewer",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Tarukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufu",
+            "level": 7,
+            "how": "level"
+          },
+          {
+            "name": "Skull Cracker",
+            "level": 11,
+            "how": "level"
+          },
+          {
+            "name": "Mabufu",
+            "level": 14,
+            "how": "level"
+          },
+          {
+            "name": "Rampage",
+            "level": 20,
+            "how": "level"
+          },
+          {
+            "name": "Assault Dive",
+            "level": 22,
+            "how": "level"
+          },
+          {
+            "name": "Counter",
+            "level": 24,
+            "how": "level"
+          },
+          {
+            "name": "Gale Slash",
+            "level": 29,
+            "how": "level"
+          },
+          {
+            "name": "Bufula",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Black Spot",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Counterstrike",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Heat Wave",
+            "level": 46,
+            "how": "level"
+          },
+          {
+            "name": "Power Charge",
+            "level": 52,
+            "how": "level"
+          },
+          {
+            "name": "High Counter",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Rainy Death",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "God's Hand",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Agneyastra",
+            "level": 74,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "God's Hand",
+            "Agneyastra",
+            "Power Charge",
+            "Rainy Death",
+            "High Counter",
+            "Tarukaja",
+            "Bufula",
+            "Ice Boost"
+          ],
+          "why": "Power Charge into God's Hand for bosses, Agneyastra for groups, and boosted Bufula for Ice-weak foes.",
+          "forget": [
+            "Skewer",
+            "Bufu",
+            "Skull Cracker",
+            "Mabufu",
+            "Rampage",
+            "Assault Dive",
+            "Counter",
+            "Gale Slash",
+            "Black Spot",
+            "Counterstrike",
+            "Heat Wave"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Teammates cannot relearn a forgotten skill in this version.",
+          "Fire weakness: Fire/Flame/Blaze/Oven/Kagutsuchi Pin accessories cut Fire damage by 10-50% (they do not remove the weakness)."
+        ],
+        "notes": "Weak/resists are for Suzuka Gongen. Tomoe: weak Fire, resists Ice. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Yukiko Amagi",
+        "joins": "4/30",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Konohana Sakuya",
+            "how": "start"
+          },
+          {
+            "name": "Amaterasu",
+            "how": "Priestess link rank 10"
+          }
+        ],
+        "role": "Healer and Fire caster",
+        "weak": [
+          "Ice"
+        ],
+        "resists": [
+          "Elec",
+          "Fire (null)"
+        ],
+        "skills": [
+          {
+            "name": "Dia",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Agi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Me Patra",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Maragi",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Media",
+            "level": 16,
+            "how": "level"
+          },
+          {
+            "name": "Agilao",
+            "level": 21,
+            "how": "level"
+          },
+          {
+            "name": "Recarm",
+            "level": 26,
+            "how": "level"
+          },
+          {
+            "name": "Fire Break",
+            "level": 30,
+            "how": "level"
+          },
+          {
+            "name": "Diarama",
+            "level": 33,
+            "how": "level"
+          },
+          {
+            "name": "Maragion",
+            "level": 39,
+            "how": "level"
+          },
+          {
+            "name": "Mediarama",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Fire Boost",
+            "level": 45,
+            "how": "level"
+          },
+          {
+            "name": "Agidyne",
+            "level": 51,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 55,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 59,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 65,
+            "how": "level"
+          },
+          {
+            "name": "Maragidyne",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Salvation",
+            "level": 74,
+            "how": "level"
+          },
+          {
+            "name": "Fire Amp",
+            "level": 76,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Agidyne",
+            "Maragidyne",
+            "Fire Boost",
+            "Fire Amp",
+            "Diarahan",
+            "Mediarahan",
+            "Samarecarm",
+            "Salvation"
+          ],
+          "why": "The best healing kit in the party (full heals, revive, Salvation also cures ailments) plus boosted Fire damage.",
+          "forget": [
+            "Dia",
+            "Agi",
+            "Me Patra",
+            "Maragi",
+            "Media",
+            "Agilao",
+            "Recarm",
+            "Fire Break",
+            "Diarama",
+            "Maragion",
+            "Mediarama"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Teammates cannot relearn a forgotten skill in this version.",
+          "Ice weakness: Ice/Snow/Blizzard/Icicle/Kuraokami Pin accessories cut Ice damage by 10-50% (they do not remove the weakness)."
+        ],
+        "notes": "Weak/resists are for Amaterasu. Konohana Sakuya: weak Ice, resists Fire. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Kanji Tatsumi",
+        "joins": "6/6",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Take-Mikazuchi",
+            "how": "start"
+          },
+          {
+            "name": "Rokuten Maoh",
+            "how": "Emperor link rank 10"
+          }
+        ],
+        "role": "Heavy physical and Elec attacker",
+        "weak": [
+          "Wind"
+        ],
+        "resists": [
+          "Elec (null)"
+        ],
+        "skills": [
+          {
+            "name": "Mazio",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Zionga",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Rakukaja",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Kill Rush",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Elec Boost",
+            "level": 27,
+            "how": "level"
+          },
+          {
+            "name": "Fatal End",
+            "level": 34,
+            "how": "level"
+          },
+          {
+            "name": "Cruel Attack",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Mazionga",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Mighty Swing",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Elec Break",
+            "level": 48,
+            "how": "level"
+          },
+          {
+            "name": "Ziodyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Vile Assault",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 60,
+            "how": "level"
+          },
+          {
+            "name": "Maziodyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Primal Force",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Elec Amp",
+            "level": 75,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Primal Force",
+            "Vile Assault",
+            "Ziodyne",
+            "Maziodyne",
+            "Elec Boost",
+            "Elec Amp",
+            "Elec Break",
+            "Matarukaja"
+          ],
+          "why": "Primal Force and Vile Assault (bonus damage on downed foes) for heavy hits, boosted Elec spells, and Matarukaja for party attack.",
+          "forget": [
+            "Mazio",
+            "Zionga",
+            "Rakukaja",
+            "Kill Rush",
+            "Fatal End",
+            "Cruel Attack",
+            "Mazionga",
+            "Mighty Swing"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Teammates cannot relearn a forgotten skill in this version.",
+          "Wind weakness: Wind/Gust/Storm/Gale/Shinatobe Pin accessories cut Wind damage by 10-50% (they do not remove the weakness)."
+        ],
+        "notes": "Weak/resists are for Rokuten Maoh. Take-Mikazuchi: weak Wind, resists Elec. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Teddie",
+        "joins": "7/10",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Kintoki-Douji",
+            "how": "start"
+          },
+          {
+            "name": "Kamui",
+            "how": "Star link rank 10 (ranks up through the story)"
+          }
+        ],
+        "role": "Healer, buffer and Ice caster",
+        "weak": [
+          "Elec"
+        ],
+        "resists": [
+          "Wind",
+          "Dark",
+          "Ice (null)"
+        ],
+        "skills": [
+          {
+            "name": "Mediarama",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Bufula",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Energy Shower",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Traesto",
+            "level": 36,
+            "how": "level"
+          },
+          {
+            "name": "Mabufula",
+            "level": 38,
+            "how": "level"
+          },
+          {
+            "name": "Ice Boost",
+            "level": 40,
+            "how": "level"
+          },
+          {
+            "name": "Matarukaja",
+            "level": 42,
+            "how": "level"
+          },
+          {
+            "name": "Ice Break",
+            "level": 44,
+            "how": "level"
+          },
+          {
+            "name": "Diarahan",
+            "level": 49,
+            "how": "level"
+          },
+          {
+            "name": "Bufudyne",
+            "level": 54,
+            "how": "level"
+          },
+          {
+            "name": "Marakukaja",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Amrita",
+            "level": 61,
+            "how": "level"
+          },
+          {
+            "name": "Samarecarm",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Mabufudyne",
+            "level": 67,
+            "how": "level"
+          },
+          {
+            "name": "Mediarahan",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Ice Amp",
+            "level": 72,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Mediarahan",
+            "Diarahan",
+            "Samarecarm",
+            "Amrita",
+            "Bufudyne",
+            "Mabufudyne",
+            "Ice Amp",
+            "Marakukaja"
+          ],
+          "why": "Full heals, revive and ailment cure, plus Ice damage and a party defense buff.",
+          "forget": [
+            "Mediarama",
+            "Bufula",
+            "Energy Shower",
+            "Traesto",
+            "Mabufula",
+            "Ice Boost",
+            "Matarukaja",
+            "Ice Break"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Teammates cannot relearn a forgotten skill in this version.",
+          "Elec weakness: Thunder/Spark/Volt/Lightning/Takefutsu Pin accessories cut Elec damage by 10-50% (they do not remove the weakness). Late game, Eye of Thunder (locked chests in the last dungeons) gives Evade Elec."
+        ],
+        "notes": "Weak/resists are for Kamui. Kintoki-Douji: weak Elec, resists Ice. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Naoto Shirogane",
+        "joins": "10/6",
+        "spoiler": true,
+        "personas": [
+          {
+            "name": "Sukuna-Hikona",
+            "how": "start"
+          },
+          {
+            "name": "Yamato-Takeru",
+            "how": "Fortune link rank 10"
+          }
+        ],
+        "role": "Almighty and instant-kill caster",
+        "weak": [],
+        "resists": [
+          "Fire",
+          "Light (null)",
+          "Dark (null)"
+        ],
+        "skills": [
+          {
+            "name": "Tempest Slash",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mudoon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Hamaon",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Megidola",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Deathbound",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Mind Charge",
+            "level": 56,
+            "how": "level"
+          },
+          {
+            "name": "Blight",
+            "level": 58,
+            "how": "level"
+          },
+          {
+            "name": "Mudo Boost",
+            "level": 64,
+            "how": "level"
+          },
+          {
+            "name": "Hama Boost",
+            "level": 66,
+            "how": "level"
+          },
+          {
+            "name": "Mamudoon",
+            "level": 68,
+            "how": "level"
+          },
+          {
+            "name": "Mahamaon",
+            "level": 70,
+            "how": "level"
+          },
+          {
+            "name": "Vorpal Blade",
+            "level": 73,
+            "how": "level"
+          },
+          {
+            "name": "Megidolaon",
+            "level": 75,
+            "how": "level"
+          }
+        ],
+        "build": {
+          "keep": [
+            "Megidolaon",
+            "Megidola",
+            "Mind Charge",
+            "Mahamaon",
+            "Mamudoon",
+            "Hama Boost",
+            "Mudo Boost",
+            "Vorpal Blade"
+          ],
+          "why": "Almighty damage hits anything, Mind Charge doubles it, and boosted Light/Dark instant kills clear normal fights fast.",
+          "forget": [
+            "Tempest Slash",
+            "Mudoon",
+            "Hamaon",
+            "Deathbound",
+            "Blight"
+          ]
+        },
+        "tips": [
+          "Link perks: rank 1 Protect (may take a fatal hit for you), rank 3 follow-up attack, rank 5 wakes a downed ally, rank 7 cures severe ailments, rank 9 Endure (survives a fatal hit at 1 HP). Max rank evolves the Persona.",
+          "Instant-kill skills do not work on most bosses; rely on Megidola/Megidolaon there.",
+          "Teammates cannot relearn a forgotten skill in this version."
+        ],
+        "notes": "Weak/resists are for Yamato-Takeru. Sukuna-Hikona: no weakness, resists Light and Dark. Her vanilla learnset has only 13 skills. Join date is from a Golden guide; the story calendar is assumed to match."
+      },
+      {
+        "name": "Rise Kujikawa",
+        "joins": "7/10",
+        "spoiler": false,
+        "personas": [
+          {
+            "name": "Himiko",
+            "how": "start"
+          },
+          {
+            "name": "Kanzeon",
+            "how": "Lovers link rank 10"
+          }
+        ],
+        "role": "Navigator",
+        "weak": [],
+        "resists": [],
+        "skills": [
+          {
+            "name": "Full Analysis",
+            "level": 0,
+            "how": "innate"
+          },
+          {
+            "name": "Third Eye",
+            "level": 43,
+            "how": "level"
+          },
+          {
+            "name": "Healing Wave",
+            "level": 63,
+            "how": "level"
+          },
+          {
+            "name": "Certain Escape",
+            "level": 72,
+            "how": "level"
+          },
+          {
+            "name": "Relaxing Wave",
+            "level": 77,
+            "how": "level"
+          },
+          {
+            "name": "Treasure Radar",
+            "level": null,
+            "how": "link rank 3"
+          },
+          {
+            "name": "Enemy Radar",
+            "level": null,
+            "how": "link rank 6"
+          },
+          {
+            "name": "Weakness Scan",
+            "level": null,
+            "how": "link rank 10"
+          }
+        ],
+        "build": {
+          "keep": [],
+          "why": "Not applicable: she navigates and does not fight, and her support skills work automatically.",
+          "forget": []
+        },
+        "tips": [
+          "Link rank 3 adds Treasure Radar, rank 6 Enemy Radar, max rank Weakness Scan and evolves her Persona.",
+          "Healing Wave (level 63) restores some HP after battles."
+        ],
+        "notes": "The 8-slot build does not apply to a navigator. Join date is from a Golden guide; the story calendar is assumed to match."
+      }
+    ]
+  }
+}
