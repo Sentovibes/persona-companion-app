@@ -283,10 +283,12 @@ class FusionViewModel : ViewModel() {
     fun skillElements(): Map<String, String> = skillInfo.mapValues { it.value.element }
 
     /** The cheapest normal recipe for [target], or null when it can't be fused. */
-    fun cheapestRecipe(target: Persona): FusionRecipe? {
+    /** Cheapest recipe whose ingredients are all at or under [maxLevel], so the player can make it now. */
+    fun cheapestRecipe(target: Persona, maxLevel: Int = 99): FusionRecipe? {
         val calculator = fusionCalculator ?: return null
-        return calculator.calculateFusionsFor(target).firstOrNull()
-            ?: calculator.calculateTripleFusionsFor(target).firstOrNull()
+        fun ok(r: FusionRecipe) = r.personas.all { (it.level ?: 0) <= maxLevel }
+        return calculator.calculateFusionsFor(target).firstOrNull(::ok)
+            ?: calculator.calculateTripleFusionsFor(target).firstOrNull(::ok)
     }
 
     fun recipeCost(recipe: FusionRecipe): Int =

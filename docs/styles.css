@@ -2662,3 +2662,49 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .menu-section-parts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px 52px; }
 .menu-section-parts .sort-chip:hover { color: var(--game); }
 .qa-note { margin: 0 0 12px; font-size: .875rem; color: var(--text2); }
+
+/* Boss Team Planner */
+.boss-plan-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid;
+    border-radius: var(--r-sm);
+    padding: 6px 14px;
+    font: inherit;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.boss-plan {
+    background: var(--surface);
+    border: 1px solid var(--hairline-soft);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.boss-plan[hidden] { display: none; }
+.boss-plan-level { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; }
+.boss-plan-level input { width: 64px; padding: 4px 6px; background: var(--card); color: inherit; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); font: inherit; text-align: center; }
+.boss-plan-step { width: 30px; height: 30px; border-radius: var(--r-sm); background: var(--card); color: inherit; border: 1px solid var(--hairline-strong); font: inherit; font-weight: 800; cursor: pointer; }
+.boss-plan-note, .boss-plan-empty { font-size: .82rem; color: var(--text3); }
+.boss-plan-line { font-size: .88rem; }
+.boss-plan-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-align: left;
+    width: 100%;
+    background: var(--card);
+    color: inherit;
+    border: 1px solid var(--hairline-soft);
+    border-radius: var(--r-sm);
+    padding: 8px 10px;
+    font: inherit;
+    cursor: pointer;
+}
+.boss-plan-name { font-weight: 700; }
+.boss-plan-lvl { font-weight: 500; color: var(--text3); font-size: .8rem; }
+.boss-plan-detail { font-size: .8rem; color: var(--text2, var(--text3)); }

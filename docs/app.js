@@ -3071,17 +3071,13 @@ const SPECIAL_PATHS = {
 const IS_TRIANGULAR = { p3r:true, p5:true, p5r:true };
 const GEM_CHART_PATHS = { p5:'./data/fusion-charts/p5-gem-chart.json', p5r:'./data/fusion-charts/p5r-gem-chart.json' };
 
-async function buildFusionScreen() {
-    renderEpisodeSwitch('fusionEpisodes', true);
-    const series = SERIES.find(s=>s.id===S.series);
-    const color  = series?.color||'#2196F3';
-    const el     = document.getElementById('fusionContent');
-
+/* Loads the open game's compendium, fusion chart and special fusions into S.fusion. */
+async function ensureFusionData(onLoading, onError) {
     if (!S.fusion.personas || S.fusion.game !== S.game) {
         // Deep links can switch game without selectGame(), so never reuse another game's data
         const gameId = S.game;
         const personaPath = PERSONA_PATHS[gameId];
-        el.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div>Loading fusion data…</div></div>`;
+        if (onLoading) onLoading();
         try {
             // Load personas
             const pRes = await fetch(PERSONA_PATHS[S.game]);
@@ -3137,7 +3133,7 @@ async function buildFusionScreen() {
                 if (!gRes.ok) throw new Error('Failed to load treasure demon chart');
                 gemChart = await gRes.json();
             }
-            if (S.game !== gameId || PERSONA_PATHS[gameId] !== personaPath) return;
+            if (S.game !== gameId || PERSONA_PATHS[gameId] !== personaPath) return false;
             Object.assign(S.fusion, indexFusionData(personaMap, specialData, chart, gemChart), { game: gameId, tree: null, recipes: null, skillsList: null });
             if (!personaMap[S.fusion.skillRouteTarget]) S.fusion.skillRouteTarget = null;
             S.fusion.personas = Object.keys(personaMap).sort((a,b)=>a.localeCompare(b));
@@ -3147,10 +3143,24 @@ async function buildFusionScreen() {
             S.fusion.forwardSource = null;
             S.fusion.forwardSubTab = 'chamber';
         } catch(e) {
-            el.innerHTML = `<div class="empty-state">Failed to load: ${e.message}</div>`;
-            return;
+            if (onError) onError(e);
+            return false;
         }
     }
+    return true;
+
+}
+
+async function buildFusionScreen() {
+    renderEpisodeSwitch('fusionEpisodes', true);
+    const series = SERIES.find(s=>s.id===S.series);
+    const color  = series?.color||'#2196F3';
+    const el     = document.getElementById('fusionContent');
+
+    const ready = await ensureFusionData(
+        () => { el.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div>Loading fusion data…</div></div>`; },
+        e => { el.innerHTML = `<div class="empty-state">Failed to load: ${e.message}</div>`; });
+    if (!ready) return;
 
     updateFusionTabUI();
     const searchWrap = document.querySelector('#screen-fusion .pane-list > .search-wrap');
@@ -5365,7 +5375,7 @@ async function renderBossGuides(container, color) {
             </div>
 
             <div class="boss-list-wrap">
-                ${filtered.length ? filtered.map(b => {
+                ${filtered.length ? filtered.map((b, idx) => {
                     if (hidesBossGuide(S.game, b.name) && !window['revealed_guide_' + b.name]) {
                         return `
                         <div class="boss-card" role="button" tabindex="0" style="cursor:pointer" onclick="revealBossGuide('${esc(b.name)}')">
@@ -5399,6 +5409,9 @@ async function renderBossGuides(container, color) {
                                     <div class="boss-section-val" style="font-weight:700;color:${isResNone ? 'var(--text3)' : '#FFB74D'}">${resistances}</div>
                                 </div>
                             </div>
+
+                            <button type="button" class="boss-plan-btn" id="bossPlanBtn-${idx}" aria-expanded="false" aria-controls="bossPlan-${idx}" style="border-color:${color};color:${color}" onclick="toggleBossPlan(${idx})">Plan my team</button>
+                            <div class="boss-plan" id="bossPlan-${idx}" hidden></div>
 
                             ${b.party ? `
                                 <div class="boss-section-block">
@@ -5437,6 +5450,241 @@ async function renderBossGuides(container, color) {
     `;
 
     container.innerHTML = html;
+    window._bossPlanList = filtered;
+    filtered.forEach((b, idx) => { if (bossPlanOpen.has(bossPlanKey(b))) renderBossPlan(idx); });
+}
+
+/* ── Boss Team Planner ─────────────────────────────────────────────────────── */
+/* Ranks Personas against a boss like the Android planner and the AI boss helper:
+   hit its weakness, guard against what it casts, avoid elements it blocks. */
+const BOSS_ELEMENTS = {
+    p3: ['Slash','Strike','Pierce','Fire','Ice','Elec','Wind','Light','Dark','Almighty'],
+    p4: ['Phys','Fire','Ice','Elec','Wind','Light','Dark','Almighty'],
+    p5: ['Phys','Gun','Fire','Ice','Elec','Wind','Psy','Nuke','Bless','Curse']
+};
+const BOSS_NOT_ATTACK = new Set(['almighty','ailment','recovery','support','passive','special']);
+const BOSS_IMMUNE = new Set(['Nu','Rp','Dr']);
+const bossPlanOpen = new Set();
+const bossPlanKey = b => `${S.game}:${b?.name}`;
+
+function bossElements(gameId) {
+    return BOSS_ELEMENTS[(gameId || '').slice(0, 2)] || BOSS_ELEMENTS.p4;
+}
+
+/* Skill element as written in skill files ("Nuclear") to the affinity column ("Nuke"). */
+function bossNormalizeElement(gameId, raw) {
+    let key = String(raw || '').trim().toLowerCase();
+    if (!key || BOSS_NOT_ATTACK.has(key)) return null;
+    const p5 = gameId.startsWith('p5');
+    const alias = { nuclear: 'nuke', electric: 'elec', psychic: 'psy',
+        physical: gameId.startsWith('p3') ? null : 'phys',
+        light: p5 ? 'bless' : 'light', dark: p5 ? 'curse' : 'dark',
+        bless: p5 ? 'bless' : 'light', curse: p5 ? 'curse' : 'dark' };
+    if (key in alias) key = alias[key];
+    if (!key) return null;
+    return bossElements(gameId).find(e => e !== 'Almighty' && e.toLowerCase() === key) || null;
+}
+
+/* Enemy files use r = Resist and p = Repel (Persona files use s and r). */
+function bossEnemyAffinities(gameId, resists) {
+    const cols = bossElements(gameId), out = {};
+    const map = { w: 'Wk', s: 'Rs', r: 'Rs', n: 'Nu', _: 'Nu', p: 'Rp', d: 'Dr', a: 'Dr' };
+    String(resists || '').split('').forEach((c, i) => {
+        const label = map[c.toLowerCase()];
+        if (label && i < cols.length && cols[i] !== 'Almighty') out[cols[i]] = label;
+    });
+    return out;
+}
+
+function bossPersonaAffinities(p, gameId) {
+    const a = parsePersonaAffinities(p, gameId), out = {};
+    const put = (list, label) => (list || []).forEach(e => { out[String(e).trim().toLowerCase()] = label; });
+    put(a.weak, 'Wk'); put(a.resist, 'Rs'); put(a.null_, 'Nu'); put(a.repel, 'Rp'); put(a.absorb, 'Dr');
+    return out;
+}
+
+function bossElementsInText(gameId, text) {
+    if (!text || /^\s*none/i.test(text)) return [];
+    const found = new Set();
+    for (const w of String(text).toLowerCase().match(/[a-z]+/g) || []) {
+        if (w === 'physical' || w === 'phys') {
+            (gameId.startsWith('p3') ? ['Slash','Strike','Pierce'] : ['Phys']).forEach(e => found.add(e));
+            continue;
+        }
+        const e = bossNormalizeElement(gameId, w);
+        if (e) found.add(e);
+    }
+    return [...found];
+}
+
+/* The enemy entry a boss guide title refers to, e.g. "Yosuke's Shadow" to "Shadow Yosuke". */
+function bossMatchEnemy(title, enemies) {
+    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const base = String(title).split(' (')[0].trim();
+    const variants = [title, base, ...base.split(/\s*(?:&|,|\/| and )\s*/).map(v => v.trim()).filter(Boolean)];
+    let m = base.match(/^(.+?)['’]s Shadow$/i);
+    if (m) variants.push(`Shadow ${m[1]}`);
+    m = base.match(/^Shadow (.+)$/i);
+    if (m) variants.push(`${m[1]}'s Shadow`);
+    for (const v of variants) {
+        const key = norm(v);
+        const hit = key && enemies.find(e => norm(e.name) === key);
+        if (hit) return hit;
+    }
+    const titleKey = norm(base);
+    return enemies.filter(e => norm(e.name).length >= 4 && titleKey.includes(norm(e.name)))
+        .sort((a, b) => b.name.length - a.name.length)[0] || null;
+}
+
+function planBossTeam(gameId, boss, enemy, personaMap, skillEl, levelCap, limit = 3) {
+    const enemyAff = bossEnemyAffinities(gameId, enemy?.resists);
+    let weaknesses = Object.keys(enemyAff).filter(k => enemyAff[k] === 'Wk');
+    if (!weaknesses.length) {
+        const w = Array.isArray(boss.weaknesses) ? boss.weaknesses.join(', ') : boss.weaknesses;
+        weaknesses = bossElementsInText(gameId, w);
+    }
+    const attacks = new Set();
+    (enemy?.skills || []).forEach(sk => { const e = bossNormalizeElement(gameId, skillEl[sk]); if (e) attacks.add(e); });
+    if (!attacks.size) {
+        // Many bosses have no skill data; their guide names what they cast
+        for (const m of String(boss.strategy || '').matchAll(/\b([A-Za-z]+)\s+(?:damage|attacks?|skills?|magic|spells?)\b/gi)) {
+            const e = bossNormalizeElement(gameId, m[1]);
+            if (e) attacks.add(e);
+        }
+    }
+    const blocked = Object.fromEntries(Object.entries(enemyAff).filter(([, v]) => v !== 'Wk'));
+    const hasBlocked = Object.keys(blocked).length > 0;
+    const cap = Math.min(99, Math.max(1, levelCap));
+
+    const out = [];
+    for (const [name, p] of Object.entries(personaMap)) {
+        const level = fusionLevel(p);
+        if (!level || level > cap) continue;
+        const aff = bossPersonaAffinities(p, gameId);
+        if ([...attacks].some(a => aff[a.toLowerCase()] === 'Wk')) continue;
+        const learned = Object.entries(p.skills || {}).filter(([, at]) => Number(at) <= Math.max(cap, level)).map(([n]) => n);
+        const vals = Object.values(aff);
+        let score = vals.filter(v => BOSS_IMMUNE.has(v)).length * 4 - vals.filter(v => v === 'Wk').length * 3;
+        const hits = [];
+        for (const weak of weaknesses) {
+            const sk = learned.find(n => (bossNormalizeElement(gameId, skillEl[n]) || '').toLowerCase() === weak.toLowerCase());
+            if (sk) hits.push(`${sk} (${weak})`);
+        }
+        score += hits.length * 12;
+        const guards = [...attacks].filter(atk => {
+            const v = aff[atk.toLowerCase()];
+            if (BOSS_IMMUNE.has(v)) { score += 8; return true; }
+            if (v === 'Rs') { score += 4; return true; }
+            return false;
+        });
+        if (hasBlocked) {
+            let usable = 0, hard = 0, resisted = 0;
+            for (const sk of learned) {
+                const e = bossNormalizeElement(gameId, skillEl[sk]);
+                if (!e) continue;
+                const b = blocked[e];
+                if (b === 'Rp' || b === 'Dr') { score -= 7; hard++; }
+                else if (b === 'Nu') { score -= 5; hard++; }
+                else if (b === 'Rs') { score -= 1; resisted++; }
+                else usable++;
+            }
+            score += Math.min(usable, 3) * 5;
+            if (!usable && hard) score -= 25; else if (!usable && resisted) score -= 15;
+        }
+        out.push({ name, level, owned: isPersonaOwned(gameId, name), score, hits, guards });
+    }
+    out.sort((a, b) => b.score - a.score || b.level - a.level);
+    const toFuse = [];
+    for (const c of out) {
+        if (c.owned || toFuse.length >= limit) continue;
+        // Only recipes the player can make now: every ingredient at or under their level
+        const recipe = calcFusionRecipes(c.name).find(r => r.every(ing => fusionLevel(ing.data || {}) <= cap));
+        if (!recipe) continue;
+        toFuse.push({ ...c, recipe: recipe.map(r => r.name), cost: getRecipeTotalCost(recipe) });
+    }
+    return { weaknesses, attacks: [...attacks], cap, yours: out.filter(c => c.owned).slice(0, limit), toFuse };
+}
+
+async function bossSkillElements(gameId) {
+    const key = `bossSkillEl_${gameId}`;
+    if (S.rawData[key]) return S.rawData[key];
+    const map = {};
+    try {
+        const r = await fetch(SKILL_PATHS[gameId]);
+        if (r.ok) {
+            normalizeListData(await r.json(), 'skills').forEach(sk => { if (sk && sk.name) map[sk.name] = sk.element || sk.type || ''; });
+        }
+    } catch (_) {}
+    return (S.rawData[key] = map);
+}
+
+function toggleBossPlan(idx) {
+    const key = bossPlanKey((window._bossPlanList || [])[idx]);
+    if (bossPlanOpen.has(key)) bossPlanOpen.delete(key); else bossPlanOpen.add(key);
+    renderBossPlan(idx);
+}
+
+function setBossPlanLevel(idx, value) {
+    setSkillPlannerLevel(value);
+    renderBossPlan(idx);
+}
+
+function stepBossPlanLevel(idx, delta) {
+    const input = document.getElementById(`bossPlanLevel-${idx}`);
+    const n = Math.min(99, Math.max(1, (Number(input?.value) || 1) + delta));
+    setBossPlanLevel(idx, n);
+}
+
+async function renderBossPlan(idx) {
+    const box = document.getElementById(`bossPlan-${idx}`);
+    const btn = document.getElementById(`bossPlanBtn-${idx}`);
+    const gameId = S.game;
+    const boss = (window._bossPlanList || [])[idx];
+    const open = !!boss && bossPlanOpen.has(bossPlanKey(boss));
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Hide team plan' : 'Plan my team'; }
+    if (!box) return;
+    if (!open) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const color = SERIES.find(s => s.id === S.series)?.color || '#2196F3';
+    if (!box.innerHTML) box.innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div>Planning your team…</div></div>`;
+
+    const ready = await ensureFusionData(null, e => { box.innerHTML = `<div class="empty-state">Failed to load: ${escHtml(e.message)}</div>`; });
+    const [enemies, skillEl] = await Promise.all([ensureGameEnemiesLoaded(gameId), bossSkillElements(gameId)]);
+    if (!ready || S.game !== gameId || !bossPlanOpen.has(bossPlanKey(boss))) return;
+
+    const enemy = bossMatchEnemy(boss.name, normalizeListData(enemies || [], 'enemies'));
+    const bossLevel = Number(boss.level || enemy?.level) || 0;
+    const saved = skillPlannerLevel(gameId);
+    const level = saved || bossLevel || 99;
+    const plan = planBossTeam(gameId, boss, enemy, S.fusion.personaMap, skillEl, level);
+
+    const check = !bossLevel || !saved ? ''
+        : saved < bossLevel - 3 ? `<div class="boss-plan-note" style="color:#E57373">You're ${bossLevel - saved} levels under this boss. Grind or fuse stronger Personas first.</div>`
+        : saved > bossLevel + 5 ? `<div class="boss-plan-note" style="color:#81C784">You're over-levelled for this fight.</div>`
+        : `<div class="boss-plan-note">Your level is about right for this fight.</div>`;
+    const row = (c, fuse) => `
+        <button class="boss-plan-row" type="button" onclick="jumpToPersona('${esc(c.name)}')">
+            <span class="boss-plan-name">${escHtml(c.name)} <span class="boss-plan-lvl">Lv. ${c.level}</span></span>
+            ${c.hits.length ? `<span class="boss-plan-detail">Hits: ${escHtml(c.hits.join(', '))}</span>` : ''}
+            ${c.guards.length ? `<span class="boss-plan-detail">Guards: ${escHtml(c.guards.join(', '))}</span>` : ''}
+            ${fuse ? `<span class="boss-plan-detail">Fuse: ${c.recipe.map(n => escHtml(n) + (isPersonaOwned(gameId, n) ? ' (owned)' : '')).join(' + ')} · about ¥${Math.round(c.cost).toLocaleString()}</span>` : ''}
+        </button>`;
+
+    box.innerHTML = `
+        <div class="boss-plan-level">
+            <label for="bossPlanLevel-${idx}">Your level</label>
+            <button type="button" class="boss-plan-step" aria-label="Lower level" onclick="stepBossPlanLevel(${idx}, -1)">−</button>
+            <input id="bossPlanLevel-${idx}" name="bossPlanLevel" aria-label="Your level" type="number" inputmode="numeric" min="1" max="99" value="${level}" onchange="setBossPlanLevel(${idx}, this.value)">
+            <button type="button" class="boss-plan-step" aria-label="Raise level" onclick="stepBossPlanLevel(${idx}, 1)">+</button>
+        </div>
+        ${check}
+        <div class="boss-plan-line"><strong style="color:#81C784">Hit:</strong> ${plan.weaknesses.length ? escHtml(plan.weaknesses.join(', ')) : 'No known weakness. Use your strongest attacks.'}</div>
+        ${plan.attacks.length ? `<div class="boss-plan-line"><strong style="color:#FFB74D">Guard against:</strong> ${escHtml(plan.attacks.join(', '))}</div>` : ''}
+        <div class="boss-section-label" style="color:${color};margin-top:8px">Your Personas</div>
+        ${plan.yours.length ? plan.yours.map(c => row(c, false)).join('') : `<div class="boss-plan-empty">None of your registered Personas fit yet. Mark Personas you own in the compendium.</div>`}
+        <div class="boss-section-label" style="color:${color};margin-top:8px">Fuse next</div>
+        ${plan.toFuse.length ? plan.toFuse.map(c => row(c, true)).join('') : `<div class="boss-plan-empty">Nothing better to fuse at this level.</div>`}
+    `;
 }
 
 function onGuideSearch(val) {
@@ -6785,7 +7033,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '686';
+const APP_BUILD_VERSION = '687';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

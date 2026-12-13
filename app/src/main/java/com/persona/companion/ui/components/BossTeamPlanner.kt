@@ -84,7 +84,7 @@ fun BossTeamPlanner(
                 skillElements = skillElements,
                 owned = owned,
                 levelCap = level,
-                canFuse = { fusionVm.cheapestRecipe(it) != null }
+                canFuse = { fusionVm.cheapestRecipe(it, level) != null }
             )
         }
     }
@@ -138,7 +138,7 @@ fun BossTeamPlanner(
                 HorizontalDivider(color = Divider, thickness = 1.dp)
                 Text("Fuse next", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                 current.toFuse.forEach { counter ->
-                    val recipe = remember(counter.persona.name) { fusionVm.cheapestRecipe(counter.persona) }
+                    val recipe = remember(counter.persona.name, level) { fusionVm.cheapestRecipe(counter.persona, level) }
                     val text = recipe?.let { r ->
                         r.personas.joinToString(" + ") { p -> p.name + if (p.name in owned) " (owned)" else "" } +
                             "  ·  about ¥" + "%,d".format(fusionVm.recipeCost(r))
