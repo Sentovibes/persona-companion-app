@@ -111,7 +111,8 @@ data class Persona(
         }
         
         return safeResists.mapIndexedNotNull { index, char ->
-            if (char == type && index < elements.size) elements[index] else null
+            // P4/P4G files write some resists as 'S'; every other code is lowercase
+            if (char.lowercaseChar() == type && index < elements.size) elements[index] else null
         }
     }
 }

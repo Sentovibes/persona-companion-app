@@ -279,6 +279,19 @@ class FusionViewModel : ViewModel() {
         }
     }
 
+    /** Skill name to element ("Agi" to "Fire") for the loaded game. */
+    fun skillElements(): Map<String, String> = skillInfo.mapValues { it.value.element }
+
+    /** The cheapest normal recipe for [target], or null when it can't be fused. */
+    fun cheapestRecipe(target: Persona): FusionRecipe? {
+        val calculator = fusionCalculator ?: return null
+        return calculator.calculateFusionsFor(target).firstOrNull()
+            ?: calculator.calculateTripleFusionsFor(target).firstOrNull()
+    }
+
+    fun recipeCost(recipe: FusionRecipe): Int =
+        recipe.personas.sumOf { fusionCalculator?.estimatePersonaCost(it.level ?: 0) ?: 0 }
+
     fun isSpecialFusion(name: String): Boolean {
         return fusionCalculator?.isSpecialFusion(name) == true
     }

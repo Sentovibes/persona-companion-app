@@ -34,7 +34,8 @@ fun BossDetailScreen(
     seriesId: String,
     gameId: String,
     bossName: String,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onPersonaClick: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val series = remember(seriesId) { SeriesData.findSeries(seriesId) }
@@ -194,6 +195,14 @@ fun BossDetailScreen(
                         }
                     }
                 }
+
+                com.persona.companion.ui.components.BossTeamPlanner(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    boss = boss,
+                    accentColor = accentColor,
+                    onPersonaClick = onPersonaClick
+                )
 
                 // Recommended Party Card
                 Card(
