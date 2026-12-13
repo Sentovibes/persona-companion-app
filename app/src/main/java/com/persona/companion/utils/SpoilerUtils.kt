@@ -113,6 +113,10 @@ class SpoilerGuard(
             currentDays[gameId]
         )
 
+    /** Party members who join later in the story, until your saved day reaches their join date. */
+    fun hidesTeammate(gameId: String, teammate: com.persona.companion.models.Teammate): Boolean =
+        SpoilerUtils.isSpoilerNow(enabled, teammate.spoiler == true, teammate.joins, currentDays[gameId])
+
     /** Only links the name lists match are ever hidden. */
     fun hidesLink(gameId: String, arcana: String, characterName: String? = null): Boolean =
         SpoilerUtils.isSpoilerSocialLink(arcana, characterName) &&

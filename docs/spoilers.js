@@ -83,3 +83,8 @@ async function loadSpoilerDates() {
 }
 
 document.addEventListener('DOMContentLoaded', loadSpoilerDates);
+
+/* Party members who join later in the story, until your saved day reaches their join date. */
+function hidesTeammate(gameId, member) {
+    return isSpoilerNow(S.settings.noSpoilersMode, member.spoiler === true, member.joins, S.currentDays[gameId]);
+}

@@ -657,7 +657,8 @@ function buildCategoryScreen() {
         { title:'Personas & Fusion', icon:'Personas', parts:[
             { label:'Personas', action:list('personas') },
             { label:'Fusion', action:()=>openFusion() },
-            { label:'Skills', action:list('skills') } ] },
+            { label:'Skills', action:list('skills') },
+            { label:'Party', action:guide('party') } ] },
         { title:'Requests & Quests', icon:'Requests & Quests', parts:[
             { label:'Checklist', action:list('requests') },
             { label:'Quest guides', action:guide('quest') } ] },
@@ -5319,7 +5320,7 @@ async function buildGuidesScreen() {
     document.getElementById('guidesScreenTitle').textContent = `${game?.title || 'Game'} Guides`;
     
     // Update subtab pills
-    ['boss','quest','day'].forEach(tab => {
+    ['boss','quest','day','party'].forEach(tab => {
         const btn = document.getElementById('guideTab' + tab.charAt(0).toUpperCase() + tab.slice(1));
         if (btn) btn.classList.toggle('active', S.guideTab === tab);
     });
@@ -5333,7 +5334,61 @@ async function buildGuidesScreen() {
         await renderQuestGuides(container, color);
     } else if (S.guideTab === 'day') {
         await renderDayGuides(container, color);
+    } else if (S.guideTab === 'party') {
+        await renderPartyGuide(container, color);
     }
+}
+
+/* ── Party members (mirrors Android PartyScreen) ───────────────────────────── */
+async function renderPartyGuide(container, color) {
+    const gameId = S.game;
+    if (!S.guidesData.party) {
+        try {
+            const r = await fetch('./data/guides/teammates.json');
+            if (!r.ok) throw new Error(r.statusText);
+            S.guidesData.party = await r.json();
+        } catch (e) {
+            container.innerHTML = `<div class="empty-state">Failed to load the party guide: ${escHtml(e.message)}</div>`;
+            return;
+        }
+    }
+    await ensureSkillsLoaded();
+    if (S.game !== gameId || S.guideTab !== 'party') return;
+    const guide = S.guidesData.party[gameId] || {};
+    const elements = {};
+    (S.rawData[`skills_${gameId}`] || []).forEach(s => { if (s?.name && !elements[s.name]) elements[s.name] = s.element || ''; });
+    const members = guide.members || [];
+    const shown = members.filter(m => !hidesTeammate(gameId, m));
+    const hidden = members.length - shown.length;
+    const learn = s => {
+        if (!s) return '';
+        const lv = Number(s.level);
+        if (s.how && s.how !== 'level') return lv >= 1 ? `Lv ${Math.floor(lv)} · ${s.how}` : s.how;
+        return !(lv >= 1) ? 'Innate' : `Lv ${Math.floor(lv)}`;
+    };
+    const skillRow = (name, s, i) => `<li class="party-skill">${i ? `<span class="party-n">${i}</span>` : ''}<span class="party-skill-name">${escHtml(name)}${elements[name] ? ` <span class="boss-plan-lvl">${escHtml(elements[name])}</span>` : ''}</span><span class="party-learn">${escHtml(learn(s))}</span></li>`;
+    const card = m => {
+        const learnset = Object.fromEntries((m.skills || []).map(s => [s.name, s]));
+        const keep = m.build?.keep || [];
+        const line = [m.weak?.length ? `Weak: ${m.weak.join(', ')}` : '', m.resists?.length ? `Resists: ${m.resists.join(', ')}` : ''].filter(Boolean).join(' · ');
+        return `<details class="section-card party-card">
+            <summary><strong>${escHtml(m.name)}</strong>${m.role ? `<span class="party-role">${escHtml(m.role)}</span>` : ''}${line ? `<span class="party-role">${escHtml(line)}</span>` : ''}</summary>
+            ${(m.personas || []).length ? `<div class="boss-section-label" style="color:${color}">Personas</div><ul class="party-list">${m.personas.map(p => `<li>${escHtml(p.name)}${p.how ? ` <span class="party-role">${escHtml(p.how)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+            ${keep.length ? `<div class="boss-section-label" style="color:${color}">Suggested ${keep.length} skills</div><ol class="party-list">${keep.map((k, i) => skillRow(k, learnset[k], i + 1)).join('')}</ol>` : ''}
+            ${m.build?.why ? `<p class="party-note">${escHtml(m.build.why)}</p>` : ''}
+            ${(m.build?.forget || []).length ? `<div class="boss-section-label" style="color:${color}">Forget when asked</div><p class="party-text">${escHtml(m.build.forget.join(', '))}</p>` : ''}
+            ${(m.tips || []).length ? `<div class="boss-section-label" style="color:${color}">Tips</div><ul class="party-tips">${m.tips.map(t => `<li>${escHtml(t)}</li>`).join('')}</ul>` : ''}
+            ${m.notes ? `<p class="party-note">${escHtml(m.notes)}</p>` : ''}
+            ${(m.skills || []).length ? `<details class="party-all"><summary>All ${m.skills.length} skills it learns</summary><ul class="party-list">${m.skills.map(s => skillRow(s.name, s)).join('')}</ul></details>` : ''}
+        </details>`;
+    };
+    const boosts = guide.boosts || [];
+    container.innerHTML = `
+        ${boosts.length || guide.notes ? `<div class="section-card"><div class="section-title">Making the party stronger</div>
+            ${boosts.map(b => `<div class="party-boost"><strong style="color:${color}">${escHtml(b.name)}</strong>${b.effect ? `<p class="party-text">${escHtml(b.effect)}</p>` : ''}${b.how ? `<p class="party-note">${escHtml(b.how)}</p>` : ''}</div>`).join('')}
+            ${guide.notes ? `<p class="party-note">${escHtml(guide.notes)}</p>` : ''}</div>` : ''}
+        ${shown.map(card).join('') || '<div class="empty-state">No party guide for this game yet.</div>'}
+        ${hidden ? `<p class="party-note">${hidden} more join${hidden === 1 ? 's' : ''} later. No Spoilers Mode hides them until your saved day gets there.</p>` : ''}`;
 }
 
 function setGuideTab(tab) {

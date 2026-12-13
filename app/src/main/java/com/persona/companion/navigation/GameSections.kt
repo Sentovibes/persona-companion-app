@@ -40,6 +40,7 @@ object GameSections {
     const val PERSONAS = "personas"
     const val FUSION = "fusion"
     const val SKILLS = "skills"
+    const val PARTY = "party"
     const val REQUEST_LIST = "requests"
     const val ENEMIES = "enemies"
     const val BOSSES = "bosses"
@@ -68,7 +69,8 @@ object GameSections {
             GameSection.PERSONAS -> listOfNotNull(
                 SectionPart(PERSONAS, "Personas", Icons.AutoMirrored.Filled.MenuBook, Screen.PersonaList.createRoute(seriesId, gameId)),
                 SectionPart(FUSION, "Fusion", Icons.Default.AutoAwesome, Screen.Fusion.createRoute(seriesId, gameId)),
-                game.skillPath?.let { SectionPart(SKILLS, "Skills", Icons.Default.Style, Screen.SkillList.createRoute(seriesId, gameId)) }
+                game.skillPath?.let { SectionPart(SKILLS, "Skills", Icons.Default.Style, Screen.SkillList.createRoute(seriesId, gameId)) },
+                SectionPart(PARTY, "Party", Icons.Default.Groups, Screen.Party.createRoute(seriesId, gameId))
             )
             GameSection.REQUESTS -> listOfNotNull(
                 game.requestPath?.let { SectionPart(REQUEST_LIST, "Checklist", Icons.AutoMirrored.Filled.Assignment, Screen.RequestList.createRoute(seriesId, gameId)) }

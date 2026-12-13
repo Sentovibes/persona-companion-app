@@ -151,6 +151,10 @@ sealed class Screen(val route: String) {
             "day_guide/$seriesId/$gameId" + (date?.let { "?date=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")
     }
 
+    object Party : Screen("party/{seriesId}/{gameId}") {
+        fun createRoute(seriesId: String, gameId: String) = "party/$seriesId/$gameId"
+    }
+
     object GameCalendar : Screen("calendar/{seriesId}/{gameId}") {
         fun createRoute(seriesId: String, gameId: String) = "calendar/$seriesId/$gameId"
     }
@@ -525,6 +529,20 @@ fun NavGraph(navController: NavHostController) {
                     navController.navigate(Screen.NegotiationGuide.createRoute(seriesId, gameId))
                 }
             )
+        }
+
+        composable(
+            route = Screen.Party.route,
+            arguments = listOf(
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("gameId")   { type = NavType.StringType }
+            )
+        ) { back ->
+            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
+            val gameId   = back.arguments?.getString("gameId")    ?: return@composable
+            SectionScaffold(navController, seriesId, gameId, GameSection.PERSONAS, GameSections.PARTY) {
+                com.persona.companion.ui.screens.PartyScreen(seriesId, gameId, onBack = { navController.popBackStack() })
+            }
         }
 
         composable(

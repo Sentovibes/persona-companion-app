@@ -184,4 +184,19 @@ object JsonLoader {
             emptyList()
         }
     }
+
+    /** Party member builds by game id. */
+    fun loadTeammates(context: Context, path: String = "data/guides/teammates.json"): Map<String, com.persona.companion.models.TeammateGuide> {
+        return try {
+            context.assets.open(path).bufferedReader().use { reader ->
+                val type = TypeToken.getParameterized(
+                    Map::class.java, String::class.java, com.persona.companion.models.TeammateGuide::class.java
+                ).type
+                gson.fromJson(reader, type) ?: emptyMap()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading teammates from '$path': ${e.message}", e)
+            emptyMap()
+        }
+    }
 }
