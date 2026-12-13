@@ -2752,3 +2752,10 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .party-boost { margin-top: 8px; }
 .party-all { margin-top: 8px; }
 .party-all summary { cursor: pointer; color: var(--text2); font-size: .85rem; }
+
+/* Party tab: build for a fight */
+.party-fight-pick select { width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--raised); color: var(--text); border: 1px solid var(--hairline); font: inherit; }
+.party-fight-label { display: block; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.party-tag { display: inline-block; align-self: flex-start; width: fit-content; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--text2); border: 1px solid var(--hairline); vertical-align: middle; }
+.party-tag-bring { color: #111; border-color: transparent; }
+.party-tag-hit { color: #81C784; border-color: #81C784; }

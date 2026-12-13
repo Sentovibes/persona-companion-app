@@ -3604,7 +3604,8 @@
             "Guard the turn after Power Charge",
             "If Red Wall blocks Fire, just attack physically until it wears off"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Yukiko's Shadow",
@@ -3639,7 +3640,8 @@
             "Have Chie Guard against Burn to Ashes (she's weak to Fire)",
             "Cure Fear from Terror Voice right away; Shivering Rondo punishes it"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Contrarian King (Optional Dungeon Boss)",
@@ -3704,7 +3706,8 @@
           "tips": [
             "He cycles Power Charge -> Rebellion -> Tarukaja -> Single Shot; Guard before it"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Shadow Kanji, Nice Guy & Tough Guy",
@@ -3741,7 +3744,8 @@
             "Never use Elec on Shadow Kanji (drained)",
             "Guard by default when he Power Charges into Swift Strike"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Intolerant Officer (Optional Dungeon Boss)",
@@ -3802,7 +3806,8 @@
             "Stagnant Air precedes Virus Wave - cure poison quickly",
             "Skip the All-Out Attack after a knockdown and fire another Agi"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Rise's Shadow",
@@ -3835,7 +3840,8 @@
             "Have the Fire-weak member Guard during her Fire turns",
             "Save consumables: HP/SP refill before Teddie, items don't"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Shadow Teddie",
@@ -3869,7 +3875,8 @@
             "When he charges up (Ultra Charge), hit hard once then everyone Guard",
             "Clear Dizzy before Nihil Hand - it kills dizzy allies"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Momentary Child (Optional Dungeon Boss)",
@@ -3924,7 +3931,8 @@
           "tips": [
             "Hands heal it and get re-summoned; damage both so it dies before more heals"
           ]
-        }
+        },
+        "date": "8/12"
       },
       {
         "name": "Shadow Mitsuo / Mitsuo the Hero",
@@ -3959,7 +3967,8 @@
             "Guard allies weak to the element he just walled; he'll attack with it",
             "Burst him while he chants Whisper/Chant/Prayer to stop the shell"
           ]
-        }
+        },
+        "date": "8/12"
       },
       {
         "name": "Escapist Soldier (Optional Dungeon Boss)",
@@ -4018,7 +4027,8 @@
             "Power Charge telegraphs Herculean Strike - Guard",
             "Burn it down quickly; low HP triggers Last Resort (heavy Almighty)"
           ]
-        }
+        },
+        "date": "10/5"
       },
       {
         "name": "Shadow Naoto",
@@ -4052,7 +4062,8 @@
             "Heal immediately after Galgalim Eyes drops someone to 1 HP",
             "Avoid Fire (resisted)"
           ]
-        }
+        },
+        "date": "10/5"
       },
       {
         "name": "World Balance",
@@ -4080,7 +4091,8 @@
           "tips": [
             "Guard the ally it targets after Mind Charge; weakness hits give it extra turns"
           ]
-        }
+        },
+        "date": "11/20"
       },
       {
         "name": "Extreme Vessel",
@@ -4146,7 +4158,8 @@
             "Use Direct Command so allies don't waste turns",
             "When Control hits, swap Yu to a Phys-resistant Persona and Guard"
           ]
-        }
+        },
+        "date": "11/20"
       },
       {
         "name": "Envious Giant",
@@ -4176,7 +4189,8 @@
           "tips": [
             "High Counter can reflect physicals - keep HP topped"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Lost Okina",
@@ -4243,7 +4257,8 @@
             "Conserve SP; heal up on the final turn before he drops",
             "Elec-null/repel Personas blank his Maziodyne"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Ameno-sagiri",
@@ -4277,7 +4292,8 @@
             "Use the 2 fog turns to heal and buff, then Guard as it clears",
             "Quake can knock allies down; keep HP high below 25%"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Neo Minotaur",
@@ -4302,7 +4318,8 @@
           "tips": [
             "Opens with Rampage - heal with Yukiko/Teddie after"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "Sleeping Table",
@@ -4331,7 +4348,8 @@
           "tips": [
             "Evil Smile -> Ghastly Wail: cure Fear before its next turn"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "Izanami",
@@ -4396,7 +4414,8 @@
             "No Elec attacks (drained)",
             "Cure every ailment instantly"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "The Reaper (P4G / P4)",
@@ -4518,7 +4537,8 @@
           "tips": [
             "Kill summons first, then go for All-Outs; it acts twice per turn"
           ]
-        }
+        },
+        "date": "2/13"
       },
       {
         "name": "Heaven's Giant",
@@ -4543,7 +4563,8 @@
           "tips": [
             "Break an element, then hit 4-5 -dynes; Guard if no one can attack"
           ]
-        }
+        },
+        "date": "2/13"
       }
     ]
   },
@@ -4640,7 +4661,8 @@
             "Guard the turn after Power Charge",
             "It resists Physical in the original P4: stick to magic for damage"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Yukiko's Shadow",
@@ -4674,7 +4696,8 @@
             "Have Chie Guard against Burn to Ashes (she's weak to Fire)",
             "Cure Fear from Terror Voice right away; Shivering Rondo punishes it"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Contrarian King (Optional Dungeon Boss)",
@@ -4739,7 +4762,8 @@
           "tips": [
             "He cycles Power Charge -> Rebellion -> Tarukaja -> Single Shot; Guard before it"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Shadow Kanji, Nice Guy & Tough Guy",
@@ -4774,7 +4798,8 @@
             "Never use Elec on Shadow Kanji (drained)",
             "Guard by default when he Power Charges into Swift Strike"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Intolerant Officer (Optional Dungeon Boss)",
@@ -4835,7 +4860,8 @@
             "Stagnant Air precedes Virus Wave - cure poison quickly",
             "Skip the All-Out Attack after a knockdown and fire another Agi"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Rise's Shadow",
@@ -4868,7 +4894,8 @@
             "Have the Fire-weak member Guard during her Fire turns",
             "Save consumables: HP/SP refill before Teddie, items don't"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Shadow Teddie",
@@ -4902,7 +4929,8 @@
             "When he charges up (Ultra Charge), hit hard once then everyone Guard",
             "Clear Dizzy before Nihil Hand - it kills dizzy allies"
           ]
-        }
+        },
+        "date": "7/9"
       },
       {
         "name": "Momentary Child (Optional Dungeon Boss)",
@@ -4957,7 +4985,8 @@
           "tips": [
             "Hands heal it and get re-summoned; damage both so it dies before more heals"
           ]
-        }
+        },
+        "date": "8/12"
       },
       {
         "name": "Shadow Mitsuo / Mitsuo the Hero",
@@ -4992,7 +5021,8 @@
             "Guard allies weak to the element he just walled; he'll attack with it",
             "Burst him while he chants Whisper/Chant/Prayer to stop the shell"
           ]
-        }
+        },
+        "date": "8/12"
       },
       {
         "name": "Escapist Soldier (Optional Dungeon Boss)",
@@ -5051,7 +5081,8 @@
             "Power Charge telegraphs Herculean Strike - Guard",
             "Burn it down quickly; low HP triggers Last Resort (heavy Almighty)"
           ]
-        }
+        },
+        "date": "10/5"
       },
       {
         "name": "Shadow Naoto",
@@ -5085,7 +5116,8 @@
             "Heal immediately after Galgalim Eyes drops someone to 1 HP",
             "Avoid Fire (resisted)"
           ]
-        }
+        },
+        "date": "10/5"
       },
       {
         "name": "World Balance",
@@ -5113,7 +5145,8 @@
           "tips": [
             "Guard the ally it targets after Mind Charge; weakness hits give it extra turns"
           ]
-        }
+        },
+        "date": "11/20"
       },
       {
         "name": "Extreme Vessel",
@@ -5179,7 +5212,8 @@
             "Use Direct Command so allies don't waste turns",
             "When Control hits, swap Yu to a Phys-resistant Persona and Guard"
           ]
-        }
+        },
+        "date": "11/20"
       },
       {
         "name": "Envious Giant",
@@ -5209,7 +5243,8 @@
           "tips": [
             "High Counter can reflect physicals - keep HP topped"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Lost Okina",
@@ -5276,7 +5311,8 @@
             "Conserve SP; heal up on the final turn before he drops",
             "Elec-null/repel Personas blank his Maziodyne"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Ameno-sagiri",
@@ -5310,7 +5346,8 @@
             "Use the 2 fog turns to heal and buff, then Guard as it clears",
             "Quake can knock allies down; keep HP high below 25%"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Neo Minotaur",
@@ -5335,7 +5372,8 @@
           "tips": [
             "Opens with Rampage - heal with Yukiko/Teddie after"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "Sleeping Table",
@@ -5364,7 +5402,8 @@
           "tips": [
             "Evil Smile -> Ghastly Wail: cure Fear before its next turn"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "Izanami",
@@ -5429,7 +5468,8 @@
             "No Elec attacks (drained)",
             "Cure every ailment instantly"
           ]
-        }
+        },
+        "date": "3/20"
       },
       {
         "name": "The Reaper (P4G / P4)",
@@ -5534,7 +5574,8 @@
             "Don't burn SP early; save it for debuffs after the Trophy is gone",
             "Guard the turn after he winds up Gold Medal Spike"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Shadow Madarame (Azazel) & False Artworks",
@@ -5571,7 +5612,8 @@
             "Artist's Grace makes one ally weak to everything for a turn: heal that ally",
             "Single-target the Ersatz weaknesses and Baton Pass; avoid AoE spells"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Shadow Kaneshiro (Bael) & Piggytron",
@@ -5606,7 +5648,8 @@
             "Guard when Piggytron announces it is spinning faster (March of the Piggy)",
             "Kaneshiro also casts Lullaby (Sleep); carry wake-up/cure options"
           ]
-        }
+        },
+        "date": "7/8"
       },
       {
         "name": "Cognitive Wakaba Isshiki (Sphinx)",
@@ -5643,7 +5686,8 @@
             "Pick the Ballista operator before the fight; when grounded she takes 5x Phys",
             "Swap out anyone afflicted with Despair rather than wasting a turn"
           ]
-        }
+        },
+        "date": "8/20"
       },
       {
         "name": "Cognitive Sugimura (Haru's Fiance)",
@@ -5676,7 +5720,8 @@
             "Open with multi-target attacks to down everyone for an All-Out Attack",
             "Finish Sugimura with Psy once the robots are out"
           ]
-        }
+        },
+        "date": "10/10"
       },
       {
         "name": "Shadow Okumura (Mammon) & Corporate Waves",
@@ -5713,7 +5758,8 @@
             "Train Baton Pass (darts) and technicals (billiards) before the palace",
             "Cutscenes count against the 30-minute timer; don't dither in menus"
           ]
-        }
+        },
+        "date": "10/10"
       },
       {
         "name": "Goro Akechi (Confidant Duel)",
@@ -5781,7 +5827,8 @@
             "Don't act while the roulette spins; Penalty drops you to 1 HP",
             "Heal to full before her HP hits about half (Berserker Dance)"
           ]
-        }
+        },
+        "date": "11/17"
       },
       {
         "name": "Black Mask (Goro Akechi)",
@@ -5817,7 +5864,8 @@
             "He focuses Joker; keep a healer ready on Joker",
             "Expect Maragion fire later; Yusuke is weak to it, bench him or prep"
           ]
-        }
+        },
+        "date": "12/17"
       },
       {
         "name": "Shadow Shido (Samael) & Beast of Human Sacrifice",
@@ -5854,7 +5902,8 @@
             "Keep everyone above ~300 HP vs Samael's three actions",
             "Joker fights alone at the end; give him a Persona with no weaknesses"
           ]
-        }
+        },
+        "date": "12/17"
       },
       {
         "name": "Holy Grail & Depths of Mementos",
@@ -5888,7 +5937,8 @@
             "Send Ryuji or Morgana to cut the threads feeding Will of the People",
             "Guard or buff defence the turn after Gathering Light"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Yaldabaoth (God of Control)",
@@ -5923,7 +5973,8 @@
             "Kill Arms quickly; they return at 50% HP",
             "Guard when Divine Apex is charging"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Caroline & Justine (The Twins Superboss)",
@@ -6026,7 +6077,8 @@
             "Swap out whoever Azathoth targets to dodge Demon Chaos",
             "Adam Kadmon's charged hit leaves you at 1 HP; focus Maruki"
           ]
-        }
+        },
+        "date": "2/2"
       },
       {
         "name": "Lavenza (3rd Semester Ultimate Superboss)",
@@ -6141,7 +6193,8 @@
             "Don't burn SP early; save it for debuffs after the Trophy is gone",
             "Guard the turn after he winds up Gold Medal Spike"
           ]
-        }
+        },
+        "date": "4/29"
       },
       {
         "name": "Shadow Madarame (Azazel) & False Artworks",
@@ -6175,7 +6228,8 @@
             "Kill revived parts immediately; they return at 25% HP",
             "Artist's Grace makes one ally weak to everything for a turn: heal that ally"
           ]
-        }
+        },
+        "date": "6/4"
       },
       {
         "name": "Shadow Kaneshiro (Bael) & Piggytron",
@@ -6210,7 +6264,8 @@
             "Conserve SP in the opening; Kaneshiro alone is weak",
             "Guard when Piggytron announces it is spinning faster (March of the Piggy)"
           ]
-        }
+        },
+        "date": "7/8"
       },
       {
         "name": "Cognitive Wakaba Isshiki (Sphinx)",
@@ -6247,7 +6302,8 @@
             "Pick the Ballista operator before the fight; when grounded she takes 5x Phys",
             "Swap out anyone afflicted with Despair rather than wasting a turn"
           ]
-        }
+        },
+        "date": "8/20"
       },
       {
         "name": "Cognitive Sugimura (Haru's Fiance)",
@@ -6280,7 +6336,8 @@
             "Open with multi-target attacks to down everyone for an All-Out Attack",
             "Finish Sugimura with Psy once the robots are out"
           ]
-        }
+        },
+        "date": "10/10"
       },
       {
         "name": "Shadow Okumura (Mammon) & Corporate Waves",
@@ -6314,7 +6371,8 @@
             "Waves don't reset in P5, but the 30-minute timer still kills you",
             "Guard when Execurobo or Okumura charges up a big attack"
           ]
-        }
+        },
+        "date": "10/10"
       },
       {
         "name": "Shadow Sae (Leviathan / Sae Niijima)",
@@ -6348,7 +6406,8 @@
             "Don't act while the roulette spins; Penalty drops you to 1 HP",
             "Heal to full before her HP hits about half (Berserker Dance)"
           ]
-        }
+        },
+        "date": "11/17"
       },
       {
         "name": "Black Mask (Goro Akechi)",
@@ -6384,7 +6443,8 @@
             "He focuses Joker; keep a healer ready on Joker",
             "Expect Maragion fire later; Yusuke is weak to it, bench him or prep"
           ]
-        }
+        },
+        "date": "12/17"
       },
       {
         "name": "Shadow Shido (Samael) & Beast of Human Sacrifice",
@@ -6420,7 +6480,8 @@
             "Guard on the turn after a charge-up (Beast and Tomb)",
             "Keep everyone above ~300 HP vs Samael's three actions"
           ]
-        }
+        },
+        "date": "12/17"
       },
       {
         "name": "Holy Grail & Depths of Mementos",
@@ -6454,7 +6515,8 @@
             "Send Ryuji or Morgana to cut the threads feeding Will of the People",
             "Guard or buff defence the turn after Gathering Light"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Yaldabaoth (God of Control)",
@@ -6489,7 +6551,8 @@
             "Kill Arms quickly; they return at 50% HP",
             "Guard when Divine Apex is charging"
           ]
-        }
+        },
+        "date": "12/24"
       },
       {
         "name": "Caroline & Justine (The Twins Superboss)",

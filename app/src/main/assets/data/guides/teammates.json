@@ -1492,7 +1492,8 @@
           "No weaknesses or resistances.",
           "Do not invest much: he leaves after 10/4."
         ],
-        "notes": "He officially joins 9/2 but can first enter Tartarus 9/3."
+        "notes": "He officially joins 9/2 but can first enter Tartarus 9/3.",
+        "leaves": "10/4"
       }
     ]
   },
@@ -2617,7 +2618,8 @@
           "No weaknesses or resistances.",
           "Do not invest much: he leaves the party in early October."
         ],
-        "notes": "He may only be usable in Tartarus from 9/3."
+        "notes": "He may only be usable in Tartarus from 9/3.",
+        "leaves": "10/4"
       }
     ]
   },
@@ -3759,7 +3761,8 @@
           "No weaknesses or resistances.",
           "Do not invest much: he leaves the party in early October."
         ],
-        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. He may only be usable in Tartarus from 9/3."
+        "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. He may only be usable in Tartarus from 9/3.",
+        "leaves": "10/4"
       }
     ]
   },
@@ -7552,7 +7555,9 @@
           "Rank 4 phone choice also unlocks Jazz Jin; Jazz Jin stat boosts on Akechi do not carry into New Game+.",
           "Trait Tactical Spirit upgrades to Ingenious Spirit with Hereward."
         ],
-        "notes": "Weak/resists are for Robin Hood. 'Laevateinn' is not in the app skill list. Hereward's unlock details come from a single guide."
+        "notes": "Weak/resists are for Robin Hood. 'Laevateinn' is not in the app skill list. Hereward's unlock details come from a single guide.",
+        "leaves": "11/20",
+        "rejoins": "1/9"
       },
       {
         "name": "Kasumi Yoshizawa",
@@ -8921,7 +8926,8 @@
           "Leaves the party once Sae's Palace is cleared; do not invest in him long term.",
           "Justice rank 6 (10/29) gives Baton Touch, Follow Up, Detective Talk and Harisen Recovery.",
           "Megidolaon (67) and Debilitate (70) are usually out of reach before he leaves."
-        ]
+        ],
+        "leaves": "11/20"
       }
     ]
   }

@@ -5370,6 +5370,7 @@ async function renderPartyGuide(container, color) {
     await ensureSkillsLoaded();
     if (S.game !== gameId || S.guideTab !== 'party') return;
     const guide = S.guidesData.party[gameId] || {};
+    if (await renderPartyFight(container, color, guide)) return;
     const elements = {};
     (S.rawData[`skills_${gameId}`] || []).forEach(s => { if (s?.name && !elements[s.name]) elements[s.name] = s.element || ''; });
     const members = guide.members || [];
@@ -5399,6 +5400,7 @@ async function renderPartyGuide(container, color) {
     };
     const boosts = guide.boosts || [];
     container.innerHTML = `
+        ${await partyFightPickerHtml(gameId, color)}
         ${boosts.length || guide.notes ? `<div class="section-card"><div class="section-title">Making the party stronger</div>
             ${boosts.map(b => `<div class="party-boost"><strong style="color:${color}">${escHtml(b.name)}</strong>${b.effect ? `<p class="party-text">${escHtml(b.effect)}</p>` : ''}${b.how ? `<p class="party-note">${escHtml(b.how)}</p>` : ''}</div>`).join('')}
             ${guide.notes ? `<p class="party-note">${escHtml(guide.notes)}</p>` : ''}</div>` : ''}
@@ -5544,45 +5546,6 @@ function renderBossPrep(b, color) {
 /* ── Boss Team Planner ─────────────────────────────────────────────────────── */
 /* Ranks Personas against a boss like the Android planner and the AI boss helper:
    hit its weakness, guard against what it casts, avoid elements it blocks. */
-const BOSS_ELEMENTS = {
-    p3: ['Slash','Strike','Pierce','Fire','Ice','Elec','Wind','Light','Dark','Almighty'],
-    p4: ['Phys','Fire','Ice','Elec','Wind','Light','Dark','Almighty'],
-    p5: ['Phys','Gun','Fire','Ice','Elec','Wind','Psy','Nuke','Bless','Curse']
-};
-const BOSS_NOT_ATTACK = new Set(['almighty','ailment','recovery','support','passive','special']);
-const BOSS_IMMUNE = new Set(['Nu','Rp','Dr']);
-const bossPlanOpen = new Set();
-const bossPlanKey = b => `${S.game}:${b?.name}`;
-
-function bossElements(gameId) {
-    return BOSS_ELEMENTS[(gameId || '').slice(0, 2)] || BOSS_ELEMENTS.p4;
-}
-
-/* Skill element as written in skill files ("Nuclear") to the affinity column ("Nuke"). */
-function bossNormalizeElement(gameId, raw) {
-    let key = String(raw || '').trim().toLowerCase();
-    if (!key || BOSS_NOT_ATTACK.has(key)) return null;
-    const p5 = gameId.startsWith('p5');
-    const alias = { nuclear: 'nuke', electric: 'elec', psychic: 'psy',
-        physical: gameId.startsWith('p3') ? null : 'phys',
-        light: p5 ? 'bless' : 'light', dark: p5 ? 'curse' : 'dark',
-        bless: p5 ? 'bless' : 'light', curse: p5 ? 'curse' : 'dark' };
-    if (key in alias) key = alias[key];
-    if (!key) return null;
-    return bossElements(gameId).find(e => e !== 'Almighty' && e.toLowerCase() === key) || null;
-}
-
-/* Enemy files use r = Resist and p = Repel (Persona files use s and r). */
-function bossEnemyAffinities(gameId, resists) {
-    const cols = bossElements(gameId), out = {};
-    const map = { w: 'Wk', s: 'Rs', r: 'Rs', n: 'Nu', _: 'Nu', p: 'Rp', d: 'Dr', a: 'Dr' };
-    String(resists || '').split('').forEach((c, i) => {
-        const label = map[c.toLowerCase()];
-        if (label && i < cols.length && cols[i] !== 'Almighty') out[cols[i]] = label;
-    });
-    return out;
-}
-
 function bossPersonaAffinities(p, gameId) {
     const a = parsePersonaAffinities(p, gameId), out = {};
     const put = (list, label) => (list || []).forEach(e => { out[String(e).trim().toLowerCase()] = label; });
@@ -5590,56 +5553,9 @@ function bossPersonaAffinities(p, gameId) {
     return out;
 }
 
-function bossElementsInText(gameId, text) {
-    if (!text || /^\s*none/i.test(text)) return [];
-    const found = new Set();
-    for (const w of String(text).toLowerCase().match(/[a-z]+/g) || []) {
-        if (w === 'physical' || w === 'phys') {
-            (gameId.startsWith('p3') ? ['Slash','Strike','Pierce'] : ['Phys']).forEach(e => found.add(e));
-            continue;
-        }
-        const e = bossNormalizeElement(gameId, w);
-        if (e) found.add(e);
-    }
-    return [...found];
-}
-
-/* The enemy entry a boss guide title refers to, e.g. "Yosuke's Shadow" to "Shadow Yosuke". */
-function bossMatchEnemy(title, enemies) {
-    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const base = String(title).split(' (')[0].trim();
-    const variants = [title, base, ...base.split(/\s*(?:&|,|\/| and )\s*/).map(v => v.trim()).filter(Boolean)];
-    let m = base.match(/^(.+?)['’]s Shadow$/i);
-    if (m) variants.push(`Shadow ${m[1]}`);
-    m = base.match(/^Shadow (.+)$/i);
-    if (m) variants.push(`${m[1]}'s Shadow`);
-    for (const v of variants) {
-        const key = norm(v);
-        const hit = key && enemies.find(e => norm(e.name) === key);
-        if (hit) return hit;
-    }
-    const titleKey = norm(base);
-    return enemies.filter(e => norm(e.name).length >= 4 && titleKey.includes(norm(e.name)))
-        .sort((a, b) => b.name.length - a.name.length)[0] || null;
-}
-
 function planBossTeam(gameId, boss, enemy, personaMap, skillEl, levelCap, limit = 3) {
-    const enemyAff = bossEnemyAffinities(gameId, enemy?.resists);
-    let weaknesses = Object.keys(enemyAff).filter(k => enemyAff[k] === 'Wk');
-    if (!weaknesses.length) {
-        const w = Array.isArray(boss.weaknesses) ? boss.weaknesses.join(', ') : boss.weaknesses;
-        weaknesses = bossElementsInText(gameId, w);
-    }
-    const attacks = new Set();
-    (enemy?.skills || []).forEach(sk => { const e = bossNormalizeElement(gameId, skillEl[sk]); if (e) attacks.add(e); });
-    if (!attacks.size) {
-        // Many bosses have no skill data; their guide names what they cast
-        for (const m of String(boss.strategy || '').matchAll(/\b([A-Za-z]+)\s+(?:damage|attacks?|skills?|magic|spells?)\b/gi)) {
-            const e = bossNormalizeElement(gameId, m[1]);
-            if (e) attacks.add(e);
-        }
-    }
-    const blocked = Object.fromEntries(Object.entries(enemyAff).filter(([, v]) => v !== 'Wk'));
+    const { weaknesses, attacks: attackList, blocked } = bossFight(gameId, boss, enemy, skillEl);
+    const attacks = new Set(attackList);
     const hasBlocked = Object.keys(blocked).length > 0;
     const cap = Math.min(99, Math.max(1, levelCap));
 
@@ -7120,7 +7036,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '692';
+const APP_BUILD_VERSION = '693';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -7269,7 +7185,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');
