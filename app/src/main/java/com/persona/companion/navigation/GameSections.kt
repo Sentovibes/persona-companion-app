@@ -5,6 +5,7 @@ import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
@@ -33,6 +34,7 @@ data class SectionPart(val key: String, val label: String, val icon: ImageVector
 
 object GameSections {
     const val TODAY = "today"
+    const val CALENDAR = "calendar"
     const val CLASSROOM = "classroom"
     const val LINKS = "links"
     const val PERSONAS = "personas"
@@ -54,6 +56,7 @@ object GameSections {
         return when (section) {
             GameSection.TODAY -> listOfNotNull(
                 SectionPart(TODAY, "Today", Icons.Default.Event, Screen.DayGuide.createRoute(seriesId, gameId)),
+                SectionPart(CALENDAR, "Calendar", Icons.Default.CalendarMonth, Screen.GameCalendar.createRoute(seriesId, gameId)),
                 if (gameId in CLASSROOM_GAMES) SectionPart(
                     CLASSROOM, if (isP5) "Class & Quiz" else "Classroom", Icons.Default.School,
                     Screen.ClassroomAnswers.createRoute(seriesId, gameId)

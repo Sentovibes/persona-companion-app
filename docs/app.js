@@ -7050,7 +7050,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_BUILD_VERSION = '690';
+const APP_BUILD_VERSION = '691';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

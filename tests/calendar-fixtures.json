@@ -1,0 +1,745 @@
+{
+  "p3fes": {
+    "from": "9/10",
+    "whole": {
+      "daysLeft": 291,
+      "freeDays": 223,
+      "deadlines": 11,
+      "examDays": 20
+    },
+    "fromDay": {
+      "daysLeft": 145,
+      "freeDays": 114,
+      "deadlines": 5,
+      "examDays": 10
+    },
+    "counts": {
+      "April": {
+        "all": 13,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 6,
+        "story": 3,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 5,
+        "story": 2,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 2,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 1,
+        "story": 9,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 3,
+        "story": 10,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 3,
+        "story": 4,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 4,
+        "unlock": 2,
+        "story": 0,
+        "answers": 0
+      },
+      "November": {
+        "all": 30,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 2,
+        "story": 11,
+        "answers": 0
+      },
+      "December": {
+        "all": 31,
+        "deadline": 0,
+        "exam": 6,
+        "unlock": 0,
+        "story": 5,
+        "answers": 0
+      },
+      "January": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 1,
+        "story": 0,
+        "answers": 0
+      },
+      "March": {
+        "all": 2,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 2,
+        "answers": 0
+      }
+    }
+  },
+  "p3p": {
+    "from": "9/10",
+    "whole": {
+      "daysLeft": 290,
+      "freeDays": 219,
+      "deadlines": 16,
+      "examDays": 21
+    },
+    "fromDay": {
+      "daysLeft": 144,
+      "freeDays": 114,
+      "deadlines": 10,
+      "examDays": 11
+    },
+    "counts": {
+      "April": {
+        "all": 13,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 7,
+        "story": 4,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 5,
+        "story": 3,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 7,
+        "story": 3,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 4,
+        "story": 11,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 9,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 4,
+        "story": 4,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 5,
+        "unlock": 1,
+        "story": 1,
+        "answers": 0
+      },
+      "November": {
+        "all": 30,
+        "deadline": 4,
+        "exam": 0,
+        "unlock": 3,
+        "story": 9,
+        "answers": 0
+      },
+      "December": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 6,
+        "unlock": 0,
+        "story": 4,
+        "answers": 0
+      },
+      "January": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 0,
+        "unlock": 2,
+        "story": 1,
+        "answers": 0
+      },
+      "March": {
+        "all": 1,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 1,
+        "answers": 0
+      }
+    }
+  },
+  "p3r": {
+    "from": "9/10",
+    "whole": {
+      "daysLeft": 291,
+      "freeDays": 212,
+      "deadlines": 26,
+      "examDays": 20
+    },
+    "fromDay": {
+      "daysLeft": 145,
+      "freeDays": 112,
+      "deadlines": 14,
+      "examDays": 11
+    },
+    "counts": {
+      "April": {
+        "all": 13,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 6,
+        "story": 3,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 5,
+        "unlock": 5,
+        "story": 2,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 4,
+        "exam": 0,
+        "unlock": 3,
+        "story": 3,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 4,
+        "unlock": 3,
+        "story": 9,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 3,
+        "exam": 0,
+        "unlock": 3,
+        "story": 19,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 3,
+        "exam": 0,
+        "unlock": 2,
+        "story": 5,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 3,
+        "exam": 5,
+        "unlock": 1,
+        "story": 2,
+        "answers": 0
+      },
+      "November": {
+        "all": 30,
+        "deadline": 5,
+        "exam": 0,
+        "unlock": 2,
+        "story": 8,
+        "answers": 0
+      },
+      "December": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 6,
+        "unlock": 1,
+        "story": 6,
+        "answers": 0
+      },
+      "January": {
+        "all": 31,
+        "deadline": 3,
+        "exam": 0,
+        "unlock": 2,
+        "story": 0,
+        "answers": 0
+      },
+      "March": {
+        "all": 2,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 2,
+        "answers": 0
+      }
+    }
+  },
+  "p4": {
+    "from": "8/17",
+    "whole": {
+      "daysLeft": 244,
+      "freeDays": 178,
+      "deadlines": 19,
+      "examDays": 20
+    },
+    "fromDay": {
+      "daysLeft": 121,
+      "freeDays": 84,
+      "deadlines": 13,
+      "examDays": 11
+    },
+    "counts": {
+      "April": {
+        "all": 14,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 2,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 0,
+        "exam": 4,
+        "unlock": 9,
+        "story": 5,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 6,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 2,
+        "story": 4,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 3,
+        "exam": 0,
+        "unlock": 0,
+        "story": 11,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 1,
+        "story": 5,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 3,
+        "exam": 6,
+        "unlock": 2,
+        "story": 4,
+        "answers": 0
+      },
+      "November": {
+        "all": 20,
+        "deadline": 7,
+        "exam": 3,
+        "unlock": 1,
+        "story": 1,
+        "answers": 0
+      },
+      "December": {
+        "all": 25,
+        "deadline": 3,
+        "exam": 2,
+        "unlock": 1,
+        "story": 7,
+        "answers": 0
+      },
+      "March": {
+        "all": 0,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 0,
+        "answers": 0
+      }
+    }
+  },
+  "p4g": {
+    "from": "9/5",
+    "whole": {
+      "daysLeft": 283,
+      "freeDays": 199,
+      "deadlines": 13,
+      "examDays": 25
+    },
+    "fromDay": {
+      "daysLeft": 141,
+      "freeDays": 95,
+      "deadlines": 9,
+      "examDays": 16
+    },
+    "counts": {
+      "April": {
+        "all": 14,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 2,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 0,
+        "exam": 4,
+        "unlock": 9,
+        "story": 4,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 5,
+        "story": 8,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 5,
+        "unlock": 3,
+        "story": 4,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 0,
+        "story": 11,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 1,
+        "story": 5,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 6,
+        "unlock": 2,
+        "story": 5,
+        "answers": 0
+      },
+      "November": {
+        "all": 20,
+        "deadline": 3,
+        "exam": 3,
+        "unlock": 1,
+        "story": 1,
+        "answers": 0
+      },
+      "December": {
+        "all": 25,
+        "deadline": 3,
+        "exam": 2,
+        "unlock": 1,
+        "story": 7,
+        "answers": 0
+      },
+      "January": {
+        "all": 25,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 3,
+        "story": 8,
+        "answers": 0
+      },
+      "February": {
+        "all": 14,
+        "deadline": 2,
+        "exam": 5,
+        "unlock": 0,
+        "story": 3,
+        "answers": 0
+      },
+      "March": {
+        "all": 0,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 0,
+        "answers": 0
+      }
+    }
+  },
+  "p5": {
+    "from": "8/15",
+    "whole": {
+      "daysLeft": 244,
+      "freeDays": 163,
+      "deadlines": 9,
+      "examDays": 12
+    },
+    "fromDay": {
+      "daysLeft": 121,
+      "freeDays": 77,
+      "deadlines": 6,
+      "examDays": 6
+    },
+    "counts": {
+      "April": {
+        "all": 16,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 3,
+        "story": 2,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 0,
+        "exam": 3,
+        "unlock": 3,
+        "story": 8,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 11,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 3,
+        "unlock": 3,
+        "story": 10,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 3,
+        "story": 8,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 1,
+        "story": 12,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 3,
+        "unlock": 2,
+        "story": 12,
+        "answers": 0
+      },
+      "November": {
+        "all": 20,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 1,
+        "story": 2,
+        "answers": 0
+      },
+      "December": {
+        "all": 21,
+        "deadline": 2,
+        "exam": 3,
+        "unlock": 0,
+        "story": 1,
+        "answers": 0
+      },
+      "February": {
+        "all": 2,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 2,
+        "answers": 0
+      },
+      "March": {
+        "all": 1,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 1,
+        "answers": 0
+      }
+    }
+  },
+  "p5r": {
+    "from": "8/27",
+    "whole": {
+      "daysLeft": 268,
+      "freeDays": 178,
+      "deadlines": 9,
+      "examDays": 12
+    },
+    "fromDay": {
+      "daysLeft": 133,
+      "freeDays": 84,
+      "deadlines": 5,
+      "examDays": 6
+    },
+    "counts": {
+      "April": {
+        "all": 16,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 1,
+        "answers": 0
+      },
+      "May": {
+        "all": 31,
+        "deadline": 0,
+        "exam": 3,
+        "unlock": 5,
+        "story": 9,
+        "answers": 0
+      },
+      "June": {
+        "all": 30,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 6,
+        "story": 7,
+        "answers": 0
+      },
+      "July": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 3,
+        "unlock": 1,
+        "story": 11,
+        "answers": 0
+      },
+      "August": {
+        "all": 31,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 2,
+        "story": 10,
+        "answers": 0
+      },
+      "September": {
+        "all": 30,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 2,
+        "story": 13,
+        "answers": 0
+      },
+      "October": {
+        "all": 31,
+        "deadline": 2,
+        "exam": 3,
+        "unlock": 1,
+        "story": 14,
+        "answers": 0
+      },
+      "November": {
+        "all": 20,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 4,
+        "story": 2,
+        "answers": 0
+      },
+      "December": {
+        "all": 21,
+        "deadline": 1,
+        "exam": 3,
+        "unlock": 0,
+        "story": 1,
+        "answers": 0
+      },
+      "January": {
+        "all": 21,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 1,
+        "story": 6,
+        "answers": 0
+      },
+      "February": {
+        "all": 5,
+        "deadline": 1,
+        "exam": 0,
+        "unlock": 0,
+        "story": 3,
+        "answers": 0
+      },
+      "March": {
+        "all": 1,
+        "deadline": 0,
+        "exam": 0,
+        "unlock": 0,
+        "story": 1,
+        "answers": 0
+      }
+    }
+  }
+}

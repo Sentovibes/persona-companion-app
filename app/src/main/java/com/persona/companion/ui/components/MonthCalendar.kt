@@ -41,7 +41,8 @@ fun MonthCalendar(
     viewedDate: String?,
     isCompleted: (String) -> Boolean,
     markerFor: (CalendarCell) -> CalendarMarker?,
-    onOpenDay: (String) -> Unit
+    onOpenDay: (String) -> Unit,
+    isDimmed: (CalendarCell) -> Boolean = { false }
 ) {
     Surface(
         shape = RoundedCornerShape(8.dp),
@@ -83,6 +84,7 @@ fun MonthCalendar(
                                 isToday = cell.date == todayDate,
                                 isViewed = cell.date == viewedDate,
                                 isDone = isCompleted(cell.date),
+                                isDimmed = isDimmed(cell),
                                 onOpenDay = onOpenDay,
                                 modifier = Modifier.weight(1f)
                             )
@@ -129,7 +131,8 @@ private fun DayCell(
     isViewed: Boolean,
     isDone: Boolean,
     onOpenDay: (String) -> Unit,
-    modifier: Modifier
+    modifier: Modifier,
+    isDimmed: Boolean = false
 ) {
     val description = buildList {
         add("$month ${cell.day}")
@@ -146,7 +149,7 @@ private fun DayCell(
         shape = RoundedCornerShape(4.dp),
         color = when {
             isToday -> accentColor.copy(alpha = 0.22f)
-            cell.planned != null -> SurfaceRaised
+            cell.planned != null && !isDimmed -> SurfaceRaised
             else -> SurfaceCard
         },
         border = when {
@@ -172,7 +175,7 @@ private fun DayCell(
             Text(
                 text = cell.day.toString(),
                 color = when {
-                    cell.planned == null -> TextDisabled
+                    cell.planned == null || isDimmed -> TextDisabled
                     isDone -> TextSecondary
                     else -> TextPrimary
                 },

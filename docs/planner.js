@@ -112,6 +112,35 @@ const DayPlanner = (() => {
         return cells;
     }
 
+    /* Calendar filters, in the order the chips show them. DayPlanner.kt matches this. */
+    const CALENDAR_FILTERS = ['all', 'deadline', 'exam', 'unlock', 'story', 'answers'];
+    const CALENDAR_FILTER_LABELS = { all: 'Everything', deadline: 'Deadlines', exam: 'Exams', unlock: 'Unlocks', story: 'Story & events', answers: 'Answers' };
+    const BUSY = new Set(['story', 'event', 'exam']);
+
+    function matchesFilter(cell, filter) {
+        const planned = cell && cell.planned;
+        if (!planned) return false;
+        if (filter === 'all') return true;
+        if (filter === 'answers') return planned.questions.length > 0 || planned.crosswords.length > 0 || (planned.tvQuizzes || []).length > 0;
+        if (!planned.guide) return false;
+        const category = displayCategory(planned.guide);
+        return filter === 'story' ? category === 'story' || category === 'event' : category === filter;
+    }
+
+    /* Guide days after `from` (or the whole game), how many leave free time, and what is coming. */
+    function calendarSummary(timeline, from) {
+        const start = from ? ordinal(from) ?? -Infinity : -Infinity;
+        const categories = timeline
+            .filter(d => d.guide && (ordinal(d.date) ?? -Infinity) > start)
+            .map(d => displayCategory(d.guide));
+        return {
+            daysLeft: categories.length,
+            freeDays: categories.filter(c => !BUSY.has(c)).length,
+            deadlines: categories.filter(c => c === 'deadline').length,
+            examDays: categories.filter(c => c === 'exam').length
+        };
+    }
+
     const dayKey = (gameId, date) => `${gameId}|${date}`;
 
     function migrateDayKey(key) {
@@ -120,7 +149,7 @@ const DayPlanner = (() => {
         return date ? dayKey(m[1], date) : key;
     }
 
-    return { ordinal, normalize, monthName, weekday, displayCategory, buildTimeline, parseRequestDate, upcoming, monthGrid, dayKey, migrateDayKey, MONTHS, WEEKDAYS };
+    return { ordinal, normalize, monthName, weekday, displayCategory, buildTimeline, parseRequestDate, upcoming, monthGrid, matchesFilter, calendarSummary, CALENDAR_FILTERS, CALENDAR_FILTER_LABELS, dayKey, migrateDayKey, MONTHS, WEEKDAYS };
 })();
 
 /* ── Link availability ─────────────────────────────────────────────────────── */
@@ -307,7 +336,7 @@ const readJson = (key, fallback) => {
 S.slRanks = readJson('sl_ranks', {});
 S.completedDays = new Set(readJson('completed_days', []).map(DayPlanner.migrateDayKey));
 S.currentDays = readJson('current_days', {});
-S.plan = { game: null, protagonist: null, data: null, date: null, month: null, list: false, others: false };
+S.plan = { game: null, protagonist: null, data: null, date: null, month: null, list: false, others: false, year: false, filter: 'all' };
 
 function slRankByKey(key) {
     if (S.maxedSl.has(key)) return 10;
@@ -468,7 +497,7 @@ async function loadPlan() {
     };
     if (S.game !== game) return data;
     const sameGame = S.plan.game === game;
-    S.plan = { game, protagonist, data, date: sameGame ? S.plan.date : null, month: sameGame ? S.plan.month : null, list: S.plan.list, others: false };
+    S.plan = { game, protagonist, data, date: sameGame ? S.plan.date : null, month: sameGame ? S.plan.month : null, list: S.plan.list, others: false, year: sameGame && S.plan.year, filter: sameGame ? S.plan.filter || 'all' : 'all' };
     return data;
 }
 
@@ -529,12 +558,13 @@ function paintPlanner(container, data, color) {
     container.innerHTML = `
         <div class="planner" style="--game:${color};--game-ink:${ink}">
             <div class="planner-months" role="group" aria-label="Month">
-                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${m === month}">${escHtml(m.month)}</button>`).join('')}
+                <button type="button" class="month-btn" data-plan="year" data-k="year" aria-pressed="${!!S.plan.year}">Whole game</button>
+                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${!S.plan.year && m === month}">${escHtml(m.month)}</button>`).join('')}
             </div>
-            <div class="planner-grid">
+            ${S.plan.year ? renderYearCalendar(data) : `<div class="planner-grid">
                 ${renderTodayCard(data, day, index)}
                 ${renderMonthPanel(data, month, day)}
-            </div>
+            </div>`}
         </div>`;
     container.querySelector('.month-btn[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
@@ -697,21 +727,48 @@ function renderMonthPanel(data, month, viewed) {
     </section>`;
 }
 
-function renderCalendar(month, cells, viewed) {
+/* Every month at once, with filters and what is left from your day. */
+function renderYearCalendar(data) {
+    const saved = S.currentDays[S.game];
+    const filter = DayPlanner.CALENDAR_FILTERS.includes(S.plan.filter) ? S.plan.filter : 'all';
+    const sum = DayPlanner.calendarSummary(data.timeline, saved);
+    const coming = DayPlanner.upcoming(data.timeline, saved || data.timeline[0]?.date || '');
+    const chips = DayPlanner.CALENDAR_FILTERS.map(f => `<button type="button" class="month-btn" data-plan="filter" data-v="${f}" data-k="f-${f}" aria-pressed="${f === filter}">${DayPlanner.CALENDAR_FILTER_LABELS[f]}</button>`).join('');
+    const months = data.months.map(m => {
+        const cells = DayPlanner.monthGrid(S.game, m.month, data.timeline);
+        if (!cells.length) return '';
+        const count = filter === 'all' ? '' : cells.filter(c => DayPlanner.matchesFilter(c, filter)).length;
+        return `<section class="month-panel year-month">
+            <div class="month-head"><h2>${escHtml(m.month)}</h2>${count === '' ? '' : `<span class="year-count">${count} day${count === 1 ? '' : 's'}</span>`}</div>
+            ${renderCalendar(m.month, cells, { date: null }, filter)}
+        </section>`;
+    }).join('');
+    return `<section class="today-card year-summary">
+            <h2>${saved ? `From your day, ${escHtml(saved)}` : 'The whole game'}</h2>
+            <p>${sum.daysLeft} days left · ${sum.freeDays} with free time · ${sum.deadlines} deadline${sum.deadlines === 1 ? '' : 's'} · ${sum.examDays} exam days</p>
+            ${coming.map(e => `<p class="year-next">${escHtml(e.title)}: ${escHtml(e.date)}, ${e.daysAway === 1 ? 'tomorrow' : `in ${e.daysAway} days`}</p>`).join('')}
+            ${saved ? '' : '<p class="hint">Set your current day in Today to count from it.</p>'}
+        </section>
+        <div class="planner-months year-filters" role="group" aria-label="Show">${chips}</div>
+        <div class="year-grid">${months}</div>`;
+}
+
+function renderCalendar(month, cells, viewed, filter = 'all') {
     const saved = S.currentDays[S.game];
     const legend = new Set();
     let answers = false;
     const squares = cells.map(cell => {
         if (!cell) return '<span></span>';
         const category = cell.planned?.guide ? DayPlanner.displayCategory(cell.planned.guide) : '';
-        const icon = ICONS[category] || '';
-        const hasAnswers = !!cell.planned && (cell.planned.questions.length > 0 || cell.planned.crosswords.length > 0);
+        const shown = filter === 'all' || DayPlanner.matchesFilter(cell, filter);
+        const icon = shown && filter !== 'answers' ? ICONS[category] || '' : '';
+        const hasAnswers = shown && !!cell.planned && (cell.planned.questions.length > 0 || cell.planned.crosswords.length > 0);
         const done = S.completedDays.has(DayPlanner.dayKey(S.game, cell.date));
         const isToday = cell.date === saved;
         if (icon) legend.add(category);
         answers = answers || hasAnswers;
         const label = [`${month} ${cell.day}`, icon ? CATEGORY_LABELS[category] : '', hasAnswers ? 'Answers' : '', done ? 'Completed' : '', isToday ? 'Today' : '', cell.planned ? '' : 'No guide entry'].filter(Boolean).join(', ');
-        return `<button type="button" class="cal-cell ${isToday ? 'is-today' : ''} ${done ? 'is-done' : ''}" data-plan="view" data-v="${cell.date}" data-k="c-${cell.date}" aria-label="${label}" ${cell.date === viewed.date ? 'aria-current="date"' : ''} ${cell.planned ? '' : 'disabled'}>
+        return `<button type="button" class="cal-cell ${isToday ? 'is-today' : ''} ${done ? 'is-done' : ''} ${shown ? '' : 'is-dim'}" data-plan="view" data-v="${cell.date}" data-k="c-${cell.date}" aria-label="${label}" ${cell.date === viewed.date ? 'aria-current="date"' : ''} ${cell.planned ? '' : 'disabled'}>
             <span class="cal-num">${cell.day}</span>
             <span class="cal-marks">${done ? `<i class="mark-done">${ICONS.check}</i>` : `${icon ? `<i class="mark-${category}">${icon}</i>` : ''}${hasAnswers ? '<i class="mark-dot"></i>' : ''}`}</span>
         </button>`;
@@ -745,11 +802,13 @@ document.addEventListener('click', event => {
     const { timeline } = S.plan.data;
     const day = timeline[viewedDayIndex(timeline)];
     switch (el.dataset.plan) {
-        case 'month': S.plan.month = value; repaintPlanner(); break;
+        case 'month': S.plan.month = value; S.plan.year = false; repaintPlanner(); break;
         case 'layout': S.plan.list = !S.plan.list; repaintPlanner(); break;
+        case 'year': S.plan.year = !S.plan.year; repaintPlanner(); break;
+        case 'filter': S.plan.filter = value; repaintPlanner(); break;
         case 'forecast': S.plan.forecast = !S.plan.forecast; repaintPlanner(); break;
         case 'others': S.plan.others = !S.plan.others; repaintPlanner(); break;
-        case 'view': S.plan.date = value; S.plan.month = null; repaintPlanner(true); break;
+        case 'view': S.plan.date = value; S.plan.month = null; S.plan.year = false; repaintPlanner(true); break;
         case 'back': S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
         case 'set': setCurrentDay(S.game, day.date); S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
         case 'end': {

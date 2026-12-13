@@ -66,9 +66,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class DayCategoryStyle(val label: String, val color: Color, val icon: ImageVector)
+internal data class DayCategoryStyle(val label: String, val color: Color, val icon: ImageVector)
 
-private fun categoryStyle(category: String, accent: Color): DayCategoryStyle =
+internal fun categoryStyle(category: String, accent: Color): DayCategoryStyle =
     when (category.lowercase()) {
         "deadline" -> DayCategoryStyle("Deadline", AccentRed, Icons.Default.Warning)
         "exam"     -> DayCategoryStyle("Exams", TagElec, Icons.Default.School)
@@ -79,7 +79,7 @@ private fun categoryStyle(category: String, accent: Color): DayCategoryStyle =
         else       -> DayCategoryStyle("Story", accent, Icons.AutoMirrored.Filled.MenuBook)
     }
 
-private val UNMARKED_CATEGORIES = setOf("free", "tip")
+internal val UNMARKED_CATEGORIES = setOf("free", "tip")
 
 private data class GuideContent(
     val months: List<DayGuideMonth>,
@@ -93,6 +93,7 @@ private data class GuideContent(
 fun DayByDayGuideScreen(
     seriesId: String,
     gameId: String,
+    initialDate: String? = null,
     onOpenClassroom: () -> Unit,
     onOpenRequests: () -> Unit,
     onOpenLink: (String) -> Unit,
@@ -136,7 +137,8 @@ fun DayByDayGuideScreen(
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
     val noSpoilers by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val savedDate = currentDays[gameId]
-    var viewedDate by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
+    // Opened from the Calendar: show that day first
+    var viewedDate by rememberSaveable(gameId, initialDate) { mutableStateOf(initialDate) }
     var pickedMonth by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
     var hideCompleted by rememberSaveable(gameId) { mutableStateOf(false) }
     var showList by rememberSaveable(gameId) { mutableStateOf(false) }

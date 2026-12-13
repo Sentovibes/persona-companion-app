@@ -240,3 +240,27 @@ test('the arcana filter lists exactly the arcana each game has', () => {
         assert.deepEqual([...used].sort(), [...base, ...(extra[game] || [])].sort(), game);
     }
 });
+
+test('whole-game calendar filters and counts match the shared fixtures', () => {
+    // Regenerate after a deliberate change: UPDATE_FIXTURES=1 node --test tests/web.test.mjs
+    const P = forecast.DayPlanner;
+    const guides = json('docs/data/guides/day_guides.json');
+    const out = {};
+    for (const g of guides) {
+        const timeline = P.buildTimeline(g.months, [], []);
+        const from = timeline[Math.floor(timeline.length / 2)].date;
+        const counts = {};
+        for (const m of g.months) {
+            const cells = P.monthGrid(g.gameId, m.month, timeline);
+            counts[m.month] = Object.fromEntries(P.CALENDAR_FILTERS.map(f => [f, cells.filter(c => P.matchesFilter(c, f)).length]));
+        }
+        out[g.gameId] = { from, whole: P.calendarSummary(timeline, null), fromDay: P.calendarSummary(timeline, from), counts };
+    }
+    const file = 'tests/calendar-fixtures.json';
+    if (process.env.UPDATE_FIXTURES) fs.writeFileSync(path.join(ROOT, file), JSON.stringify(out, null, 2) + '\n');
+    assert.deepEqual(JSON.parse(JSON.stringify(out)), json(file));
+    for (const [id, g] of Object.entries(out)) {
+        assert.ok(g.fromDay.daysLeft < g.whole.daysLeft, id);
+        assert.ok(g.whole.freeDays > 0 && g.whole.deadlines > 0, id);
+    }
+});

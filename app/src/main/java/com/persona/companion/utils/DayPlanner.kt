@@ -26,6 +26,9 @@ data class RequestDate(val date: String, val condition: String?)
 
 data class UpcomingEvent(val date: String, val title: String, val category: String, val daysAway: Int)
 
+/** What is left of the game from a day: [daysLeft] guide days after it, [freeDays] of them with free time. */
+data class CalendarSummary(val daysLeft: Int, val freeDays: Int, val deadlines: Int, val examDays: Int)
+
 object DayPlanner {
 
     private val DATE_REGEX = Regex("""^\s*(\d{1,2})/(\d{1,2})(?!\d)""")
@@ -86,6 +89,36 @@ object DayPlanner {
             val date = "$monthNumber/$day"
             CalendarCell(day, date, byDate[date])
         }
+    }
+
+    /** Calendar filters, in the order the chips show them. */
+    val CALENDAR_FILTERS = listOf("all", "deadline", "exam", "unlock", "story", "answers")
+    val CALENDAR_FILTER_LABELS = mapOf(
+        "all" to "Everything", "deadline" to "Deadlines", "exam" to "Exams",
+        "unlock" to "Unlocks", "story" to "Story & events", "answers" to "Answers"
+    )
+    private val BUSY_CATEGORIES = setOf("story", "event", "exam")
+
+    /** Whether a calendar square stands out under [filter]. docs/planner.js matches this. */
+    fun matchesFilter(cell: CalendarCell, filter: String): Boolean {
+        val planned = cell.planned ?: return false
+        if (filter == "all") return true
+        if (filter == "answers") return cell.hasAnswers || planned.tvQuizzes.isNotEmpty()
+        val category = planned.guide?.let { displayCategory(it) } ?: return false
+        return if (filter == "story") category == "story" || category == "event" else category == filter
+    }
+
+    /** Guide days after [from] (or the whole game when null), how many leave free time, and what is coming. */
+    fun calendarSummary(timeline: List<PlannedDay>, from: String?): CalendarSummary {
+        val start = from?.let { ordinal(it) } ?: Int.MIN_VALUE
+        val ahead = timeline.filter { d -> d.guide != null && (ordinal(d.date) ?: Int.MIN_VALUE) > start }
+        val categories = ahead.map { displayCategory(it.guide!!) }
+        return CalendarSummary(
+            daysLeft = ahead.size,
+            freeDays = categories.count { it !in BUSY_CATEGORIES },
+            deadlines = categories.count { it == "deadline" },
+            examDays = categories.count { it == "exam" }
+        )
     }
 
     /** "Palace: mission start" rows are tagged as deadlines in the data but open something instead. */

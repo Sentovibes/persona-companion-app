@@ -17,6 +17,7 @@ import com.persona.companion.ui.screens.EnemyDetailScreen
 import com.persona.companion.ui.screens.EnemyListScreen
 import com.persona.companion.ui.screens.FavoritesScreen
 import com.persona.companion.ui.screens.FusionScreen
+import com.persona.companion.ui.screens.GameCalendarScreen
 import com.persona.companion.ui.screens.GameSelectionScreen
 import com.persona.companion.ui.screens.HomeScreen
 import com.persona.companion.ui.screens.PersonaDetailScreen
@@ -145,8 +146,13 @@ sealed class Screen(val route: String) {
         }
     }
 
-    object DayGuide : Screen("day_guide/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "day_guide/$seriesId/$gameId"
+    object DayGuide : Screen("day_guide/{seriesId}/{gameId}?date={date}") {
+        fun createRoute(seriesId: String, gameId: String, date: String? = null) =
+            "day_guide/$seriesId/$gameId" + (date?.let { "?date=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")
+    }
+
+    object GameCalendar : Screen("calendar/{seriesId}/{gameId}") {
+        fun createRoute(seriesId: String, gameId: String) = "calendar/$seriesId/$gameId"
     }
 
     object NewsUpdates : Screen("news_updates/{seriesId}/{gameId}") {
@@ -522,7 +528,7 @@ fun NavGraph(navController: NavHostController) {
         }
 
         composable(
-            route = Screen.DayGuide.route,
+            route = Screen.GameCalendar.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
                 navArgument("gameId")   { type = NavType.StringType }
@@ -530,10 +536,32 @@ fun NavGraph(navController: NavHostController) {
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
             val gameId   = back.arguments?.getString("gameId")    ?: return@composable
+            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.CALENDAR) {
+                GameCalendarScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onOpenDay = { date -> navController.navigate(Screen.DayGuide.createRoute(seriesId, gameId, date)) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+
+        composable(
+            route = Screen.DayGuide.route,
+            arguments = listOf(
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("gameId")   { type = NavType.StringType },
+                navArgument("date") { type = NavType.StringType; nullable = true; defaultValue = null }
+            )
+        ) { back ->
+            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
+            val gameId   = back.arguments?.getString("gameId")    ?: return@composable
+            val date = back.arguments?.getString("date")?.let { java.net.URLDecoder.decode(it, "UTF-8") }
             SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.TODAY) {
                 DayByDayGuideScreen(
                     seriesId = seriesId,
                     gameId = gameId,
+                    initialDate = date,
                     onOpenClassroom = {
                         navController.navigate(Screen.ClassroomAnswers.createRoute(seriesId, gameId))
                     },

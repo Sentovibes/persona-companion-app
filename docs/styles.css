@@ -2725,3 +2725,13 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .build-plan-add input { flex: 1; padding: 6px 8px; background: var(--card); color: inherit; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); font: inherit; }
 .build-plan-add-btn { width: auto; padding: 0 12px; }
 .build-plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+/* Whole-game calendar */
+.cal-cell.is-dim { background: transparent; }
+.cal-cell.is-dim .cal-num { color: var(--text3); }
+.year-summary h2 { font-size: 1rem; margin: 0 0 4px; }
+.year-summary p { margin: 2px 0; font-size: .875rem; color: var(--text2); }
+.year-summary .year-next { color: var(--game); font-weight: 600; }
+.year-filters { margin: 12px 0; }
+.year-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.year-count { font-size: .8rem; color: var(--text3); }
