@@ -205,10 +205,10 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 **In progress for v9.5**
 - [x] **Persona Build Planner**: Plan a Persona's 8 skills for a role at your level, see where each skill comes from, and send the inherited ones to the Skill Planner.
 - [x] **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
+- [x] **Party guide**: Each teammate's Personas, weaknesses, a suggested 8-skill build and ways to boost them (bike rides in P4G, Theurgies and incense in P3R, and more).
+- [x] **Mayoido Antiques for Episode Aigis**: The confirmed Episode Aigis trades replace the main-story list when Episode Aigis is on. The list is partial for now.
 
 **Next**
-- [ ] **Mayoido Antiques for Episode Aigis**: Nihil weapon and heart item trades for the Episode Aigis item list.
-- [ ] **Teammate builds**: Jazz Jin and bike skill recommendations for party members.
 - [ ] **Persona 4 Revival compendium**: Personas, fusion and Shadow weaknesses once the game is out and the data is published.
 
 ---
