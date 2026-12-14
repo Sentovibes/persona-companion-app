@@ -120,6 +120,12 @@ export const Shops = {
     }
     Object.values(out).forEach(list => list.sort((a, b) => a.item.localeCompare(b.item)));
     return out;
+  },
+  forStory(items, aigis) {
+    const episode = items.filter(it => it.episodeAigis === true);
+    if (!aigis) return items.filter(it => it.episodeAigis !== true);
+    const names = new Set(episode.map(it => it.name));
+    return items.filter(it => it.episodeAigis !== true && !names.has(it.name)).concat(episode);
   }
 };
 

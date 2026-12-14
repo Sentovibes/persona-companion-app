@@ -222,8 +222,14 @@ export function createGameDataFacade(readJson) {
       }
       return list;
     },
-    async getItems(gameId) {
-      return normalizeList(await readJson(ITEM_PATHS[gameId]), 'items');
+    async getItems(gameId, { aigis = false } = {}) {
+      const base = normalizeList(await readJson(ITEM_PATHS[gameId]), 'items');
+      if (gameId !== 'p3r') return base;
+      if (!aigis) return base.filter(it => it?.episodeAigis !== true);
+      const aigisItems = normalizeList(await readJson(ITEM_PATHS.p3r_aigis), 'items')
+        .map(it => (it && typeof it === 'object' ? { ...it, episodeAigis: true } : it));
+      const names = new Set(aigisItems.map(it => it?.name));
+      return base.filter(it => it?.episodeAigis !== true && !names.has(it?.name)).concat(aigisItems);
     },
     async getClassroom(gameId) {
       const isP4 = gameId === 'p4' || gameId === 'p4g';

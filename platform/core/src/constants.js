@@ -72,6 +72,7 @@ export const ITEM_PATHS = {
   p3fes: 'items/p3fes_items.json',
   p3p: 'items/p3p_items.json',
   p3r: 'items/p3r_items.json',
+  p3r_aigis: 'items/p3r_aigis_items.json',
   p4: 'items/p4_items.json',
   p4g: 'items/p4g_items.json',
   p5: 'items/p5_items.json',

@@ -1447,7 +1447,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const game = requireGame(args.game);
       const aigis = game === 'p3r' && Boolean(args.aigis);
       const aigisWarn = aigisWarningsFor(game, args.aigis);
-      let items = await dataLoader.getItems(game);
+      let items = await dataLoader.getItems(game, { aigis });
       if (game === 'p3r') {
         items = items.filter(i => {
           const isMetis = /\bFor Metis\b/i.test(i.effect || i.description || '') || /\(Metis\)/i.test(i.name || '');
@@ -1713,7 +1713,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const aigis = Boolean(args.aigis);
       const limit = clampLimit(args.limit, 10, 25);
       const [items, personas] = await Promise.all([
-        dataLoader.getItems('p3r'),
+        dataLoader.getItems('p3r', { aigis }),
         dataLoader.getPersonas('p3r', { aigis })
       ]);
 
