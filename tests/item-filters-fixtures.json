@@ -226,7 +226,7 @@
    "trade": 26,
    "negotiation": 130,
    "fusion": 205,
-   "shop": 657
+   "shop": 659
   },
   "topAttack": [
    "Tyrant Pistol",
@@ -241,7 +241,7 @@
   "cheapest": [
    "Fried Bread",
    "Arginade",
-   "Odd Morsel"
+   "Muscle Drink"
   ],
   "firstEquip": 64
  },

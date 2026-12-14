@@ -132,7 +132,8 @@ object JsonLoader {
     }
 
     fun loadCrosswords(context: Context, gameId: String): List<CrosswordPuzzle> {
-        if (gameId != "p5" && gameId != "p5r") return emptyList()
+        // The puzzles are Royal's; the original P5 has a different set
+        if (gameId != "p5r") return emptyList()
         return try {
             context.assets.open("data/classroom/p5_crossword_answers.json").bufferedReader().use { reader ->
                 val type = TypeToken.getParameterized(List::class.java, CrosswordPuzzle::class.java).type

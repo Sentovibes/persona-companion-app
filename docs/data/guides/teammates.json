@@ -1218,7 +1218,7 @@
           "Theurgy fills when he hits weaknesses.",
           "He has both Theurgies from the start: Hound of Hades and Power Howling (doubles everyone's next physical attack).",
           "Auto Sukunda/Auto Masukunda come from dorm evenings with him.",
-          "His Linked Episodes give Cerberus +3 Agility.",
+          "His third Linked Episode (9/5) gives Cerberus +3 Agility.",
           "Weak to Light: Radiant Halo (Null Light) covers it."
         ]
       },
@@ -1528,7 +1528,7 @@
           },
           {
             "name": "Isis",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 11/5"
           }
         ],
         "role": "Wind attacker and main healer",
@@ -1971,7 +1971,7 @@
           },
           {
             "name": "Artemisia",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 11/18 (Kyoto trip)"
           }
         ],
         "role": "Ice attacker and ailment user",
@@ -2104,7 +2104,7 @@
           },
           {
             "name": "Juno",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 10/20"
           }
         ],
         "role": "Navigator",
@@ -2164,7 +2164,7 @@
           },
           {
             "name": "Athena",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 12/30"
           }
         ],
         "role": "Physical attacker and buffer",
@@ -2411,7 +2411,7 @@
           },
           {
             "name": "Kala-Nemi",
-            "how": "evolves after a story event in October; exact date not confirmed"
+            "how": "evolves by story on 10/6"
           }
         ],
         "role": "Healer with Elec, Light and Pierce",
@@ -2654,7 +2654,7 @@
           },
           {
             "name": "Isis",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 11/5"
           }
         ],
         "role": "Wind attacker and main healer",
@@ -3106,7 +3106,7 @@
           },
           {
             "name": "Artemisia",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 11/18 (Kyoto trip)"
           }
         ],
         "role": "Ice attacker and ailment user",
@@ -3239,7 +3239,7 @@
           },
           {
             "name": "Juno",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 10/20"
           }
         ],
         "role": "Navigator",
@@ -3305,7 +3305,7 @@
           },
           {
             "name": "Athena",
-            "how": "evolves after a story event later in the year; exact date not confirmed"
+            "how": "evolves by story on 12/30"
           }
         ],
         "role": "Physical attacker and buffer",
@@ -3553,7 +3553,7 @@
           },
           {
             "name": "Kala-Nemi",
-            "how": "evolves after a story event in October; exact date not confirmed"
+            "how": "evolves by story on 10/6"
           }
         ],
         "role": "Healer with Elec, Light and Pierce",
@@ -6551,7 +6551,7 @@
           "Confidant: Follow Up (rank 3), Pickpocket (5), Harisen Recovery (7), Endure (8), Protect (9); ranks come from story dates and Palaces, not hangouts.",
           "Mercurius nulls Wind and resists Bless, still weak to Elec.",
           "Trait Proud Presence upgrades to Majestic Presence with Diego.",
-          "Miracle Rush (Diego) is a strong multi-hit attack if you would rather drop Diarahan."
+          "Miracle Rush (Diego) hits all foes for medium Physical damage with a high critical rate if you would rather drop Diarahan."
         ]
       },
       {
@@ -7551,11 +7551,11 @@
         "tips": [
           "Robin Hood (Sae's Palace) uses the same learnset as vanilla; build it like the vanilla version.",
           "Loki is weak to Bless and nulls Curse, unlike Robin Hood.",
-          "Justice: Sleuthing Instinct (2), Sleuthing Mastery (4), Baton Touch/Follow Up/Detective Talk (6), Harisen Recovery (7), Endure and Protect (10).",
+          "Justice: Follow Up and his negotiation retry unlock automatically when he joins; Sleuthing Instinct (2), Sleuthing Mastery (4), Harisen Recovery (7), Protect and Endure (MAX, active once he rejoins in the third semester).",
           "Rank 4 phone choice also unlocks Jazz Jin; Jazz Jin stat boosts on Akechi do not carry into New Game+.",
           "Trait Tactical Spirit upgrades to Ingenious Spirit with Hereward."
         ],
-        "notes": "Weak/resists are for Robin Hood. 'Laevateinn' is not in the app skill list. Hereward's unlock details come from a single guide.",
+        "notes": "Weak/resists are for Loki (third semester). Robin Hood: resists Bless, weak to Curse. Hereward: weak to Bless, resists Psy, nulls Curse. 'Laevateinn' is not in the app skill list. Hereward needs 'You're my rival' at Justice rank 7 and 'I accept' at rank 8; Loki fuses with Robin Hood into Hereward on 2/2 after the calling card is sent to Maruki.",
         "leaves": "11/20",
         "rejoins": "1/2"
       },
@@ -7664,7 +7664,7 @@
           "Trait Veil of Midnight (allies may avoid being knocked down) upgrades to Veil of Sunrise with Ella.",
           "She nulls Bless but is weak to Curse; Ali Dance halves incoming hit rate."
         ],
-        "notes": "Royal only. Datamined data lists her with eight innate skills at base level 75 and Brave Step at 80. 'Brave Step' and 'Veil of Sunrise' (a trait) are not in the app skill list. Ella's affinities come from one guide (nulls Bless, weak Curse)."
+        "notes": "Royal only. Datamined data lists her with eight innate skills at base level 75 and Brave Step at 80. 'Brave Step' and 'Veil of Sunrise' (a trait) are not in the app skill list. Ella nulls Bless, resists Nuke and is weak to Curse (Vanadis: nulls Bless, weak Curse). Ella needs a maxed Faith Confidant and accepting her SNS invite on 2/2."
       }
     ]
   },
@@ -8924,7 +8924,7 @@
         },
         "tips": [
           "Leaves the party once Sae's Palace is cleared; do not invest in him long term.",
-          "Justice rank 6 (10/29) gives Baton Touch, Follow Up, Detective Talk and Harisen Recovery.",
+          "Justice rank 6 (10/29) gives Baton Pass, Follow Up, Detective Talk and Harisen Recovery.",
           "Megidolaon (67) and Debilitate (70) are usually out of reach before he leaves."
         ],
         "leaves": "11/20"

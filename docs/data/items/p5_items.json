@@ -150,7 +150,7 @@
       "effect": "+Curse attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius, (Niijima's Palace)",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -227,7 +227,7 @@
       "effect": "+Ice attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -238,7 +238,7 @@
       "effect": "+Evade Physical (low)",
       "price": "¥30,000",
       "sellPrice": "",
-      "location": "Locked chest - Madarame's Palace\nUntouchable, (Shido's Palace)",
+      "location": "Locked chest - Madarame's Palace\nUntouchable (12/22)",
       "attack": null,
       "accuracy": null
     },
@@ -276,17 +276,6 @@
       "accuracy": null
     },
     {
-      "name": "Burn Charm",
-      "category": "Accessory",
-      "description": "A charm that protects against burns.",
-      "effect": "A charm that protects against burns.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
-      "attack": null,
-      "accuracy": null
-    },
-    {
       "name": "Calming Mask",
       "category": "Accessory",
       "description": "A soft mask that is very soothing.",
@@ -315,7 +304,7 @@
       "effect": "+10 SP",
       "price": "¥5,000",
       "sellPrice": "",
-      "location": "Untouchable\nShibuya Central Street - Street Vendor",
+      "location": "Untouchable (Futaba's Palace)\nShibuya Central Street - Street Vendor",
       "attack": null,
       "accuracy": null
     },
@@ -337,7 +326,7 @@
       "effect": "+Psy attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -595,17 +584,6 @@
       "accuracy": null
     },
     {
-      "name": "Freeze Charm",
-      "category": "Accessory",
-      "description": "A charm that protects against freezing.",
-      "effect": "A charm that protects against freezing.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
-      "attack": null,
-      "accuracy": null
-    },
-    {
       "name": "Gaia Belt",
       "category": "Accessory",
       "description": "The belt once worn by an earth goddess.",
@@ -678,7 +656,7 @@
       "effect": "+Wind attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -1305,7 +1283,7 @@
       "effect": "+Fire attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -1361,17 +1339,6 @@
       "price": "",
       "sellPrice": "",
       "location": "Electric Chair Execution - Regent",
-      "attack": null,
-      "accuracy": null
-    },
-    {
-      "name": "Reprisal Mirror",
-      "category": "Accessory",
-      "description": "A mirror that retaliates against any action.",
-      "effect": "A mirror that retaliates against any action.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
       "attack": null,
       "accuracy": null
     },
@@ -1657,7 +1624,7 @@
       "effect": "+Nuke attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -1844,7 +1811,7 @@
       "effect": "+Bless attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius, (Niijima's Palace)",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -1943,7 +1910,7 @@
       "effect": "+Elec attacks",
       "price": "¥20,000",
       "sellPrice": "",
-      "location": "Shibuya Underground Mall - 37 Degrees Celsius",
+      "location": "Shibuya Underground Mall - 37 Degrees Celsius (9/1 - )",
       "attack": null,
       "accuracy": null
     },
@@ -2097,7 +2064,7 @@
       "effect": "For Females. Defense 29. Evasion 7. +10 HP",
       "price": "¥2,400",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -2196,7 +2163,7 @@
       "effect": "For Males. Defense 40. Evasion 7. +Resist Freeze",
       "price": "¥4,600",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -2229,7 +2196,7 @@
       "effect": "For Cats. Defense 34. Evasion 15. +Resist Freeze",
       "price": "¥4,200",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -2766,7 +2733,7 @@
       "category": "Armor",
       "description": "For Males. Defense 238. Evasion 14. +Reduce Physical dmg (low)",
       "effect": "For Males. Defense 238. Evasion 14. +Reduce Physical dmg (low)",
-      "price": "",
+      "price": "¥46,200",
       "sellPrice": "",
       "location": "Locked chest - Mementos, Path of Sheriruth\nUntouchable (12/22)",
       "attack": null,
@@ -2832,7 +2799,7 @@
       "category": "Armor",
       "description": "For Unisex. Defense 179. Evasion 9. +20 HP",
       "effect": "For Unisex. Defense 179. Evasion 9. +20 HP",
-      "price": "",
+      "price": "¥35,600",
       "sellPrice": "",
       "location": "Locked chest - Shido's Palace, Pool Deck\nLocked chest - Mementos, Path of Adyeshach\nChest - Mementos, Path of Sheriruth\nUntouchable, (Shido's Palace)",
       "attack": null,
@@ -2889,7 +2856,7 @@
       "effect": "For Unisex. Defense 36. Evasion 5. +Resist Sleep",
       "price": "¥4,400",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -2911,7 +2878,7 @@
       "effect": "For Females. Defense 38. Evasion 9. Ma+2",
       "price": "¥4,600",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -3131,7 +3098,7 @@
       "effect": "For Unisex. Defense 27. Evasion 4. En+2",
       "price": "¥2,400",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -3439,7 +3406,7 @@
       "effect": "For Males. Defense 30. Evasion 6. Ag+2",
       "price": "¥2,400",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -3461,7 +3428,7 @@
       "effect": "For Cats. Defense 24. Evasion 14. Ma+2",
       "price": "¥2,200",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": null,
       "accuracy": null
     },
@@ -3945,7 +3912,7 @@
       "effect": "Charm +2",
       "price": "¥5,200",
       "sellPrice": "",
-      "location": "Yongen-Jaya - Yumenoshima Second-hand Shop",
+      "location": "Yongen-Jaya - Yumenoshima Second-hand Shop (7/26 - )",
       "attack": null,
       "accuracy": null
     },
@@ -4643,17 +4610,6 @@
       "accuracy": null
     },
     {
-      "name": "Bless Magatama",
-      "category": "Consumable",
-      "description": "Deals 50 Bless dmg to one foe.",
-      "effect": "Deals 50 Bless dmg to one foe.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
-      "attack": null,
-      "accuracy": null
-    },
-    {
       "name": "Blowtorch",
       "category": "Consumable",
       "description": "Deals 50 Fire damage to all foes.",
@@ -4771,17 +4727,6 @@
       "price": "",
       "sellPrice": "",
       "location": "Forces Set - Silk Yarn x3 + Iron Sand x3 + Condenser Lens x3",
-      "attack": null,
-      "accuracy": null
-    },
-    {
-      "name": "Curse Magatama",
-      "category": "Consumable",
-      "description": "Deals 50 Curse dmg to one foe.",
-      "effect": "Deals 50 Curse dmg to one foe.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
       "attack": null,
       "accuracy": null
     },
@@ -5078,7 +5023,7 @@
       "effect": "Restores 30% HP to one ally, lowers Defense & raises Attack.",
       "price": "¥800",
       "sellPrice": "",
-      "location": "Untouchable, Military Vending Machine (6/7 - 8/14, 11/11 - 12/6)",
+      "location": "Untouchable, Military Vending Machine (6/7 - 8/14, 8/15 - 11/10)",
       "attack": null,
       "accuracy": null
     },
@@ -5791,7 +5736,7 @@
       "category": "Consumable",
       "description": "Restores 30% HP to one ally. Raises Attack and lowers Defense.",
       "effect": "Restores 30% HP to one ally. Raises Attack and lowers Defense.",
-      "price": "",
+      "price": "¥100",
       "sellPrice": "",
       "location": "Negotiation\nVending Machine, Akihabara\nTrade Decked Decarabia from the capsule machines with the Covetous Man in Akihabara.",
       "attack": null,
@@ -5813,9 +5758,9 @@
       "category": "Consumable",
       "description": "No ingredients listed. Restores 30% SP to one ally. Lowers all stats.",
       "effect": "No ingredients listed. Restores 30% SP to one ally. Lowers all stats.",
-      "price": "¥9,800",
+      "price": "¥600 / ¥9,800",
       "sellPrice": "",
-      "location": "Vending Machine, Akihabara\nTV Shopping (11/13, x20)\nTrade Gear Girimehkala from the capsule machines with the Covetous Man in Akihabara.",
+      "location": "Vending Machine, Akihabara (10/10 - )\nTV Shopping (11/13, x20)\nTrade Gear Girimehkala from the capsule machines with the Covetous Man in Akihabara.",
       "attack": null,
       "accuracy": null
     },
@@ -5892,7 +5837,7 @@
       "effect": "Restores 30% HP to one ally, lowers Evasion & raises Attack.",
       "price": "¥800",
       "sellPrice": "",
-      "location": "Untouchable, Military Vending Machine (4/17 - 6/6, 8/5 - 11/10)",
+      "location": "Untouchable, Military Vending Machine (4/17 - 6/6, 8/15 - 11/10)",
       "attack": null,
       "accuracy": null
     },
@@ -6689,17 +6634,6 @@
       "accuracy": null
     },
     {
-      "name": "The Hero with a Bow",
-      "category": "Consumable",
-      "description": "The daring tales of Robin Hood. Reading this could help build your guts.",
-      "effect": "The daring tales of Robin Hood. Reading this could help build your guts.",
-      "price": "",
-      "sellPrice": "",
-      "location": "",
-      "attack": null,
-      "accuracy": null
-    },
-    {
       "name": "Tokyo Bitterling",
       "category": "Consumable",
       "description": "An elegant bitterling.",
@@ -6770,9 +6704,9 @@
       "category": "Consumable",
       "description": "Triple-filtered carbonated Shibuya water. Restores 30 HP to one ally.",
       "effect": "Triple-filtered carbonated Shibuya water. Restores 30 HP to one ally.",
-      "price": "",
+      "price": "¥300",
       "sellPrice": "",
-      "location": "",
+      "location": "Vending Machines, Akihabara",
       "attack": null,
       "accuracy": null
     },
@@ -7179,7 +7113,7 @@
       "effect": "A box of assorted flavors of a popular snack. May make a nice gift. For (+3) Futaba, (+2) Haru.",
       "price": "¥5,800",
       "sellPrice": "",
-      "location": "Shibuya Central Street - Rocinante Discount Store",
+      "location": "Shibuya Central Street - Rocinante Discount Store (7/11 - )",
       "attack": null,
       "accuracy": null
     },
@@ -8156,7 +8090,7 @@
       "category": "Key Item",
       "description": "A tool set for fixing computers.",
       "effect": "A tool set for fixing computers.",
-      "price": "",
+      "price": "¥8,000",
       "sellPrice": "",
       "location": "Akihabara - Akiba Electronics",
       "attack": null,
@@ -9441,8 +9375,8 @@
     {
       "name": "Blank Card",
       "category": "Skill Card",
-      "description": "Teaches Blank Card",
-      "effect": "Teaches Blank Card",
+      "description": "A blank card with nothing written on it.",
+      "effect": "A blank card with nothing written on it. Used to copy a skill card (Yusuke) or itemize a Persona into a skill card.",
       "price": "",
       "sellPrice": "",
       "location": "Chest - Mementos (Path of Chemdah onward)\nLocked chest - Mementos (Path of Chemdah onward), x3\nNegotiation (always rare)",
@@ -12789,7 +12723,7 @@
       "effect": "For Morgana.",
       "price": "¥2,000",
       "sellPrice": "",
-      "location": "Default\nUntouchable",
+      "location": "Default\nUntouchable (Kamoshida's Palace)",
       "attack": "38",
       "accuracy": "94"
     },
@@ -12932,7 +12866,7 @@
       "effect": "For Protagonist. +Freeze (low)",
       "price": "¥2,800",
       "sellPrice": "",
-      "location": "Untouchable\nChest - Mementos, Path of Qimranut",
+      "location": "Untouchable (Kamoshida's Palace)\nChest - Mementos, Path of Qimranut",
       "attack": "56",
       "accuracy": "90"
     },
@@ -13350,7 +13284,7 @@
       "effect": "For Morgana.",
       "price": "¥2,800",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "48",
       "accuracy": "94"
     },
@@ -13438,7 +13372,7 @@
       "effect": "For Ann.",
       "price": "¥5,600",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "62",
       "accuracy": "96"
     },
@@ -13548,7 +13482,7 @@
       "effect": "For Protagonist. Rounds 8",
       "price": "¥3,000",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "76",
       "accuracy": "96"
     },
@@ -13570,7 +13504,7 @@
       "effect": "For Ryuji. Rounds 2",
       "price": "¥4,400",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "88",
       "accuracy": "90"
     },
@@ -13636,7 +13570,7 @@
       "effect": "For Ann. +Burn (low)",
       "price": "¥3,800",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "50",
       "accuracy": "90"
     },
@@ -13746,7 +13680,7 @@
       "effect": "For Ryuji.",
       "price": "¥4,000",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "64",
       "accuracy": "94"
     },
@@ -14010,7 +13944,7 @@
       "effect": "For Protagonist.",
       "price": "¥3,600",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "68",
       "accuracy": "96"
     },
@@ -14054,7 +13988,7 @@
       "effect": "For Ryuji. Rounds 4",
       "price": "¥1,400",
       "sellPrice": "",
-      "location": "Default\nUntouchable",
+      "location": "Default\nUntouchable (Kamoshida's Palace)",
       "attack": "64",
       "accuracy": "86"
     },
@@ -14087,7 +14021,7 @@
       "effect": "For Ryuji.",
       "price": "¥2,800",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "54",
       "accuracy": "92"
     },
@@ -15000,7 +14934,7 @@
       "effect": "For Morgana. Rounds 5",
       "price": "¥2,600",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "74",
       "accuracy": "98"
     },
@@ -15011,7 +14945,7 @@
       "effect": "For Morgana. Rounds 5",
       "price": "¥1,200",
       "sellPrice": "",
-      "location": "Default\nUntouchable",
+      "location": "Default\nUntouchable (Kamoshida's Palace)",
       "attack": "62",
       "accuracy": "90"
     },
@@ -15099,7 +15033,7 @@
       "effect": "For Ann. Rounds 12",
       "price": "¥3,000",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "70",
       "accuracy": "86"
     },
@@ -15209,7 +15143,7 @@
       "effect": "For Protagonist. Rounds 8",
       "price": "¥1,400",
       "sellPrice": "",
-      "location": "Default\nUntouchable",
+      "location": "Default\nUntouchable (Kamoshida's Palace)",
       "attack": "66",
       "accuracy": "88"
     },
@@ -15220,7 +15154,7 @@
       "effect": "For Ann. Rounds 12",
       "price": "¥4,200",
       "sellPrice": "",
-      "location": "Untouchable",
+      "location": "Untouchable (Kamoshida's Palace)",
       "attack": "82",
       "accuracy": "82"
     },
@@ -16078,7 +16012,7 @@
       "effect": "For Ryuji. Rounds 3. +Fear (low)",
       "price": "¥17,200 / ¥8,600 (discounted)",
       "sellPrice": "",
-      "location": "Customize Nock Valley",
+      "location": "Customize Nock Volley",
       "attack": "198",
       "accuracy": "84"
     },

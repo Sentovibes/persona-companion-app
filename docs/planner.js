@@ -453,7 +453,8 @@ async function plannerFetch(url) {
 }
 
 async function loadCrosswords() {
-    if (!S.game.startsWith('p5')) return [];
+    // The puzzles are Royal's; the original P5 has a different set
+    if (S.game !== 'p5r') return [];
     if (!S.crosswords) S.crosswords = await plannerFetch('./data/classroom/p5_crossword_answers.json');
     return S.crosswords;
 }

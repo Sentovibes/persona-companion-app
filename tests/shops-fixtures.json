@@ -1073,6 +1073,10 @@
     "title": "Untouchable",
     "groups": [
      [
+      "Kamoshida's Palace",
+      24
+     ],
+     [
       "Madarame's Palace",
       31
      ],
@@ -1082,7 +1086,7 @@
      ],
      [
       "Futaba's Palace",
-      37
+      38
      ],
      [
       "Okumura's Palace",
@@ -1094,11 +1098,11 @@
      ],
      [
       "Shido's Palace",
-      39
+      38
      ],
      [
       "From 12/22",
-      36
+      37
      ],
      [
       "Military Vending Machine",
@@ -1106,10 +1110,15 @@
      ],
      [
       "No date listed",
-      26
+      1
      ]
     ],
     "first": [
+     [
+      "Bandit Sword",
+      "",
+      ""
+     ],
      [
       "AR-M4",
       "",
@@ -1151,7 +1160,7 @@
       "11/11 - 12/6, 12/7 - 12/19"
      ],
      [
-      "Bandit Sword",
+      "Breath Sash",
       "",
       ""
      ]
@@ -1176,7 +1185,7 @@
      ],
      [
       "Kaneshiro's Palace",
-      32
+      30
      ],
      [
       "Futaba's Palace",
@@ -1188,11 +1197,11 @@
      ],
      [
       "Niijima's Palace",
-      32
+      33
      ],
      [
       "Shido's Palace",
-      25
+      26
      ],
      [
       "From 12/22",
@@ -1208,11 +1217,7 @@
      ],
      [
       "Military Vending Machine",
-      2
-     ],
-     [
-      "Vending Machine",
-      1
+      11
      ],
      [
       "No date listed",
@@ -1271,14 +1276,9 @@
       ""
      ],
      [
-      "Torimeshi Ration",
+      "Beef Patty Ration",
       "",
-      "4/17 - 6/6; 6/7 - 8/14"
-     ],
-     [
-      "Oatmeal Ration",
-      "",
-      ""
+      "11/11 - 12/6, 12/7 - 12/19"
      ],
      [
       "Calming Cape",

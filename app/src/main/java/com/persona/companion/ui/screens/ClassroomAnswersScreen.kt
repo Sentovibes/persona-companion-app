@@ -52,7 +52,7 @@ fun ClassroomAnswersScreen(
     val classroomData by viewModel.classroomData.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
-    val supportsCrosswords = gameId == "p5" || gameId == "p5r"
+    val supportsCrosswords = gameId == "p5r"
     var selectedTab by remember(gameId) { mutableIntStateOf(0) }
     var crosswords by remember(gameId) { mutableStateOf<List<CrosswordPuzzle>>(emptyList()) }
     var tvQuizzes by remember(gameId) { mutableStateOf<List<TvQuiz>>(emptyList()) }

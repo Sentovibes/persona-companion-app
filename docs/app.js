@@ -1190,7 +1190,7 @@ function renderClassroom(data, q, el) {
         <div class="filter-scroll-row" style="padding:4px 0 10px">
             <button class="sort-chip ${curFilter==='all'?'active':''}" style="${curFilter==='all'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('all')">All (${all.length})</button>
             <button class="sort-chip ${curFilter==='exams'?'active':''}" style="${curFilter==='exams'?'color:#FF7043;background:#FF704322':''}" onclick="setClassroomFilter('exams')">Exams</button>
-            ${S.series === 'p5' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>
+            ${S.game === 'p5r' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>
             <button class="sort-chip ${curFilter==='tvquiz'?'active':''}" style="${curFilter==='tvquiz'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('tvquiz')">TV Quiz</button>` : ''}
             ${availableMonths.map(m => {
                 const key = 'm_' + m;
@@ -1199,7 +1199,7 @@ function renderClassroom(data, q, el) {
             }).join('')}
         </div>`;
 
-    if (curFilter === 'crosswords' && S.series === 'p5') { renderCrosswords(q, el, filterBarHtml); return; }
+    if (curFilter === 'crosswords' && S.game === 'p5r') { renderCrosswords(q, el, filterBarHtml); return; }
     if (curFilter === 'tvquiz' && S.series === 'p5') { renderTvQuizzes(q, el, filterBarHtml); return; }
 
     let items = all;
