@@ -3,51 +3,46 @@
     "personality_matrix": {
       "Upbeat": {
         "likes": "Funny",
-        "neutral": "Serious",
-        "hates": "Vague",
+        "neutral": "Kind",
+        "hates": "Serious / Vague",
         "color": "#FFB74D",
-        "description": "High energy and cheerful. Loves clever, funny, and witty remarks. Dislikes indecisive or vague answers.",
+        "description": "High energy and cheerful. Loves funny, playful remarks. Kind answers are neutral; dislikes serious or vague answers.",
         "best_type": "Funny / Joke",
-        "ok_type": "Serious",
-        "bad_type": "Vague / Ambiguous"
+        "ok_type": "Kind / Gentle",
+        "bad_type": "Serious / Vague"
       },
       "Timid": {
         "likes": "Kind",
-        "neutral": "Vague",
-        "hates": "Funny",
+        "neutral": "Serious",
+        "hates": "Funny / Vague",
         "color": "#81C784",
-        "description": "Easily frightened and cautious. Responds best to kindness, empathy, and gentleness. Never joke or tease them.",
+        "description": "Easily frightened and cautious. Responds best to kindness. Serious answers are neutral; dislikes jokes and vague answers.",
         "best_type": "Kind / Gentle",
-        "ok_type": "Vague / Ambiguous",
-        "bad_type": "Funny / Joke"
+        "ok_type": "Serious",
+        "bad_type": "Funny / Vague"
       },
       "Gloomy": {
         "likes": "Vague",
-        "neutral": "Serious",
-        "hates": "Kind",
+        "neutral": "Kind",
+        "hates": "Serious / Funny",
         "color": "#64B5F6",
-        "description": "Melancholy and cynical. Prefers mysterious, casual, or vague replies. Dislikes overly sweet sympathy.",
+        "description": "Melancholy and introspective. Prefers vague, ambiguous replies. Kind answers are neutral; dislikes serious or funny answers.",
         "best_type": "Vague / Ambiguous",
-        "ok_type": "Serious",
-        "bad_type": "Kind / Gentle"
+        "ok_type": "Kind / Gentle",
+        "bad_type": "Serious / Funny"
       },
       "Irritable": {
         "likes": "Serious",
-        "neutral": "Vague",
-        "hates": "Kind",
+        "neutral": "Funny",
+        "hates": "Vague / Kind",
         "color": "#E57373",
-        "description": "Aggressive and impatient. Demands direct, serious, and no-nonsense responses. Hates soft, timid excuses.",
+        "description": "Aggressive and impatient. Demands direct, serious responses. Playful answers are neutral; hates vague or soft answers.",
         "best_type": "Serious / Direct",
-        "ok_type": "Vague / Ambiguous",
-        "bad_type": "Kind / Gentle"
+        "ok_type": "Funny / Joke",
+        "bad_type": "Vague / Kind"
       }
     },
     "sun_confidant_perks": [
-      {
-        "rank": 1,
-        "name": "Speechcraft",
-        "effect": "Unlocks politician speeches for Charm stat boost on Sundays."
-      },
       {
         "rank": 2,
         "name": "Diplomacy",
@@ -56,7 +51,7 @@
       {
         "rank": 3,
         "name": "Fundraising",
-        "effect": "Enables repeatedly demanding money from downed Shadows during a single negotiation."
+        "effect": "Allows you to ask for large amounts of money during negotiations."
       },
       {
         "rank": 5,
@@ -66,7 +61,7 @@
       {
         "rank": 8,
         "name": "Mind Control",
-        "effect": "Allows skipping negotiation entirely and recruiting downed Shadows with a single speech prompt."
+        "effect": "Occasionally lets you skip negotiation when attempting to obtain a Persona."
       },
       {
         "rank": 10,
@@ -113,8 +108,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Crypt-Dwelling Pyromaniac",
@@ -124,10 +119,10 @@
         "hp": 100,
         "weakness": "--dxaw----",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Apprentice in a Jug",
@@ -139,8 +134,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Gallows Flower",
@@ -150,10 +145,10 @@
         "hp": 163,
         "weakness": "--xas-----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Dirty Two-Horned Beast",
@@ -163,10 +158,10 @@
         "hp": 132,
         "weakness": "--aax----s",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Bedside Brute",
@@ -176,10 +171,10 @@
         "hp": 115,
         "weakness": "--xas---w-",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Hunting Puss in Boots",
@@ -191,8 +186,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Mad Marsh Horse",
@@ -202,10 +197,10 @@
         "hp": 128,
         "weakness": "--asx-----",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Troublesome Housemaid",
@@ -215,10 +210,10 @@
         "hp": 142,
         "weakness": "--xsx-----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Twilight Prostitute",
@@ -228,10 +223,10 @@
         "hp": 148,
         "weakness": "--saaw--xN",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Piggyback Demon",
@@ -243,8 +238,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Brutal Cavalryman",
@@ -254,10 +249,10 @@
         "hp": 474,
         "weakness": "-nsxa-----",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Girl of the Hanging Tree",
@@ -267,10 +262,10 @@
         "hp": 169,
         "weakness": "-wrxa-----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Leafy Old Man",
@@ -282,8 +277,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Night-Walking Warrior",
@@ -293,10 +288,10 @@
         "hp": 230,
         "weakness": "--aasw----",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Zealous Messenger",
@@ -306,10 +301,10 @@
         "hp": 152,
         "weakness": "-waas---Nw",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Regent D",
@@ -319,10 +314,10 @@
         "hp": 720,
         "weakness": "ssAAA--w--",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Viscid Rotting Meat",
@@ -332,10 +327,10 @@
         "hp": 121,
         "weakness": "ssxaaw----",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Foolish Monk",
@@ -347,8 +342,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Mocking Snowman",
@@ -358,10 +353,10 @@
         "hp": 214,
         "weakness": "--xNa-----",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Waterside Nymph",
@@ -373,8 +368,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Wavering Tree Spirit",
@@ -384,10 +379,10 @@
         "hp": 194,
         "weakness": "--xsa-----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Corpse Bird",
@@ -399,8 +394,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Captivating Dancer",
@@ -410,10 +405,10 @@
         "hp": 238,
         "weakness": "--daa-w---",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Embittered Blacksmith",
@@ -423,10 +418,10 @@
         "hp": 365,
         "weakness": "-ssxar--ss",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Heavenly Punisher",
@@ -438,8 +433,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Possessing Dog Ghost",
@@ -449,10 +444,10 @@
         "hp": 223,
         "weakness": "-nNaaw---N",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Hunting Wolf Spirit",
@@ -462,10 +457,10 @@
         "hp": 305,
         "weakness": "-naaxs-sN-",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Queen's Necklace D",
@@ -475,10 +470,10 @@
         "hp": 970,
         "weakness": "ssAAA-w---",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Rooftop Lion",
@@ -488,10 +483,10 @@
         "hp": 212,
         "weakness": "s-aaa-w-Nz",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Shadow Nakanohara",
@@ -503,8 +498,8 @@
         "area": "Qimranut 1",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Prankster Leader",
@@ -514,10 +509,10 @@
         "hp": 232,
         "weakness": "-waass-w--",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "War-Hungry Horseman",
@@ -529,8 +524,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Takanashi",
@@ -542,8 +537,8 @@
         "area": "Aiyatsbus 2",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Ascended Feline",
@@ -553,10 +548,10 @@
         "hp": 258,
         "weakness": "--aax-s---",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Equine Sage",
@@ -566,10 +561,10 @@
         "hp": 262,
         "weakness": "--axas---s",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Timid",
+        "best": "Kind / Gentle",
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Noisy Mountain Spirit",
@@ -579,10 +574,10 @@
         "hp": 159,
         "weakness": "--axar-w--",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Bringer of Misfortune",
@@ -594,8 +589,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Pulsing Mud",
@@ -605,10 +600,10 @@
         "hp": 270,
         "weakness": "ssasx-w-xN",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Jealous Lover",
@@ -618,10 +613,10 @@
         "hp": 265,
         "weakness": "--xaass---",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Chivalrous Fiend",
@@ -631,10 +626,10 @@
         "hp": 421,
         "weakness": "ssaaa-----",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Human-Eating Lady",
@@ -646,8 +641,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Night Chimera",
@@ -657,10 +652,10 @@
         "hp": 312,
         "weakness": "--xsa----N",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Stone of Scone D",
@@ -670,10 +665,10 @@
         "hp": 1250,
         "weakness": "ssWAA-----",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Twin-Headed Guardian",
@@ -685,8 +680,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Sakoda",
@@ -698,8 +693,8 @@
         "area": "Aiyatsbus 5",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Makigami",
@@ -711,8 +706,8 @@
         "area": "Aiyatsbus 6",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Shadow Shimizu",
@@ -724,8 +719,8 @@
         "area": "Aiyatsbus 7",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Envoy of Slumber",
@@ -737,8 +732,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Tornado Devil",
@@ -748,10 +743,10 @@
         "hp": 307,
         "weakness": "-saaxd----",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Shadow Odo",
@@ -763,8 +758,8 @@
         "area": "Chemdah 1",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Oyamada",
@@ -776,8 +771,8 @@
         "area": "Chemdah 2",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Battle Fiend",
@@ -789,8 +784,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Cavern Snakeman",
@@ -800,10 +795,10 @@
         "hp": 321,
         "weakness": "-saanw--aa",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Raging Water Demon",
@@ -813,10 +808,10 @@
         "hp": 312,
         "weakness": "-sads--w--",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Koh-i-Noor D",
@@ -826,10 +821,10 @@
         "hp": 1530,
         "weakness": "swAAA-----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Samurai Killer",
@@ -839,10 +834,10 @@
         "hp": 392,
         "weakness": "sraaa-----",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Thief of Tablets",
@@ -852,10 +847,10 @@
         "hp": 281,
         "weakness": "-waasr-waa",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Defeated Avenger",
@@ -867,8 +862,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "She of Life and Death",
@@ -880,8 +875,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Slithering Snakewoman",
@@ -893,8 +888,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Menacing Owlman",
@@ -904,10 +899,10 @@
         "hp": 354,
         "weakness": "--xsa-s-zN",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Timid",
+        "best": "Kind / Gentle",
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Corpse-Eating Corpse",
@@ -919,8 +914,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Gathering Devil",
@@ -932,8 +927,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Orlov D",
@@ -945,8 +940,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Shadow Honjo",
@@ -958,8 +953,8 @@
         "area": "Kaitul 9",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Takase F",
@@ -971,8 +966,8 @@
         "area": "Chemdah 7",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Monk of the Valley",
@@ -984,8 +979,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Takase M",
@@ -997,8 +992,8 @@
         "area": "Chemdah 7",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Vicious Pentagram",
@@ -1008,10 +1003,10 @@
         "hp": 249,
         "weakness": "w-raa--s-s",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Woman Who Brings Ruin",
@@ -1021,10 +1016,10 @@
         "hp": 365,
         "weakness": "--asaw--wN",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Shadow Naguri",
@@ -1036,8 +1031,8 @@
         "area": "Kaitul 5",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Vampire Moth",
@@ -1047,10 +1042,10 @@
         "hp": 354,
         "weakness": "-waan-s---",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Bearer of the Scales",
@@ -1062,8 +1057,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Storm-Invoking Ptarmigan",
@@ -1075,8 +1070,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Shadow Uchimura",
@@ -1088,8 +1083,8 @@
         "area": "Chemdah 3",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Awakened God",
@@ -1099,10 +1094,10 @@
         "hp": 420,
         "weakness": "rraaa-wwss",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Emperor's Amulet D",
@@ -1114,8 +1109,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Shadow Mogami",
@@ -1127,8 +1122,8 @@
         "area": "Chemdah 8",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Tsuboi",
@@ -1140,8 +1135,8 @@
         "area": "Kaitul 1",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Chanting Baboon",
@@ -1153,8 +1148,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Wishless Star",
@@ -1164,10 +1159,10 @@
         "hp": 380,
         "weakness": "-naaa-nw--",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Ambassador of Filth",
@@ -1177,10 +1172,10 @@
         "hp": 548,
         "weakness": "--xss--saR",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Fused Ghost",
@@ -1190,10 +1185,10 @@
         "hp": 367,
         "weakness": "s-saa-s-xN",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Dark Sun",
@@ -1203,10 +1198,10 @@
         "hp": 455,
         "weakness": "ssdaa-wr--",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Expressionless Beast",
@@ -1216,10 +1211,10 @@
         "hp": 495,
         "weakness": "--ana-s-Nw",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Timid",
+        "best": "Kind / Gentle",
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Shadow Akitsu",
@@ -1231,8 +1226,8 @@
         "area": "Akzeriyyuth 3",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Kishi",
@@ -1244,8 +1239,8 @@
         "area": "Kaitul 8",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Hope Diamond D",
@@ -1257,8 +1252,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Mountain Girl",
@@ -1270,8 +1265,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Shadow Jochi",
@@ -1283,8 +1278,8 @@
         "area": "Kaitul 10",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Tsuda",
@@ -1296,8 +1291,8 @@
         "area": "Kaitul 4",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Divine Warrior",
@@ -1309,8 +1304,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Cruel Leopard",
@@ -1322,8 +1317,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Lamenting Sacrifice",
@@ -1333,10 +1328,10 @@
         "hp": 374,
         "weakness": "--axa--wR-",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Life-Draining Spirit",
@@ -1346,10 +1341,10 @@
         "hp": 418,
         "weakness": "--naa-w--s",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Midnight Queen",
@@ -1359,10 +1354,10 @@
         "hp": 392,
         "weakness": "--nasw----",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Rebellious Elephant",
@@ -1372,10 +1367,10 @@
         "hp": 1623,
         "weakness": "rrsaa---wN",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Funerary Warrior",
@@ -1387,8 +1382,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Nejima",
@@ -1400,8 +1395,8 @@
         "area": "Akzeriyyuth 5",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Fukurai",
@@ -1413,8 +1408,8 @@
         "area": "Kaitul 3",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Magario F",
@@ -1426,8 +1421,8 @@
         "area": "Adyeshach 3",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Dancing Witch",
@@ -1437,10 +1432,10 @@
         "hp": 422,
         "weakness": "rrnax---wN",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Self-Infatuated Star",
@@ -1452,8 +1447,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Shadow Magario M",
@@ -1465,8 +1460,8 @@
         "area": "Adyeshach 3",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Togo",
@@ -1478,8 +1473,8 @@
         "area": "Akzeriyyuth 6",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Bloodthirsty Demoness",
@@ -1489,10 +1484,10 @@
         "hp": 442,
         "weakness": "-nsaa-----",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Crystal Skull D",
@@ -1504,8 +1499,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Strumming Veena Player",
@@ -1517,8 +1512,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Shadow Isshiki",
@@ -1530,8 +1525,8 @@
         "area": "Adyeshach 0",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Shadow Kiritani",
@@ -1543,8 +1538,8 @@
         "area": "Akzeriyyuth 12",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Arrogant Vulture",
@@ -1554,10 +1549,10 @@
         "hp": 629,
         "weakness": "--asar-ws-",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Dancing Lion",
@@ -1567,10 +1562,10 @@
         "hp": 625,
         "weakness": "-saasw--Nw",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Final Assessor",
@@ -1580,10 +1575,10 @@
         "hp": 738,
         "weakness": "--aard--s-",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Raging Bird God",
@@ -1593,10 +1588,10 @@
         "hp": 504,
         "weakness": "--aaas--R-",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Auspicious Pachyderm",
@@ -1606,10 +1601,10 @@
         "hp": 836,
         "weakness": "ssaaadw---",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Quaking Lady of Shadow",
@@ -1619,10 +1614,10 @@
         "hp": 1290,
         "weakness": "--ara----N",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Guard Dog of Hades",
@@ -1634,8 +1629,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Destructive Beauty",
@@ -1647,8 +1642,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Scandalous Queen",
@@ -1660,8 +1655,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Heretic Goat",
@@ -1671,10 +1666,10 @@
         "hp": 666,
         "weakness": "--saa---wN",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Pagan Savior",
@@ -1686,8 +1681,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Harlot of Desire",
@@ -1697,10 +1692,10 @@
         "hp": 650,
         "weakness": "--xra--r-N",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Orichalcum D",
@@ -1710,10 +1705,10 @@
         "hp": 2620,
         "weakness": "ssAAA---w-",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Sacrificial Pyrekeeper",
@@ -1723,10 +1718,10 @@
         "hp": 751,
         "weakness": "--dxssd--N",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Torn King of Desire",
@@ -1736,10 +1731,10 @@
         "hp": 530,
         "weakness": "--sww-ws-s",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Wakasa",
@@ -1751,8 +1746,8 @@
         "area": "Adyeshach 13",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Monarch of Snow",
@@ -1762,10 +1757,10 @@
         "hp": 893,
         "weakness": "--ada---n-",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "The Black Avenger",
@@ -1777,8 +1772,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Shadow Oda",
@@ -1790,8 +1785,8 @@
         "area": "Adyeshach 11",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Rhetorician of the Sea",
@@ -1801,10 +1796,10 @@
         "hp": 670,
         "weakness": "--adx-n---",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "bad": "Funny / Vague"
       },
       {
         "name": "The Blackened Fury",
@@ -1814,10 +1809,10 @@
         "hp": 1773,
         "weakness": "-rnaa-r--s",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Drunken Serpents",
@@ -1827,10 +1822,10 @@
         "hp": 1193,
         "weakness": "s-adas---s",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Nimble Monkey King",
@@ -1842,8 +1837,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Thunder Emperor",
@@ -1855,8 +1850,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Infuriated Wisdom King",
@@ -1868,8 +1863,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Killer Teddy Bear",
@@ -1881,8 +1876,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Unfaithful Dream-King",
@@ -1894,8 +1889,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Merciless Inquisitor",
@@ -1905,10 +1900,10 @@
         "hp": 600,
         "weakness": "--aaw--rNw",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Dream-Dwelling Skull",
@@ -1918,10 +1913,10 @@
         "hp": 404,
         "weakness": "--san-wsw-",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Evil Synthetic Organism",
@@ -1931,10 +1926,10 @@
         "hp": 558,
         "weakness": "--nxan-w-N",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Hedonistic Braggart",
@@ -1946,8 +1941,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Coffin-Borne God",
@@ -1957,10 +1952,10 @@
         "hp": 1100,
         "weakness": "-saadw---R",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
+        "personality": "Timid",
+        "best": "Kind / Gentle",
         "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "bad": "Funny / Vague"
       },
       {
         "name": "Fire Assassin",
@@ -1970,10 +1965,10 @@
         "hp": 757,
         "weakness": "--Naan-wr-",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Dancer of Death",
@@ -1983,10 +1978,10 @@
         "hp": 593,
         "weakness": "--aas---wN",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Gloomy",
+        "best": "Vague / Ambiguous",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Throbbing King of Desire",
@@ -1996,10 +1991,10 @@
         "hp": 1840,
         "weakness": "-ndaa-r-sn",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Deformed Lion God",
@@ -2009,10 +2004,10 @@
         "hp": 727,
         "weakness": "--dnaw---w",
         "area": "Unknown",
-        "personality": "Irritable",
-        "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Wandering Reviver",
@@ -2022,10 +2017,10 @@
         "hp": 532,
         "weakness": "s-aaa-n-ws",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Abyssal King of Avarice",
@@ -2035,10 +2030,10 @@
         "hp": 7000,
         "weakness": "ddaaa---sD",
         "area": "Unknown",
-        "personality": "Gloomy",
-        "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Spear-Wielding General",
@@ -2048,10 +2043,10 @@
         "hp": 1021,
         "weakness": "ssaaxr--N-",
         "area": "Unknown",
-        "personality": "Upbeat",
-        "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "personality": "Irritable",
+        "best": "Serious / Direct",
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "The Shadowed One",
@@ -2061,10 +2056,10 @@
         "hp": 1346,
         "weakness": "--anr----n",
         "area": "Unknown",
-        "personality": "Timid",
-        "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "personality": "Upbeat",
+        "best": "Funny / Joke",
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Decadent False God",
@@ -2076,8 +2071,8 @@
         "area": "Unknown",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Missionary of Depravity",
@@ -2089,8 +2084,8 @@
         "area": "Unknown",
         "personality": "Gloomy",
         "best": "Vague / Ambiguous",
-        "ok": "Serious",
-        "bad": "Kind / Gentle"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Funny"
       },
       {
         "name": "Reviled Dictator",
@@ -2102,8 +2097,8 @@
         "area": "Unknown",
         "personality": "Upbeat",
         "best": "Funny / Joke",
-        "ok": "Serious",
-        "bad": "Vague / Ambiguous"
+        "ok": "Kind / Gentle",
+        "bad": "Serious / Vague"
       },
       {
         "name": "Warped Abyss",
@@ -2115,8 +2110,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Evil Voracious Dragon",
@@ -2128,8 +2123,8 @@
         "area": "Unknown",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Shadow Asakura",
@@ -2141,8 +2136,8 @@
         "area": "Sheriruth II 14",
         "personality": "Timid",
         "best": "Kind / Gentle",
-        "ok": "Vague / Ambiguous",
-        "bad": "Funny / Joke"
+        "ok": "Serious",
+        "bad": "Funny / Vague"
       },
       {
         "name": "Justine & Caroline",
@@ -2154,8 +2149,8 @@
         "area": "Boss",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       },
       {
         "name": "Lavenza",
@@ -2167,8 +2162,8 @@
         "area": "Boss",
         "personality": "Irritable",
         "best": "Serious / Direct",
-        "ok": "Vague / Ambiguous",
-        "bad": "Kind / Gentle"
+        "ok": "Funny / Joke",
+        "bad": "Vague / Kind"
       }
     ]
   },
@@ -2177,12 +2172,12 @@
       {
         "num": "0",
         "name": "0. Fool",
-        "effect": "Increases all EXP gained by +20% for the rest of Tartarus exploration."
+        "effect": "Increases EXP gained from battles (x1.1) until you leave Tartarus."
       },
       {
         "num": "I",
         "name": "I. Magician",
-        "effect": "Levels up a random skill on your equipped Persona to its next tier."
+        "effect": "Grants one rare item based on the current floor (e.g. Soma, Amrita Soda, gems, Homunculus)."
       },
       {
         "num": "II",
@@ -2192,22 +2187,22 @@
       {
         "num": "III",
         "name": "III. Empress",
-        "effect": "Increases status ailment recovery and evasion rate."
+        "effect": "Increases En, Ag and Lu by 2 for all Personas in your stock."
       },
       {
         "num": "IV",
         "name": "IV. Emperor",
-        "effect": "Grants permanent stat increases to your equipped Persona."
+        "effect": "Increases St and Ma by 2 for all Personas in your stock."
       },
       {
         "num": "V",
         "name": "V. Hierophant",
-        "effect": "Guarantees extra card pick opportunities in future Shuffle Times."
+        "effect": "Your equipped Persona gains one level."
       },
       {
         "num": "VI",
         "name": "VI. Lovers",
-        "effect": "Greatly increases item and treasure chest discovery rates."
+        "effect": "Increases bonus EXP from Persona fusions (more for Lovers-arcana Personas; scales with Lovers S.Link rank)."
       },
       {
         "num": "VII",
@@ -2222,22 +2217,22 @@
       {
         "num": "IX",
         "name": "IX. Hermit",
-        "effect": "Permanently increases the Protagonist's Max SP by +5."
+        "effect": "Permanently increases the Protagonist's Max SP by +7."
       },
       {
         "num": "X",
         "name": "X. Fortune",
-        "effect": "Increases Critical Hit rate for all party members."
+        "effect": "Increases Max HP by 8 for all current party members."
       },
       {
         "num": "XI",
         "name": "XI. Strength",
-        "effect": "Increases Physical damage dealt by the entire party."
+        "effect": "Increases Max SP by 5 for all current party members."
       },
       {
         "num": "XII",
         "name": "XII. Hanged Man",
-        "effect": "Increases defense and reduces physical damage taken."
+        "effect": "Grants a random Incense (stat-boosting item)."
       },
       {
         "num": "XIII",
@@ -2252,17 +2247,17 @@
       {
         "num": "XV",
         "name": "XV. Devil",
-        "effect": "Doubles all Yen / Money dropped from battles."
+        "effect": "Doubles item drops from enemies and breakable objects."
       },
       {
         "num": "XVI",
         "name": "XVI. Tower",
-        "effect": "Fills the Theurgy gauge for all active party members."
+        "effect": "Increases all stats by 1 for all Personas in your stock."
       },
       {
         "num": "XVII",
         "name": "XVII. Star",
-        "effect": "Increases Magic damage dealt by the entire party."
+        "effect": "Lets you pick 1 additional card in Shuffle Time (until you leave Tartarus)."
       },
       {
         "num": "XVIII",
@@ -2272,12 +2267,12 @@
       {
         "num": "XIX",
         "name": "XIX. Sun",
-        "effect": "Removes the Protagonist level cap on Velvet Room fusions for today!"
+        "effect": "Lets you fuse Personas up to 5 levels above your current level."
       },
       {
         "num": "XX",
         "name": "XX. Judgement",
-        "effect": "Grants massive bonus EXP to the next fused Persona."
+        "effect": "The lowest-level current party member gains a large amount of EXP."
       },
       {
         "num": "XXI",
@@ -2288,13 +2283,13 @@
     "minor_arcana": [
       {
         "suit": "Swords",
-        "title": "Skill Cards & Weapons",
-        "desc": "Grants physical, elemental, support skill cards or equipment upgrades."
+        "title": "Skill Cards",
+        "desc": "Grants a Skill Card; the skill depends on the card's rank."
       },
       {
         "suit": "Cups",
-        "title": "Recovery & Healing",
-        "desc": "Restores a percentage of HP and SP to all party members immediately."
+        "title": "Healing & Buffs",
+        "desc": "Grants a random healing or buff effect; the pool improves with card rank."
       },
       {
         "suit": "Coins",
@@ -2304,17 +2299,17 @@
       {
         "suit": "Wands",
         "title": "Bonus EXP Multiplier",
-        "desc": "Increases battle EXP reward by up to +100%."
+        "desc": "Increases battle EXP: x1.1 at Rank 1 up to x2.0 at Rank 10 and x2.5 at Rank K."
       }
     ],
     "mechanics": [
       {
         "title": "How to Trigger Shuffle Time",
-        "desc": "Shuffle Time is guaranteed when you finish a battle with an All-Out Attack, or when defeating the final enemy using the Protagonist's attack."
+        "desc": "Shuffle Time can randomly appear after battle (more likely after hitting weaknesses). Finishing a battle with an All-Out Attack guarantees it."
       },
       {
         "title": "Arcana Burst",
-        "desc": "Collecting the required quota of Major Arcana cards in a single Tartarus exploration triggers an Arcana Burst, permanently granting +1 additional card pick for every future Shuffle Time until leaving Tartarus."
+        "desc": "Collecting all of the Major Arcana cards available during a single Tartarus visit triggers an Arcana Burst: you get a bonus Shuffle Time and all Minor Arcana cards are raised by one rank until you leave Tartarus."
       },
       {
         "title": "Monad Doors & Passages",
@@ -2327,7 +2322,7 @@
         {
           "rank": 1,
           "level_label": "Rank 1 (Thebel Early / Lv 1-10)",
-          "exp_bonus": "+20% EXP",
+          "exp_bonus": "+10% EXP",
           "money_bonus": "+20% Yen (~¥1,500)",
           "cup_recovery": "10% HP / SP restored",
           "sword_skills": [
@@ -2342,7 +2337,7 @@
         {
           "rank": 2,
           "level_label": "Rank 2 (Thebel Mid & Arqa Entrance / Lv 11-20)",
-          "exp_bonus": "+40% EXP",
+          "exp_bonus": "+20% EXP",
           "money_bonus": "+40% Yen (~¥3,500)",
           "cup_recovery": "20% HP / SP restored",
           "sword_skills": [
@@ -2358,7 +2353,7 @@
         {
           "rank": 3,
           "level_label": "Rank 3 (Arqa Mid Floors / Lv 21-30)",
-          "exp_bonus": "+60% EXP",
+          "exp_bonus": "+30% EXP",
           "money_bonus": "+60% Yen (~¥7,000)",
           "cup_recovery": "30% HP / SP restored",
           "sword_skills": [
@@ -2389,7 +2384,7 @@
         {
           "rank": 4,
           "level_label": "Rank 4 (Arqa Upper Floors / Lv 31-40)",
-          "exp_bonus": "+80% EXP",
+          "exp_bonus": "+40% EXP",
           "money_bonus": "+80% Yen (~¥12,000)",
           "cup_recovery": "40% HP / SP restored",
           "sword_skills": [
@@ -2421,7 +2416,7 @@
         {
           "rank": 5,
           "level_label": "Rank 5 (Yabbashah Lower / Lv 41-50)",
-          "exp_bonus": "+100% EXP (Double EXP)",
+          "exp_bonus": "+50% EXP",
           "money_bonus": "+100% Yen (Double Money)",
           "cup_recovery": "50% HP / SP restored",
           "sword_skills": [
@@ -2449,7 +2444,7 @@
         {
           "rank": 6,
           "level_label": "Rank 6 (Yabbashah Upper / Lv 51-60)",
-          "exp_bonus": "+120% EXP",
+          "exp_bonus": "+60% EXP",
           "money_bonus": "+120% Yen (~¥25,000)",
           "cup_recovery": "60% HP / SP restored",
           "sword_skills": [
@@ -2483,7 +2478,7 @@
         {
           "rank": 7,
           "level_label": "Rank 7 (Tziah Lower / Lv 61-70)",
-          "exp_bonus": "+150% EXP (1.5x Boost)",
+          "exp_bonus": "+70% EXP",
           "money_bonus": "+150% Yen (~¥40,000)",
           "cup_recovery": "75% HP / SP restored",
           "sword_skills": [
@@ -2519,7 +2514,7 @@
         {
           "rank": 8,
           "level_label": "Rank 8 (Tziah Upper & Monad / Lv 71-80)",
-          "exp_bonus": "+200% EXP (Triple EXP)",
+          "exp_bonus": "+80% EXP",
           "money_bonus": "+200% Yen (~¥60,000)",
           "cup_recovery": "85% HP / SP restored",
           "sword_skills": [
@@ -2558,7 +2553,7 @@
         {
           "rank": 9,
           "level_label": "Rank 9 (Harabah Lower / Lv 81-85)",
-          "exp_bonus": "+250% EXP",
+          "exp_bonus": "+90% EXP",
           "money_bonus": "+250% Yen (~¥80,000)",
           "cup_recovery": "95% HP / SP restored",
           "sword_skills": [
@@ -2583,7 +2578,7 @@
         {
           "rank": 10,
           "level_label": "Rank 10 (Harabah Upper & Adamah Entrance / Lv 86-90)",
-          "exp_bonus": "+300% EXP (Quadruple EXP)",
+          "exp_bonus": "+100% EXP (Double EXP)",
           "money_bonus": "+300% Yen (~¥100,000)",
           "cup_recovery": "100% Full HP & SP Restored",
           "sword_skills": [
@@ -2610,7 +2605,7 @@
         {
           "rank": 11,
           "level_label": "Rank J (Adamah Mid, Monad Passages & Reaper / Lv 91-95)",
-          "exp_bonus": "+350% EXP",
+          "exp_bonus": "+110% EXP",
           "money_bonus": "+350% Yen (~¥150,000)",
           "cup_recovery": "100% Full HP & SP + Status Clear",
           "sword_skills": [
@@ -2639,7 +2634,7 @@
         {
           "rank": 12,
           "level_label": "Rank Q (Adamah Top Floors 257-261 / Lv 95-99)",
-          "exp_bonus": "+400% EXP (Massive EXP)",
+          "exp_bonus": "+120% EXP",
           "money_bonus": "+400% Yen (~¥200,000)",
           "cup_recovery": "100% Full HP & SP + Status Clear",
           "sword_skills": [
@@ -2670,7 +2665,7 @@
         {
           "rank": 13,
           "level_label": "Rank K (Arcana Burst Peak & Deep Monad / Lv 99)",
-          "exp_bonus": "+500% EXP (Maximum Multiplier)",
+          "exp_bonus": "+150% EXP (x2.5)",
           "money_bonus": "+500% Yen (Maximum Fortune)",
           "cup_recovery": "100% Full Party Revive & Restoration",
           "sword_skills": [
@@ -3845,11 +3840,11 @@
       },
       {
         "title": "Sweep Bonus Rewards",
-        "desc": "1. Guarantees a Shuffle Time after the very next battle.\n2. Gives +3 starting card picks on the next Shuffle Time.\n3. Converts all cards into higher ranks with positive effects!"
+        "desc": "1. Guarantees a Shuffle Time after the very next battle.\n2. Gives +2 extra draws in the next Shuffle Time.\n3. Persona cards you already own and cards with negative effects can change into different cards."
       },
       {
         "title": "How to Achieve Sweeps Reliably",
-        "desc": "Always pick cards that grant extra draws (like Justice, Hierophant, or Devil) before picking penalty cards (like half money/no exp) so you can pick every card on screen."
+        "desc": "Pick the cards that grant extra draws (Devil/Tower +3, Moon/Sun/Lovers +2, Fool/Empress +1) to get enough draws to take every card. Most extra draws cost EXP, money or item drops, and Death ends Shuffle Time immediately."
       }
     ],
     "major_arcana": [
@@ -3863,27 +3858,27 @@
       },
       {
         "name": "Priestess",
-        "effect": "Flips one face-down card face-up and grants +1 draw."
+        "effect": "Changes one card on the table into an Arcana card."
       },
       {
         "name": "Hierophant",
-        "effect": "Grants +1 additional card draw in the current Shuffle Time."
+        "effect": "Changes one card on the table into a Persona card."
       },
       {
         "name": "Lovers",
-        "effect": "Allows picking 2 cards of your choice without penalty."
+        "effect": "No item drop from this battle, in exchange for +2 draws."
       },
       {
         "name": "Chariot",
-        "effect": "Grants +1 Agility or Endurance to equipped Persona."
+        "effect": "Grants +1 Agility to the equipped Persona."
       },
       {
         "name": "Justice",
-        "effect": "Grants +2 additional card draws in the current Shuffle Time."
+        "effect": "Grants +1 Strength to the equipped Persona."
       },
       {
         "name": "Hermit",
-        "effect": "Reveals dungeon map for the current floor."
+        "effect": "Enemies won't notice you until you change floors or the next battle ends."
       },
       {
         "name": "Fortune",
@@ -3891,47 +3886,47 @@
       },
       {
         "name": "Strength",
-        "effect": "Grants +1 Strength to equipped Persona."
+        "effect": "Grants +1 Magic to the equipped Persona."
       },
       {
         "name": "Hanged Man",
-        "effect": "Decreases 1 stat on equipped Persona, but increases another by +2."
+        "effect": "Grants +1 Endurance to the equipped Persona."
       },
       {
         "name": "Death",
-        "effect": "Opens a cursed chest — triggers the Reaper encounter if 21 chests were opened!"
+        "effect": "Immediately ends Shuffle Time."
       },
       {
         "name": "Temperance",
-        "effect": "Grants bonus chests on the current dungeon floor."
+        "effect": "Grants a chest key for locked treasure boxes."
       },
       {
         "name": "Devil",
-        "effect": "Grants +3 extra card draws, but forfeits Yen or EXP reward from this battle."
+        "effect": "EXP from this battle becomes 0, in exchange for +3 draws."
       },
       {
         "name": "Tower",
-        "effect": "Destroys all chest keys, but grants +3 card draws."
+        "effect": "Money from this battle becomes 0, in exchange for +3 draws."
       },
       {
         "name": "Star",
-        "effect": "Grants +1 Magic to equipped Persona."
+        "effect": "One card you already obtained disappears."
       },
       {
         "name": "Moon",
-        "effect": "Halves battle EXP, but grants +1 card draw."
+        "effect": "Halves battle EXP, in exchange for +2 draws."
       },
       {
         "name": "Sun",
-        "effect": "Grants +1 card draw and transforms a penalty card into a bonus card."
+        "effect": "Halves battle money, in exchange for +2 draws."
       },
       {
         "name": "Judgement",
-        "effect": "Replaces all remaining cards with random new cards."
+        "effect": "No effect."
       },
       {
         "name": "Fool",
-        "effect": "Changes all remaining cards into 1 single powerful card."
+        "effect": "All cards on the table change into different cards, plus +1 draw."
       }
     ],
     "minor_arcana": [
