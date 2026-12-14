@@ -6420,7 +6420,7 @@
       "effect": "Deals 150 Elec damage to one foe.",
       "price": "¥6,000 / ¥16,800",
       "sellPrice": "",
-      "location": "Tanaka's Shady Commodities\nTV Shopping - 12/11 (x3)\nChest - Okumura's Palace: Weapon Production (x3)\nNegotiation - Thunderbird, Oberon, Obariyon",
+      "location": "Tanaka's Shady Commodities\nTV Shopping - 12/11 (x3)\nChest - Okumura's Palace: Weapon Production (x3)\nNegotiation - Thunderbird, Oberon",
       "attack": null,
       "accuracy": null
     },
@@ -6981,7 +6981,7 @@
       "effect": "Deals 50 Ice damage to all foes.",
       "price": "¥4,980",
       "sellPrice": "",
-      "location": "TV Shopping - 5/22 (x3)\nNegotiation - Belphegor, King Frost)",
+      "location": "TV Shopping - 5/22 (x3)\nNegotiation - Belphegor, King Frost",
       "attack": null,
       "accuracy": null
     },
