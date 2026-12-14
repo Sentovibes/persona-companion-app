@@ -8765,7 +8765,7 @@
             "date": "4/16",
             "title": "Takemi Medical Clinic opens",
             "category": "unlock",
-            "description": "The back-alley clinic in Yongen-Jaya sells SP restoratives and starts the Death Confidant. Rank it early — SP items trivialize Palace runs. The airsoft shop (Hanged Man) follows on 4/17."
+            "description": "The back-alley clinic in Yongen-Jaya opens. Look around but don't buy yet. You'll overhear talk of a 'special medicine', and asking her about it on a later visit (from 4/18) starts the Death Confidant. Rank it early, because her shop stock grows with each rank. The airsoft shop (Hanged Man) follows on 4/17."
           },
           {
             "date": "4/17",
@@ -8777,7 +8777,7 @@
             "date": "4/18",
             "title": "Kamoshida's Palace: mission start",
             "category": "deadline",
-            "description": "The infiltration window opens. You need the treasure route secured by 4/29 and the heist done before 5/2 — go in early and take Mementos requests along the way once it unlocks."
+            "description": "The infiltration window opens. Reach the treasure by 4/29, send the calling card by 4/30 and finish the heist before the 5/2 expulsion. Go in early, because Mementos doesn't open until after this Palace."
           },
           {
             "date": "4/19",
@@ -8873,25 +8873,25 @@
             "date": "5/3",
             "title": "Story day",
             "category": "story",
-            "description": "Kamoshida fallout spreads through school — story day with no free afternoon."
+            "description": "Constitution Memorial Day: no school. Sojiro keeps you busy all day, so there's no free time."
           },
           {
             "date": "5/4",
-            "title": "Sell your treasures",
+            "title": "Selling Kamoshida's medal",
             "category": "free",
-            "description": "After school, sell the treasures you brought out of Kamoshida's Palace."
+            "description": "Greenery Day: no school. The team sells Kamoshida's medal at the airsoft shop (story), and Iwai hands you a mysterious paper bag. No free time."
           },
           {
             "date": "5/5",
             "title": "Team celebration",
             "category": "story",
-            "description": "After school the team celebrates the change of heart (story). Evening: give the plant nutrients (Kindness)."
+            "description": "Children's Day: no school. The team celebrates at a hotel buffet and names the Phantom Thieves (story). Evening: give the plant nutrients (Kindness)."
           },
           {
             "date": "5/6",
-            "title": "Ann's Lovers Confidant begins",
+            "title": "Mishima's Moon begins, Ann rank 2",
             "category": "unlock",
-            "description": "Talk to Ann after school to start her Lovers Confidant. Evening: take the Beef Bowl Shop part-time job on Central Street (Proficiency)."
+            "description": "After school, the Phan-site creator reveals himself and Mishima's Moon Confidant starts. Ann's Lovers Confidant (begun 4/15) can now continue, but rank 2 needs Kindness rank 2. Evening: Sojiro lets you go out at night. Take the Beef Bowl Shop job on Central Street (Proficiency)."
           },
           {
             "date": "5/7",
@@ -8937,9 +8937,9 @@
           },
           {
             "date": "5/14",
-            "title": "Story day",
+            "title": "Exams end, meet Madarame",
             "category": "story",
-            "description": "Exams are over. Story day — no free time."
+            "description": "Last exam day: your Knowledge rank decides the final part. The morning brings your first meeting with Madarame and his student Yusuke. No free time."
           },
           {
             "date": "5/15",
@@ -9327,9 +9327,9 @@
           },
           {
             "date": "7/16",
-            "title": "Story day",
+            "title": "Exams end (Knowledge check)",
             "category": "story",
-            "description": "Exams are over. Story day with the team."
+            "description": "Last exam day: your Knowledge rank decides the final part. Evening is free, so call Kawakami."
           },
           {
             "date": "7/17",
@@ -9563,13 +9563,13 @@
             "date": "8/23",
             "title": "Visit Futaba",
             "category": "story",
-            "description": "Story visit to Futaba. Evening: Ohya (Devil rank 5). Heat wave: Mementos Shadows may start battles Burned; vending machine drinks are sold out."
+            "description": "Story visit to Futaba. Evening: Ohya (Devil rank 5). Hot night: vending machines are sold out."
           },
           {
             "date": "8/24",
             "title": "Hang out with the team",
             "category": "story",
-            "description": "Story outing with Ryuji, Ann and Futaba. Evening: Hifumi (Star rank 2). Heat wave: Mementos Shadows may start battles Burned; vending machine drinks are sold out."
+            "description": "Story outing with Ryuji, Ann and Futaba. Evening: Hifumi (Star rank 2). Hot night: vending machines are sold out."
           },
           {
             "date": "8/25",
@@ -9593,7 +9593,7 @@
             "date": "8/28",
             "title": "Fireworks at Leblanc",
             "category": "event",
-            "description": "Sunday: Akechi conversation (Justice rank 3), fireworks at Leblanc, then Yoshida in the evening (Sun rank 10). Heat wave: Mementos Shadows may start battles Burned; vending machine drinks are sold out."
+            "description": "Sunday: Akechi conversation (Justice rank 3), fireworks at Leblanc, then Yoshida in the evening (Sun rank 10). Hot night: vending machines are sold out."
           },
           {
             "date": "8/29",
@@ -9621,9 +9621,9 @@
         "days": [
           {
             "date": "9/1",
-            "title": "Free day",
+            "title": "Back to school",
             "category": "free",
-            "description": "Confidant time — check who's available and bring a matching-arcana Persona for bonus points."
+            "description": "First day back at school: story all day, and the Hawaii trip is announced. Evening is free for a confidant such as Sojiro."
           },
           {
             "date": "9/2",
@@ -9767,7 +9767,7 @@
             "date": "9/25",
             "title": "Makoto rank 6",
             "category": "free",
-            "description": "Sunday: Seafood Aojiru, Makoto (Priestess rank 6, needs Charm level 4), Iwai in the evening."
+            "description": "Sunday: Seafood Aojiru, Makoto (Priestess rank 6, needs maxed Charm), then Iwai in the evening."
           },
           {
             "date": "9/26",
@@ -9921,9 +9921,9 @@
           },
           {
             "date": "10/20",
-            "title": "Story day",
+            "title": "Exams end (Knowledge check)",
             "category": "story",
-            "description": "Exams are over. Story day — no free time."
+            "description": "Last exam day: your Knowledge rank decides the final part. Story scenes follow, with no free time."
           },
           {
             "date": "10/21",
@@ -9953,7 +9953,7 @@
             "date": "10/25",
             "title": "Culture festival (day 1/2)",
             "category": "event",
-            "description": "The school festival — day two's after-party is spent with Haru by default, or with a romanced partner (Makoto, Ann, Kawakami) or a maxed Ryuji."
+            "description": "The school festival opens. Day one is all cutscenes. On day two you pick a friend to spend the festival with."
           },
           {
             "date": "10/26",
@@ -10115,7 +10115,7 @@
             "date": "11/25",
             "title": "Shido's Palace: mission start",
             "category": "deadline",
-            "description": "The Diet ship opens. Calling card by 12/16 and heist by 12/17; election day is 12/18 — long window, big dungeon, and life outside stays low-profile until then."
+            "description": "The Diet ship opens. Reach the treasure by 12/16 and send the calling card by 12/17 at the latest; the heist follows the same day. Election day is 12/18. Long window, big dungeon, and life outside stays low-profile until then."
           }
         ]
       },
@@ -10215,15 +10215,15 @@
           },
           {
             "date": "12/16",
-            "title": "Calling card to Shido",
+            "title": "Calling card and heist (walkthrough pace)",
             "category": "deadline",
-            "description": "Send Shido's calling card today at the latest; the heist must be done by 12/17. Snow falls today."
+            "description": "Walkthrough pace: send Shido's calling card and take the treasure right away (it's all the same day). The real last day is 12/17. Snow falls tonight."
           },
           {
             "date": "12/17",
-            "title": "DEADLINE: Shido's Palace",
+            "title": "DEADLINE: Shido's calling card",
             "category": "deadline",
-            "description": "Last day for the heist (calling card by 12/16). Election day is 12/18. The Palace is enormous — don't start it in the final week."
+            "description": "Last day to send Shido's calling card; the heist follows the same day. You need the treasure route secured by 12/16. Election day is 12/18. The Palace is huge, so don't start it in the final week."
           },
           {
             "date": "12/20",
