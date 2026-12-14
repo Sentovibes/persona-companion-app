@@ -259,7 +259,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Elec. Receive the Buddy's Bandage, which enables fusing Mada."
+          "Description": "Persona transforms into Susano-o; in Golden it also learns Evade Elec. Receive the Buddy's Bandage, which enables fusing Mada (and, in Golden, Susano-o)."
         },
         "Dialogues": [
           {
@@ -601,7 +601,7 @@
         ],
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach."
+          "Description": "Persona transforms into Amaterasu; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach (and, in Golden, Amaterasu)."
         }
       },
       "Rank 10 Friendship": {
@@ -628,7 +628,7 @@
         ],
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach."
+          "Description": "Persona transforms into Amaterasu; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach (and, in Golden, Amaterasu)."
         }
       }
     },
@@ -674,7 +674,10 @@
       },
       "Rank 10": {
         "Requirements": "Make a Trumpeter with Mind Charge",
-        "Benefit": "Spiral Brooch"
+        "Benefit": {
+          "Name": "Spiral Brooch",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Isis"
@@ -931,7 +934,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Wind. Receive the Cute Strap, which enables fusing Odin."
+          "Description": "Persona transforms into Rokuten Maoh; in Golden it also learns Evade Wind. Receive the Cute Strap, which enables fusing Odin (and, in Golden, Rokuten Maoh)."
         }
       }
     },
@@ -1187,7 +1190,10 @@
             ]
           }
         ],
-        "Benefit": "Coffee Mug"
+        "Benefit": {
+          "Name": "Coffee Mug",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Kohryu"
@@ -1432,7 +1438,10 @@
       },
       "Rank 10": {
         "Next Pts": "N/A",
-        "Benefit": "Signed Photo"
+        "Benefit": {
+          "Name": "Signed Photo",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "ThirdAwakening": {
@@ -1691,7 +1700,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi."
+          "Description": "Persona transforms into Suzuka Gongen; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi (and, in Golden, Suzuka Gongen)."
         },
         "Dialogues": [
           {
@@ -1736,7 +1745,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi."
+          "Description": "Persona transforms into Suzuka Gongen; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi (and, in Golden, Suzuka Gongen)."
         },
         "Dialogues": [
           {
@@ -2049,7 +2058,10 @@
             ]
           }
         ],
-        "Benefit": "Family Picture"
+        "Benefit": {
+          "Name": "Family Picture",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Sraosha"
@@ -2117,7 +2129,10 @@
       },
       "Rank 10": {
         "Requirements": "Accept & Clear Quest 15: I Wish to See the Samegawa's Guardian",
-        "Benefit": "Gratitude Ema"
+        "Benefit": {
+          "Name": "Gratitude Ema",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Ongyo-Ki"
@@ -2416,7 +2431,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn."
+          "Description": "Persona transforms into Yamato-Takeru; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn (and, in Golden, Yamato-Takeru)."
         },
         "Dialogues": [
           {
@@ -2443,7 +2458,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn."
+          "Description": "Persona transforms into Yamato-Takeru; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn (and, in Golden, Yamato-Takeru)."
         },
         "Dialogues": [
           {
@@ -2749,7 +2764,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Letter to Kou",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Zaou-Gongen"
@@ -2941,9 +2960,14 @@
         ]
       },
       "Rank 10": {
-        "Next Pts": "N/A"
+        "Next Pts": "N/A",
+        "Benefit": {
+          "Name": "Spike Brush",
+          "Description": "Keepsake item received at max rank."
+        }
       }
-    }
+    },
+    "UltimatePersona": "Zaou-Gongen"
   },
   "Hanged Man": {
     "Details": {
@@ -3162,7 +3186,10 @@
             ]
           }
         ],
-        "Benefit": "Junes Receipt"
+        "Benefit": {
+          "Name": "Junes Receipt",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Attis"
@@ -3188,7 +3215,10 @@
       },
       "Rank 9": {},
       "Rank 10": {
-        "Benefit": "Old Fountain Pen"
+        "Benefit": {
+          "Name": "Old Fountain Pen",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Mahakala"
@@ -3474,7 +3504,10 @@
             ]
           }
         ],
-        "Benefit": "Clover Bookmark"
+        "Benefit": {
+          "Name": "Clover Bookmark",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Vishnu"
@@ -3714,7 +3747,10 @@
       },
       "Rank 10": {
         "Next Pts": "N/A",
-        "Benefit": "Hospital ID"
+        "Benefit": {
+          "Name": "Hospital ID",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Beelzebub"
@@ -4022,7 +4058,10 @@
             ]
           }
         ],
-        "Benefit": "Test Results"
+        "Benefit": {
+          "Name": "Test Results",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Shiva"
@@ -4099,7 +4138,7 @@
         "Requirements": "December 5",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Persona transforms; in Golden it also learns Evade Elec. Enables fusing Helel."
+          "Description": "Persona transforms into Kamui; in Golden it also learns Evade Elec. Enables fusing Helel (and, in Golden, Kamui)."
         }
       }
     },
@@ -4462,7 +4501,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Compact",
+          "Description": "Keepsake item received at max rank."
+        }
       },
       "Rank 10 Friendship": {
         "Next Pts": "N/A",
@@ -4482,7 +4525,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Compact",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Sandalphon"
@@ -4753,9 +4800,14 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Annotated Script",
+          "Description": "Keepsake item received at max rank."
+        }
       }
-    }
+    },
+    "UltimatePersona": "Asura"
   },
   "Sun (Band)": {
     "Details": {
@@ -4991,9 +5043,14 @@
         ]
       },
       "Rank 10": {
-        "Next Pts": "N/A"
+        "Next Pts": "N/A",
+        "Benefit": {
+          "Name": "Handmade Ticket",
+          "Description": "Keepsake item received at max rank."
+        }
       }
-    }
+    },
+    "UltimatePersona": "Asura"
   },
   "Jester": {
     "P4G Exclusive": true,
@@ -5631,7 +5688,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Bamboo Comb",
+          "Description": "Keepsake item received at max rank."
+        }
       },
       "Rank 10 Friendship": {
         "Next Pts": "N/A",
@@ -5646,7 +5707,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Bamboo Comb",
+          "Description": "Keepsake item received at max rank."
+        }
       }
     },
     "UltimatePersona": "Kaguya"

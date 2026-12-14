@@ -3,22 +3,22 @@
     "Rank 1: Auto": {
       "Requirements": "4/12",
       "Benefit": {
-        "Name": "Wild Card",
-        "Description": "Allows the use of multiple Personas."
+        "Name": "Wild Talk / Arcana Burst",
+        "Description": "Wild Talk: negotiate with Shadows during a Hold Up. Arcana Burst: fused Personas gain bonus EXP based on the matching Confidant rank."
       }
     },
     "Rank 2: Auto": {
       "Requirements": "4/18 ~ 4/30 (Palace Infiltration)",
       "Benefit": {
-        "Name": "Arcana Burst",
-        "Description": "Increases EXP gain for fused Personas based on Confidant rank."
+        "Name": "Third Eye",
+        "Description": "Reveals hidden items and objects in the Metaverse."
       }
     },
     "Rank 3: Auto": {
       "Requirements": "5/5",
       "Benefit": {
-        "Name": "Third Eye",
-        "Description": "Reveals hidden items and objects in the Metaverse."
+        "Name": "Power Stock",
+        "Description": "Increases the maximum number of Personas you can hold to 8."
       }
     },
     "Rank 4: Auto": {
@@ -27,25 +27,25 @@
     "Rank 5: Auto": {
       "Requirements": "6/11",
       "Benefit": {
-        "Name": "Super Arcana Burst",
-        "Description": "Grants even more EXP gain for fused Personas."
+        "Name": "Super Stock",
+        "Description": "Increases the maximum number of Personas you can hold to 10."
       }
     },
     "Rank 6: Auto": {
-      "Requirements": "6/23 ~ 7/7 (Kaneshiro's Palace Route Secured)"
-    },
-    "Rank 7: Auto": {
-      "Requirements": "8/22",
+      "Requirements": "6/23 ~ 7/7 (Kaneshiro's Palace Route Secured)",
       "Benefit": {
         "Name": "High Arcana Burst",
-        "Description": "Grants substantial EXP gain for fused Personas."
+        "Description": "Fused Personas gain further bonus EXP based on Confidant rank."
       }
+    },
+    "Rank 7: Auto": {
+      "Requirements": "8/22"
     },
     "Rank 8: Auto": {
       "Requirements": "8/31",
       "Benefit": {
-        "Name": "Confidant Persona",
-        "Description": "Allows the user to hold up to 12 Personas."
+        "Name": "Ultra Stock",
+        "Description": "Increases the maximum number of Personas you can hold to 12."
       }
     },
     "Rank 9: Auto": {
@@ -54,8 +54,8 @@
     "Rank 10: Auto": {
       "Requirements": "12/24",
       "Benefit": {
-        "Name": "Arcana Alignment",
-        "Description": "Grants max EXP gain for fused Personas. Unlocks Vishnu for fusion."
+        "Name": "Max Arcana Burst",
+        "Description": "Fused Personas gain the greatest bonus EXP. Unlocks Vishnu for fusion."
       }
     },
     "UltimatePersona": "Vishnu"
@@ -71,15 +71,15 @@
     "Rank 2: Auto": {
       "Requirements": "4/20 ~ 4/29 (Stealing Kamoshida's Treasure)",
       "Benefit": {
-        "Name": "Post-Battle HP Restore",
-        "Description": "Slightly restores HP for the whole party after victory."
+        "Name": "Baton Pass (Vanilla only)",
+        "Description": "Vanilla P5: Morgana can pass the turn to another Baton Pass user after a 1 More. In Royal, Baton Pass is available from the start, so this rank grants no ability."
       }
     },
     "Rank 3: Auto": {
       "Requirements": "5/22 ~ 6/3 (Clear Madarame's Palace)",
       "Benefit": {
         "Name": "Follow Up",
-        "Description": "Chance to perform a follow-up attack if Joker's attack doesn't defeat the enemy."
+        "Description": "Chance to perform a follow-up attack if Joker's attack doesn't down the enemy."
       }
     },
     "Rank 4: Auto": {
@@ -99,8 +99,8 @@
     "Rank 6: Auto": {
       "Requirements": "7/25",
       "Benefit": {
-        "Name": "Quick Tool",
-        "Description": "Allows you to create infiltration tools in class."
+        "Name": "Ace Tools",
+        "Description": "Allows you to craft all types of infiltration tools."
       }
     },
     "Rank 7: Auto": {
@@ -193,7 +193,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Baton Pass (Vanilla only)",
+          "Description": "Vanilla P5: Makoto can pass the turn to another Baton Pass user after a 1 More. In Royal, Baton Pass is available from the start, so this rank grants no ability."
+        }
       },
       "Rank 3": {
         "Next Pts": 15,
@@ -962,7 +966,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Baton Pass (Vanilla only)",
+          "Description": "Vanilla P5: Haru can pass the turn to another Baton Pass user after a 1 More. In Royal, Baton Pass is available from the start, so this rank grants no ability."
+        }
       },
       "Rank 3": {
         "Next Pts": 14,
@@ -1390,7 +1398,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Dyed Handkerchief"
+          "Name": "Dyed Handkerchief / Second Awakening",
+          "Description": "Milady awakens into Astarte. Unlocks Mother Harlot for fusion."
         }
       }
     },
@@ -1579,7 +1588,7 @@
         "Requirements": "Available Starting 6/18. Event Requires Defeating Slimes in Mementos with Yusuke. Receive Recarm Skill Card",
         "Benefit": {
           "Name": "Card Duplication",
-          "Description": "Allows Yusuke to duplicate any Skill Card in your possession."
+          "Description": "Allows Yusuke to duplicate any Skill Card in your possession. (Vanilla P5: Novice Duplication - use Blank Cards to copy low-rank Skill Cards.)"
         }
       },
       "Rank 2": {
@@ -1612,7 +1621,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Baton Pass (Vanilla only)",
+          "Description": "Vanilla P5: Yusuke can pass the turn to another Baton Pass user after a 1 More. In Royal, Baton Pass is available from the start, so this rank grants no ability."
+        }
       },
       "Rank 3": {
         "Next Pts": 25,
@@ -1711,7 +1724,7 @@
         "Next Pts": 25,
         "Benefit": {
           "Name": "Card Creation",
-          "Description": "Allows Yusuke to create any Skill Card he has previously duplicated."
+          "Description": "Allows Yusuke to create any Skill Card he has previously duplicated. (Vanilla P5: Adept Duplication - copy mid-rank Skill Cards.)"
         },
         "Dialogues": [
           {
@@ -1802,7 +1815,7 @@
         "Next Pts": 26,
         "Benefit": {
           "Name": "Live Painting",
-          "Description": "Allows Yusuke to duplicate or create Skill Cards on the spot without spending time."
+          "Description": "Allows Yusuke to duplicate or create Skill Cards on the spot without spending time. (Vanilla P5: Master Duplication - copy high-rank Skill Cards.)"
         },
         "Dialogues": [
           {
@@ -1899,7 +1912,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Desire and Hope"
+          "Name": "Desire and Hope / Second Awakening",
+          "Description": "Goemon awakens into Kamu Susano-o. Unlocks Odin for fusion."
         }
       }
     },
@@ -2397,7 +2411,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Coffee Recipe"
+          "Name": "Coffee Recipe / Curry Mastery",
+          "Description": "Allows you to make curry that greatly restores SP to all allies. Unlocks Kohryu for fusion."
         }
       }
     },
@@ -2997,7 +3012,8 @@
           "Odaiba Location"
         ],
         "Benefit": {
-          "Name": "Fashion Magazine"
+          "Name": "Fashion Magazine / Second Awakening",
+          "Description": "Carmen awakens into Hecate. Unlocks Ishtar for fusion."
         }
       }
     },
@@ -3623,7 +3639,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Ripped Badge"
+          "Name": "Ripped Badge / Second Awakening",
+          "Description": "Captain Kidd awakens into Seiten Taisei. Unlocks Chi You for fusion."
         }
       }
     },
@@ -4199,7 +4216,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Baton Pass / Follow Up / Detective Talk",
+          "Description": "Akechi can Baton Pass, perform follow-up attacks, and step in after a failed Shadow negotiation."
+        }
       },
       "Rank 7": {
         "Next Pts": 0,
@@ -4358,8 +4379,8 @@
       "Rank 10: Auto": {
         "Requirements": "During Shido's Palace if Confidant at Rank 8 before trigger.",
         "Benefit": {
-          "Name": "Duel Glove / Second Awakening",
-          "Description": "Hereward awakens. Unlocks Metatron for fusion."
+          "Name": "Duel Glove / Endure / Protect",
+          "Description": "Endure: chance to survive a fatal attack with 1 HP. Protect: chance to shield Joker from a fatal attack. Unlocks Metatron for fusion."
         }
       },
       "Rank MAX": {
@@ -4874,7 +4895,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Promise List"
+          "Name": "Promise List / Final Guard / Second Awakening",
+          "Description": "Final Guard: chance to nullify an otherwise fatal attack on a party member. Necronomicon awakens into Prometheus. Unlocks Ongyo-Ki for fusion."
         }
       }
     },
@@ -5186,7 +5208,7 @@
         "Next Pts": 15,
         "Benefit": {
           "Name": "Affinity Reading",
-          "Description": "Increases affinity with a chosen Confidant."
+          "Description": "Increases affinity with a chosen Confidant. (Vanilla P5: Fate Reading - previews some abilities of a chosen Confidant.)"
         },
         "Dialogues": [
           {
@@ -5272,7 +5294,7 @@
         "Next Pts": 20,
         "Benefit": {
           "Name": "Special Fate Reading",
-          "Description": "Previews the abilities of a chosen Confidant."
+          "Description": "Previews the abilities of a chosen Confidant. (Vanilla P5: Affinity Reading at this rank; Special Fate Reading comes at rank 10.)"
         },
         "Dialogues": [
           {
@@ -5427,7 +5449,8 @@
       },
       "Rank 10": {
         "Benefit": {
-          "Name": "Fortune Tarot Card"
+          "Name": "Fortune Tarot Card / True Affinity Reading",
+          "Description": "Shows which answers give the most points in Confidant events. Unlocks Lakshmi for fusion. (Vanilla P5: Special Fate Reading at this rank.)"
         }
       }
     },
@@ -5752,7 +5775,7 @@
         "Stat Bonus": "Proficiency +2♪",
         "Benefit": {
           "Name": "Camo Customization",
-          "Description": "Allows you to add status ailments to firearms."
+          "Description": "Allows you to add status ailments to firearms. (Vanilla P5: Medium Customization - customize mid-grade guns.)"
         },
         "Dialogues": [
           {
@@ -6132,8 +6155,8 @@
       "Rank 10": {
         "Stat Bonus": "Proficiency +2♪",
         "Benefit": {
-          "Name": "Master Customization",
-          "Description": "Allows you to customize all types of firearms."
+          "Name": "Priceless",
+          "Description": "Makes all gun customization free. Unlocks Attis for fusion. (Vanilla P5: Ace Customization - customize special-grade guns.)"
         },
         "Unlocks": [
           "Proficiency +3"
@@ -7017,7 +7040,11 @@
         ],
         "Unlocks": [
           "¥5000"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Free Time",
+          "Description": "Lets you slack off in other teachers' classes too."
+        }
       },
       "Rank 6": {
         "Next Pts": 37,
@@ -7426,7 +7453,11 @@
         "Stat Bonus": "Charm +2♪",
         "Unlocks": [
           "Charm +3"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Rumor-filled Scoop",
+          "Description": "Royal: security level decreases when a new Safe Room is found. (Vanilla P5: security rises less and drops more overnight.)"
+        }
       },
       "Rank 2": {
         "Next Pts": 0,
@@ -7507,7 +7538,11 @@
         ],
         "Unlocks": [
           "Charm +3"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Shocking Scoop",
+          "Description": "Royal: security level is less likely to rise and decreases after a successful ambush. (Vanilla P5: unlocked at rank 4 instead.)"
+        }
       },
       "Rank 4": {
         "Next Pts": 15,
@@ -7552,7 +7587,11 @@
         ],
         "Unlocks": [
           "Charm +3"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Shocking Scoop (Vanilla)",
+          "Description": "Vanilla P5 only: stronger version of Rumor-filled Scoop. In Royal, Shocking Scoop comes at rank 3."
+        }
       },
       "Rank 5": {
         "Next Pts": 25,
@@ -7602,7 +7641,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Unprecedented Scoop (Royal)",
+          "Description": "Royal only: security level at the start of an infiltration is lowered."
+        }
       },
       "Rank 6": {
         "Next Pts": 22,
@@ -7698,7 +7741,11 @@
         ],
         "Unlocks": [
           "Charm +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Outrageous Scoop",
+          "Description": "Royal: starting security level is lowered further. (Vanilla P5: even stronger Rumor-filled Scoop effect.)"
+        }
       },
       "Rank 8": {
         "Next Pts": 21,
@@ -7918,7 +7965,7 @@
       "Rank 10": {
         "Benefit": {
           "Name": "Interview Notes / Legendary Scoop",
-          "Description": "Alert level doesn't increase as much, even when spotted by enemies. Unlocks Beelzebub for fusion."
+          "Description": "Royal: allows ambushing enemies regardless of security level. (Vanilla P5: security level no longer rises and drops to zero overnight.) Unlocks Beelzebub for fusion."
         }
       }
     },
@@ -8154,8 +8201,8 @@
         "Next Pts": 20,
         "Stat Bonus": "Kindness +2♪",
         "Benefit": {
-          "Name": "Ammo Capacity",
-          "Description": "Increases the maximum ammo capacity for all guns."
+          "Name": "Laced Bullets / Ammo Pouch",
+          "Description": "Royal: Laced Bullets raises the chance of inflicting ailments with guns. (Vanilla P5: Ammo Pouch increases max ammo for all guns.)"
         },
         "Dialogues": [
           {
@@ -8204,7 +8251,7 @@
         "Stat Bonus": "Kindness +2",
         "Benefit": {
           "Name": "Cheap Shot",
-          "Description": "Reduces the ammo consumption of Down Shot to only 3 bullets."
+          "Description": "Royal: Down Shot can be used three times per infiltration. (Vanilla P5: reduces bullets used by Down Shot.)"
         },
         "Dialogues": [
           {
@@ -8302,8 +8349,8 @@
         "Next Pts": 0,
         "Stat Bonus": "Kindness +3♪",
         "Benefit": {
-          "Name": "Electric Shot",
-          "Description": "Gun-based follow-up attacks now have a high chance to inflict Shock."
+          "Name": "Electric Slug",
+          "Description": "Increases the damage dealt by Bullet Hail."
         },
         "Dialogues": [
           {
@@ -8527,8 +8574,8 @@
         "Next Pts": 10,
         "Stat Bonus": "Knowledge +1♪",
         "Benefit": {
-          "Name": "Uchigoma",
-          "Description": "Chance to perform a follow-up attack by a backup party member."
+          "Name": "Uchikomi",
+          "Description": "Chance for a backup member to perform a follow-up attack after an enemy is downed."
         },
         "Dialogues": [
           {
@@ -8602,7 +8649,7 @@
         "Next Pts": 14,
         "Stat Bonus": "Knowledge +1♪",
         "Benefit": {
-          "Name": "Kakoi-zenari",
+          "Name": "Kakoi Kuzushi",
           "Description": "Ensures a successful escape from battle, even if surrounded."
         },
         "Dialogues": [
@@ -8871,7 +8918,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Touryou",
+          "Description": "Reduces the turn count required for a successful escape to zero."
+        }
       },
       "Rank 10": {
         "Benefit": {
@@ -9024,7 +9075,11 @@
         "Requirements": "Requires completing 1 request.",
         "Unlocks": [
           "One Who Bullies Bullies Availability"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Mishima's Enthusiasm",
+          "Description": "Increases EXP earned from battle."
+        }
       },
       "Rank 4": {
         "Requirements": "Requires completing 2 requests.",
@@ -9033,13 +9088,21 @@
         ]
       },
       "Rank 5": {
-        "Requirements": "Requires completing 3 requests."
+        "Requirements": "Requires completing 3 requests.",
+        "Benefit": {
+          "Name": "Mishima's Desperation",
+          "Description": "Increases EXP earned by backup party members."
+        }
       },
       "Rank 6": {
         "Requirements": "Requires completing 4 requests."
       },
       "Rank 7": {
-        "Requirements": "Requires completing 5 requests (two interactions to trigger rank up)."
+        "Requirements": "Requires completing 5 requests (two interactions to trigger rank up).",
+        "Benefit": {
+          "Name": "Phanboy",
+          "Description": "Greatly increases EXP earned from battle."
+        }
       },
       "Rank 8": {
         "Requirements": "Requires completing 7 requests.",
@@ -9053,7 +9116,8 @@
       "Rank 10": {
         "Requirements": "Requires completing 10 requests.",
         "Benefit": {
-          "Name": "Student ID"
+          "Name": "Student ID / Salvation Wish",
+          "Description": "Backup party members earn the same EXP as active members. Unlocks Sandalphon for fusion."
         }
       }
     },
@@ -9073,9 +9137,18 @@
         "Stat Bonus": "Charm +2",
         "Unlocks": [
           "Charm +3"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Diplomacy",
+          "Description": "Chance to get extra money or items during negotiations."
+        }
       },
-      "Rank 3": {},
+      "Rank 3": {
+        "Benefit": {
+          "Name": "Fundraising",
+          "Description": "Lets you ask Shadows for large amounts of money during negotiations."
+        }
+      },
       "Rank 4": {
         "Stat Bonus": "Charm +2",
         "Unlocks": [
@@ -9086,7 +9159,11 @@
         "Stat Bonus": "Charm +2",
         "Unlocks": [
           "Charm +3"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Manipulation",
+          "Description": "Raises the chance of Shadows giving you rare items."
+        }
       },
       "Rank 6": {},
       "Rank 7": {
@@ -9099,7 +9176,11 @@
         "Stat Bonus": "Charm +2",
         "Unlocks": [
           "Charm +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Mind Control",
+          "Description": "Chance to skip negotiation and obtain the Persona directly."
+        }
       },
       "Rank 9": {},
       "Rank 10": {
@@ -9971,7 +10052,7 @@
         "Requirements": "Locked until 2/2",
         "Benefit": {
           "Name": "Ring / Second Awakening",
-          "Description": "Ella awakens. Unlocks Maria for fusion."
+          "Description": "Cendrillon awakens into Vanadis. Unlocks Maria for fusion."
         }
       }
     },
@@ -10497,7 +10578,7 @@
           "SP +5"
         ],
         "Benefit": {
-          "Name": "Flow Boost",
+          "Name": "Quick Flow",
           "Description": "Raises the chance of Flow activating."
         }
       },
