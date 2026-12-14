@@ -161,17 +161,22 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"You're very well informed\"",
+                "Answer": "\"You're very well informed.\"",
                 "Points": 5
-              },
-              {
-                "Answer": "\"That was dangerous\"",
-                "Points": 10
               }
             ]
           },
           {
             "Question": "Dialogue 2",
+            "Choices": [
+              {
+                "Answer": "\"That was dangerous.\"",
+                "Points": 10
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 3",
             "Choices": [
               {
                 "Answer": "Any",
@@ -193,19 +198,24 @@
       "Rank 3": {
         "Next Pts": 15,
         "Benefit": {
-          "Name": "Follow Up",
-          "Description": "Chance to perform a follow-up attack if Joker's attack doesn't defeat the enemy."
+          "Name": "Black Belt Talk",
+          "Description": "Retry failed negotiation with a martial-arts-using Shadow."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"You have the wrong idea\"",
+                "Answer": "\"You have the wrong idea.\"",
                 "Points": 5
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 2",
+            "Choices": [
               {
-                "Answer": "\"You can change\"",
+                "Answer": "\"You can change.\"",
                 "Points": 10
               }
             ]
@@ -224,8 +234,8 @@
       "Rank 4": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Dog Talk",
-          "Description": "Chance to step in after a failed negotiation with a canine-type Shadow."
+          "Name": "Follow Up",
+          "Description": "Chance to perform a follow-up attack if Joker's attack doesn't down the enemy."
         },
         "Dialogues": [
           {
@@ -261,9 +271,14 @@
               {
                 "Answer": "\"Why do you use it?\"",
                 "Points": 10
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 5",
+            "Choices": [
               {
-                "Answer": "\"It's an amazing goal\"",
+                "Answer": "\"It's an amazing goal.\"",
                 "Points": 10
               }
             ]
@@ -277,11 +292,16 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"He sounds suspicious\"",
+                "Answer": "\"He sounds suspicious.\"",
                 "Points": 10
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 2",
+            "Choices": [
               {
-                "Answer": "\"I got this\"",
+                "Answer": "\"I got this.\"",
                 "Points": 10
               }
             ]
@@ -891,7 +911,7 @@
   },
   "Empress": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Friday, and Saturday",
+      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday",
       "Time of Day": "Daytime",
       "Location": "Shujin Academy, Rooftop"
     },
@@ -910,13 +930,23 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Are you starting a farm?\"",
+                "Answer": "\"Are you opening a café?\" / \"Are you starting a farm?\"",
                 "Points": 15
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 2",
+            "Choices": [
               {
                 "Answer": "\"He sounds suspicious.\"",
                 "Points": 5
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 3",
+            "Choices": [
               {
                 "Answer": "\"This is a complex issue.\"",
                 "Points": 10
@@ -1046,8 +1076,8 @@
       "Rank 5": {
         "Next Pts": 15,
         "Benefit": {
-          "Name": "Selective Breeding",
-          "Description": "Reduces the amount of time it takes to grow vegetables."
+          "Name": "Bumper Crop",
+          "Description": "Increases the vegetable yield of a single harvest."
         },
         "Dialogues": [
           {
@@ -1155,7 +1185,7 @@
         "Next Pts": 40,
         "Benefit": {
           "Name": "Soil Improvement",
-          "Description": "Increases the amount of vegetables harvested from a single crop."
+          "Description": "Reduces the time it takes to grow vegetables."
         },
         "Dialogues": [
           {
@@ -2035,7 +2065,7 @@
   },
   "Hierophant": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Thursday",
+      "Schedule": "Monday, Tuesday, Thursday, Friday, Saturday, and Sunday",
       "Time of Day": "Evening",
       "Location": "Café Leblanc"
     },
@@ -2096,10 +2126,6 @@
       "Rank 3": {
         "Next Pts": 40,
         "Requirements": "Requires Brewing Coffee before.",
-        "Benefit": {
-          "Name": "Leblanc Curry",
-          "Description": "Allows you to make curry that restores SP to the whole party."
-        },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -2363,7 +2389,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Curry Tips",
+          "Description": "Allows you to make curry that moderately restores SP to all allies."
+        }
       },
       "Rank 10": {
         "Benefit": {
@@ -2401,7 +2431,7 @@
   },
   "Lovers": {
     "Details": {
-      "Schedule": "Tuesday, Wednesday, Friday",
+      "Schedule": "Monday, Tuesday, Wednesday, Friday, and Sunday",
       "Time of Day": "Daytime",
       "Location": "Weekdays - 2D Classroom | Weekends & Holidays - Shibuya Underground Mall"
     },
@@ -2460,8 +2490,8 @@
           }
         ],
         "Benefit": {
-          "Name": "Baton Pass",
-          "Description": "Allows turn passing."
+          "Name": "Girl Talk",
+          "Description": "Retry failed negotiation with a female Shadow."
         }
       },
       "Rank 3": {
@@ -2559,8 +2589,8 @@
           }
         ],
         "Benefit": {
-          "Name": "Girl Talk",
-          "Description": "Retry failed female Shadow negotiation."
+          "Name": "Follow Up",
+          "Description": "Chance to perform a follow-up attack if Joker's attack doesn't down the enemy."
         },
         "Unlocks": [
           "Inokashira Location"
@@ -2623,7 +2653,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Sexy Technique",
+          "Description": "Chance to grab the enemy's attention and cancel their action."
+        }
       },
       "Rank 5": {
         "Next Pts": 35,
@@ -2675,8 +2709,8 @@
           }
         ],
         "Benefit": {
-          "Name": "Follow-up",
-          "Description": "Follow-up attack after protagonist attack."
+          "Name": "Crocodile Tears",
+          "Description": "Chance to make Shadows ask for less during negotiations."
         }
       },
       "Rank 6": {
@@ -3261,8 +3295,8 @@
           }
         ],
         "Benefit": {
-          "Name": "Baton Pass",
-          "Description": "Allows turn passing."
+          "Name": "Punk Talk",
+          "Description": "Retry failed negotiation with an upbeat Shadow."
         }
       },
       "Rank 3": {
@@ -3297,8 +3331,8 @@
           }
         ],
         "Benefit": {
-          "Name": "Punk Talk",
-          "Description": "Retry failed upbeat Shadow negotiation."
+          "Name": "Follow Up",
+          "Description": "Chance to perform a follow-up attack if Joker's attack doesn't down the enemy."
         }
       },
       "Rank 4": {
@@ -3350,7 +3384,12 @@
               {
                 "Answer": "\"You seem conflicted.\" / \"Do you want to rejoin?\"",
                 "Points": 5
-              },
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 3",
+            "Choices": [
               {
                 "Answer": "\"So he's an asshole?\"",
                 "Points": 10
@@ -3847,8 +3886,8 @@
       "Rank 2": {
         "Next Pts": 0,
         "Benefit": {
-          "Name": "Detective's Gaze",
-          "Description": "Chance to reveal enemy affinities at the start of battle."
+          "Name": "Sleuthing Instinct",
+          "Description": "Chance to reveal one enemy affinity at the start of battle."
         },
         "Dialogues": [
           {
@@ -3971,8 +4010,8 @@
         "Next Pts": 40,
         "Requirements": "Unlocks Jazz Club in Kichijoji.",
         "Benefit": {
-          "Name": "Detective's Hunch",
-          "Description": "Higher chance to reveal enemy affinities at the start of battle."
+          "Name": "Sleuthing Mastery",
+          "Description": "Chance to reveal all of one enemy's affinities at the start of battle."
         },
         "Dialogues": [
           {
@@ -4238,10 +4277,6 @@
       "Rank 8": {
         "Next Pts": 0,
         "Requirements": "Requires defeating Akechi in a 1v1 during event.",
-        "Benefit": {
-          "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
-        },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -4318,11 +4353,7 @@
         ]
       },
       "Rank 9: Auto": {
-        "Requirements": "During Shido's Palace if Confidant at Rank 8 before trigger.",
-        "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield Joker from an otherwise fatal attack."
-        }
+        "Requirements": "During Shido's Palace if Confidant at Rank 8 before trigger."
       },
       "Rank 10: Auto": {
         "Requirements": "During Shido's Palace if Confidant at Rank 8 before trigger.",
@@ -4628,7 +4659,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Active Support",
+          "Description": "Moral Support may now Charge or recover SP."
+        }
       },
       "Rank 7": {
         "Next Pts": 0,
@@ -4654,7 +4689,11 @@
         ],
         "Unlocks": [
           "Daughter's Just a Meal Ticket Request"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Treasure Reboot",
+          "Description": "Chance to revive search objects in the area after battle."
+        }
       },
       "Rank 8": {
         "Next Pts": 30,
@@ -4995,7 +5034,7 @@
   },
   "Fortune": {
     "Details": {
-      "Schedule": "Tuesday, Thursday, and Sunday",
+      "Schedule": "Tuesday, Thursday, Saturday, and Sunday",
       "Time of Day": "Evening (Non-Rainy)",
       "Location": "Shinjuku, Fortune Telling Booth"
     },
@@ -5594,7 +5633,7 @@
   },
   "Hanged-Man": {
     "Details": {
-      "Schedule": "Saturday, Sunday, and Holidays",
+      "Schedule": "Thursday, Saturday, and Sunday",
       "Time of Day": "Evening",
       "Location": "Shibuya Airsoft Shop"
     },
@@ -6588,7 +6627,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"It wanted to see you.\"",
+                "Answer": "\"It was for my exams.\"",
                 "Points": 0
               }
             ]
@@ -6597,8 +6636,8 @@
             "Question": "Dialogue 4",
             "Choices": [
               {
-                "Answer": "\"I love you.\"",
-                "Points": 5
+                "Answer": "\"What do you think?\"",
+                "Points": 0
               }
             ]
           },
@@ -6647,7 +6686,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"It wanted to see you.\"",
+                "Answer": "\"I wanted to see you.\"",
                 "Points": 0
               }
             ]
@@ -7377,7 +7416,7 @@
   },
   "Devil": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Thursday, and Friday",
+      "Schedule": "Every Day",
       "Time of Day": "Evening",
       "Location": "Bar Crossroads in Shinjuku"
     },
@@ -7786,6 +7825,15 @@
                 "Points": 0
               }
             ]
+          },
+          {
+            "Question": "Phone",
+            "Choices": [
+              {
+                "Answer": "\"You alright?\"",
+                "Points": 5
+              }
+            ]
           }
         ]
       },
@@ -7844,6 +7892,15 @@
               {
                 "Answer": "\"I love you, Ichiko.\"",
                 "Points": 0
+              }
+            ]
+          },
+          {
+            "Question": "Phone",
+            "Choices": [
+              {
+                "Answer": "\"You alright?\"",
+                "Points": 5
               }
             ]
           },
@@ -8413,7 +8470,7 @@
   },
   "Star": {
     "Details": {
-      "Schedule": "Monday, Wednesday, and Saturday",
+      "Schedule": "Monday, Wednesday, Saturday, and Sunday",
       "Time of Day": "Evening",
       "Location": "Kanda Church"
     },
@@ -9103,18 +9160,14 @@
     },
     "Rank Up Progression": {
       "Rank 1: Auto": {
-        "Requirements": "5/30",
-        "Benefit": {
-          "Name": "Tumble",
-          "Description": "Chance to avoid being surrounded by enemies at the start of battle."
-        }
+        "Requirements": "5/30"
       },
       "Rank 2": {
         "Next Pts": 15,
         "Stat Bonus": "Max HP +5",
         "Benefit": {
-          "Name": "Fitness",
-          "Description": "Increases Joker's Max HP whenever Kasumi is in the party."
+          "Name": "Tumbling",
+          "Description": "Lets you avoid being surrounded by enemies in Palaces."
         },
         "Dialogues": [
           {
@@ -9123,10 +9176,6 @@
               {
                 "Answer": "\"We're just getting started.\" / \"I'm so done with this.\"",
                 "Points": 5
-              },
-              {
-                "Answer": "\"Next time, then.\"",
-                "Points": 5
               }
             ]
           },
@@ -9134,8 +9183,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 0
+                "Answer": "\"Next time, then.\"",
+                "Points": 5
               }
             ]
           },
@@ -9150,6 +9199,15 @@
           },
           {
             "Question": "Dialogue 4",
+            "Choices": [
+              {
+                "Answer": "Any",
+                "Points": 0
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 5",
             "Choices": [
               {
                 "Answer": "Any",
@@ -9358,14 +9416,14 @@
         ],
         "Unlocks": [
           "HP +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Chaînés Hook",
+          "Description": "Lets you ambush from a distance with the grappling hook."
+        }
       },
       "Rank 5": {
         "Next Pts": 0,
-        "Benefit": {
-          "Name": "Chump Block",
-          "Description": "Chance to shield Joker from a fatal attack."
-        },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -9531,22 +9589,26 @@
             "Question": "Phone",
             "Choices": [
               {
-                "Answer": "\"You have to face it.\" / \"So what if it is?\"",
-                "Points": 5
+                "Answer": "\"You have to face it.\"",
+                "Points": 10
               }
             ]
           }
         ],
         "Unlocks": [
           "HP +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up / Fitness Talk",
+          "Description": "Follow Up and Fitness Talk (retry a failed negotiation) become available when Sumire rejoins in the third semester."
+        }
       },
       "Rank 7": {
         "Next Pts": 55,
         "Stat Bonus": "Max HP +5",
         "Benefit": {
-          "Name": "Ali Dance",
-          "Description": "High chance of evading magical and physical attacks."
+          "Name": "Harisen Recovery",
+          "Description": "Chance to cure status ailments on party members."
         },
         "Dialogues": [
           {
@@ -9687,11 +9749,16 @@
             "Question": "Dialogue 8",
             "Choices": [
               {
-                "Answer": "\"I see...\"",
-                "Points": 5
-              },
+                "Answer": "Any",
+                "Points": 0
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 9",
+            "Choices": [
               {
-                "Answer": "\"Sounds like progress.\"",
+                "Answer": "\"That's how it should be.\" / \"Sounds like progress.\"",
                 "Points": 10
               }
             ]
@@ -9705,7 +9772,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+        }
       },
       "Rank 9 Friendship": {
         "Next Pts": 80,
@@ -9791,7 +9862,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Chance to shield Joker from an otherwise fatal attack."
+        }
       },
       "Rank 9 Romance": {
         "Next Pts": 80,
@@ -9886,7 +9961,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Chance to shield Joker from an otherwise fatal attack."
+        }
       },
       "Rank 10": {
         "Requirements": "Locked until 2/2",
@@ -10038,18 +10117,14 @@
     },
     "Rank Up Progression": {
       "Rank 1: Auto": {
-        "Requirements": "5/13",
-        "Benefit": {
-          "Name": "Mindfulness",
-          "Description": "Chance to recover from status ailments and SP when Joker is low."
-        }
+        "Requirements": "5/13"
       },
       "Rank 2": {
         "Next Pts": 0,
         "Stat Bonus": "Max SP +5. Receive Non-Static Gum.",
         "Benefit": {
-          "Name": "Flow",
-          "Description": "Chance to gain Charge and Concentrate at the start of battle."
+          "Name": "Detox X",
+          "Description": "When Joker gets a status ailment, he may recover immediately."
         },
         "Dialogues": [
           {
@@ -10106,8 +10181,8 @@
         "Next Pts": 28,
         "Stat Bonus": "Max SP +5. Receive Jagariko.",
         "Benefit": {
-          "Name": "Mindfulness (Upgraded)",
-          "Description": "Increased chance to recover from status ailments and SP when Joker is low."
+          "Name": "Flow",
+          "Description": "Chance to get the effects of Charge and Concentrate at the start of battle."
         },
         "Dialogues": [
           {
@@ -10302,7 +10377,11 @@
         ],
         "Unlocks": [
           "SP +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Mindfulness",
+          "Description": "Chance to restore Joker's SP when it is low."
+        }
       },
       "Rank 6": {
         "Next Pts": 28,
@@ -10416,7 +10495,11 @@
         ],
         "Unlocks": [
           "SP +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Flow Boost",
+          "Description": "Raises the chance of Flow activating."
+        }
       },
       "Rank 8": {
         "Next Pts": 30,
@@ -10521,12 +10604,17 @@
         ],
         "Unlocks": [
           "SP +5"
-        ]
+        ],
+        "Benefit": {
+          "Name": "Detox DX",
+          "Description": "Raises the chance of Detox X activating."
+        }
       },
       "Rank 10": {
         "Requirements": "Automatic on 11/18 If Confidant is at Rank 9",
         "Benefit": {
-          "Name": "Vouchers"
+          "Name": "Vouchers / Wakefulness",
+          "Description": "Wakefulness raises the SP restored by Mindfulness."
         }
       }
     },
