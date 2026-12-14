@@ -7032,7 +7032,7 @@
             "date": "4/25",
             "title": "Cultural clubs open",
             "category": "unlock",
-            "description": "Join Drama (Yumi) or Music (Ayane) on Practice Bldg 1F to start Sun. Samurai Gamers suggests the band: Ayane helps raise Understanding and Expression. Sun works on rainy days too."
+            "description": "Join Drama (Yumi) or Music (Ayane) on Practice Bldg 1F to start Sun. Either club raises Expression, and Ayane's choices also help Understanding. Sun works on rainy days too."
           },
           {
             "date": "4/26",
@@ -7110,7 +7110,7 @@
             "date": "5/7",
             "title": "Rainy day",
             "category": "tip",
-            "description": "Midterms start Monday (5/9) — study tonight. Rain: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Midterms start Monday (5/9) — study tonight. Rain after school: most daytime links are out (Sun/Hermit/Fortune OK), and Aiya's ¥3,000 Mega Beef Bowl is on. The rain clears by evening."
           },
           {
             "date": "5/8",
@@ -7234,9 +7234,9 @@
           },
           {
             "date": "5/28",
-            "title": "Rain: Velvet Room",
+            "title": "Velvet Room: Margaret",
             "category": "tip",
-            "description": "Margaret's Empress link (open since 5/19) never uses time — do her fusion requests whenever you visit the Velvet Room. Rain in the daytime: Aiya's Mega Beef Bowl is on; most daytime links are out."
+            "description": "Margaret's Empress link (open since 5/19) never uses time — do her fusion requests whenever you visit the Velvet Room. The morning rain clears by the afternoon, so daytime links are open as usual."
           },
           {
             "date": "5/29",
@@ -7324,9 +7324,9 @@
           },
           {
             "date": "6/11",
-            "title": "Rainy day",
+            "title": "Saturday free time",
             "category": "tip",
-            "description": "Golden: Nanako helps with gardening today. Rain in the daytime: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Saturday. The morning rain clears by the afternoon, so daytime links are open as usual (Marie is free on Saturdays)."
           },
           {
             "date": "6/12",
@@ -7344,7 +7344,7 @@
             "date": "6/14",
             "title": "Rainy day",
             "category": "tip",
-            "description": "Daidara's Inaba Trout quest appears. Rain: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Daidara's Inaba Trout quest appears. Rain after school: most daytime links are out (Sun/Hermit/Fortune OK), and Aiya's ¥3,000 Mega Beef Bowl is on. The rain stops by evening."
           },
           {
             "date": "6/15",
@@ -7362,7 +7362,7 @@
             "date": "6/17",
             "title": "Camp: Mystery Food X",
             "category": "event",
-            "description": "School camp. When the curry disaster comes, 'Don't do this.' (needs Expression Persuasive) raises Expression. No free time."
+            "description": "School camp. At the curry, 'Eat it' needs Courage rank 4 (Daring). That night in the tent, telling Kanji 'Don't do this.' raises Expression. No free time."
           },
           {
             "date": "6/18",
@@ -7542,13 +7542,13 @@
             "date": "7/16",
             "title": "Rainy day",
             "category": "tip",
-            "description": "Finals start 7/19 — study. Rain: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Finals start 7/19 — study. Rain after school: most daytime links are out (Sun/Hermit/Fortune OK), and Aiya's ¥3,000 Mega Beef Bowl is on. The rain stops by evening."
           },
           {
             "date": "7/17",
             "title": "Group study",
             "category": "event",
-            "description": "Kou's group study/holiday event: get the book Poly-land plus Strength, Chariot and Priestess points. Rain in the daytime: Aiya's Mega Beef Bowl is on; most daytime links are out."
+            "description": "Kou's group study/holiday event: get the book Poly-land plus Strength, Chariot and Priestess points. The morning rain clears by the afternoon."
           },
           {
             "date": "7/18",
@@ -7588,9 +7588,9 @@
           },
           {
             "date": "7/24",
-            "title": "Rainy Sunday: Kanji 6",
+            "title": "Sunday: Kanji 6",
             "category": "tip",
-            "description": "Rank Kanji (rank 6: Power Charge) — Adachi is also around. Eggplant seedlings go on sale; give the Ailurophobe (Samegawa) a Red Goldfish for his cat request."
+            "description": "Rank Kanji (rank 6: Power Charge) — Adachi is also around. The morning rain clears by the afternoon. Eggplant seedlings go on sale; give the Ailurophobe (Samegawa) a Red Goldfish for his cat request."
           },
           {
             "date": "7/25",
@@ -7608,7 +7608,7 @@
             "date": "7/27",
             "title": "Investigate Mitsuo",
             "category": "tip",
-            "description": "Talk to Kanji at the Samegawa riverbank and Dojima in the Central Shopping District (Dojima: Mon/Thu/Fri/Sun)."
+            "description": "Investigate Mitsuo: talk to Kanji at the Samegawa riverbank and Dojima in Shopping District South."
           },
           {
             "date": "7/28",
@@ -7842,7 +7842,7 @@
             "date": "9/2",
             "title": "Rain: Sea Guardian",
             "category": "tip",
-            "description": "Rain is the best fishing weather: take the Deep-Sea Rod to Shichiri Beach with a Guardian as bait for the Sea Guardian. Riddle Senpai is back: A, B, B, B."
+            "description": "Rain after school is the best fishing weather: take the Deep-Sea Rod to Shichiri Beach with a Genji Beetle as bait for the Sea Guardian. Riddle Senpai is back: A, B, B, B."
           },
           {
             "date": "9/3",
@@ -7926,7 +7926,7 @@
             "date": "9/16",
             "title": "Investigate Naoto",
             "category": "tip",
-            "description": "Investigate Naoto: female student (Practice Bldg 1F), the police officer (Shopping District North), Chie at the riverbank. Rain in the daytime: Aiya's Mega Beef Bowl is on; most daytime links are out."
+            "description": "Investigate Naoto: female student (Practice Bldg 1F), the police officer (Shopping District North), Chie at the riverbank. The morning rain clears by the afternoon, so daytime links are open."
           },
           {
             "date": "9/17",
@@ -8008,9 +8008,9 @@
           },
           {
             "date": "9/30",
-            "title": "Rain + crane day",
+            "title": "Crane game day",
             "category": "tip",
-            "description": "Okina crane game: better Grand Prize odds on the 30th. Rain in the daytime: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Okina crane game: better Grand Prize odds on the 30th. The morning rain clears by the afternoon, so daytime links are open as usual."
           }
         ]
       },
@@ -8064,7 +8064,7 @@
             "date": "10/8",
             "title": "Class answer: Chicken",
             "category": "free",
-            "description": "In class, the 'coward' bird is 'Chicken.' Evening only; rain tonight boosts studying. Saturday night: tutoring."
+            "description": "In class, the 'coward' bird is 'Chicken.' Evening only; the morning rain is gone by tonight. Saturday night: tutoring."
           },
           {
             "date": "10/9",
@@ -8088,7 +8088,7 @@
             "date": "10/12",
             "title": "Rainy day",
             "category": "tip",
-            "description": "Midterms start 10/14 — study. Rain tonight: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Midterms start 10/14 — study. Rain after school: most daytime links are out (Sun/Hermit/Fortune OK), and Aiya's ¥3,000 Mega Beef Bowl is on."
           },
           {
             "date": "10/13",
@@ -8148,7 +8148,7 @@
             "date": "10/22",
             "title": "Naoto's link starts",
             "category": "unlock",
-            "description": "Naoto's Fortune link can start — she's at the end of Classroom Bldg 1F. She can't be ranked on days off. Rain tonight."
+            "description": "Naoto's Fortune link can start — she's at the end of Classroom Bldg 1F. She can't be ranked on days off. Rain after school."
           },
           {
             "date": "10/23",
@@ -8232,7 +8232,7 @@
             "date": "11/4",
             "title": "Rainy day",
             "category": "tip",
-            "description": "Daytime only — no evening. Tomorrow is a story day. Rain: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Daytime only — no evening. Tomorrow is a story day. Rain: most daytime links are out (Sun/Hermit/Fortune OK), and Aiya's ¥3,000 Mega Beef Bowl is on."
           },
           {
             "date": "11/5",
