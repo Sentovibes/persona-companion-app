@@ -1371,7 +1371,7 @@
       },
       {
         "name": "Shinjiro Aragaki",
-        "joins": "9/3",
+        "joins": "9/2",
         "spoiler": true,
         "personas": [
           {
@@ -1493,7 +1493,7 @@
           "Do not invest much: he leaves after 10/4."
         ],
         "notes": "He officially joins 9/2 but can first enter Tartarus 9/3.",
-        "leaves": "10/4"
+        "leaves": "10/5"
       }
     ]
   },
@@ -1962,7 +1962,7 @@
       },
       {
         "name": "Mitsuru Kirijo",
-        "joins": "6/11",
+        "joins": "6/13",
         "spoiler": false,
         "personas": [
           {
@@ -2619,7 +2619,7 @@
           "Do not invest much: he leaves the party in early October."
         ],
         "notes": "He may only be usable in Tartarus from 9/3.",
-        "leaves": "10/4"
+        "leaves": "10/5"
       }
     ]
   },
@@ -2645,7 +2645,7 @@
     "members": [
       {
         "name": "Yukari Takeba",
-        "joins": "4/21",
+        "joins": "4/20",
         "spoiler": false,
         "personas": [
           {
@@ -2790,7 +2790,7 @@
       },
       {
         "name": "Junpei Iori",
-        "joins": "4/21",
+        "joins": "4/20",
         "spoiler": false,
         "personas": [
           {
@@ -3097,7 +3097,7 @@
       },
       {
         "name": "Mitsuru Kirijo",
-        "joins": "6/11",
+        "joins": "6/13",
         "spoiler": false,
         "personas": [
           {
@@ -3762,7 +3762,7 @@
           "Do not invest much: he leaves the party in early October."
         ],
         "notes": "Join dates come from P3P guides; FES uses the same calendar but this was not checked separately. He may only be usable in Tartarus from 9/3.",
-        "leaves": "10/4"
+        "leaves": "10/5"
       }
     ]
   },
@@ -7405,10 +7405,10 @@
         ],
         "role": "Almighty and Bless/Curse attacker",
         "weak": [
-          "Curse"
+          "Bless"
         ],
         "resists": [
-          "Bless"
+          "Curse (null)"
         ],
         "skills": [
           {
@@ -7557,7 +7557,7 @@
         ],
         "notes": "Weak/resists are for Robin Hood. 'Laevateinn' is not in the app skill list. Hereward's unlock details come from a single guide.",
         "leaves": "11/20",
-        "rejoins": "1/9"
+        "rejoins": "1/2"
       },
       {
         "name": "Kasumi Yoshizawa",
@@ -7582,7 +7582,7 @@
           "Curse"
         ],
         "resists": [
-          "Bless"
+          "Bless (null)"
         ],
         "skills": [
           {

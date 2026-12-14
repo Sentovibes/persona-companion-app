@@ -3394,7 +3394,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -4076,7 +4077,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Akihiko Sanada": [
@@ -4128,7 +4130,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -5378,7 +5381,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -6065,7 +6069,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Akihiko Sanada": [
@@ -6116,7 +6121,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -11011,8 +11017,8 @@
    "solo": false,
    "bring": [
     "Goro Akechi",
-    "Ryuji Sakamoto",
-    "Morgana"
+    "Kasumi Yoshizawa",
+    "Ryuji Sakamoto"
    ],
    "available": [
     "Ryuji Sakamoto",
@@ -11036,16 +11042,6 @@
      "Elec Boost",
      "Matarukaja"
     ],
-    "Morgana": [
-     "Salvation",
-     "Mediarahan",
-     "Diarahan",
-     "Samarecarm",
-     "Magarudyne",
-     "Garudyne",
-     "Wind Amp",
-     "Masukunda"
-    ],
     "Goro Akechi": [
      "Megidolaon",
      "Debilitate",
@@ -11055,6 +11051,16 @@
      "Mahamaon",
      "Samarecarm",
      "Kougaon"
+    ],
+    "Kasumi Yoshizawa": [
+     "Sword Dance",
+     "Vorpal Blade",
+     "Brave Step",
+     "Apt Pupil",
+     "Makougaon",
+     "Bless Amp",
+     "Ali Dance",
+     "Diarahan"
     ]
    }
   },
@@ -11077,8 +11083,8 @@
    "solo": false,
    "bring": [
     "Goro Akechi",
-    "Ryuji Sakamoto",
-    "Morgana"
+    "Kasumi Yoshizawa",
+    "Ryuji Sakamoto"
    ],
    "available": [
     "Ryuji Sakamoto",
@@ -11102,16 +11108,6 @@
      "Elec Boost",
      "Matarukaja"
     ],
-    "Morgana": [
-     "Salvation",
-     "Mediarahan",
-     "Diarahan",
-     "Samarecarm",
-     "Magarudyne",
-     "Garudyne",
-     "Wind Amp",
-     "Masukunda"
-    ],
     "Goro Akechi": [
      "Megidolaon",
      "Debilitate",
@@ -11121,6 +11117,16 @@
      "Mahamaon",
      "Samarecarm",
      "Kougaon"
+    ],
+    "Kasumi Yoshizawa": [
+     "Sword Dance",
+     "Vorpal Blade",
+     "Brave Step",
+     "Apt Pupil",
+     "Makougaon",
+     "Bless Amp",
+     "Ali Dance",
+     "Diarahan"
     ]
    }
   },
@@ -11210,8 +11216,8 @@
    "solo": false,
    "bring": [
     "Goro Akechi",
-    "Ryuji Sakamoto",
-    "Morgana"
+    "Kasumi Yoshizawa",
+    "Ryuji Sakamoto"
    ],
    "available": [
     "Ryuji Sakamoto",
@@ -11235,16 +11241,6 @@
      "Elec Boost",
      "Matarukaja"
     ],
-    "Morgana": [
-     "Salvation",
-     "Mediarahan",
-     "Diarahan",
-     "Samarecarm",
-     "Magarudyne",
-     "Garudyne",
-     "Wind Amp",
-     "Masukunda"
-    ],
     "Goro Akechi": [
      "Megidolaon",
      "Debilitate",
@@ -11254,6 +11250,16 @@
      "Mahamaon",
      "Samarecarm",
      "Kougaon"
+    ],
+    "Kasumi Yoshizawa": [
+     "Sword Dance",
+     "Vorpal Blade",
+     "Brave Step",
+     "Apt Pupil",
+     "Makougaon",
+     "Bless Amp",
+     "Ali Dance",
+     "Diarahan"
     ]
    }
   },
