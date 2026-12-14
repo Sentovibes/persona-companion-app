@@ -24,7 +24,7 @@ const GAMES = [
     { id: 'p5r', title: 'Persona 5 Royal', color: '#CC1A1A', el: P5, personas: 'persona5/royal_personas', chart: 'p5-fusion-chart', special: 'p5r-special', gem: 'p5r-gem-chart', classroom: 'p5_classroom_answers' },
     { id: 'p5', title: 'Persona 5', color: '#CC1A1A', el: P5, personas: 'persona5/personas', chart: 'p5-base-fusion-chart', special: 'p5-special', gem: 'p5-gem-chart', classroom: 'p5_vanilla_classroom_answers' },
     { id: 'p4g', title: 'Persona 4 Golden', color: '#F5A800', el: P4, personas: 'persona4/golden_personas', chart: 'p4-fusion-chart', special: 'p4-special', classroom: 'p4_classroom_answers' },
-    { id: 'p4', title: 'Persona 4', color: '#F5A800', el: P4, personas: 'persona4/personas', chart: 'p4-base-fusion-chart', special: 'p4-special', classroom: 'p4_classroom_answers' },
+    { id: 'p4', title: 'Persona 4', color: '#F5A800', el: P4, personas: 'persona4/personas', chart: 'p4-base-fusion-chart', special: 'p4-special', classroom: 'p4_vanilla_classroom_answers' },
     { id: 'p3r', title: 'Persona 3 Reload', color: '#1A6FCC', el: P3, personas: 'persona3/reload_personas', chart: 'p3r-fusion-chart', special: 'p3r-special', classroom: 'p3_classroom_answers' },
     { id: 'p3p', title: 'Persona 3 Portable', color: '#1A6FCC', el: P3, personas: 'persona3/portable_personas', chart: 'p3p-fusion-chart', special: 'p3-special', classroom: 'p3fes_p3p_classroom_answers' },
     { id: 'p3fes', title: 'Persona 3 FES', color: '#1A6FCC', el: P3, personas: 'persona3/personas', chart: 'p3-fusion-chart', special: 'p3-special', classroom: 'p3fes_p3p_classroom_answers' }

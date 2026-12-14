@@ -82,7 +82,7 @@ export const CLASSROOM_PATHS = {
   p3fes: 'classroom/p3fes_p3p_classroom_answers.json',
   p3p: 'classroom/p3fes_p3p_classroom_answers.json',
   p3r: 'classroom/p3_classroom_answers.json',
-  p4: 'classroom/p4_classroom_answers.json',
+  p4: 'classroom/p4_vanilla_classroom_answers.json',
   p4g: 'classroom/p4_classroom_answers.json',
   p5: 'classroom/p5_vanilla_classroom_answers.json',
   p5r: 'classroom/p5_classroom_answers.json'

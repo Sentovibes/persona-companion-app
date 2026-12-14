@@ -23,7 +23,8 @@ object WearDataLoader {
         val filename = when (gameId) {
             "p3fes", "p3p" -> "data/classroom/p3fes_p3p_classroom_answers.json"
             "p3r" -> "data/classroom/p3_classroom_answers.json"
-            "p4", "p4g" -> "data/classroom/p4_classroom_answers.json"
+            "p4" -> "data/classroom/p4_vanilla_classroom_answers.json"
+            "p4g" -> "data/classroom/p4_classroom_answers.json"
             "p5" -> "data/classroom/p5_vanilla_classroom_answers.json"
             "p5r" -> "data/classroom/p5_classroom_answers.json"
             else -> return emptyList()

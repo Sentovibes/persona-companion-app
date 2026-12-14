@@ -1,0 +1,582 @@
+{
+  "April": {
+    "Classroom": {
+      "4/14": [
+        {
+          "Question": "Ms. Sofue: When did A.D.--in other words, Anno Domini--begin?",
+          "Answer": "When Jesus was born.",
+          "Choice": 1
+        }
+      ],
+      "4/18": [
+        {
+          "Question": "Mr. Kondo: Which of the following is a definite article?",
+          "Answer": "The.",
+          "Choice": 1
+        }
+      ],
+      "4/20": [
+        {
+          "Question": "(Yosuke) Mr. Hosoi: Which of the following words is spelled correctly?",
+          "Answer": "Millennium.",
+          "Choice": 0
+        }
+      ],
+      "4/23": [
+        {
+          "Question": "(Yosuke) Ms. Sofue: What was the commonality among the four great ancient civilizations?",
+          "Answer": "They were by the riverside.",
+          "Choice": 1
+        }
+      ],
+      "4/25": [
+        {
+          "Question": "Mr. Kondo: Tell me, what time are thieves most likely to sneak into your house here in Japan?",
+          "Answer": "8 AM.",
+          "Choice": 0
+        }
+      ],
+      "4/26": [
+        {
+          "Question": "(Chie) Mrs. Nakayama: A natural number that's half the sum of its positive divisors is called...?",
+          "Answer": "It's a perfect number.",
+          "Choice": 1
+        }
+      ],
+      "4/30": [
+        {
+          "Question": "Mr. Yamada: Which of the following is the highest mountain in the solar system?",
+          "Answer": "Mt. Olympus.",
+          "Choice": 2
+        }
+      ]
+    }
+  },
+  "May": {
+    "Classroom": {
+      "5/7": [
+        {
+          "Question": "Mr. Hosoi: Which one of the following is NOT a free morpheme?",
+          "Answer": "Ionize.",
+          "Choice": 0
+        }
+      ],
+      "5/26": [
+        {
+          "Question": "(Yosuke) Ms. Sofue: Tell me, what kind of writing system did the Egyptians use back then?",
+          "Answer": "Sacred carvings.",
+          "Choice": 1
+        }
+      ]
+    },
+    "Exam": {
+      "5/9": [
+        {
+          "Question": "What time are thieves most likely to sneak into a house in Japan?",
+          "Answer": "8 AM.",
+          "Choice": 0
+        },
+        {
+          "Question": "What does \"B.C.\" stand for? (cf. 4/14 Anno Domini lecture)",
+          "Answer": "Before Christ.",
+          "Choice": 2
+        }
+      ],
+      "5/10": [
+        {
+          "Question": "Which of these is a perfect number? (cf. 4/26)",
+          "Answer": "6.",
+          "Choice": 1
+        },
+        {
+          "Question": "Which of the following words is spelled correctly? (cf. 4/20)",
+          "Answer": "Millennium.",
+          "Choice": 3
+        }
+      ],
+      "5/11": [
+        {
+          "Question": "Philosophy question (exact wording not recorded in source guides)",
+          "Answer": "Rene Descartes.",
+          "Choice": 1
+        },
+        {
+          "Question": "Which of the following is the highest mountain in the solar system?",
+          "Answer": "Mt. Olympus.",
+          "Choice": 3
+        }
+      ],
+      "5/12": [
+        {
+          "Question": "Final day of midterms",
+          "Answer": "Automatic based on Knowledge stat",
+          "Choice": 0
+        }
+      ]
+    }
+  },
+  "June": {
+    "Classroom": {
+      "6/8": [
+        {
+          "Question": "(Yukiko) I know a \"ham\" is a bad actor, but where does the term come from?",
+          "Answer": "From the play, Hamlet.",
+          "Choice": 1
+        }
+      ],
+      "6/13": [
+        {
+          "Question": "Mr. Kondo: What kind of exercise is a sprint classified as?",
+          "Answer": "Anaerobics.",
+          "Choice": 1
+        }
+      ],
+      "6/15": [
+        {
+          "Question": "(Yosuke) Mr. Morooka: What's the root of the word \"pend\"?",
+          "Answer": "To hang.",
+          "Choice": 0
+        }
+      ],
+      "6/20": [
+        {
+          "Question": "Mrs. Nakayama: Tell me, who said, \"Law is the correct judgment of the state\"?",
+          "Answer": "Socrates.",
+          "Choice": 1
+        }
+      ],
+      "6/27": [
+        {
+          "Question": "Mr. Morooka: What does \"ressentiment\" mean?",
+          "Answer": "Hatred and jealousy.",
+          "Choice": 0
+        }
+      ],
+      "6/30": [
+        {
+          "Question": "Mr. Yamada: Which one of these is the name of a real river?",
+          "Answer": "Pis Pis River.",
+          "Choice": 1
+        }
+      ]
+    }
+  },
+  "July": {
+    "Classroom": {
+      "7/4": [
+        {
+          "Question": "(Yosuke) Mr. Morooka: Deductive or inductive reasoning: which one uses one or several examples to draw a conclusion?",
+          "Answer": "Inductive reasoning.",
+          "Choice": 1
+        }
+      ],
+      "7/7": [
+        {
+          "Question": "Mr. Hosoi: Which poet wrote the most poems about Tanabata in the Man'yoshu?",
+          "Answer": "Kakinomoto no Hitomaro.",
+          "Choice": 2
+        }
+      ],
+      "7/13": [
+        {
+          "Question": "Mr. Kondo: What does \"Rome wasn't built in a day\" mean?",
+          "Answer": "It takes time.",
+          "Choice": 2
+        }
+      ],
+      "7/14": [
+        {
+          "Question": "Mr. Hosoi: Nautical dawn or civil dawn, which one's brighter?",
+          "Answer": "Civil dawn.",
+          "Choice": 1
+        }
+      ],
+      "7/15": [
+        {
+          "Question": "Mr. Yamada: Is it possible to grow melons in the Andes Mountain Range?",
+          "Answer": "No, it's not possible.",
+          "Choice": 1
+        }
+      ],
+      "7/16": [
+        {
+          "Question": "Ms. Sofue: What was the purpose of the blue eyeliner widely used by the ancient Egyptians?",
+          "Answer": "Insect repellent.",
+          "Choice": 0
+        }
+      ]
+    },
+    "Exam": {
+      "7/19": [
+        {
+          "Question": "What's the root of the word \"pend\"?",
+          "Answer": "To hang.",
+          "Choice": 2
+        },
+        {
+          "Question": "Where does the term \"ham\" (a bad actor) come from?",
+          "Answer": "From the play, Hamlet.",
+          "Choice": 1
+        }
+      ],
+      "7/20": [
+        {
+          "Question": "In which anthology are the Tanabata poems of Kakinomoto no Hitomaro? (cf. 7/7)",
+          "Answer": "Man'yoshu.",
+          "Choice": 1
+        },
+        {
+          "Question": "Who said, \"Law is the correct judgment of the state\"?",
+          "Answer": "Socrates.",
+          "Choice": 0
+        }
+      ],
+      "7/21": [
+        {
+          "Question": "What was the purpose of ancient Egyptian eyeliner?",
+          "Answer": "Insect repellent.",
+          "Choice": 3
+        },
+        {
+          "Question": "What does \"ressentiment\" mean?",
+          "Answer": "Jealousy of the superior.",
+          "Choice": 1
+        }
+      ],
+      "7/22": [
+        {
+          "Question": "Question about growing crops in the Andes (cf. 7/15)",
+          "Answer": "Melons.",
+          "Choice": 2
+        },
+        {
+          "Question": "Question about nautical vs. civil dawn (cf. 7/14)",
+          "Answer": "Nautical dawn is brightest.",
+          "Choice": 1
+        }
+      ],
+      "7/23": [
+        {
+          "Question": "Final day of finals",
+          "Answer": "Automatic based on Knowledge stat",
+          "Choice": 0
+        }
+      ]
+    }
+  },
+  "September": {
+    "Classroom": {
+      "9/1": [
+        {
+          "Question": "Mr. Kondo: When was soccer first introduced in the Olympics?",
+          "Answer": "1900.",
+          "Choice": 0
+        }
+      ],
+      "9/5": [
+        {
+          "Question": "Mr. Hosoi: Which of the following isn't a kigo for spring?",
+          "Answer": "Sardine.",
+          "Choice": 0
+        }
+      ],
+      "9/17": [
+        {
+          "Question": "Ms. Sofue: Magellan made the first voyage around the globe, but what was his motive for doing so?",
+          "Answer": "To make profit from spices.",
+          "Choice": 0
+        }
+      ],
+      "9/20": [
+        {
+          "Question": "Mr. Kondo: What do you call people between the age of 100 and 110?",
+          "Answer": "Centenarians.",
+          "Choice": 0
+        }
+      ],
+      "9/28": [
+        {
+          "Question": "(Yosuke) Mr. Kondo: What figure of speech am I using when I say I haven't eaten in ten years?",
+          "Answer": "Hyperbole.",
+          "Choice": 0
+        }
+      ]
+    }
+  },
+  "October": {
+    "Classroom": {
+      "10/4": [
+        {
+          "Question": "Mr. Kondo: How much of those 2.5 liters of water do you think you lose by sweating? On average, of course.",
+          "Answer": "0.5 liters.",
+          "Choice": 0
+        }
+      ],
+      "10/5": [
+        {
+          "Question": "(Yosuke) Mr. Yamada: Why does a ginkgo tree's leaves turn from green to yellow?",
+          "Answer": "The green pigment ages.",
+          "Choice": 0
+        }
+      ],
+      "10/8": [
+        {
+          "Question": "Mr. Kondo: Which word is the predicate nominative in \"Mr. Kondo is a super awesome teacher!\"?",
+          "Answer": "Teacher.",
+          "Choice": 1
+        }
+      ],
+      "10/11": [
+        {
+          "Question": "Ms. Sofue: What part of his physical appearance was the Sun King, Louis XIV, most concerned with?",
+          "Answer": "His height.",
+          "Choice": 1
+        }
+      ],
+      "10/12": [
+        {
+          "Question": "Mrs. Nakayama: How much yen do you think it costs to make a one-yen coin?",
+          "Answer": "Two yen.",
+          "Choice": 2
+        }
+      ],
+      "10/13": [
+        {
+          "Question": "Ms. Kashiwagi: What happens to plants when you touch them?",
+          "Answer": "It speeds up their growth.",
+          "Choice": 2
+        }
+      ]
+    },
+    "Exam": {
+      "10/14": [
+        {
+          "Question": "What figure of speech is \"I haven't eaten in ten years\"?",
+          "Answer": "Hyperbole.",
+          "Choice": 3
+        },
+        {
+          "Question": "What happens to plants when you touch them?",
+          "Answer": "The growth speeds up.",
+          "Choice": 0
+        }
+      ],
+      "10/15": [
+        {
+          "Question": "Who made the first voyage around the globe? (cf. 9/17)",
+          "Answer": "Ferdinand Magellan.",
+          "Choice": 2
+        },
+        {
+          "Question": "When was soccer first introduced in the Olympics?",
+          "Answer": "1900.",
+          "Choice": 2
+        }
+      ],
+      "10/17": [
+        {
+          "Question": "Question with \"All of the above\" as the answer (exact wording not recorded in source guides)",
+          "Answer": "All of the above.",
+          "Choice": 2
+        },
+        {
+          "Question": "Which word is the predicate nominative in \"Mr. Kondo is a super awesome teacher!\"?",
+          "Answer": "Teacher.",
+          "Choice": 2
+        }
+      ],
+      "10/18": [
+        {
+          "Question": "How much does it cost to make a one-yen coin?",
+          "Answer": "Two yen.",
+          "Choice": 2
+        },
+        {
+          "Question": "What was Louis XIV known as? (cf. 10/11)",
+          "Answer": "The Sun King.",
+          "Choice": 1
+        }
+      ],
+      "10/19": [
+        {
+          "Question": "Which of the following isn't a kigo for spring?",
+          "Answer": "Sardine.",
+          "Choice": 3
+        },
+        {
+          "Question": "Question with \"Shellfish pigment\" as the answer (exact wording not recorded in source guides)",
+          "Answer": "Shellfish pigment.",
+          "Choice": 2
+        }
+      ],
+      "10/20": [
+        {
+          "Question": "Final day of midterms",
+          "Answer": "Automatic based on Knowledge stat",
+          "Choice": 0
+        }
+      ]
+    }
+  },
+  "November": {
+    "Classroom": {
+      "11/1": [
+        {
+          "Question": "Mr. Kondo: Which muscles do you think are weakening when you tend to rest your chin in your hands?",
+          "Answer": "Your back to your shoulders.",
+          "Choice": 1
+        }
+      ],
+      "11/4": [
+        {
+          "Question": "(Yosuke) Mr. Hosoi's question (exact wording not recorded in source guides)",
+          "Answer": "It excretes toxins.",
+          "Choice": 0
+        }
+      ],
+      "11/7": [
+        {
+          "Question": "Mr. Yamada: The north or the south pole, which one is colder?",
+          "Answer": "The South Pole.",
+          "Choice": 1
+        }
+      ],
+      "11/11": [
+        {
+          "Question": "Ms. Kashiwagi: Who discovered the mycobacterium, tuberculosis?",
+          "Answer": "Koch.",
+          "Choice": 1
+        }
+      ],
+      "11/17": [
+        {
+          "Question": "(Yosuke) Mrs. Nakayama: What's the origin of the word \"wedding\"?",
+          "Answer": "A gamble.",
+          "Choice": 2
+        }
+      ],
+      "11/22": [
+        {
+          "Question": "Mr. Yamada: What's the name of the glacier in South America?",
+          "Answer": "The Patagonian Ice Field.",
+          "Choice": 0
+        }
+      ],
+      "11/24": [
+        {
+          "Question": "Mrs. Nakayama: How many Millennium Prize Problems do you think remain unsolved?",
+          "Answer": "Six.",
+          "Choice": 0
+        }
+      ],
+      "11/25": [
+        {
+          "Question": "Mr. Hosoi: What does it mean when you're in the \"eleventh hour\"?",
+          "Answer": "It's the last chance.",
+          "Choice": 0
+        }
+      ],
+      "11/26": [
+        {
+          "Question": "Mr. Kondo: Which of the following is considered an incorrect way to spell \"Christmas\"?",
+          "Answer": "X'mas.",
+          "Choice": 0
+        }
+      ]
+    },
+    "Exam": {
+      "11/28": [
+        {
+          "Question": "Question with \"Oct.\" as the answer (exact wording not recorded in source guides)",
+          "Answer": "Oct.",
+          "Choice": 2
+        },
+        {
+          "Question": "Which muscles weaken when you rest your chin in your hands?",
+          "Answer": "The back to the shoulders.",
+          "Choice": 0
+        }
+      ],
+      "11/29": [
+        {
+          "Question": "Mr. Hosoi's 11/4 question (exact wording not recorded in source guides)",
+          "Answer": "It excretes toxins.",
+          "Choice": 2
+        },
+        {
+          "Question": "Which countries does the Patagonian Ice Field span? (cf. 11/22)",
+          "Answer": "Chile and Argentina.",
+          "Choice": 1
+        }
+      ],
+      "11/30": [
+        {
+          "Question": "What's the origin of the word \"wedding\"?",
+          "Answer": "A gamble.",
+          "Choice": 1
+        },
+        {
+          "Question": "Question with \"William Shakespeare\" as the answer (exact wording not recorded in source guides)",
+          "Answer": "William Shakespeare.",
+          "Choice": 3
+        }
+      ],
+      "12/1": [
+        {
+          "Question": "Which pole is colder, and by how much? (cf. 11/7)",
+          "Answer": "The South Pole (30 degrees).",
+          "Choice": 3
+        },
+        {
+          "Question": "What is the prize for solving a Millennium Prize Problem? (cf. 11/24)",
+          "Answer": "1,000,000 dollars.",
+          "Choice": 2
+        }
+      ],
+      "12/2": [
+        {
+          "Question": "What is Koch known for? (cf. 11/11)",
+          "Answer": "Discovered tuberculosis.",
+          "Choice": 0
+        },
+        {
+          "Question": "Question with \"French\" as the answer (exact wording not recorded in source guides)",
+          "Answer": "French.",
+          "Choice": 0
+        }
+      ],
+      "12/3": [
+        {
+          "Question": "Final day of finals",
+          "Answer": "Automatic based on Knowledge stat",
+          "Choice": 0
+        }
+      ]
+    }
+  },
+  "December": {
+    "Classroom": {
+      "12/9": [
+        {
+          "Question": "Ms. Kashiwagi: Which of the following has the largest population on Earth?",
+          "Answer": "Insects.",
+          "Choice": 2
+        }
+      ],
+      "12/10": [
+        {
+          "Question": "Mr. Kondo: Which toe is important to running?",
+          "Answer": "The big toe.",
+          "Choice": 0
+        }
+      ],
+      "12/17": [
+        {
+          "Question": "(Chie) Mr. Hosoi: You'll see the word \"metacarpals.\" What do you think the prefix \"meta\" means?",
+          "Answer": "That it follows something.",
+          "Choice": 0
+        }
+      ]
+    }
+  }
+}
