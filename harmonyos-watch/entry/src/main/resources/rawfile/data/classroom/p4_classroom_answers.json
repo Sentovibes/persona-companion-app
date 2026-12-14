@@ -126,7 +126,7 @@
       ],
       "6/13": [
         {
-          "Question": "What kind of exercise is a sprint classified as?",
+          "Question": "Tell me what kind of exercise builds up lactic acid in the muscles!",
           "Answer": "Anaerobics.",
           "Choice": 0
         }
@@ -186,7 +186,7 @@
       ],
       "7/14": [
         {
-          "Question": "Which famous Heian-ero monk famously used a wrong version of the kanji?",
+          "Question": "Which famous Heian-era monk famously used a wrong version of the kanji?",
           "Answer": "Kuukai.",
           "Choice": 0
         }
@@ -223,7 +223,7 @@
         {
           "Question": "It is said, “Even Kobo made mistakes in writing.” Which Kanji did he make a mistake on?",
           "Answer": "The first choice",
-          "Choice": 1
+          "Choice": 0
         },
         {
           "Question": "In which period did Japan first implement bonus pay?",
@@ -682,6 +682,13 @@
           "Question": "What gets mixed with snow in Europe that sometimes causes it to turn red?",
           "Answer": "The Sahara Desert Sand.",
           "Choice": 0
+        }
+      ],
+      "2/10": [
+        {
+          "Question": "Final day of the advancement exams",
+          "Answer": "Automatic based on Knowledge stat",
+          "Choice": null
         }
       ]
     }

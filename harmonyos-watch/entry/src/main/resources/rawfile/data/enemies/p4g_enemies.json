@@ -651,16 +651,21 @@
     "arcana": "Emperor",
     "level": 77,
     "hp": 4000,
-    "sp": 999,
+    "sp": 575,
     "resists": "wrrrrnn-",
     "skills": [
       "Summon",
-      "Mind Charge",
-      "Megidolaon",
       "Tetrakarn",
       "Makarakarn",
-      "Evil Smile",
-      "Foolish Whisper"
+      "Evil Touch",
+      "Poison Mist",
+      "Balzac",
+      "Makajam",
+      "Enervation",
+      "Soul Break",
+      "Spirit Drain",
+      "Mind Charge",
+      "Megidolaon"
     ],
     "area": "Hollow Forest (Floor 4)",
     "exp": 0,
@@ -2893,7 +2898,7 @@
       "agility": 11,
       "luck": 23
     },
-    "resists": "r-rwr---",
+    "resists": "r-rwrww-",
     "skills": [
       "Agi",
       "Zio",
@@ -3360,7 +3365,7 @@
       "agility": 31,
       "luck": 30
     },
-    "resists": "r-------",
+    "resists": "r-----w-",
     "skills": [
       "Garudyne",
       "Anima Freeze",
@@ -3562,7 +3567,7 @@
       "agility": 32,
       "luck": 29
     },
-    "resists": "-rrrr---",
+    "resists": "-rrrrw--",
     "skills": [
       "Matarukaja",
       "Gale Slash",
@@ -4048,7 +4053,7 @@
       "agility": 34,
       "luck": 27
     },
-    "resists": "rn-wn-n-",
+    "resists": "rn-wnwn-",
     "skills": [
       "Mighty Swing",
       "Blade of Fury",
@@ -4334,7 +4339,7 @@
       "agility": 38,
       "luck": 28
     },
-    "resists": "-r-r----",
+    "resists": "-r-r-w--",
     "skills": [
       "Agidyne",
       "Maragidyne",
@@ -4390,7 +4395,7 @@
       "agility": 43,
       "luck": 36
     },
-    "resists": "-w--n-n-",
+    "resists": "-w--nwn-",
     "skills": [
       "Arm Chopper",
       "Evil Smile",
@@ -4459,7 +4464,7 @@
       "agility": 40,
       "luck": 23
     },
-    "resists": "--r-r---",
+    "resists": "--r-r-w-",
     "skills": [
       "Gigantic Fist",
       "Deathbound",
@@ -4572,7 +4577,7 @@
       "agility": 42,
       "luck": 35
     },
-    "resists": "---dw---",
+    "resists": "---dw-w-",
     "skills": [
       "Mazionga",
       "Ziodyne",
@@ -4950,7 +4955,7 @@
       "agility": 42,
       "luck": 34
     },
-    "resists": "-w---p--",
+    "resists": "-w---pw-",
     "skills": [
       "Mind Slice",
       "Aeon Rain",
@@ -5124,7 +5129,7 @@
       "agility": 45,
       "luck": 42
     },
-    "resists": "-----n--",
+    "resists": "-----nw-",
     "skills": [
       "Cleave",
       "Atom Smasher",
@@ -5473,7 +5478,7 @@
       "agility": 46,
       "luck": 39
     },
-    "resists": "r-----p-",
+    "resists": "r----wp-",
     "skills": [
       "Megidola",
       "Summon"
@@ -5847,7 +5852,7 @@
       "agility": 48,
       "luck": 41
     },
-    "resists": "pr-w----",
+    "resists": "pr-w-w--",
     "skills": [
       "Hysterical Slap",
       "Valiant Dance"
@@ -7339,7 +7344,7 @@
       "agility": 50,
       "luck": 58
     },
-    "resists": "-wrrr-n-",
+    "resists": "-wrrrwn-",
     "skills": [
       "Hamaon",
       "Mudoon",

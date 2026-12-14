@@ -5583,7 +5583,7 @@
       "agility": 24,
       "luck": 22
     },
-    "resists": "ppr-----wn",
+    "resists": "pprr----wn",
     "skills": [
       "Deathbound",
       "Mudoon"
@@ -5630,7 +5630,7 @@
     "arcana": "Emperor",
     "level": 75,
     "hp": 1520,
-    "sp": 552,
+    "sp": 522,
     "stats": {
       "strength": 57,
       "magic": 99,

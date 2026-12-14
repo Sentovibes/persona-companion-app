@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const DOCS = 'docs/data/enemies/';
@@ -38,6 +38,15 @@ for (const game of ['p5', 'p5r']) {
         const pages = new Map(Object.values(load(`docs/data/skills/${game}_skills.json`)).map(s => [key(s.name), s.name]));
         for (const boss of bosses(game)) for (const unit of withParts(boss)) for (const skill of unit.skills || []) {
             assert.equal(skill, pages.get(key(skill)) || skill, `${boss.name} / ${unit.name}`);
+        }
+    });
+}
+
+const WATCH = 'harmonyos-watch/entry/src/main/resources/rawfile/data/';
+for (const dir of ['social-links', 'classroom']) {
+    test(`watch ${dir} data matches the web copy`, () => {
+        for (const name of readdirSync(new URL(WATCH + dir, root))) {
+            assert.ok(read(`docs/data/${dir}/${name}`).equals(read(`${WATCH}${dir}/${name}`)), `${WATCH}${dir}/${name} differs from docs/data/${dir}/${name}`);
         }
     });
 }

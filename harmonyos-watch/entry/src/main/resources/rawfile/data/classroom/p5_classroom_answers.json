@@ -3,7 +3,7 @@
     "Classroom": {
       "4/12": [
         {
-          "Question": "Tell me what the Devil’s Dictionary defines as the hinder factor in the progress of the human race.",
+          "Question": "Tell me what the Devil’s Dictionary defined as the chief factor in the progress of the human race.",
           "Answer": "Villains.",
           "Choice": 3
         }
@@ -24,12 +24,12 @@
       ],
       "4/25": [
         {
-          "Question": "Ann needs help with what the phrase “my country, right or wrong” is meant to convey.",
+          "Question": "(Ann) What’s that phrase originally meant to convey? “My country, right or wrong”?",
           "Answer": "You unquestioningly support it.",
           "Choice": 1
         },
         {
-          "Question": "Ann needs help with what the phrase “my country, right or wrong” is meant to convey.",
+          "Question": "(Ann) But the original meaning is different? So I guess it’d be something like...",
           "Answer": "You have a duty to correct it.",
           "Choice": 3
         }
@@ -37,23 +37,23 @@
       "4/27": [
         {
           "Question": "Do you know the name of the theorem named after this number?",
-          "Answer": "Four Color Therom.",
+          "Answer": "Four Color Theorem.",
           "Choice": 2
         }
       ],
       "4/30": [
         {
-          "Question": "Multi-part question about breaking down the word “wunderkind.”",
+          "Question": "(Morgana) First off, the “wunder” part probably means...",
           "Answer": "Wonder.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question about breaking down the word “wunderkind.”",
+          "Question": "(Morgana) Next, the “kind” part. That’s probably...",
           "Answer": "Child.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question about breaking down the word “wunderkind.”",
+          "Question": "(Morgana) So a “wunderkind” would be...",
           "Answer": "A prodigy.",
           "Choice": 3
         }
@@ -92,24 +92,24 @@
       ],
       "5/21": [
         {
-          "Question": "The golden ratio is 1:1:618, but do you know the silver ratio?",
+          "Question": "The golden ratio is 1:1.618, but do you know the silver ratio?",
           "Answer": "1 : 1.414.",
           "Choice": 2
         }
       ],
       "5/23": [
         {
-          "Question": "Multi-part question breaking down the word “synaesthesia.”",
+          "Question": "(Morgana) If we think about what these words have in common, then maybe “syn” means...",
           "Answer": "Together.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part question breaking down the word “synaesthesia.”",
+          "Question": "(Morgana) And “aisthesis,” huh? That’s a little like the word aesthetics. I wonder if it means...",
           "Answer": "Senses.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question breaking down the word “synaesthesia.”",
+          "Question": "(Morgana) So that means the full word basically means...",
           "Answer": "Senses coming together.",
           "Choice": 2
         }
@@ -132,22 +132,22 @@
     "Exam": {
       "5/11": [
         {
-          "Question": "What historical figure inspired “favoring the magistrate?”",
+          "Question": "What historical figure inspired the term of “favoring the magistrate”?",
           "Answer": "Minamoto no Yoshitsune.",
           "Choice": 2
         },
         {
-          "Question": "What historical figure inspired “favoring the magistrate?”",
+          "Question": "(Morgana) Yoshitsune had a brother, right? Oh, I think his name was...",
           "Answer": "Minamoto no Yoritomo.",
           "Choice": 3
         },
         {
-          "Question": "What historical figure inspired “favoring the magistrate?”",
+          "Question": "(Morgana) But they ended up coming into conflict. And in the end, when they had to oppose each other...",
           "Answer": "Yoritomo won.",
           "Choice": 1
         },
         {
-          "Question": "What historical figure inspired “favoring the magistrate?”",
+          "Question": "(Morgana) That’s probably because people tend to sympathize less with figures in power, and sympathize more with...",
           "Answer": "The weak.",
           "Choice": 1
         }
@@ -217,7 +217,7 @@
       ],
       "6/20": [
         {
-          "Question": "Ann needs help finding an item that contains minor metals.",
+          "Question": "Give me one example of something most of you have that contains minor metals.",
           "Answer": "Smartphone.",
           "Choice": 2
         }
@@ -263,12 +263,12 @@
       ],
       "7/7": [
         {
-          "Question": "Multi-part question helping Ann concerning a certain ceremonial Japanese food.",
+          "Question": "(Ann) So Tanabata’s about gods crossing a starry sky to reunite once every year. It might have something to do with...",
           "Answer": "The Milky Way.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question helping Ann concerning a certain ceremonial Japanese food.",
+          "Question": "(Ann) So if the traditional food is something inspired by the Milky Way...",
           "Answer": "Soumen noodles.",
           "Choice": 1
         }
@@ -282,17 +282,17 @@
       ],
       "7/11": [
         {
-          "Question": "Multi-part question about long-term memory.",
+          "Question": "(Morgana) What is long-term memory, anyway?",
           "Answer": "Memories that last a long time.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question about long-term memory.",
+          "Question": "(Morgana) Maruki mentioned something about the amount of memories you can store, right? Something like...",
           "Answer": "Infinite.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part question about long-term memory.",
+          "Question": "(Morgana) If you have theoretically infinite space for them... then theoretically, you’d be able to retain them for...",
           "Answer": "Forever.",
           "Choice": 3
         }
@@ -313,24 +313,24 @@
           "Choice": 3
         },
         {
-          "Question": "Multi-part essay question about the creation of baozi according to Romance of the Three Kingdoms",
+          "Question": "(Morgana) I think this came up in class. They were invented by that famous guy from Romance of the Three Kingdoms, right?",
           "Answer": "Zhuge Liang.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part essay question about the creation of baozi according to Romance of the Three Kingdoms",
+          "Question": "(Morgana) And they were offering something to quell the river...",
           "Answer": "Barbarians’ heads.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part essay question about the creation of baozi according to Romance of the Three Kingdoms",
+          "Question": "(Morgana) This master strategist came up with the baozi to...",
           "Answer": "To offer them instead of heads.",
           "Choice": 1
         }
       ],
       "7/14": [
         {
-          "Question": "What is the name and genus of this organism?",
+          "Question": "Write the name and biological classification of this creature.",
           "Answer": "Red King Crab (Paralithodes).",
           "Choice": 3
         },
@@ -347,7 +347,7 @@
           "Choice": 3
         },
         {
-          "Question": "Which of the following is another name for spikenard noodles traditionally eaten in Tanabata?",
+          "Question": "Which of the following is another name for the soumen noodles traditionally eaten on Tanabata?",
           "Answer": "Demon Guts.",
           "Choice": 2
         }
@@ -400,17 +400,17 @@
       ],
       "9/28": [
         {
-          "Question": "Multi-part question concerning “PVS,” when you mistakenly think your phone is going off",
+          "Question": "(Morgana) So “PVS,” referring to when you mistakenly think your phone is going off... What’s the P?",
           "Answer": "Phantom.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part question concerning “PVS,” when you mistakenly think your phone is going off",
+          "Question": "(Morgana) So next is the V part. That means it’d be “phantom...” what?",
           "Answer": "Vibration.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question concerning “PVS,” when you mistakenly think your phone is going off",
+          "Question": "(Morgana) Last is the S. So if we have “phantom vibration” so far...",
           "Answer": "Syndrome.",
           "Choice": 3
         }
@@ -465,18 +465,18 @@
     "Exam": {
       "10/17": [
         {
-          "Question": "Multi-part essay question about colors on a soccer ball and why they’re there",
+          "Question": "Counting both black and white surfaces, how many surfaces are there in total on a soccer ball?",
           "Answer": "32 surfaces.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part essay question about colors on a soccer ball and why they’re there",
+          "Question": "(Morgana) Didn’t the teacher say that the number of colors used to be different? Do you remember?",
           "Answer": "It used to be one color.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part essay question about colors on a soccer ball and why they’re there",
-          "Answer": "Black and white pictures.",
+          "Question": "(Morgana) Oh yeah, I remember. I think she said that unlike now, soccer games were broadcasted with...",
+          "Answer": "Black and white picture.",
           "Choice": 2
         }
       ],
@@ -487,7 +487,7 @@
           "Choice": 3
         },
         {
-          "Question": "What is the reason that most people cannot become a commercial fisherman of Nagarasawa?",
+          "Question": "What is the reason that most people cannot become a cormorant fisherman of Nagarasawa?",
           "Answer": "It’s a hereditary profession.",
           "Choice": 2
         }
@@ -532,7 +532,7 @@
       "11/10": [
         {
           "Question": "Do you know why [an extra line is] missing in the character for “crow”?",
-          "Answer": "Crows eyes are hard to see.",
+          "Answer": "Crow's eyes are hard to see.",
           "Choice": 2
         }
       ],
@@ -575,17 +575,17 @@
           "Choice": 4
         },
         {
-          "Question": "Multi-part essay question about Nezumi Kozo and his crimes.",
+          "Question": "(Morgana) He was a really famous thief in the Edo period, right? How much money did he steal, in the end?",
           "Answer": "Over one billion yen.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part essay question about Nezumi Kozo and his crimes.",
+          "Question": "(Morgana) As a result, he was sentenced to...",
           "Answer": "Having his head displayed.",
           "Choice": 1
         },
         {
-          "Question": "Multi-part essay question about Nezumi Kozo and his crimes.",
+          "Question": "(Morgana) Criminals, especially famous criminals, were mostly paraded around for...",
           "Answer": "Public performance.",
           "Choice": 2
         }
@@ -620,12 +620,12 @@
     "Classroom": {
       "1/11": [
         {
-          "Question": "Multi-part question to help Ann with a question regarding the number of Shinto gods.",
+          "Question": "(Ann) What’s this phrase supposed to illustrate about the gods of Shinto?",
           "Answer": "How numerous they are.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part question to help Ann with a question regarding the number of Shinto gods.",
+          "Question": "(Ann) What’s that phrase again? The one about how many gods there are in Shinto...",
           "Answer": "The Eight Million Gods.",
           "Choice": 1
         }
@@ -653,17 +653,17 @@
       ],
       "1/24": [
         {
-          "Question": "Multi-part question about using “sweet” and “salty” to describe people.",
+          "Question": "(Morgana) What does that mean when describing a person?",
           "Answer": "Kind-hearted.",
           "Choice": 2
         },
         {
-          "Question": "Multi-part question about using “sweet” and “salty” to describe people.",
+          "Question": "(Morgana) So what kind of connotation would “salty” have in that context?",
           "Answer": "Negative.",
           "Choice": 3
         },
         {
-          "Question": "Multi-part question about using “sweet” and “salty” to describe people.",
+          "Question": "(Morgana) So with all that in mind, “salty” probably means...",
           "Answer": "Resentful.",
           "Choice": 3
         }

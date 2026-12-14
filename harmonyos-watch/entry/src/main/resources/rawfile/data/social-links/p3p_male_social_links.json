@@ -190,7 +190,7 @@
             "Choices": [
               {
                 "Answer": "\"Are you in trouble?\"",
-                "Points": 15
+                "Points": 5
               }
             ]
           },
@@ -236,7 +236,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 15
+                "Points": 5
               }
             ]
           },
@@ -370,7 +370,7 @@
             "Choices": [
               {
                 "Answer": "\"Sure.\"",
-                "Points": 15
+                "Points": 5
               }
             ]
           }
@@ -438,7 +438,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"I'm glad I could help.\"",
                 "Points": 5
               }
             ]
@@ -714,7 +714,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Is this your first time?\"",
                 "Points": 5
               }
             ]
@@ -746,7 +746,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Maybe you're in love.\" / \"Maybe you're anxious.\"",
                 "Points": 5
               }
             ]
@@ -833,7 +833,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Looking for a specific book?\" / \"Can I get a book for you?\"",
+                "Answer": "\"Can I get a book for you?\"",
                 "Points": 5
               }
             ]
@@ -1081,9 +1081,10 @@
   },
   "Emperor": {
     "Details": {
-      "Schedule": "Mon, Wed, Fri",
+      "Schedule": "Mon, Wed, Fri (also Tue, Thu after January 25)",
       "Time of Day": "Daytime",
-      "Location": "Student Council Room opposite of Class 2-F"
+      "Location": "Student Council Room opposite of Class 2-F",
+      "Trigger": "Earliest possible on April 27, after Mitsuru signs you up for the Student Council"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -1108,7 +1109,7 @@
             "Choices": [
               {
                 "Answer": "\"Stop fighting.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -1218,7 +1219,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Don't blame yourself.\"",
                 "Points": 15
               }
             ]
@@ -1261,7 +1262,7 @@
   "Hierophant": {
     "Details": {
       "Trigger": "Requires talking to them and going to school to retrieve a persimmon leaf.",
-      "Schedule": "Tue, Wed, Thu, Fri, Sat, Sun",
+      "Schedule": "Mon, Tue, Wed, Thu, Fri, Sat",
       "Time of Day": "Daytime",
       "Location": "Bookworms Used Books at the Iwatodai Strip Mall"
     },
@@ -1400,7 +1401,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"I should go there too.\"",
                 "Points": 15
               }
             ]
@@ -1564,7 +1565,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Let's go.\"",
                 "Points": 15
               }
             ]
@@ -1671,7 +1672,7 @@
             "Choices": [
               {
                 "Answer": "\"That's messed up.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -1829,7 +1830,7 @@
           "Description": "Unlocks the fusion of Cybele, the ultimate Persona of the Lovers Arcana."
         },
         "Unlocks": [
-          "Yukari's Choker"
+          "Yukari's Strap"
         ]
       }
     },
@@ -2215,7 +2216,7 @@
           "Description": "Unlocks the fusion of Thor, the ultimate Persona of the Chariot Arcana."
         },
         "Unlocks": [
-          "Sports Wristband"
+          "Sports Tape"
         ]
       }
     },
@@ -2516,7 +2517,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "Wait and see what happens",
                 "Points": 5
               }
             ]
@@ -2735,7 +2736,7 @@
             "Choices": [
               {
                 "Answer": "\"Sunshine is overrated.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -2749,7 +2750,7 @@
             "Choices": [
               {
                 "Answer": "\"Oh really? o_O\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2785,8 +2786,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Who's Mr. E?\" / \"Don't you mean S.O.B.?\"",
-                "Points": 5
+                "Answer": "\"Don't you mean S.O.B.?\"",
+                "Points": 15
               }
             ]
           },
@@ -2794,8 +2795,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"A drunken master?\" / \"Are you a teacher?\"",
-                "Points": 5
+                "Answer": "\"Are you a teacher?\"",
+                "Points": 15
               }
             ]
           }
@@ -2831,8 +2832,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"She um... what?\"",
+                "Points": 15
               }
             ]
           }
@@ -2855,7 +2856,7 @@
             "Choices": [
               {
                 "Answer": "\"What is he like?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -2869,7 +2870,7 @@
             "Choices": [
               {
                 "Answer": "\"No way!\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2887,7 +2888,7 @@
             "Choices": [
               {
                 "Answer": "\"What are you planning?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -2901,7 +2902,7 @@
             "Choices": [
               {
                 "Answer": "\"Oh, no worries.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2929,7 +2930,7 @@
           "Description": "Unlocks the fusion of Arahabaki, the ultimate Persona of the Hermit Arcana."
         },
         "Unlocks": [
-          "Prototype Game"
+          "Screenshot Data"
         ]
       }
     },
@@ -2988,7 +2989,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -3253,7 +3254,7 @@
   },
   "Strength": {
     "Details": {
-      "Trigger": "Earliest possible on April 24. Requires Chariot Rank 2 (Greet & ask to walk home with her after Chariot Rank 1 & 2 events)",
+      "Trigger": "Earliest possible on April 28. Ask to walk Yuko home during both the Chariot Rank 2 and Rank 3 events",
       "Schedule": "Wed, Sat",
       "Time of Day": "Daytime",
       "Location": "Outside Classroom 2-F"
@@ -3307,7 +3308,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Not necessarily.\" / \"You're much cuter, Yuko.\"",
                 "Points": 5
               }
             ]
@@ -3371,7 +3372,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "Hold her hand",
                 "Points": 5
               }
             ]
@@ -3390,7 +3391,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 0
+                "Points": 5
               }
             ]
           }
@@ -3487,7 +3488,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 0
+                "Points": 5
               }
             ]
           },
@@ -3496,7 +3497,7 @@
             "Choices": [
               {
                 "Answer": "\"That's true.\"",
-                "Points": 0
+                "Points": 5
               }
             ]
           },
@@ -3505,7 +3506,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 0
+                "Points": 5
               }
             ]
           }
@@ -3515,7 +3516,7 @@
           "Description": "Unlocks the fusion of Siegfried, the ultimate Persona of the Strength Arcana."
         },
         "Unlocks": [
-          "Kids' Meal Toy"
+          "Kids' Letter"
         ]
       }
     },
@@ -3690,7 +3691,7 @@
             "Choices": [
               {
                 "Answer": "\"Don't worry, he'll be there.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -3740,7 +3741,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Calm down.\" / \"Sounds like a plan.\"",
+                "Answer": "\"Calm down.\"",
                 "Points": 5
               }
             ]
@@ -3749,7 +3750,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"That should be enough.\"",
+                "Answer": "\"You don't need that stuff.\"",
                 "Points": 15
               }
             ]
@@ -3898,8 +3899,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"There's nothing to teach.\"",
+                "Points": 15
               }
             ]
           },
@@ -4174,11 +4175,11 @@
   },
   "Devil": {
     "Details": {
-      "Trigger": "Earliest possible on May 16. Requires Hermit Rank 4, Charm Rank 4 (Smooth). Need to pay him ¥20,000, then ¥10,000 twice more across 3 separate days to initiate.",
-      "Schedule": "Tue, Sat",
+      "Trigger": "Earliest possible on June 23. Requires Hermit Rank 4 and Charm Rank 4 (Smooth). Pay him ¥20,000, then ¥10,000 twice more on separate days, to initiate.",
+      "Schedule": "Tue, Thu, Sat",
       "Time of Day": "Evening",
       "Location": "Paulownia Mall",
-      "Requirements": "Requires Hermit Rank 4, Charm Rank 2 (Smooth) & 40,000 Yen donation"
+      "Requirements": "Requires Hermit Rank 4, Charm Rank 4 (Smooth) & 40,000 Yen donation"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -4490,7 +4491,7 @@
             "Choices": [
               {
                 "Answer": "\"I was with a friend.\" / \"None of your business.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4508,7 +4509,7 @@
             "Choices": [
               {
                 "Answer": "\"Are you running away?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -4522,7 +4523,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4531,7 +4532,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4540,7 +4541,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -4553,7 +4554,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"Awesome!\"",
                 "Points": 15
               }
             ]
@@ -4586,8 +4587,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"No pressure, huh?\"",
-                "Points": 5
+                "Answer": "\"I'm jealous.\"",
+                "Points": 15
               }
             ]
           },
@@ -4633,7 +4634,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4833,8 +4834,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 0
+                "Answer": "\"Oh, are you moving soon?\"",
+                "Points": 15
               }
             ]
           },
@@ -4861,11 +4862,11 @@
   },
   "Moon": {
     "Details": {
-      "Trigger": "Earliest possible on April 28. Requires Magician Rank 3, Charm Rank 2 (Unpolished), and Odd Morsel. Correctly answer: Pheromone Coffee, Red, Hagakure Bowl.",
+      "Trigger": "Earliest possible on April 28. Requires Magician Rank 3, Charm Rank 3 (Confident), and Odd Morsel. Correctly answer: Pheromone Coffee, Green, Hagakure Bowl.",
       "Schedule": "Mon, Tue, Wed, Fri, Sat, Sun",
       "Time of Day": "Daytime",
       "Location": "Paulownia Mall",
-      "Requirements": "Requires Magician Rank 3, Charm Rank 2 (Smooth) & Odd Morsel"
+      "Requirements": "Requires Magician Rank 3, Charm Rank 3 (Confident) & Odd Morsel"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -5006,7 +5007,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 15
+                "Points": 5
               }
             ]
           }
@@ -5016,7 +5017,7 @@
           "Description": "Unlocks the fusion of Sandalphon, the ultimate Persona of the Moon Arcana."
         },
         "Unlocks": [
-          "Gourmet Guide"
+          "Gourmet License"
         ]
       }
     },
@@ -5230,7 +5231,7 @@
       "Requirements": "Tartarus Floor 252 Post-Battle."
     },
     "Rank 10: Auto": {
-      "Requirements": "Automatic on December 31",
+      "Requirements": "Reach Tartarus Floor 254.",
       "Benefit": {
         "Name": "Ultimate Persona",
         "Description": "Unlocks the fusion of Messiah, the ultimate Persona of the Judgement Arcana."
@@ -5277,7 +5278,7 @@
             "Choices": [
               {
                 "Answer": "\"That's not true.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
