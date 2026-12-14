@@ -216,7 +216,7 @@
       "effect": "Apt Pupil / St+5",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair Execution - Tsukuyomi",
+      "location": "Electric Chair Execution - Tsukiyomi",
       "attack": null,
       "accuracy": null
     },
@@ -227,7 +227,7 @@
       "effect": "Apt Pupil / St+8",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair Execution - Tsukuyomi (fusion alarm)",
+      "location": "Electric Chair Execution - Tsukiyomi (fusion alarm)",
       "attack": null,
       "accuracy": null
     },
@@ -2020,7 +2020,7 @@
       "effect": "Freidyne",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair Execution - Trumpeter",
+      "location": "Electric Chair Execution - Trumpeter\nElectric Chair Execution - Ananta (fusion alarm)",
       "attack": null,
       "accuracy": null
     },
@@ -2735,7 +2735,7 @@
       "effect": "Mamudoon",
       "price": "",
       "sellPrice": "",
-      "location": "Complete the request \"A Small Cry for Help\"",
+      "location": "Complete the request \"A Small Cry for Help\"\nElectric Chair Execution - Alice",
       "attack": null,
       "accuracy": null
     },
@@ -2801,7 +2801,7 @@
       "effect": "Mafreila",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair Execution - Ara Mitama (fusion alarm)",
+      "location": "Electric Chair Execution - Ara Mitama (fusion alarm)\nElectric Chair Execution - Ananta",
       "attack": null,
       "accuracy": null
     },
@@ -12613,7 +12613,7 @@
       "effect": "Teaches Agidyne (Fire). Deal heavy Fire damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Belial\nElectric Chair: Orpheus Picaro\nElectric Chair (fusion alarm): Decarabia",
+      "location": "Electric Chair: Orpheus Picaro\nElectric Chair (fusion alarm): Decarabia",
       "attack": null,
       "accuracy": null
     },
@@ -12745,7 +12745,7 @@
       "effect": "Teaches Arms Master (Passive). Half HP cost for physical skills.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Tsukuyomi Picaro",
+      "location": "Electric Chair (fusion alarm): Tsukiyomi Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -12756,7 +12756,7 @@
       "effect": "Teaches Assault Dive (Phys). Deal heavy Phys damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Take-Minakata\nElectric Chair (fusion alarm): Bicorn",
+      "location": "Electric Chair (fusion alarm): Bicorn",
       "attack": null,
       "accuracy": null
     },
@@ -12877,7 +12877,7 @@
       "effect": "Teaches Brain Jack (Ailment). Inflict Brainwash (medium odds) to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Nebiros",
+      "location": "Negotiation: Forneus\nElectric Chair (fusion alarm): Nebiros",
       "attack": null,
       "accuracy": null
     },
@@ -12910,7 +12910,7 @@
       "effect": "Teaches Brave Blade (Phys). Deal colossal Phys damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Atavaka",
+      "location": "Negotiation: Atavaka\nElectric Chair: Atavaka",
       "attack": null,
       "accuracy": null
     },
@@ -12921,7 +12921,7 @@
       "effect": "Teaches Bufu (Ice). Deal light Ice damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Jack Frost\nElectric Chair: Koropokguru\nSkill Card Set DLC (x1)",
+      "location": "Negotiation: Jack Frost\nElectric Chair: Koropokkuru\nSkill Card Set DLC (x1)",
       "attack": null,
       "accuracy": null
     },
@@ -12965,7 +12965,7 @@
       "effect": "Teaches Charge (Support). Multiply user's next Phys attack damage by 2.5.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Athena Picaro",
+      "location": "Negotiation: Dakini\nElectric Chair: Athena Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -12976,7 +12976,7 @@
       "effect": "Teaches Cleave (Phys). Deal light Phys damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Berith",
+      "location": "Negotiation: Cait Sith\nElectric Chair: Berith",
       "attack": null,
       "accuracy": null
     },
@@ -12987,7 +12987,7 @@
       "effect": "Teaches Concentrate (Support). Multiply user's next magical attack damage by 2.5.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Athena Picaro",
+      "location": "Negotiation: Alilat\nElectric Chair (fusion alarm): Athena Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -13141,7 +13141,7 @@
       "effect": "Teaches Demonic Decree (Curse). Half remaining HP of 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Thanatos Picaro, Belial",
+      "location": "Electric Chair (fusion alarm): Belial; Thanatos Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -13262,7 +13262,7 @@
       "effect": "Teaches Dormina (Ailment). Inflict Sleep (high odds) to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Sandman",
+      "location": "Negotiation: Sandman\nElectric Chair: Sandman",
       "attack": null,
       "accuracy": null
     },
@@ -13284,7 +13284,7 @@
       "effect": "Teaches Double Shot (Gun). Light Gun dmg to one foe 2 times.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Shiki-Ouji",
+      "location": "Negotiation: Shiki-Ouji\nElectric Chair: Shiki-Ouji",
       "attack": null,
       "accuracy": null
     },
@@ -13427,7 +13427,7 @@
       "effect": "Teaches Endure (Passive). Survive one fatal blow with 1 HP remaining.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Orpheus Picaro\nChallenge Battle (Full Moon Lv.50, 50,000 pt.)",
+      "location": "Electric Chair: Orpheus F Picaro\nChallenge Battle (Full Moon Lv.50, 50,000 pt.)",
       "attack": null,
       "accuracy": null
     },
@@ -13438,7 +13438,7 @@
       "effect": "Teaches Enduring Soul (Passive). Survive one fatal blow with HP completely recovered.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Orpheus Picaro\nLavenza (1/13+, 13th event)",
+      "location": "Electric Chair (fusion alarm): Orpheus F Picaro\nLavenza (1/13+, 13th event)",
       "attack": null,
       "accuracy": null
     },
@@ -13460,7 +13460,7 @@
       "effect": "Teaches Energy Shower (Recovery). Cure Confuse/Fear/Despair/Rage/Brainwash of party.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Kikuri-Hime",
+      "location": "Negotiation: Parvati\nElectric Chair (fusion alarm): Kikuri-Hime",
       "attack": null,
       "accuracy": null
     },
@@ -13471,7 +13471,7 @@
       "effect": "Teaches Evil Smile (Ailment). Inflict Fear (medium odds) to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Decarabia\nElectric Chair (fusion alarm): Andras",
+      "location": "Electric Chair (fusion alarm): Andras",
       "attack": null,
       "accuracy": null
     },
@@ -13482,7 +13482,7 @@
       "effect": "Teaches Evil Touch (Ailment). Inflict Fear (high odds) to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Black Ooze\nElectric Chair: Andras",
+      "location": "Negotiation: Andras\nElectric Chair: Andras",
       "attack": null,
       "accuracy": null
     },
@@ -13548,7 +13548,7 @@
       "effect": "Teaches Fire Wall (Support). Create a shield on 1 ally to reduce damage of Fire attacks for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Koropokguru",
+      "location": "Negotiation: Koropokkuru",
       "attack": null,
       "accuracy": null
     },
@@ -13559,7 +13559,7 @@
       "effect": "Teaches Firm Stance (Passive). Half all incoming damage by sacrificing evasion completely.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Messiah Picaro*",
+      "location": "Electric Chair (fusion alarm): Messiah Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -13603,7 +13603,7 @@
       "effect": "Teaches Foul Breath (Almighty). Increase susceptibility to all ailments of 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Legion",
+      "location": "Negotiation: Black Ooze\nElectric Chair: Legion",
       "attack": null,
       "accuracy": null
     },
@@ -13625,7 +13625,7 @@
       "effect": "Teaches Frei (Nuclear). Deal light Nuclear damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Makami\nSkill Card Set DLC (x1)\nCaroline & Justine (6/7+, 2nd event)",
+      "location": "Negotiation: Shiisaa\nElectric Chair: Makami\nSkill Card Set DLC (x1)\nCaroline & Justine (6/7+, 2nd event)",
       "attack": null,
       "accuracy": null
     },
@@ -13636,7 +13636,7 @@
       "effect": "Teaches Freidyne (Nuclear). Deal heavy Nuclear damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Titania\nElectric Chair (fusion alarm): Thoth",
+      "location": "Negotiation: Titania\nElectric Chair: Titania\nElectric Chair (fusion alarm): Thoth",
       "attack": null,
       "accuracy": null
     },
@@ -13669,7 +13669,7 @@
       "effect": "Teaches Garudyne (Wind). Deal heavy Wind damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Garuda",
+      "location": "Negotiation: Jatayu\nElectric Chair: Garuda",
       "attack": null,
       "accuracy": null
     },
@@ -13680,7 +13680,7 @@
       "effect": "Teaches Garula (Wind). Deal medium Wind damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Isis\nElectric Chair: Anzu\nElectric Chair (fusion alarm): High Pixie",
+      "location": "Electric Chair: Anzu\nElectric Chair (fusion alarm): High Pixie",
       "attack": null,
       "accuracy": null
     },
@@ -13713,7 +13713,7 @@
       "effect": "Teaches Gigantomachia (Phys). Deal colossal Phys damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Asterius Picaro",
+      "location": "Negotiation: Fafnir\nElectric Chair: Asterius Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -13867,7 +13867,7 @@
       "effect": "Teaches High Counter (Passive). 20% chance of reflecting Phys attacks.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Kali\nElectric Chair (fusion alarm): Ose\nComplete the request \"The Killer Who Cleans Up Trash.\"\nCaroline & Justine (11/25+, 11th event)",
+      "location": "Electric Chair (fusion alarm): Ose\nComplete the request \"The Killer Who Cleans Up Trash.\"\nCaroline & Justine (11/25+, 11th event)",
       "attack": null,
       "accuracy": null
     },
@@ -13944,7 +13944,7 @@
       "effect": "Teaches Insta-Heal (Passive). Recover from an ailment in 1 turn.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Messiah Picaro*",
+      "location": "Electric Chair: Messiah Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -14065,7 +14065,7 @@
       "effect": "Teaches Lullaby (Ailment). Inflict Sleep (medium odds) to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Sandman",
+      "location": "Negotiation: Lilim\nElectric Chair (fusion alarm): Sandman",
       "attack": null,
       "accuracy": null
     },
@@ -14076,7 +14076,7 @@
       "effect": "Teaches Lunge (Phys). Deal light Phys damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Bicorn",
+      "location": "Negotiation: Bicorn\nElectric Chair: Bicorn",
       "attack": null,
       "accuracy": null
     },
@@ -14098,7 +14098,7 @@
       "effect": "Teaches Mabufu (Ice). Deal light Ice damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Sui-Ki\nElectric Chair (fusion alarm): Koropokguru\nCaroline & Justine (6/6+, 1st event)",
+      "location": "Negotiation: Sui-Ki\nElectric Chair (fusion alarm): Koropokkuru\nCaroline & Justine (6/6+, 1st event)",
       "attack": null,
       "accuracy": null
     },
@@ -14120,7 +14120,7 @@
       "effect": "Teaches Mabufula (Ice). Deal medium Ice damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Kushinada\nElectric Chair: Belphegor\nElectric Chair (fusion alarm): Sui-Ki",
+      "location": "Electric Chair: Belphegor\nElectric Chair (fusion alarm): Sui-Ki",
       "attack": null,
       "accuracy": null
     },
@@ -14142,7 +14142,7 @@
       "effect": "Teaches Maeigaon (Curse). Deal heavy Curse damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Mara\nElectric Chair: Thanatos Picaro",
+      "location": "Electric Chair: Thanatos Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -14164,7 +14164,7 @@
       "effect": "Teaches Mafrei (Nuclear). Deal light Nuclear damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Makami",
+      "location": "Negotiation: Makami\nElectric Chair (fusion alarm): Makami",
       "attack": null,
       "accuracy": null
     },
@@ -14197,7 +14197,7 @@
       "effect": "Teaches Magaru (Wind). Deal small Wind damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: High Pixie\nElectric Chair (fusion alarm): Kelpie",
+      "location": "Negotiation: Ame-no-Uzume\nElectric Chair: High Pixie\nElectric Chair (fusion alarm): Kelpie",
       "attack": null,
       "accuracy": null
     },
@@ -14208,7 +14208,7 @@
       "effect": "Teaches Magarudyne (Wind). Deal heavy Wind damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Baal\nElectric Chair: Quetzalcoatl\nElectric Chair (fusion alarm): Garuda",
+      "location": "Negotiation: Garuda\nElectric Chair: Quetzalcoatl\nElectric Chair (fusion alarm): Garuda",
       "attack": null,
       "accuracy": null
     },
@@ -14241,7 +14241,7 @@
       "effect": "Teaches Mahama (Bless). Small chance of instantly killing all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Power, Isis\nElectric Chair: Unicorn\nElectric Chair (fusion alarm): Archangel",
+      "location": "Negotiation: Isis\nElectric Chair: Unicorn\nElectric Chair (fusion alarm): Archangel",
       "attack": null,
       "accuracy": null
     },
@@ -14252,7 +14252,7 @@
       "effect": "Teaches Mahamaon (Bless). Medium chance of instantly killing all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Melchizedek",
+      "location": "Negotiation: Throne\nElectric Chair (fusion alarm): Melchizedek",
       "attack": null,
       "accuracy": null
     },
@@ -14307,7 +14307,7 @@
       "effect": "Teaches Makouga (Bless). Deal medium Bless damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Anubis\nElectric Chair (fusion alarm): Isis",
+      "location": "Negotiation: Power\nElectric Chair: Anubis\nElectric Chair (fusion alarm): Isis",
       "attack": null,
       "accuracy": null
     },
@@ -14351,7 +14351,7 @@
       "effect": "Teaches Mamudoon (Curse). Medium chance of instantly killing all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Belial\nElectric Chair (fusion alarm): Chernobog",
+      "location": "Negotiation: Belial\nElectric Chair: Belial\nElectric Chair (fusion alarm): Chernobog",
       "attack": null,
       "accuracy": null
     },
@@ -14362,7 +14362,7 @@
       "effect": "Teaches Mapsi (Psy). Deal light Psy damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Shiki-Ouji\nElectric Chair: Sudama",
+      "location": "Electric Chair: Sudama",
       "attack": null,
       "accuracy": null
     },
@@ -14450,7 +14450,7 @@
       "effect": "Teaches Marin Karin (Ailment). Inflict Brainwash (high odds) to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Lilim\nElectric Chair: Nebiros",
+      "location": "Electric Chair: Nebiros",
       "attack": null,
       "accuracy": null
     },
@@ -14472,7 +14472,7 @@
       "effect": "Teaches Masukunda (Support). Decrease all foes' Agility for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Mandrake\nCaroline & Justine (7/26+, 5th event)",
+      "location": "Negotiation: Bugs\nElectric Chair (fusion alarm): Mandrake\nCaroline & Justine (7/26+, 5th event)",
       "attack": null,
       "accuracy": null
     },
@@ -14483,7 +14483,7 @@
       "effect": "Teaches Matarukaja (Support). Increase party's Attack power for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Eligor",
+      "location": "Negotiation: Kushinada\nElectric Chair (fusion alarm): Eligor",
       "attack": null,
       "accuracy": null
     },
@@ -14527,7 +14527,7 @@
       "effect": "Teaches Mazionga (Elec). Deal medium Electric damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Queen Mab\nElectric Chair: Atropos\nElectric Chair (fusion alarm): Take-Minakata\nChallenge Battle (Trial Lv.30, 35,000p)",
+      "location": "Negotiation: Thunderbird\nElectric Chair: Atropos\nElectric Chair (fusion alarm): Take-Minakata\nChallenge Battle (Trial Lv.30, 35,000p)",
       "attack": null,
       "accuracy": null
     },
@@ -14582,7 +14582,7 @@
       "effect": "Teaches Megaton Raid (Phys). Deal severe Phys damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Cerberus",
+      "location": "Negotiation: Cerberus\nElectric Chair: Cerberus",
       "attack": null,
       "accuracy": null
     },
@@ -14681,7 +14681,7 @@
       "effect": "Teaches Mudoon (Curse). Medium chance of instantly killing 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Girimehkala\nElectric Chair: Chernobog",
+      "location": "Negotiation: Loa\nElectric Chair: Chernobog",
       "attack": null,
       "accuracy": null
     },
@@ -14714,7 +14714,7 @@
       "effect": "Teaches Nocturnal Flash (Ailment). Inflict Dizzy (medium odds) to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Narcissus",
+      "location": "Negotiation: Narcissus\nElectric Chair (fusion alarm): Narcissus",
       "attack": null,
       "accuracy": null
     },
@@ -14879,7 +14879,7 @@
       "effect": "Teaches One-shot Kill (Gun). Deal severe Gun damage to 1 foe. High critical rate.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Cu Chulainn\nElectric Chair (fusion alarm): Yamata-no-Orochi",
+      "location": "Negotiation: Cu Chulainn\nElectric Chair: Cu Chulainn\nElectric Chair (fusion alarm): Yamata-no-Orochi",
       "attack": null,
       "accuracy": null
     },
@@ -14923,7 +14923,7 @@
       "effect": "Teaches Power Slash (Phys). Medium Phys dmg to one foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Berith",
+      "location": "Negotiation: Berith\nElectric Chair (fusion alarm): Berith",
       "attack": null,
       "accuracy": null
     },
@@ -15231,7 +15231,7 @@
       "effect": "Teaches Rising Slash (Phys). Deal heavy Phys damage to 1 foe. More powerful under Baton Pass.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Dakini\nElectric Chair: Valkyrie\nElectric Chair (fusion alarm): Inugami",
+      "location": "Electric Chair: Valkyrie\nElectric Chair (fusion alarm): Inugami",
       "attack": null,
       "accuracy": null
     },
@@ -15330,7 +15330,7 @@
       "effect": "Teaches Spell Master (Passive). Half SP cost for magic skills.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Tsukuyomi Picaro",
+      "location": "Electric Chair: Tsukiyomi Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -15396,7 +15396,7 @@
       "effect": "Teaches Swift Strike (Phys). Deal miniscule Phys damage to all foes 2-4 times.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Girimehkala",
+      "location": "Negotiation: Take-Minakata\nElectric Chair: Girimehkala",
       "attack": null,
       "accuracy": null
     },
@@ -15429,7 +15429,7 @@
       "effect": "Teaches Tarunda (Support). Decrease 1 foe's Attack power for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Slime",
+      "location": "Negotiation: Slime\nElectric Chair: Slime",
       "attack": null,
       "accuracy": null
     },
@@ -15506,7 +15506,7 @@
       "effect": "Teaches Tetrakarn (Support). Create a shield on 1 ally to repel 1 Phys attack.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Scathach\nCaroline & Justine (10/1+, 9th event)",
+      "location": "Negotiation: Decarabia\nElectric Chair (fusion alarm): Scathach\nCaroline & Justine (10/1+, 9th event)",
       "attack": null,
       "accuracy": null
     },
@@ -15583,7 +15583,7 @@
       "effect": "Teaches Vajra Blast (Phys). Deal medium Phys damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Kin-Ki",
+      "location": "Negotiation: Kin-Ki\nElectric Chair: Kin-Ki",
       "attack": null,
       "accuracy": null
     },
@@ -15605,7 +15605,7 @@
       "effect": "Teaches Vorpal Blade (Phys). Deal severe Phys damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair (fusion alarm): Oberon",
+      "location": "Negotiation: Kali\nElectric Chair (fusion alarm): Oberon",
       "attack": null,
       "accuracy": null
     },
@@ -15638,7 +15638,7 @@
       "effect": "Teaches Wind Boost (Passive). Strengthen Wind attacks by 25%.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Fuu-Ki",
+      "location": "Negotiation: Baal\nElectric Chair: Fuu-Ki",
       "attack": null,
       "accuracy": null
     },
@@ -15682,7 +15682,7 @@
       "effect": "Teaches Ziodyne (Elec). Deal heavy Electric damage to 1 foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Barong\nElectric Chair (fusion alarm): Atropos",
+      "location": "Negotiation: Barong\nElectric Chair: Barong\nElectric Chair (fusion alarm): Atropos",
       "attack": null,
       "accuracy": null
     },

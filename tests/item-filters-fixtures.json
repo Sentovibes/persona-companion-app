@@ -63,7 +63,7 @@
    "drop": 64,
    "chest": 267,
    "request": 150,
-   "trade": 73,
+   "trade": 74,
    "shuffle": 97,
    "fusion": 173,
    "shop": 316
@@ -224,8 +224,8 @@
    "chest": 161,
    "request": 23,
    "trade": 26,
-   "negotiation": 130,
-   "fusion": 205,
+   "negotiation": 129,
+   "fusion": 206,
    "shop": 659
   },
   "topAttack": [
@@ -267,8 +267,8 @@
    "chest": 131,
    "request": 32,
    "trade": 26,
-   "negotiation": 192,
-   "fusion": 436,
+   "negotiation": 215,
+   "fusion": 437,
    "shop": 642
   },
   "topAttack": [

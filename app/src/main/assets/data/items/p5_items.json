@@ -172,7 +172,7 @@
       "effect": "+Critical Rate up (high)",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair Execution - Tsukuyomi",
+      "location": "Electric Chair Execution - Tsukiyomi",
       "attack": null,
       "accuracy": null
     },
@@ -9192,7 +9192,7 @@
       "effect": "Teaches Agi (Fire). Light Fire dmg to one foe. Chance of inflicting Burn.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Jack o' Lantern",
+      "location": "Negotiation: Jack-o'-Lantern",
       "attack": null,
       "accuracy": null
     },
@@ -9478,7 +9478,7 @@
       "effect": "Teaches Bufu (Ice). Light Ice dmg to one foe. Chance of inflicting Freeze.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Jack Frost\nElectric Chair: Koropokguru",
+      "location": "Negotiation: Jack Frost\nElectric Chair: Koropokkuru",
       "attack": null,
       "accuracy": null
     },
@@ -9720,7 +9720,7 @@
       "effect": "Teaches Diarahan (Recovery). Full HP recovery to one ally.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Norn\nElectric Chair: Norn; Kaguya Picaro",
+      "location": "Negotiation: Norn\nElectric Chair: Kaguya Picaro; Norn",
       "attack": null,
       "accuracy": null
     },
@@ -10006,7 +10006,7 @@
       "effect": "Teaches Fire Wall (Support). Add Fire resistance to one ally for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Koropokguru",
+      "location": "Negotiation: Koropokkuru",
       "attack": null,
       "accuracy": null
     },
@@ -10204,7 +10204,7 @@
       "effect": "Teaches Growth 3 (Passive). Earn 100% EXP even when not participating in battle.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Electric Chair Execution - Izanagi Picaro\nComplete the request \"Daughter's Just a Meal Ticket.\"",
+      "location": "Electric Chair: Izanagi Picaro\nComplete the request \"Daughter's Just a Meal Ticket.\"",
       "attack": null,
       "accuracy": null
     },
@@ -10259,7 +10259,7 @@
       "effect": "Teaches Heat Riser (Support). Increase ATK/DEF/Accuracy/Evasion for one ally for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Raphael; Magatsu-Izanagi Picaro",
+      "location": "Electric Chair: Magatsu-Izanagi Picaro; Raphael",
       "attack": null,
       "accuracy": null
     },
@@ -10347,7 +10347,7 @@
       "effect": "Teaches Insta-Heal (Passive). Automatically reduces the time needed to recover from ailments to 1.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Messiah Picaro*",
+      "location": "Electric Chair: Messiah Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -10512,7 +10512,7 @@
       "effect": "Teaches Mabufula (Ice). Medium Ice dmg to all foes. Chance of inflicting Freeze.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Kushinada-Hime\nElectric Chair: Belphegor",
+      "location": "Negotiation: Kushinada\nElectric Chair: Belphegor",
       "attack": null,
       "accuracy": null
     },
@@ -10831,7 +10831,7 @@
       "effect": "Teaches Marakunda (Support). Decrease Defense for all foes for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Girimekhala",
+      "location": "Electric Chair: Girimehkala",
       "attack": null,
       "accuracy": null
     },
@@ -11535,7 +11535,7 @@
       "effect": "Teaches Spell Master (Passive). Automatically reduces the SP cost of skills by half.",
       "price": "",
       "sellPrice": "",
-      "location": "Electric Chair: Tsukuyomi Picaro",
+      "location": "Electric Chair: Tsukiyomi Picaro",
       "attack": null,
       "accuracy": null
     },
@@ -11579,7 +11579,7 @@
       "effect": "Teaches Sukunda (Support). Decrease Accuracy/Evasion for one foe for 3 turns.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Koppa Tengu; Obariyon",
+      "location": "Negotiation: Obariyon",
       "attack": null,
       "accuracy": null
     },
@@ -11645,7 +11645,7 @@
       "effect": "Teaches Taunt (Ailment). High chance of Rage to one foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Negotiation: Obariyon; Koppa Tengu",
+      "location": "Negotiation: Koppa Tengu",
       "attack": null,
       "accuracy": null
     },

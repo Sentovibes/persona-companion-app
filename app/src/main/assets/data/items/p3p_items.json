@@ -6409,7 +6409,7 @@
       "effect": "Teaches Heat Wave (Strike). Deals medium Strike damage to all foes.",
       "price": "",
       "sellPrice": "",
-      "location": "Persona: Dionysus (Lv 53)\nObtain from Shinjiro's room if he was level 53-71 after October",
+      "location": "Persona: Dionysus (Lv 53)\nObtain from Shinjiro's room if he was level 53-59 after October",
       "attack": null,
       "accuracy": null
     },
@@ -6913,9 +6913,9 @@
       "category": "Skill Card",
       "description": "Teaches Null Poison (Passive). Protects user from Poison.",
       "effect": "Teaches Null Poison (Passive). Protects user from Poison.",
-      "price": "",
+      "price": "Turquoise x1",
       "sellPrice": "",
-      "location": "Persona: Barong (Lv 56)",
+      "location": "Persona: Barong (Lv 56)\nShinshoudo Antiques",
       "attack": null,
       "accuracy": null
     },

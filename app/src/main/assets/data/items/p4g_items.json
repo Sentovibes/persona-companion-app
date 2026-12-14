@@ -10728,8 +10728,8 @@
     {
       "name": "Megidolaon",
       "category": "Skill Card",
-      "description": "Teaches Megidolaon (Almighty). Deals 9999 points of Almighty damage. (Margaret)",
-      "effect": "Teaches Megidolaon (Almighty). Deals 9999 points of Almighty damage. (Margaret)",
+      "description": "Teaches Megidolaon (Almighty). Deals severe Almighty damage to all foes.",
+      "effect": "Teaches Megidolaon (Almighty). Deals severe Almighty damage to all foes.",
       "price": "¥120,000",
       "sellPrice": "",
       "location": "Shuffle Time: Sword 10\nChagall Café: Metatron (86)",
