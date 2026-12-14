@@ -2331,7 +2331,8 @@
             "Single Shot [Pierce | 20%] - 45 pwr for 1 foe, 3% crit",
             "Holy Arrow [Pierce | 20%] - 65 pwr for 1 foe, 5% crit, 35% Charm",
             "Dia [Recovery | 10%] - 50 pwr, HP restore for 1 ally",
-            "Baisudi [Recovery | 10%] - Removes Freeze, Shock, Poison, Down, Dizzy for 1 ally"
+            "Baisudi [Recovery | 10%] - Removes Freeze, Shock, Poison, Down, Dizzy for 1 ally",
+            "Baisudi [Recovery | 4%] - Removes Freeze, Shock, Poison, Down, Dizzy for 1 ally"
           ]
         },
         {
@@ -2388,7 +2389,6 @@
           "money_bonus": "+80% Yen (~¥12,000)",
           "cup_recovery": "40% HP / SP restored",
           "sword_skills": [
-            "Baisudi [Recovery | 4%] - Removes Freeze, Shock, Poison, Down, Dizzy for 1 ally",
             "Vacuum Slash [Slash | 5%] - 85 pwr for all foes, 5% crit",
             "Swift Strike [Strike | 5%] - 60 pwr for all foes, 1-2 hits, 80% acc, 5% crit",
             "Arrow Rain [Pierce | 5%] - 27 pwr for all foes, 1-4 hits, 85% acc, 5% crit",
@@ -2438,7 +2438,13 @@
             "Elec Boost [Passive | 5%] - Elec dmg dealt x1.25",
             "Light Boost [Passive | 5%] - Light dmg dealt x1.25",
             "Dark Boost [Passive | 5%] - Dark dmg dealt x1.25",
-            "Ailment Boost [Passive | 4%] - Ailments affliction rate x1.25"
+            "Ailment Boost [Passive | 4%] - Ailments affliction rate x1.25",
+            "Fire Boost [Passive | 3%] - Fire dmg dealt x1.25",
+            "Ice Boost [Passive | 3%] - Ice dmg dealt x1.25",
+            "Wind Boost [Passive | 3%] - Wind dmg dealt x1.25",
+            "Elec Boost [Passive | 3%] - Elec dmg dealt x1.25",
+            "Light Boost [Passive | 3%] - Light dmg dealt x1.25",
+            "Dark Boost [Passive | 3%] - Dark dmg dealt x1.25"
           ]
         },
         {
@@ -2472,7 +2478,10 @@
             "Anti-Electric Master [Passive | 4%] - Begins battle with Resist Elec for 3 turns for self",
             "Anti-Wind Master [Passive | 4%] - Begins battle with Resist Wind for 3 turns for self",
             "Counterstrike [Passive | 2%] - 15% chance to repel phys dmg taken for self",
-            "Growth 2 [Passive | 2%] - 50% exp gained by Persona when not active"
+            "Growth 2 [Passive | 2%] - 50% exp gained by Persona when not active",
+            "Apt Pupil [Passive | 4%] - Crit rate x2 for self",
+            "Fast Heal [Passive | 2%] - Ailment recovery time x0.5 for self",
+            "Growth 2 [Passive | 4%] - 50% exp gained by Persona when not active"
           ]
         },
         {
@@ -2482,15 +2491,6 @@
           "money_bonus": "+150% Yen (~¥40,000)",
           "cup_recovery": "75% HP / SP restored",
           "sword_skills": [
-            "Fire Boost [Passive | 3%] - Fire dmg dealt x1.25",
-            "Ice Boost [Passive | 3%] - Ice dmg dealt x1.25",
-            "Wind Boost [Passive | 3%] - Wind dmg dealt x1.25",
-            "Elec Boost [Passive | 3%] - Elec dmg dealt x1.25",
-            "Light Boost [Passive | 3%] - Light dmg dealt x1.25",
-            "Dark Boost [Passive | 3%] - Dark dmg dealt x1.25",
-            "Apt Pupil [Passive | 4%] - Crit rate x2 for self",
-            "Fast Heal [Passive | 2%] - Ailment recovery time x0.5 for self",
-            "Growth 2 [Passive | 4%] - 50% exp gained by Persona when not active",
             "Single-Target Boost [Passive | 5%] - Single-target skill dmg dealt x1.15",
             "Multi-Target Boost [Passive | 5%] - Multi-target skill dmg dealt x1.15",
             "Auto Tarukaja [Passive | 5%] - Begins battle with Tarukaja for self",
@@ -2508,7 +2508,9 @@
             "Evade Dark [Passive | 2%] - Dark evasion x1.4 for self",
             "Regenerate 2 [Passive | 5%] - 4% HP restore each turn for self",
             "Invigorate 2 [Passive | 5%] - 5 SP restore each turn for self",
-            "Divine Grace [Passive | 5%] - HP restore skill pwr x1.5"
+            "Divine Grace [Passive | 5%] - HP restore skill pwr x1.5",
+            "Single-Target Boost [Passive | 5%] - Single-target skill dmg dealt x1.15",
+            "Multi-Target Boost [Passive | 5%] - Multi-target skill dmg dealt x1.15"
           ]
         },
         {
@@ -2582,8 +2584,6 @@
           "money_bonus": "+300% Yen (~¥100,000)",
           "cup_recovery": "100% Full HP & SP Restored",
           "sword_skills": [
-            "Single-Target Boost [Passive | 5%] - Single-target skill dmg dealt x1.15",
-            "Multi-Target Boost [Passive | 5%] - Multi-target skill dmg dealt x1.15",
             "Tempest Slash [Slash | 5%] - 50 pwr for 1 foe, 1-4 hits, 8% crit",
             "Gigantic Fist [Strike | 5%] - 380 pwr for 1 foe, 85% acc, 15% crit",
             "Cruel Attack [Pierce | 5%] - 200 pwr for 1 foe, 3% crit, dmg dealt x1.5 on Downed foes",
@@ -2659,7 +2659,8 @@
             "Dark Amp [Passive | 5%] - Dark dmg dealt x1.5",
             "Repel Slash [Passive | 2%] - Repels Slash dmg taken for self",
             "Repel Strike [Passive | 2%] - Repels Strike dmg taken for self",
-            "Repel Pierce [Passive | 2%] - Repels Pierce dmg taken for self"
+            "Repel Pierce [Passive | 2%] - Repels Pierce dmg taken for self",
+            "Concentrate [Support | 13%] - Dmg dealt by next magic attack x2.3 for self"
           ]
         },
         {
@@ -2671,7 +2672,6 @@
           "sword_skills": [
             "Mediarahan [Recovery | 12%] - 100% HP restore for all allies",
             "Charge [Support | 13%] - Dmg dealt by next physical attack x2.3 for self",
-            "Concentrate [Support | 13%] - Dmg dealt by next magic attack x2.3 for self",
             "Arms Master [Passive | 10%] - HP consuming skills costs x0.5 for self",
             "Spell Master [Passive | 10%] - SP consuming skills costs x0.5 for self",
             "Enduring Soul [Passive | 10%] - Survive with 100% HP after a mortal blow once per battle for self",
@@ -3968,7 +3968,13 @@
             "Cleave (Light Phys)",
             "Bash (Light Phys)",
             "Dia (Light Heal)",
-            "Patra (Cure Dizzy/Panic)"
+            "Patra (Cure Dizzy/Panic)",
+            "Tarukaja (Buff Atk)",
+            "Rakukaja (Buff Def)",
+            "Sukukaja (Buff Agi)",
+            "Tarunda (Lower Atk)",
+            "Rakunda (Lower Def)",
+            "Sukunda (Lower Agi)"
           ]
         },
         {
@@ -3984,12 +3990,7 @@
             "Magaru (Light Area Wind)",
             "Twin Slash (Light Phys 2x)",
             "Sonic Punch (Light Phys)",
-            "Tarukaja (Buff Atk)",
-            "Rakukaja (Buff Def)",
-            "Sukukaja (Buff Agi)",
-            "Tarunda (Lower Atk)",
-            "Rakunda (Lower Def)",
-            "Sukunda (Lower Agi)"
+            "Double Fangs (Medium Phys 2x)"
           ]
         },
         {
@@ -4003,12 +4004,13 @@
             "Bufula (Medium Ice)",
             "Zionga (Medium Elec)",
             "Garula (Medium Wind)",
-            "Power Slash (Medium Phys)",
-            "Double Fangs (Medium Phys 2x)",
             "Media (Party Light Heal)",
             "Poison Mist (Inflict Poison)",
-            "Dekaja (Strip Buffs)",
-            "Dekunda (Strip Debuffs)"
+            "Dekunda (Strip Debuffs)",
+            "Recarm (Revive 50% HP)",
+            "Invigorate 1 (3 SP/Turn)",
+            "Regenerate 1 (2% HP/Turn)",
+            "Counter (10% Reflect)"
           ]
         },
         {
@@ -4018,17 +4020,10 @@
           "money_bonus": "+80% Yen (~¥12,000)",
           "cup_recovery": "40% HP / SP restored",
           "sword_skills": [
-            "Maragion (Medium Area Fire)",
-            "Mabufula (Medium Area Ice)",
-            "Mazionga (Medium Area Elec)",
-            "Magarula (Medium Area Wind)",
-            "Fatal End (Heavy Phys)",
-            "Mighty Swing (Heavy Phys)",
             "Diarama (Medium Heal)",
-            "Recarm (Revive 50% HP)",
-            "Invigorate 1 (3 SP/Turn)",
-            "Regenerate 1 (2% HP/Turn)",
-            "Counter (10% Reflect)"
+            "Power Slash (Medium Phys)",
+            "Dekaja (Strip Buffs)",
+            "Megido (Medium Almighty)"
           ]
         },
         {
@@ -4038,17 +4033,18 @@
           "money_bonus": "+100% Yen (Double Money!)",
           "cup_recovery": "50% HP / SP restored",
           "sword_skills": [
-            "Agidyne (Heavy Fire)",
-            "Bufudyne (Heavy Ice)",
-            "Ziodyne (Heavy Elec)",
-            "Garudyne (Heavy Wind)",
             "Heat Wave (Heavy Area Phys)",
             "Black Spot (Heavy Phys + High Crit)",
             "Blade Fury (2-4x Phys)",
-            "Mediarama (Party Medium Heal)",
             "Amrita Drop (Cure All Status)",
             "Growth 2 (50% Sub EXP)",
-            "Auto-Tarukaja (Start Battle Atk Up)"
+            "Maragion (Medium Area Fire)",
+            "Mabufula (Medium Area Ice)",
+            "Mazionga (Medium Area Elec)",
+            "Magarula (Medium Area Wind)",
+            "Fatal End (Heavy Phys)",
+            "Mighty Swing (Heavy Phys)",
+            "Counterstrike (15% Reflect)"
           ]
         },
         {
@@ -4058,18 +4054,15 @@
           "money_bonus": "+120% Yen (~¥25,000)",
           "cup_recovery": "60% HP / SP restored",
           "sword_skills": [
-            "Maragidyne (Heavy Area Fire)",
-            "Mabufudyne (Heavy Area Ice)",
-            "Maziodyne (Heavy Area Elec)",
-            "Magarudyne (Heavy Area Wind)",
-            "Deathbound (Heavy Area Phys)",
-            "Tempest Slash (1-2x Heavy Phys)",
-            "Mind Charge (2.5x Next Magic)",
-            "Power Charge (2.5x Next Phys)",
-            "Megido (Medium Almighty)",
             "Invigorate 2 (5 SP/Turn)",
-            "Counterstrike (15% Reflect)",
-            "Auto-Rakukaja (Start Battle Def Up)"
+            "Agidyne (Heavy Fire)",
+            "Bufudyne (Heavy Ice)",
+            "Ziodyne (Heavy Elec)",
+            "Garudyne (Heavy Wind)",
+            "Mediarama (Party Medium Heal)",
+            "Diarahan (Full HP Heal)",
+            "Samarecarm (Full HP Revive)",
+            "High Counter (20% Reflect)"
           ]
         },
         {
@@ -4079,15 +4072,17 @@
           "money_bonus": "+150% Yen (~¥40,000)",
           "cup_recovery": "75% HP / SP restored",
           "sword_skills": [
-            "Brave Blade (Severe Phys)",
-            "God's Hand (Severe Phys)",
-            "Megidola (Heavy Almighty)",
-            "Diarahan (Full HP Heal)",
-            "Samarecarm (Full HP Revive)",
             "Amrita Shower (Party Cure Status)",
-            "High Counter (20% Reflect)",
-            "Growth 3 (100% Sub EXP)",
-            "Evade Fire/Ice/Elec/Wind (3x Evasion)"
+            "Evade Fire/Ice/Elec/Wind (3x Evasion)",
+            "Auto-Tarukaja (Start Battle Atk Up)",
+            "Maragidyne (Heavy Area Fire)",
+            "Mabufudyne (Heavy Area Ice)",
+            "Maziodyne (Heavy Area Elec)",
+            "Magarudyne (Heavy Area Wind)",
+            "Deathbound (Heavy Area Phys)",
+            "Tempest Slash (1-2x Heavy Phys)",
+            "Auto-Rakukaja (Start Battle Def Up)",
+            "Firm Stance (Halve Damage, Cannot Evade)"
           ]
         },
         {
@@ -4097,15 +4092,15 @@
           "money_bonus": "+200% Yen (Triple Money!)",
           "cup_recovery": "85% HP / SP restored",
           "sword_skills": [
-            "Primal Force (Colossal Phys)",
-            "Agneyastra (1-3x Severe Area Phys)",
-            "Megidolaon (Severe Almighty)",
-            "Mediarahan (Party Full HP Heal)",
-            "Spell Master (Halve SP Costs)",
-            "Arms Master (Halve HP Costs)",
             "Enduring Soul (Survive Fatal Hit 100% HP)",
             "Repel Physical (Reflect All Phys)",
-            "Absorb Fire/Ice/Elec/Wind"
+            "Absorb Fire/Ice/Elec/Wind",
+            "Mind Charge (2.5x Next Magic)",
+            "Power Charge (2.5x Next Phys)",
+            "Brave Blade (Severe Phys)",
+            "Megidola (Heavy Almighty)",
+            "Growth 3 (100% Sub EXP)",
+            "Angelic Grace (Double Evasion vs Magic)"
           ]
         },
         {
@@ -4115,12 +4110,13 @@
           "money_bonus": "+250% Yen (~¥80,000)",
           "cup_recovery": "95% HP / SP restored",
           "sword_skills": [
-            "Salvation (Full Party Heal + Cure Status)",
             "Debilitate (Lower Enemy Atk/Def/Agi)",
             "Heat Riser (Buff User Atk/Def/Agi)",
-            "Angelic Grace (Double Evasion vs Magic)",
             "Ali Dance (Halve Enemy Hit Rate)",
-            "Firm Stance (Halve Damage, Cannot Evade)"
+            "Agneyastra (1-3x Severe Area Phys)",
+            "Mediarahan (Party Full HP Heal)",
+            "Spell Master (Halve SP Costs)",
+            "Arms Master (Halve HP Costs)"
           ]
         },
         {
@@ -4131,7 +4127,11 @@
           "cup_recovery": "100% Full HP & SP Restoration!",
           "sword_skills": [
             "Unshaken Will (Immune to Mental Ailments)",
-            "Insta-Heal (Recover from Status in 1 Turn)"
+            "Insta-Heal (Recover from Status in 1 Turn)",
+            "God's Hand (Severe Phys)",
+            "Primal Force (Colossal Phys)",
+            "Megidolaon (Severe Almighty)",
+            "Salvation (Full Party Heal + Cure Status)"
           ]
         }
       ]
@@ -4143,7 +4143,7 @@
         "personas": [
           {
             "name": "Pixie",
-            "arcana": "Lovers",
+            "arcana": "Magician",
             "level": 2,
             "floor": "1F - 4F"
           },
@@ -4161,8 +4161,8 @@
           },
           {
             "name": "Forneus",
-            "arcana": "Hierophant",
-            "level": 7,
+            "arcana": "Hermit",
+            "level": 6,
             "floor": "4F - 7F"
           },
           {
@@ -4208,6 +4208,12 @@
         "recommended_level": "Lv 15 - 25",
         "personas": [
           {
+            "name": "Archangel",
+            "arcana": "Justice",
+            "level": 11,
+            "floor": "5F - 9F"
+          },
+          {
             "name": "Mokoi",
             "arcana": "Death",
             "level": 14,
@@ -4236,12 +4242,6 @@
             "arcana": "Priestess",
             "level": 17,
             "floor": "4F - 8F"
-          },
-          {
-            "name": "Archangel",
-            "arcana": "Justice",
-            "level": 19,
-            "floor": "5F - 9F"
           },
           {
             "name": "Principality",
@@ -4281,7 +4281,7 @@
         "personas": [
           {
             "name": "High Pixie",
-            "arcana": "Lovers",
+            "arcana": "Priestess",
             "level": 22,
             "floor": "1F - 4F"
           },
@@ -4292,16 +4292,16 @@
             "floor": "1F - 5F"
           },
           {
+            "name": "Lamia",
+            "arcana": "Hermit",
+            "level": 26,
+            "floor": "5F - 9F"
+          },
+          {
             "name": "Ganga",
             "arcana": "Priestess",
             "level": 29,
             "floor": "3F - 7F"
-          },
-          {
-            "name": "Lamia",
-            "arcana": "Empress",
-            "level": 34,
-            "floor": "5F - 9F"
           },
           {
             "name": "Dis",
@@ -4329,7 +4329,7 @@
           },
           {
             "name": "Flauros",
-            "arcana": "Devil",
+            "arcana": "Hierophant",
             "level": 36,
             "floor": "3F - 7F"
           },
@@ -4338,12 +4338,6 @@
             "arcana": "Priestess",
             "level": 37,
             "floor": "4F - 8F"
-          },
-          {
-            "name": "Kurama Tengu",
-            "arcana": "Hermit",
-            "level": 38,
-            "floor": "6F - 10F"
           },
           {
             "name": "Orthrus",
@@ -4356,6 +4350,12 @@
             "arcana": "Tower",
             "level": 46,
             "floor": "8F - 10F"
+          },
+          {
+            "name": "Kurama Tengu",
+            "arcana": "Hermit",
+            "level": 48,
+            "floor": "6F - 10F"
           }
         ]
       },
@@ -4376,28 +4376,28 @@
             "floor": "B2 - B5"
           },
           {
+            "name": "Gabriel",
+            "arcana": "Empress",
+            "level": 44,
+            "floor": "B8 - B9"
+          },
+          {
             "name": "Kikuri-Hime",
             "arcana": "Priestess",
             "level": 48,
             "floor": "B4 - B7"
           },
           {
+            "name": "Throne",
+            "arcana": "Justice",
+            "level": 49,
+            "floor": "B7 - B9"
+          },
+          {
             "name": "Ganesha",
             "arcana": "Star",
             "level": 50,
             "floor": "B6 - B9"
-          },
-          {
-            "name": "Throne",
-            "arcana": "Justice",
-            "level": 64,
-            "floor": "B7 - B9"
-          },
-          {
-            "name": "Gabriel",
-            "arcana": "Empress",
-            "level": 72,
-            "floor": "B8 - B9"
           }
         ]
       },
@@ -4408,18 +4408,12 @@
           {
             "name": "Garuda",
             "arcana": "Star",
-            "level": 53,
+            "level": 57,
             "floor": "1F - 4F"
           },
           {
-            "name": "Cherub",
-            "arcana": "Justice",
-            "level": 60,
-            "floor": "2F - 6F"
-          },
-          {
             "name": "Jatayu",
-            "arcana": "Tower",
+            "arcana": "Sun",
             "level": 61,
             "floor": "4F - 7F"
           },
@@ -4460,6 +4454,12 @@
         "recommended_level": "Lv 65 - 75",
         "personas": [
           {
+            "name": "Raphael",
+            "arcana": "Lovers",
+            "level": 53,
+            "floor": "4F - 6F"
+          },
+          {
             "name": "Uriel",
             "arcana": "Justice",
             "level": 58,
@@ -4475,12 +4475,6 @@
             "name": "Surt",
             "arcana": "Magician",
             "level": 69,
-            "floor": "4F - 6F"
-          },
-          {
-            "name": "Raphael",
-            "arcana": "Lovers",
-            "level": 72,
             "floor": "4F - 6F"
           },
           {
