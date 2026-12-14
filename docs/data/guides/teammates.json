@@ -24,7 +24,7 @@
       },
       {
         "name": "Koromaru Linked Episode",
-        "how": "From 9/5, daytime outside the dorm",
+        "how": "From 9/8 (his Linked Episode that day), after school",
         "effect": "+3 Agility to Koromaru's Persona"
       },
       {
@@ -1218,7 +1218,7 @@
           "Theurgy fills when he hits weaknesses.",
           "He has both Theurgies from the start: Hound of Hades and Power Howling (doubles everyone's next physical attack).",
           "Auto Sukunda/Auto Masukunda come from dorm evenings with him.",
-          "His third Linked Episode (9/5) gives Cerberus +3 Agility.",
+          "His Linked Episode on 9/8 gives Cerberus +3 Agility.",
           "Weak to Light: Radiant Halo (Null Light) covers it."
         ]
       },
@@ -3770,7 +3770,7 @@
     "boosts": [
       {
         "name": "Bike rides",
-        "how": "After the scooter unlocks (licence event around 6/8-6/9), invite a teammate waiting outside the Moel gas station in the Central Shopping District after school. Five rides per teammate.",
+        "how": "Needs the scooter licence (event around 6/8-6/9). From October (most guides say about 10/26 onward, some teammates a little earlier), a teammate is sometimes waiting outside the Moel gas station in the Central Shopping District during the day; invite them for a ride. Five rides per teammate.",
         "effect": "Each ride teaches that teammate a new skill they cannot get any other way, in a fixed order, or lets them relearn a skill they forgot. Rides with Rise raise All-Out Attack damage instead (up to five times)."
       },
       {
