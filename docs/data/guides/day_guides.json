@@ -10300,7 +10300,7 @@
             "date": "4/16",
             "title": "Takemi Medical Clinic opens",
             "category": "unlock",
-            "description": "The back-alley clinic in Yongen-Jaya sells SP restoratives and starts the Death Confidant. Rank it early — SP items trivialize Palace runs. The airsoft shop (Hanged Man) follows on 4/17."
+            "description": "Saturday: visit the back-alley clinic in Yongen-Jaya and buy medicine. This unlocks Takemi's clinic, and her Death Confidant can start from 4/18. Rank it early for cheaper, better healing items. The airsoft shop follows on 4/17."
           },
           {
             "date": "4/17",
@@ -10474,7 +10474,7 @@
             "date": "5/14",
             "title": "Story day",
             "category": "story",
-            "description": "Exams are over. Story day — no free time."
+            "description": "Exams are over. Story by day. Evening: brew coffee with Sojiro (Charm)."
           },
           {
             "date": "5/15",
@@ -10570,7 +10570,7 @@
             "date": "5/30",
             "title": "Kasumi — Faith begins",
             "category": "story",
-            "description": "Story day: a run-in with Kasumi Yoshizawa starts her Faith Confidant (rank 1). It then advances through story events."
+            "description": "Story day: a run-in with Kasumi Yoshizawa starts her Faith Confidant (rank 1). Later ranks come from hangouts when she invites you; she's only free on certain days."
           },
           {
             "date": "5/31",
@@ -10636,7 +10636,7 @@
             "date": "6/9",
             "title": "TV station trip (through 6/10)",
             "category": "event",
-            "description": "Social studies trip where you first meet Goro Akechi — his Justice Confidant starts here and advances automatically."
+            "description": "Social studies trip to the TV station, where you first meet Goro Akechi. His Justice Confidant starts on 6/10. In Royal you rank it up by meeting him in Kichijoji at night."
           },
           {
             "date": "6/10",
@@ -10894,7 +10894,7 @@
             "date": "7/21",
             "title": "Story day",
             "category": "story",
-            "description": "Story all day."
+            "description": "Story by day. Evening: play a retro game or craft tools in your room."
           },
           {
             "date": "7/22",
@@ -11002,7 +11002,7 @@
             "date": "8/7",
             "title": "Triple 7 shift, Yoshida maxed",
             "category": "free",
-            "description": "Sunday: Triple 7 shift (Charm rank 5). Evening: Yoshida reaches Sun rank 10 in Kichijoji."
+            "description": "Sunday: Triple 7 shift (Charm rank 5). Evening: Kichijoji errands, then Yoshida at Shibuya Station Square reaches Sun rank 10."
           },
           {
             "date": "8/8",
@@ -11092,7 +11092,7 @@
             "date": "8/22",
             "title": "Story day",
             "category": "story",
-            "description": "Story by day (Sae rank 3). Evening: Ohya in Kichijoji unlocks her Mementos request."
+            "description": "Story by day (Sae rank 3). Evening: trade with Trader Sakai in Kichijoji, then visit Ohya at the Crossroads bar in Shinjuku to unlock her Mementos request."
           },
           {
             "date": "8/23",
@@ -11176,7 +11176,7 @@
             "date": "9/4",
             "title": "Futaba rank 2, Iwai rank 6",
             "category": "free",
-            "description": "Sunday: Futaba (Hermit rank 2), then Iwai in Kichijoji at night."
+            "description": "Sunday: Futaba (Hermit rank 2). Evening: trade with Trader Sakai in Kichijoji, then Iwai at the Shibuya airsoft shop (Hanged Man rank 6)."
           },
           {
             "date": "9/5",
@@ -11458,7 +11458,7 @@
             "date": "10/20",
             "title": "Story day",
             "category": "story",
-            "description": "Exams are over. Story day — no free time."
+            "description": "Story by day. Evening: read a book at the Leblanc counter or train in your room."
           },
           {
             "date": "10/21",
@@ -11494,7 +11494,7 @@
             "date": "10/26",
             "title": "Culture festival (day 2/2)",
             "category": "event",
-            "description": "The school festival — day two lets you invite any Shujin confidant for a date-like event."
+            "description": "Festival day two. Evening: spend the after-party with Ryuji, Haru, or your partner if you're dating Ann, Makoto or Kawakami. Save first if you want to see more than one."
           },
           {
             "date": "10/27",
@@ -11536,7 +11536,7 @@
             "date": "11/1",
             "title": "Shinya, Ohya",
             "category": "free",
-            "description": "Sell treasures and buy 'Tokyo Shrines'. Shinya after school, Ohya in the evening."
+            "description": "Sell treasures and buy 'Tokyo Shrines'. Shinya after school; free evening (study or craft infiltration tools)."
           },
           {
             "date": "11/2",
@@ -11590,7 +11590,7 @@
             "date": "11/10",
             "title": "Meiji Shrine, TV quiz",
             "category": "unlock",
-            "description": "Read Tokyo Shrines (Meiji Shrine unlocks), Shinya after school. Evening: Thursday TV game show, then Ohya."
+            "description": "Read Tokyo Shrines (Meiji Shrine unlocks), Shinya after school. Evening: Thursday TV game show, then study."
           },
           {
             "date": "11/11",
@@ -11612,15 +11612,15 @@
           },
           {
             "date": "11/14",
-            "title": "Haru rank 5, Ohya rank 9",
+            "title": "Haru rank 5",
             "category": "free",
-            "description": "Read 'Cendrillon, Girl in Ashes' (Charm), Haru after school, crossword and Ohya at night."
+            "description": "Read 'Cendrillon, Girl in Ashes' (Charm), Haru after school (Empress rank 5). Evening: crossword."
           },
           {
             "date": "11/15",
-            "title": "Haru rank 6, rainy night",
+            "title": "Haru rank 6, Sojiro maxed",
             "category": "free",
-            "description": "Haru after school. Rainy evening: Sojiro (Hierophant rank 10)."
+            "description": "Haru after school. Evening: Sojiro (Hierophant rank 10)."
           },
           {
             "date": "11/16",
@@ -11704,7 +11704,7 @@
             "date": "12/8",
             "title": "Futaba, TV quiz",
             "category": "free",
-            "description": "Futaba after school. Evening: Thursday TV game show, flower shop and stationery errands, then Ohya."
+            "description": "Futaba after school. Evening: Thursday TV game show, then flower shop and stationery errands."
           },
           {
             "date": "12/9",
@@ -11924,9 +11924,9 @@
         "days": [
           {
             "date": "2/1",
-            "title": "Last free day",
+            "title": "Second-to-last free day",
             "category": "tip",
-            "description": "The calling card goes out tomorrow evening. Finish third awakenings, gear up at Untouchable, and stock SP items today."
+            "description": "Last day to reach the true bottom of Mementos. 2/2 after school is your last chance to secure the Palace route, and the calling card goes out that evening. Finish third awakenings, gear up at Untouchable and stock SP items."
           },
           {
             "date": "2/2",
