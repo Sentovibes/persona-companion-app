@@ -249,7 +249,7 @@
         "quest_giver": "Old Woman, Samegawa Flood Plain",
         "available": "6/5",
         "reward": "Knowledge + Courage Up",
-        "remarks": "Dropped by Bribed Fuzz, [Steamy Bathhouse]] (1F-4F)",
+        "remarks": "Dropped by Bribed Fuzz, Steamy Bathhouse (1F-4F)",
         "sortOrder": 22
     },
     {
@@ -445,7 +445,7 @@
         "name": "What Was That in the Movie?",
         "id": "41",
         "quest_giver": "Movie buff, Okina City",
-        "available": "8/9, Complete #34",
+        "available": "9/2",
         "reward": "Mystical Scarab",
         "remarks": "Ask Ms. Sofue (Classroom Building 2F) about OOPArts, and then report to the movie girl.",
         "sortOrder": 40
@@ -555,7 +555,7 @@
         "name": "Acquire Fine Coal",
         "id": "51",
         "quest_giver": "Loud Old Man, Shopping District North",
-        "available": "10/9, Complete #11",
+        "available": "10/9, Complete #24",
         "reward": "¥40,000",
         "remarks": "Dropped by Power Castle, Secret Laboratory (B3F-B4F, B6F-B7F)",
         "sortOrder": 50
@@ -568,7 +568,7 @@
         "quest_giver": "Riverbed Twin",
         "available": "10/9, Complete #36",
         "reward": "Bead Chain",
-        "remarks": "Dropped by Elegant Mother, Secret Laboratory (B7F-B8F)",
+        "remarks": "Dropped by Elegant Mother, Secret Laboratory (B8F)",
         "sortOrder": 51
     },
     {
@@ -577,7 +577,7 @@
         "name": "Experiments in Telepathy, Part 2",
         "id": "53",
         "quest_giver": "Bookstore Twin",
-        "available": "10/31, Complete #52",
+        "available": "10/31, Complete #43, #52",
         "reward": "Super Sonic x3",
         "remarks": "Speak to the Riverbed Twin, then the Bookstore Twin; repeat",
         "sortOrder": 52
@@ -610,7 +610,7 @@
         "name": "The Girl on the Rooftop, Part 2",
         "id": "56",
         "quest_giver": "Male student by the window, Classroom 2-2",
-        "available": "11/22, Complete #3",
+        "available": "11/22, Complete #2",
         "reward": "Mokoi Doll",
         "remarks": "Dropped by Prime Magus, Heaven (1F-2F)",
         "sortOrder": 55
@@ -634,7 +634,7 @@
         "quest_giver": "Male student, Practice Building 1F",
         "available": "11/22, Complete #33",
         "reward": "Spirit Radio",
-        "remarks": "Dropped by Revelation Pesce, Heaven (3F-4F, 6F-9F)",
+        "remarks": "Dropped by Revelation Pesce, Heaven (6F-9F)",
         "sortOrder": 57
     },
     {
@@ -742,7 +742,7 @@
         "name": "Kashiwagi's Special Lesson, Part 2",
         "id": "68",
         "quest_giver": "Mrs. Kashiwagi, Classroom Building 1F",
-        "available": "1/18 Complete #67",
+        "available": "1/19, Complete #67",
         "reward": "School Swimsuit",
         "remarks": "\"Raster,\" \"Latin,\" \"Rome\"",
         "sortOrder": 67
