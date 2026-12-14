@@ -35,15 +35,15 @@
   "Magician": {
     "Details": {
       "Trigger": "Automatic on April 16",
-      "Schedule": "Weekdays - Classroom Building 2F | Holidays & Sundays - Junes",
+      "Schedule": "Mon, Thu, Fri, Sat (Golden: also Tue) - Classroom Building 2F | Sundays & Holidays - Junes | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
       "Rank 2": {
         "Next Pts": 10,
         "Benefit": {
-          "Name": "Assist",
-          "Description": "Chance to perform a follow-up attack if the protagonist's attack doesn't knock down the enemy."
+          "Name": "Trafuri (Golden)",
+          "Description": "Golden only: the Persona learns Trafuri."
         },
         "Dialogues": [
           {
@@ -78,13 +78,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
       },
       "Rank 4": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Recovery",
-          "Description": "Chance to cure status ailments on party members during battle."
+          "Name": "Dekaja (Golden)",
+          "Description": "Golden only: the Persona learns Dekaja."
         },
         "Dialogues": [
           {
@@ -92,7 +96,7 @@
             "Choices": [
               {
                 "Answer": "\"You're incredible.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -101,7 +105,7 @@
             "Choices": [
               {
                 "Answer": "\"That's the spirit!\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -128,13 +132,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6": {
         "Next Pts": 30,
         "Benefit": {
-          "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+          "Name": "Auto-Sukukaja (Golden)",
+          "Description": "Golden only: the Persona learns Auto-Sukukaja."
         },
         "Dialogues": [
           {
@@ -178,13 +186,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
+        }
       },
       "Rank 8": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Name": "Diarama (Golden)",
+          "Description": "Golden only: the Persona learns Diarama."
         },
         "Dialogues": [
           {
@@ -224,7 +236,7 @@
             "Choices": [
               {
                 "Answer": "\"Cheer up.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -237,13 +249,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
+        }
       },
       "Rank 10": {
         "Next Pts": "N/A",
         "Benefit": {
-          "Name": "Junes Receipt",
-          "Description": "Unlocks the fusion of Mada, the ultimate Persona of the Magician Arcana."
+          "Name": "Second Awakening",
+          "Description": "Persona transforms; in Golden it also learns Evade Elec. Receive the Buddy's Bandage, which enables fusing Mada."
         },
         "Dialogues": [
           {
@@ -278,15 +294,15 @@
   "Priestess": {
     "Details": {
       "Trigger": "Automatic on May 17",
-      "Schedule": "Weekdays - Classroom Building 1F | Holidays & Sundays - Shopping District, South",
+      "Schedule": "Mon, Tue, Wed, Thu - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
       "Rank 2": {
         "Next Pts": 10,
         "Benefit": {
-          "Name": "Assist",
-          "Description": "Chance to perform a follow-up attack if the protagonist's attack doesn't knock down the enemy."
+          "Name": "Mudo (Golden)",
+          "Description": "Golden only: the Persona learns Mudo."
         },
         "Dialogues": [
           {
@@ -294,7 +310,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -303,6 +319,10 @@
             "Choices": [
               {
                 "Answer": "\"Sounds good.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"What's that?\"",
                 "Points": 10
               }
             ]
@@ -316,8 +336,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"Making dinner at the inn?\"",
+                "Points": 15
               }
             ]
           },
@@ -326,7 +346,7 @@
             "Choices": [
               {
                 "Answer": "\"Good luck.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -334,22 +354,26 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"Count me in!\"",
+                "Answer": "\"Count me in!\" (Requires rank 4 Courage)",
                 "Points": 15
               },
               {
                 "Answer": "\"I don't mind.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
       },
       "Rank 4": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Recovery",
-          "Description": "Chance to cure status ailments on party members during battle."
+          "Name": "Divine Grace (Golden)",
+          "Description": "Golden only: the Persona learns Divine Grace."
         },
         "Dialogues": [
           {
@@ -370,7 +394,7 @@
             "Choices": [
               {
                 "Answer": "\"There's always next time.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -378,8 +402,8 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"I'm having fun.\"",
-                "Points": 10
+                "Answer": "\"It's okay.\" / \"I'm having fun.\"",
+                "Points": 15
               }
             ]
           }
@@ -393,7 +417,7 @@
             "Choices": [
               {
                 "Answer": "\"What's all this for?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -415,7 +439,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6": {
         "Next Pts": 30,
@@ -425,7 +453,7 @@
             "Choices": [
               {
                 "Answer": "\"Gotten any better yet?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -434,7 +462,7 @@
             "Choices": [
               {
                 "Answer": "\"Keep practicing.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -443,17 +471,21 @@
             "Choices": [
               {
                 "Answer": "\"They care about you.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Amrita (Golden)",
+          "Description": "Golden only: the Persona learns Amrita."
+        }
       },
       "Rank 7": {
         "Next Pts": 35,
         "Benefit": {
           "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
         },
         "Dialogues": [
           {
@@ -479,8 +511,8 @@
       "Rank 8": {
         "Next Pts": 35,
         "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Name": "Mudoon (Golden)",
+          "Description": "Golden only: the Persona learns Mudoon."
         },
         "Dialogues": [
           {
@@ -530,7 +562,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
+        }
       },
       "Rank 10 Romance": {
         "Next Pts": "N/A",
@@ -557,12 +593,16 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"You'll protect me.\"",
-                "Points": 15
+                "Answer": "Any",
+                "Points": 0
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Second Awakening",
+          "Description": "Persona transforms; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach."
+        }
       },
       "Rank 10 Friendship": {
         "Next Pts": "N/A",
@@ -585,7 +625,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Second Awakening",
+          "Description": "Persona transforms; in Golden it also learns Evade Ice. Receive the Shrine Charm, which enables fusing Scathach."
+        }
       }
     },
     "ThirdAwakening": {
@@ -630,10 +674,7 @@
       },
       "Rank 10": {
         "Requirements": "Make a Trumpeter with Mind Charge",
-        "Benefit": {
-          "Name": "Proof of Power",
-          "Description": "Unlocks the fusion of Isis, the ultimate Persona of the Empress Arcana."
-        }
+        "Benefit": "Spiral Brooch"
       }
     },
     "UltimatePersona": "Isis"
@@ -641,7 +682,7 @@
   "Emperor": {
     "Details": {
       "Trigger": "Available starting on June 9, go to Classroom Building 2F and talk to the female student standing by the stairwell, then talk to Kanji.",
-      "Schedule": "Weekdays - Practice Building 1F | Holidays & Sundays - Shopping District, North",
+      "Schedule": "Wed, Thu, Sat - Practice Building 1F | Sundays & Holidays - Shopping District, North | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -653,11 +694,19 @@
             "Choices": [
               {
                 "Answer": "\"You just need to change.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Apologize to her.\"",
                 "Points": 10
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Dizzy Boost (Golden)",
+          "Description": "Golden only: the Persona learns Dizzy Boost."
+        }
       },
       "Rank 3": {
         "Next Pts": 0,
@@ -689,7 +738,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
       },
       "Rank 4": {
         "Next Pts": 20,
@@ -699,6 +752,10 @@
             "Choices": [
               {
                 "Answer": "\"Plenty.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Nothing in particular...\"",
                 "Points": 10
               }
             ]
@@ -717,11 +774,15 @@
             "Choices": [
               {
                 "Answer": "\"You're giving him a new one?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Masukunda (Golden)",
+          "Description": "Golden only: the Persona learns Masukunda."
+        }
       },
       "Rank 5": {
         "Next Pts": 30,
@@ -744,7 +805,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6": {
         "Next Pts": 20,
@@ -758,7 +823,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Power Charge (Golden)",
+          "Description": "Golden only: the Persona learns Power Charge."
+        }
       },
       "Rank 7": {
         "Next Pts": 25,
@@ -781,7 +850,11 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
+        }
       },
       "Rank 8": {
         "Next Pts": 30,
@@ -817,13 +890,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Regenerate 3 (Golden)",
+          "Description": "Golden only: the Persona learns Regenerate 3."
+        }
       },
       "Rank 9": {
         "Next Pts": 30,
         "Benefit": {
           "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
         },
         "Dialogues": [
           {
@@ -831,6 +908,10 @@
             "Choices": [
               {
                 "Answer": "\"How was it?\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Why didn't you go before?\"",
                 "Points": 10
               }
             ]
@@ -849,8 +930,8 @@
       "Rank 10": {
         "Next Pts": "N/A",
         "Benefit": {
-          "Name": "Bike Key",
-          "Description": "Unlocks the fusion of Odin, the ultimate Persona of the Emperor Arcana."
+          "Name": "Second Awakening",
+          "Description": "Persona transforms; in Golden it also learns Evade Wind. Receive the Cute Strap, which enables fusing Odin."
         }
       }
     },
@@ -865,7 +946,7 @@
   "Hierophant": {
     "Details": {
       "Trigger": "Talk to Dojima any time starting on May 6",
-      "Schedule": "Home",
+      "Schedule": "Home (Dojima Residence), when Dojima is home | P4: last chance November 2 | Golden: available again from January 24",
       "Time of Day": "Evening"
     },
     "Rank Up Progression": {
@@ -887,6 +968,10 @@
             "Choices": [
               {
                 "Answer": "\"Tell me about yourself.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Not good at talking?\"",
                 "Points": 10
               }
             ]
@@ -919,7 +1004,7 @@
             "Choices": [
               {
                 "Answer": "\"Fit or not, you're family.\" / \"I don't get it.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -927,6 +1012,7 @@
       },
       "Rank 4": {
         "Next Pts": 30,
+        "Requirements": "Expression - Persuasive (Lv 3)",
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -942,6 +1028,10 @@
             "Choices": [
               {
                 "Answer": "\"You don't have to do that.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Thank you.\"",
                 "Points": 10
               }
             ]
@@ -950,13 +1040,16 @@
       },
       "Rank 5": {
         "Next Pts": 30,
-        "Requirements": "Expression - Persuasive (Lv 3)",
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
                 "Answer": "\"Can I help?\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Working at home?\"",
                 "Points": 10
               }
             ]
@@ -966,6 +1059,10 @@
             "Choices": [
               {
                 "Answer": "\"Are you okay?\" / \"But Nanako...\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"What was that about?\"",
                 "Points": 10
               }
             ]
@@ -980,7 +1077,11 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Then let's go outside.\"",
+                "Answer": "\"Then let's go outside.\" (Requires Rank 3 Courage)",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Let's not.\" / \"Even if it's about family?\"",
                 "Points": 10
               }
             ]
@@ -1004,7 +1105,7 @@
             "Choices": [
               {
                 "Answer": "\"This is more important, huh?\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -1018,7 +1119,7 @@
             "Choices": [
               {
                 "Answer": "\"Want some coffee?\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -1045,6 +1146,10 @@
             "Choices": [
               {
                 "Answer": "\"It was fun.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I don't mind.\" / \"Ask me next time.\"",
                 "Points": 10
               }
             ]
@@ -1082,10 +1187,7 @@
             ]
           }
         ],
-        "Benefit": {
-          "Name": "Lighter",
-          "Description": "Unlocks the fusion of Kohryu, the ultimate Persona of the Hierophant Arcana."
-        }
+        "Benefit": "Coffee Mug"
       }
     },
     "UltimatePersona": "Kohryu"
@@ -1093,7 +1195,7 @@
   "Lovers": {
     "Details": {
       "Trigger": "Automatic on July 23",
-      "Schedule": "Weekdays - Classroom Building 1F | Holidays & Sundays - Shopping District, South",
+      "Schedule": "Fri, Sat - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -1108,7 +1210,11 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Just order takeout.\"",
+                "Answer": "\"So you don't eat out?\" / \"Just order takeout.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Why?\"",
                 "Points": 10
               }
             ]
@@ -1218,7 +1324,7 @@
             "Choices": [
               {
                 "Answer": "\"Having second thoughts?\" / \"She'll understand.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -1253,8 +1359,12 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"I'm happy.\" / \"That part doesn't matter.\"",
-                "Points": 5
+                "Answer": "\"That part doesn't matter.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I'm happy.\"",
+                "Points": 10
               }
             ]
           },
@@ -1322,10 +1432,7 @@
       },
       "Rank 10": {
         "Next Pts": "N/A",
-        "Benefit": {
-          "Name": "Tape of Girl's Voice",
-          "Description": "Unlocks the fusion of Ishtar, the ultimate Persona of the Lovers Arcana."
-        }
+        "Benefit": "Signed Photo"
       }
     },
     "ThirdAwakening": {
@@ -1346,8 +1453,8 @@
       "Rank 2": {
         "Next Pts": 15,
         "Benefit": {
-          "Name": "Assist",
-          "Description": "Chance to perform a follow-up attack if the protagonist's attack doesn't knock down the enemy."
+          "Name": "Rebellion (Golden)",
+          "Description": "Golden only: the Persona learns Rebellion."
         },
         "Dialogues": [
           {
@@ -1364,6 +1471,10 @@
             "Choices": [
               {
                 "Answer": "\"I'm cool with it.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I guess so...\"",
                 "Points": 10
               }
             ]
@@ -1377,42 +1488,38 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"It's cute.\"",
+                "Answer": "\"It's cute.\" (Requires rank 3 Courage)",
                 "Points": 15
               },
               {
-                "Answer": "\"It's very feminine.\"",
-                "Points": 10
-              },
-              {
-                "Answer": "Take it off",
-                "Points": 0
-              },
-              {
-                "Answer": "Watch her",
-                "Points": 0
+                "Answer": "\"It's very feminine.\" / \"It's hilarious.\"",
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
       },
       "Rank 4": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Recovery",
-          "Description": "Chance to cure status ailments on party members during battle."
+          "Name": "Ice Boost (Golden)",
+          "Description": "Golden only: the Persona learns Ice Boost."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Quit bagging on her.\"",
+                "Answer": "\"Quit bagging on her.\" (Requires rank 3 Courage)",
                 "Points": 15
               },
               {
                 "Answer": "\"None of your business.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -1420,11 +1527,15 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Hold Chie's hand",
+                "Answer": "Crack a joke",
                 "Points": 15
               },
               {
-                "Answer": "Crack a joke",
+                "Answer": "Hold Chie's hand (Requires rank 3 Courage)",
+                "Points": 15
+              },
+              {
+                "Answer": "Badmouth Takeshi",
                 "Points": 10
               }
             ]
@@ -1447,22 +1558,26 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"I'll look out for her.\"",
+                "Answer": "\"I'll look out for her.\" / \"Yukiko isn't that weak.\"",
                 "Points": 15
               },
               {
-                "Answer": "\"I worry more for you.\"",
-                "Points": 10
+                "Answer": "\"I worry more for you.\" (Understanding up)",
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6": {
         "Next Pts": 30,
         "Benefit": {
-          "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+          "Name": "Revolution (Golden)",
+          "Description": "Golden only: the Persona learns Revolution."
         },
         "Dialogues": [
           {
@@ -1502,25 +1617,29 @@
             "Choices": [
               {
                 "Answer": "\"It's no trouble.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
+        }
       },
       "Rank 8": {
         "Next Pts": 30,
         "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Name": "Bufula (Golden)",
+          "Description": "Golden only: the Persona learns Bufula."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"That's the first step.\" / \"It's hard to face yourself.\"",
-                "Points": 10
+                "Answer": "Any",
+                "Points": 15
               }
             ]
           }
@@ -1562,21 +1681,25 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
+        }
       },
       "Rank 10 Romance": {
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Tomoe awakens. Unlocks Futsunushi for fusion."
+          "Description": "Persona transforms; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"It was messier.\"",
-                "Points": 10
+                "Answer": "\"It was messier.\" / \"It was about the same.\"",
+                "Points": 15
               }
             ]
           },
@@ -1613,15 +1736,15 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Tomoe awakens. Unlocks Futsunushi for fusion."
+          "Description": "Persona transforms; in Golden it also learns Evade Fire. Receive the Wristbands, which enables fusing Futsunushi."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 0
+                "Answer": "\"Of course.\"",
+                "Points": 15
               }
             ]
           }
@@ -1639,7 +1762,7 @@
   "Justice": {
     "Details": {
       "Trigger": "Automatic on May 3",
-      "Schedule": "Home",
+      "Schedule": "Home (Dojima Residence), when Dojima is not home | P4: last chance November 3 | Golden: available again from January 23",
       "Time of Day": "Evening"
     },
     "Rank Up Progression": {
@@ -1651,6 +1774,10 @@
             "Choices": [
               {
                 "Answer": "\"Go ahead and ask.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"What's wrong?\"",
                 "Points": 10
               }
             ]
@@ -1660,7 +1787,7 @@
             "Choices": [
               {
                 "Answer": "\"That's right.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -1707,7 +1834,7 @@
             "Choices": [
               {
                 "Answer": "\"Is there anything else?\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -1725,7 +1852,7 @@
             "Choices": [
               {
                 "Answer": "\"I don't know.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -1734,7 +1861,7 @@
             "Choices": [
               {
                 "Answer": "\"He's protecting you.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -1785,7 +1912,7 @@
             "Choices": [
               {
                 "Answer": "Swear to it",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -1808,7 +1935,7 @@
             "Choices": [
               {
                 "Answer": "\"Let's go look for her.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -1881,7 +2008,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -1904,6 +2031,10 @@
             "Choices": [
               {
                 "Answer": "\"Sure thing.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I think...\"",
                 "Points": 10
               }
             ]
@@ -1918,10 +2049,7 @@
             ]
           }
         ],
-        "Benefit": {
-          "Name": "House Key",
-          "Description": "Unlocks the fusion of Sraosha, the ultimate Persona of the Justice Arcana."
-        }
+        "Benefit": "Family Picture"
       }
     },
     "UltimatePersona": "Sraosha"
@@ -1989,10 +2117,7 @@
       },
       "Rank 10": {
         "Requirements": "Accept & Clear Quest 15: I Wish to See the Samegawa's Guardian",
-        "Benefit": {
-          "Name": "Sturdy Sheath",
-          "Description": "Unlocks the fusion of Ongyo-Ki, the ultimate Persona of the Hermit Arcana."
-        }
+        "Benefit": "Gratitude Ema"
       }
     },
     "UltimatePersona": "Ongyo-Ki"
@@ -2000,15 +2125,15 @@
   "Fortune": {
     "Details": {
       "Trigger": "Knowledge - Sage (Lv 5), Courage - Heroic (Lv 5). Available starting on October 21, start by talking to Naoto.",
-      "Schedule": "Weekdays - Classroom Building 1F",
+      "Schedule": "Mon, Tue, Wed, Sat - Classroom Building 1F",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
       "Rank 2": {
         "Next Pts": 0,
         "Benefit": {
-          "Name": "Assist",
-          "Description": "Chance to perform a follow-up attack if the protagonist's attack doesn't knock down the enemy."
+          "Name": "Invigorate 1 (Golden)",
+          "Description": "Golden only: the Persona learns Invigorate 1."
         },
         "Dialogues": [
           {
@@ -2016,7 +2141,7 @@
             "Choices": [
               {
                 "Answer": "\"That's no fun.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2033,8 +2158,8 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"Remember that card...?\"",
-                "Points": 10
+                "Answer": "\"You should be careful.\" / \"Remember that card...?\"",
+                "Points": 15
               }
             ]
           }
@@ -2047,8 +2172,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"A challenge for a duel?\"",
-                "Points": 10
+                "Answer": "\"A challenge for a duel?\" / \"That card business again...?\"",
+                "Points": 15
               }
             ]
           },
@@ -2061,13 +2186,17 @@
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
       },
       "Rank 4": {
         "Next Pts": 25,
         "Benefit": {
-          "Name": "Recovery",
-          "Description": "Chance to cure status ailments on party members during battle."
+          "Name": "Mind Charge (Golden)",
+          "Description": "Golden only: the Persona learns Mind Charge."
         },
         "Dialogues": [
           {
@@ -2075,7 +2204,7 @@
             "Choices": [
               {
                 "Answer": "\"That 'card' again?\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -2092,8 +2221,8 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"Let's catch him together.\"",
-                "Points": 10
+                "Answer": "Any",
+                "Points": 15
               }
             ]
           }
@@ -2107,7 +2236,7 @@
             "Choices": [
               {
                 "Answer": "\"Burn it.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2116,7 +2245,7 @@
             "Choices": [
               {
                 "Answer": "\"A mailbox.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2124,8 +2253,8 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"Good, you got it back.\"",
-                "Points": 5
+                "Answer": "\"Good, you got it back.\" (Requires rank 5 Understanding)",
+                "Points": 15
               }
             ]
           },
@@ -2133,26 +2262,30 @@
             "Question": "Dialogue 4",
             "Choices": [
               {
-                "Answer": "\"Let's do it.\"",
-                "Points": 10
+                "Answer": "\"I guess I'll help.\" / \"Let's do it.\"",
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6": {
         "Next Pts": 40,
         "Benefit": {
-          "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+          "Name": "Invigorate 2 (Golden)",
+          "Description": "Golden only: the Persona learns Invigorate 2."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Because I look reliable.\" / \"Because I looked useless.\"",
-                "Points": 5
+                "Answer": "\"Because I looked reliable.\" / \"Because I looked useless.\"",
+                "Points": 15
               }
             ]
           },
@@ -2161,7 +2294,7 @@
             "Choices": [
               {
                 "Answer": "\"The numbers are important.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -2190,7 +2323,7 @@
             "Choices": [
               {
                 "Answer": "\"Subtract '40' and '4'?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2199,25 +2332,29 @@
             "Choices": [
               {
                 "Answer": "\"Don't be afraid.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
+        }
       },
       "Rank 8": {
         "Next Pts": 20,
         "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Name": "Heat Riser (Golden)",
+          "Description": "Golden only: the Persona learns Heat Riser."
         },
         "Dialogues": [
           {
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"I feel kinda sad.\"",
-                "Points": 10
+                "Answer": "Any",
+                "Points": 15
               }
             ]
           },
@@ -2256,7 +2393,7 @@
             "Choices": [
               {
                 "Answer": "\"Somewhere high.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -2265,17 +2402,21 @@
             "Choices": [
               {
                 "Answer": "\"Throwing things away.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
-        ]
+        ],
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
+        }
       },
       "Rank 10 Romantic": {
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Yamato-Takeru awakens. Unlocks Norn for fusion."
+          "Description": "Persona transforms; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn."
         },
         "Dialogues": [
           {
@@ -2302,7 +2443,7 @@
         "Next Pts": "N/A",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Yamato-Takeru awakens. Unlocks Norn for fusion."
+          "Description": "Persona transforms; in Golden it also learns Invigorate 3. Receive the Detective Badge, which enables fusing Norn."
         },
         "Dialogues": [
           {
@@ -2337,7 +2478,7 @@
   "Strength (Basketball)": {
     "Details": {
       "Trigger": "Available starting on April 19",
-      "Schedule": "Weekdays - Classroom Building 2F",
+      "Schedule": "Club days - Classroom Building 1F (emergency exit)",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2358,7 +2499,7 @@
             "Choices": [
               {
                 "Answer": "\"I'm jealous.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -2367,7 +2508,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -2390,7 +2531,7 @@
             "Choices": [
               {
                 "Answer": "\"But it's just a sport...\" / \"I can see that.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -2413,7 +2554,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -2422,7 +2563,7 @@
             "Choices": [
               {
                 "Answer": "\"That's good for you.\" / \"Cheer up, man.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -2436,7 +2577,7 @@
             "Choices": [
               {
                 "Answer": "\"You've got some nerve...\" / \"Something wrong?\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -2445,7 +2586,7 @@
             "Choices": [
               {
                 "Answer": "\"You just need a rest.\" / \"Let's go do something fun.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -2467,7 +2608,11 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"You're right.\"",
+                "Answer": "\"You're right.\" / \"A real game? Impossible...\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"We gotta save Kou.\"",
                 "Points": 10
               }
             ]
@@ -2476,8 +2621,12 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"You're quite a strategist.\" / \"What about yourself?\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Isn't that blackmail...?\"",
+                "Points": 10
               }
             ]
           }
@@ -2555,7 +2704,7 @@
             "Choices": [
               {
                 "Answer": "\"Don't jump to conclusions.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2564,7 +2713,7 @@
             "Choices": [
               {
                 "Answer": "It was written recently?",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2608,7 +2757,7 @@
   "Strength (Soccer)": {
     "Details": {
       "Trigger": "Available starting on April 19",
-      "Schedule": "Weekdays - Classroom Building 2F",
+      "Schedule": "Club days - Classroom Building 1F (emergency exit)",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2657,7 +2806,7 @@
             "Choices": [
               {
                 "Answer": "\"Right on.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -2684,12 +2833,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Anything for you guys.\"",
+                "Answer": "\"Anything for you guys.\" (Requires rank 4 Understanding)",
                 "Points": 15
               },
               {
                 "Answer": "\"No problem.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -2711,12 +2860,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"You treated last time.\"",
-                "Points": 0
-              },
-              {
                 "Answer": "\"Sounds good.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2725,7 +2870,7 @@
             "Choices": [
               {
                 "Answer": "\"Could be...\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2734,7 +2879,7 @@
             "Choices": [
               {
                 "Answer": "\"We've got a problem.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2742,8 +2887,8 @@
             "Question": "Dialogue 5",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 0
+                "Answer": "\"Count me in.\"",
+                "Points": 15
               }
             ]
           }
@@ -2757,7 +2902,7 @@
             "Choices": [
               {
                 "Answer": "Stop them",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -2789,7 +2934,7 @@
             "Choices": [
               {
                 "Answer": "\"Could be.\" / \"I don't know.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -2802,8 +2947,8 @@
   },
   "Hanged Man": {
     "Details": {
-      "Trigger": "Understanding - Generous (Lv 3). Starting on June 7 you will have a cutscene where you meet Naoki for the first time.",
-      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Holidays - Shopping District, North",
+      "Trigger": "Understanding - Generous (Lv 3). Meet Naoki in a story scene on June 7 (P4: June 8), then talk to him on Classroom Building 1F three more times; the link starts June 20 at the earliest (P4: June 15).",
+      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Holidays - Shopping District, North | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2814,7 +2959,11 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Tired of the food?\"",
+                "Answer": "\"Too busy?\" / \"Tired of the food?\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Because of the murder?\"",
                 "Points": 10
               }
             ]
@@ -2823,8 +2972,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"Making your parents happy.\" / \"I don't know.\"",
-                "Points": 10
+                "Answer": "\"Contributing to society.\" / \"Making your parents happy.\" / \"I don't know.\"",
+                "Points": 15
               }
             ]
           }
@@ -2846,7 +2995,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"I'll go tell them off.\" / \"Let the gossipers gossip.\"",
+                "Answer": "\"I'll go tell them off.\" / \"You're not saying anything?\"",
                 "Points": 15
               }
             ]
@@ -2870,7 +3019,7 @@
             "Choices": [
               {
                 "Answer": "\"It's not your fault.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -2939,7 +3088,7 @@
             "Choices": [
               {
                 "Answer": "\"Take action.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           }
@@ -3013,18 +3162,15 @@
             ]
           }
         ],
-        "Benefit": {
-          "Name": "Class Ring",
-          "Description": "Unlocks the fusion of Attis, the ultimate Persona of the Hanged Man Arcana."
-        }
+        "Benefit": "Junes Receipt"
       }
     },
     "UltimatePersona": "Attis"
   },
   "Death": {
     "Details": {
-      "Trigger": "Available after reaching Devil's Social Link Rank 4.",
-      "Schedule": "Samegawa Flood Plain, Riverbank",
+      "Trigger": "Available after reaching Devil's Social Link Rank 4 (June 5 at the earliest).",
+      "Schedule": "Sundays & Holidays - Samegawa Flood Plain, Riverbank | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -3042,10 +3188,7 @@
       },
       "Rank 9": {},
       "Rank 10": {
-        "Benefit": {
-          "Name": "Envelope",
-          "Description": "Unlocks the fusion of Mahakala, the ultimate Persona of the Death Arcana."
-        }
+        "Benefit": "Old Fountain Pen"
       }
     },
     "UltimatePersona": "Mahakala"
@@ -3089,7 +3232,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3130,7 +3273,7 @@
             "Choices": [
               {
                 "Answer": "\"Just let it go.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3235,6 +3378,10 @@
             "Choices": [
               {
                 "Answer": "\"You're both afraid.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"He's not afraid of you.\"",
                 "Points": 10
               }
             ]
@@ -3244,7 +3391,7 @@
             "Choices": [
               {
                 "Answer": "\"That's not true.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -3327,10 +3474,7 @@
             ]
           }
         ],
-        "Benefit": {
-          "Name": "Boutique Receipt",
-          "Description": "Unlocks the fusion of Vishnu, the ultimate Persona of the Temperance Arcana."
-        }
+        "Benefit": "Clover Bookmark"
       }
     },
     "UltimatePersona": "Vishnu"
@@ -3351,7 +3495,7 @@
             "Choices": [
               {
                 "Answer": "\"What do you mean?\" / \"I'm not interested.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -3365,6 +3509,10 @@
             "Choices": [
               {
                 "Answer": "\"For the money.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"To be closer to you.\" / \"To have something to do.\"",
                 "Points": 10
               }
             ]
@@ -3374,7 +3522,7 @@
             "Choices": [
               {
                 "Answer": "\"I do.\" / \"Right in front of me.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3383,6 +3531,10 @@
             "Choices": [
               {
                 "Answer": "\"Stop it!\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"No...\"",
                 "Points": 10
               }
             ]
@@ -3415,7 +3567,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3438,7 +3590,7 @@
             "Choices": [
               {
                 "Answer": "\"It's like a soap opera.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3460,7 +3612,7 @@
               },
               {
                 "Answer": "Cheer her up",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -3506,6 +3658,10 @@
             "Choices": [
               {
                 "Answer": "\"Hang in there.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"You should get some rest...\"",
                 "Points": 10
               }
             ]
@@ -3558,10 +3714,7 @@
       },
       "Rank 10": {
         "Next Pts": "N/A",
-        "Benefit": {
-          "Name": "Charred Screw",
-          "Description": "Unlocks the fusion of Beelzebub, the ultimate Persona of the Devil Arcana."
-        }
+        "Benefit": "Hospital ID"
       }
     },
     "UltimatePersona": "Beelzebub"
@@ -3614,7 +3767,7 @@
             "Choices": [
               {
                 "Answer": "\"Sure I do.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3623,7 +3776,7 @@
             "Choices": [
               {
                 "Answer": "\"I'll stay and help you.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -3637,6 +3790,10 @@
             "Choices": [
               {
                 "Answer": "\"It's boring.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"It's strict.\"",
                 "Points": 10
               }
             ]
@@ -3646,7 +3803,7 @@
             "Choices": [
               {
                 "Answer": "\"Well, it is the countryside.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -3660,7 +3817,7 @@
             "Choices": [
               {
                 "Answer": "\"That's just how it is.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -3756,11 +3913,11 @@
             "Choices": [
               {
                 "Answer": "\"What I like in a girl is...\"",
-                "Points": 10
+                "Points": 15
               },
               {
                 "Answer": "\"The other day on TV, I saw...\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -3774,7 +3931,7 @@
             "Choices": [
               {
                 "Answer": "\"This guy.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -3782,12 +3939,21 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
+                "Answer": "Any",
+                "Points": 0
+              }
+            ]
+          },
+          {
+            "Question": "Dialogue 3",
+            "Choices": [
+              {
                 "Answer": "Cheer him up",
-                "Points": 10
+                "Points": 15
               },
               {
-                "Answer": "Ask what he's worried about",
-                "Points": 5
+                "Answer": "Ask him what he's worried about",
+                "Points": 10
               }
             ]
           }
@@ -3856,10 +4022,7 @@
             ]
           }
         ],
-        "Benefit": {
-          "Name": "Winning Ball",
-          "Description": "Unlocks the fusion of Shiva, the ultimate Persona of the Tower Arcana."
-        }
+        "Benefit": "Test Results"
       }
     },
     "UltimatePersona": "Shiva"
@@ -3870,53 +4033,73 @@
     },
     "Rank Up Progression": {
       "Rank 1: Auto": {
-        "Requirements": "June 24"
-      },
-      "Rank 2: Auto": {
         "Requirements": "June 24",
         "Benefit": {
           "Name": "Assist",
-          "Description": "Chance to perform a follow-up attack if the protagonist's attack doesn't knock down the enemy."
+          "Description": "Golden: can help a knocked-down ally back up during battle. (Vanilla P4 gives Protect at this rank.)"
+        }
+      },
+      "Rank 2: Auto": {
+        "Requirements": "Story event after clearing Marukyu Striptease",
+        "Benefit": {
+          "Name": "Auto-Rakukaja (Golden)",
+          "Description": "Golden only: the Persona learns Auto-Rakukaja."
         }
       },
       "Rank 3: Auto": {
-        "Requirements": "July 26"
-      },
-      "Rank 4: Auto": {
         "Requirements": "July 26",
         "Benefit": {
-          "Name": "Recovery",
-          "Description": "Chance to cure status ailments on party members during battle."
+          "Name": "Follow Up",
+          "Description": "Can perform a follow-up attack during battle."
+        }
+      },
+      "Rank 4: Auto": {
+        "Requirements": "Story event after clearing Void Quest",
+        "Benefit": {
+          "Name": "Recarm (Golden)",
+          "Description": "Golden only: the Persona learns Recarm."
         }
       },
       "Rank 5: Auto": {
-        "Requirements": "September 8"
+        "Requirements": "September 8",
+        "Benefit": {
+          "Name": "Recover",
+          "Description": "Golden: can cure allies' status ailments during battle. (Vanilla P4 gives Assist at this rank.)"
+        }
       },
       "Rank 6: Auto": {
         "Requirements": "October 7",
         "Benefit": {
-          "Name": "Endure",
-          "Description": "Chance to withstand an otherwise fatal attack with 1 HP."
+          "Name": "Marakunda (Golden)",
+          "Description": "Golden only: the Persona learns Marakunda."
         }
       },
       "Rank 7: Auto": {
-        "Requirements": "October 11"
+        "Requirements": "October 11",
+        "Benefit": {
+          "Name": "Endure",
+          "Description": "Golden: can survive an otherwise fatal attack with 1 HP. (Vanilla P4 gives Recover at this rank.)"
+        }
       },
       "Rank 8: Auto": {
         "Requirements": "October 30",
         "Benefit": {
-          "Name": "Protect",
-          "Description": "Chance to shield the protagonist from an otherwise fatal attack."
+          "Name": "Samarecarm (Golden)",
+          "Description": "Golden only: the Persona learns Samarecarm."
         }
       },
       "Rank 9: Auto": {
-        "Requirements": "November 25"
+        "Requirements": "Story event after clearing Heaven",
+        "Benefit": {
+          "Name": "Protect",
+          "Description": "Golden: can take a fatal blow in the protagonist's place. (Vanilla P4 gives Endure at this rank.)"
+        }
       },
       "Rank 10: Auto": {
         "Requirements": "December 5",
         "Benefit": {
           "Name": "Second Awakening",
-          "Description": "Kamui awakens. Unlocks Helel for fusion."
+          "Description": "Persona transforms; in Golden it also learns Evade Elec. Enables fusing Helel."
         }
       }
     },
@@ -3930,8 +4113,8 @@
   },
   "Moon": {
     "Details": {
-      "Trigger": "Courage - Brave (Lv 3). Available after reaching Strength's Social Link Rank 4.",
-      "Schedule": "Classroom Building 1F",
+      "Trigger": "Courage - Brave (Lv 3). Reach Strength Rank 4 and talk to Ai after school (possible from April 27); the link can start May 13 at the earliest.",
+      "Schedule": "Wed, Thu, Fri - Classroom Building 1F | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -3943,13 +4126,17 @@
             "Choices": [
               {
                 "Answer": "\"We'll have to come back.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
           {
             "Question": "Dialogue 2",
             "Choices": [
+              {
+                "Answer": "\"Buy it yourself.\"",
+                "Points": 15
+              },
               {
                 "Answer": "\"Let's split one.\"",
                 "Points": 10
@@ -3975,7 +4162,7 @@
             "Choices": [
               {
                 "Answer": "\"Come shopping with me.\" / \"Let's just chill.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -3984,7 +4171,7 @@
             "Choices": [
               {
                 "Answer": "\"Not exactly...\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           },
@@ -3992,7 +4179,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "Any except \"That was downright cruel...\" (reverses the link)",
                 "Points": 0
               }
             ]
@@ -4029,8 +4216,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"What are you talking about?\"",
+                "Points": 15
               }
             ]
           },
@@ -4039,7 +4226,7 @@
             "Choices": [
               {
                 "Answer": "\"Have a little confidence.\" / \"......\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4047,7 +4234,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "No problem.",
+                "Answer": "\"No problem.\" (\"Not gonna happen!\" reverses the link)",
                 "Points": 0
               }
             ]
@@ -4114,7 +4301,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Cute clothes.\"",
+                "Answer": "\"Sexy clothes.\"",
                 "Points": 15
               }
             ]
@@ -4124,7 +4311,7 @@
             "Choices": [
               {
                 "Answer": "\"Yep.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4215,8 +4402,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"That's not true.\" / \"Then let's find your value.\" / \"You decide your own worth.\"",
+                "Points": 15
               }
             ]
           },
@@ -4233,7 +4420,7 @@
             "Question": "Dialogue 4",
             "Choices": [
               {
-                "Answer": "\"Sure.\" / \"I knew the whole time.\"",
+                "Answer": "\"Sure.\" / \"I knew the whole time.\" (\"We need time apart.\" breaks the link)",
                 "Points": 15
               }
             ]
@@ -4379,8 +4566,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"No.\" / \"It was how you said it.\"",
-                "Points": 5
+                "Answer": "\"No.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"It was how you said it.\"",
+                "Points": 10
               }
             ]
           },
@@ -4388,8 +4579,12 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"Is something wrong?\" / \"I'll help.\"",
-                "Points": 5
+                "Answer": "\"Is something wrong?\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I'll help.\"",
+                "Points": 10
               }
             ]
           },
@@ -4397,8 +4592,8 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"I can't forget.\"",
-                "Points": 10
+                "Answer": "Any",
+                "Points": 15
               }
             ]
           }
@@ -4411,8 +4606,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "\"Just passing by.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"I was worried about you.\" / \"I got hurt...\"",
+                "Points": 10
               }
             ]
           },
@@ -4430,7 +4629,7 @@
             "Choices": [
               {
                 "Answer": "\"Take care of yourself, too.\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4439,6 +4638,10 @@
             "Choices": [
               {
                 "Answer": "\"Yes I do.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"That's right, I don't.\"",
                 "Points": 10
               }
             ]
@@ -4453,7 +4656,7 @@
             "Choices": [
               {
                 "Answer": "\"How is your mother?\"",
-                "Points": 5
+                "Points": 15
               }
             ]
           },
@@ -4601,16 +4804,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"You do have talent.\"",
-                "Points": 10
+                "Answer": "\"You do have talent.\" (Requires rank 3 Understanding)",
+                "Points": 15
               },
               {
                 "Answer": "\"Effort is what matters.\"",
-                "Points": 5
-              },
-              {
-                "Answer": "\"Maybe you should give up.\"",
-                "Points": 0
+                "Points": 10
               }
             ]
           },
@@ -4618,12 +4817,12 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Help out",
-                "Points": 10
+                "Answer": "Help out (Increases Understanding)",
+                "Points": 15
               },
               {
                 "Answer": "Watch",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -4637,6 +4836,10 @@
             "Choices": [
               {
                 "Answer": "\"Forget about it today.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"You want me to help?\"",
                 "Points": 10
               }
             ]
@@ -4655,7 +4858,7 @@
             "Choices": [
               {
                 "Answer": "\"That's a great attitude.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           }
@@ -4668,12 +4871,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Why don't you give up?\" / \"Alright, follow me!\"",
+                "Answer": "\"Why don't you give up?\" (Requires rank 3 Courage)",
                 "Points": 15
-              },
-              {
-                "Answer": "\"Want me to help out?\"",
-                "Points": 10
               }
             ]
           },
@@ -4681,8 +4880,12 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"No, you're not.\"",
-                "Points": 10
+                "Answer": "\"Want me to help out?\" (Requires rank 3 Understanding; Increases Understanding)",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Alright, follow me!\" (Requires rank 3 Courage)",
+                "Points": 15
               }
             ]
           },
@@ -4690,8 +4893,12 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "\"Just hang in there.\"",
-                "Points": 5
+                "Answer": "\"No, you're not.\" (Requires rank 3 Understanding)",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Just hang in there.\" (Increases Diligence)",
+                "Points": 10
               }
             ]
           }
@@ -4713,12 +4920,8 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "\"It's okay to mess up.\"",
+                "Answer": "\"Don't worry, you can do it!\" / \"It's okay to mess up.\"",
                 "Points": 15
-              },
-              {
-                "Answer": "\"Don't worry, you can do it!\"",
-                "Points": 5
               }
             ]
           }
@@ -4758,14 +4961,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Reveal your feelings for her",
-                "Points": 15,
-                "Route": "Romance"
+                "Answer": "Reveal your feelings for her (Lovers route)",
+                "Points": 0
               },
               {
-                "Answer": "Change the subject",
-                "Points": 0,
-                "Route": "Friendship"
+                "Answer": "Change the subject (Platonic route)",
+                "Points": 0
               }
             ]
           }
@@ -4778,12 +4979,12 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Wanna come to my house?\"",
+                "Answer": "\"Wanna go grab some food?\" / \"Wanna go out and have fun?\"",
                 "Points": 15
               },
               {
-                "Answer": "\"Wanna go grab some food?\"",
-                "Points": 10
+                "Answer": "\"Wanna come to my house?\" (Requires rank 5 Courage)",
+                "Points": 15
               }
             ]
           }
@@ -4797,9 +4998,9 @@
   "Jester": {
     "P4G Exclusive": true,
     "Details": {
-      "Trigger": "Available starting on May 13",
+      "Trigger": "Available starting on May 13. Must reach Rank 6 by November 1 or the link locks for good; Ranks 7-10 then advance with the story",
       "Schedule": "Irregular Dates",
-      "Time of Day": "Daytime / Evening",
+      "Time of Day": "Daytime (Ranks 1-2, 6) / Evening (Ranks 3-5)",
       "Location": "Junes (Day) / Shopping District, South (Evening)"
     },
     "Rank Up Progression": {
@@ -4829,7 +5030,7 @@
             "Choices": [
               {
                 "Answer": "\"That does sound annoying.\"",
-                "Points": 10
+                "Points": 15
               }
             ]
           }
@@ -4843,7 +5044,7 @@
             "Choices": [
               {
                 "Answer": "\"Why don’t you come over for real?\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -4852,6 +5053,10 @@
             "Choices": [
               {
                 "Answer": "\"I’m a good cook.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"Nanako will be happy.\"",
                 "Points": 10
               }
             ]
@@ -4884,7 +5089,7 @@
             "Choices": [
               {
                 "Answer": "\"Nope.\"",
-                "Points": 5
+                "Points": 10
               }
             ]
           },
@@ -4967,10 +5172,10 @@
         "Requirements": "Clear Heaven"
       },
       "Rank 8: Auto": {
-        "Requirements": "December 7 Evening Scene"
+        "Requirements": "December 3 story event"
       },
       "Rank 9: Auto": {
-        "Requirements": "March 20 Scene"
+        "Requirements": "Defeat Ameno-sagiri (Normal/True Ending route)"
       },
       "Rank 10: Auto": {
         "Requirements": "March 20 Scene"
@@ -4981,8 +5186,8 @@
   "Aeon": {
     "P4G Exclusive": true,
     "Details": {
-      "Trigger": "Available starting on April 18",
-      "Schedule": "Wed, Sat, Sun (Holidays)",
+      "Trigger": "Available starting on April 18 (Velvet Room > Check on Dwellers > Listen to Marie's request). Capped at Rank 4 until July 24; last day December 23.",
+      "Schedule": "Wed, Sat, Sun (Holidays) | Not on rainy days",
       "Time of Day": "Daytime",
       "Location": "Velvet Room"
     },
@@ -5044,8 +5249,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "\"Play around.\" / \"There's nothing to do.\"",
-                "Points": 10
+                "Answer": "Any",
+                "Points": 15
               }
             ]
           },
@@ -5098,8 +5303,8 @@
             "Question": "Dialogue 7",
             "Choices": [
               {
-                "Answer": "\"Let's hurry.\"",
-                "Points": 10
+                "Answer": "\"Let's hurry.\" / \"You're not going?\"",
+                "Points": 15
               }
             ]
           }
@@ -5113,6 +5318,10 @@
             "Choices": [
               {
                 "Answer": "\"It's fun.\"",
+                "Points": 15
+              },
+              {
+                "Answer": "\"It's pretty much my duty.\"",
                 "Points": 10
               }
             ]
@@ -5432,7 +5641,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "\"It was fun.\"",
                 "Points": 15
               }
             ]
