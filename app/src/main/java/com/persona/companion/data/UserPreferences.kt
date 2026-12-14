@@ -163,6 +163,26 @@ class UserPreferences(context: Context) {
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
+    // Spoilers the player chose to reveal stay revealed until reset in Settings.
+    fun getRevealedSpoilers(): Set<String> =
+        prefs.getStringSet("revealed_spoilers", emptySet())?.toSet() ?: emptySet()
+
+    fun revealSpoiler(key: String) {
+        val current = getRevealedSpoilers().toMutableSet()
+        if (current.add(key)) prefs.edit().putStringSet("revealed_spoilers", current).apply()
+    }
+
+    fun clearRevealedSpoilers() = prefs.edit().remove("revealed_spoilers").apply()
+
+    val revealedSpoilersFlow: Flow<Set<String>> = callbackFlow {
+        trySend(getRevealedSpoilers())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "revealed_spoilers" || key == null) trySend(getRevealedSpoilers())
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
     // Default Game for Series (P3, P4, P5 or "none" for game selection screen)
     fun getDefaultGame(seriesId: String): String {
         return prefs.getString("default_game_$seriesId", "none") ?: "none"

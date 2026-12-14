@@ -110,6 +110,7 @@ fun SocialLinkDetailScreen(
         if (isMaxed) 10 else (socialLinkRanks[prefKey] ?: 0).coerceIn(0, 10)
     }
     var isManuallyRevealed by remember(arcana) { mutableStateOf(false) }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
     val isConcealed = !isManuallyRevealed && spoilerGuard.hidesLink(gameId, arcana, characterName)
 
@@ -199,7 +200,7 @@ fun SocialLinkDetailScreen(
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                                 Button(
-                                    onClick = { isManuallyRevealed = true },
+                                    onClick = { isManuallyRevealed = true; saveReveal(com.persona.companion.utils.SpoilerGuard.linkKey(gameId, arcana)) },
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE57373)),
                                     shape = RoundedCornerShape(8.dp)
                                 ) {
@@ -383,7 +384,10 @@ fun SocialLinkDetailScreen(
                         RankCard(
                             rank = rank,
                             primaryColor = primaryColor,
-                            noSpoilersMode = noSpoilersMode
+                            noSpoilersMode = noSpoilersMode,
+                            answersKey = com.persona.companion.utils.SpoilerGuard.answersKey(gameId, arcana, rank.rankName),
+                            answersSaved = spoilerGuard.isRevealed(com.persona.companion.utils.SpoilerGuard.answersKey(gameId, arcana, rank.rankName)),
+                            onRevealAnswers = saveReveal
                         )
                     }
 
@@ -524,9 +528,12 @@ private fun RouteSelectorCard(
 private fun RankCard(
     rank: SocialLinkRank,
     primaryColor: androidx.compose.ui.graphics.Color,
-    noSpoilersMode: Boolean = false
+    noSpoilersMode: Boolean = false,
+    answersKey: String = "",
+    answersSaved: Boolean = false,
+    onRevealAnswers: (String) -> Unit = {}
 ) {
-    var areAnswersRevealed by remember(rank.rankName) { mutableStateOf(!noSpoilersMode) }
+    var areAnswersRevealed by remember(rank.rankName, answersSaved) { mutableStateOf(!noSpoilersMode || answersSaved) }
 
     val cardBorder = when {
         rank.isRomanceRoute -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48).copy(alpha = 0.40f))
@@ -660,7 +667,7 @@ private fun RankCard(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
                             .background(Surface.copy(alpha = 0.6f))
-                            .clickable(onClickLabel = "Reveal answers", role = Role.Button) { areAnswersRevealed = true }
+                            .clickable(onClickLabel = "Reveal answers", role = Role.Button) { areAnswersRevealed = true; onRevealAnswers(answersKey) }
                             .padding(12.dp)
                     ) {
                         Row(

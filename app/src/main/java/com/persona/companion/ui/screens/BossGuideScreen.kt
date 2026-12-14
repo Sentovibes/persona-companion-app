@@ -57,6 +57,7 @@ fun BossGuideScreen(
         bosses.map { it.name }.filter { spoilerGuard.hidesBossGuide(gameId, it) }.toSet()
     }
     val revealed = remember { mutableStateMapOf<String, Boolean>() }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
 
     Scaffold(
         containerColor = Background,
@@ -125,7 +126,7 @@ fun BossGuideScreen(
                 ) {
                     items(filteredBosses) { boss ->
                         if (boss.name in hiddenBosses && revealed[boss.name] != true) {
-                            ConcealedBossCard(onReveal = { revealed[boss.name] = true })
+                            ConcealedBossCard(onReveal = { revealed[boss.name] = true; saveReveal(com.persona.companion.utils.SpoilerGuard.guideKey(gameId, boss.name)) })
                         } else {
                             BossGuideCard(
                                 boss = boss,

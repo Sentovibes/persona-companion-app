@@ -1014,7 +1014,7 @@ function affinityBadges(cls, code, label, list, max) {
 /* ── Enemies ───────────────────────────────────────────────────────────────── */
 // Multi-part bosses store HP on their phases or parts. Unknown HP shows as ??
 function revealSpoiler(name) {
-    window['revealed_' + name] = true;
+    markRevealed(S.game, 'boss|' + name);
     buildListScreen();
 }
 
@@ -1055,7 +1055,7 @@ function renderEnemies(data, q, color, el) {
         const resists = e.resists ? parseResistSummary(e.resists, elems) : '';
         const isFav = S.favorites.has(`${S.game}_${name}`);
         const imgUrl = getEnemyImageFilename(e.persona_name || name, S.game);
-        const isConcealed = (e.isBoss || e.isMiniBoss) && hidesBoss(S.game, name) && !window['revealed_' + name];
+        const isConcealed = (e.isBoss || e.isMiniBoss) && hidesBoss(S.game, name) && !isRevealed(S.game, 'boss|' + name);
 
         if (isConcealed) {
             return `
@@ -1412,11 +1412,11 @@ function toggleMaxedSlSection(color) {
 function renderSlRowHtml(arcana, data, color) {
     const charName = getSlCharacterName(S.game, arcana);
     const loc = data.Details?.Location || '';
-    const isConcealed = hidesLink(S.game, arcana) && !window['revealed_sl_' + arcana];
+    const isConcealed = hidesLink(S.game, arcana) && !isRevealed(S.game, 'link|' + arcana);
 
     if (isConcealed) {
         return `
-        <div class="row-card" onclick="event.stopPropagation(); window['revealed_sl_${esc(arcana)}']=true; renderSlList('${color}');">
+        <div class="row-card" onclick="event.stopPropagation(); markRevealed(S.game, 'link|${esc(arcana)}'); renderSlList('${color}');">
             <div class="row-main">
                 <div style="display:flex;align-items:center;gap:8px">
                     <span class="row-name" style="color:#E57373;font-size:1.02rem;font-weight:700">Concealed Confidant (Spoiler)</span>
@@ -1665,10 +1665,10 @@ function buildSlDetailScreen() {
             // Dialogues
             if (Array.isArray(rankVal.Dialogues)) {
                 const rankIdSafe = rankKey.replace(/[^a-zA-Z0-9]/g, '_');
-                const isAnswersConcealed = S.settings.noSpoilersMode && !window['revealed_ans_' + arcana + '_' + rankIdSafe];
+                const isAnswersConcealed = S.settings.noSpoilersMode && !isRevealed(S.game, 'ans|' + arcana + '|' + rankIdSafe);
 
                 if (isAnswersConcealed) {
-                    html += `<div style="margin-top:8px;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px dashed var(--border);border-radius:6px;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="event.stopPropagation(); window['revealed_ans_${esc(arcana)}_${rankIdSafe}']=true; buildSlDetailScreen();">
+                    html += `<div style="margin-top:8px;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px dashed var(--border);border-radius:6px;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="event.stopPropagation(); markRevealed(S.game, 'ans|${esc(arcana)}|${rankIdSafe}'); buildSlDetailScreen();">
                         <div>
                             <div style="font-size:0.85rem;font-weight:700;color:var(--text)">Dialogue Choices Hidden</div>
                             <div style="font-size:0.75rem;color:var(--text3)">Tap to reveal best responses and point values</div>
@@ -2347,11 +2347,17 @@ function buildSettingsScreen() {
         <div class="setting-row" role="switch" tabindex="0" onclick="toggleSetting('noSpoilersMode')">
             <div class="setting-info">
                 <div class="setting-label">No Spoilers Mode</div>
-                <div class="setting-desc">Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped.</div>
+                <div class="setting-desc">Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped. Anything you tap to reveal stays revealed.</div>
                 <div class="setting-desc" id="spoilerHint" ${spoilerHint() ? '' : 'hidden'}>${spoilerHint()}</div>
             </div>
             <div class="toggle ${S.settings.noSpoilersMode?'on':''}" id="toggle-noSpoilersMode"></div>
         </div>
+        ${revealedSpoilers.size ? `<div class="setting-row" role="button" tabindex="0" onclick="clearRevealedSpoilers(); buildSettingsScreen()">
+            <div class="setting-info">
+                <div class="setting-label">Hide revealed spoilers again</div>
+                <div class="setting-desc">${revealedSpoilers.size} spoiler${revealedSpoilers.size === 1 ? '' : 's'} revealed on this device</div>
+            </div>
+        </div>` : ''}
     </div>
     <div class="section-card" style="margin-top:12px">
         <div class="section-title">Default Games</div>
@@ -5450,7 +5456,7 @@ async function renderBossGuides(container, color) {
 
             <div class="boss-list-wrap">
                 ${filtered.length ? filtered.map((b, idx) => {
-                    if (hidesBossGuide(S.game, b.name) && !window['revealed_guide_' + b.name]) {
+                    if (hidesBossGuide(S.game, b.name) && !isRevealed(S.game, 'guide|' + b.name)) {
                         return `
                         <div class="boss-card" role="button" tabindex="0" style="cursor:pointer" onclick="revealBossGuide('${esc(b.name)}')">
                             <div class="boss-name" style="color:#E57373">Concealed Boss (Spoiler)</div>
@@ -6546,7 +6552,7 @@ function renderSavedEntriesList(entries, isRecentMode, el) {
         return;
     }
     el.innerHTML = entries.map((it, idx) => {
-        const conceal = it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name) && !window['revealed_' + it.name];
+        const conceal = it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name) && !isRevealed(it.gameId, 'boss|' + it.name);
         const titleText = conceal ? 'Concealed Boss (Spoiler)' : it.name;
         const subText = conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.sub;
         const removeBtn = !isRecentMode && it.favKey ? `
@@ -6603,7 +6609,7 @@ async function openSavedEntry(idx) {
     const it = window._savedRenderedEntries?.[idx];
     if (!it) return;
     if (it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name)) {
-        window['revealed_' + it.name] = true;
+        markRevealed(it.gameId, 'boss|' + it.name);
     }
     S.series = it.seriesId || inferSeriesForGame(it.gameId);
     S.game = it.gameId;
@@ -6935,8 +6941,8 @@ function renderGlobalSearchResults() {
     }
 
     resultsEl.innerHTML = capped.map((it, idx) => {
-        const hidesSl = it.category === 'sociallink' && hidesLink(it.gameId, it.arcana) && !window['revealed_sl_' + it.arcana];
-        const conceal = hidesSl || (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title) && !window['revealed_' + it.title]);
+        const hidesSl = it.category === 'sociallink' && hidesLink(it.gameId, it.arcana) && !isRevealed(it.gameId, 'link|' + it.arcana);
+        const conceal = hidesSl || (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title) && !isRevealed(it.gameId, 'boss|' + it.title));
         const titleText = hidesSl ? 'Concealed Confidant (Spoiler)' : conceal ? 'Concealed Boss (Spoiler)' : it.title;
         const subText = hidesSl ? 'Hidden by No Spoilers Mode' : conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.subtitle;
         return `
@@ -6958,9 +6964,9 @@ async function openGlobalSearchResult(idx) {
     const it = window._searchRenderedResults?.[idx];
     if (!it) return;
     if (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title)) {
-        window['revealed_' + it.title] = true;
+        markRevealed(it.gameId, 'boss|' + it.title);
     } else if (it.category === 'sociallink' && hidesLink(it.gameId, it.arcana)) {
-        window['revealed_sl_' + it.arcana] = true;
+        markRevealed(it.gameId, 'link|' + it.arcana);
     }
 
     S.series = inferSeriesForGame(it.gameId);

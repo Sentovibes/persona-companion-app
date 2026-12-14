@@ -48,6 +48,7 @@ fun GlobalSearchScreen(
 ) {
     val state by vm.state.collectAsState()
     val revealedSpoilers = remember { mutableStateMapOf<String, Boolean>() }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     val spoilerGuard = rememberSpoilerGuard()
 
     Scaffold(
@@ -247,7 +248,12 @@ fun GlobalSearchScreen(
                         val isHidden = when (item.category) {
                             SearchCategory.ENEMY -> spoilerGuard.hidesBoss(item.gameId, item.title)
                             SearchCategory.SOCIAL_LINK -> spoilerGuard.hidesLink(item.gameId, item.extraInfo.orEmpty(), item.title)
-                            else -> spoilerGuard.enabled && item.isSpoiler
+                            else -> spoilerGuard.hidesFlagged(item.gameId, item.title, item.isSpoiler)
+                        }
+                        val revealKey = when (item.category) {
+                            SearchCategory.ENEMY -> com.persona.companion.utils.SpoilerGuard.bossKey(item.gameId, item.title)
+                            SearchCategory.SOCIAL_LINK -> com.persona.companion.utils.SpoilerGuard.linkKey(item.gameId, item.extraInfo.orEmpty())
+                            else -> com.persona.companion.utils.SpoilerGuard.itemKey(item.gameId, item.title)
                         }
                         val isConcealed = isHidden && revealedSpoilers[item.title] != true
 
@@ -255,12 +261,13 @@ fun GlobalSearchScreen(
                             item = item,
                             isConcealed = isConcealed,
                             showSpoilerTag = if (spoilerGuard.enabled) isHidden else item.isSpoiler,
-                            onReveal = { revealedSpoilers[item.title] = true },
+                            onReveal = { revealedSpoilers[item.title] = true; saveReveal(revealKey) },
                             onClick = {
                                 if (!isConcealed) {
                                     navController.navigate(item.destinationRoute)
                                 } else {
                                     revealedSpoilers[item.title] = true
+                                    saveReveal(revealKey)
                                 }
                             }
                         )

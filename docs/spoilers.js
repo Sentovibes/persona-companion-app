@@ -49,8 +49,28 @@ function hidesLink(gameId, arcana) {
 }
 
 function revealBossGuide(title) {
-    window['revealed_guide_' + title] = true;
+    markRevealed(S.game, 'guide|' + title);
     buildGuidesScreen();
+}
+
+/* Spoilers the player taps to reveal stay revealed (saved on this device) until reset in Settings. */
+const REVEALED_SPOILERS_KEY = 'revealed_spoilers';
+const revealedSpoilers = new Set((() => {
+    try { return JSON.parse(localStorage.getItem(REVEALED_SPOILERS_KEY) || '[]'); } catch { return []; }
+})());
+
+function isRevealed(gameId, key) {
+    return revealedSpoilers.has(gameId + '|' + key);
+}
+
+function markRevealed(gameId, key) {
+    revealedSpoilers.add(gameId + '|' + key);
+    try { localStorage.setItem(REVEALED_SPOILERS_KEY, JSON.stringify([...revealedSpoilers])); } catch { /* storage full or blocked */ }
+}
+
+function clearRevealedSpoilers() {
+    revealedSpoilers.clear();
+    try { localStorage.removeItem(REVEALED_SPOILERS_KEY); } catch { /* ignore */ }
 }
 
 /* Shown under the No Spoilers toggle until a date is set for any game. */

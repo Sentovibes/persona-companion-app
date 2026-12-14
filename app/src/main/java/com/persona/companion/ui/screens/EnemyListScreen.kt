@@ -305,6 +305,7 @@ fun EnemyCard(
     val context = LocalContext.current
     val shouldLoadImages = rememberShouldLoadImages()
     var isRevealed by remember(enemy.name) { mutableStateOf(false) }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     val isConcealed = isSpoiler && !isRevealed
 
     Surface(
@@ -319,7 +320,7 @@ fun EnemyCard(
                 .clickable(
                     onClickLabel = if (isConcealed) "Reveal spoiler" else null,
                     role = Role.Button
-                ) { if (isConcealed) { isRevealed = true } else { onClick() } }
+                ) { if (isConcealed) { isRevealed = true; saveReveal(com.persona.companion.utils.SpoilerGuard.bossKey(gameId, enemy.name)) } else { onClick() } }
                 .padding(if (isCompact) 12.dp else 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically

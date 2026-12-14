@@ -73,6 +73,7 @@ fun SocialLinksScreen(
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
     val socialLinkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
     val revealedSpoilers = remember { mutableStateMapOf<String, Boolean>() }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
 
     val protagonist = if (gameId == "p3p") {
         remember { userPrefs.getP3PProtagonist().name }
@@ -221,7 +222,7 @@ fun SocialLinksScreen(
                                     userPrefs.toggleMaxedSocialLink(userPrefs.getSocialLinkKey(gameId, arcana))
                                 },
                                 revealedSpoilers = revealedSpoilers,
-                                onReveal = { arcana -> revealedSpoilers[arcana] = true },
+                                onReveal = { arcana -> revealedSpoilers[arcana] = true; saveReveal(com.persona.companion.utils.SpoilerGuard.linkKey(gameId, arcana)) },
                                 onSocialLinkClick = onSocialLinkClick
                             )
                         }

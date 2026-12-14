@@ -38,6 +38,7 @@ fun FavoritesScreen(navController: NavController) {
     
     val spoilerGuard = rememberSpoilerGuard()
     val revealed = remember { mutableStateMapOf<String, Boolean>() }
+    val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     var selectedTab by remember { mutableStateOf(0) }
     val tabs = listOf("Personas", "Enemies")
     
@@ -174,6 +175,7 @@ fun FavoritesScreen(navController: NavController) {
                                     onClick = {
                                         if (concealed) {
                                             revealed[revealKey] = true
+                                            saveReveal(com.persona.companion.utils.SpoilerGuard.bossKey(gameId, enemy.name))
                                         } else {
                                             navController.navigate(
                                                 Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area)

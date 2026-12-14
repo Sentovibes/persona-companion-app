@@ -100,13 +100,30 @@ object SpoilerUtils {
 class SpoilerGuard(
     val enabled: Boolean,
     private val dates: Map<String, SpoilerDates>,
-    private val currentDays: Map<String, String>
+    private val currentDays: Map<String, String>,
+    private val revealed: Set<String> = emptySet()
 ) {
+    companion object {
+        /** Keys for spoilers the player has revealed; saved by UserPreferences.revealSpoiler. */
+        fun bossKey(gameId: String, name: String) = "boss|$gameId|${name.trim().lowercase()}"
+        fun guideKey(gameId: String, title: String) = "guide|$gameId|${title.trim().lowercase()}"
+        fun linkKey(gameId: String, arcana: String) = "link|$gameId|${arcana.trim().lowercase()}"
+        fun itemKey(gameId: String, title: String) = "item|$gameId|${title.trim().lowercase()}"
+        fun answersKey(gameId: String, arcana: String, rank: String) =
+            "answers|$gameId|${arcana.trim().lowercase()}|${rank.trim().lowercase()}"
+    }
+
+    fun isRevealed(key: String): Boolean = key in revealed
+
+    /** Search results that only carry a spoiler flag. */
+    fun hidesFlagged(gameId: String, title: String, flagged: Boolean): Boolean =
+        enabled && flagged && itemKey(gameId, title) !in revealed
+
     fun hidesBoss(gameId: String, name: String): Boolean =
-        SpoilerUtils.isSpoilerNow(enabled, SpoilerUtils.isSpoilerBoss(name), dates[gameId]?.bosses?.get(name), currentDays[gameId])
+        bossKey(gameId, name) !in revealed && SpoilerUtils.isSpoilerNow(enabled, SpoilerUtils.isSpoilerBoss(name), dates[gameId]?.bosses?.get(name), currentDays[gameId])
 
     fun hidesBossGuide(gameId: String, title: String): Boolean =
-        SpoilerUtils.isSpoilerNow(
+        guideKey(gameId, title) !in revealed && SpoilerUtils.isSpoilerNow(
             enabled,
             SpoilerUtils.isSpoilerBoss(title),
             SpoilerUtils.guideSpoilerDate(title, dates[gameId]?.bosses.orEmpty()),
@@ -119,6 +136,7 @@ class SpoilerGuard(
 
     /** Only links the name lists match are ever hidden. */
     fun hidesLink(gameId: String, arcana: String, characterName: String? = null): Boolean =
-        SpoilerUtils.isSpoilerSocialLink(arcana, characterName) &&
+        linkKey(gameId, arcana) !in revealed &&
+            SpoilerUtils.isSpoilerSocialLink(arcana, characterName) &&
             SpoilerUtils.isSpoilerNow(enabled, true, dates[gameId]?.links?.get(arcana), currentDays[gameId])
 }

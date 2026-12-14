@@ -166,13 +166,25 @@ fun SettingsScreen(
                 Column {
                     SettingToggle(
                         title = "No Spoilers Mode",
-                        description = "Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped.",
+                        description = "Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped. Anything you tap to reveal stays revealed.",
                         checked = noSpoilers,
                         onCheckedChange = {
                             noSpoilers = it
                             userPrefs.setNoSpoilersMode(it)
                         }
                     )
+                    val revealedCount by userPrefs.revealedSpoilersFlow.collectAsState(initial = userPrefs.getRevealedSpoilers())
+                    if (noSpoilers && revealedCount.isNotEmpty()) {
+                        TextButton(
+                            onClick = { userPrefs.clearRevealedSpoilers() },
+                            modifier = Modifier.padding(start = 8.dp)
+                        ) {
+                            Text(
+                                "Hide revealed spoilers again (${revealedCount.size})",
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                     if (noSpoilers && !hasDate) {
                         Text(
                             text = "Set your in-game date on Today to reveal things as you reach them",

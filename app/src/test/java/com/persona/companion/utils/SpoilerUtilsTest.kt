@@ -73,4 +73,29 @@ class SpoilerUtilsTest {
         assertTrue(guard("p4", "12/1").hidesBossGuide("p4", "Tohru Adachi"))
         assertFalse(guard("p4", "12/1").hidesBossGuide("p4", "Shadow Naoto"))
     }
+
+    @Test
+    fun revealedSpoilersStayRevealed() {
+        val dates = mapOf("p4" to SpoilerDates(mapOf("Tohru Adachi" to "12/24"), mapOf("Jester" to "5/13")))
+        val days = mapOf("p4" to "4/20")
+        val before = SpoilerGuard(true, dates, days)
+        assertTrue(before.hidesBossGuide("p4", "Tohru Adachi"))
+        assertTrue(before.hidesBoss("p4", "Tohru Adachi"))
+        assertTrue(before.hidesLink("p4", "Jester"))
+        val after = SpoilerGuard(
+            true, dates, days,
+            setOf(
+                SpoilerGuard.guideKey("p4", "Tohru Adachi"),
+                SpoilerGuard.bossKey("p4", "tohru adachi"),
+                SpoilerGuard.linkKey("p4", "Jester")
+            )
+        )
+        assertFalse(after.hidesBossGuide("p4", "Tohru Adachi"))
+        assertFalse(after.hidesBoss("p4", "Tohru Adachi"))
+        assertFalse(after.hidesLink("p4", "Jester"))
+        // A reveal in one game leaves the others hidden.
+        assertTrue(after.hidesLink("p4g", "Jester") == SpoilerGuard(true, dates, days).hidesLink("p4g", "Jester"))
+        assertTrue(after.hidesFlagged("p4", "Magatsu-Izanagi", true))
+        assertFalse(SpoilerGuard(true, dates, days, setOf(SpoilerGuard.itemKey("p4", "Magatsu-Izanagi"))).hidesFlagged("p4", "Magatsu-Izanagi", true))
+    }
 }
