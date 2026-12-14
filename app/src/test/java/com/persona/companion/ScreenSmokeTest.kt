@@ -118,6 +118,9 @@ class ScreenSmokeTest {
             Triple("p3", "p3r", "Thor")
         )) {
             open(Screen.PersonaDetail.createRoute(series, game, persona))
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Plan a build").fetchSemanticsNodes().isNotEmpty()
+            }
             compose.onNodeWithText("Plan a build").performScrollTo().performClick()
             compose.waitUntil(timeoutMillis = 60_000) {
                 compose.onAllNodesWithText("Your level:", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()

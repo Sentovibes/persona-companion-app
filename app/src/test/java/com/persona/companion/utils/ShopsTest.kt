@@ -72,7 +72,7 @@ class ShopsTest {
         assertEquals(main.size - overlap + aigis.size, story.size)
         assertEquals(true, story.first { it.name == "Metatronius" }.episodeAigis)
         val guide = Shops.guide("p3r", aigis)
-        assertEquals(listOf("Mayoido Antiques"), guide.map { it.title })
+        assertEquals(listOf("Police Station", "Mayoido Antiques"), guide.map { it.title })
         assertEquals(aigis.size, guide.sumOf { s -> s.groups.sumOf { it.entries.size } })
     }
 }
