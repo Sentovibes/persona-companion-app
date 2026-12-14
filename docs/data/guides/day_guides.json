@@ -262,7 +262,7 @@
             "date": "5/29",
             "title": "Temperance link",
             "category": "unlock",
-            "description": "Needs Academics rank 2: find Bebe in the Home Ec room to start Temperance."
+            "description": "Needs Academics rank 2 and the Hierophant link at about rank 3: find Bebe in the Home Ec room to start Temperance."
           },
           {
             "date": "5/30",
@@ -8008,9 +8008,9 @@
           },
           {
             "date": "9/30",
-            "title": "Crane game day",
+            "title": "Rain clears",
             "category": "tip",
-            "description": "Okina crane game: better Grand Prize odds on the 30th. The morning rain clears by the afternoon, so daytime links are open as usual."
+            "description": "The morning rain clears by the afternoon, so daytime links are open as usual."
           }
         ]
       },
