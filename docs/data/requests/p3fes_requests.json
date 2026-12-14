@@ -854,7 +854,7 @@
         "details": "Please perform the Fusion Skill, King and I. You will need Black Frost and a kingly Persona.",
         "reward": "S.Outfit Main x1",
         "difficulty": "★★★☆☆",
-        "notes": "With both Black Frost and King Frost in stock, perform Frolic in battle",
+        "notes": "With both Black Frost and King Frost in stock, perform King and I in battle",
         "sortOrder": 65
     },
     {
@@ -867,7 +867,7 @@
         "details": "Please perform the Fusion Skill, Best Friends. You will need Forneus and a star-shaped Persona.",
         "reward": "S.Outfit Yukari x1",
         "difficulty": "★★★☆☆",
-        "notes": "With both Forneus and Decarabia in stock, perform Frolic in battle",
+        "notes": "With both Forneus and Decarabia in stock, perform Best Friends in battle",
         "sortOrder": 66
     },
     {
@@ -880,7 +880,7 @@
         "details": "Please perform the Fusion Skill, Summer Dream. You will need Oberon and his royal wife.",
         "reward": "S.Outfit Junpei x1",
         "difficulty": "★★★☆☆",
-        "notes": "With both Oberon and Titania in stock, perform Frolic in battle",
+        "notes": "With both Oberon and Titania in stock, perform Summer Dream in battle",
         "sortOrder": 67
     },
     {
@@ -1010,7 +1010,7 @@
         "details": "Please perform the Fusion Skill, Armageddon. You will need Satan and the one who is called the Morning Star.",
         "reward": "Plume of Dusk x1",
         "difficulty": "★★★★☆",
-        "notes": "With both Satan and Helel in stock, perform Trickster in battle; The Star Social Link must be maxed out in order to fuse Helel",
+        "notes": "With both Satan and Helel in stock, perform Armageddon in battle; The Star Social Link must be maxed out in order to fuse Helel",
         "sortOrder": 77
     },
     {
@@ -1034,8 +1034,8 @@
         "available": "11/05",
         "deadline": "-",
         "details": "I would love to try your world's \"Oden Juice\"... The drink-loving girl near the persimmon tree may have some.",
-        "reward": "★★★★☆",
-        "difficulty": "Gale Magatama x3",
+        "reward": "Gale Magatama x3",
+        "difficulty": "★★★★☆",
         "notes": "Buy 1 of every vending machine drink during the Kyoto trip, then talk to the girl by the Persimmon Tree in Gekkoukan High School's first floor corridor",
         "sortOrder": 79
     },

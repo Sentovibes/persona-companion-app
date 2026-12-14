@@ -81,7 +81,7 @@
         "subcategory": "Persona 3 Reload",
         "name": "Experiment with fortune telling.",
         "id": "8",
-        "reward": "Speed Incense I",
+        "reward": "Speed Incense I x3",
         "available": "5/10",
         "deadline": "-",
         "remarks": "Reach Rank 2 Courage (Ordinary), speak to the fortune teller in Club Escapade at night and pay ¥3,000 for a \"Rarity Fortune,\" then battle a rare Shadow",
@@ -831,8 +831,8 @@
         "id": "76",
         "reward": "Garnet x5",
         "available": "10/6",
-        "deadline": "11/6",
-        "remarks": "Talk to Ikutski in the dorm",
+        "deadline": "11/1",
+        "remarks": "Talk to Ikutsuki in the dorm",
         "sortOrder": 75
     },
     {
@@ -951,7 +951,7 @@
         "name": "Fusion Series #9: Fool, Loki",
         "id": "87",
         "reward": "Masakados",
-        "available": "11/6",
+        "available": "12/7",
         "deadline": "-",
         "remarks": "Succubus + Seth; Level to 75 via Social Links or battle; Allows the creation of Masakado",
         "sortOrder": 86
@@ -1063,7 +1063,7 @@
         "reward": "Ruby x3",
         "available": "12/4",
         "deadline": "12/25",
-        "remarks": "After rescuing the missing person on Floor 56 of the Thebel Block on 6/26 and receiving a Letter of Thanks from Kurosawa, speak to the Eccentric Man on the second floor of the Iwatodai Strip Mall who will give you a Santa Hat and a Christmas Present",
+        "remarks": "After rescuing the missing person on Floor 56 of the Arqa Block on 6/26 and receiving a Letter of Thanks from Kurosawa, speak to the Eccentric Man on the second floor of the Iwatodai Strip Mall who will give you a Santa Hat and a Christmas Present",
         "sortOrder": 96
     },
     {

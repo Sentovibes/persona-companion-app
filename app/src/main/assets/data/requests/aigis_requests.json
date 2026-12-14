@@ -6,7 +6,7 @@
         "id": "1",
         "reward": "Soul Drop x5",
         "available": "-",
-        "remarks": "Buy from Aohige Pharmacy; Unlocks #1",
+        "remarks": "Buy from Aohige Pharmacy; Unlocks #2",
         "sortOrder": 0
     },
     {
@@ -54,19 +54,19 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Blazing Greatsword.",
         "id": "6",
-        "reward": "",
-        "available": "",
-        "remarks": "Trade for at Mayoido Antiques",
+        "reward": "Endure Skill Card",
+        "available": "Complete #5",
+        "remarks": "Trade for at Mayoido Antiques: Soul Sea Droplet x1; Unlocks #7",
         "sortOrder": 5
     },
     {
         "category": "List of Requests",
         "subcategory": "Episode Aigis - The Answer",
-        "name": "Bring me Gaea's Embrace.",
+        "name": "Bring me Gaea's Grace.",
         "id": "7",
-        "reward": "",
-        "available": "",
-        "remarks": "Open locked chest in Antenora",
+        "reward": "Quality Nihil Ore x1",
+        "available": "Complete #6",
+        "remarks": "Open locked chest in Antenora; Unlocks #8",
         "sortOrder": 6
     },
     {
@@ -74,9 +74,9 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Hazakura.",
         "id": "8",
-        "reward": "",
-        "available": "",
-        "remarks": "Trade for at Mayoido Antiques",
+        "reward": "Multi-Target Boost Skill Card",
+        "available": "Complete #7",
+        "remarks": "Trade for at Mayoido Antiques: Soul Sea Droplet x2; Unlocks #9",
         "sortOrder": 7
     },
     {
@@ -84,8 +84,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me an Aristocracy.",
         "id": "9",
-        "reward": "",
-        "available": "",
+        "reward": "Prime Nihil Ore x1",
+        "available": "Complete #8",
         "remarks": "Open locked chest in Ptolomea",
         "sortOrder": 8
     },
@@ -94,8 +94,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me Circe's Bow.",
         "id": "10",
-        "reward": "",
-        "available": "",
+        "reward": "AS Refined Material x1",
+        "available": "Complete #9",
         "remarks": "Open locked chest in Judecca",
         "sortOrder": 9
     },
@@ -104,9 +104,9 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Pandemonium.",
         "id": "11",
-        "reward": "",
-        "available": "",
-        "remarks": "Trade for at Mayoido Antiques",
+        "reward": "Nihil White Model x1",
+        "available": "Complete #10",
+        "remarks": "Trade for at Mayoido Antiques: Soul Sea Droplet x2",
         "sortOrder": 10
     },
     {
@@ -144,7 +144,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Create a Persona that's level 46 or above.",
         "id": "15",
-        "reward": "",
+        "reward": "Magic Mirror x3",
         "available": "Complete #14",
         "remarks": "Does not need to be fused, only needs to be in Persona stock; Unlocks #16",
         "sortOrder": 14
@@ -194,7 +194,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Create a Persona with Auto Masuku.",
         "id": "20",
-        "reward": "",
+        "reward": "Debilitator Sutra x3",
         "available": "Complete #19",
         "remarks": "Does not need to be fused, only needs to be in Persona stock",
         "sortOrder": 19
@@ -224,7 +224,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Fusion Series #3: Devil, Succubus",
         "id": "23",
-        "reward": "",
+        "reward": "Black Leotard (Metis)",
         "available": "Complete #22",
         "remarks": "Have a Succubus with the skill Charm Boost (Jatayu + Narcissus); Unlocks #24",
         "sortOrder": 22
@@ -264,8 +264,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Defeat a Rare Shadow #1",
         "id": "27",
-        "reward": "",
-        "available": "",
+        "reward": "Onyx x7",
+        "available": "Reach Caina",
         "remarks": "Defeat a rare Shadow in Caina and bring back 1 Odd Coin; Unlocks #28",
         "sortOrder": 26
     },
@@ -274,7 +274,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Defeat a Rare Shadow #2",
         "id": "28",
-        "reward": "",
+        "reward": "ASIII Custom Parts x1",
         "available": "Complete #27",
         "remarks": "Defeat a rare Shadow in Antenora and bring back 1 Rustic Coin",
         "sortOrder": 27
@@ -284,8 +284,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Defeat a Greedy Shadow",
         "id": "29",
-        "reward": "",
-        "available": "",
+        "reward": "TE Custom Parts x1",
+        "available": "Complete Antenora",
         "remarks": "Defeat a greedy Shadow in Ptolomea and bring back 1 Gold Medal",
         "sortOrder": 28
     },
@@ -304,8 +304,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me Divine Fur.",
         "id": "31",
-        "reward": "",
-        "available": "",
+        "reward": "Judgement Tarot",
+        "available": "Complete #30",
         "remarks": "Dropped by Nemean Beast within a Monad Door in Caina",
         "sortOrder": 30
     },
@@ -314,8 +314,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me Ver III Restraints.",
         "id": "32",
-        "reward": "",
-        "available": "",
+        "reward": "Devil Tarot",
+        "available": "Complete #31",
         "remarks": "Dropped by Minotaur III within a Monad Door in Antenora",
         "sortOrder": 31
     },
@@ -324,8 +324,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me Golden Plates.",
         "id": "33",
-        "reward": "",
-        "available": "",
+        "reward": "Temperance Tarot",
+        "available": "Complete #32",
         "remarks": "Dropped by World Balance within a Monad Door in Ptolomea",
         "sortOrder": 32
     },
@@ -334,8 +334,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Red Wall Fragment.",
         "id": "34",
-        "reward": "",
-        "available": "",
+        "reward": "Tower Tarot",
+        "available": "Complete #32",
         "remarks": "Dropped by Death Castle within a Monad Door in Ptolomea",
         "sortOrder": 33
     },
@@ -344,8 +344,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me White Sand.",
         "id": "35",
-        "reward": "",
-        "available": "",
+        "reward": "Sun Tarot",
+        "available": "Complete #33",
         "remarks": "Dropped by Eternal Sand within a Monad Door in Judecca",
         "sortOrder": 34
     },
@@ -354,8 +354,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Throne of Mania.",
         "id": "36",
-        "reward": "",
-        "available": "",
+        "reward": "Star Tarot",
+        "available": "Complete #33",
         "remarks": "Dropped by Vehement Idol within a Monad Door in Judecca",
         "sortOrder": 35
     },
@@ -364,8 +364,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Cap of Eminence.",
         "id": "37",
-        "reward": "",
-        "available": "",
+        "reward": "Book of Samech",
+        "available": "Complete #31",
         "remarks": "Dropped by Grand Magus within a Monad Door in Antenora",
         "sortOrder": 36
     },
@@ -374,8 +374,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Shackle of Madness.",
         "id": "38",
-        "reward": "",
-        "available": "",
+        "reward": "Book of Ayin",
+        "available": "Complete #32",
         "remarks": "Dropped by Crazy Twins within a Monad Door in Ptolomea",
         "sortOrder": 37
     },
@@ -384,8 +384,8 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me an Emperor's Horn.",
         "id": "39",
-        "reward": "",
-        "available": "",
+        "reward": "Book of Pe",
+        "available": "Complete #32",
         "remarks": "Dropped by Emperor Beetle within a Monad Door in Ptolomea",
         "sortOrder": 38
     },
@@ -394,9 +394,9 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me an Equal Balance.",
         "id": "40",
-        "reward": "",
+        "reward": "Book of Tsadi",
         "available": "",
-        "remarks": "Dropped by Void Giant within a Monad Door in Ptolomea",
+        "remarks": "Dropped by Void Giant within a Monad Door in Judecca",
         "sortOrder": 39
     },
     {
@@ -404,9 +404,9 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Ruinous Rotary Leg.",
         "id": "41",
-        "reward": "",
+        "reward": "Book of Qof",
         "available": "",
-        "remarks": "Dropped by Rampage Drive within a Monad Door in Ptolomea",
+        "remarks": "Dropped by Rampage Drive within a Monad Door in Judecca",
         "sortOrder": 40
     },
     {
@@ -414,9 +414,9 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Bring me a Divine Candlestick.",
         "id": "42",
-        "reward": "",
+        "reward": "Book of Resh",
         "available": "",
-        "remarks": "Dropped by Phantom King within a Monad Door in Empyrean",
+        "remarks": "Dropped by Phantom King within a Monad Door in Judecca",
         "sortOrder": 41
     },
     {
@@ -514,7 +514,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Treasure Hunting Milestone #4",
         "id": "52",
-        "reward": "",
+        "reward": "Precious Egg x2",
         "available": "Complete #51",
         "remarks": "Open a total of 120 treasure chests",
         "sortOrder": 51
@@ -534,7 +534,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Persona Fusion Milestone #2",
         "id": "54",
-        "reward": "",
+        "reward": "AS Generic Material x3",
         "available": "Complete #53",
         "remarks": "Conduct a total of 20 Persona fusions; Unlocks #55",
         "sortOrder": 53
@@ -544,7 +544,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Persona Fusion Milestone #3",
         "id": "55",
-        "reward": "",
+        "reward": "Emerald x3",
         "available": "Complete #54",
         "remarks": "Conduct a total of 30 Persona fusions",
         "sortOrder": 54
@@ -564,7 +564,7 @@
         "subcategory": "Episode Aigis - The Answer",
         "name": "Special Fusion Milestone #2",
         "id": "57",
-        "reward": "",
+        "reward": "Homunculus x3",
         "available": "Complete #56",
         "remarks": "Conduct a total of 7 Special Fusions",
         "sortOrder": 56
