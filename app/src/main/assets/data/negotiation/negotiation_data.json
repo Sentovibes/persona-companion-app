@@ -2235,14 +2235,9 @@
         "effect": "Grants a random Incense (stat-boosting item)."
       },
       {
-        "num": "XIII",
-        "name": "XIII. Death",
-        "effect": "Risk / Reward card: Increases spawn chance of rare shadows and Reaper."
-      },
-      {
         "num": "XIV",
         "name": "XIV. Temperance",
-        "effect": "Grants +50% EXP to benched / inactive party members."
+        "effect": "The next day, activities that raise social stats (Academics, Charm, Courage) give extra points."
       },
       {
         "num": "XV",
@@ -2273,11 +2268,6 @@
         "num": "XX",
         "name": "XX. Judgement",
         "effect": "The lowest-level current party member gains a large amount of EXP."
-      },
-      {
-        "num": "XXI",
-        "name": "XXI. Aeon",
-        "effect": "Triggers Arcana Burst, unlocking permanent extra picks in Shuffle Time!"
       }
     ],
     "minor_arcana": [
@@ -2323,8 +2313,8 @@
           "rank": 1,
           "level_label": "Rank 1 (Thebel Early / Lv 1-10)",
           "exp_bonus": "+10% EXP",
-          "money_bonus": "+20% Yen (~¥1,500)",
-          "cup_recovery": "10% HP / SP restored",
+          "money_bonus": "¥500 - ¥1,100",
+          "cup_recovery": "Random: Self 50% HP (85%); party Tarukaja / Rakukaja / Sukukaja (5% each)",
           "sword_skills": [
             "Power Slash [Slash | 20%] - 50 pwr for 1 foe, 5% crit",
             "Bash [Strike | 20%] - 50 pwr for 1 foe, 8% crit",
@@ -2339,8 +2329,8 @@
           "rank": 2,
           "level_label": "Rank 2 (Thebel Mid & Arqa Entrance / Lv 11-20)",
           "exp_bonus": "+20% EXP",
-          "money_bonus": "+40% Yen (~¥3,500)",
-          "cup_recovery": "20% HP / SP restored",
+          "money_bonus": "¥1,000 - ¥1,900",
+          "cup_recovery": "Random: Self 50% HP (50%); party 50% HP (20%); party Tarukaja / Rakukaja / Sukukaja (10% each)",
           "sword_skills": [
             "Dia [Recovery | 20%] - 50 pwr, HP restore for 1 ally",
             "Agi [Fire | 16%] - 40 pwr for 1 foe",
@@ -2355,8 +2345,8 @@
           "rank": 3,
           "level_label": "Rank 3 (Arqa Mid Floors / Lv 21-30)",
           "exp_bonus": "+30% EXP",
-          "money_bonus": "+60% Yen (~¥7,000)",
-          "cup_recovery": "30% HP / SP restored",
+          "money_bonus": "¥1,500 - ¥2,400",
+          "cup_recovery": "Random: Party 50% HP (65%); self full HP (20%); self Heat Riser (15%)",
           "sword_skills": [
             "Hama [Light | 3%] - 30% Instakill for 1 foe",
             "Mudo [Dark | 3%] - 30% Instakill for 1 foe",
@@ -2386,8 +2376,8 @@
           "rank": 4,
           "level_label": "Rank 4 (Arqa Upper Floors / Lv 31-40)",
           "exp_bonus": "+40% EXP",
-          "money_bonus": "+80% Yen (~¥12,000)",
-          "cup_recovery": "40% HP / SP restored",
+          "money_bonus": "¥2,000 - ¥3,000",
+          "cup_recovery": "Random: Party 50% HP (55%); self full HP (30%); self Heat Riser (10%); party full HP (5%)",
           "sword_skills": [
             "Vacuum Slash [Slash | 5%] - 85 pwr for all foes, 5% crit",
             "Swift Strike [Strike | 5%] - 60 pwr for all foes, 1-2 hits, 80% acc, 5% crit",
@@ -2417,8 +2407,8 @@
           "rank": 5,
           "level_label": "Rank 5 (Yabbashah Lower / Lv 41-50)",
           "exp_bonus": "+50% EXP",
-          "money_bonus": "+100% Yen (Double Money)",
-          "cup_recovery": "50% HP / SP restored",
+          "money_bonus": "¥2,500 - ¥3,800",
+          "cup_recovery": "Random: Self Charge (40%); party 50% HP (30%); self full HP (20%); party full HP (10%)",
           "sword_skills": [
             "Maragi [Fire | 6%] - 40 pwr for all foes",
             "Mabufu [Ice | 6%] - 40 pwr for all foes, 10% Freeze",
@@ -2451,8 +2441,8 @@
           "rank": 6,
           "level_label": "Rank 6 (Yabbashah Upper / Lv 51-60)",
           "exp_bonus": "+60% EXP",
-          "money_bonus": "+120% Yen (~¥25,000)",
-          "cup_recovery": "60% HP / SP restored",
+          "money_bonus": "¥3,400 - ¥4,700",
+          "cup_recovery": "Random: Self Concentrate (35%); self Charge (20%); self full Theurgy (20%); party 50% HP (20%); party full HP (5%)",
           "sword_skills": [
             "Zan-ei [Slash | 4%] - 100 pwr for 1 foe, 88% acc, 10% crit, dmg dealt x1.75 during New Moon",
             "Getsu-ei [Slash | 4%] - 180 pwr for 1 foe, 15% crit, dmg dealt x1.75 during Full Moon",
@@ -2488,8 +2478,8 @@
           "rank": 7,
           "level_label": "Rank 7 (Tziah Lower / Lv 61-70)",
           "exp_bonus": "+70% EXP",
-          "money_bonus": "+150% Yen (~¥40,000)",
-          "cup_recovery": "75% HP / SP restored",
+          "money_bonus": "¥4,300 - ¥5,600",
+          "cup_recovery": "Random: Party 50% HP (35%); self Concentrate (20%); self full Theurgy (20%); party full HP (15%); self Charge (10%)",
           "sword_skills": [
             "Single-Target Boost [Passive | 5%] - Single-target skill dmg dealt x1.15",
             "Multi-Target Boost [Passive | 5%] - Multi-target skill dmg dealt x1.15",
@@ -2517,8 +2507,8 @@
           "rank": 8,
           "level_label": "Rank 8 (Tziah Upper & Monad / Lv 71-80)",
           "exp_bonus": "+80% EXP",
-          "money_bonus": "+200% Yen (~¥60,000)",
-          "cup_recovery": "85% HP / SP restored",
+          "money_bonus": "¥5,400 - ¥6,700",
+          "cup_recovery": "Random: Self Tetrakarn (30%); self 50% HP (25%); party 50% HP (20%); self full HP (10%); self Concentrate (10%); self full Theurgy (5%)",
           "sword_skills": [
             "Blade of Fury [Slash | 5%] - 42 pwr for all foes, 2-4 hits, 80% acc, 10% crit",
             "Neuro Slash [Slash | 3%] - 180 pwr for all foes, 3% crit, 50% Confuse",
@@ -2556,8 +2546,8 @@
           "rank": 9,
           "level_label": "Rank 9 (Harabah Lower / Lv 81-85)",
           "exp_bonus": "+90% EXP",
-          "money_bonus": "+250% Yen (~¥80,000)",
-          "cup_recovery": "95% HP / SP restored",
+          "money_bonus": "¥6,500 - ¥8,000",
+          "cup_recovery": "Random: Self Makarakarn (40%); self Tetrakarn (35%); party 50% HP (15%); party full HP (5%); self full Theurgy (5%)",
           "sword_skills": [
             "Mediarama [Recovery | 6%] - 150 pwr, HP restore for all allies",
             "Mabaisudi [Recovery | 8%] - Removes Freeze, Shock, Poison, Down, Dizzy for all allies",
@@ -2581,8 +2571,8 @@
           "rank": 10,
           "level_label": "Rank 10 (Harabah Upper & Adamah Entrance / Lv 86-90)",
           "exp_bonus": "+100% EXP (Double EXP)",
-          "money_bonus": "+300% Yen (~¥100,000)",
-          "cup_recovery": "100% Full HP & SP Restored",
+          "money_bonus": "¥7,700 - ¥14,000",
+          "cup_recovery": "Random: Party 50% HP (30%); self Tetrakarn (20%); self Makarakarn (20%); self Charge + Concentrate (14%); self full Theurgy (10%); party full HP (5%); party full Theurgy (1%)",
           "sword_skills": [
             "Tempest Slash [Slash | 5%] - 50 pwr for 1 foe, 1-4 hits, 8% crit",
             "Gigantic Fist [Strike | 5%] - 380 pwr for 1 foe, 85% acc, 15% crit",
@@ -2606,8 +2596,8 @@
           "rank": 11,
           "level_label": "Rank J (Adamah Mid, Monad Passages & Reaper / Lv 91-95)",
           "exp_bonus": "+110% EXP",
-          "money_bonus": "+350% Yen (~¥150,000)",
-          "cup_recovery": "100% Full HP & SP + Status Clear",
+          "money_bonus": "¥15,000 - ¥22,000",
+          "cup_recovery": "Random: Self Tetrakarn + Makarakarn (38%); party 50% HP (20%); self Charge + Concentrate (20%); party full HP (10%); self full Theurgy (10%); party full Theurgy (2%)",
           "sword_skills": [
             "Deathbound [Slash | 5%] - 350 pwr for all foes, 85% acc, 17% crit",
             "Heat Wave [Strike | 5%] - 400 pwr for all foes, 10% crit",
@@ -2635,8 +2625,8 @@
           "rank": 12,
           "level_label": "Rank Q (Adamah Top Floors 257-261 / Lv 95-99)",
           "exp_bonus": "+120% EXP",
-          "money_bonus": "+400% Yen (~¥200,000)",
-          "cup_recovery": "100% Full HP & SP + Status Clear",
+          "money_bonus": "¥35,000 - ¥50,000",
+          "cup_recovery": "Random: Self Tetrakarn + Makarakarn (25%); party 50% HP (20%); party Charge + Concentrate (20%); self full Theurgy (18%); party full HP (15%); party full Theurgy (2%)",
           "sword_skills": [
             "Brave Blade [Slash | 5%] - 650 pwr for 1 foe, 20% crit",
             "Vorpal Blade [Slash | 4%] - 580 pwr for all foes, 13% crit",
@@ -2667,8 +2657,8 @@
           "rank": 13,
           "level_label": "Rank K (Arcana Burst Peak & Deep Monad / Lv 99)",
           "exp_bonus": "+150% EXP (x2.5)",
-          "money_bonus": "+500% Yen (Maximum Fortune)",
-          "cup_recovery": "100% Full Party Revive & Restoration",
+          "money_bonus": "¥70,000 - ¥90,000",
+          "cup_recovery": "Random: Party full HP (45%); party 50% HP (25%); party Charge + Concentrate (15%); party full Theurgy (15%)",
           "sword_skills": [
             "Mediarahan [Recovery | 12%] - 100% HP restore for all allies",
             "Charge [Support | 13%] - Dmg dealt by next physical attack x2.3 for self",
@@ -3948,7 +3938,7 @@
       {
         "suit": "Wands",
         "title": "Bonus EXP",
-        "desc": "Increases battle EXP by 20% to 100%."
+        "desc": "Increases battle EXP by 20% to 70%."
       }
     ],
     "minor_arcana_details": {
@@ -3958,8 +3948,8 @@
           "rank": 1,
           "level_label": "Rank 1 (Early Floors / Levels 1-10)",
           "exp_bonus": "+20% EXP",
-          "money_bonus": "+20% Yen (~¥1,500)",
-          "cup_recovery": "10% HP / SP restored",
+          "money_bonus": "+10% Yen",
+          "cup_recovery": "10% max HP / 6% max SP restored (party)",
           "sword_skills": [
             "Agi (Light Fire)",
             "Bufu (Light Ice)",
@@ -3980,9 +3970,9 @@
         {
           "rank": 2,
           "level_label": "Rank 2 (Levels 11-20)",
-          "exp_bonus": "+40% EXP",
-          "money_bonus": "+40% Yen (~¥3,500)",
-          "cup_recovery": "20% HP / SP restored",
+          "exp_bonus": "+25% EXP",
+          "money_bonus": "+20% Yen",
+          "cup_recovery": "20% max HP / 8% max SP restored (party)",
           "sword_skills": [
             "Maragi (Light Area Fire)",
             "Mabufu (Light Area Ice)",
@@ -3996,9 +3986,9 @@
         {
           "rank": 3,
           "level_label": "Rank 3 (Levels 21-30)",
-          "exp_bonus": "+60% EXP",
-          "money_bonus": "+60% Yen (~¥7,000)",
-          "cup_recovery": "30% HP / SP restored",
+          "exp_bonus": "+30% EXP",
+          "money_bonus": "+30% Yen",
+          "cup_recovery": "30% max HP / 10% max SP restored (party)",
           "sword_skills": [
             "Agilao (Medium Fire)",
             "Bufula (Medium Ice)",
@@ -4016,9 +4006,9 @@
         {
           "rank": 4,
           "level_label": "Rank 4 (Levels 31-40)",
-          "exp_bonus": "+80% EXP",
-          "money_bonus": "+80% Yen (~¥12,000)",
-          "cup_recovery": "40% HP / SP restored",
+          "exp_bonus": "+35% EXP",
+          "money_bonus": "+40% Yen",
+          "cup_recovery": "40% max HP / 12% max SP restored (party)",
           "sword_skills": [
             "Diarama (Medium Heal)",
             "Power Slash (Medium Phys)",
@@ -4029,9 +4019,9 @@
         {
           "rank": 5,
           "level_label": "Rank 5 (Levels 41-50)",
-          "exp_bonus": "+100% EXP (Double EXP!)",
-          "money_bonus": "+100% Yen (Double Money!)",
-          "cup_recovery": "50% HP / SP restored",
+          "exp_bonus": "+40% EXP",
+          "money_bonus": "+50% Yen",
+          "cup_recovery": "50% max HP / 14% max SP restored (party)",
           "sword_skills": [
             "Heat Wave (Heavy Area Phys)",
             "Black Spot (Heavy Phys + High Crit)",
@@ -4050,9 +4040,9 @@
         {
           "rank": 6,
           "level_label": "Rank 6 (Levels 51-60)",
-          "exp_bonus": "+120% EXP",
-          "money_bonus": "+120% Yen (~¥25,000)",
-          "cup_recovery": "60% HP / SP restored",
+          "exp_bonus": "+45% EXP",
+          "money_bonus": "+60% Yen",
+          "cup_recovery": "60% max HP / 16% max SP restored (party)",
           "sword_skills": [
             "Invigorate 2 (5 SP/Turn)",
             "Agidyne (Heavy Fire)",
@@ -4068,9 +4058,9 @@
         {
           "rank": 7,
           "level_label": "Rank 7 (Levels 61-70)",
-          "exp_bonus": "+150% EXP (1.5x Boost)",
-          "money_bonus": "+150% Yen (~¥40,000)",
-          "cup_recovery": "75% HP / SP restored",
+          "exp_bonus": "+50% EXP",
+          "money_bonus": "+70% Yen",
+          "cup_recovery": "70% max HP / 18% max SP restored (party)",
           "sword_skills": [
             "Amrita Shower (Party Cure Status)",
             "Evade Fire/Ice/Elec/Wind (3x Evasion)",
@@ -4088,9 +4078,9 @@
         {
           "rank": 8,
           "level_label": "Rank 8 (Levels 71-80)",
-          "exp_bonus": "+200% EXP (Triple EXP!)",
-          "money_bonus": "+200% Yen (Triple Money!)",
-          "cup_recovery": "85% HP / SP restored",
+          "exp_bonus": "+55% EXP",
+          "money_bonus": "+80% Yen",
+          "cup_recovery": "80% max HP / 20% max SP restored (party)",
           "sword_skills": [
             "Enduring Soul (Survive Fatal Hit 100% HP)",
             "Repel Physical (Reflect All Phys)",
@@ -4106,9 +4096,9 @@
         {
           "rank": 9,
           "level_label": "Rank 9 (Levels 81-90)",
-          "exp_bonus": "+250% EXP",
-          "money_bonus": "+250% Yen (~¥80,000)",
-          "cup_recovery": "95% HP / SP restored",
+          "exp_bonus": "+60% EXP",
+          "money_bonus": "+90% Yen",
+          "cup_recovery": "90% max HP / 22% max SP restored (party)",
           "sword_skills": [
             "Debilitate (Lower Enemy Atk/Def/Agi)",
             "Heat Riser (Buff User Atk/Def/Agi)",
@@ -4122,9 +4112,9 @@
         {
           "rank": 10,
           "level_label": "Rank 10 / King (Endgame Levels 90-99)",
-          "exp_bonus": "+300% to +400% EXP (Quadruple EXP!)",
-          "money_bonus": "+300% to +400% Yen (Massive Fortune)",
-          "cup_recovery": "100% Full HP & SP Restoration!",
+          "exp_bonus": "+70% EXP",
+          "money_bonus": "+100% Yen",
+          "cup_recovery": "100% max HP / 25% max SP restored (party)",
           "sword_skills": [
             "Unshaken Will (Immune to Mental Ailments)",
             "Insta-Heal (Recover from Status in 1 Turn)",
@@ -4188,18 +4178,6 @@
             "arcana": "Death",
             "level": 9,
             "floor": "6F - 8F"
-          },
-          {
-            "name": "Saki Mitama",
-            "arcana": "Priestess",
-            "level": 11,
-            "floor": "7F - 8F"
-          },
-          {
-            "name": "Eligor",
-            "arcana": "Chariot",
-            "level": 12,
-            "floor": "7F - 8F"
           }
         ]
       },
@@ -4254,24 +4232,6 @@
             "arcana": "Hierophant",
             "level": 21,
             "floor": "7F - 11F"
-          },
-          {
-            "name": "King Frost",
-            "arcana": "Emperor",
-            "level": 22,
-            "floor": "8F - 11F"
-          },
-          {
-            "name": "Hua Po",
-            "arcana": "Magician",
-            "level": 25,
-            "floor": "9F - 11F"
-          },
-          {
-            "name": "Makami",
-            "arcana": "Hanged",
-            "level": 27,
-            "floor": "10F - 11F"
           }
         ]
       },
@@ -4302,12 +4262,6 @@
             "arcana": "Priestess",
             "level": 29,
             "floor": "3F - 7F"
-          },
-          {
-            "name": "Dis",
-            "arcana": "Magician",
-            "level": 39,
-            "floor": "7F - 11F"
           }
         ]
       },
@@ -4344,18 +4298,6 @@
             "arcana": "Hanged",
             "level": 39,
             "floor": "7F - 10F"
-          },
-          {
-            "name": "Cu Chulainn",
-            "arcana": "Tower",
-            "level": 46,
-            "floor": "8F - 10F"
-          },
-          {
-            "name": "Kurama Tengu",
-            "arcana": "Hermit",
-            "level": 48,
-            "floor": "6F - 10F"
           }
         ]
       },
@@ -4416,36 +4358,6 @@
             "arcana": "Sun",
             "level": 61,
             "floor": "4F - 7F"
-          },
-          {
-            "name": "Cybele",
-            "arcana": "Lovers",
-            "level": 64,
-            "floor": "5F - 8F"
-          },
-          {
-            "name": "Thor",
-            "arcana": "Chariot",
-            "level": 65,
-            "floor": "6F - 9F"
-          },
-          {
-            "name": "Barong",
-            "arcana": "Emperor",
-            "level": 65,
-            "floor": "7F - 10F"
-          },
-          {
-            "name": "Melchizedek",
-            "arcana": "Justice",
-            "level": 66,
-            "floor": "8F - 10F"
-          },
-          {
-            "name": "Horus",
-            "arcana": "Sun",
-            "level": 68,
-            "floor": "9F - 10F"
           }
         ]
       },
@@ -4476,18 +4388,6 @@
             "arcana": "Magician",
             "level": 69,
             "floor": "4F - 6F"
-          },
-          {
-            "name": "Michael",
-            "arcana": "Judgement",
-            "level": 72,
-            "floor": "5F - 6F"
-          },
-          {
-            "name": "Baal Zebul",
-            "arcana": "Moon",
-            "level": 77,
-            "floor": "5F - 6F"
           }
         ]
       },
@@ -4496,16 +4396,16 @@
         "recommended_level": "Lv 75 - 90+",
         "personas": [
           {
-            "name": "Satan",
-            "arcana": "Judgement",
-            "level": 76,
-            "floor": "3F - 7F"
+            "name": "Saturnus",
+            "arcana": "Star",
+            "level": 75,
+            "floor": "1F - 9F"
           },
           {
-            "name": "Helel",
-            "arcana": "Star",
-            "level": 87,
-            "floor": "6F - 9F"
+            "name": "Baal Zebul",
+            "arcana": "Moon",
+            "level": 77,
+            "floor": "1F - 9F"
           }
         ]
       }
@@ -4567,7 +4467,7 @@
       },
       {
         "title": "3. Arcana Chance (High-Risk / High-Reward)",
-        "desc": "Occasionally triggers after Shuffle Time, presenting a spinning Major Arcana card that lands either upright (party heal, EXP/money boost, stat bonus) or reversed (HP/SP drain, forfeited EXP/money). Press at the right moment or skip to avoid reversed penalties."
+        "desc": "May trigger after you draw a Persona or Blank card: a Major Arcana card is shown and you choose whether to see the result. It spins and randomly stops upright (e.g. full HP/SP heal, double EXP/money for a while, stat increase) or reversed (e.g. HP to 1, SP halved, EXP/money reduced to 1, stat decrease). Declining avoids the risk."
       },
       {
         "title": "4. No Skill Cards in Vanilla Persona 4",
