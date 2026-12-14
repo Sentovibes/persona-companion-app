@@ -6211,7 +6211,7 @@
             "date": "8/17",
             "title": "Story week (3/5)",
             "category": "story",
-            "description": "No free time; rain today doesn't matter."
+            "description": "No free time."
           },
           {
             "date": "8/18",
@@ -6653,9 +6653,9 @@
           },
           {
             "date": "10/28",
-            "title": "Culture Festival (day 1/2)",
+            "title": "Culture Festival prep",
             "category": "event",
-            "description": "Culture Festival — no free time."
+            "description": "Culture Festival prep — no free time. The festival itself runs 10/29–10/30."
           },
           {
             "date": "10/29",
@@ -6949,7 +6949,7 @@
             "date": "12/24",
             "title": "DEADLINE: Secure the culprit",
             "category": "deadline",
-            "description": "Last day to finish Magatsu Inaba. Christmas Eve also plays tonight — the schedule is kind if you planned ahead."
+            "description": "Last day to finish Magatsu Inaba. Clearing it on 12/23–12/24 skips to 12/25 and misses Christmas Eve — clear it by 12/22 to keep the date."
           },
           {
             "date": "12/25",
@@ -7740,7 +7740,7 @@
             "date": "8/17",
             "title": "Junes shift 3",
             "category": "story",
-            "description": "Third Junes shift — midweek rain doesn't matter. No free time."
+            "description": "Third Junes shift. No free time."
           },
           {
             "date": "8/18",
@@ -8182,9 +8182,9 @@
           },
           {
             "date": "10/28",
-            "title": "Culture Festival (day 1/2)",
+            "title": "Culture Festival prep",
             "category": "event",
-            "description": "Culture Festival — no free time."
+            "description": "Culture Festival prep — no free time. The festival itself runs 10/29–10/30."
           },
           {
             "date": "10/29",
@@ -8478,7 +8478,7 @@
             "date": "12/24",
             "title": "DEADLINE: Secure the culprit",
             "category": "deadline",
-            "description": "Last day to finish Magatsu Inaba. Christmas Eve also plays tonight — the schedule is kind if you planned ahead."
+            "description": "Last day to finish Magatsu Inaba. Clearing it on 12/23–12/24 skips to 12/25 and misses Christmas Eve — clear it by 12/22 to keep the date."
           },
           {
             "date": "12/25",
@@ -9863,7 +9863,7 @@
             "date": "10/10",
             "title": "DEADLINE: Okumura's Palace",
             "category": "deadline",
-            "description": "Last day to take Okumura's treasure (calling card by 10/9). The in-game deadline reads 10/11, the day of the Okumura Foods auction."
+            "description": "Last day to take Okumura's treasure (calling card by 10/9). On 10/11 Haru is due to be married off as part of Okumura's deal."
           },
           {
             "date": "10/11",
@@ -9953,7 +9953,7 @@
             "date": "10/25",
             "title": "Culture festival (day 1/2)",
             "category": "event",
-            "description": "The school festival — day two lets you invite any Shujin confidant for a date-like event."
+            "description": "The school festival — day two's after-party is spent with Haru by default, or with a romanced partner (Makoto, Ann, Kawakami) or a maxed Ryuji."
           },
           {
             "date": "10/26",
@@ -10420,7 +10420,7 @@
             "date": "5/5",
             "title": "Thieves Den opens",
             "category": "unlock",
-            "description": "Royal: after the story, the Thieves Den tutorial runs — meet Jose and try Tycoon. Evening: Bio Nutrients (Kindness rank 2)."
+            "description": "Royal: after the story, the Thieves Den unlocks — try Tycoon. Evening: Bio Nutrients (Kindness rank 2)."
           },
           {
             "date": "5/6",
@@ -11398,7 +11398,7 @@
             "date": "10/10",
             "title": "DEADLINE: Okumura's Palace",
             "category": "deadline",
-            "description": "Last day to take Okumura's treasure (calling card by 10/9). The in-game deadline reads 10/11, the day of the Okumura Foods auction."
+            "description": "Last day to take Okumura's treasure (calling card by 10/9). On 10/11 Haru is due to be married off as part of Okumura's deal."
           },
           {
             "date": "10/11",
@@ -11488,7 +11488,7 @@
             "date": "10/25",
             "title": "Culture festival (day 1/2)",
             "category": "event",
-            "description": "The school festival — day two lets you invite any Shujin confidant for a date-like event."
+            "description": "The school festival — day two's after-party is spent with Haru by default, or with a romanced partner (Makoto, Ann, Kawakami) or a maxed Ryuji."
           },
           {
             "date": "10/26",
@@ -11602,7 +11602,7 @@
             "date": "11/12",
             "title": "Royal third-semester prep",
             "category": "tip",
-            "description": "To unlock Royal's third semester: Akechi (Justice) needs Rank 8 by 11/17, Maruki (Councillor) Rank 9 by 11/18, and Sumire (Faith) Rank 5 by 12/22. Miss these and the game ends on the vanilla ending."
+            "description": "To unlock Royal's third semester, Maruki (Councillor) must reach Rank 9 by 11/17 — miss it and the game ends on the vanilla ending. Also get Akechi (Justice) to Rank 8 by 11/17 and Sumire (Faith) to Rank 5 by about 12/18–12/22 for the full third semester and true ending."
           },
           {
             "date": "11/13",
