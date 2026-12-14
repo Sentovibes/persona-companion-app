@@ -62,9 +62,9 @@
           },
           {
             "date": "4/27",
-            "title": "Student Council invitation",
+            "title": "Student Council invite + Strength link",
             "category": "unlock",
-            "description": "You're invited to join the Student Council at school — this opens the Emperor Social Link. Accept early if you want to finish it comfortably by year's end."
+            "description": "You're invited to join the Student Council (this opens Emperor; you can join later). After school, see Kazushi (Chariot 3), then walk Yuko home to start the Strength link."
           },
           {
             "date": "4/28",
@@ -82,7 +82,7 @@
             "date": "4/30",
             "title": "Velvet Room Requests unlock",
             "category": "unlock",
-            "description": "Elizabeth begins offering Requests. Check them every few weeks — many reward rare items, and this app's Guides section has full walkthroughs for each one."
+            "description": "Elizabeth begins offering Requests; check them every few weeks. Max-link route: see Kenji (Magician 3) with a Magician Persona in your stock."
           }
         ]
       },
@@ -226,7 +226,7 @@
             "date": "5/23",
             "title": "Akihiko joins the fight",
             "category": "story",
-            "description": "Morning: last midterm session (no question, scored on Academics). Akihiko recovers and becomes available as a party member. His Zio and support skills fill a big gap in the early roster."
+            "description": "Morning: last midterm session (no question, scored on Academics). Akihiko is back as a party member. After school: talk to Chihiro (second talk, \"I'm male\"), then see Yuko (Strength 3)."
           },
           {
             "date": "5/24",
@@ -328,13 +328,13 @@
             "date": "6/8",
             "title": "FULL MOON: Empress & Emperor",
             "category": "deadline",
-            "description": "Two Shadows at the Tartarus entrance. Aim for level 15+. In P3/FES Yukari is unavailable and you clear a short solo stretch first — pack Bead and Medicine items for the protagonist."
+            "description": "Full moon, but in P3/FES you're free after school: see Kazushi (Chariot 6) first. Tonight two Shadows appear at the Tartarus entrance; aim for level 15+. Yukari is unavailable, and you clear a short solo stretch first, so pack Bead and Medicine items."
           },
           {
             "date": "6/9",
             "title": "Shinshoudo Antiques opens",
             "category": "unlock",
-            "description": "The antiques shop in Paulownia Mall unlocks — trade gems from Tartarus for weapons and accessories. Check it after every few Tartarus trips."
+            "description": "Shinshoudo Antiques in Paulownia Mall opens: trade Tartarus gems for weapons and accessories. Max-link route: see Chihiro (Justice 5)."
           },
           {
             "date": "6/10",
@@ -346,7 +346,7 @@
             "date": "6/11",
             "title": "Fuuka joins S.E.E.S.",
             "category": "story",
-            "description": "Fuuka has agreed to join; she becomes your navigator when Tartarus reopens on 6/13, and Mitsuru moves to the front line."
+            "description": "Fuuka joins S.E.E.S. and becomes your navigator when Tartarus reopens on 6/13. Max-link route: see Chihiro (Justice 6)."
           },
           {
             "date": "6/12",
@@ -358,7 +358,7 @@
             "date": "6/13",
             "title": "Arqa Section 2 opens",
             "category": "unlock",
-            "description": "Tartarus expands again, and Mitsuru joins the active party. Her Bufu and Marin Karin make the next block much easier."
+            "description": "Arqa Section 2 opens and Mitsuru joins the active party. Max-link route: see Yuko (Strength 5)."
           },
           {
             "date": "6/14",
@@ -520,7 +520,7 @@
             "date": "7/9",
             "title": "Yabbashah Block opens",
             "category": "unlock",
-            "description": "New Tartarus block. Elizabeth's item-hunt requests often point here — check the Requests guide before climbing."
+            "description": "The Yabbashah block opens in Tartarus. Max-link route: see Maiko (Hanged Man 4)."
           },
           {
             "date": "7/10",
@@ -622,7 +622,7 @@
             "date": "7/26",
             "title": "Summer break begins",
             "category": "event",
-            "description": "No classes until September. Daytime slots open up — this is the best stretch of the year to grind Social Links and stats."
+            "description": "Summer break starts: no classes until September. Max-link route: log into the MMORPG to see Maya (Hermit 7)."
           },
           {
             "date": "7/27",
@@ -676,7 +676,7 @@
             "date": "8/3",
             "title": "Devil prep",
             "category": "tip",
-            "description": "Pay the businessman ¥20,000 (Devil setup). Needs Charm rank 4 by now."
+            "description": "Pay the businessman ¥20,000 (first of three Devil payments; needs Charm rank 4 and Hermit rank 4). By day, spend time with Maiko (Hanged Man) to bank points."
           },
           {
             "date": "8/4",
@@ -706,7 +706,7 @@
             "date": "8/8",
             "title": "Yabbashah Section 2 + Koromaru",
             "category": "unlock",
-            "description": "Tartarus expands and Koromaru joins S.E.E.S. — Agi plus Mudo coverage and he never complains about being tired."
+            "description": "Tartarus expands and Koromaru joins S.E.E.S. (Agi and Mudo). Max-link route: see Maiko (Hanged Man 9), and pay the businessman another ¥10,000 (second Devil payment)."
           },
           {
             "date": "8/9",
@@ -730,7 +730,7 @@
             "date": "8/12",
             "title": "Summer lessons day 3",
             "category": "event",
-            "description": "Another locked lesson day. Plan ahead: the Summer Festival on 8/16 is a good link date."
+            "description": "Another locked lesson day. Plan ahead: Maya (Hermit 8, 9, 10) runs 8/16–8/19 once lessons end."
           },
           {
             "date": "8/13",
@@ -754,7 +754,7 @@
             "date": "8/16",
             "title": "Summer Festival",
             "category": "event",
-            "description": "Festival day — a strong Social Link event. Spend it with the link you most want to advance."
+            "description": "Summer Festival Sunday. Max-link route: log into the MMORPG to see Maya (Hermit 8)."
           },
           {
             "date": "8/17",
@@ -790,7 +790,7 @@
             "date": "8/22",
             "title": "Devil link",
             "category": "unlock",
-            "description": "Give the businessman another ¥10,000 at the station to start Devil."
+            "description": "Give the businessman your last ¥10,000 in the evening to start Devil (¥40,000 in total)."
           },
           {
             "date": "8/23",
@@ -826,7 +826,7 @@
             "date": "8/28",
             "title": "Ken joins S.E.E.S.",
             "category": "story",
-            "description": "Ken Amada moves into the dorm and joins the team, bringing Zio and healing support."
+            "description": "Ken Amada moves into the dorm and joins the team (Zio and healing support). Max-link route: see the old couple (Hierophant 8)."
           },
           {
             "date": "8/29",
@@ -874,7 +874,7 @@
             "date": "9/4",
             "title": "Last day for the Red Pen",
             "category": "deadline",
-            "description": "Last day to get the Red Fountain Pen from Koromaru (Sun link)."
+            "description": "Last day to get the Red Fountain Pen from Koromaru (Sun link). Max-link route: see Fuuka (Priestess 5)."
           },
           {
             "date": "9/5",
@@ -910,7 +910,7 @@
             "date": "9/10",
             "title": "Tziah Block opens",
             "category": "unlock",
-            "description": "New Tartarus block with a big level jump. Fuse up-to-date Personas before climbing."
+            "description": "The Tziah block opens with a big level jump; fuse up-to-date Personas. Max-link route: see Kenji (Magician 7)."
           },
           {
             "date": "9/11",
@@ -1072,7 +1072,7 @@
             "date": "10/6",
             "title": "Tziah Section 2 opens",
             "category": "unlock",
-            "description": "Tartarus expands. Several party members awaken stronger Personas over the following weeks as they come to terms with recent events."
+            "description": "Tziah Section 2 opens; several party members awaken stronger Personas in the coming weeks. Max-link route: see Mamoru (Star 2)."
           },
           {
             "date": "10/7",
@@ -1264,7 +1264,7 @@
             "date": "11/6",
             "title": "Harabah Block opens",
             "category": "unlock",
-            "description": "A new Tartarus block opens. From here on, climb steadily — the final stretch is closer than it looks."
+            "description": "The Harabah block opens in Tartarus. Max-link route: see Nozomi (Moon 4)."
           },
           {
             "date": "11/7",
@@ -1282,7 +1282,7 @@
             "date": "11/9",
             "title": "Ryoji transfers in",
             "category": "story",
-            "description": "A new student named Ryoji Mochizuki joins your class, and the late-game story begins to move."
+            "description": "Ryoji Mochizuki transfers into your class. Max-link route: see Nozomi (Moon 6), then climb Tartarus tonight."
           },
           {
             "date": "11/10",
@@ -1360,7 +1360,7 @@
             "date": "11/22",
             "title": "Operation: Chidori",
             "category": "deadline",
-            "description": "Story operation tonight with a boss fight against Chidori (absorbs Fire). Heal up and restock before the evening."
+            "description": "Sunday: see Akinari (Sun 4) at the shrine by day. Tonight is a story operation with a boss fight against Chidori (absorbs Fire), so heal up and restock first."
           },
           {
             "date": "11/23",
@@ -1426,13 +1426,13 @@
             "date": "12/2",
             "title": "Full moon: the truth on the bridge",
             "category": "story",
-            "description": "No battle this full moon — instead a revelation on the Moonlight Bridge reframes everything. The following days set up the endgame."
+            "description": "Max-link route: see Keisuke (Fortune 8) after school. Tonight there's no battle, but a revelation on the Moonlight Bridge reframes everything."
           },
           {
             "date": "12/3",
             "title": "After the full moon",
             "category": "story",
-            "description": "Story day after the 12/2 bridge revelation: Ryoji leaves the group. No free time."
+            "description": "Story day after the 12/2 revelation: Ryoji leaves the group. The evening is free but Tartarus is closed, so study."
           },
           {
             "date": "12/4",
@@ -1558,7 +1558,7 @@
             "date": "12/24",
             "title": "Christmas Eve",
             "category": "event",
-            "description": "If you've romanced a Social Link, tonight is their event. One of the best scenes of the year — don't spend it in Tartarus."
+            "description": "Christmas Eve. By day, see Nozomi (Moon 8). If you've romanced a Social Link, tonight is their event, so don't spend it in Tartarus."
           },
           {
             "date": "12/25",
@@ -1576,7 +1576,7 @@
             "date": "12/27",
             "title": "Winter break begins",
             "category": "event",
-            "description": "School's out for the year. Daytime opens up for Social Links and Tartarus prep."
+            "description": "Winter break begins. Max-link route: see Akinari (Sun 8) at the shrine."
           },
           {
             "date": "12/28",
@@ -1600,7 +1600,7 @@
             "date": "12/31",
             "title": "The decision",
             "category": "story",
-            "description": "Ryoji returns for your answer. This choice decides which ending you are heading toward — choose carefully. Making the right call maxes the Fool Arcana and unlocks the Judgement Social Link."
+            "description": "By day, finish the old couple's link (Hierophant 10). Tonight Ryoji returns for your answer, and this choice decides your ending. Refusing his offer maxes the Fool link and unlocks Judgement."
           }
         ]
       },
@@ -1786,13 +1786,13 @@
             "date": "1/30",
             "title": "Last night for evening Social Links",
             "category": "deadline",
-            "description": "Final chance to max any remaining evening Social Links. After tonight, only daytime links on 1/31 remain."
+            "description": "Final chance for evening Social Links. By day, finish Mitsuru's link (Empress 10)."
           },
           {
             "date": "1/31",
             "title": "THE PROMISED DAY",
             "category": "deadline",
-            "description": "The final battle atop Tartarus — around level 76 recommended for the Nyx Avatar. Daytime is your absolute last chance for Social Links. Say your goodbyes, then climb."
+            "description": "The final battle atop Tartarus; around level 76 for the Nyx Avatar. Daytime is your last chance for Social Links: finish Akinari (Sun 10) at the shrine. Then climb."
           }
         ]
       },
