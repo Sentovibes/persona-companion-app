@@ -90,11 +90,7 @@
               }
             ]
           }
-        ],
-        "Benefit": {
-          "Name": "Social Boost",
-          "Description": "Slightly higher point gains during hangouts."
-        }
+        ]
       },
       "Rank 4": {
         "Dialogues": [
@@ -2671,7 +2667,7 @@
         ],
         "Benefit": {
           "Name": "Sports Tape",
-          "Description": "Unlocks the fusion of the Ultimate Persona, the ultimate Persona of the Chariot Arcana."
+          "Description": "Unlocks the fusion of Thor, the ultimate Persona of the Chariot Arcana."
         }
       }
     },
@@ -4857,7 +4853,11 @@
       "Requirements": "Automatic"
     },
     "Rank 10: Auto": {
-      "Requirements": "Automatic on November 4"
+      "Requirements": "Automatic on November 4",
+      "Benefit": {
+        "Name": "Ultimate Persona",
+        "Description": "Unlocks the fusion of Thanatos, the ultimate Persona of the Death Arcana."
+      }
     }
   },
   "Temperance": {
@@ -5969,7 +5969,7 @@
         ],
         "Benefit": {
           "Name": "Gourmet License",
-          "Description": "Unlocks the fusion of the Ultimate Persona, the ultimate Persona of the Moon Arcana."
+          "Description": "Unlocks the fusion of Sandalphon, the ultimate Persona of the Moon Arcana."
         }
       }
     }
@@ -6168,7 +6168,11 @@
       "Requirements": "Tartarus Floor 254 Post-Battle."
     },
     "Rank 10: Auto": {
-      "Requirements": "Tartarus Floor 255 Post-Battle."
+      "Requirements": "Tartarus Floor 255 Post-Battle.",
+      "Benefit": {
+        "Name": "Ultimate Persona",
+        "Description": "Unlocks the fusion of Messiah, the ultimate Persona of the Judgement Arcana."
+      }
     }
   },
   "Aeon": {
