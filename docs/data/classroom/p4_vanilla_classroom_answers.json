@@ -19,7 +19,7 @@
         {
           "Question": "(Yosuke) Mr. Hosoi: Which of the following words is spelled correctly?",
           "Answer": "Millennium.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "4/23": [
@@ -58,7 +58,7 @@
         {
           "Question": "Mr. Hosoi: Which one of the following is NOT a free morpheme?",
           "Answer": "Ionize.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "5/26": [
@@ -72,36 +72,36 @@
     "Exam": {
       "5/9": [
         {
-          "Question": "What time are thieves most likely to sneak into a house in Japan?",
+          "Question": "What time is a thief most likely to sneak into your house?",
           "Answer": "8 AM.",
           "Choice": 0
         },
         {
-          "Question": "What does \"B.C.\" stand for? (cf. 4/14 Anno Domini lecture)",
+          "Question": "What does B.C. stand for?",
           "Answer": "Before Christ.",
           "Choice": 2
         }
       ],
       "5/10": [
         {
-          "Question": "Which of these is a perfect number? (cf. 4/26)",
+          "Question": "Which of the following is a perfect number?",
           "Answer": "6.",
           "Choice": 1
         },
         {
-          "Question": "Which of the following words is spelled correctly? (cf. 4/20)",
+          "Question": "Which of the following is spelled correctly?",
           "Answer": "Millennium.",
           "Choice": 3
         }
       ],
       "5/11": [
         {
-          "Question": "Philosophy question (exact wording not recorded in source guides)",
+          "Question": "Who advocated \"The greatest minds are capable of the greatest vices as well as of the greatest virtues\"?",
           "Answer": "Rene Descartes.",
           "Choice": 1
         },
         {
-          "Question": "Which of the following is the highest mountain in the solar system?",
+          "Question": "Which mountain has the highest elevation in the solar system?",
           "Answer": "Mt. Olympus.",
           "Choice": 3
         }
@@ -135,7 +135,7 @@
         {
           "Question": "(Yosuke) Mr. Morooka: What's the root of the word \"pend\"?",
           "Answer": "To hang.",
-          "Choice": 0
+          "Choice": 2
         }
       ],
       "6/20": [
@@ -214,43 +214,43 @@
           "Choice": 2
         },
         {
-          "Question": "Where does the term \"ham\" (a bad actor) come from?",
+          "Question": "Where does the term \"ham\" originate from, as it pertains to acting?",
           "Answer": "From the play, Hamlet.",
           "Choice": 1
         }
       ],
       "7/20": [
         {
-          "Question": "In which anthology are the Tanabata poems of Kakinomoto no Hitomaro? (cf. 7/7)",
-          "Answer": "Man'yoshu.",
+          "Question": "What is the name of the Japanese poetry collection that includes many poems by Kakinomoto no Hitomaro?",
+          "Answer": "Man-yoshu.",
           "Choice": 1
         },
         {
-          "Question": "Who said, \"Law is the correct judgment of the state\"?",
+          "Question": "Which philosopher stated, \"Law is the correct judgement of the state?\"",
           "Answer": "Socrates.",
           "Choice": 0
         }
       ],
       "7/21": [
         {
-          "Question": "What was the purpose of ancient Egyptian eyeliner?",
+          "Question": "What purpose did blue eyeliner serve for the ancient Egyptians?",
           "Answer": "Insect repellent.",
           "Choice": 3
         },
         {
-          "Question": "What does \"ressentiment\" mean?",
+          "Question": "Define the meaning of \"ressentiment.\"",
           "Answer": "Jealousy of the superior.",
           "Choice": 1
         }
       ],
       "7/22": [
         {
-          "Question": "Question about growing crops in the Andes (cf. 7/15)",
+          "Question": "Which of the following items CANNOT be harvested in the Andes Mountain Range?",
           "Answer": "Melons.",
           "Choice": 2
         },
         {
-          "Question": "Question about nautical vs. civil dawn (cf. 7/14)",
+          "Question": "Which statement is incorrect regarding the dawn?",
           "Answer": "Nautical dawn is brightest.",
           "Choice": 1
         }
@@ -270,35 +270,35 @@
         {
           "Question": "Mr. Kondo: When was soccer first introduced in the Olympics?",
           "Answer": "1900.",
-          "Choice": 0
+          "Choice": 2
         }
       ],
       "9/5": [
         {
           "Question": "Mr. Hosoi: Which of the following isn't a kigo for spring?",
           "Answer": "Sardine.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "9/17": [
         {
           "Question": "Ms. Sofue: Magellan made the first voyage around the globe, but what was his motive for doing so?",
           "Answer": "To make profit from spices.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "9/20": [
         {
           "Question": "Mr. Kondo: What do you call people between the age of 100 and 110?",
           "Answer": "Centenarians.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "9/28": [
         {
           "Question": "(Yosuke) Mr. Kondo: What figure of speech am I using when I say I haven't eaten in ten years?",
           "Answer": "Hyperbole.",
-          "Choice": 0
+          "Choice": 1
         }
       ]
     }
@@ -351,48 +351,48 @@
     "Exam": {
       "10/14": [
         {
-          "Question": "What figure of speech is \"I haven't eaten in ten years\"?",
+          "Question": "What figure of speech is being used in the statement, \"I ate so much that my stomach is gonna explode!\"",
           "Answer": "Hyperbole.",
           "Choice": 3
         },
         {
-          "Question": "What happens to plants when you touch them?",
+          "Question": "What happens to plants when thigmomorphogenesis occurs?",
           "Answer": "The growth speeds up.",
           "Choice": 0
         }
       ],
       "10/15": [
         {
-          "Question": "Who made the first voyage around the globe? (cf. 9/17)",
+          "Question": "Who was the first one to journey around the earth for the first time in human history?",
           "Answer": "Ferdinand Magellan.",
           "Choice": 2
         },
         {
-          "Question": "When was soccer first introduced in the Olympics?",
+          "Question": "When was the first time soccer was played in the Olympics?",
           "Answer": "1900.",
           "Choice": 2
         }
       ],
       "10/17": [
         {
-          "Question": "Question with \"All of the above\" as the answer (exact wording not recorded in source guides)",
+          "Question": "What nervous system plays a role when shedding tears?",
           "Answer": "All of the above.",
           "Choice": 2
         },
         {
-          "Question": "Which word is the predicate nominative in \"Mr. Kondo is a super awesome teacher!\"?",
-          "Answer": "Teacher.",
+          "Question": "Which word is the predicate nominative in this sentence: \"Mr. Kondo is such a great English teacher.\"",
+          "Answer": "teacher.",
           "Choice": 2
         }
       ],
       "10/18": [
         {
-          "Question": "How much does it cost to make a one-yen coin?",
+          "Question": "How much does it cost to produce a one-yen coin?",
           "Answer": "Two yen.",
           "Choice": 2
         },
         {
-          "Question": "What was Louis XIV known as? (cf. 10/11)",
+          "Question": "Louis XIV is also known as?",
           "Answer": "The Sun King.",
           "Choice": 1
         }
@@ -404,7 +404,7 @@
           "Choice": 3
         },
         {
-          "Question": "Question with \"Shellfish pigment\" as the answer (exact wording not recorded in source guides)",
+          "Question": "What makes salmon meat red?",
           "Answer": "Shellfish pigment.",
           "Choice": 2
         }
@@ -424,12 +424,12 @@
         {
           "Question": "Mr. Kondo: Which muscles do you think are weakening when you tend to rest your chin in your hands?",
           "Answer": "Your back to your shoulders.",
-          "Choice": 1
+          "Choice": 2
         }
       ],
       "11/4": [
         {
-          "Question": "(Yosuke) Mr. Hosoi's question (exact wording not recorded in source guides)",
+          "Question": "(Yosuke) Mr. Hosoi: Did you know that facial hair plays an important role for your body?",
           "Answer": "It excretes toxins.",
           "Choice": 0
         }
@@ -466,45 +466,45 @@
         {
           "Question": "Mrs. Nakayama: How many Millennium Prize Problems do you think remain unsolved?",
           "Answer": "Six.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "11/25": [
         {
           "Question": "Mr. Hosoi: What does it mean when you're in the \"eleventh hour\"?",
           "Answer": "It's the last chance.",
-          "Choice": 0
+          "Choice": 2
         }
       ],
       "11/26": [
         {
           "Question": "Mr. Kondo: Which of the following is considered an incorrect way to spell \"Christmas\"?",
           "Answer": "X'mas.",
-          "Choice": 0
+          "Choice": 1
         }
       ]
     },
     "Exam": {
       "11/28": [
         {
-          "Question": "Question with \"Oct.\" as the answer (exact wording not recorded in source guides)",
+          "Question": "Which of the following prefixes means the number eight?",
           "Answer": "Oct.",
           "Choice": 2
         },
         {
-          "Question": "Which muscles weaken when you rest your chin in your hands?",
+          "Question": "Which muscles are weakening when you tend to rest your chin in your hands?",
           "Answer": "The back to the shoulders.",
           "Choice": 0
         }
       ],
       "11/29": [
         {
-          "Question": "Mr. Hosoi's 11/4 question (exact wording not recorded in source guides)",
+          "Question": "What important role does facial hair play for your body?",
           "Answer": "It excretes toxins.",
           "Choice": 2
         },
         {
-          "Question": "Which countries does the Patagonian Ice Field span? (cf. 11/22)",
+          "Question": "The Patagonian Ice Field is located between which two countries?",
           "Answer": "Chile and Argentina.",
           "Choice": 1
         }
@@ -516,33 +516,33 @@
           "Choice": 1
         },
         {
-          "Question": "Question with \"William Shakespeare\" as the answer (exact wording not recorded in source guides)",
+          "Question": "Who wrote the play, \"Othello\"?",
           "Answer": "William Shakespeare.",
           "Choice": 3
         }
       ],
       "12/1": [
         {
-          "Question": "Which pole is colder, and by how much? (cf. 11/7)",
-          "Answer": "The South Pole (30 degrees).",
+          "Question": "Which is colder: the north or the south pole? Also note the difference in lowest temperature.",
+          "Answer": "The south pole; 30 degrees.",
           "Choice": 3
         },
         {
-          "Question": "What is the prize for solving a Millennium Prize Problem? (cf. 11/24)",
+          "Question": "What prize was awarded for answering one of the millennium prize problems?",
           "Answer": "1,000,000 dollars.",
           "Choice": 2
         }
       ],
       "12/2": [
         {
-          "Question": "What is Koch known for? (cf. 11/11)",
+          "Question": "Which of the following is one of Robert Koch's scientific achievements?",
           "Answer": "Discovered tuberculosis.",
-          "Choice": 0
+          "Choice": 1
         },
         {
-          "Question": "Question with \"French\" as the answer (exact wording not recorded in source guides)",
+          "Question": "The words \"beef\" and \"pork\" originated in what language?",
           "Answer": "French.",
-          "Choice": 0
+          "Choice": 1
         }
       ],
       "12/3": [
@@ -574,7 +574,7 @@
         {
           "Question": "(Chie) Mr. Hosoi: You'll see the word \"metacarpals.\" What do you think the prefix \"meta\" means?",
           "Answer": "That it follows something.",
-          "Choice": 0
+          "Choice": 1
         }
       ]
     }

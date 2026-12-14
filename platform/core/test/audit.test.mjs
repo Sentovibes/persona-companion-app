@@ -910,7 +910,7 @@ test('Audit 12: P3FES/P3P/P3R/P4/P4G classroom audit fixes (Dec Month, Choice nu
 
   // 4. P4G 2/10 final exam day exists (and vanilla P4 stays empty in Feb)
   const p4gFeb10 = await toolkit.callTool('get_classroom_answer', { game: 'p4g', date: '2/10' });
-  assert.equal(p4gFeb10.classroom[0]?.Question, 'Final day of finals');
+  assert.equal(p4gFeb10.classroom[0]?.Question, 'Final day of the advancement exams');
   assert.equal(p4gFeb10.classroom[0]?.Answer, 'Automatic based on Knowledge stat');
   assert.equal(p4gFeb10.classroom[0]?.Choice, null);
   const p4Feb10 = await toolkit.callTool('get_classroom_answer', { game: 'p4', date: '2/10' });
