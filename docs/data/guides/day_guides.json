@@ -1831,9 +1831,9 @@
           },
           {
             "date": "4/18",
-            "title": "Join S.E.E.S.",
+            "title": "Still in hospital",
             "category": "story",
-            "description": "You formally join S.E.E.S. and the Fool link starts. Tartarus opens on 4/21 with a tutorial."
+            "description": "Still in hospital after the first Shadow attack. You wake up tomorrow, join S.E.E.S. on 4/20, and Tartarus opens on 4/21."
           },
           {
             "date": "4/20",
@@ -2139,13 +2139,13 @@
             "date": "6/7",
             "title": "Stat day",
             "category": "tip",
-            "description": "Male max-link route: Chagall Cafe, shrine Fortune Box for Track Captain Kazushi Evening Inside the Dorm press."
+            "description": "Male max-link route: Chagall Cafe, shrine Fortune Box for Track Captain Kazushi."
           },
           {
             "date": "6/8",
             "title": "FULL MOON: Empress & Emperor",
             "category": "deadline",
-            "description": "Two Shadows at the Tartarus entrance. Aim for level 15+. In P3/FES Yukari is unavailable and you clear a short solo stretch first — pack Bead and Medicine items for the protagonist."
+            "description": "Two Shadows at the Tartarus entrance. Aim for level 15+. Yukari is unavailable and you clear a short solo stretch first, so pack Bead and Medicine items for the protagonist."
           },
           {
             "date": "6/9",
@@ -2175,7 +2175,7 @@
             "date": "6/13",
             "title": "Arqa Section 2 opens",
             "category": "unlock",
-            "description": "Tartarus expands again. Mitsuru (a fighter since 6/11) brings Bufu and Marin Karin."
+            "description": "Tartarus expands again. Fuuka starts navigating and Mitsuru joins the front line today, bringing Bufu and Marin Karin."
           },
           {
             "date": "6/14",
@@ -2413,9 +2413,9 @@
           },
           {
             "date": "7/22",
-            "title": "Yakushima: last day",
+            "title": "Yakushima: day 3",
             "category": "story",
-            "description": "Last day of the trip; the S.E.E.S. (Fool) link reaches rank 5. You're home tomorrow with a free evening (male: the monk, Tower 5)."
+            "description": "Day 3 of the trip: the S.E.E.S. (Fool) link reaches rank 5. The trip ends tomorrow with a free evening (male: the monk, Tower 5)."
           },
           {
             "date": "7/23",
@@ -2463,7 +2463,7 @@
             "date": "7/30",
             "title": "Training: monk (Tower 7)",
             "category": "event",
-            "description": "Training by day. Male evening: the monk at Club Escapade — answer \"I don't think you should\" (Tower 7). Pharos visits tonight."
+            "description": "Training by day. Male evening: the monk at Club Escapade, answer \"I don't think you should\" (Tower 7)."
           },
           {
             "date": "7/31",
@@ -3049,9 +3049,9 @@
         "days": [
           {
             "date": "11/1",
-            "title": "Nozomi (Moon 9)",
+            "title": "Nozomi (Moon 8)",
             "category": "tip",
-            "description": "Male max-link route: Nozomi (Moon 9); walk Koromaru."
+            "description": "Male max-link route: Nozomi (Moon 8); walk Koromaru."
           },
           {
             "date": "11/2",
@@ -3067,9 +3067,9 @@
           },
           {
             "date": "11/4",
-            "title": "Stat day",
+            "title": "Story day: Death link maxes",
             "category": "tip",
-            "description": "Male max-link route: ."
+            "description": "Story day after the last full moon: the Death (Pharos) link maxes automatically and major story events follow. No free time."
           },
           {
             "date": "11/5",
@@ -3085,9 +3085,9 @@
           },
           {
             "date": "11/7",
-            "title": "Nozomi (Moon 8)",
+            "title": "Nozomi (Moon 9)",
             "category": "tip",
-            "description": "Male max-link route: Nozomi (Moon 8); walk Koromaru."
+            "description": "Male max-link route: Nozomi (Moon 9); walk Koromaru."
           },
           {
             "date": "11/8",
@@ -3105,7 +3105,7 @@
             "date": "11/10",
             "title": "Fortune Social Link (FeMC)",
             "category": "unlock",
-            "description": "Female route: Ryoji's Fortune link starts automatically on 11/9. It must be maxed by 12/1 — accept every invite he gives you (11/19, 11/29)."
+            "description": "Female route: Ryoji's Fortune link starts automatically on 11/9 and must be maxed by 12/1. Talk to him after school and accept every invite (before the Kyoto trip, 11/22, 11/29)."
           },
           {
             "date": "11/11",
@@ -3127,9 +3127,9 @@
           },
           {
             "date": "11/14",
-            "title": "Nozomi (Moon 9)",
+            "title": "Nozomi (Moon points)",
             "category": "tip",
-            "description": "Male max-link route: Nozomi (Moon 9)."
+            "description": "Male max-link route: Nozomi (Moon points, no rank-up yet)."
           },
           {
             "date": "11/15",
@@ -3147,7 +3147,7 @@
             "date": "11/17",
             "title": "Trip: buy drinks",
             "category": "deadline",
-            "description": "Buy at least three of each drink from the inn's 2F vending machine — needed for a request later."
+            "description": "Buy one of every drink from the inn's vending machine; you'll need them for a request later."
           },
           {
             "date": "11/18",
@@ -3207,7 +3207,7 @@
             "date": "11/27",
             "title": "Career Experience ends",
             "category": "event",
-            "description": "Last work day; the evening is free. Walk Koromaru (FeMC: Strength link). Mitsuru (Empress 2) is tomorrow."
+            "description": "Last work day; the evening is free. Walk Koromaru (FeMC: his Strength link is closed on Fridays). Mitsuru (Empress 2) is tomorrow."
           },
           {
             "date": "11/28",
@@ -3247,15 +3247,15 @@
           },
           {
             "date": "12/3",
-            "title": "Bebe (Temperance 8)",
+            "title": "Ryoji leaves",
             "category": "tip",
-            "description": "Male max-link route: Bebe (Temperance 8)."
+            "description": "Story day: Ryoji leaves the group and the daytime is taken. Evening is free: study."
           },
           {
             "date": "12/4",
-            "title": "Bebe (Temperance 9)",
+            "title": "Bebe (Temperance 8)",
             "category": "tip",
-            "description": "Male max-link route: Bebe (Temperance 9)."
+            "description": "Male max-link route: Bebe (Temperance 8)."
           },
           {
             "date": "12/5",
@@ -3277,9 +3277,9 @@
           },
           {
             "date": "12/8",
-            "title": "Bebe (Temperance 10)",
+            "title": "Bebe (Temperance 9)",
             "category": "tip",
-            "description": "Male max-link route: Bebe (Temperance 10)."
+            "description": "Male max-link route: Bebe (Temperance 9)."
           },
           {
             "date": "12/9",
@@ -3295,9 +3295,9 @@
           },
           {
             "date": "12/11",
-            "title": "Fortune Box for Fuuka",
+            "title": "Bebe (Temperance 10)",
             "category": "tip",
-            "description": "Class answer: Cacti. After school: shrine Fortune Box on Fuuka (Priestess points). Evening: study — finals start Monday and Tartarus closes beforehand."
+            "description": "Class answer: Cacti. Male max-link route: Bebe (Temperance 10) after school (otherwise the shrine Fortune Box on Fuuka). Evening: study — finals start Monday and Tartarus closes beforehand."
           },
           {
             "date": "12/12",
