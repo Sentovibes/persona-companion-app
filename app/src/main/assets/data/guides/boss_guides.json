@@ -7,9 +7,9 @@
         "level": 11,
         "location": "Monorail (5/9 Full Moon)",
         "party": "Protagonist, Yukari, Junpei",
-        "weaknesses": "None",
+        "weaknesses": "None (Fire deals double damage but is not a weakness)",
         "resistances": "Ice (Null)",
-        "strategy": "The P3R Priestess (Lv11, 700 HP) nulls Ice and uses Bufula, Ice Storm, Assault Dive, Eerie Sound (Distress) and Invitation to Chaos. She has no weakness: have Junpei and the protagonist hit hard with physical skills and Agi/Zio/Garu while Yukari heals with Dia. Keep Ice-weak Personas off the protagonist.",
+        "strategy": "The P3R Priestess (Lv11, 700 HP) nulls Ice and uses Bufula, Ice Storm, Eerie Sound (Distress) and Invitation to Chaos, which halves the remaining time (she uses it at about 50% and 30% HP). She has no weakness, but Fire deals double damage: lead with Agi from Junpei and the protagonist, add physical skills, and keep Yukari on Dia/Media. Keep Ice-weak Personas off the protagonist.",
         "buildPrep": "Equip Personas resistant to Ice (e.g., Apsaras, Forneus) and avoid bringing Personas weak to Ice (like Hermit/Pixie). Bring Medicine and Soul Drops.",
         "prep": {
           "recommendedLevel": 11,
@@ -29,8 +29,8 @@
             "Ice-resistant Personas such as Jack Frost; drop any Ice-weak Persona"
           ],
           "tips": [
-            "The fight is timed and she cuts the timer at intervals, so don't stall",
-            "Late in the fight she summons Shadows: have Fire ready to clear them"
+            "The 30-minute timer starts when you engage her and is halved by Invitation to Chaos, so don't stall",
+            "At half HP she summons a Despairing Tiara (weak Slash/Fire) and a Loathsome Tiara (weak Pierce/Wind); at low HP a Skeptical Tiara (weak Ice/Elec, resists Fire)"
           ]
         }
       },
@@ -38,10 +38,10 @@
         "name": "Empress & Emperor (Arcana Bosses)",
         "level": 18,
         "location": "Tartarus entrance / Lobby 1F at Gekkoukan High (6/8 Full Moon)",
-        "party": "Protagonist, Yukari, Junpei, Akihiko",
-        "weaknesses": "Empress: Slash/Strike/Pierce | Emperor: Fire/Ice/Elec/Wind (Alternates via Paradigm Shift)",
-        "resistances": "Emperor: resists Slash, nulls Strike/Pierce/Light/Dark | Empress: nulls Fire/Ice/Elec/Wind/Light/Dark",
-        "strategy": "Empress uses Paradigm Shift to alter her elemental weaknesses, while Emperor resists all physical moves. Use Akihiko's Zio, Junpei's Agi, and Protagonist's elemental arsenal on Emperor, while hitting Empress with physical attacks like Cleave or Sonic Punch. When Paradigm Shift triggers, scan immediately to identify the new weakness.",
+        "party": "Protagonist, Junpei, Akihiko (Yukari and Mitsuru are knocked out beforehand; Fuuka navigates)",
+        "weaknesses": "Empress: one physical type at a time (starts Pierce, then Strike/Slash via Paradigm Shift) | Emperor: one of Fire/Ice/Elec/Wind at a time (changes via Paradigm Shift)",
+        "resistances": "Empress: nulls Fire/Ice/Elec/Wind/Light/Dark and the two physical types she isn't weak to | Emperor: resists Slash, nulls Strike/Pierce/Light/Dark and the three elements he isn't weak to",
+        "strategy": "Both use Paradigm Shift to move their single weakness. The Empress is weak to one physical type (Pierce at the start, which usually only the protagonist has) and nulls all magic; the Emperor is weak to one of Fire/Ice/Elec/Wind and blocks physicals. Use Junpei's Agi, Akihiko's Zio and the protagonist's spells on the Emperor, and the matching physical (protagonist's Pierce, Junpei's Slash, Akihiko's Strike) on the Empress. Re-scan after every Paradigm Shift.",
         "buildPrep": "Have a versatile Persona roster covering all four main elements (Agi, Bufu, Zio, Garu) plus physical strikes. Oberon, Gurr, and Archangel work wonders.",
         "prep": {
           "recommendedLevel": 17,
@@ -62,7 +62,7 @@
           ],
           "tips": [
             "Re-check weaknesses after each Paradigm Shift before attacking",
-            "The Empress casts element Breaks, so don't rely on resisting her spells"
+            "The Empress casts element Breaks and -la spells, so don't rely on resisting her spells"
           ]
         }
       },
@@ -106,7 +106,7 @@
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
         "resistances": "Pierce/Elec (Resist), Fire (Null)",
-        "strategy": "Lovers relies heavily on Marin Karin and Holy Arrow to Charm your party members. A charmed party member will heal the boss or kill allies. Immediately cure Charm with Dis-Charm or Charmdi. Use multi-target buffing and heavy physical/elemental attacks to quickly drain its HP pool.",
+        "strategy": "Lovers charms the party with Marin Karin and Sexy Dance, then punishes charmed allies with Heartbreaker; Seductive Mist (at half HP) raises ailment odds for the rest of the fight, and it heals once with a boosted Diarama. Cure Charm immediately with Dis-Charm or Patra/Me Patra. Avoid Fire (null) and Pierce/Elec (resisted); use Slash/Strike/Ice/Wind and buffs/debuffs to burn through its 4,500 HP.",
         "buildPrep": "Narcissus Flower accessory (nullifies Charm) or Narcissus persona. Buy at least 10 Dis-Charm items from Aohige Pharmacy before the full moon.",
         "prep": {
           "recommendedLevel": 26,
@@ -136,10 +136,10 @@
         "level": 34,
         "location": "Paulownia Mall Underground (8/6 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Mitsuru / Aigis",
-        "weaknesses": "Chariot: None | Justice: None (Weakness shifts when separated)",
+        "weaknesses": "None (Chariot and Justice have no weakness when separated either)",
         "resistances": "Tank-Form: resists all elements | Chariot: resists Slash/Strike/Pierce | Justice: resists Fire/Ice/Elec/Wind/Light/Dark",
         "strategy": "The battle starts with them unified as a tank. When they split into Chariot (Physical focus) and Justice (Magic/Status focus), you MUST defeat both in the same round or the survivor will resurrect the other with half HP! Balance damage between both targets before finishing them off with an All-Out Attack or multi-target skill.",
-        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula, or Bladefist. Bring Matarukaja and Marakukaja.",
+        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula or Vacuum Slash. Bring Matarukaja and Marakukaja.",
         "prep": {
           "recommendedLevel": 34,
           "bring": [
@@ -199,11 +199,11 @@
       {
         "name": "Fortune & Strength (Arcana Bosses)",
         "level": 48,
-        "location": "Sources disagree: Iwatodai Station (Samurai Gamers) vs Gekkoukan High front gate (repo enemy data). Not Iwatodai Strip Mall.",
+        "location": "Iwatodai Station (10/4 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Mitsuru (Aigis/Junpei/Koromaru also fine)",
         "weaknesses": "Fortune: Strike, Elec | Strength: None",
-        "resistances": "Fortune: drains Fire/Ice/Wind/Light | Strength: resists Slash/Pierce, Strike (Resist per Samurai Gamers; Repel per repo data)",
-        "strategy": "Fortune (Lv46, 3,000 HP) uses Garudyne/Magarudyne and Wheel of Fortune, a roulette that can damage, heal, buff or debuff anyone. Fortune drains Fire/Ice/Wind/Light, so use Strike and Elec on it (both weaknesses). Strength (Lv48, 5,500 HP) uses Mobius Rondo, Gigantic Fist, Heat Wave and Rebellion: it resists physical (it may repel Strike), so use magic on it.",
+        "resistances": "Fortune: drains Fire/Ice/Wind/Light | Strength: resists Slash/Pierce, repels Strike",
+        "strategy": "Fortune (Lv46, about 3,000 HP) uses Garudyne/Magarudyne and Wheel of Fortune (in Reload the rigged wheel always lands on the reaper panel). Fortune drains Fire/Ice/Wind/Light, so use Strike and Elec on it (both weaknesses). Strength (Lv48, 5,500 HP) uses Mobius Rondo, Gigantic Fist, Heat Wave and Rebellion: it resists Slash/Pierce and repels Strike, so use magic on it.",
         "buildPrep": "Personas with high Agility and Enduring Soul. Bring Mediarama and Dekunda.",
         "prep": {
           "recommendedLevel": 48,
@@ -269,7 +269,7 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
         "resistances": "Takaya: Light (Repel), Dark (Drain) | Jin: Fire (Repel), Dark (Repel)",
-        "strategy": "Both have about 1,500 HP. Jin throws grenades (Lightning Grenade, Flash Grenade for Confuse, Frag Grenade for knockdown) and casts Matarunda/Marakunda. Takaya uses Bufudyne, Hamaon/Mudoon, Maeigaon, Evil Smile (Fear) and Vile Assault, which hits downed allies harder. Avoid Fire and Dark (Jin repels both, Takaya drains Dark) and Light on Takaya. Cure Fear and stand downed allies up quickly.",
+        "strategy": "Takaya has about 2,500 HP and Jin about 2,300-2,700. Jin throws grenades (Lightning Grenade, Flash Grenade for Confuse, Frag Grenade), casts Matarunda/Marakunda and can Shift to Takaya. Takaya uses Agidyne/Bufudyne/Garudyne/Ziodyne, Hamaon/Mudoon, Maeigaon, Evil Smile (Fear) and Vile Assault, which hits downed allies harder. Avoid Fire and Dark (Jin repels both, Takaya drains Dark) and Light on Takaya. Cure Fear and stand downed allies up quickly.",
         "buildPrep": "High level Personas with Dekaja, Dekunda, and Mediarahan (Surt, Odin, Cybele, Helel).",
         "prep": {
           "recommendedLevel": 54,
@@ -284,7 +284,7 @@
           "skills": [
             "Dekunda to remove Matarunda/Marakunda",
             "Me Patra/Patra for Fear and Confuse",
-            "Theurgy to delete one of them fast (1,500 HP each)"
+            "Theurgy to delete one of them fast (about 2,500 HP each)"
           ],
           "personas": [
             "Personas without Ice/Wind/Elec weakness; avoid Light/Dark-weak ones"
@@ -302,8 +302,8 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Fire (Repel), Dark (Repel)",
-        "strategy": "Jin uses all tier-3 elemental spells, throws grenades that inflict Confusion and Poison, and uses Dekaja/Dekunda. Keep your party healed with Mediarahan, use Rakunda to lower his defense, and strike with physical skills like Primal Force or Pulinpa combos.",
-        "buildPrep": "Equip Null Charm/Confusion gear or bring Amrita Sodas. Personas with Repel/Drain Fire (Surt, Cerberus).",
+        "strategy": "Jin (Lv80, 8,000 HP) opens with Weakness Scan and targets weaknesses with Bufudyne/Garudyne/Kougaon/Eigaon (plus Ma- versions) and Flame/Shock Grenades; if no weakness exists he throws EX Flash Grenade (200 fixed Almighty damage, Panic at 90%). He also uses Heat Riser, Marakunda, Dekaja/Dekunda and Megidolaon. At low HP Potent Stim Injection fully heals him and boosts his attack, but poisons him for 20% HP per turn: play defensively until the poison wears him down. Avoid Fire and Dark (both repelled).",
+        "buildPrep": "Personas without Ice/Wind/Light/Dark/Fire/Elec weaknesses (he scans for them), Confuse cures, and a Fire-draining Persona such as Surt.",
         "prep": {
           "recommendedLevel": 80,
           "bring": [
@@ -322,7 +322,7 @@
             "Personas resisting Fire/Ice/Elec/Wind, as he hits all four"
           ],
           "tips": [
-            "Potent Slim Injection costs him 1,600 HP per turn: keep the pressure on",
+            "Potent Stim Injection fully heals him but poisons him (1,600 HP per turn): defend and let it tick",
             "Weakness Scan means any weak Persona gets targeted: cover gaps"
           ]
         }
@@ -334,8 +334,8 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Light (Repel), Dark (Drain)",
-        "strategy": "Takaya opens with Megidolaon and severe Almighty spells, followed by Mind Charge + elemental dynes. Keep Tarunda and Marakukaja active at all times. Use physical crit builds (Apocalyptic Guide, High Counter) or severe Almighty spells (Morning Star, Black Viper).",
-        "buildPrep": "Messiah, Satan, Helel, or Lucifer with Spell Master, Mind Charge, and Almighty Boost.",
+        "strategy": "Takaya (Lv81, 8,000 HP) casts every -dyne and Ma-dyne, Hamaon/Mahamaon, Mudoon/Mamudoon, Kougaon/Eigaon, Megidola/Megidolaon and physicals like Brave Blade and God's Hand, buffs with Heat Riser and uses Evil Smile + Ghastly Wail. At 10% HP he uses the Theurgy Paradise of Quietus (Fear on everyone, SP to 1), so keep Fear cures and SP items ready for the finish. Keep Dekaja/Dekunda and debuffs up, and hit hard with physicals or Almighty (Morning Star, Black Viper).",
+        "buildPrep": "Messiah, Satan, Helel, or Lucifer with Spell Master, Concentrate, and Almighty Boost.",
         "prep": {
           "recommendedLevel": 81,
           "bring": [
@@ -364,9 +364,9 @@
         "level": 81,
         "location": "Tartarus Top (1/31 Final Full Moon)",
         "party": "Protagonist, Yukari (Healer), Akihiko (Debuffer/DPS), Aigis (Buffer/Physical)",
-        "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
-        "resistances": "Per phase: Magician drains Fire; Priestess drains Ice; Empress resists magic; Emperor resists physical; Hierophant nulls Dark/repels Light; Lovers resists Pierce/Elec, nulls Fire; Chariot nulls physical; Justice nulls magic; Hermit nulls Elec/Wind/Dark; Fortune repels Fire/Ice/Wind/Light; Strength repels Strike; Hanged Man nulls Fire/repels Dark; Death: none listed",
-        "strategy": "Nyx Avatar cycles through 14 distinct phases representing the Major Arcana, each with different weaknesses and affinities. During the final Death phase, Nyx casts 'Moonless Gown' which REPELLS ALL ATTACKS; you MUST pass/heal during Moonless Gown or you will wipe! When Moonless Gown fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
+        "weaknesses": "None in any phase",
+        "resistances": "Per phase: Magician nulls Fire; Priestess nulls Ice; Empress resists Fire/Ice/Elec/Wind/Light/Dark; Emperor resists physical; Hierophant repels Light/nulls Dark; Lovers resists Pierce/Elec, nulls Fire; Chariot nulls physical; Justice nulls Fire/Ice/Elec/Wind/Light/Dark; Hermit resists Pierce, nulls Elec/Wind/Dark; Fortune drains Fire/Ice/Wind/Light; Strength resists Slash/Pierce, repels Strike; Hanged Man resists Strike, nulls Fire, repels Dark; Death: no resistances (7,000 HP)",
+        "strategy": "Nyx Avatar cycles through 13 Arcana phases (1,500 HP each, Fortune 800) that mimic the Full Moon bosses' signature skills, then the Death phase (7,000 HP). No phase has a weakness, so bring coverage that avoids each phase's nulls/drains. In Reload the Death phase does NOT use Moonless Gown: it opens with Apocalypse (cuts everyone's HP by 99%) and then Night Queen (severe Almighty + ailments), repeating them below half HP, and can raise Tetrakarn/Makarakarn. Heal fully right after Apocalypse, cure ailments, and burst it (Armageddon Theurgy can one-shot any form).",
         "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Debilitate, Heat Riser, and Unshaken Will.",
         "prep": {
           "recommendedLevel": 81,
@@ -387,8 +387,8 @@
             "2-3 ultimate Personas with different affinities to swap per phase"
           ],
           "tips": [
-            "During Moonless Gown only heal/buff: it reflects everything",
-            "Check drains: Magician Fire, Priestess Ice, Fortune Fire/Ice/Wind/Light",
+            "Heal everyone immediately after Apocalypse (it leaves the party at 1% HP)",
+            "Check drains: Fortune drains Fire/Ice/Wind/Light; Magician nulls Fire, Priestess nulls Ice",
             "The fight can exceed 30 minutes: bring more SP than you think"
           ]
         }
@@ -1401,11 +1401,11 @@
       {
         "name": "Elizabeth (Ultimate Superboss)",
         "level": 99,
-        "location": "Tartarus - Monad Passage (last) / Monad Depths 255F (late game)",
+        "location": "Tartarus 255F - innermost door of the Monad Passage (Request #101, from 1/2; protagonist alone)",
         "party": "Protagonist Solo ONLY (No Party Members Allowed!)",
         "weaknesses": "None",
         "resistances": "Nulls/Repels all elements if you break her rules",
-        "strategy": "Rules of Engagement: 1) SOLO ONLY. 2) DO NOT EQUIP PERSONAS WITH NULL/REPEL/DRAIN against her current elemental phase or she will cast 99,999 Megidolaon! 3) Keep exact track of her 8-turn element cycle (Surt -> Jack Frost -> Thor -> Cu Chulainn -> Metatron -> Alice -> Nebiros -> Masakado). 4) When her HP drops below 10,000, cast Armageddon immediately before she heals to full with Diarahan and Megidolaons you!",
+        "strategy": "Rules: 1) SOLO ONLY. 2) No Persona or gear that nulls/repels/drains the element she is about to use, no Counter skills, no reviving after death; use Null Light/Dark instakill gear instead of Null Light/Dark. Breaking a rule makes her switch to Pixie, Diarahan and cast a 9,999 Megidolaon. 3) She acts twice a turn and cycles Surt -> Jack Frost -> Thor -> Cu Chulainn -> Metatron -> Alice -> Nebiros -> Masakado; hitting her current Persona's affinity makes her skip the next Persona. 4) From 65% HP she spams Concentrate + Megidolaon and Charge + God's Hand; the first time she reaches 50% she heals with Diarahan; the second time she casts a 9,999 Megidolaon: survive it with Endure/Enduring Soul, then finish her with the Armageddon Theurgy.",
         "buildPrep": "Orpheus Telos with Resist All, Mind Charge, Spell Master, Unshaken Will, and Salvation. Enduring Soul (survives one 99,999 Megidolaon). Armageddon Fusion Spell.",
         "prep": {
           "recommendedLevel": 95,
@@ -1425,15 +1425,15 @@
             "Helel: tanks Megidolaon and carries Morning Star"
           ],
           "tips": [
-            "Unlock: beat the game once, or beat the Reaper on a first playthrough",
-            "She acts twice per your turn and has 20,000 HP over three phases",
-            "Don't use Armageddon early: it breaks her rules"
+            "Available on the first playthrough via Request #101",
+            "She acts twice per your turn and has 20,000 HP",
+            "Keep the Theurgy gauge full for when she drops to half the second time"
           ]
         }
       },
       {
         "name": "Chidori Yoshino (Medea)",
-        "level": 56,
+        "level": 63,
         "location": "Gekkoukan High / Tartarus entrance (11/22)",
         "party": "Protagonist, Yukari, Akihiko, Koromaru (Samurai Gamers recommendation)",
         "weaknesses": "None",
@@ -1441,7 +1441,7 @@
         "strategy": "Chidori uses Neuro Slash (Slash to all, may Confuse), Maragidyne and Spring of Life (full self-heal). She drains Fire, so keep Fire skills and Fire-users like Junpei's Persona off her, and bring Fire-resistant Personas against Maragidyne. Burst her so Spring of Life is wasted, and cure Confuse quickly.",
         "buildPrep": "Fire-resistant/null Personas, Confuse cures, and strong non-Fire attackers. Beating her unlocks Trismegistus.",
         "prep": {
-          "recommendedLevel": 56,
+          "recommendedLevel": 63,
           "bring": [
             "Confuse cures for Neuro Slash",
             "10+ Medicine/Value Medicine"
@@ -1474,8 +1474,8 @@
         "party": "Protagonist, Yukari, Junpei",
         "weaknesses": "None",
         "resistances": "Ice (Repel), Light/Dark (Null)",
-        "strategy": "The Priestess Shadow is on a runaway monorail with a strict 30-minute timer. She frequently casts Bufu/Mabufu and summons Tiara Shadows. Focus fire on the boss using physical attacks (Cleave, Bash) and Agi from Junpei or fire-capable Personas. Keep Yukari on heal duty with Dia.",
-        "buildPrep": "Equip Personas resistant to Ice (e.g., Apsaras, Forneus) and avoid bringing Personas weak to Ice (like Hermit/Pixie). Bring Medicine and Soul Drops.",
+        "strategy": "You have 8 real-life minutes to reach the Priestess from the 3rd car and defeat her, so don't dawdle on the way. She (Lv10, 300 HP) casts Bufu/Mabufu, Assault Dive, Pulinpa (Confuse) and Marin Karin (Charm), and at low HP summons two Muttering Tiaras. She repels Ice: hit her with physical attacks (Cleave, Bash) and Agi from Junpei or Fire-capable Personas. Keep Yukari on heal duty with Dia.",
+        "buildPrep": "Equip Personas resistant to Ice (e.g., Apsaras, Forneus, Jack Frost) and avoid Ice-weak Personas. Bring Medicine and Soul Drops.",
         "prep": {
           "recommendedLevel": 11,
           "bring": [
@@ -1502,7 +1502,7 @@
         "name": "Empress & Emperor (Arcana Bosses)",
         "level": 16,
         "location": "Tartarus entrance / Lobby 1F at Gekkoukan High (6/8 Full Moon)",
-        "party": "Protagonist, Yukari, Junpei, Akihiko",
+        "party": "Protagonist, Junpei, Akihiko (Yukari and Mitsuru are knocked out beforehand; Fuuka navigates)",
         "weaknesses": "Empress: Slash/Strike/Pierce | Emperor: Fire/Ice/Elec/Wind (Alternates via Paradigm Shift)",
         "resistances": "Empress: Null Magic | Emperor: Null Physical",
         "strategy": "Empress uses Paradigm Shift to alter her elemental weaknesses, while Emperor resists all physical moves. Use Akihiko's Zio, Junpei's Agi, and Protagonist's elemental arsenal on Emperor, while hitting Empress with physical attacks like Cleave or Sonic Punch. When Paradigm Shift triggers, scan immediately to identify the new weakness.",
@@ -1536,7 +1536,7 @@
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
         "resistances": "Elec (Repel), Light/Dark (Null)",
-        "strategy": "Hierophant spams Sukukaja, Zionga/Mazionga, and Prophecy of Ruin (which inflicts Fear). Equip Fear-preventing accessories or have Patra/Energy Drop ready. Dispel his buffs with Dekaja if available, debuff his attack with Tarunda (Akihiko), and pound him with heavy physical skills or Fire/Wind magic.",
+        "strategy": "Hierophant (Lv24, 1,500 HP) uses Swift Strike, Mazio/Zionga/Mazionga, Sukunda (lowers your accuracy/evasion), Dekaja (strips your buffs) and Prophecy of Ruin (Fear). It repels Elec. Equip Fear-preventing accessories or have Patra ready, counter Sukunda with Dekunda or Sukukaja, debuff its attack with Tarunda (Akihiko) and pound it with physical skills or Fire/Wind/Ice magic.",
         "buildPrep": "Personas immune or resistant to Electricity and Fear (e.g., Take-Mikazuchi, High Pixie). Stock up on Me Patra Gems and Dis-Fear items.",
         "prep": {
           "recommendedLevel": 25,
@@ -1594,13 +1594,13 @@
       },
       {
         "name": "Chariot & Justice (Arcana Bosses)",
-        "level": 31,
+        "level": 35,
         "location": "Paulownia Mall Underground (8/6 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Mitsuru / Aigis",
-        "weaknesses": "Chariot: None | Justice: None (Weakness shifts when separated)",
+        "weaknesses": "None (combined form Lv35; separated Chariot/Justice Lv31, still no weakness)",
         "resistances": "Light (Null), Dark (Null)",
         "strategy": "The battle starts with them unified as a tank. When they split into Chariot (Physical focus) and Justice (Magic/Status focus), you MUST defeat both in the same round or the survivor will resurrect the other with half HP! Balance damage between both targets before finishing them off with an All-Out Attack or multi-target skill.",
-        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula, or Bladefist. Bring Matarukaja and Marakukaja.",
+        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula, or Vacuum Slash. Bring Matarukaja and Marakukaja.",
         "prep": {
           "recommendedLevel": 32,
           "bring": [
@@ -1692,12 +1692,12 @@
         "weaknesses": "None",
         "resistances": "Hanged Man: Light/Dark (Null) | Left Statue: Fire (Null) | Middle Statue: Ice (Null) | Right Statue: Elec (Null)",
         "strategy": "The Hanged Man (Lv54) is flanked by three statues: Left casts Agilao and nulls Fire, Middle casts Bufula and nulls Ice, Right casts Zionga and nulls Elec. Clear the statues with elements they don't null, then focus the Hanged Man, which uses God's Hand and Akasha Arts and can Summon more statues. Keep HP high for God's Hand.",
-        "buildPrep": "Personas with Maragidyne or powerful fire magic to obliterate Mayas quickly. Bring Homunculus items to protect against instant-kill dark skills.",
+        "buildPrep": "Personas covering Fire/Ice/Elec/Wind so every statue can be hit with an element it doesn't null, plus Rakukaja/Marakukaja against God's Hand and Akasha Arts.",
         "prep": {
           "recommendedLevel": 55,
           "bring": [
-            "2-3 Homunculus vs Dark instakills",
-            "10+ HP items and revive items"
+            "10+ HP items and revive items",
+            "SP items: the statues are re-summoned"
           ],
           "equip": [
             "Upgrade weapons/armor at the Police Station (Paulownia Mall)"
@@ -1715,12 +1715,12 @@
       {
         "name": "Jin (Solo Battle)",
         "level": 74,
-        "location": "Tartarus 263F (1/31)",
+        "location": "Tartarus 258F (1/31)",
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Fire/Dark (Repel), Light (Null)",
-        "strategy": "Jin uses all tier-3 elemental spells, throws grenades that inflict Confusion and Poison, and uses Dekaja/Dekunda. Keep your party healed with Mediarahan, use Rakunda to lower his defense, and strike with physical skills like Primal Force or Pulinpa combos.",
-        "buildPrep": "Equip Null Charm/Confusion gear or bring Amrita Sodas. Personas with Repel/Drain Fire (Surt, Cerberus).",
+        "strategy": "Jin (Lv74, 5,000 HP) has the tier-3 single-target and tier-2 multi-target version of every damaging spell (Agidyne/Maragion, Bufudyne/Mabufula, Ziodyne/Mazionga, Garudyne/Magarula, Hamaon/Mahama, Mudoon/Mamudo), Megido, physicals like Fatal End and Blade of Fury, and ailments (Poison Mist, Sexy Dance, Stagnant Air, Infuriate). His normal attack is a Fire grenade. Keep the party healed with Mediarahan, lower his defense with Rakunda and hit him with strong physical or Ice/Elec/Wind skills.",
+        "buildPrep": "Charm and Poison protection or cures, Homunculi vs Mudoon/Hamaon, and Personas that resist or drain Fire (e.g. Surt).",
         "prep": {
           "recommendedLevel": 75,
           "bring": [
@@ -1745,17 +1745,17 @@
       {
         "name": "Takaya (Solo Battle)",
         "level": 75,
-        "location": "Tartarus Top 263F (1/31)",
+        "location": "Tartarus 262F (1/31)",
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Light (Repel), Dark (Null)",
-        "strategy": "Takaya opens with Megidolaon and severe Almighty spells, followed by Mind Charge + elemental dynes. Keep Tarunda and Marakukaja active at all times. Use physical crit builds (Apocalyptic Guide, High Counter) or severe Almighty spells (Morning Star, Black Viper).",
+        "strategy": "Takaya (Lv75, 7,000 HP) casts Agidyne, Bufudyne, Ziodyne and Garudyne, Megidola, and uses Mind Charge to double his next spell. Keep Tarunda and Marakukaja active, Guard or heal after Mind Charge, and hit him with strong physicals or Almighty (Morning Star). Avoid Light (repelled) and Dark (nulled).",
         "buildPrep": "Messiah, Satan, Helel, or Lucifer with Spell Master, Mind Charge, and Almighty Boost.",
         "prep": {
           "recommendedLevel": 76,
           "bring": [
-            "3+ Homunculus vs Dark instakills",
-            "15+ HP and 10+ SP items"
+            "15+ HP and 10+ SP items",
+            "Revive items"
           ],
           "equip": [
             "Upgrade weapons/armor at the Police Station (Paulownia Mall)"
@@ -1778,9 +1778,9 @@
         "level": 76,
         "location": "Tartarus Top (1/31 Final Full Moon)",
         "party": "Protagonist, Yukari (Healer), Akihiko (Debuffer/DPS), Aigis (Buffer/Physical)",
-        "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
-        "resistances": "Death Phase: Null Light/Dark, High Defense",
-        "strategy": "Nyx Avatar cycles through 14 distinct phases representing the Major Arcana, each with different weaknesses and affinities. During the final Death phase, Nyx casts 'Moonless Gown' which REPELLS ALL ATTACKS; you MUST pass/heal during Moonless Gown or you will wipe! When Moonless Gown fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
+        "weaknesses": "None in any phase",
+        "resistances": "Every phase nulls Light/Dark plus its own affinity (e.g. Magician drains Fire, Priestess drains Ice, Justice nulls Fire/Ice/Elec/Wind, Chariot nulls physical) | Death Phase (6,000 HP): half damage from physical and Fire/Ice/Elec/Wind",
+        "strategy": "Nyx Avatar cycles through 13 Arcana phases (1,500 HP each) and a final Death phase (6,000 HP); no phase has a weakness, so watch each phase's nulls and drains. During the final Death phase, Nyx casts 'Moonless Gown', which REPELS ALL ATTACKS for three turns; pass/heal during Moonless Gown or you will wipe! When it fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
         "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Mind Charge/Power Charge, and Unshaken Will.",
         "prep": {
           "recommendedLevel": 80,
@@ -2338,7 +2338,7 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null), High Stats",
-        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
+        "strategy": "The Reaper casts the Ma-dyne spells (plus single-target -dynes in Portable), Megidolaon, Mind Charge, Hamaon/Mudoon instakills, Life/Spirit Drain and elemental Breaks. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
         "buildPrep": "Armageddon Fusion Spell (instant 9,999 damage) or Helel / Satan / Lucifer with Spell Master, Mind Charge, and Victory Cry.",
         "prep": {
           "recommendedLevel": 90,
@@ -2366,31 +2366,31 @@
       {
         "name": "Elizabeth (Ultimate Superboss)",
         "level": 99,
-        "location": "Monad Depths 10F / Tartarus (Request #55 / #101)",
+        "location": "Monad Depths 10F (Request #55, New Game+ only)",
         "party": "Protagonist Solo ONLY (No Party Members Allowed!)",
         "weaknesses": "None",
         "resistances": "Nulls/Repels all elements if you break her rules",
-        "strategy": "Rules of Engagement: 1) SOLO ONLY. 2) DO NOT EQUIP PERSONAS WITH NULL/REPEL/DRAIN against her current elemental phase or she will cast 99,999 Megidolaon! 3) Keep exact track of her 8-turn element cycle (Surt -> Jack Frost -> Thor -> Cu Chulainn -> Metatron -> Alice -> Nebiros -> Masakado). 4) When her HP drops below 10,000, cast Armageddon immediately before she heals to full with Diarahan and Megidolaons you!",
-        "buildPrep": "Orpheus Telos with Resist All, High Counter, Mind Charge, Spell Master, Unshaken Will, and Salvation. Enduring Soul (survives one 99,999 Megidolaon). Armageddon Fusion Spell.",
+        "strategy": "Rules of Engagement: 1) SOLO ONLY. 2) No Persona or accessory that nulls/repels/drains the element she is about to use (Resist is fine), no Tetrakarn/Makarakarn/mirror items, finish within 100 turns, and defeat her before her HP drops below 6,000. Breaking a rule makes her summon Pixie, Diarahan and cast a 9,999 Megidolaon. 3) Track her 8-turn cycle (Surt -> Jack Frost -> Thor -> Cu Chulainn -> Metatron -> Alice -> Nebiros -> Masakado); Masakado's double Megidolaon always does 9,999, so cast Infinity (Ananta + Vishnu) right after Nebiros. 4) The first time she drops below 10,000 HP she heals fully with Diarahan; get her below 10,000 again (High Counter helps) and finish with Armageddon (Helel + Satan), which may only be used if it kills her.",
+        "buildPrep": "Orpheus Telos (natural resistances) with High Counter, Mind Charge, Spell Master, Unshaken Will and Salvation; Ananta + Vishnu for Infinity and Helel + Satan for Armageddon in stock. Don't rely on Enduring Soul: auto-revives just make her repeat the 9,999 combo.",
         "prep": {
           "recommendedLevel": 99,
           "bring": [
-            "1 Armageddon Fusion Spell for the finish",
-            "15+ HP and 15+ SP restoratives"
+            "15+ HP and 15+ SP restoratives (fusion spells cost a lot of SP)",
+            "Homunculi vs Mahamaon/Mamudoon"
           ],
           "equip": [
             "Best protagonist gear; never equip the Omnipotent Orb"
           ],
           "skills": [
             "Orpheus Telos with Thunder Reign, Mind Charge, Salvation, High Counter",
-            "Enduring Soul/Endure to live through the turn-8 Megidolaon"
+            "Ananta + Vishnu (Infinity) and Helel + Satan (Armageddon) in your stock"
           ],
           "personas": [
             "Orpheus Telos (requires all S-Links maxed)"
           ],
           "tips": [
-            "Don't block the element she's about to use; follow her 8-turn cycle",
-            "Armageddon only at 10,000 HP or less, never as an opener"
+            "Cast Infinity right after Nebiros to block the turn-8 Megidolaon",
+            "Armageddon only when it will kill her; she must not drop below 6,000 HP otherwise"
           ]
         }
       },
@@ -2427,7 +2427,7 @@
         "party": "Aigis, Metis, Yukari, Akihiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Erebus uses Dark Embrace to charge an immense Almighty burst next turn. While Dark Embrace is charging, unleash all your strongest attacks to break the shield and cancel the attack! Keep Mediarahan and Debilitate active at all times.",
+        "strategy": "Erebus uses Dark Embrace to charge an immense Almighty burst next turn. While Dark Embrace is charging (it takes reduced physical damage then), unload about 1,200 damage with magic to interrupt it and stun it. Keep Mediarahan up and keep Tarunda/Rakunda on it.",
         "buildPrep": "Athena / Metis maxed out, Messiah / Satan with Salvation and God's Hand.",
         "prep": {
           "recommendedLevel": 80,
@@ -2489,8 +2489,8 @@
         "party": "Protagonist, Yukari, Junpei",
         "weaknesses": "None",
         "resistances": "Ice (Repel), Light/Dark (Null)",
-        "strategy": "The Priestess Shadow is on a runaway monorail with a strict 30-minute timer. She frequently casts Bufu/Mabufu and summons Tiara Shadows. Focus fire on the boss using physical attacks (Cleave, Bash) and Agi from Junpei or fire-capable Personas. Keep Yukari on heal duty with Dia.",
-        "buildPrep": "Equip Personas resistant to Ice (e.g., Apsaras, Forneus) and avoid bringing Personas weak to Ice (like Hermit/Pixie). Bring Medicine and Soul Drops.",
+        "strategy": "You have 8 real-life minutes to reach the Priestess from the 3rd car and defeat her, so don't dawdle on the way. She (Lv10, 300 HP) casts Bufu/Mabufu, Assault Dive, Pulinpa (Confuse) and Marin Karin (Charm), and at low HP summons two Muttering Tiaras. She repels Ice: hit her with physical attacks (Cleave, Bash) and Agi from Junpei or Fire-capable Personas. Keep Yukari on heal duty with Dia.",
+        "buildPrep": "Equip Personas resistant to Ice (e.g., Apsaras, Forneus, Jack Frost) and avoid Ice-weak Personas. Bring Medicine and Soul Drops.",
         "prep": {
           "recommendedLevel": 11,
           "bring": [
@@ -2517,7 +2517,7 @@
         "name": "Empress & Emperor (Arcana Bosses)",
         "level": 16,
         "location": "Tartarus entrance / Lobby 1F at Gekkoukan High (6/8 Full Moon)",
-        "party": "Protagonist, Yukari, Junpei, Akihiko",
+        "party": "Protagonist, Junpei, Akihiko (Yukari and Mitsuru are knocked out beforehand; Fuuka navigates)",
         "weaknesses": "Empress: Slash/Strike/Pierce | Emperor: Fire/Ice/Elec/Wind (Alternates via Paradigm Shift)",
         "resistances": "Empress: Null Magic | Emperor: Null Physical",
         "strategy": "Empress uses Paradigm Shift to alter her elemental weaknesses, while Emperor resists all physical moves. Use Akihiko's Zio, Junpei's Agi, and Protagonist's elemental arsenal on Emperor, while hitting Empress with physical attacks like Cleave or Sonic Punch. When Paradigm Shift triggers, scan immediately to identify the new weakness.",
@@ -2551,7 +2551,7 @@
         "party": "Protagonist, Yukari, Junpei, Akihiko",
         "weaknesses": "None",
         "resistances": "Elec (Repel), Light/Dark (Null)",
-        "strategy": "Hierophant spams Sukukaja, Zionga/Mazionga, and Prophecy of Ruin (which inflicts Fear). Equip Fear-preventing accessories or have Patra/Energy Drop ready. Dispel his buffs with Dekaja if available, debuff his attack with Tarunda (Akihiko), and pound him with heavy physical skills or Fire/Wind magic.",
+        "strategy": "Hierophant (Lv24, 1,500 HP) uses Swift Strike, Mazio/Zionga/Mazionga, Sukunda (lowers your accuracy/evasion), Dekaja (strips your buffs) and Prophecy of Ruin (Fear). It repels Elec. Equip Fear-preventing accessories or have Patra ready, counter Sukunda with Dekunda or Sukukaja, debuff its attack with Tarunda (Akihiko) and pound it with physical skills or Fire/Wind/Ice magic.",
         "buildPrep": "Personas immune or resistant to Electricity and Fear (e.g., Take-Mikazuchi, High Pixie). Stock up on Me Patra Gems and Dis-Fear items.",
         "prep": {
           "recommendedLevel": 25,
@@ -2609,13 +2609,13 @@
       },
       {
         "name": "Chariot & Justice (Arcana Bosses)",
-        "level": 31,
+        "level": 35,
         "location": "Paulownia Mall Underground (8/6 Full Moon)",
         "party": "Protagonist, Yukari, Akihiko, Mitsuru / Aigis",
-        "weaknesses": "Chariot: None | Justice: None (Weakness shifts when separated)",
+        "weaknesses": "None (combined form Lv35; separated Chariot/Justice Lv31, still no weakness)",
         "resistances": "Light (Null), Dark (Null)",
         "strategy": "The battle starts with them unified as a tank. When they split into Chariot (Physical focus) and Justice (Magic/Status focus), you MUST defeat both in the same round or the survivor will resurrect the other with half HP! Balance damage between both targets before finishing them off with an All-Out Attack or multi-target skill.",
-        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula, or Bladefist. Bring Matarukaja and Marakukaja.",
+        "buildPrep": "Equip Personas with multi-target skills like Maragion, Mabufula, or Vacuum Slash. Bring Matarukaja and Marakukaja.",
         "prep": {
           "recommendedLevel": 32,
           "bring": [
@@ -2707,12 +2707,12 @@
         "weaknesses": "None",
         "resistances": "Hanged Man: Light/Dark (Null) | Left Statue: Fire (Null) | Middle Statue: Ice (Null) | Right Statue: Elec (Null)",
         "strategy": "The Hanged Man (Lv54) is flanked by three statues: Left casts Agilao and nulls Fire, Middle casts Bufula and nulls Ice, Right casts Zionga and nulls Elec. Clear the statues with elements they don't null, then focus the Hanged Man, which uses God's Hand and Akasha Arts and can Summon more statues. Keep HP high for God's Hand.",
-        "buildPrep": "Personas with Maragidyne or powerful fire magic to obliterate Mayas quickly. Bring Homunculus items to protect against instant-kill dark skills.",
+        "buildPrep": "Personas covering Fire/Ice/Elec/Wind so every statue can be hit with an element it doesn't null, plus Rakukaja/Marakukaja against God's Hand and Akasha Arts.",
         "prep": {
           "recommendedLevel": 55,
           "bring": [
-            "2-3 Homunculus vs Dark instakills",
-            "10+ HP items and revive items"
+            "10+ HP items and revive items",
+            "SP items: the statues are re-summoned"
           ],
           "equip": [
             "Upgrade weapons/armor at the Police Station (Paulownia Mall)"
@@ -2730,12 +2730,12 @@
       {
         "name": "Jin (Solo Battle)",
         "level": 74,
-        "location": "Tartarus 263F (1/31)",
+        "location": "Tartarus 258F (1/31)",
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Fire/Dark (Repel), Light (Null)",
-        "strategy": "Jin uses all tier-3 elemental spells, throws grenades that inflict Confusion and Poison, and uses Dekaja/Dekunda. Keep your party healed with Mediarahan, use Rakunda to lower his defense, and strike with physical skills like Primal Force or Pulinpa combos.",
-        "buildPrep": "Equip Null Charm/Confusion gear or bring Amrita Sodas. Personas with Repel/Drain Fire (Surt, Cerberus).",
+        "strategy": "Jin (Lv74, 5,000 HP) has the tier-3 single-target and tier-2 multi-target version of every damaging spell (Agidyne/Maragion, Bufudyne/Mabufula, Ziodyne/Mazionga, Garudyne/Magarula, Hamaon/Mahama, Mudoon/Mamudo), Megido, physicals like Fatal End and Blade of Fury, and ailments (Poison Mist, Sexy Dance, Stagnant Air, Infuriate). His normal attack is a Fire grenade. Keep the party healed with Mediarahan, lower his defense with Rakunda and hit him with strong physical or Ice/Elec/Wind skills.",
+        "buildPrep": "Charm and Poison protection or cures, Homunculi vs Mudoon/Hamaon, and Personas that resist or drain Fire (e.g. Surt).",
         "prep": {
           "recommendedLevel": 75,
           "bring": [
@@ -2760,17 +2760,17 @@
       {
         "name": "Takaya (Solo Battle)",
         "level": 75,
-        "location": "Tartarus Top 263F (1/31)",
+        "location": "Tartarus 262F (1/31)",
         "party": "Protagonist, Yukari, Akihiko, Aigis / Mitsuru",
         "weaknesses": "None",
         "resistances": "Light (Repel), Dark (Null)",
-        "strategy": "Takaya opens with Megidolaon and severe Almighty spells, followed by Mind Charge + elemental dynes. Keep Tarunda and Marakukaja active at all times. Use physical crit builds (Apocalyptic Guide, High Counter) or severe Almighty spells (Morning Star, Black Viper).",
+        "strategy": "Takaya (Lv75, 7,000 HP) casts Agidyne, Bufudyne, Ziodyne and Garudyne, Megidola and Megidolaon, and uses Mind Charge to double his next spell. Keep Tarunda and Marakukaja active, Guard or heal after Mind Charge, and hit him with strong physicals or Almighty (Morning Star). Avoid Light (repelled) and Dark (nulled).",
         "buildPrep": "Messiah, Satan, Helel, or Lucifer with Spell Master, Mind Charge, and Almighty Boost.",
         "prep": {
           "recommendedLevel": 76,
           "bring": [
-            "3+ Homunculus vs Dark instakills",
-            "15+ HP and 10+ SP items"
+            "15+ HP and 10+ SP items",
+            "Revive items"
           ],
           "equip": [
             "Upgrade weapons/armor at the Police Station (Paulownia Mall)"
@@ -2793,9 +2793,9 @@
         "level": 76,
         "location": "Tartarus Top (1/31 Final Full Moon)",
         "party": "Protagonist, Yukari (Healer), Akihiko (Debuffer/DPS), Aigis (Buffer/Physical)",
-        "weaknesses": "Fool to Hanged Man: Shifts every phase | Death Phase: None",
-        "resistances": "Death Phase: Null Light/Dark, High Defense",
-        "strategy": "Nyx Avatar cycles through 14 distinct phases representing the Major Arcana, each with different weaknesses and affinities. During the final Death phase, Nyx casts 'Moonless Gown' which REPELLS ALL ATTACKS; you MUST pass/heal during Moonless Gown or you will wipe! When Moonless Gown fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
+        "weaknesses": "None in any phase",
+        "resistances": "Every phase nulls Light/Dark plus its own affinity (e.g. Magician drains Fire, Priestess drains Ice, Justice nulls Fire/Ice/Elec/Wind, Chariot nulls physical) | Death Phase (6,000 HP): half damage from physical and Fire/Ice/Elec/Wind",
+        "strategy": "Nyx Avatar cycles through 13 Arcana phases (1,500 HP each) and a final Death phase (6,000 HP); no phase has a weakness, so watch each phase's nulls and drains. During the final Death phase, Nyx casts 'Moonless Gown', which REPELS ALL ATTACKS for three turns; pass/heal during Moonless Gown or you will wipe! When it fades, buff up and unleash your strongest skills while watching out for 'Night Queen' (severe Almighty + random ailments).",
         "buildPrep": "Armageddon fusion spell (Helel + Satan) for instant victory in Death phase or Messiah / Lucifer with Salvation, Mind Charge/Power Charge, and Unshaken Will.",
         "prep": {
           "recommendedLevel": 80,
@@ -3353,7 +3353,7 @@
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null), High Stats",
-        "strategy": "The Reaper casts all -dyne tier spells, Megidolaon, Concentrate, and instant-kill Hama/Mudo spells. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
+        "strategy": "The Reaper casts the Ma-dyne spells (plus single-target -dynes in Portable), Megidolaon, Mind Charge, Hamaon/Mudoon instakills, Life/Spirit Drain and elemental Breaks. Keep Tarunda/Rakunda on it and Matarukaja/Marakukaja on your party, maintain shields with Magic Mirror / Tetrakarn, and blast with severe Almighty or High Crit physical builds.",
         "buildPrep": "Armageddon Fusion Spell (instant 9,999 damage) or Helel / Satan / Lucifer with Spell Master, Mind Charge, and Victory Cry.",
         "prep": {
           "recommendedLevel": 90,
@@ -3381,12 +3381,12 @@
       {
         "name": "Elizabeth (Ultimate Superboss)",
         "level": 99,
-        "location": "Heaven's Door 10F (Tartarus Paradigm Door), via Request #55; PowerPyx: NG+ only",
+        "location": "Monad Depths 10F (Request #55)",
         "party": "Protagonist Solo ONLY (No Party Members Allowed!)",
         "weaknesses": "None",
         "resistances": "Nulls/Repels all elements if you break her rules",
         "strategy": "Solo fight against 20,000 HP. Rules: no Omnipotent Orb, don't block an element she is about to use, and don't open with Armageddon. She casts a 9,999 Megidolaon every 8th turn (use Infinity on turn 8) on an 8-turn cycle: Surt, Jack Frost, Thor, Cu Chulainn, Metatron, Alice, Nebiros, Masakado. Below 10,000 HP she fully heals once, so use Armageddon at 10,000 or less. Below 5,000 she spams Megidolaon.",
-        "buildPrep": "Orpheus Telos with Resist All, High Counter, Mind Charge, Spell Master, Unshaken Will, and Salvation. Enduring Soul (survives one 99,999 Megidolaon). Armageddon Fusion Spell.",
+        "buildPrep": "Orpheus Telos with High Counter, Mind Charge, Spell Master, Unshaken Will, and Salvation. 8-10 Infinity items and an Armageddon item. Don't rely on Enduring Soul: auto-revives just make her repeat the 9,999 combo.",
         "prep": {
           "recommendedLevel": 99,
           "bring": [
@@ -3415,12 +3415,12 @@
       {
         "name": "Theodore (Ultimate Superboss)",
         "level": 99,
-        "location": "Heaven's Door 10F (Tartarus Paradigm Door), via Request #55",
+        "location": "Monad Depths 10F (Request #55, female protagonist only)",
         "party": "Protagonist Solo ONLY",
         "weaknesses": "None",
         "resistances": "Follows same strict battle mechanics as Elizabeth",
-        "strategy": "Follows the exact same 8-turn Persona cycle as Elizabeth. Must fight alone without Null/Repel/Drain passives that trigger his instant 99,999 Megidolaon. Count HP carefully and execute Armageddon when he falls under 10,000 HP.",
-        "buildPrep": "Orpheus Telos with High Counter, Salvation, Mind Charge, Enduring Soul, and Armageddon.",
+        "strategy": "Same rules as Elizabeth, but his Persona cycle is Uriel (Maragidyne) -> Gabriel (Mabufudyne) -> Michael (Maziodyne) -> Raphael (Magarudyne) -> Sandalphon (Mahamaon) -> Lilith (Mamudoon) -> Abaddon (ailments) -> Beelzebub (Megidolaon x2 for 9,999: use Infinity). Fight alone without null/repel/drain against his next element; breaking a rule gets a Diarahan + 9,999 Megidolaon. He heals fully once below 10,000 HP; bring him under 10,000 again and finish with Armageddon (only if it kills him, and before he drops below 6,000).",
+        "buildPrep": "Orpheus Telos with High Counter, Salvation, Mind Charge, plus 8-10 Infinity items and an Armageddon item. Don't rely on Enduring Soul.",
         "prep": {
           "recommendedLevel": 99,
           "bring": [
@@ -3581,7 +3581,7 @@
         "party": "Yu, Yosuke, Chie",
         "weaknesses": "Fire (Weak)",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Avenger Knight buffs himself with Power Charge and delivers heavy physical strikes. He is weak to Fire; however, avoid using Chie's physical attacks as he resists them. Use Fire spells or items to knock him down for All-Out Attacks.",
+        "strategy": "Avenger Knight buffs himself with Tarukaja/Power Charge and hits with Skewer/Poison Skewer, and can cast Mudo and Red Wall. He is weak to Fire and, in Golden, takes normal Physical damage, so Chie and Yosuke can attack freely. Use Fire spells or items to knock him down for All-Out Attacks; if Red Wall is up, switch to physicals until it expires.",
         "buildPrep": "Persona with Agi (Senri, Orobas). Chie and Yosuke on support/healing duty.",
         "prep": {
           "recommendedLevel": 12,
@@ -3716,8 +3716,8 @@
         "party": "Yu Narukami, Yosuke, Chie, Yukiko",
         "weaknesses": "Nice Guy: Ice | Tough Guy: Fire | Shadow Kanji: None",
         "resistances": "Shadow Kanji: Elec (Drain) | Nice Guy: Fire (Null), Wind (Resist) | Tough Guy: Ice (Null), Wind (Resist) | all: Light/Dark (Null)",
-        "strategy": "Kill Order: 1) NICE GUY FIRST (He casts Heat Riser, Diarama, and Tetrakarn on Shadow Kanji). 2) TOUGH GUY SECOND (Uses Rampage and Sonic Punch). 3) SHADOW KANJI LAST. When Shadow Kanji casts 'Forbidden Murmur' (inflicts Poison on males) or 'Roar of Wrath' (inflicts Rage on females), cure ailments immediately. When he uses 'Fanatical Spark' (charges electricity), have Yosuke Guard to protect his Elec weakness.",
-        "buildPrep": "Persona with Bufu/Agi (Jack Frost, Hua Po, King Frost). Dokudami Tea / Dis-Poison items. Keep Yukiko on constant Mediarama healing.",
+        "strategy": "Kill Order: 1) NICE GUY FIRST (He casts Heat Riser, Tarukaja and Rakukaja on Shadow Kanji, raises Red Wall and cures with Re Patra). 2) TOUGH GUY SECOND (Uses Rampage and Sonic Punch). 3) SHADOW KANJI LAST. When Shadow Kanji casts 'Forbidden Murmur' (inflicts Poison on males) or 'Roar of Wrath' (inflicts Rage on females), cure ailments immediately. When he uses 'Fanatical Spark' (charges electricity), have Yosuke Guard to protect his Elec weakness.",
+        "buildPrep": "Persona with Bufu/Agi (Jack Frost, Hua Po, King Frost). Dokudami Tea / Dis-Poison items. Keep Yukiko on constant Media healing (Mediarama is learned at Lv43).",
         "prep": {
           "recommendedLevel": 25,
           "bring": [
@@ -3740,7 +3740,7 @@
             "Hua Po (Lv 25): Agilao for Tough Guy"
           ],
           "tips": [
-            "Kill Nice Guy first - he heals and buffs Kanji",
+            "Kill Nice Guy first - he buffs Kanji and cures ailments",
             "Never use Elec on Shadow Kanji (drained)",
             "Guard by default when he Power Charges into Swift Strike"
           ]
@@ -3815,7 +3815,7 @@
         "location": "Marukyu Striptease 11F (Top)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
-        "resistances": "Shifts affinities each turn via Analysis",
+        "resistances": "Light/Dark (Null); no other weaknesses or resistances",
         "strategy": "Phase 1: Rise attacks with all four elemental spells. Once roughly half to two-thirds of her HP is gone, she uses 'Supreme Insight', making her impossible to hit. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
         "buildPrep": "Personas covering multiple elements without severe weaknesses. Keep Mediarama ready.",
         "prep": {
@@ -3863,7 +3863,7 @@
             "Ice-resistant armor on Yukiko if you have it"
           ],
           "skills": [
-            "Yukiko: Diarama/Mediarama and Recarm",
+            "Yukiko: Diarama, Media and Recarm (Mediarama comes at Lv43)",
             "Amrita or Mouthwash coverage for Foolish Whisper",
             "No Ice attacks - he drains them"
           ],
@@ -4004,7 +4004,7 @@
       {
         "name": "Dominating Machine (Mini-Boss)",
         "level": 53,
-        "location": "Secret Laboratory B6",
+        "location": "Secret Laboratory B4",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
@@ -4038,7 +4038,7 @@
         "weaknesses": "None",
         "resistances": "Fire (Resist), Light/Dark (Null)",
         "strategy": "Shadow Naoto casts 'Element Zero' (removes all party elemental resistances), followed by single-target -dyne spells targeting weaknesses. She uses 'Mute Ray' (inflicts Silence) and 'Galgalim Eyes' (reduces a party member's HP to 1 and inflicts Enervation!). When Galgalim Eyes lands, immediately heal the afflicted party member with Diarahan/Medicine. Buff party defense and hit with heavy physical or almighty spells.",
-        "buildPrep": "Personas with Mediarahan, Energy Shower, and Amrita Soda items. High physical attackers like Kanji (Primal Force).",
+        "buildPrep": "Personas with Mediarahan, Energy Shower, and Amrita Soda items. Kanji with Zio-line/Torrent Shot (Golden lets him Power Charge it).",
         "prep": {
           "recommendedLevel": 53,
           "bring": [
@@ -4166,10 +4166,10 @@
         "level": 75,
         "location": "Magatsu Inaba (Mini-Boss)",
         "party": "Yu + 3",
-        "weaknesses": "None",
+        "weaknesses": "Phys (hidden: 400% damage, no knockdown)",
         "resistances": "Fire/Ice/Wind (Resist), Light/Dark (Null), Elec (Drain)",
-        "strategy": "No weakness, so focus on buffs (Tarukaja/Rakukaja), Rakunda/Tarunda and your strongest neutral attacks. Do not use Elec (nulled/repelled/drained). Fire/Ice/Wind attacks deal reduced damage. Watch out: Megidolaon hits the whole party hard; Tentarafoo inflicts Confuse; High Counter can reflect physical hits.",
-        "buildPrep": "Strong neutral attackers plus Tarukaja/Rakunda; leave Elec attackers on the bench; bring healing items (Medicine/Bead) and ailment cures.",
+        "strategy": "No knockdown weakness, but Physical attacks deal 400% damage (hidden), so lead with Power Charged physical skills. Do not use Elec (drained); Fire/Ice/Wind deal reduced damage. Watch out: Megidolaon hits the whole party hard; Tentarafoo inflicts Confuse; High Counter can reflect physical hits, so keep HP topped.",
+        "buildPrep": "Strong physical attackers plus Power Charge/Tarukaja and Rakunda; leave Elec attackers on the bench; bring healing items and Panic/Confuse cures.",
         "prep": {
           "recommendedLevel": 75,
           "bring": [
@@ -4227,10 +4227,10 @@
       {
         "name": "Tohru Adachi",
         "level": 73,
-        "location": "Magatsu Inaba - Magatsu Mandala 6F",
+        "location": "Magatsu Inaba 3F (final floor, after Magatsu Mandala)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
-        "resistances": "Light/Dark (Null)",
+        "resistances": "Physical (Resist - hidden 50% damage), Light/Dark (Null)",
         "strategy": "Adachi uses Evil Smile (Fear) -> Ghastly Wail (Instant Death combo), Heat Riser, Ziodyne, and Mudoon. Keep Dekaja ready to immediately strip his Heat Riser buffs! Equip Null Fear accessories on your party. Use Debilitate on Adachi and blast him with Hassou Tobi or severe spells. When Adachi's HP drops to 0, the battle immediately transitions into Ameno-sagiri with NO rest!",
         "buildPrep": "Trumpeter with Debilitate, Yoshitsune with Hassou Tobi, Yukiko with Amrita and Mediarahan. Dis-Fear / Sedative items.",
         "prep": {
@@ -4456,7 +4456,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) ATTACKS TWICE PER TURN.\n2) 50-ACTION ENRAGE TIMER: Because she acts twice per turn, about turn 25 (her 50th action) she casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
+        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated by February 13th, and take the true-ending route. On 3/20 (after getting the Orb of Sight), visit the Velvet Room to receive the Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) ATTACKS TWICE PER TURN.\n2) 50-ACTION ENRAGE TIMER: Because she acts twice per turn, about turn 25 (her 50th action) she casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
         "buildPrep": "Recommended Level 95-99. Yoshitsune with Hassou Tobi, Power Charge, Enduring Soul, and Arms Master. Trumpeter with Debilitate and Heat Riser. Yukiko with Salvation and Spell Master.",
         "prep": {
           "recommendedLevel": 90,
@@ -4489,7 +4489,7 @@
         "party": "Yu, Yosuke, Yukiko, Kanji / Teddie",
         "weaknesses": "None",
         "resistances": "Repels Phys/Fire/Ice/Elec/Wind/Light/Dark: only Almighty or Break-weakened elements get through (Marie: Phys Resist, Light/Dark Repel)",
-        "strategy": "How to Access: Max Marie's Aeon Social Link (Rank 10) before 12/23 and speak to Margaret on 1/2 in the Velvet Room to unlock the Hollow Forest dungeon on 2/13.\n\nBattle Mechanics:\n1) Stage 1 (Marie): Guard for 3 turns until the battle ends via cutscene.\n2) Stage 2 (Kusumi-no-Okami): Your party's SP is immediately halved upon starting!\n3) She naturally REPELS ALL PHYSICAL AND MAGIC attacks. You MUST use 'Breaker' items (Fire Break, Ice Break, Wind Break items found in Hollow Forest chests) or cast Break spells to strip her immunity for 3 turns, then burst her down with that specific element!\n4) Use 'Magatama' and restorative combs collected throughout the dungeon to restore SP.",
+        "strategy": "How to Access: Max Marie's Aeon Social Link (Rank 10) before 12/23 and speak to Margaret on 1/2 in the Velvet Room to unlock the Hollow Forest dungeon on 2/13.\n\nBattle Mechanics:\n1) Stage 1 (Marie): Deal about 1/3 of her HP (more on higher difficulties); she then casts Shell of Denial, which repels everything including Almighty, so just Guard until the battle ends a few turns later. HP/SP are not restored before stage 2.\n2) Stage 2 (Kusumi-no-Okami): Your party's SP is immediately halved upon starting!\n3) She naturally REPELS ALL PHYSICAL AND MAGIC attacks. You MUST use 'Breaker' items (Fire Break, Ice Break, Wind Break items found in Hollow Forest chests) or cast Break spells to strip her immunity for 3 turns, then burst her down with that specific element!\n4) Use 'Magatama' and restorative combs collected throughout the dungeon to restore SP.",
         "buildPrep": "Stockpile 10+ Breaker items and restorative combs from Hollow Forest chests. Equip Personas with Mediarahan, Power Charge, and Almighty skills (Megidolaon).",
         "prep": {
           "recommendedLevel": 80,
@@ -4547,8 +4547,8 @@
         "party": "Yu + 3 (party is fixed at the Hollow Forest staging area)",
         "weaknesses": "None",
         "resistances": "Phys/Almighty (Resist), Fire/Ice/Elec/Wind/Light/Dark (Null)",
-        "strategy": "Resists physical and nulls Fire/Ice/Elec/Wind: use the Break items found on earlier floors to strip one element's immunity, then hit it with that element (it also resists Almighty). Do not use Fire/Ice/Elec/Wind (nulled/repelled/drained). Phys attacks deal reduced damage. Watch out: it casts Agidyne, Bufudyne, Ziodyne, Garudyne; it uses Power Charge, so Guard on the following turn; Heat Riser buffs it (use Dekaja); Debilitate lowers your stats.",
-        "buildPrep": "Strong neutral attackers plus Tarukaja/Rakunda; leave Fire/Ice/Elec/Wind attackers on the bench; bring healing items (Medicine/Bead) and ailment cures.",
+        "strategy": "Resists Physical and Almighty and nulls Fire/Ice/Elec/Wind/Light/Dark: use the Break items found on earlier Hollow Forest floors (or Break skills) to strip one element's null, then hit it with that element. Physical attacks deal reduced damage and High Counter can reflect them. Watch out: it casts Agidyne, Bufudyne, Ziodyne, Garudyne and Aeon Rain; it uses Power Charge, so Guard on the following turn; Heat Riser buffs it (use Dekaja); Debilitate lowers your stats.",
+        "buildPrep": "Single-target -dyne casters for all four elements to follow up each Break, plus Dekaja and Rakunda; bring healing items and ailment cures.",
         "prep": {
           "recommendedLevel": 78,
           "bring": [
@@ -4606,7 +4606,7 @@
         "party": "Yu Narukami & Yosuke",
         "weaknesses": "Wind (Weak)",
         "resistances": "Physical (Resist), Light/Dark (Null)",
-        "strategy": "Chie's Shadow uses Mazio, Mabufu, Green Wall and Bottomless Envy. She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
+        "strategy": "Chie's Shadow uses Mazio, Green Wall and Bottomless Envy (Mabufu is Golden-only). She resists physical, so knock her down with Yosuke's Garu (Wind weakness) for All-Out Attacks. Mazio hits Yosuke's Elec weakness, so keep him healed and Guard him when she targets him.",
         "buildPrep": "Persona with Garu or physical skills. Yosuke equipped with Garu. Stock 4-5 Medicines.",
         "prep": {
           "recommendedLevel": 6,
@@ -4650,15 +4650,15 @@
             "Upgrade armor at Daidara Metalworks before climbing to 5F"
           ],
           "skills": [
-            "Agi on Yu's Persona - none of your party has Fire yet",
-            "Rakukaja or Tarunda to blunt his Power Charged hits"
+            "Agi/Zio/Garu/Bufu magic - it resists Physical in the original P4",
+            "Tarunda to blunt Skewer; a Patra-type cure or Dokudami Tea for Poison Skewer"
           ],
           "personas": [
             "Ukobach or Orobas: both know Agi innately",
             "Senri: Agi plus Dia/Media healing, and it nulls Fire"
           ],
           "tips": [
-            "Guard the turn after Power Charge",
+            "Keep Poison cured; Poison Skewer is its main threat",
             "It resists Physical in the original P4: stick to magic for damage"
           ]
         },
@@ -4671,7 +4671,7 @@
         "party": "Yu Narukami, Yosuke, Chie",
         "weaknesses": "Shadow Yukiko: None | Charming Prince: Ice",
         "resistances": "Shadow Yukiko: Fire (Drain), Light/Dark (Null) | Charming Prince: Wind (Resist), Light/Dark (Null)",
-        "strategy": "Yukiko's Shadow opens with Burn to Ashes (heavy Fire damage to the whole party), so Guard on the first turn. She uses Terror Voice to inflict Fear, then Shivering Rondo, which deals massive damage to anyone who is Feared: cure Fear right away. She casts White Wall to cut Ice damage for three turns. When she summons the Charming Prince, focus him first: he heals her with Diarama and Silences with Makajam.",
+        "strategy": "Above half HP Shadow Yukiko mostly uses Agi and physical attacks (Double Fangs, which crits often), plus Mind Charge and Matarunda; below 50% HP she starts using Burn to Ashes (heavy Fire to the whole party), so Guard when she charges and keep Chie (Fire-weak) protected. Her Charming Prince uses Terror Voice to inflict Fear, which sets up her Shivering Rondo (big damage to Feared allies): cure Fear right away. He also casts Sukukaja, Life Drain and Diarama on her, so knock him down with Ice (his weakness) and kill him first; Dekaja his Sukukaja. She casts White Wall to cut Ice damage for three turns.",
         "buildPrep": "Fusing Senri (Null Fire) is the MVP strategy for Yu, making you immune to Burn to Ashes. Chie equipped with Bufu/Mabufu. Stock 5+ Ice Cubes or Revival Beads.",
         "prep": {
           "recommendedLevel": 15,
@@ -4692,9 +4692,9 @@
             "Senri: nulls Fire and has Dia/Media - shrugs off Burn to Ashes"
           ],
           "tips": [
-            "Kill the Charming Prince first - he heals her",
-            "Have Chie Guard against Burn to Ashes (she's weak to Fire)",
-            "Cure Fear from Terror Voice right away; Shivering Rondo punishes it"
+            "Kill the Charming Prince first - he heals her and inflicts Fear",
+            "Have Chie Guard against Burn to Ashes (she's weak to Fire) once Yukiko is below half HP",
+            "Cure Fear from the Prince's Terror Voice right away; Shivering Rondo punishes it"
           ]
         },
         "date": "4/29"
@@ -4772,8 +4772,8 @@
         "party": "Yu Narukami, Yosuke, Chie, Yukiko",
         "weaknesses": "None",
         "resistances": "Nice Guy: Physical/Fire (Resist), Ice (Drain) | Tough Guy: Physical/Fire (Drain) | all: Light/Dark (Null)",
-        "strategy": "Kill Order: 1) NICE GUY FIRST (He casts Heat Riser, Diarama, and Tetrakarn on Shadow Kanji). 2) TOUGH GUY SECOND (Uses Rampage and Sonic Punch). 3) SHADOW KANJI LAST. When Shadow Kanji casts 'Forbidden Murmur' (inflicts Poison on males) or 'Roar of Wrath' (inflicts Rage on females), cure ailments immediately. When he uses 'Fanatical Spark' (charges electricity), have Yosuke Guard to protect his Elec weakness.",
-        "buildPrep": "Persona with Bufu/Agi (Jack Frost, Hua Po, King Frost). Dokudami Tea / Dis-Poison items. Keep Yukiko on constant Mediarama healing.",
+        "strategy": "Kill Order: 1) NICE GUY FIRST (he heals Shadow Kanji with Dia/Diarama and buffs him with Heat Riser and Tarukaja; Dekaja the buffs). 2) TOUGH GUY SECOND (Kill Rush and Rampage; he drains Physical and Fire). 3) SHADOW KANJI LAST: Guard when he Power Charges, since Swift Strike follows. Late in the fight he uses Tetrakarn, so switch to magic then. When Shadow Kanji casts 'Forbidden Murmur' (Poison on males) or 'Roar of Wrath' (Rage on females), cure ailments immediately. When he uses 'Fanatical Spark' (Elec), have Yosuke Guard to protect his Elec weakness.",
+        "buildPrep": "Persona with Zio/Garu-line magic for the helpers (Nice Guy drains Ice and resists Fire/Phys; Tough Guy drains Phys and Fire) and Tetrakarn for Swift Strike. Dokudami Tea / Dis-Poison items. Keep Yukiko on constant Media healing.",
         "prep": {
           "recommendedLevel": 25,
           "bring": [
@@ -4795,7 +4795,7 @@
           ],
           "tips": [
             "Kill Nice Guy first - he heals and buffs Kanji",
-            "Never use Elec on Shadow Kanji (drained)",
+            "Shadow Kanji has no Elec drain in the original P4; elemental magic is fine on him",
             "Guard by default when he Power Charges into Swift Strike"
           ]
         },
@@ -4869,8 +4869,8 @@
         "location": "Marukyu Striptease 11F (Top)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
-        "resistances": "Shifts affinities each turn via Analysis",
-        "strategy": "Phase 1: Rise attacks with all four elemental spells. Once roughly half to two-thirds of her HP is gone, she uses 'Supreme Insight', making her impossible to hit. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
+        "resistances": "Light/Dark (Null); no other weaknesses or resistances",
+        "strategy": "Phase 1: Rise casts Agi/Bufu/Zio-line spells (she has no Wind spells in the original P4) and Mind Slice. Once roughly half to two-thirds of her HP is gone, she uses 'Supreme Insight', making her impossible to hit. Simply GUARD FOR 3 TURNS until the cutscene triggers; this ends the fight and transitions into Shadow Teddie!",
         "buildPrep": "Personas covering multiple elements without severe weaknesses. Keep Mediarama ready.",
         "prep": {
           "recommendedLevel": 35,
@@ -4917,7 +4917,7 @@
             "Ice-resistant armor on Yukiko if you have it"
           ],
           "skills": [
-            "Yukiko: Diarama/Mediarama and Recarm",
+            "Yukiko: Diarama, Media and Recarm (Mediarama comes at Lv43)",
             "Amrita or Mouthwash coverage for Foolish Whisper",
             "No Ice attacks - he drains them"
           ],
@@ -4973,14 +4973,14 @@
           "recommendedLevel": 42,
           "bring": [
             "Medical Kits and 2 Revival Beads",
-            "Dry Ice (Shiroku Store) - the Almighty Hands are weak to Ice"
+            "Elec items - the Almighty Hands are weak to Elec in the original P4"
           ],
           "skills": [
-            "Mabufula-type Ice to hit the Ice-weak Almighty Hands",
+            "Mazio/Mazionga-type Elec to hit the Elec-weak Almighty Hands",
             "Single-target magic for Killing Hand itself"
           ],
           "personas": [
-            "Ganga or Black Frost: Ice spells"
+            "Mothman (Zionga; Mazionga at Lv37) or Neko Shogun (Zionga) for the Hands"
           ],
           "tips": [
             "Hands heal it and get re-summoned; damage both so it dies before more heals"
@@ -4994,7 +4994,7 @@
         "location": "Void Quest 10F (Top)",
         "party": "Yu, Yosuke, Kanji/Teddie, Yukiko",
         "weaknesses": "None",
-        "resistances": "Shifts Wall defenses (Red/White/Blue/Green Wall)",
+        "resistances": "Physical/Almighty (Resist), Light/Dark (Null) | Red/White/Blue/Green Wall add a temporary Fire/Ice/Elec/Wind resist",
         "strategy": "Two-Phase Boss Fight: 1) 'Mitsuo the Hero' (8-bit outer shell): Attack with heavy physicals and magic. When the shell breaks, Shadow Mitsuo is exposed. 2) 'Shadow Mitsuo' Core: Unload your highest damage skills (Black Frost's Mind Charge + Agidyne, Kanji's Fatal End) while he is knocked down. When he starts chanting to rebuild the shell ('Whisper' -> 'Chant' -> 'Prayer'), deal enough damage to interrupt the chant and stun him again! Beware: When he inflicts Fear, CURE IT IMMEDIATELY or he will cast 'Ghastly Wail' for an instant wipe!",
         "buildPrep": "MVP Persona: Black Frost (has Mind Charge, Agidyne, Fire Amp, and no elemental weaknesses). Stock 10+ Sedative / Dis-Fear items. Keep Mediarama active every turn.",
         "prep": {
@@ -5058,7 +5058,7 @@
       {
         "name": "Dominating Machine (Mini-Boss)",
         "level": 53,
-        "location": "Secret Laboratory B6",
+        "location": "Secret Laboratory B4",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
@@ -5092,7 +5092,7 @@
         "weaknesses": "None",
         "resistances": "Fire (Resist), Light/Dark (Null)",
         "strategy": "Shadow Naoto casts 'Element Zero' (removes all party elemental resistances), followed by single-target -dyne spells targeting weaknesses. She uses 'Mute Ray' (inflicts Silence) and 'Galgalim Eyes' (reduces a party member's HP to 1 and inflicts Enervation!). When Galgalim Eyes lands, immediately heal the afflicted party member with Diarahan/Medicine. Buff party defense and hit with heavy physical or almighty spells.",
-        "buildPrep": "Personas with Mediarahan, Energy Shower, and Amrita Soda items. High physical attackers like Kanji (Primal Force).",
+        "buildPrep": "Personas with Mediarahan, Energy Shower, and Amrita Soda items. Kanji with Zio-line/Torrent Shot (Golden lets him Power Charge it).",
         "prep": {
           "recommendedLevel": 53,
           "bring": [
@@ -5220,10 +5220,10 @@
         "level": 75,
         "location": "Magatsu Inaba (Mini-Boss)",
         "party": "Yu + 3",
-        "weaknesses": "None",
+        "weaknesses": "Phys (hidden: 400% damage, no knockdown)",
         "resistances": "Fire/Ice/Wind (Resist), Light/Dark (Null), Elec (Drain)",
-        "strategy": "No weakness, so focus on buffs (Tarukaja/Rakukaja), Rakunda/Tarunda and your strongest neutral attacks. Do not use Elec (nulled/repelled/drained). Fire/Ice/Wind attacks deal reduced damage. Watch out: Megidolaon hits the whole party hard; Tentarafoo inflicts Confuse; High Counter can reflect physical hits.",
-        "buildPrep": "Strong neutral attackers plus Tarukaja/Rakunda; leave Elec attackers on the bench; bring healing items (Medicine/Bead) and ailment cures.",
+        "strategy": "No knockdown weakness, but Physical attacks deal 400% damage (hidden), so lead with Power Charged physical skills. Do not use Elec (drained); Fire/Ice/Wind deal reduced damage. Watch out: Megidolaon hits the whole party hard; Tentarafoo inflicts Confuse; High Counter can reflect physical hits, so keep HP topped.",
+        "buildPrep": "Strong physical attackers plus Power Charge/Tarukaja and Rakunda; leave Elec attackers on the bench; bring healing items and Panic/Confuse cures.",
         "prep": {
           "recommendedLevel": 75,
           "bring": [
@@ -5281,7 +5281,7 @@
       {
         "name": "Tohru Adachi",
         "level": 73,
-        "location": "Magatsu Inaba - Magatsu Mandala 6F",
+        "location": "Magatsu Inaba 3F (final floor, after Magatsu Mandala)",
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Physical (Resist), Light/Dark (Null)",
@@ -5474,11 +5474,11 @@
       {
         "name": "The Reaper (P4G / P4)",
         "level": 85,
-        "location": "Any dungeon chest after hearing rattling chains (21st/22nd chest)",
+        "location": "Trap treasure chests in any dungeon (New Game+ only in the original P4)",
         "party": "Yu, Yosuke, Kanji, Yukiko (or Teddie)",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null), Immune to all status ailments",
-        "strategy": "How to Spawn: Open 20-21 standard chests until you hear heavy chains rattling. Go to a floor with 2 normal chests (like Yukiko's Castle 5F), open a normal chest, and select 'Yes' when warned of a terrifying presence.\n\nFight Strategy: The Reaper acts TWICE per turn and uses all four Break skills (Fire/Ice/Elec/Wind Break) followed by severe Ma-dyne spells, Mind Charge -> Megidolaon, Vorpal Blade, Mahamaon, and Mamudoon.\n1) DO NOT USE MAKRAKARN OR MAGIC MIRRORS: Doing so causes The Reaper to spam 999-damage Megidolaon every single turn!\n2) Keep DEBILITATE on The Reaper at all times (cuts his attack, defense, and hit rate).\n3) Keep Matarukaja and Marakukaja active on the party.\n4) Guard on turns after he casts Mind Charge.\n5) Use Yoshitsune's Power Charged 'Hassou Tobi' as your primary damage dealer.\n\nRewards: First kill drops the ultimate weapon for Yu (Blade of Totsuka). Subsequent kills drop ultimate weapons for current active party members, followed by Godly Robes and the Omnipotent Orb.",
+        "strategy": "How to Spawn (original P4): New Game+ only. On a second playthrough, some treasure chests are traps; opening one warns you of a powerful presence, and choosing to open it anyway starts the fight. (The 21-chest rattling-chains trigger is Golden-only.)\n\nFight Strategy: The Reaper acts TWICE per turn and uses all four Break skills (Fire/Ice/Elec/Wind Break) followed by severe Ma-dyne spells, Mind Charge -> Megidolaon, Vorpal Blade, Mahamaon, and Mamudoon.\n1) DO NOT USE MAKRAKARN OR MAGIC MIRRORS: Doing so causes The Reaper to spam 999-damage Megidolaon every single turn!\n2) Keep DEBILITATE on The Reaper at all times (cuts his attack, defense, and hit rate).\n3) Keep Matarukaja and Marakukaja active on the party.\n4) Guard on turns after he casts Mind Charge.\n5) Use Yoshitsune's Power Charged 'Hassou Tobi' as your primary damage dealer.\n\nRewards: First kill drops the ultimate weapon for Yu (Blade of Totsuka). Subsequent kills drop ultimate weapons for current active party members, followed by Godly Robes and the Omnipotent Orb.",
         "buildPrep": "Recommended Level 75-85+. Yoshitsune with Hassou Tobi, Power Charge, Enduring Soul, and Apt Pupil. Trumpeter with Debilitate. Stock 5+ Homunculus items to protect against instant-death spells.",
         "prep": {
           "recommendedLevel": 85,
@@ -5498,8 +5498,8 @@
             "Trumpeter: Debilitate, Heat Riser"
           ],
           "tips": [
-            "Opening a golden chest resets the chest count",
-            "Leave a two-chest floor ready so you can trigger it on purpose"
+            "Only available on New Game+ in the original P4",
+            "Save before opening suspicious chests"
           ]
         }
       },
@@ -5510,7 +5510,7 @@
         "party": "Yu, Yosuke, Kanji, Yukiko",
         "weaknesses": "None",
         "resistances": "Light/Dark (Null)",
-        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated before March 20th. Obtain Orb of Truth on 3/20, visit Velvet Room to receive Aqua Invitation, and head to Heaven 10F.\n\nBattle Mechanics:\n1) Acts once per turn (the twice-per-turn version is Golden-only).\n2) 50-TURN ENRAGE TIMER: If the battle exceeds 50 turns, Margaret casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
+        "strategy": "Requirements: New Game+ only, Rank 10 Empress Social Link, all optional dungeon bosses defeated and the Empress Social Link completed before you clear Magatsu Inaba. On the true-ending route, revisit the Velvet Room after obtaining the Orb of Sight and BEFORE speaking to the gas station attendant, then head to the end of Heaven.\n\nBattle Mechanics:\n1) Acts once per turn (the twice-per-turn version is Golden-only).\n2) 50-TURN ENRAGE TIMER: If the battle exceeds 50 turns, Margaret casts an unavoidable 9999 Megidolaon wipe!\n3) DO NOT EQUIP OMNIPOTENT ORB: Equipping it triggers an instant 9999 Megidolaon on turn 1.\n4) Elemental Rotation: Cycles Fire (Siegfried) -> Ice (Loki) -> Elec (Okuninushi) -> Wind (Cu Chulainn) -> Mind Charge -> Megidolaon. Absorb/Drain the element she is currently using.\n5) Keep Debilitate on Margaret constantly and maintain Marakukaja/Matarukaja.\n6) Have Yukiko cast Mediarahan/Salvation EVERY TURN while Yu dishes out Power Charged Hassou Tobi.",
         "buildPrep": "Recommended Level 95-99. Yoshitsune with Hassou Tobi, Power Charge, Enduring Soul, and Arms Master. Trumpeter with Debilitate and Heat Riser. Yukiko with Salvation and Spell Master.",
         "prep": {
           "recommendedLevel": 90,
@@ -5658,14 +5658,14 @@
         "party": "Joker, Morgana, Yusuke, Makoto",
         "weaknesses": "None",
         "resistances": "No elemental affinities listed; immune to attacks during Rapid Ascent (up to 3 turns) until the Ballista knocks her down",
-        "strategy": "Wakaba flies high and dive-bombs the party for severe physical damage. Use the Ballista special assignment to shoot her down from the air! Once grounded, she takes massive increased damage from all physical and elemental attacks. Have Morgana or Makoto cast Media/Mediarama every turn.",
+        "strategy": "Wakaba flies high and dive-bombs the party for severe physical damage. Use the Ballista special assignment to shoot her down from the air! Once grounded, she takes 4x damage from Physical and Gun (2x from Almighty); elemental magic gets no bonus, so pile on Charge + physicals. Have Morgana or Makoto cast Media/Mediarama every turn.",
         "buildPrep": "Personas with Wind/Garu or Nuclear/Frei, Tarunda, and physical resistance (Arahabaki, Shiki-Ouji).",
         "prep": {
           "recommendedLevel": 35,
           "bring": [
             "10+ HP restorers and 3+ revive items from Takemi's clinic",
             "Despair and Dizzy cure items (Dreadful Scream, Wing Blast)",
-            "SP restorers: she has about 11,000 HP"
+            "SP restorers: she has 18,000 HP in Royal"
           ],
           "equip": [
             "Upgrade armour at Untouchable; Sphinx Dive is severe party-wide Physical",
@@ -5683,7 +5683,7 @@
           ],
           "tips": [
             "Guard every time Sphinx Swipe or Sphinx Dive is coming",
-            "Pick the Ballista operator before the fight; when grounded she takes 5x Phys",
+            "Pick the Ballista operator before the fight; when grounded she takes 4x Phys/Gun",
             "Swap out anyone afflicted with Despair rather than wasting a turn"
           ]
         },
@@ -5800,10 +5800,10 @@
         "level": 53,
         "location": "Sae's Palace - Casino Arena",
         "party": "Joker, Makoto, Ann, Akechi",
-        "weaknesses": "Changes: the roulette sets her element; the opposite element (Fire/Ice, Elec/Wind, Nuke/Psy, Bless/Curse) does normal damage",
+        "weaknesses": "Changes: the roulette sets her element; the opposite element (Fire/Ice, Elec/Wind, Nuke/Psy, Bless/Curse) does 200% damage",
         "resistances": "Repels the rolled element and resists everything except its opposite; after rolling Almighty (about half HP) her elemental affinities are removed",
-        "strategy": "Phase 1: the wheel is rigged and anyone who acts while it spins is dropped to 1 HP (Penalty), so wait. Accuse her of cheating (\"I most certainly have\" then \"There's a glass lid\") and send a member to snipe the lid; then take the bet you now win. Phase 2: hit the opposite of the element she rolled. At about half HP she rolls Almighty and uses Berserker Dance once, so heal up first; Dekaja her buffs.",
-        "buildPrep": "Personas with Dekaja (to dispel her Tarukaja) and Tarunda. Bring Revival Beads and Mediarama.",
+        "strategy": "Phase 1: the wheel is rigged and anyone who acts while it spins is dropped to 1 HP (Penalty), so wait. Accuse her of cheating (\"I most certainly have\" then \"There's a glass lid\") and send a member to snipe the lid; then take the bet you now win. Phase 2: hit the opposite of the element she rolled. At about half HP she rolls Almighty: her affinities go neutral and she gains Desperation (deals and takes 1.5x damage) and uses Berserker Dance, so heal up first and burn her down.",
+        "buildPrep": "Personas covering opposite element pairs, Tarunda/Rakukaja, Revival Beads and Mediarama.",
         "prep": {
           "recommendedLevel": 55,
           "bring": [
@@ -5815,7 +5815,7 @@
             "Best armour from Untouchable; Berserker Dance and Megidola ignore elements"
           ],
           "skills": [
-            "Dekaja ready every turn she uses Tarukaja or Heat Riser",
+            "Element pairs to hit her opposite weakness for 200% damage",
             "Mediarama on Makoto for Megidola/Berserker Dance",
             "Masukukaja so you act before her; Tarukaja/Matarukaja to speed the kill"
           ],
@@ -5828,7 +5828,7 @@
             "Heal to full before her HP hits about half (Berserker Dance)"
           ]
         },
-        "date": "11/17"
+        "date": "11/19"
       },
       {
         "name": "Black Mask (Goro Akechi)",
@@ -5873,8 +5873,8 @@
         "location": "Shido's Palace - Cruise Ship Deck",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "Beast of Human Sacrifice: repels Phys/Gun | Wings: strong vs all magic (use Phys/Gun/Almighty) | Tomb: sources disagree (no resistances vs resists Gun) | Samael: none",
-        "strategy": "Five forms. 1) Beast of Human Sacrifice repels Phys/Gun: use magic, guard its charged attack. 2) Wings (about 67% HP) shrug off magic: use Phys/Gun/Almighty. 3) Tomb (about 33% HP): Guard when it charges Unholy Convergence. 4) Samael spams Heat Riser: Dekaja it. 5) True Samael uses Tyrant's Glare for three actions a turn. P5R: around 25% HP, Joker fights him alone, so give Joker a Persona with no weaknesses.",
+        "resistances": "Beast of Human Sacrifice: repels Phys/Gun | Wings: resists Fire/Ice/Wind/Bless/Curse (takes 25%; Elec/Psy/Nuke normal) | Tomb: resists Gun | Samael: none",
+        "strategy": "Five forms. 1) Beast of Human Sacrifice repels Phys/Gun: use magic, guard its charged attack. 2) Wings (about 67% HP) resist Fire/Ice/Wind/Bless/Curse: use Phys/Gun/Almighty or Elec/Psy/Nuke. 3) Tomb (about 33% HP): Guard when it charges Unholy Convergence. 4) Samael spams Heat Riser: Dekaja it. 5) True Samael uses Tyrant's Glare for three actions a turn. P5R: around 25% HP, Joker fights him alone, so give Joker a Persona with no weaknesses.",
         "buildPrep": "Trumpeter with Debilitate, Charge, Concentrate, and Salvation. Ryuji with Matarukaja and Charge.",
         "prep": {
           "recommendedLevel": 65,
@@ -5908,11 +5908,11 @@
       {
         "name": "Holy Grail & Depths of Mementos",
         "level": 75,
-        "location": "Depths of Mementos - Core Chamber",
+        "location": "Qliphoth World - Shrine (first phase of the final battle; the Depths of Mementos encounter can't be won)",
         "party": "Joker, Makoto, Ryuji, Ann",
         "weaknesses": "None",
         "resistances": "None listed",
-        "strategy": "The Grail opens with Will of the People, which heals it (about 4,000 HP). Send Ryuji or Morgana to cut the threads that feed it, then Rakunda it and buff attack (Matarukaja/Charge). It charges Gathering Light before Eternal Light (heavy damage to all), so Guard or raise defense then. Phase 1 has three party members; Morgana rejoins for phase 2.",
+        "strategy": "The Grail opens with Will of the People, which heals it; give a Special Order to cut the supply lines feeding it (takes 3 rounds; keep attacking meanwhile). Then Rakunda it and buff attack (Matarukaja/Charge). It has no weaknesses or resistances. It charges Gathering Light before Eternal Light (heavy damage to all), so Guard or raise defense then. Yaldabaoth follows with no chance to save or heal, so don't waste SP.",
         "buildPrep": "Personas with high endurance and Mediarahan (Cybele, Kohryu, Baal).",
         "prep": {
           "recommendedLevel": 75,
@@ -5934,8 +5934,9 @@
             "Personas with high Endurance and Mediarahan (e.g. Kohryu)"
           ],
           "tips": [
-            "Send Ryuji or Morgana to cut the threads feeding Will of the People",
-            "Guard or buff defence the turn after Gathering Light"
+            "Any member can take the Special Order to cut the supply lines",
+            "Guard or buff defence the turn after Gathering Light",
+            "Heal/save with Lavenza before entering; Yaldabaoth follows immediately"
           ]
         },
         "date": "12/24"
@@ -5982,8 +5983,8 @@
         "location": "Mementos Entrance (NG+ Velvet Room Challenge)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "High Stats, Attacks 6 times combined per turn",
-        "strategy": "The Twins attack with all severe elemental spells and technical combos. You MUST deal at least 2,500 damage every 5 turns or they will knock your entire party down with an All-Out Attack wipe! Both Twins MUST be defeated within the same turn or the survivor will cast Recarm on the other with half HP.",
+        "resistances": "No fixed weaknesses; each twin has 8,000 HP. They attack in a fixed element order per phase",
+        "strategy": "The twins (Lv99, 8,000 HP each) go through phases in 6-turn blocks: heavy Phys/Gun, then Fire/Ice/Elec/Wind, then (after both Diarahan at 50%) Psy/Nuke/Bless/Curse, then every element, then severe-tier spells. If you haven't pushed them past the next HP threshold by the end of a 6-turn block, or if every party member is downed, they knock the party down with an All-Out Attack that ends the fight. Both twins MUST be defeated in the same turn or the survivor casts Recarm on the other (4,000 HP). Personas that null/repel the current phase's elements are allowed and recommended.",
         "buildPrep": "Yoshitsune (Hassou Tobi + Charge), Debilitate, Thermopylae, and Salvation.",
         "prep": {
           "recommendedLevel": 99,
@@ -6018,7 +6019,7 @@
         "location": "Mementos (Stand idle on any floor for 2 minutes)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "None (no weaknesses or resistances)",
+        "resistances": "Takes 0.5x damage from Phys/Gun/Fire/Ice/Elec/Wind/Psy/Nuke/Bless/Curse and 1.25x from Almighty; immune to ailments and instant kill",
         "strategy": "In P5R, let the Reaper ambush YOU (so he gets only 1 action per turn instead of 2!). Cast Debilitate on him, maintain Marakukaja and Matarukaja, and pound him with Concentrate + Megidolaon or Hassou Tobi.",
         "buildPrep": "Personas with Null Bless/Curse to avoid Hamaon/Mudoon, Concentrate, Charge, and Debilitate.",
         "prep": {
@@ -6083,7 +6084,7 @@
       {
         "name": "Lavenza (3rd Semester Ultimate Superboss)",
         "level": 99,
-        "location": "Velvet Room (NG+, 3rd semester; Samurai Gamers: available Jan 14 to Feb 2)",
+        "location": "Mementos, talk to Lavenza (NG+, 3rd semester, after securing the route in Maruki's Palace)",
         "party": "Joker, Sumire, Akechi, Makoto",
         "weaknesses": "Shifts every phase",
         "resistances": "Must fulfill phase DPS and gimmick checks",
@@ -6109,7 +6110,7 @@
           "personas": [
             "Yoshitsune and Satanael (NG+) as damage dealers; Maria for support",
             "Atavaka, Thor or Lucifer for phase 4 Almighty damage",
-            "Personas with Null Curse for her instant-death skills"
+            "Personas that null Bless and Curse for her Hamaon/Mudoon"
           ],
           "tips": [
             "Have someone with Endure/Enduring Soul for her Concentrate + Megidolaon",
@@ -6274,7 +6275,7 @@
         "party": "Joker, Morgana, Yusuke, Makoto",
         "weaknesses": "None",
         "resistances": "No elemental affinities listed; immune to attacks during Rapid Ascent (up to 3 turns) until the Ballista knocks her down",
-        "strategy": "Wakaba flies high and dive-bombs the party for severe physical damage. Use the Ballista special assignment to shoot her down from the air! Once grounded, she takes massive increased damage from all physical and elemental attacks. Have Morgana or Makoto cast Media/Mediarama every turn.",
+        "strategy": "Wakaba flies high and dive-bombs the party for severe physical damage. Use the Ballista special assignment to shoot her down from the air! Once grounded, she takes 4x damage from Physical and Gun (2x from Almighty); elemental magic gets no bonus, so pile on Charge + physicals. Have Morgana or Makoto cast Media/Mediarama every turn.",
         "buildPrep": "Personas with Wind/Garu or Nuclear/Frei, Tarunda, and physical resistance (Arahabaki, Shiki-Ouji).",
         "prep": {
           "recommendedLevel": 35,
@@ -6299,7 +6300,7 @@
           ],
           "tips": [
             "Guard every time Sphinx Swipe or Sphinx Dive is coming",
-            "Pick the Ballista operator before the fight; when grounded she takes 5x Phys",
+            "Pick the Ballista operator before the fight; when grounded she takes 4x Phys/Gun",
             "Swap out anyone afflicted with Despair rather than wasting a turn"
           ]
         },
@@ -6379,9 +6380,9 @@
         "level": 53,
         "location": "Sae's Palace - Casino Arena",
         "party": "Joker, Makoto, Ann, Akechi",
-        "weaknesses": "Changes: the roulette sets her element; the opposite element (Fire/Ice, Elec/Wind, Nuke/Psy, Bless/Curse) does normal damage",
-        "resistances": "Repels the rolled element and resists everything except its opposite; after rolling Almighty (about half HP) her elemental affinities are removed",
-        "strategy": "Phase 1: the wheel is rigged and anyone who acts while it spins is dropped to 1 HP (Penalty), so wait. Accuse her of cheating (\"I most certainly have\" then \"There's a glass lid\") and send a member to snipe the lid; then take the bet you now win. Phase 2: hit the opposite of the element she rolled. At about half HP she rolls Almighty and uses Berserker Dance once, so heal up first; Dekaja her buffs.",
+        "weaknesses": "None",
+        "resistances": "None (no elemental affinities)",
+        "strategy": "Phase 1: the wheel is rigged and anyone who acts against her while it spins is dropped to 1 HP (Penalty), so only Guard/heal/buff. Accuse her of cheating (the glass lid) and send a member to stop it with the Special Order; then take the bet you now win. Phase 2 (Leviathan, 8,000 HP): she uses Severing Slash, Gatling Gun, Hundred Slaps and Megidola, buffs with Tarukaja/Heat Riser (Dekaja them) and can raise Makarakarn. At 2/3 HP she spins Roulette Time again (no cheating; still don't attack during it). At 1/3 HP she casts Desperation (cannot be Dekaja'd), which telegraphs Berserker Dance next turn: Guard everyone or finish her fast.",
         "buildPrep": "Personas with Dekaja (to dispel her Tarukaja) and Tarunda. Bring Revival Beads and Mediarama.",
         "prep": {
           "recommendedLevel": 55,
@@ -6403,11 +6404,11 @@
             "A Persona strong against Physical for Severing Slash and Hundred Slaps"
           ],
           "tips": [
-            "Don't act while the roulette spins; Penalty drops you to 1 HP",
-            "Heal to full before her HP hits about half (Berserker Dance)"
+            "Don't act against her while the roulette spins; Penalty drops you to 1 HP",
+            "Desperation at 1/3 HP means Berserker Dance next turn: Guard"
           ]
         },
-        "date": "11/17"
+        "date": "11/19"
       },
       {
         "name": "Black Mask (Goro Akechi)",
@@ -6452,8 +6453,8 @@
         "location": "Shido's Palace - Cruise Ship Deck",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "Beast of Human Sacrifice: repels Phys/Gun | Wings: strong vs all magic (use Phys/Gun/Almighty) | Tomb: sources disagree (no resistances vs resists Gun) | Samael: none",
-        "strategy": "Five forms. 1) Beast of Human Sacrifice repels Phys/Gun: use magic, guard its charged attack. 2) Wings (about 67% HP) shrug off magic: use Phys/Gun/Almighty. 3) Tomb (about 33% HP): Guard when it charges Unholy Convergence. 4) Samael spams Heat Riser: Dekaja it. 5) True Samael uses Tyrant's Glare for three actions a turn. P5R: around 25% HP, Joker fights him alone, so give Joker a Persona with no weaknesses.",
+        "resistances": "Beast of Human Sacrifice: repels Phys/Gun | Wings: resists Fire/Ice/Wind/Bless/Curse (Elec/Psy/Nuke normal) | Tomb: no resistances | Samael: none",
+        "strategy": "Five forms. 1) Beast of Human Sacrifice repels Phys/Gun: use magic, guard its charged attack. 2) Wings (about 67% HP) resist Fire/Ice/Wind/Bless/Curse: use Phys/Gun/Almighty or Elec/Psy/Nuke. 3) Tomb (about 33% HP): Guard when it charges Unholy Convergence. 4) Samael spams Heat Riser: Dekaja it. 5) True Samael uses Tyrant's Glare for three actions a turn. P5R: around 25% HP, Joker fights him alone, so give Joker a Persona with no weaknesses.",
         "buildPrep": "Trumpeter with Debilitate, Charge, Concentrate, and Salvation. Ryuji with Matarukaja and Charge.",
         "prep": {
           "recommendedLevel": 65,
@@ -6486,11 +6487,11 @@
       {
         "name": "Holy Grail & Depths of Mementos",
         "level": 75,
-        "location": "Depths of Mementos - Core Chamber",
+        "location": "Qliphoth World - Shrine (first phase of the final battle; the Depths of Mementos encounter can't be won)",
         "party": "Joker, Makoto, Ryuji, Ann",
         "weaknesses": "None",
         "resistances": "None listed",
-        "strategy": "The Grail opens with Will of the People, which heals it (about 4,000 HP). Send Ryuji or Morgana to cut the threads that feed it, then Rakunda it and buff attack (Matarukaja/Charge). It charges Gathering Light before Eternal Light (heavy damage to all), so Guard or raise defense then. Phase 1 has three party members; Morgana rejoins for phase 2.",
+        "strategy": "The Grail opens with Will of the People, which heals it; give a Special Order to cut the supply lines feeding it (takes 3 rounds; keep attacking meanwhile). Then Rakunda it and buff attack (Matarukaja/Charge). It has no weaknesses or resistances. It charges Gathering Light before Eternal Light (heavy damage to all), so Guard or raise defense then. Yaldabaoth follows with no chance to save or heal, so don't waste SP.",
         "buildPrep": "Personas with high endurance and Mediarahan (Cybele, Kohryu, Baal).",
         "prep": {
           "recommendedLevel": 75,
@@ -6512,8 +6513,9 @@
             "Personas with high Endurance and Mediarahan (e.g. Kohryu)"
           ],
           "tips": [
-            "Send Ryuji or Morgana to cut the threads feeding Will of the People",
-            "Guard or buff defence the turn after Gathering Light"
+            "Any member can take the Special Order to cut the supply lines",
+            "Guard or buff defence the turn after Gathering Light",
+            "Heal/save with Lavenza before entering; Yaldabaoth follows immediately"
           ]
         },
         "date": "12/24"
@@ -6560,8 +6562,8 @@
         "location": "Mementos Entrance (NG+ Velvet Room Challenge)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "High Stats, Attacks 6 times combined per turn",
-        "strategy": "The Twins attack with all severe elemental spells and technical combos. You MUST deal at least 2,500 damage every 5 turns or they will knock your entire party down with an All-Out Attack wipe! Both Twins MUST be defeated within the same turn or the survivor will cast Recarm on the other with half HP.",
+        "resistances": "No fixed weaknesses; each twin has 8,000 HP. They attack in a fixed element order per phase",
+        "strategy": "The twins (Lv99, 8,000 HP each) go through phases in 6-turn blocks: heavy Phys/Gun, then Fire/Ice/Elec/Wind, then (after both Diarahan at 50%) Psy/Nuke/Bless/Curse, then every element, then severe-tier spells. If you haven't pushed them past the next HP threshold by the end of a 6-turn block, or if every party member is downed, they knock the party down with an All-Out Attack that ends the fight. Both twins MUST be defeated in the same turn or the survivor casts Recarm on the other (4,000 HP). Personas that null/repel the current phase's elements are allowed and recommended.",
         "buildPrep": "Yoshitsune (Hassou Tobi + Charge), Debilitate, Thermopylae, and Salvation.",
         "prep": {
           "recommendedLevel": 99,
@@ -6595,7 +6597,7 @@
         "location": "Mementos (Stand idle on any floor for 2 minutes)",
         "party": "Joker, Ryuji, Ann, Makoto",
         "weaknesses": "None",
-        "resistances": "None (no weaknesses or resistances)",
+        "resistances": "Takes 0.5x damage from Phys/Gun/Fire/Ice/Elec/Wind/Psy/Nuke/Bless/Curse and 1.25x from Almighty; immune to ailments and instant kill",
         "strategy": "In vanilla Persona 5, let the Reaper ambush YOU so he only takes 1 action per turn instead of 2 (and during November/December Flu Season days in vanilla P5, he can spawn afflicted with Despair and defeat himself in 3 turns). For a straight fight, cast Debilitate, maintain Marakukaja/Matarukaja, and burst him down with Concentrate + Megidolaon or Charge + Hassou Tobi.",
         "buildPrep": "Personas with Null Bless/Curse to avoid Hamaon/Mudoon, Concentrate, Charge, and Debilitate.",
         "prep": {

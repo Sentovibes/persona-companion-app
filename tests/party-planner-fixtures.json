@@ -332,7 +332,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Akihiko Sanada": [
@@ -1484,7 +1485,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -1543,7 +1545,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Yukari Takeba": [
@@ -1600,7 +1603,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -1655,7 +1659,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -1704,8 +1709,8 @@
    "solo": false,
    "bring": [
     "Koromaru",
-    "Junpei Iori",
-    "Aigis"
+    "Shinjiro Aragaki",
+    "Junpei Iori"
    ],
    "available": [
     "Yukari Takeba",
@@ -1715,7 +1720,8 @@
     "Fuuka Yamagishi",
     "Aigis",
     "Koromaru",
-    "Ken Amada"
+    "Ken Amada",
+    "Shinjiro Aragaki"
    ],
    "skills": {
     "Junpei Iori": [
@@ -1728,20 +1734,20 @@
      "Assault Dive",
      "Counter"
     ],
-    "Aigis": [
-     "Myriad Arrows",
-     "Marakukaja",
-     "Dekunda",
-     "Null Dizzy",
-     "Fast Heal",
-     "Diarama",
-     "Cruel Attack",
-     "Arrow Rain"
-    ],
     "Koromaru": [
      "Virus Breath",
      "Getsu-ei",
      "Revolution"
+    ],
+    "Shinjiro Aragaki": [
+     "Heat Wave",
+     "Deathbound",
+     "Blade of Fury",
+     "Bloody Charge",
+     "Endure",
+     "Regenerate 3",
+     "Counterstrike",
+     "Fatal End"
     ]
    }
   },
@@ -3070,31 +3076,31 @@
      "Deathbound",
      "Fire Break",
      "Marakukaja",
+     "High Counter",
+     "Vile Assault",
      "Gigantic Fist",
      "Shift Boost",
-     "Blade of Fury",
-     "Counterstrike",
-     "Torrent Shot"
+     "Blade of Fury"
     ],
     "Koromaru": [
      "Eigaon",
      "Mamudoon",
+     "Masukukaja",
+     "Tempest Slash",
      "Soul Shift",
      "Virus Breath",
      "Getsu-ei",
-     "Mudoon",
-     "Eiga",
-     "Maeiga"
+     "Mudoon"
     ],
     "Ken Amada": [
      "Kougaon",
      "Ziodyne",
      "Samarecarm",
      "Dekaja",
+     "Mahamaon",
      "Vile Assault",
      "Tetrakarn",
-     "Makouga",
-     "Makarakarn"
+     "Makouga"
     ]
    }
   }
@@ -3278,7 +3284,7 @@
    "bring": [
     "Junpei Iori",
     "Akihiko Sanada",
-    "Yukari Takeba"
+    "Aigis"
    ],
    "available": [
     "Yukari Takeba",
@@ -3289,17 +3295,9 @@
     "Aigis"
    ],
    "skills": {
-    "Yukari Takeba": [
-     "Recarm",
-     "Diarama",
-     "Media",
-     "Magaru",
-     "Charmdi",
-     "Garu",
-     "Patra",
-     "Dia"
-    ],
     "Junpei Iori": [
+     "Counter",
+     "Agilao",
      "Kill Rush",
      "Double Fangs",
      "Assault Dive",
@@ -3308,6 +3306,7 @@
      "Cleave"
     ],
     "Akihiko Sanada": [
+     "Sukunda",
      "Zionga",
      "Rakunda",
      "Mazio",
@@ -3315,6 +3314,13 @@
      "Dia",
      "Sonic Punch",
      "Zio"
+    ],
+    "Aigis": [
+     "Fatal End",
+     "Rakukaja",
+     "Kill Rush",
+     "Sukukaja",
+     "Swift Strike"
     ]
    }
   },
@@ -3433,14 +3439,11 @@
    "boss": "Hanged Man (Arcana Boss)",
    "dungeon": "Moonlight Bridge",
    "weak": [],
-   "attacks": [
-    "Fire",
-    "Dark"
-   ],
+   "attacks": [],
    "solo": false,
    "bring": [
-    "Koromaru",
     "Junpei Iori",
+    "Ken Amada",
     "Akihiko Sanada"
    ],
    "available": [
@@ -3474,15 +3477,15 @@
      "Sukunda",
      "Zionga"
     ],
-    "Koromaru": [
-     "Agidyne",
-     "Fire Boost",
-     "Masukukaja",
-     "High Counter",
-     "Mamudo",
-     "Counterstrike",
-     "Maragion",
-     "Agilao"
+    "Ken Amada": [
+     "Hamaon",
+     "Mediarama",
+     "Spear Master",
+     "Recarm",
+     "Cruel Attack",
+     "Diarama",
+     "Hama",
+     "Zionga"
     ]
    }
   },
@@ -3490,11 +3493,13 @@
    "boss": "Jin (Solo Battle)",
    "dungeon": "Tartarus",
    "weak": [],
-   "attacks": [],
+   "attacks": [
+    "Wind"
+   ],
    "solo": false,
    "bring": [
-    "Junpei Iori",
     "Ken Amada",
+    "Yukari Takeba",
     "Akihiko Sanada"
    ],
    "available": [
@@ -3508,15 +3513,15 @@
     "Ken Amada"
    ],
    "skills": {
-    "Junpei Iori": [
-     "Brave Blade",
-     "Agidyne",
-     "Gigantic Fist",
-     "Blade of Fury",
-     "Marakukaja",
-     "High Counter",
-     "Fire Break",
-     "Counterstrike"
+    "Yukari Takeba": [
+     "Magarudyne",
+     "Garudyne",
+     "Mediarahan",
+     "Mediarama",
+     "Diarahan",
+     "Samarecarm",
+     "Recarm",
+     "Me Patra"
     ],
     "Akihiko Sanada": [
      "Maziodyne",
@@ -3542,7 +3547,7 @@
   },
   {
    "boss": "Takaya (Solo Battle)",
-   "dungeon": "Tartarus Top",
+   "dungeon": "Tartarus",
    "weak": [],
    "attacks": [],
    "solo": false,
@@ -3966,7 +3971,7 @@
    "bring": [
     "Junpei Iori",
     "Akihiko Sanada",
-    "Ken Amada"
+    "Aigis"
    ],
    "available": [
     "Yukari Takeba",
@@ -3974,10 +3979,7 @@
     "Akihiko Sanada",
     "Mitsuru Kirijo",
     "Fuuka Yamagishi",
-    "Aigis",
-    "Koromaru",
-    "Ken Amada",
-    "Shinjiro Aragaki"
+    "Aigis"
    ],
    "skills": {
     "Junpei Iori": [
@@ -3994,9 +3996,11 @@
      "Dia",
      "Sonic Punch"
     ],
-    "Ken Amada": [
-     "Cruel Attack",
-     "Diarama"
+    "Aigis": [
+     "Rakukaja",
+     "Kill Rush",
+     "Sukukaja",
+     "Swift Strike"
     ]
    }
   },
@@ -4950,7 +4954,7 @@
   },
   {
    "boss": "Elizabeth (Ultimate Superboss)",
-   "dungeon": "Heaven's Door",
+   "dungeon": "Monad Depths",
    "weak": [],
    "attacks": [],
    "solo": true,
@@ -4960,7 +4964,7 @@
   },
   {
    "boss": "Theodore (Ultimate Superboss)",
-   "dungeon": "Heaven's Door",
+   "dungeon": "Monad Depths",
    "weak": [],
    "attacks": [],
    "solo": true,
@@ -5264,7 +5268,7 @@
    "bring": [
     "Junpei Iori",
     "Akihiko Sanada",
-    "Yukari Takeba"
+    "Aigis"
    ],
    "available": [
     "Yukari Takeba",
@@ -5275,26 +5279,18 @@
     "Aigis"
    ],
    "skills": {
-    "Yukari Takeba": [
-     "Recarm",
-     "Diarama",
-     "Media",
-     "Magaru",
-     "Charmdi",
-     "Garu",
-     "Patra",
-     "Dia"
-    ],
     "Junpei Iori": [
+     "Counter",
+     "Agilao",
      "Kill Rush",
      "Double Fangs",
      "Assault Dive",
      "Rakukaja",
      "Re Patra",
-     "Agi",
-     "Cleave"
+     "Agi"
     ],
     "Akihiko Sanada": [
+     "Sukunda",
      "Zionga",
      "Rakunda",
      "Mazio",
@@ -5302,6 +5298,13 @@
      "Dia",
      "Sonic Punch",
      "Zio"
+    ],
+    "Aigis": [
+     "Fatal End",
+     "Rakukaja",
+     "Kill Rush",
+     "Sukukaja",
+     "Swift Strike"
     ]
    }
   },
@@ -5419,14 +5422,11 @@
    "boss": "Hanged Man (Arcana Boss)",
    "dungeon": "Moonlight Bridge",
    "weak": [],
-   "attacks": [
-    "Fire",
-    "Dark"
-   ],
+   "attacks": [],
    "solo": false,
    "bring": [
-    "Koromaru",
     "Junpei Iori",
+    "Ken Amada",
     "Akihiko Sanada"
    ],
    "available": [
@@ -5460,15 +5460,15 @@
      "Sukunda",
      "Zionga"
     ],
-    "Koromaru": [
-     "Agidyne",
-     "Fire Boost",
-     "Masukukaja",
-     "High Counter",
-     "Mamudo",
-     "Counterstrike",
-     "Maragion",
-     "Agilao"
+    "Ken Amada": [
+     "Hamaon",
+     "Hama Boost",
+     "Mediarama",
+     "Recarm",
+     "Diarama",
+     "Cruel Attack",
+     "Hama",
+     "Zionga"
     ]
    }
   },
@@ -5476,11 +5476,13 @@
    "boss": "Jin (Solo Battle)",
    "dungeon": "Tartarus",
    "weak": [],
-   "attacks": [],
+   "attacks": [
+    "Wind"
+   ],
    "solo": false,
    "bring": [
-    "Junpei Iori",
     "Ken Amada",
+    "Yukari Takeba",
     "Akihiko Sanada"
    ],
    "available": [
@@ -5494,15 +5496,15 @@
     "Ken Amada"
    ],
    "skills": {
-    "Junpei Iori": [
-     "Brave Blade",
-     "Agidyne",
-     "Gigantic Fist",
-     "Blade of Fury",
-     "Marakukaja",
-     "High Counter",
-     "Fire Break",
-     "Counterstrike"
+    "Yukari Takeba": [
+     "Magarudyne",
+     "Garudyne",
+     "Mediarahan",
+     "Mediarama",
+     "Diarahan",
+     "Samarecarm",
+     "Recarm",
+     "Me Patra"
     ],
     "Akihiko Sanada": [
      "Maziodyne",
@@ -5528,7 +5530,7 @@
   },
   {
    "boss": "Takaya (Solo Battle)",
-   "dungeon": "Tartarus Top",
+   "dungeon": "Tartarus",
    "weak": [],
    "attacks": [],
    "solo": false,
@@ -5958,7 +5960,7 @@
    "bring": [
     "Junpei Iori",
     "Akihiko Sanada",
-    "Ken Amada"
+    "Aigis"
    ],
    "available": [
     "Yukari Takeba",
@@ -5966,10 +5968,7 @@
     "Akihiko Sanada",
     "Mitsuru Kirijo",
     "Fuuka Yamagishi",
-    "Aigis",
-    "Koromaru",
-    "Ken Amada",
-    "Shinjiro Aragaki"
+    "Aigis"
    ],
    "skills": {
     "Junpei Iori": [
@@ -5987,8 +5986,11 @@
      "Dia",
      "Sonic Punch"
     ],
-    "Ken Amada": [
-     "Cruel Attack"
+    "Aigis": [
+     "Rakukaja",
+     "Kill Rush",
+     "Sukukaja",
+     "Swift Strike"
     ]
    }
   },
@@ -7833,7 +7835,7 @@
   },
   {
    "boss": "Dominating Machine (Mini-Boss)",
-   "dungeon": "Secret Laboratory B6",
+   "dungeon": "Secret Laboratory B4",
    "weak": [],
    "attacks": [
     "Phys"
@@ -8122,15 +8124,17 @@
   {
    "boss": "Envious Giant",
    "dungeon": "Magatsu Inaba",
-   "weak": [],
+   "weak": [
+    "Phys"
+   ],
    "attacks": [
-    "Wind"
+    "Phys"
    ],
    "solo": false,
    "bring": [
+    "Naoto Shirogane",
     "Yosuke Hanamura",
-    "Teddie",
-    "Naoto Shirogane"
+    "Chie Satonaka"
    ],
    "available": [
     "Yosuke Hanamura",
@@ -8143,34 +8147,34 @@
    ],
    "skills": {
     "Yosuke Hanamura": [
+     "Brave Blade",
+     "Power Slash",
      "Magarudyne",
      "Garudyne",
      "Wind Amp",
      "Masukukaja",
-     "Brave Blade",
      "Wind Break",
-     "Wind Boost",
-     "Magarula"
+     "Wind Boost"
     ],
-    "Teddie": [
-     "Mediarahan",
-     "Diarahan",
-     "Amrita",
-     "Bufudyne",
-     "Mabufudyne",
-     "Ice Amp",
-     "Gigantic Fist",
-     "Marakukaja"
+    "Chie Satonaka": [
+     "Agneyastra",
+     "God's Hand",
+     "Power Charge",
+     "Apt Pupil",
+     "Auto-Tarukaja",
+     "Rainy Death",
+     "High Counter",
+     "Heat Wave"
     ],
     "Naoto Shirogane": [
+     "Vorpal Blade",
+     "Blight",
      "Agidyne",
      "Garudyne",
      "Megidolaon",
-     "Vorpal Blade",
      "Makarakarn",
      "Hama Boost",
-     "Mudo Boost",
-     "Blight"
+     "Mudo Boost"
     ]
    }
   },
@@ -8943,7 +8947,7 @@
     "Ice"
    ],
    "attacks": [
-    "Fire",
+    "Phys",
     "Ice"
    ],
    "solo": false,
@@ -9534,7 +9538,7 @@
   },
   {
    "boss": "Dominating Machine (Mini-Boss)",
-   "dungeon": "Secret Laboratory B6",
+   "dungeon": "Secret Laboratory B4",
    "weak": [],
    "attacks": [
     "Phys"
@@ -9816,15 +9820,17 @@
   {
    "boss": "Envious Giant",
    "dungeon": "Magatsu Inaba",
-   "weak": [],
+   "weak": [
+    "Phys"
+   ],
    "attacks": [
-    "Wind"
+    "Phys"
    ],
    "solo": false,
    "bring": [
     "Yosuke Hanamura",
     "Chie Satonaka",
-    "Teddie"
+    "Kanji Tatsumi"
    ],
    "available": [
     "Yosuke Hanamura",
@@ -9837,18 +9843,18 @@
    ],
    "skills": {
     "Yosuke Hanamura": [
+     "Brave Blade",
+     "Sonic Punch",
      "Garudyne",
      "Magarudyne",
      "Wind Boost",
      "Wind Amp",
      "Masukukaja",
-     "Dekaja",
-     "Diarama",
-     "Brave Blade"
+     "Dekaja"
     ],
     "Chie Satonaka": [
-     "God's Hand",
      "Agneyastra",
+     "God's Hand",
      "Power Charge",
      "Rainy Death",
      "High Counter",
@@ -9856,15 +9862,15 @@
      "Bufula",
      "Ice Boost"
     ],
-    "Teddie": [
-     "Mediarahan",
-     "Diarahan",
-     "Samarecarm",
-     "Amrita",
-     "Bufudyne",
-     "Mabufudyne",
-     "Ice Amp",
-     "Marakukaja"
+    "Kanji Tatsumi": [
+     "Primal Force",
+     "Vile Assault",
+     "Elec Boost",
+     "Elec Amp",
+     "Elec Break",
+     "Matarukaja",
+     "Mighty Swing",
+     "Cruel Attack"
     ]
    }
   },
@@ -10265,7 +10271,7 @@
   },
   {
    "boss": "The Reaper (P4G / P4)",
-   "dungeon": "Any dungeon chest after hearing rattling chains",
+   "dungeon": "Trap treasure chests in any dungeon",
    "weak": [],
    "attacks": [
     "Phys",
@@ -10893,7 +10899,7 @@
   },
   {
    "boss": "Holy Grail & Depths of Mementos",
-   "dungeon": "Depths of Mementos",
+   "dungeon": "Qliphoth World",
    "weak": [],
    "attacks": [],
    "solo": false,
@@ -11198,7 +11204,7 @@
   },
   {
    "boss": "Lavenza (3rd Semester Ultimate Superboss)",
-   "dungeon": "Velvet Room",
+   "dungeon": "Mementos",
    "weak": [],
    "attacks": [
     "Fire",
@@ -11633,16 +11639,7 @@
   {
    "boss": "Shadow Sae (Leviathan / Sae Niijima)",
    "dungeon": "Sae's Palace",
-   "weak": [
-    "Fire",
-    "Ice",
-    "Elec",
-    "Wind",
-    "Nuke",
-    "Psy",
-    "Bless",
-    "Curse"
-   ],
+   "weak": [],
    "attacks": [],
    "solo": false,
    "bring": [
@@ -11662,34 +11659,34 @@
    ],
    "skills": {
     "Ryuji Sakamoto": [
-     "Mazionga",
-     "Zionga",
      "Shock Boost",
      "Elec Boost",
      "Megaton Raid",
      "Deathbound",
+     "Mazionga",
      "Elec Break",
-     "Swift Strike"
+     "Swift Strike",
+     "Zionga"
     ],
     "Morgana": [
-     "Garudyne",
-     "Magarula",
      "Diarahan",
      "Samarecarm",
+     "Garudyne",
      "Wind Boost",
      "Miracle Punch",
+     "Magarula",
      "Mediarama",
      "Wind Break"
     ],
     "Goro Akechi": [
      "Kougaon",
-     "Hamaon",
      "Eigaon",
-     "Eiga",
      "Megidola",
      "Megaton Raid",
      "Attack Master",
-     "Fortify Spirit"
+     "Eiga",
+     "Fortify Spirit",
+     "Hamaon"
     ]
    }
   },
@@ -11811,7 +11808,7 @@
   },
   {
    "boss": "Holy Grail & Depths of Mementos",
-   "dungeon": "Depths of Mementos",
+   "dungeon": "Qliphoth World",
    "weak": [],
    "attacks": [],
    "solo": false,
