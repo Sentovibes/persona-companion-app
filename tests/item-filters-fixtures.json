@@ -181,10 +181,10 @@
   "sources": {
    "drop": 242,
    "chest": 182,
-   "request": 71,
+   "request": 70,
    "trade": 314,
    "shuffle": 215,
-   "shop": 592
+   "shop": 591
   },
   "topAttack": [
    "Perun Plate",

@@ -8644,7 +8644,7 @@
       "sellPrice": "",
       "location": "Requires Chirping Wings x10\nDaidara Metalworks",
       "attack": "180",
-      "accuracy": "92"
+      "accuracy": "90"
     },
     {
       "name": "Punk Shoes",
@@ -8673,8 +8673,8 @@
       "category": "Weapon",
       "description": "For Naoto.",
       "effect": "For Naoto.",
-      "price": "¥38,000",
-      "sellPrice": "",
+      "price": "¥38,800",
+      "sellPrice": "¥7,760",
       "location": "Requires Steel Barrel x2\nDaidara Metalworks",
       "attack": "220",
       "accuracy": "88"
@@ -8955,7 +8955,7 @@
       "accuracy": "85"
     },
     {
-      "name": "Tessen",
+      "name": "Tesseb",
       "category": "Weapon",
       "description": "A metal ougi made for combat.",
       "effect": "For Yukiko. +4 Strength",
