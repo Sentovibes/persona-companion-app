@@ -39,7 +39,7 @@
   "Magician": {
     "Details": {
       "Trigger": "Automatic on April 23",
-      "Schedule": "Tue, Thu",
+      "Schedule": "Tue, Wed, Thu",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },
@@ -229,7 +229,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Shut it, jerk.",
+                "Answer": "Shut it, jerk. OR Look who's talking.",
                 "Points": 15
               }
             ]
@@ -270,8 +270,8 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
-                "Points": 5
+                "Answer": "We had homework? OR Ask me anything.",
+                "Points": 10
               }
             ]
           },
@@ -288,7 +288,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "You actually did it.",
+                "Answer": "Well done! OR You actually did it.",
                 "Points": 15
               }
             ]
@@ -338,7 +338,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Thank you!",
+                "Answer": "You got them back for me? OR Thank you!",
                 "Points": 15
               }
             ]
@@ -381,7 +381,7 @@
           "Description": "Unlocks the fusion of Surt, the ultimate Persona of the Magician Arcana."
         },
         "Unlocks": [
-          "Handmade Guitar Pick"
+          "Pig Key Holder"
         ]
       }
     },
@@ -569,7 +569,7 @@
             "Choices": [
               {
                 "Answer": "Any",
-                "Points": 0
+                "Points": 10
               }
             ]
           },
@@ -785,7 +785,7 @@
           "Description": "Unlocks the fusion of Scathach, the ultimate Persona of the Priestess Arcana."
         },
         "Unlocks": [
-          "Glass Vase"
+          "Headphones"
         ]
       }
     },
@@ -938,7 +938,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "Is this your first time?",
                 "Points": 5
               }
             ]
@@ -970,7 +970,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "...Love? OR That's anxiety.",
                 "Points": 5
               }
             ]
@@ -1025,7 +1025,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Was it boring?",
+                "Answer": "Was it boring? OR What's it usually like?",
                 "Points": 5
               }
             ]
@@ -1057,7 +1057,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Looking for something? OR Not feeling well?",
+                "Answer": "Not feeling well?",
                 "Points": 5
               }
             ]
@@ -1178,7 +1178,7 @@
           "Description": "Unlocks the fusion of Alilat, the ultimate Persona of the Empress Arcana."
         },
         "Unlocks": [
-          "Queen's Card"
+          "Motorcycle Key"
         ]
       }
     },
@@ -1755,7 +1755,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "Let's go!",
                 "Points": 15
               }
             ]
@@ -1838,10 +1838,11 @@
   },
   "Lovers": {
     "Details": {
-      "Schedule": "Tue, Fri",
+      "Schedule": "Tue, Thu, Fri",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F",
-      "Requirements": "None: no Charm rank needed on this route"
+      "Requirements": "None: no Charm rank needed on this route",
+      "Trigger": "Earliest possible on April 28"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -2205,7 +2206,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "That ain't happening.",
+                "Answer": "Not gonna do it.",
                 "Points": 10
               }
             ]
@@ -2378,7 +2379,7 @@
             "Question": "Dialogue 3",
             "Choices": [
               {
-                "Answer": "Are you sure you're okay?",
+                "Answer": "Are you sure you're okay? OR Yeah, I agree.",
                 "Points": 10
               }
             ]
@@ -2458,7 +2459,7 @@
           "Description": "Unlocks the fusion of Thor, the ultimate Persona of the Chariot Arcana."
         },
         "Unlocks": [
-          "Kid's Letter"
+          "Annotated Guide"
         ]
       }
     },
@@ -2730,7 +2731,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "It's true.",
+                "Answer": "It's true. OR You'll grow out, not up.",
                 "Points": 10
               }
             ]
@@ -2807,7 +2808,7 @@
             "Question": "Dialogue 6",
             "Choices": [
               {
-                "Answer": "That's not true.",
+                "Answer": "That's not true. OR It was always terrible!",
                 "Points": 15
               }
             ]
@@ -2854,7 +2855,7 @@
             "Choices": [
               {
                 "Answer": "I'm with you.",
-                "Points": 0
+                "Points": 10
               }
             ]
           }
@@ -3253,7 +3254,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Of course! OR That's my job.",
+                "Answer": "Of course!",
                 "Points": 10
               }
             ]
@@ -3285,7 +3286,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Let's stay here a little longer. OR I wanna go home.",
+                "Answer": "Let's stay here a little longer.",
                 "Points": 10
               }
             ]
@@ -3408,7 +3409,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "What did you do?",
                 "Points": 5
               }
             ]
@@ -3535,7 +3536,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "Any",
+                "Answer": "I don't mind that at all.",
                 "Points": 15
               }
             ]
@@ -3646,7 +3647,7 @@
           "Description": "Unlocks the fusion of Arahabaki, the ultimate Persona of the Hermit Arcana."
         },
         "Unlocks": [
-          "Hand-knit Rabbit"
+          "PA Recording"
         ]
       }
     },
@@ -3792,16 +3793,7 @@
             "Question": "Dialogue 2",
             "Choices": [
               {
-                "Answer": "I think I understand.",
-                "Points": 0
-              }
-            ]
-          },
-          {
-            "Question": "Dialogue 3",
-            "Choices": [
-              {
-                "Answer": "Is school fun?",
+                "Answer": "Any",
                 "Points": 0
               }
             ]
@@ -4023,7 +4015,10 @@
         "Benefit": {
           "Name": "Ultimate Persona",
           "Description": "Unlocks the fusion of Norn, the ultimate Persona of the Fortune Arcana."
-        }
+        },
+        "Unlocks": [
+          "Faint Glow Ring"
+        ]
       },
       "Rank 8 Lovers": {
         "Next Pts": 0,
@@ -4094,7 +4089,10 @@
         "Benefit": {
           "Name": "Ultimate Persona",
           "Description": "Unlocks the fusion of Norn, the ultimate Persona of the Fortune Arcana."
-        }
+        },
+        "Unlocks": [
+          "Faint Glow Ring"
+        ]
       }
     },
     "UltimatePersona": "Norn"
@@ -4102,9 +4100,10 @@
   "Strength": {
     "Details": {
       "Requirements": "Requires Priestess Rank 1",
-      "Schedule": "Mon, Wed, Thu, Sat",
+      "Schedule": "Mon, Tue, Wed, Thu, Sat, Sun",
       "Time of Day": "Evening",
-      "Location": "Dorm Lounge"
+      "Location": "Dorm Lounge",
+      "Trigger": "Earliest possible on August 15"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -4444,7 +4443,7 @@
           "Description": "Unlocks the fusion of Siegfried, the ultimate Persona of the Strength Arcana."
         },
         "Unlocks": [
-          "Tiny Dog Collar"
+          "Dirty Collar"
         ]
       }
     },
@@ -4557,7 +4556,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "Calm down, okay? OR You've already decided?",
+                "Answer": "Calm down, okay?",
                 "Points": 5
               }
             ]
@@ -5069,7 +5068,7 @@
       "Schedule": "Tue, Thu, Sat",
       "Time of Day": "Evening",
       "Location": "Paulownia Mall",
-      "Requirements": "Requires Charm Rank 2 (Smooth) & 40,000 Yen donation"
+      "Requirements": "Requires Charm Rank 2 (Ingenue) & 40,000 Yen donation"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -5456,7 +5455,7 @@
       "Schedule": "Mon, Fri",
       "Time of Day": "Daytime",
       "Location": "1F Laboratory Hallway near Courtyard",
-      "Requirements": "Requires Charm Rank 4 (Smooth)"
+      "Requirements": "Requires Charm Rank 4 (Queen Bee)"
     },
     "Rank Up Progression": {
       "Rank 2": {
@@ -5539,7 +5538,7 @@
             "Question": "Dialogue 1",
             "Choices": [
               {
-                "Answer": "I'm bored. OR Are you feeling sick?",
+                "Answer": "Are you angry? OR I'm bored. OR Are you feeling sick?",
                 "Points": 10
               }
             ]
@@ -5804,7 +5803,7 @@
           "Description": "Unlocks the fusion of Helel, the ultimate Persona of the Star Arcana."
         },
         "Unlocks": [
-          "Gloves"
+          "Rabbit Doll"
         ]
       },
       "Rank 9 Lovers": {
@@ -5902,7 +5901,7 @@
           "Description": "Unlocks the fusion of Helel, the ultimate Persona of the Star Arcana."
         },
         "Unlocks": [
-          "Gloves"
+          "Rabbit Doll"
         ]
       }
     },
@@ -6375,7 +6374,7 @@
           "Description": "Unlocks the fusion of Sandalphon, the ultimate Persona of the Moon Arcana."
         },
         "Unlocks": [
-          "Fruit Knife"
+          "Leather Watch"
         ]
       }
     },
@@ -6383,7 +6382,7 @@
   },
   "Sun": {
     "Details": {
-      "Trigger": "Requires Academic Rank 4 (Smart) and Hanged Man Rank 4. Retrieve his fountain pen from Koromaru.",
+      "Trigger": "Requires Academics Rank 4 (Smart) and meeting Akinari during Hanged-Man Rank 3. Retrieve his fountain pen from Koromaru.",
       "Schedule": "Sunday",
       "Time of Day": "Daytime",
       "Location": "Naganaki Shrine",
