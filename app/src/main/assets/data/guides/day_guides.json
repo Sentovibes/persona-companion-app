@@ -6113,9 +6113,9 @@
         "days": [
           {
             "date": "8/1",
-            "title": "Rainy day",
+            "title": "Summer break (rain?)",
             "category": "tip",
-            "description": "Summer break. Rain in the daytime: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Summer break. Rain is forecast, but guides disagree on whether the daytime counts as rainy — check the weather on the calendar before planning rainy-day links or Aiya's Rainy Day Special."
           },
           {
             "date": "8/2",
@@ -7642,9 +7642,9 @@
         "days": [
           {
             "date": "8/1",
-            "title": "Rainy day",
+            "title": "Summer break (rain?)",
             "category": "tip",
-            "description": "Summer break. Rain in the daytime: most daytime links are out (Sun/Hermit/Fortune OK); Aiya's ¥3,000 Mega Beef Bowl and double-Knowledge studying are on."
+            "description": "Summer break. Rain is forecast, but guides disagree on whether the daytime counts as rainy — check the weather on the calendar before planning rainy-day links or Aiya's Rainy Day Special."
           },
           {
             "date": "8/2",
@@ -7726,9 +7726,9 @@
           },
           {
             "date": "8/15",
-            "title": "Junes job: say 'Sure.'",
+            "title": "Junes job starts",
             "category": "story",
-            "description": "Answer Yosuke's call with 'Sure.' to join the Junes summer job: Magician and Chariot +2 points each shift. No free time."
+            "description": "Yosuke calls about the Junes summer job (answer doesn't matter). Good exam rank: work 8/15–8/19 (Magician/Chariot up, ¥40,000 on 8/19); poor rank: summer classes. No free time."
           },
           {
             "date": "8/16",
@@ -7908,7 +7908,7 @@
             "date": "9/13",
             "title": "Club 5 + Dojima 8",
             "category": "tip",
-            "description": "Rank your sports club after school; tonight Dojima's rank 8 needs Courage Heroic."
+            "description": "Rank your sports club after school; tonight Dojima's rank 8 (Courage Heroic unlocks the best answer)."
           },
           {
             "date": "9/14",
@@ -8022,7 +8022,7 @@
             "date": "10/1",
             "title": "Max the Fox",
             "category": "tip",
-            "description": "Max the Fox (Hermit 10 needs Expression Enthralling) and visit the Velvet Room for Marie's poem. Shu's Tower link can start tonight (tutoring, Understanding Saintly)."
+            "description": "Max the Fox (Hermit 10 — clear Quest 15, Shichiri Beach Guardian) and visit the Velvet Room for Marie's poem. Shu's Tower link can start tonight if not already (tutoring, Understanding Saintly; open since late May)."
           },
           {
             "date": "10/2",
@@ -11560,7 +11560,7 @@
             "date": "11/5",
             "title": "New travel spots",
             "category": "unlock",
-            "description": "Read 'A Walk Down Nakano Street' and 'Night Skies' — Nakano and Ikebukuro unlock. Haru after school, Iwai at night."
+            "description": "Read 'Nakano Walker' (train) and 'Night Skies' (class) — Nakano and Ikebukuro unlock. Haru after school, Iwai at night."
           },
           {
             "date": "11/6",
@@ -11888,9 +11888,9 @@
           },
           {
             "date": "1/27",
-            "title": "Idols and Unicorns",
+            "title": "An Idol and a Unicorn",
             "category": "tip",
-            "description": "Snow; cold wave in Mementos. The 'Idols and Unicorns' request unlocks — win the Jaga-kun doll at the Akihabara arcade. Temple meditation (+5 SP)."
+            "description": "Snow, cloudy at night. Ryuji's texts unlock 'An Idol and a Unicorn' (2 days after Maruki's treasure route) — check Akihabara. Optional: Jaga-kun doll from the Akihabara crane game; Kichijoji temple meditation (+5 max SP)."
           },
           {
             "date": "1/28",
