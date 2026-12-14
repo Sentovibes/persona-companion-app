@@ -521,7 +521,7 @@
       4
      ],
      [
-      "No material needed",
+      "Skill Card",
       15
      ]
     ],
@@ -543,7 +543,7 @@
      ],
      [
       "Arms Master",
-      "",
+      "Pearl x10",
       ""
      ]
     ]
@@ -558,6 +558,9 @@
      "Shinshoudo Antiques: 1 for Cadenza",
      "Shinshoudo Antiques: 1 for Fierce Sutra",
      "Shinshoudo Antiques: 2 for Frolic",
+     "Shinshoudo Antiques: 1 for Invigorate 1",
+     "Shinshoudo Antiques: 5 for Invigorate 2",
+     "Shinshoudo Antiques: 7 for Invigorate 3",
      "Shinshoudo Antiques: 1 for King of Swords",
      "Shinshoudo Antiques: 1 for Knight of Swords",
      "Shinshoudo Antiques: 1 for Protection Sutra",
@@ -572,7 +575,10 @@
      "Shinshoudo Antiques: 2 for Kaleidoscope",
      "Shinshoudo Antiques: 1 for King of Coins",
      "Shinshoudo Antiques: 1 for Knight of Coins",
-     "Shinshoudo Antiques: 2 for Purifying Rice"
+     "Shinshoudo Antiques: 2 for Purifying Rice",
+     "Shinshoudo Antiques: 1 for Regenerate 1",
+     "Shinshoudo Antiques: 5 for Regenerate 2",
+     "Shinshoudo Antiques: 7 for Regenerate 3"
     ]
    ],
    [
@@ -580,7 +586,8 @@
     [
      "Shinshoudo Antiques: 1 for Attack Mirror",
      "Shinshoudo Antiques: 1 for Homunculus",
-     "Shinshoudo Antiques: 1 for Justice"
+     "Shinshoudo Antiques: 1 for Justice",
+     "Shinshoudo Antiques: 10 for Spell Master"
     ]
    ]
   ]
@@ -648,7 +655,7 @@
      ],
      [
       "No date listed",
-      15
+      9
      ]
     ],
     "first": [
@@ -723,7 +730,7 @@
       ""
      ],
      [
-      "Bisque Pied",
+      "Cobalt Legs",
       "",
       ""
      ]
@@ -753,8 +760,12 @@
       5
      ],
      [
+      "Skill Card",
+      13
+     ],
+     [
       "No material needed",
-      18
+      5
      ]
     ],
     "first": [
@@ -785,6 +796,11 @@
      ],
      [
       "Ailment Boost",
+      "Amethyst x10",
+      ""
+     ],
+     [
+      "Amrita Soda",
       "",
       ""
      ]
@@ -817,6 +833,7 @@
      "Mayoido Antiques: 1 for Fallen Noble Armor",
      "Mayoido Antiques: 1 for Gaia Dog Suit",
      "Mayoido Antiques: 1 for Kugelbein",
+     "Mayoido Antiques: 1 for Laevateinn",
      "Mayoido Antiques: 1 for Masakado's Hair",
      "Mayoido Antiques: 1 for Pandemonium",
      "Mayoido Antiques: 1 for Papillon Method",

@@ -65,7 +65,7 @@
    "request": 150,
    "trade": 73,
    "shuffle": 97,
-   "fusion": 174,
+   "fusion": 173,
    "shop": 316
   },
   "topAttack": [
@@ -104,12 +104,12 @@
   ],
   "sources": {
    "drop": 195,
-   "chest": 214,
-   "request": 95,
+   "chest": 215,
+   "request": 96,
    "trade": 216,
    "shuffle": 233,
    "fusion": 43,
-   "shop": 382
+   "shop": 379
   },
   "topAttack": [
    "Corpse Rod",

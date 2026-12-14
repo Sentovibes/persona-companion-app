@@ -56,7 +56,7 @@ object Shops {
     fun hasGuide(gameId: String): Boolean = gameId in SHOPS
 
     /** Shown above the Episode Aigis shop guide: only part of its trade list is known. */
-    const val AIGIS_NOTE = "Episode Aigis trades confirmed so far. This is a partial list: other armor, accessories and cards may be traded too."
+    const val AIGIS_NOTE = "Episode Aigis police station stock and antique trades confirmed so far. Some other items may also be available."
 
     /**
      * The items for the chosen P3R story. Episode Aigis entries replace main-story items with the

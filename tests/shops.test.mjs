@@ -103,6 +103,6 @@ test('Episode Aigis trades replace main-story items only in Aigis mode', () => {
     assert.equal(new Set(story.map(it => it.name)).size, new Set(all.map(it => it.name)).size);
     assert.ok(story.find(it => it.name === 'Metatronius').episodeAigis);
     const guide = plain(Shops.guide('p3r', aigis));
-    assert.deepEqual(guide.map(s => s.title), ['Mayoido Antiques']);
-    assert.equal(guide[0].groups.reduce((n, g) => n + g.entries.length, 0), aigis.length);
+    assert.deepEqual(guide.map(s => s.title), ['Police Station', 'Mayoido Antiques']);
+    assert.equal(guide.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.entries.length, 0), 0), aigis.length);
 });

@@ -132,7 +132,7 @@ const Shops = (() => {
         return out;
     }
 
-    const AIGIS_NOTE = 'Episode Aigis trades confirmed so far. This is a partial list: other armor, accessories and cards may be traded too.';
+    const AIGIS_NOTE = 'Episode Aigis police station stock and antique trades confirmed so far. Some other items may also be available.';
     /* Items for the chosen P3R story: Episode Aigis entries replace main-story items of the same name */
     function forStory(items, aigis) {
         const episode = items.filter(it => it.episodeAigis === true);
