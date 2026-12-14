@@ -346,7 +346,7 @@
             "date": "6/11",
             "title": "Fuuka joins S.E.E.S.",
             "category": "story",
-            "description": "Fuuka becomes your navigator, replacing Mitsuru in support. Mitsuru becomes a full front-line fighter on 6/13."
+            "description": "Fuuka has agreed to join; she becomes your navigator when Tartarus reopens on 6/13, and Mitsuru moves to the front line."
           },
           {
             "date": "6/12",
@@ -862,7 +862,7 @@
             "date": "9/2",
             "title": "Shinjiro joins S.E.E.S.",
             "category": "story",
-            "description": "Shinjiro returns to the team — a heavy physical attacker for the autumn stretch."
+            "description": "Shinjiro returns to the team — a heavy physical attacker for the autumn stretch. He can fight from 9/3."
           },
           {
             "date": "9/3",
@@ -2161,9 +2161,9 @@
           },
           {
             "date": "6/11",
-            "title": "Fuuka joins; FeMC Devil",
+            "title": "Fuuka agrees to join; FeMC Devil",
             "category": "story",
-            "description": "Fuuka joins S.E.E.S. and Mitsuru becomes a fighter. FeMC: final ¥10,000 to Tanaka starts the Devil link."
+            "description": "Fuuka becomes navigator when Tartarus reopens on 6/13, and Mitsuru moves to the front line. FeMC: final ¥10,000 to Tanaka starts the Devil link."
           },
           {
             "date": "6/12",
@@ -2679,7 +2679,7 @@
             "date": "9/2",
             "title": "Shinjiro joins S.E.E.S.",
             "category": "story",
-            "description": "Shinjiro returns to the team — a heavy physical attacker for the autumn stretch."
+            "description": "Shinjiro returns to the team — a heavy physical attacker for the autumn stretch. He can fight from 9/3."
           },
           {
             "date": "9/3",
@@ -3774,9 +3774,9 @@
           },
           {
             "date": "5/10",
-            "title": "Requests + Compendium open",
+            "title": "Requests open",
             "category": "unlock",
-            "description": "Elizabeth's Requests unlock today. Do Yukari's Pine Resin (Req 12) and Junpei's Handheld Game Console (Req 13) early; both are time-limited. Climb to 43F."
+            "description": "Elizabeth's Requests unlock today. Do Yukari's Pine Resin (Req 12) and Junpei's Handheld Game Console (Req 13) early; both are missable after 6/6. Climb to 43F."
           },
           {
             "date": "5/11",
@@ -3974,7 +3974,7 @@
             "date": "6/11",
             "title": "Fuuka joins S.E.E.S.",
             "category": "story",
-            "description": "Fuuka becomes your navigator, replacing Mitsuru in support. Mitsuru becomes a full front-line fighter on 6/13."
+            "description": "Fuuka has agreed to join; she becomes your navigator when Tartarus reopens on 6/13, and Mitsuru moves to the front line."
           },
           {
             "date": "6/12",
@@ -4178,7 +4178,7 @@
             "date": "7/14",
             "title": "Finals day 1: Dowsing",
             "category": "exam",
-            "description": "Answer: Dowsing. Finals run 7/14–7/18; weekdays are exam-only, and Saturday frees up after the morning session."
+            "description": "Answer: Dowsing. Finals run 7/14–7/18; 7/14–7/17 are exam-only. Sat 7/18 is the last exam morning, then Ken's intro after school; only the evening is free."
           },
           {
             "date": "7/15",
@@ -4268,7 +4268,7 @@
             "date": "7/29",
             "title": "Club training: Cerberus",
             "category": "event",
-            "description": "Daytime is club training. Evening: You're the Answer at the arcade (Academics). Story: Koromaru takes down a Shadow alone and awakens Cerberus — no Tartarus tonight."
+            "description": "Daytime is club training. Evening: You're the Answer at the arcade (Academics). Story: a rogue Shadow attacks Naganaki Shrine and Koromaru kills it alone but is hurt. He joins S.E.E.S. on 8/8."
           },
           {
             "date": "7/30",
@@ -4442,7 +4442,7 @@
             "date": "8/26",
             "title": "Film Festival: Koromaru",
             "category": "event",
-            "description": "Film Festival guest: Koromaru (+2 Courage). Max-link route: Mamoru (Star 5)."
+            "description": "Film Festival guest: Koromaru (Courage). Max-link route: Mamoru (Star 5)."
           },
           {
             "date": "8/27",
@@ -4460,7 +4460,7 @@
             "date": "8/29",
             "title": "Film Festival: Fuuka",
             "category": "event",
-            "description": "Film Festival guest: Fuuka (+2 Charm). Max-link route: old couple (Hierophant 8)."
+            "description": "Film Festival guest: Fuuka (Charm). Max-link route: old couple (Hierophant 8)."
           },
           {
             "date": "8/30",
@@ -4472,7 +4472,7 @@
             "date": "8/31",
             "title": "Last Film Festival day",
             "category": "event",
-            "description": "Final Film Festival day — guest: Ken (+2 Courage). Max-link route: Maiko (Hanged Man 10)."
+            "description": "Final Film Festival day — guest: Ken (Courage). A bonus showing with Shinjiro (Courage) comes on 9/23. Max-link route: Maiko (Hanged Man 10)."
           }
         ]
       },
