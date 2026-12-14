@@ -3666,9 +3666,9 @@
           },
           {
             "date": "4/23",
-            "title": "Track team opens (Chariot)",
+            "title": "Sports teams open (Chariot)",
             "category": "unlock",
-            "description": "Track & field accepts members today: join at the practice field (Chariot rank 1 with Kazushi). Evening: arcade High School of Youth (Charm)."
+            "description": "Sports teams accept members today: sign up in the 1F gym hallway (track, swimming or kendo) to start Kazushi's Chariot link (rank 1). Evening: arcade High School of Youth (Charm)."
           },
           {
             "date": "4/24",
@@ -3770,7 +3770,7 @@
             "date": "5/9",
             "title": "FULL MOON: Arcana Priestess",
             "category": "deadline",
-            "description": "The Priestess Shadow hijacks a monorail. Aim for level 8+ and bring healing items — this fight has a time limit. In the original versions Junpei starts absent; in Reload only the boss itself is timed."
+            "description": "The Priestess Shadow hijacks a monorail. Aim for level 11 or so and bring healing items. The run through the cars isn't timed, but the boss fight has a time limit that gets cut in half twice as its HP drops, so kill the summoned Shadows fast."
           },
           {
             "date": "5/10",
@@ -4218,9 +4218,9 @@
           },
           {
             "date": "7/21",
-            "title": "Yakushima: Aigis joins",
+            "title": "Yakushima: meet Aigis",
             "category": "story",
-            "description": "Fixed story day on the island: S.E.E.S. finds Aigis and she joins the team. No free slots. The beach request items (Seashell etc.) could only be picked up yesterday."
+            "description": "Fixed story day on the island: S.E.E.S. runs into a mysterious girl, Aigis, who later joins the team (playable from 7/24). No free slots. The beach request items (Seashell etc.) could only be picked up yesterday."
           },
           {
             "date": "7/22",
@@ -4322,7 +4322,7 @@
             "date": "8/6",
             "title": "FULL MOON: Chariot & Justice",
             "category": "deadline",
-            "description": "Two Shadows in an underground bunker, level 32 recommended. They combine into a stronger form — save your SP for the second phase. You also meet Strega for the first time."
+            "description": "Two Shadows in an underground bunker, level 32 recommended. They start fused as a tank and then split into Chariot and Justice; if you kill only one, the other revives it, so finish both off close together. You also meet Strega for the first time."
           },
           {
             "date": "8/7",
@@ -4508,7 +4508,7 @@
             "date": "9/5",
             "title": "FULL MOON: Hermit",
             "category": "deadline",
-            "description": "The Hermit Shadow at Club Escapade, level 40 recommended. It's Elec-themed — do not bring Elec-weak Personas. Junpei is unavailable in the original versions."
+            "description": "The Hermit Shadow at Club Escapade, level 40 recommended. It's Elec-themed, so don't bring Elec-weak Personas or party members. Junpei is missing for this operation."
           },
           {
             "date": "9/6",
@@ -4578,9 +4578,9 @@
           },
           {
             "date": "9/17",
-            "title": "Typhoon incoming",
+            "title": "Keisuke (Fortune 7)",
             "category": "event",
-            "description": "Typhoon starts tonight; the Velvet Room adds new special fusions. Keisuke (Fortune 7) after school."
+            "description": "Keisuke (Fortune 7) after school; evening: read with Fuuka. Free time stops tomorrow for three days, and new special fusions unlock in the Velvet Room on 9/18."
           },
           {
             "date": "9/18",
@@ -4590,15 +4590,15 @@
           },
           {
             "date": "9/19",
-            "title": "Typhoon day 2",
+            "title": "Forced skip (day 2)",
             "category": "event",
-            "description": "The storm keeps everyone in the dorm all day, with no Dark Hour trip. Nothing to do but advance — check the Velvet Room's new special fusions once it clears."
+            "description": "A forced skip day: you have no free time and no Dark Hour trip. Check the Velvet Room's new special fusions afterwards."
           },
           {
             "date": "9/20",
-            "title": "Typhoon day 3",
+            "title": "Forced skip (day 3)",
             "category": "event",
-            "description": "Last typhoon day, still fully locked. Tomorrow is a holiday: Shinjiro's Linked Episode 3 by day and a Chagall Cafe shift at night."
+            "description": "Last forced skip day, with no free time. Tomorrow is a holiday: Shinjiro's Linked Episode 3 by day and a Chagall Cafe shift at night."
           },
           {
             "date": "9/21",
@@ -5394,9 +5394,9 @@
           },
           {
             "date": "1/27",
-            "title": "Linked Episode",
+            "title": "Free time",
             "category": "tip",
-            "description": "Max-link route — After school: All Social Links, Linked Episodes, and Dorm events have been completed by this point. You should spend the rest of your time cleaning up any links that you might be behind on if you…"
+            "description": "Max-link route — After school: every Social Link, Linked Episode and dorm event should be done by now; catch up on any link you're behind on, otherwise raise a Persona's stats at the arcade; Evening: arcade (optional)"
           },
           {
             "date": "1/28",
