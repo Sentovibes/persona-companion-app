@@ -1544,8 +1544,8 @@
     "rank": 2,
     "power": 0,
     "accuracy": 100,
-    "effect": "Distresses all foes. (35% chance)",
-    "description": "Distresses all foes. (35% chance)",
+    "effect": "Distresses all foes. (40% chance)",
+    "description": "Distresses all foes. (40% chance)",
     "a": [
       "Eerie Sound",
       "ail",
@@ -1562,7 +1562,7 @@
       40
     ],
     "c": [
-      "Distresses all foes. (35% chance)",
+      "Distresses all foes. (40% chance)",
       "-",
       "-"
     ]
@@ -1672,8 +1672,8 @@
     "rank": 4,
     "power": 0,
     "accuracy": 100,
-    "effect": "Instills Fear in all foes. (40% chance)",
-    "description": "Instills Fear in all foes. (40% chance)",
+    "effect": "Instills Fear in all foes. (35% chance)",
+    "description": "Instills Fear in all foes. (35% chance)",
     "a": [
       "Evil Smile",
       "ail",
@@ -1690,7 +1690,7 @@
       35
     ],
     "c": [
-      "Instills Fear in all foes. (40% chance)",
+      "Instills Fear in all foes. (35% chance)",
       "-",
       "Mokoi"
     ]

@@ -392,8 +392,8 @@
     "rank": 0,
     "power": 200,
     "accuracy": 90,
-    "effect": "inflict medium physical damage to all enemies",
-    "description": "inflict medium physical damage to all enemies",
+    "effect": "inflict medium Almighty damage to all enemies",
+    "description": "inflict medium Almighty damage to all enemies",
     "a": [
       "Shake Off",
       "alm",
@@ -410,7 +410,7 @@
       0
     ],
     "c": [
-      "inflict medium physical damage to all enemies",
+      "inflict medium Almighty damage to all enemies",
       "-",
       "-"
     ]
@@ -1911,7 +1911,7 @@
       1,
       100,
       0,
-      40
+      25
     ],
     "c": [
       "Light: low chance of instant kill, 1 foe.",
@@ -2007,7 +2007,7 @@
       1,
       100,
       0,
-      40
+      60
     ],
     "c": [
       "Light: medium chance of instant kill, all foes.",
@@ -2103,7 +2103,7 @@
       1,
       100,
       0,
-      50
+      70
     ],
     "c": [
       "Light: instant kill to all foes with no Light resistance.",
@@ -2135,7 +2135,7 @@
       1,
       100,
       0,
-      40
+      25
     ],
     "c": [
       "Darkness: low chance of instant kill, 1 foe.",
@@ -2231,7 +2231,7 @@
       1,
       100,
       0,
-      40
+      60
     ],
     "c": [
       "Darkness: med chance of instant kill, all foes.",
@@ -2295,7 +2295,7 @@
       1,
       100,
       0,
-      50
+      70
     ],
     "c": [
       "Darkness: chance of reducing foes to 1/2 HP.",
@@ -2327,7 +2327,7 @@
       1,
       100,
       0,
-      50
+      70
     ],
     "c": [
       "Darkness: instant kill to all foes with no Darkness resistance.",
@@ -2359,7 +2359,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Makes 1 foe Panic.",
@@ -2391,7 +2391,7 @@
       1,
       100,
       0,
-      30
+      40
     ],
     "c": [
       "Makes all foes Panic.",
@@ -2423,7 +2423,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Instills Fear in 1 foe.",
@@ -2455,7 +2455,7 @@
       1,
       100,
       0,
-      30
+      40
     ],
     "c": [
       "Instills Fear in all foes.",
@@ -2519,7 +2519,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Enrages 1 target.",
@@ -2551,7 +2551,7 @@
       1,
       100,
       0,
-      30
+      40
     ],
     "c": [
       "Enrages all foes.",
@@ -2583,7 +2583,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Poisons 1 foe.",
@@ -2615,7 +2615,7 @@
       1,
       100,
       0,
-      30
+      50
     ],
     "c": [
       "Poisons all foes.",
@@ -2647,7 +2647,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Exhausts 1 foe.",
@@ -2679,7 +2679,7 @@
       1,
       100,
       0,
-      30
+      50
     ],
     "c": [
       "Exhausts all foes.",
@@ -2711,7 +2711,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Enervates 1 foe.",
@@ -2743,7 +2743,7 @@
       1,
       100,
       0,
-      30
+      50
     ],
     "c": [
       "Enervates all foes.",
@@ -2807,7 +2807,7 @@
       1,
       100,
       0,
-      40
+      70
     ],
     "c": [
       "Silences 1 foe.",
@@ -2839,7 +2839,7 @@
       1,
       100,
       0,
-      30
+      40
     ],
     "c": [
       "Silences all foes.",
@@ -4086,7 +4086,7 @@
       1,
       1,
       90,
-      30,
+      40,
       0
     ],
     "c": [
@@ -4166,7 +4166,7 @@
     "costType": "HP",
     "target": "All foes",
     "rank": 0,
-    "power": 1100,
+    "power": 900,
     "accuracy": 80,
     "effect": "Deals severe Phys damage to all foes with a high chance of instant kills.",
     "description": "Deals severe Phys damage to all foes with a high chance of instant kills.",
@@ -4178,7 +4178,7 @@
     "b": [
       0,
       25,
-      1100,
+      900,
       1,
       1,
       80,
@@ -4503,7 +4503,7 @@
       1,
       90,
       5,
-      20
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Poison.",
@@ -4535,7 +4535,7 @@
       1,
       90,
       5,
-      25
+      45
     ],
     "c": [
       "Deals medium Phys damage to 1 foe with a chance of Poison.",
@@ -4567,7 +4567,7 @@
       1,
       80,
       5,
-      15
+      30
     ],
     "c": [
       "Deals heavy Phys damage to all foes with a chance of Poison.",
@@ -4599,7 +4599,7 @@
       1,
       85,
       5,
-      25
+      55
     ],
     "c": [
       "Deals heavy Phys damage to all foes with a chance of Poison.",
@@ -4631,7 +4631,7 @@
       1,
       90,
       5,
-      20
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Panic.",
@@ -4663,7 +4663,7 @@
       1,
       80,
       5,
-      15
+      25
     ],
     "c": [
       "Deals medium Phys damage to all foes with a chance of Panic.",
@@ -4695,7 +4695,7 @@
       2,
       90,
       5,
-      15
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Rage.",
@@ -4727,7 +4727,7 @@
       1,
       80,
       5,
-      15
+      25
     ],
     "c": [
       "Deals medium Phys damage to all foes with a chance of Rage.",
@@ -4759,7 +4759,7 @@
       1,
       90,
       5,
-      20
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Silence.",
@@ -4791,7 +4791,7 @@
       1,
       80,
       5,
-      15
+      25
     ],
     "c": [
       "Deals medium Phys damage to all foes with a chance of Silence.",
@@ -4823,7 +4823,7 @@
       2,
       90,
       5,
-      15
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Fear.",
@@ -4855,7 +4855,7 @@
       2,
       90,
       5,
-      10
+      25
     ],
     "c": [
       "Deals med Phys damage to all foes 1x to 2x with a chance of Fear.",
@@ -4887,7 +4887,7 @@
       1,
       90,
       5,
-      20
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe with a chance of Enervation.",
@@ -4919,7 +4919,7 @@
       1,
       80,
       5,
-      15
+      25
     ],
     "c": [
       "Deals medium Phys damage to all foes with a chance of Enervation.",
@@ -4934,7 +4934,7 @@
     "costType": "HP",
     "target": "1 foe",
     "rank": 3.5,
-    "power": 80,
+    "power": 50,
     "accuracy": 90,
     "effect": "Deals light Phys damage to 1 foe 1x to 3x with a chance of Exhaustion.",
     "description": "Deals light Phys damage to 1 foe 1x to 3x with a chance of Exhaustion.",
@@ -4946,12 +4946,12 @@
     "b": [
       3.5,
       12,
-      80,
+      50,
       1,
       3,
       90,
       5,
-      10
+      35
     ],
     "c": [
       "Deals light Phys damage to 1 foe 1x to 3x with a chance of Exhaustion.",
@@ -4983,7 +4983,7 @@
       1,
       80,
       5,
-      15
+      25
     ],
     "c": [
       "Deals medium Phys damage to all foes with a chance of Exhaustion.",
@@ -5223,7 +5223,7 @@
     "target": "1 foe",
     "rank": 4.5,
     "power": 120,
-    "accuracy": 80,
+    "accuracy": 90,
     "effect": "Med Phys dmg, 1 foe. Bonus damage to foes that are Down.",
     "description": "Med Phys dmg, 1 foe. Bonus damage to foes that are Down.",
     "a": [
@@ -5237,7 +5237,7 @@
       120,
       1,
       1,
-      80,
+      90,
       5,
       1150
     ],
@@ -5255,7 +5255,7 @@
     "target": "1 foe",
     "rank": 6,
     "power": 350,
-    "accuracy": 80,
+    "accuracy": 90,
     "effect": "Hvy Phys dmg, 1 foe. Bonus damage to foes that are Down.",
     "description": "Hvy Phys dmg, 1 foe. Bonus damage to foes that are Down.",
     "a": [
@@ -5269,7 +5269,7 @@
       350,
       1,
       1,
-      80,
+      90,
       5,
       1150
     ],
@@ -8454,7 +8454,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 50,
+    "power": 100,
     "accuracy": 100,
     "effect": "Item Restores 100HP to an ally.",
     "description": "Item Restores 100HP to an ally.",
@@ -8466,7 +8466,7 @@
     "b": [
       0,
       0,
-      50,
+      100,
       1,
       1,
       100,
@@ -8486,7 +8486,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 100,
+    "power": 200,
     "accuracy": 100,
     "effect": "Restores 50 HP to all allies.",
     "description": "Restores 50 HP to all allies.",
@@ -8498,7 +8498,7 @@
     "b": [
       0,
       0,
-      100,
+      200,
       1,
       1,
       100,
@@ -8518,7 +8518,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 200,
+    "power": 400,
     "accuracy": 100,
     "effect": "Restores 20 SP to 1 ally.",
     "description": "Restores 20 SP to 1 ally.",
@@ -8530,7 +8530,7 @@
     "b": [
       0,
       0,
-      200,
+      400,
       1,
       1,
       100,
@@ -8614,7 +8614,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 50,
+    "power": 100,
     "accuracy": 100,
     "effect": "Item Restores 100HP to all allies.",
     "description": "Item Restores 100HP to all allies.",
@@ -8626,7 +8626,7 @@
     "b": [
       0,
       0,
-      50,
+      100,
       1,
       1,
       100,
@@ -8646,7 +8646,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 100,
+    "power": 200,
     "accuracy": 100,
     "effect": "Item Restores 200HP of all allies.",
     "description": "Item Restores 200HP of all allies.",
@@ -8658,7 +8658,7 @@
     "b": [
       0,
       0,
-      100,
+      200,
       1,
       1,
       100,
@@ -8678,7 +8678,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 200,
+    "power": 400,
     "accuracy": 100,
     "effect": "Restores 50 HP and cures status ailments for 1 ally.",
     "description": "Restores 50 HP and cures status ailments for 1 ally.",
@@ -8690,7 +8690,7 @@
     "b": [
       0,
       0,
-      200,
+      400,
       1,
       1,
       100,
@@ -9062,7 +9062,7 @@
     "costType": "",
     "target": "-",
     "rank": 0,
-    "power": 100,
+    "power": 120,
     "accuracy": 80,
     "effect": "Severely damages foes who are Feared.",
     "description": "Severely damages foes who are Feared.",
@@ -9074,7 +9074,7 @@
     "b": [
       0,
       0,
-      100,
+      120,
       1,
       1,
       80,

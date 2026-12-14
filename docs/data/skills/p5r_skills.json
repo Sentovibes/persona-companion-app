@@ -23,7 +23,7 @@
       1,
       99,
       0,
-      12
+      25
     ],
     "c": [
       "Deal light Fire damage to 1 foe.",
@@ -55,7 +55,7 @@
       1,
       99,
       0,
-      16
+      25
     ],
     "c": [
       "Deal medium Fire damage to 1 foe.",
@@ -87,7 +87,7 @@
       1,
       99,
       0,
-      22
+      25
     ],
     "c": [
       "Deal heavy Fire damage to 1 foe.",
@@ -119,7 +119,7 @@
       1,
       95,
       0,
-      10
+      20
     ],
     "c": [
       "Deal light Fire damage to all foes.",
@@ -151,7 +151,7 @@
       1,
       95,
       0,
-      14
+      20
     ],
     "c": [
       "Deal medium Fire damage to all foes.",
@@ -215,7 +215,7 @@
       1,
       99,
       0,
-      12
+      25
     ],
     "c": [
       "Deal light Ice damage to 1 foe.",
@@ -247,7 +247,7 @@
       1,
       99,
       0,
-      16
+      25
     ],
     "c": [
       "Deal medium Ice damage to 1 foe.",
@@ -279,7 +279,7 @@
       1,
       99,
       0,
-      22
+      25
     ],
     "c": [
       "Deal heavy Ice damage to 1 foe.",
@@ -311,7 +311,7 @@
       1,
       95,
       0,
-      10
+      20
     ],
     "c": [
       "Deal light Ice damage to all foes.",
@@ -343,7 +343,7 @@
       1,
       95,
       0,
-      14
+      20
     ],
     "c": [
       "Deal medium Ice damage to all foes.",
@@ -599,7 +599,7 @@
       1,
       99,
       0,
-      12
+      25
     ],
     "c": [
       "Deal light Electric damage to 1 foe.",
@@ -631,7 +631,7 @@
       1,
       99,
       0,
-      16
+      25
     ],
     "c": [
       "Deal medium Electric damage to 1 foe.",
@@ -663,7 +663,7 @@
       1,
       99,
       0,
-      22
+      25
     ],
     "c": [
       "Deal heavy Electric damage to 1 foe.",
@@ -695,7 +695,7 @@
       1,
       95,
       0,
-      10
+      20
     ],
     "c": [
       "Deal light Electric damage to all foes.",
@@ -727,7 +727,7 @@
       1,
       95,
       0,
-      14
+      20
     ],
     "c": [
       "Deal medium Electric damage to all foes.",
@@ -823,7 +823,7 @@
       1,
       100,
       0,
-      60
+      50
     ],
     "c": [
       "Medium chance of instantly killing 1 foe.",
@@ -887,7 +887,7 @@
       1,
       100,
       0,
-      60
+      50
     ],
     "c": [
       "Medium chance of instantly killing all foes.",
@@ -1143,7 +1143,7 @@
       1,
       100,
       0,
-      60
+      50
     ],
     "c": [
       "Medium chance of instantly killing 1 foe.",
@@ -1154,7 +1154,7 @@
   "62": {
     "name": "Mamudo",
     "element": "Curse",
-    "cost": 18,
+    "cost": 14,
     "costType": "SP",
     "target": "All foes",
     "rank": 3,
@@ -1169,7 +1169,7 @@
     ],
     "b": [
       3,
-      1018,
+      1014,
       0,
       1,
       1,
@@ -1207,7 +1207,7 @@
       1,
       100,
       0,
-      60
+      50
     ],
     "c": [
       "Medium chance of instantly killing all foes.",
@@ -1890,7 +1890,7 @@
   "86": {
     "name": "Makajama",
     "element": "Ailment",
-    "cost": 5,
+    "cost": 3,
     "costType": "SP",
     "target": "1 foe",
     "rank": 1,
@@ -1905,7 +1905,7 @@
     ],
     "b": [
       1,
-      1005,
+      1003,
       0,
       1,
       1,
@@ -1954,7 +1954,7 @@
   "89": {
     "name": "Famine's Scream",
     "element": "Ailment",
-    "cost": 12,
+    "cost": 8,
     "costType": "SP",
     "target": "All foes",
     "rank": 99,
@@ -1969,7 +1969,7 @@
     ],
     "b": [
       99,
-      1012,
+      1008,
       0,
       1,
       1,
@@ -2981,7 +2981,7 @@
     "cost": 48,
     "costType": "SP",
     "target": "1 foe",
-    "rank": 8,
+    "rank": 99,
     "power": 230,
     "accuracy": 98,
     "effect": "Deal severe Almighty damage to 1 foe.",
@@ -2992,7 +2992,7 @@
       "1 foe"
     ],
     "b": [
-      8,
+      99,
       1048,
       230,
       1,
@@ -3367,7 +3367,7 @@
     "target": "1 foe",
     "rank": 7,
     "power": 300,
-    "accuracy": 90,
+    "accuracy": 85,
     "effect": "Deal severe Phys damage to 1 foe.",
     "description": "Deal severe Phys damage to 1 foe.",
     "a": [
@@ -3381,7 +3381,7 @@
       300,
       1,
       1,
-      90,
+      85,
       25,
       0
     ],
@@ -3446,7 +3446,7 @@
       1,
       1,
       75,
-      50,
+      45,
       0
     ],
     "c": [
@@ -3478,7 +3478,7 @@
       1,
       1,
       75,
-      55,
+      45,
       0
     ],
     "c": [
@@ -3798,7 +3798,7 @@
       1,
       1,
       90,
-      20,
+      30,
       0
     ],
     "c": [
@@ -4115,7 +4115,7 @@
       5,
       17,
       20,
-      3,
+      2,
       4,
       70,
       10,
@@ -4150,7 +4150,7 @@
       1,
       2,
       80,
-      5,
+      10,
       0
     ],
     "c": [
@@ -4449,7 +4449,7 @@
   },
   "265": {
     "name": "Dream Needle",
-    "element": "Phys",
+    "element": "Gun",
     "cost": 8,
     "costType": "HP",
     "target": "1 foe",
@@ -4460,7 +4460,7 @@
     "description": "Deal light Gun damage and inflict Sleep (medium odds) to 1 foe.",
     "a": [
       "Dream Needle",
-      "phy",
+      "gun",
       "1 foe"
     ],
     "b": [
@@ -12101,9 +12101,9 @@
     "cost": 50,
     "costType": "SP",
     "target": "All foes",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 99,
+    "power": 220,
+    "accuracy": 95,
     "effect": "Severe Almighty dmg to all foes.",
     "description": "Severe Almighty dmg to all foes.",
     "a": [
@@ -12112,12 +12112,12 @@
       "All foes"
     ],
     "b": [
-      5,
+      99,
       1050,
-      0,
+      220,
       1,
       1,
-      100,
+      95,
       0,
       0
     ],
@@ -12165,9 +12165,9 @@
     "cost": 20,
     "costType": "HP",
     "target": "All foes",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 99,
+    "power": 300,
+    "accuracy": 80,
     "effect": "Severe Phys dmg to all foes with high chance of Critical 1-2 times.",
     "description": "Severe Phys dmg to all foes with high chance of Critical 1-2 times.",
     "a": [
@@ -12176,13 +12176,13 @@
       "All foes"
     ],
     "b": [
-      5,
+      99,
       20,
-      0,
+      300,
       1,
-      1,
-      100,
-      0,
+      2,
+      80,
+      30,
       0
     ],
     "c": [
@@ -12357,9 +12357,9 @@
     "cost": 20,
     "costType": "HP",
     "target": "1 foe",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 7,
+    "power": 300,
+    "accuracy": 90,
     "effect": "Severe Phys dmg to one foe. Medium chance of Fear.",
     "description": "Severe Phys dmg to one foe. Medium chance of Fear.",
     "a": [
@@ -12368,14 +12368,14 @@
       "1 foe"
     ],
     "b": [
-      5,
+      7,
       20,
-      0,
+      300,
       1,
       1,
-      100,
-      0,
-      0
+      90,
+      5,
+      55
     ],
     "c": [
       "Severe Phys dmg to one foe. Medium chance of Fear.",
@@ -12389,9 +12389,9 @@
     "cost": 12,
     "costType": "HP",
     "target": "1 foe",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 4,
+    "power": 50,
+    "accuracy": 90,
     "effect": "Light Gun dmg to one foe 2 times.",
     "description": "Light Gun dmg to one foe 2 times.",
     "a": [
@@ -12400,13 +12400,13 @@
       "1 foe"
     ],
     "b": [
-      5,
+      4,
       12,
-      0,
-      1,
-      1,
-      100,
-      0,
+      50,
+      2,
+      2,
+      90,
+      5,
       0
     ],
     "c": [
@@ -12517,9 +12517,9 @@
     "cost": 16,
     "costType": "HP",
     "target": "1 foe",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 6,
+    "power": 30,
+    "accuracy": 90,
     "effect": "Deal light Phys damage to 1 foe 3 to 4 times.",
     "description": "Deal light Phys damage to 1 foe 3 to 4 times.",
     "a": [
@@ -12528,13 +12528,13 @@
       "1 foe"
     ],
     "b": [
-      5,
+      6,
       16,
-      0,
-      1,
-      1,
-      100,
-      0,
+      30,
+      3,
+      4,
+      90,
+      5,
       0
     ],
     "c": [
@@ -12581,7 +12581,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 6,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Gun damage +50%",
@@ -12592,14 +12592,14 @@
       "Self"
     ],
     "b": [
-      5,
+      6,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      1150
     ],
     "c": [
       "Passive skill: Gun damage +50%",
@@ -12613,7 +12613,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 3,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Gun damage +25%",
@@ -12624,14 +12624,14 @@
       "Self"
     ],
     "b": [
-      5,
+      3,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      1125
     ],
     "c": [
       "Passive skill: Gun damage +25%",
@@ -12674,10 +12674,10 @@
   "1221": {
     "name": "Holy Benevolence",
     "element": "Recovery",
-    "cost": 26,
+    "cost": 27,
     "costType": "SP",
     "target": "All allies",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Revives all fallen allies to full HP.",
@@ -12688,8 +12688,8 @@
       "All allies"
     ],
     "b": [
-      5,
-      1026,
+      99,
+      1027,
       0,
       1,
       1,
@@ -12709,7 +12709,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Restores 25% HP each turn in battle.",
@@ -12720,14 +12720,14 @@
       "Self"
     ],
     "b": [
-      5,
+      99,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      25
     ],
     "c": [
       "Passive skill: Restores 25% HP each turn in battle.",
@@ -12741,7 +12741,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Restores 15% HP and 15 SP each turn in battle.",
@@ -12752,14 +12752,14 @@
       "Self"
     ],
     "b": [
-      5,
+      99,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      15
     ],
     "c": [
       "Passive skill: Restores 15% HP and 15 SP each turn in battle.",
@@ -12870,8 +12870,8 @@
     "costType": "HP",
     "target": "1 foe",
     "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "power": 40,
+    "accuracy": 90,
     "effect": "Light Phys dmg to one foe 1-3 times.",
     "description": "Light Phys dmg to one foe 1-3 times.",
     "a": [
@@ -12882,11 +12882,11 @@
     "b": [
       5,
       14,
-      0,
+      40,
       1,
-      1,
-      100,
-      0,
+      3,
+      90,
+      5,
       0
     ],
     "c": [
@@ -12901,7 +12901,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 6,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Greatly decreases Accuracy of all foes' attacks except Almighty when surrounded.",
@@ -12912,14 +12912,14 @@
       "Self"
     ],
     "b": [
-      5,
+      6,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      1033
     ],
     "c": [
       "Passive skill: Greatly decreases Accuracy of all foes' attacks except Almighty when surrounded.",
@@ -12997,9 +12997,9 @@
     "cost": 40,
     "costType": "SP",
     "target": "All foes",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 99,
+    "power": 120,
+    "accuracy": 95,
     "effect": "Heavy Almighty dmg to all foes 3 times.",
     "description": "Heavy Almighty dmg to all foes 3 times.",
     "a": [
@@ -13008,12 +13008,12 @@
       "All foes"
     ],
     "b": [
-      5,
+      99,
       1040,
-      0,
-      1,
-      1,
-      100,
+      120,
+      3,
+      3,
+      95,
       0,
       0
     ],
@@ -13029,7 +13029,7 @@
     "cost": 24,
     "costType": "SP",
     "target": "All allies",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Restores 50% HP and increases ATK/DEF/ACC/EV for allies.",
@@ -13040,14 +13040,14 @@
       "All allies"
     ],
     "b": [
-      5,
+      99,
       1024,
       0,
       1,
       1,
       100,
       0,
-      0
+      50
     ],
     "c": [
       "Restores 50% HP and increases ATK/DEF/ACC/EV for allies.",
@@ -13061,7 +13061,7 @@
     "cost": 4,
     "costType": "SP",
     "target": "All foes",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "High chance of inflicting Sleep to all foes.",
@@ -13072,14 +13072,14 @@
       "All foes"
     ],
     "b": [
-      5,
+      99,
       1004,
       0,
       1,
       1,
       100,
       0,
-      0
+      90
     ],
     "c": [
       "High chance of inflicting Sleep to all foes.",
@@ -13125,9 +13125,9 @@
     "cost": 10,
     "costType": "HP",
     "target": "1 foe",
-    "rank": 5,
-    "power": 0,
-    "accuracy": 100,
+    "rank": 3,
+    "power": 100,
+    "accuracy": 85,
     "effect": "Medium Phys dmg to one foe.",
     "description": "Medium Phys dmg to one foe.",
     "a": [
@@ -13136,13 +13136,13 @@
       "1 foe"
     ],
     "b": [
-      5,
+      3,
       10,
-      0,
-      1,
-      1,
       100,
-      0,
+      1,
+      1,
+      85,
+      20,
       0
     ],
     "c": [
@@ -13445,7 +13445,7 @@
     "cost": 0,
     "costType": "",
     "target": "Self",
-    "rank": 5,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Passive skill: Strengthens all attacks. Can stack.",
@@ -13456,14 +13456,14 @@
       "Self"
     ],
     "b": [
-      5,
+      99,
       0,
       0,
       1,
       1,
       100,
       0,
-      0
+      1125
     ],
     "c": [
       "Passive skill: Strengthens all attacks. Can stack.",
@@ -13509,7 +13509,7 @@
     "cost": 4,
     "costType": "SP",
     "target": "Self",
-    "rank": 3,
+    "rank": 2,
     "power": 0,
     "accuracy": 100,
     "effect": "Raise chance of being targeted by foes for 3 turns.",
@@ -13520,14 +13520,14 @@
       "Self"
     ],
     "b": [
-      3,
+      2,
       1004,
       0,
       1,
       1,
       100,
       0,
-      4
+      1130
     ],
     "c": [
       "Raise chance of being targeted by foes for 3 turns.",
@@ -13541,7 +13541,7 @@
     "cost": 4,
     "costType": "SP",
     "target": "Self",
-    "rank": 3,
+    "rank": 2,
     "power": 0,
     "accuracy": 100,
     "effect": "Lower chance of being targeted by foes for 3 turns.",
@@ -13552,14 +13552,14 @@
       "Self"
     ],
     "b": [
-      3,
+      2,
       1004,
       0,
       1,
       1,
       100,
       0,
-      4
+      1130
     ],
     "c": [
       "Lower chance of being targeted by foes for 3 turns.",
@@ -13569,29 +13569,29 @@
   },
   "1249": {
     "name": "Champion's Cup",
-    "element": "Support",
+    "element": "Recovery",
     "cost": 10,
     "costType": "SP",
     "target": "1 ally",
-    "rank": 4,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Restore medium HP and increase Attack power for 3 turns.",
     "description": "Restore medium HP and increase Attack power for 3 turns.",
     "a": [
       "Champion's Cup",
-      "sup",
+      "rec",
       "1 ally"
     ],
     "b": [
-      4,
+      99,
       1010,
       0,
       1,
       1,
       100,
       0,
-      10
+      0
     ],
     "c": [
       "Restore medium HP and increase Attack power for 3 turns.",
@@ -13605,7 +13605,7 @@
     "cost": 22,
     "costType": "SP",
     "target": "1 ally",
-    "rank": 6,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Form a barrier that absorbs 1 non-Almighty attack.",
@@ -13616,14 +13616,14 @@
       "1 ally"
     ],
     "b": [
-      6,
+      99,
       1022,
       0,
       1,
       1,
       100,
       0,
-      22
+      0
     ],
     "c": [
       "Form a barrier that absorbs 1 non-Almighty attack.",
@@ -13634,10 +13634,10 @@
   "1251": {
     "name": "Vault Guardian",
     "element": "Support",
-    "cost": 24,
+    "cost": 20,
     "costType": "SP",
     "target": "All allies",
-    "rank": 6,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Increase Defense for all allies for 3 turns.",
@@ -13648,14 +13648,14 @@
       "All allies"
     ],
     "b": [
-      6,
-      1024,
+      99,
+      1020,
       0,
       1,
       1,
       100,
       0,
-      24
+      0
     ],
     "c": [
       "Increase Defense for all allies for 3 turns.",
@@ -13665,29 +13665,29 @@
   },
   "1252": {
     "name": "Wings of Wisdom",
-    "element": "Recovery",
-    "cost": 18,
+    "element": "Support",
+    "cost": 10,
     "costType": "SP",
     "target": "All allies",
-    "rank": 6,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Cure all non-special ailments for all allies.",
     "description": "Cure all non-special ailments for all allies.",
     "a": [
       "Wings of Wisdom",
-      "rec",
+      "sup",
       "All allies"
     ],
     "b": [
-      6,
-      1018,
+      99,
+      1010,
       0,
       1,
       1,
       100,
       0,
-      18
+      0
     ],
     "c": [
       "Cure all non-special ailments for all allies.",
@@ -13701,7 +13701,7 @@
     "cost": 15,
     "costType": "SP",
     "target": "1 ally",
-    "rank": 7,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Next magical attack deals 2.5x damage for 1 ally.",
@@ -13712,14 +13712,14 @@
       "1 ally"
     ],
     "b": [
-      7,
+      99,
       1015,
       0,
       1,
       1,
       100,
       0,
-      15
+      0
     ],
     "c": [
       "Next magical attack deals 2.5x damage for 1 ally.",
@@ -13733,7 +13733,7 @@
     "cost": 20,
     "costType": "SP",
     "target": "All allies",
-    "rank": 7,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Increase Hit/Evasion rate for all allies for 3 turns.",
@@ -13744,14 +13744,14 @@
       "All allies"
     ],
     "b": [
-      7,
+      99,
       1020,
       0,
       1,
       1,
       100,
       0,
-      20
+      0
     ],
     "c": [
       "Increase Hit/Evasion rate for all allies for 3 turns.",
@@ -13765,7 +13765,7 @@
     "cost": 15,
     "costType": "SP",
     "target": "1 ally",
-    "rank": 8,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Next physical or gun attack deals 2.5x damage for 1 ally.",
@@ -13776,14 +13776,14 @@
       "1 ally"
     ],
     "b": [
-      8,
+      99,
       1015,
       0,
       1,
       1,
       100,
       0,
-      15
+      0
     ],
     "c": [
       "Next physical or gun attack deals 2.5x damage for 1 ally.",
@@ -13793,29 +13793,29 @@
   },
   "1256": {
     "name": "Guiding Tendril",
-    "element": "Support",
-    "cost": 18,
+    "element": "Almighty",
+    "cost": 20,
     "costType": "SP",
     "target": "All foes",
-    "rank": 8,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
     "description": "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
     "a": [
       "Guiding Tendril",
-      "sup",
+      "alm",
       "All foes"
     ],
     "b": [
-      8,
-      1018,
+      99,
+      1020,
       0,
-      1,
-      1,
+      3,
+      3,
       100,
-      0,
-      18
+      90,
+      100
     ],
     "c": [
       "High chance to inflict Dizzy on all foes. Downs susceptible foes.",
@@ -13829,7 +13829,7 @@
     "cost": 80,
     "costType": "SP",
     "target": "All allies",
-    "rank": 9,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Next physical attack deals 2.5x damage for all allies.",
@@ -13840,14 +13840,14 @@
       "All allies"
     ],
     "b": [
-      9,
+      99,
       1080,
       0,
       1,
       1,
       100,
       0,
-      80
+      0
     ],
     "c": [
       "Next physical attack deals 2.5x damage for all allies.",
@@ -13861,7 +13861,7 @@
     "cost": 80,
     "costType": "SP",
     "target": "All allies",
-    "rank": 9,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Next magical attack deals 2.5x damage for all allies.",
@@ -13872,14 +13872,14 @@
       "All allies"
     ],
     "b": [
-      9,
+      99,
       1080,
       0,
       1,
       1,
       100,
       0,
-      80
+      0
     ],
     "c": [
       "Next magical attack deals 2.5x damage for all allies.",
@@ -13890,10 +13890,10 @@
   "1259": {
     "name": "Hyakka Ryouran",
     "element": "Support",
-    "cost": 96,
+    "cost": 90,
     "costType": "SP",
     "target": "All allies",
-    "rank": 9,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Increase Attack, Defense, and Agility for all allies for 3 turns.",
@@ -13904,14 +13904,14 @@
       "All allies"
     ],
     "b": [
-      9,
-      1096,
+      99,
+      1090,
       0,
       1,
       1,
       100,
       0,
-      96
+      0
     ],
     "c": [
       "Increase Attack, Defense, and Agility for all allies for 3 turns.",
@@ -13925,7 +13925,7 @@
     "cost": 90,
     "costType": "SP",
     "target": "All foes",
-    "rank": 9,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Decrease Attack, Defense, and Agility for all foes for 3 turns.",
@@ -13936,14 +13936,14 @@
       "All foes"
     ],
     "b": [
-      9,
+      99,
       1090,
       0,
       1,
       1,
       100,
       0,
-      90
+      0
     ],
     "c": [
       "Decrease Attack, Defense, and Agility for all foes for 3 turns.",
@@ -13957,7 +13957,7 @@
     "cost": 95,
     "costType": "SP",
     "target": "All allies",
-    "rank": 9,
+    "rank": 99,
     "power": 0,
     "accuracy": 100,
     "effect": "Create shields on all allies to repel 1 Phys or Magic attack.",
@@ -13968,14 +13968,14 @@
       "All allies"
     ],
     "b": [
-      9,
+      99,
       1095,
       0,
       1,
       1,
       100,
       0,
-      95
+      0
     ],
     "c": [
       "Create shields on all allies to repel 1 Phys or Magic attack.",
@@ -13989,9 +13989,9 @@
     "cost": 99,
     "costType": "SP",
     "target": "1 foe",
-    "rank": 9,
-    "power": 550,
-    "accuracy": 98,
+    "rank": 99,
+    "power": 900,
+    "accuracy": 90,
     "effect": "Deal colossal Almighty damage to 1 foe. More damage if foe is Down.",
     "description": "Deal colossal Almighty damage to 1 foe. More damage if foe is Down.",
     "a": [
@@ -14000,14 +14000,14 @@
       "1 foe"
     ],
     "b": [
-      9,
+      99,
       1099,
-      550,
+      900,
       1,
       1,
-      98,
+      90,
       0,
-      99
+      1250
     ],
     "c": [
       "Deal colossal Almighty damage to 1 foe. More damage if foe is Down.",
@@ -14021,9 +14021,9 @@
     "cost": 25,
     "costType": "HP",
     "target": "1 foe",
-    "rank": 9,
+    "rank": 99,
     "power": 300,
-    "accuracy": 95,
+    "accuracy": 90,
     "effect": "Deal severe Physical damage to 1 foe twice.",
     "description": "Deal severe Physical damage to 1 foe twice.",
     "a": [
@@ -14032,14 +14032,14 @@
       "1 foe"
     ],
     "b": [
-      9,
+      99,
       25,
       300,
       2,
-      1,
-      95,
-      0,
-      25
+      2,
+      90,
+      30,
+      0
     ],
     "c": [
       "Deal severe Physical damage to 1 foe twice.",
@@ -14053,9 +14053,9 @@
     "cost": 16,
     "costType": "HP",
     "target": "All foes",
-    "rank": 9,
-    "power": 150,
-    "accuracy": 90,
+    "rank": 99,
+    "power": 80,
+    "accuracy": 55,
     "effect": "Deal medium Physical damage to all foes 1 to 5 times. High critical rate.",
     "description": "Deal medium Physical damage to all foes 1 to 5 times. High critical rate.",
     "a": [
@@ -14064,19 +14064,83 @@
       "All foes"
     ],
     "b": [
-      9,
+      99,
       16,
-      150,
-      5,
+      80,
       1,
-      90,
-      0,
-      16
+      1,
+      55,
+      40,
+      0
     ],
     "c": [
       "Deal medium Physical damage to all foes 1 to 5 times. High critical rate.",
       "-",
       "Morgana 3rd Tier (Diego)"
+    ]
+  },
+  "3003": {
+    "name": "Zenith Defense",
+    "element": "Passive",
+    "cost": 0,
+    "costType": "",
+    "target": "Self",
+    "rank": 1,
+    "power": 0,
+    "accuracy": 0,
+    "effect": "Nullifies all non-Almighty attacks while in a pinch.",
+    "description": "Nullifies all non-Almighty attacks while in a pinch.",
+    "a": [
+      "Zenith Defense",
+      "pas",
+      "Self"
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "c": [
+      "Nullifies all non-Almighty attacks while in a pinch.",
+      "-",
+      "Zenith Defense"
+    ]
+  },
+  "3004": {
+    "name": "Rage Atk Up",
+    "element": "Passive",
+    "cost": 0,
+    "costType": "",
+    "target": "Self",
+    "rank": 1,
+    "power": 0,
+    "accuracy": 0,
+    "effect": "Increases attack power when afflicted with Rage.",
+    "description": "Increases attack power when afflicted with Rage.",
+    "a": [
+      "Rage Atk Up",
+      "pas",
+      "Self"
+    ],
+    "b": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "c": [
+      "Increases attack power when afflicted with Rage.",
+      "-",
+      "Raging Wristband"
     ]
   }
 }

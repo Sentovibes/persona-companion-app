@@ -5640,8 +5640,8 @@
     "rank": 0,
     "power": 80,
     "accuracy": 100,
-    "effect": "Halves all foes' HP via Light magic.",
-    "description": "Halves all foes' HP via Light magic.",
+    "effect": "Halves all foes' HP.",
+    "description": "Halves all foes' HP.",
     "a": [
       "Justice",
       "pie",
@@ -5658,7 +5658,7 @@
       0
     ],
     "c": [
-      "Halves all foes' HP via Light magic.",
+      "Halves all foes' HP.",
       "-",
       "-"
     ]
@@ -5704,8 +5704,8 @@
     "rank": 0,
     "power": 300,
     "accuracy": 100,
-    "effect": "Deals heavy Strike damage to all foes.",
-    "description": "Deals heavy Strike damage to all foes.",
+    "effect": "Deals heavy Pierce damage to 1 foe.",
+    "description": "Deals heavy Pierce damage to 1 foe.",
     "a": [
       "Shadow Hound",
       "pie",
@@ -5722,7 +5722,7 @@
       80
     ],
     "c": [
-      "Deals heavy Strike damage to all foes.",
+      "Deals heavy Pierce damage to 1 foe.",
       "-",
       "-"
     ]
@@ -6280,8 +6280,8 @@
     "rank": 0,
     "power": 100,
     "accuracy": 100,
-    "effect": "Heavy Pierce dmg to all foes, ignoring resistances. Ignores orders for a time.",
-    "description": "Heavy Pierce dmg to all foes, ignoring resistances. Ignores orders for a time.",
+    "effect": "Heavy Strike dmg to all foes, ignoring resistances. Ignores orders for a time.",
+    "description": "Heavy Strike dmg to all foes, ignoring resistances. Ignores orders for a time.",
     "a": [
       "Orgia Mode B",
       "str",
@@ -6298,7 +6298,7 @@
       0
     ],
     "c": [
-      "Heavy Pierce dmg to all foes, ignoring resistances. Ignores orders for a time.",
+      "Heavy Strike dmg to all foes, ignoring resistances. Ignores orders for a time.",
       "-",
       "-"
     ]
@@ -7016,8 +7016,8 @@
     "rank": 0,
     "power": 0,
     "accuracy": 100,
-    "effect": "Deals severe Dark damage and inflicts Fear on all foes.",
-    "description": "Deals severe Dark damage and inflicts Fear on all foes.",
+    "effect": "Deals severe Almighty damage and inflicts Fear on all foes.",
+    "description": "Deals severe Almighty damage and inflicts Fear on all foes.",
     "a": [
       "Invitation to Chaos",
       "alm",
@@ -7034,7 +7034,7 @@
       0
     ],
     "c": [
-      "Deals severe Dark damage and inflicts Fear on all foes.",
+      "Deals severe Almighty damage and inflicts Fear on all foes.",
       "-",
       "-"
     ]
@@ -7112,8 +7112,8 @@
     "rank": 0,
     "power": 60,
     "accuracy": 99,
-    "effect": "Deals heavy Strike damage to 1 foe with chance of Charm.",
-    "description": "Deals heavy Strike damage to 1 foe with chance of Charm.",
+    "effect": "Deals heavy Almighty damage to all foes with chance of Charm.",
+    "description": "Deals heavy Almighty damage to all foes with chance of Charm.",
     "a": [
       "Heartbreaker",
       "alm",
@@ -7130,7 +7130,7 @@
       100
     ],
     "c": [
-      "Deals heavy Strike damage to 1 foe with chance of Charm.",
+      "Deals heavy Almighty damage to all foes with chance of Charm.",
       "-",
       "-"
     ]
@@ -7362,14 +7362,14 @@
   "334": {
     "name": "Frag Grenade",
     "element": "Fire",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 foe",
     "rank": 0,
     "power": 300,
     "accuracy": 99,
-    "effect": "Deals medium Fire damage to all foes.",
-    "description": "Deals medium Fire damage to all foes.",
+    "effect": "Deals medium Fire damage to 1 foe.",
+    "description": "Deals medium Fire damage to 1 foe.",
     "a": [
       "Frag Grenade",
       "fir",
@@ -7386,7 +7386,7 @@
       0
     ],
     "c": [
-      "Deals medium Fire damage to all foes.",
+      "Deals medium Fire damage to 1 foe.",
       "-",
       "-"
     ]
@@ -7394,14 +7394,14 @@
   "335": {
     "name": "Lightning Grenade",
     "element": "Elec",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 foe",
     "rank": 0,
     "power": 250,
     "accuracy": 99,
-    "effect": "Deals medium Electric damage to all foes.",
-    "description": "Deals medium Electric damage to all foes.",
+    "effect": "Deals medium Electric damage to 1 foe.",
+    "description": "Deals medium Electric damage to 1 foe.",
     "a": [
       "Lightning Grenade",
       "ele",
@@ -7418,7 +7418,7 @@
       50
     ],
     "c": [
-      "Deals medium Electric damage to all foes.",
+      "Deals medium Electric damage to 1 foe.",
       "-",
       "-"
     ]
@@ -7426,8 +7426,8 @@
   "336": {
     "name": "Flash Grenade",
     "element": "Almighty",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "All foes",
     "rank": 0,
     "power": 100,
@@ -7458,14 +7458,14 @@
   "337": {
     "name": "Flame Grenade",
     "element": "Fire",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 foe",
     "rank": 0,
     "power": 350,
     "accuracy": 99,
-    "effect": "Deals medium Fire damage to all foes with chance of Burn.",
-    "description": "Deals medium Fire damage to all foes with chance of Burn.",
+    "effect": "Deals medium Fire damage to 1 foe with chance of Burn.",
+    "description": "Deals medium Fire damage to 1 foe with chance of Burn.",
     "a": [
       "Flame Grenade",
       "fir",
@@ -7482,7 +7482,7 @@
       0
     ],
     "c": [
-      "Deals medium Fire damage to all foes with chance of Burn.",
+      "Deals medium Fire damage to 1 foe with chance of Burn.",
       "-",
       "-"
     ]
@@ -7490,14 +7490,14 @@
   "338": {
     "name": "Shock Grenade",
     "element": "Elec",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 foe",
     "rank": 0,
     "power": 300,
     "accuracy": 99,
-    "effect": "Deals medium Electric damage to all foes with chance of Shock.",
-    "description": "Deals medium Electric damage to all foes with chance of Shock.",
+    "effect": "Deals medium Electric damage to 1 foe with chance of Shock.",
+    "description": "Deals medium Electric damage to 1 foe with chance of Shock.",
     "a": [
       "Shock Grenade",
       "ele",
@@ -7514,7 +7514,7 @@
       70
     ],
     "c": [
-      "Deals medium Electric damage to all foes with chance of Shock.",
+      "Deals medium Electric damage to 1 foe with chance of Shock.",
       "-",
       "-"
     ]
@@ -7522,8 +7522,8 @@
   "339": {
     "name": "EX Flash Grenade",
     "element": "Almighty",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "All foes",
     "rank": 0,
     "power": 200,
@@ -7554,8 +7554,8 @@
   "340": {
     "name": "Weakness Scan",
     "element": "Almighty",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "All foes",
     "rank": 0,
     "power": 0,
@@ -7586,8 +7586,8 @@
   "341": {
     "name": "Potent Stim Injection",
     "element": "Support",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 ally",
     "rank": 0,
     "power": 100,
@@ -7618,8 +7618,8 @@
   "342": {
     "name": "Paradise of Quietus",
     "element": "Almighty",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "All foes",
     "rank": 0,
     "power": 900,
@@ -7778,8 +7778,8 @@
   "347": {
     "name": "Charging Complete",
     "element": "Passive",
-    "cost": 1000,
-    "costType": "HP",
+    "cost": 0,
+    "costType": "",
     "target": "1 ally",
     "rank": 0,
     "power": 0,
@@ -8712,8 +8712,8 @@
     "rank": 0,
     "power": 350,
     "accuracy": 99,
-    "effect": "Deals heavy Strike damage to 1 foe with chance of Charm.",
-    "description": "Deals heavy Strike damage to 1 foe with chance of Charm.",
+    "effect": "Deals heavy Almighty damage to all foes with chance of Charm.",
+    "description": "Deals heavy Almighty damage to all foes with chance of Charm.",
     "a": [
       "Heartbreaker B",
       "alm",
@@ -8730,7 +8730,7 @@
       100
     ],
     "c": [
-      "Deals heavy Strike damage to 1 foe with chance of Charm.",
+      "Deals heavy Almighty damage to all foes with chance of Charm.",
       "-",
       "-"
     ]
@@ -8840,8 +8840,8 @@
     "rank": 0,
     "power": 30,
     "accuracy": 100,
-    "effect": "Strikes all foes with 2-4 hits of heavy Strike damage.",
-    "description": "Strikes all foes with 2-4 hits of heavy Strike damage.",
+    "effect": "Strikes all foes with 6 hits of heavy Strike damage.",
+    "description": "Strikes all foes with 6 hits of heavy Strike damage.",
     "a": [
       "Mobius Rondo",
       "str",
@@ -8858,7 +8858,7 @@
       0
     ],
     "c": [
-      "Strikes all foes with 2-4 hits of heavy Strike damage.",
+      "Strikes all foes with 6 hits of heavy Strike damage.",
       "-",
       "-"
     ]
@@ -9192,8 +9192,8 @@
     "rank": 0,
     "power": 20,
     "accuracy": 95,
-    "effect": "Deals weak Pierce damage to all foes (2-5 hits).",
-    "description": "Deals weak Pierce damage to all foes (2-5 hits).",
+    "effect": "Deals weak Pierce damage to all foes (3-4 hits).",
+    "description": "Deals weak Pierce damage to all foes (3-4 hits).",
     "a": [
       "Myriad Arrows B",
       "pie",
@@ -9210,7 +9210,7 @@
       0
     ],
     "c": [
-      "Deals weak Pierce damage to all foes (2-5 hits).",
+      "Deals weak Pierce damage to all foes (3-4 hits).",
       "-",
       "-"
     ]

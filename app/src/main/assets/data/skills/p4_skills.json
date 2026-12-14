@@ -392,8 +392,8 @@
     "rank": 0,
     "power": 200,
     "accuracy": 90,
-    "effect": "inflict medium physical damage to all enemies",
-    "description": "inflict medium physical damage to all enemies",
+    "effect": "inflict medium Almighty damage to all enemies",
+    "description": "inflict medium Almighty damage to all enemies",
     "a": [
       "Shake Off",
       "alm",
@@ -410,7 +410,7 @@
       0
     ],
     "c": [
-      "inflict medium physical damage to all enemies",
+      "inflict medium Almighty damage to all enemies",
       "-",
       "-"
     ]
