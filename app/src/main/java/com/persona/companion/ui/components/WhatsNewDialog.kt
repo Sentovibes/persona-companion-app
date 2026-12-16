@@ -45,7 +45,8 @@ private val changes = listOf(
         "Getting around",
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
-            Change("Quest guides sit with the request checklist under Requests & Quests.")
+            Change("Quest guides sit with the request checklist under Requests & Quests."),
+            Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again.")
         )
     ),
     ChangeGroup(
@@ -65,7 +66,8 @@ private val changes = listOf(
         "Fixes",
         listOf(
             Change("Margaret's requests in Persona 4 had fusions that could not work. They are corrected.", Persona4Yellow),
-            Change("Boss, day and negotiation guides match the website again, and the Velvet Room requests were rechecked.")
+            Change("Boss guides were rechecked, with over 300 corrections and 87 missing fights added."),
+            Change("Skills, enemies, link rewards, skill cards, negotiation, Shuffle Time, requests and teammates were checked against game data in every game, with hundreds of fixes.")
         )
     )
 )

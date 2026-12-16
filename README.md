@@ -32,17 +32,39 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
-## v9.1.0 (Coming Soon): Cloud Sync, TV Quiz & a Simpler Menu
+## v9.5.0 (Coming Soon): Planners, Cloud Sync, a Simpler Menu & Rechecked Data
 
-- **Cloud Sync on Android**: Turn it on in Settings to keep your progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Syncing merges both ways without losing progress, runs quietly when the app opens, and can be turned off. You can copy the key, issue a new one, disconnect, or delete your cloud data at any time. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
-- **Persona 5 TV Quiz**: Answers for all 11 Leblanc TV quiz shows (Knowledge +1) in Persona 5 and Persona 5 Royal, next to the classroom answers and crosswords, on Android and the web.
-- **Five Buttons Instead of Ten**: Each game's menu groups screens about the same thing under one button (Today & Links, Personas & Fusion, Requests & Quests, Battle, Items), with a bar to switch between them. The web app uses the same groups.
-- **Boss Prep Checklists**: All 233 boss guides now have a researched prep checklist instead of a single sentence: a level to aim for, what to bring (and where to buy it), what to equip, skills and Personas worth having, and key tips.
-- **Boss Team Planner**: Every boss guide on Android and the web gets a "Plan my team" section. Set your level and it shows what to hit, what to guard against, your best registered Personas for the fight, and what to fuse next with the cheapest recipe you can make at your level.
-- **Boss Helper for AI Assistants**: Ask your assistant how to beat a boss and it gets everything in one go: weaknesses, the party to bring, strategy, your best counter Personas, what to fuse next with the cheapest recipe, and a level check. Spoiler-safe. Also available at `GET /api/v1/{game}/boss-prep/{name}`.
-- **Artwork for AI Assistants**: Persona, enemy and boss lookups include a link to the artwork on this site (GitHub Pages), so assistants can show the picture in chat. Links are only given for images that exist, and concealed bosses never get one.
-- **Smarter AI Assistant Support**: The MCP server follows the latest protocol, tells assistants how to use it, suggests game names, opens Personas and daily briefings directly, and reports errors so assistants can recover. Local servers now accept only local connections.
-- **Smaller Test Builds**: A `preview` build type makes shrunk, installable test APKs (about 20 MB) that sit alongside the Play Store app.
+Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
+
+**New planners**
+- **Persona Build Planner**: Plan a Persona's 8 skills for damage, healing or support at your level, see where each skill comes from (level-up, inheritance or skill card), and send the inherited ones to the Skill Planner.
+- **Party guide**: Each teammate's Personas, weaknesses, a suggested 8-skill build and ways to boost them (bike rides in P4G, Theurgies and incense in P3R, Jazz Jin in P5R, and more). Pick any boss or dungeon to see who to bring and the skills each teammate has by then.
+- **Boss Team Planner**: Every boss guide gets a "Plan my team" section: set your level and see what to hit, what to guard against, your best registered Personas for the fight, and what to fuse next with the cheapest recipe you can make.
+- **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
+
+**Guides**
+- **Day-by-day guide rewritten**: Almost every day in all seven games now has its own advice (class answers, who to see, weather and rainy-day options, deadlines) instead of a generic line. Links you can't start yet no longer show on Today.
+- **Boss guides rechecked**: Over 300 corrections, 87 missing fights added (Black Mask Akechi, Chidori, the missing P3 guardians, P4G Hollow Forest and more), fake fights removed, and every guide has a prep checklist.
+- **Persona 5 TV Quiz**: Answers for all 11 Leblanc TV quiz shows (Knowledge +1), on the Today card and next to the classroom answers.
+- **Episode Aigis trades**: With Episode Aigis on in Persona 3 Reload, Items shows the confirmed Mayoido Antiques trades for that story (partial list).
+
+**Easier to use**
+- **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
+- **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it.
+
+**Cloud Sync**
+- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
+
+**Corrected data**
+- Every game's skills (costs, power, hit and ailment rates, unique skills), enemies, social link rewards, skill cards, negotiation answers, Shuffle Time, requests and teammate data were checked against game data and guide sites, with hundreds of fixes. Vanilla Persona 5 now shows its own Twins requests instead of Royal's.
+
+**AI assistants (MCP server and Open API)**
+- **Boss helper** (`prepare_for_boss`, `GET /api/v1/{game}/boss-prep/{name}`): weaknesses, party, strategy, your best counters, what to fuse next and a level check, spoiler-safe.
+- **Artwork links** for Personas, enemies and bosses, only for images that exist.
+- Latest protocol, usage instructions for assistants, game name suggestions, recoverable errors, and local servers accept only local connections.
+
+**For testers**
+- A `preview` build type makes shrunk test APKs (about 20 MB) that install alongside the Play Store app.
 
 ## v9.0.0: Playthroughs, Skill Planner & Corrected Data
 
@@ -176,7 +198,7 @@ Persona Companion ships a runtime-agnostic open platform under `platform/` so **
 - **Live Remote Stateless MCP (Streamable HTTP):** `https://persona-companion-api.sentovibes.workers.dev/mcp`
 - **Live OpenAPI 3.1 Spec (ChatGPT Actions / Gemini / Devs):** `https://persona-companion-api.sentovibes.workers.dev/openapi.json`
 - **Local Zero-Limit stdio MCP (`platform/mcp/`):** Runs 100% offline with compressed `.json.gz` datasets (~0.89 MB) and local vault persistence (`~/.persona-companion/vault.json`).
-- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.1.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, monotonic merges, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
+- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.5.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, monotonic merges, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
 
 ```bash
 # Run platform tests (core, stdio MCP, Worker & D1 vault)
@@ -195,18 +217,12 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 - [x] **Mayoido Antiques for Persona 3 Reload** (v9.0.0): Every trade with its materials, plus weapon fusion lookups for AI assistants.
 - [x] **AI Assistant Platform**: MCP server, Open API and Cloud Progress Vault.
 
-**Coming in v9.1.0**
-- [ ] **Cloud Sync on Android**, with delete-anytime cloud data.
-- [ ] **Persona 5 TV Quiz** answers on Android and the web.
-- [ ] **Five-button game menu** on Android and the web.
-- [ ] **Boss Team Planner** on Android and the web.
-- [ ] **Boss Helper** for AI assistants (`prepare_for_boss`).
-
-**In progress for v9.5**
-- [x] **Persona Build Planner**: Plan a Persona's 8 skills for a role at your level, see where each skill comes from, and send the inherited ones to the Skill Planner.
-- [x] **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
-- [x] **Party guide**: Each teammate's Personas, weaknesses, a suggested 8-skill build and ways to boost them (bike rides in P4G, Theurgies and incense in P3R, and more). Pick any boss or dungeon to see who to bring and the skills each teammate has by then.
-- [x] **Mayoido Antiques for Episode Aigis**: The confirmed Episode Aigis trades replace the main-story list when Episode Aigis is on. The list is partial for now.
+**Coming in v9.5.0**
+- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner** and **Whole-game Calendar**.
+- [x] **Cloud Sync on Android**, with delete-anytime cloud data.
+- [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
+- [x] **Mayoido Antiques for Episode Aigis** (partial list).
+- [x] **Boss Helper** for AI assistants (`prepare_for_boss`).
 
 **Next**
 - [ ] **Persona 4 Revival compendium**: Personas, fusion and Shadow weaknesses once the game is out and the data is published.
