@@ -1103,7 +1103,7 @@ test('Audit 15: Adversarial stress-test fixes (Elizabeth rule, multi-copy OOP co
     currentDay: '5/1'
   });
   const exported = await toolkit.callTool('sync_backup', { action: 'export', syncKey: created.syncKey });
-  assert.equal(exported.backup.playthroughs.p3r.slots[0].progress.requestKeys.length, 2);
+  assert.equal(exported.backup.playthroughs.p3r.slots[0].progress.completedRequests.length, 2);
   assert.equal(exported.backup.playthroughs.p3r.slots[0].progress.currentDay, '6/9');
   assert.equal(exported.backup.playthroughs.p5r.slots[0].progress.currentDay, '5/1');
 

@@ -346,7 +346,7 @@ export const LinkAvailability = {
       if (target.protagonist === 'MALE' && femc) continue;
       const arcana = target.arcana || target.link;
       if (!arcana) continue;
-      const key = `${gameId}_${arcana}`;
+      const key = gameId === 'p3p' ? `p3p_${femc ? 'femc' : 'male'}_${arcana}` : `${gameId}_${arcana}`;
       if (maxedSocialLinks.includes(key)) continue;
       const rank = socialLinkRanks[key] || 0;
       const wantRank = target.rank || 10;

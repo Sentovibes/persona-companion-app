@@ -15,7 +15,7 @@ import {
 } from './fusion.js';
 import { findFusionPaths } from './fusion-path.js';
 import { DayPlanner, LinkAvailability } from './planner.js';
-import { emptyBackupPayload, mergeBackups } from './playthroughs.js';
+import { emptyBackupPayload, linkKey, mergeBackups } from './playthroughs.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
 import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText, hidesUpcomingEvent } from './spoilers.js';
@@ -1301,7 +1301,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         };
       }
 
-      const savedRank = vault?.payload?.socialLinkRanks?.[`${game}_${arcana}`] || 0;
+      const savedRank = vault?.payload?.socialLinkRanks?.[linkKey(game, arcana, femc)] || 0;
       const rankCutoff = hiddenRankCutoff({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate, femc });
       const rankNumOfKey = k => {
         const m = /^Rank\s*(\d+)\b/i.exec(k);
@@ -1552,8 +1552,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const pinned = vault?.payload?.pinnedSocialLinks || [];
 
       const rawAvailableLinks = LinkAvailability.forDay(game, todayEntry, timeline, links, {
-        rankOf: arcana => (maxed.includes(`${game}_${arcana}`) ? 10 : (ranks[`${game}_${arcana}`] || 0)),
-        isPinned: arcana => pinned.includes(`${game}_${arcana}`),
+        rankOf: arcana => (maxed.includes(linkKey(game, arcana, femc)) ? 10 : (ranks[linkKey(game, arcana, femc)] || 0)),
+        isPinned: arcana => pinned.includes(linkKey(game, arcana, femc)),
         isHidden: arcana => hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: date, spoilerDates, femc }),
         deadlines,
         femc

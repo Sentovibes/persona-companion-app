@@ -192,6 +192,14 @@ function skillPlannerLevels() {
     } catch (_) { return {}; }
 }
 
+function restoreSkillPlannerLevels(raw) {
+    const levels = skillPlannerLevels();
+    Object.entries(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}).forEach(([id, n]) => {
+        if ((INHERIT_FAMILY[id] || id === 'p3r_aigis') && cleanSkillPlannerLevel(n)) levels[id] = cleanSkillPlannerLevel(n);
+    });
+    localStorage.setItem('skill_planner_level', JSON.stringify(levels));
+}
+
 const skillLevelKey = gameId => gameId === 'p3r' && isAigisMode() ? 'p3r_aigis' : gameId;
 const skillPlannerLevel = gameId => cleanSkillPlannerLevel(skillPlannerLevels()[skillLevelKey(gameId)]);
 

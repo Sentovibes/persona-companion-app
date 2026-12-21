@@ -78,6 +78,8 @@ const Playthroughs = (() => {
     function merge(a, b) {
         const out = emptyProgress();
         LISTS.forEach(f => { out[f] = uniq([...a[f], ...b[f]]); });
+        // p5_p5r_Name and p5r_Name are the same Persona
+        out.ownedPersonas = uniq(out.ownedPersonas.map(k => k.replace(SERIES_PREFIX, '')));
         [a, b].forEach(p => Object.entries(p.socialLinkRanks).forEach(([k, v]) => {
             out.socialLinkRanks[k] = Math.max(v, out.socialLinkRanks[k] || 0);
         }));
@@ -118,6 +120,11 @@ const Playthroughs = (() => {
     const setSlot = (record, slot) => ({ ...record, slots: record.slots.map(s => s.id === slot.id ? slot : s) });
     const cleanName = name => isPlainText(name, 200) ? name.trim().replace(/\s+/g, ' ').slice(0, MAX_NAME).trim() : null;
 
+    /* How many times a slot was restarted (New Game+) or put back. Without it, a sync or an old backup would fill
+       the new run back in with the progress of the run before it. */
+    const cleanRun = v => Number.isInteger(v) && v > 0 ? Math.min(v, 9999) : 0;
+    const runOf = slot => slot.run || 0;
+
     function cleanRecord(raw, game) {
         const src = obj(raw);
         const slots = [];
@@ -126,6 +133,7 @@ const Playthroughs = (() => {
             const slot = { id: s.id, name: cleanName(s.name) || `Playthrough ${slots.length + 1}` };
             if (s.progress) slot.progress = cleanProgress(s.progress, game);
             if (s.undo) slot.undo = cleanProgress(s.undo, game);
+            if (cleanRun(s.run)) slot.run = cleanRun(s.run);
             slots.push(slot);
         });
         if (!slots.length) return null;
@@ -166,13 +174,16 @@ const Playthroughs = (() => {
     }
 
     function beginReset(record, current, keepPersonas) {
-        const saved = setSlot(record, { ...slotOf(record, record.active), undo: current });
+        const slot = slotOf(record, record.active);
+        const saved = setSlot(record, { ...slot, undo: current, run: cleanRun(runOf(slot) + 1) });
         return { ...saved, pending: { to: record.active, progress: cleared(current, keepPersonas), clearUndo: false } };
     }
 
     function beginUndo(record) {
-        const { undo } = slotOf(record, record.active);
-        return undo ? { ...record, pending: { to: record.active, progress: undo, clearUndo: true } } : null;
+        const slot = slotOf(record, record.active);
+        if (!slot.undo) return null;
+        const saved = setSlot(record, { ...slot, run: cleanRun(runOf(slot) + 1) });
+        return { ...saved, pending: { to: record.active, progress: slot.undo, clearUndo: true } };
     }
 
     function finish(record) {
@@ -184,15 +195,21 @@ const Playthroughs = (() => {
         return { ...setSlot(rest, slot), active: pending.to };
     }
 
-    /* Merges a backup's slots into this device. Existing slots are never removed or lowered.
-       sameActive is false when the backup's current progress belongs in a slot that is not active here. */
+    /* The older copy of a restarted slot is the run that undo goes back to, so nothing it had is lost. */
+    const olderIntoUndo = (newer, older, progress) =>
+        newer.undo && runOf(newer) - runOf(older) === 1 ? merge(newer.undo, progress) : newer.undo;
+
+    /* Merges a backup's slots into this device. Existing slots are never removed, and are lowered only when the
+       backup holds a later run of the same slot (New Game+ on another device).
+       sameActive is false when the backup's current progress belongs in a slot, or a run, that is not active here.
+       replaced is true when the active slot moved to that later run. */
     function mergeBackup(device, file, current) {
         const only = device.slots[0];
-        if (device.slots.length === 1 && only.id === MAIN && only.name === MAIN_NAME && !only.undo && isEmpty(current)) {
+        if (device.slots.length === 1 && only.id === MAIN && only.name === MAIN_NAME && !only.undo && !only.run && isEmpty(current)) {
             const progress = slotOf(file, file.active).progress || emptyProgress();
-            return { record: { ...file, pending: { to: file.active, progress, clearUndo: false } }, sameActive: true, skipped: [] };
+            return { record: { ...file, pending: { to: file.active, progress, clearUndo: false } }, sameActive: true, replaced: false, skipped: [] };
         }
-        let record = device, live = null;
+        let record = device, live = null, sameRun = true, replaced = false;
         const skipped = [];
         file.slots.forEach(s => {
             const mine = slotOf(record, s.id), progress = s.progress || emptyProgress();
@@ -203,14 +220,33 @@ const Playthroughs = (() => {
                 record = { ...record, slots: [...record.slots, { ...s, name, progress }] };
                 return;
             }
-            const undo = mine.undo || s.undo;
-            const next = { ...mine, ...(undo ? { undo } : {}) };
-            if (s.id === record.active) live = merge(current, progress);
-            else next.progress = merge(mine.progress || emptyProgress(), progress);
+            const active = s.id === record.active;
+            const here = active ? current : mine.progress || emptyProgress();
+            const { undo: _, ...next } = mine;
+            let undo, result;
+            if (runOf(s) === runOf(mine)) {
+                undo = mine.undo || s.undo;
+                result = merge(here, progress);
+            } else if (runOf(s) > runOf(mine)) {
+                undo = olderIntoUndo(s, mine, here);
+                result = progress;
+                next.run = s.run;
+                if (active) replaced = true;
+            } else {
+                undo = olderIntoUndo(mine, s, progress);
+                result = here;
+            }
+            if (undo) next.undo = undo;
+            if (active) {
+                live = result;
+                sameRun = runOf(s) === runOf(mine);
+            } else {
+                next.progress = result;
+            }
             record = setSlot(record, next);
         });
         if (live) record = { ...record, pending: { to: record.active, progress: live, clearUndo: false } };
-        return { record, sameActive: file.active === device.active, skipped };
+        return { record, sameActive: file.active === device.active && sameRun, replaced, skipped };
     }
 
     /* ── Backup format, shared with Android ── */
@@ -250,7 +286,8 @@ const Playthroughs = (() => {
                 id: s.id,
                 name: s.name,
                 progress: toBackup(s.id === record.active ? current : s.progress || emptyProgress(), game, pool),
-                ...(s.undo ? { undo: toBackup(s.undo, game, pool) } : {})
+                ...(s.undo ? { undo: toBackup(s.undo, game, pool) } : {}),
+                ...(s.run ? { run: s.run } : {})
             }))
         };
     }
@@ -261,7 +298,8 @@ const Playthroughs = (() => {
             id: s.id,
             name: s.name,
             progress: fromBackup(s.progress, game, pool),
-            ...(s.undo ? { undo: fromBackup(s.undo, game, pool) } : {})
+            ...(s.undo ? { undo: fromBackup(s.undo, game, pool) } : {}),
+            run: s.run
         }));
         return cleanRecord({ active: src.active, slots }, game);
     }
@@ -403,9 +441,9 @@ const PlaythroughStore = (() => {
                 data: rest,
                 finish() {
                     return plans.flatMap(({ game, file, before }) => {
-                        const { record: next, skipped } = Playthroughs.mergeBackup(ready(game), file, before);
+                        const { record: next, replaced, skipped } = Playthroughs.mergeBackup(ready(game), file, before);
                         if (next.pending) {
-                            next.pending.progress = Playthroughs.merge(current(game), next.pending.progress);
+                            if (!replaced) next.pending.progress = Playthroughs.merge(current(game), next.pending.progress);
                             run(game, next);
                         } else {
                             save(game, next);

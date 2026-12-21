@@ -447,3 +447,48 @@ test('Global hybrid skill-build optimizer (optimalPlans) and verification/tracea
 });
 
 
+
+test('a patch leaves preferences alone and P3P ranks land on the right route', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const preferences = { p3p_protagonist: 'FEMC', no_spoilers_mode: 'false', show_dlc: 'false', show_episode_aigis: 'true' };
+  const { vaultId } = await vaultService.createVault({ preferences, socialLinkRanks: { p3p_femc_Magician: 6, p3p_male_Sun: 3 } });
+  const { payload } = await vaultService.applyProgressPatch(vaultId, 'p3p', { setLinkRanks: { Star: 4 }, pinLinks: ['Moon'] });
+  assert.deepEqual(payload.preferences, preferences);
+  assert.deepEqual(payload.socialLinkRanks, { p3p_femc_Magician: 6, p3p_male_Sun: 3, p3p_femc_Star: 4 });
+  assert.deepEqual(payload.pinnedSocialLinks, ['p3p_femc_Moon']);
+  assert.deepEqual(vaultService.summarizeGame(payload, 'p3p').socialLinkRanks, { Magician: 6, male_Sun: 3, Star: 4 });
+});
+
+test('an assistant patch goes to the active playthrough only, and a date can be moved back', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const { vaultId } = await vaultService.createVault({
+    currentDays: { p5r: '4/20' },
+    playthroughs: { p5r: { active: 'ng2', slots: [
+      { id: 'main', name: 'First', progress: { ownedPersonas: ['p5_p5r_Arsene'], currentDay: '12/20', completedQuests: ['p5r_quest_1'],
+        completedRequests: [{ gameId: 'p5r', name: 'A Request', isCompleted: true, episodeAigis: false }] } },
+      { id: 'ng2', name: 'Second', run: 2, undo: { currentDay: '9/9' } }
+    ] } }
+  });
+  await vaultService.applyProgressPatch(vaultId, 'p5r', { addOwnedPersonas: ['Pixie'], currentDay: '5/1' });
+  const { payload } = await vaultService.applyProgressPatch(vaultId, 'p5r', { currentDay: '4/25', allowBacktrackDate: true });
+  const [main, second] = payload.playthroughs.p5r.slots;
+  assert.deepEqual(main.progress.ownedPersonas, ['p5r_Arsene']);
+  assert.equal(main.progress.currentDay, '12/20');
+  assert.equal(main.progress.completedRequests.length, 1);
+  assert.deepEqual(main.progress.completedQuests, ['p5r_quest_1']);
+  assert.deepEqual(second.progress.ownedPersonas, ['p5r_Pixie']);
+  assert.equal(second.run, 2);
+  assert.equal(second.undo.currentDay, '9/9');
+  assert.equal(payload.currentDays.p5r, '4/25');
+  assert.deepEqual(payload.ownedPersonas, ['p5r_Pixie']);
+});
+
+test('saved builds and planner levels travel in the vault, and bad ones are dropped', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const { payload } = await vaultService.createVault({
+    personaBuilds: { 'p5r/Arsene': { role: 'damage', skills: ['Eiha'] }, 'p5r/Pixie': { role: 'healer', skills: null }, 'zz/X': { role: 'damage' }, 'p5r/Bad': { role: 'x' } },
+    plannerLevels: { p5r: 40, p3r_aigis: 70, p4: 100, nope: 5 }
+  });
+  assert.deepEqual(payload.personaBuilds, { 'p5r/Arsene': { role: 'damage', skills: ['Eiha'] }, 'p5r/Pixie': { role: 'healer' } });
+  assert.deepEqual(payload.plannerLevels, { p5r: 40, p3r_aigis: 70 });
+});

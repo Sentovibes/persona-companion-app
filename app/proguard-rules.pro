@@ -2,7 +2,8 @@
 
 # Keep Gson model classes and data models
 -keep class com.persona.companion.models.** { *; }
--keep class com.persona.companion.data.UserPreferences$RecentItem { *; }
+# Everything UserPreferences stores as JSON: recent items, saved builds
+-keep class com.persona.companion.data.UserPreferences$* { *; }
 -keep class com.persona.companion.data.imagedownload.** { *; }
 -keep class com.persona.companion.data.database.** { *; }
 -keep class com.persona.companion.fusion.** { *; }

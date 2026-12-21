@@ -7,7 +7,10 @@ const MAIN = 'main';
 const MAIN_NAME = 'Playthrough 1';
 const SLOT_ID = /^[a-z0-9]{1,24}$/;
 const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
-const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
+const MAX_RUN = 9999;
+const MAX_BUILDS = 400;
+const BUILD_ROLES = ['damage', 'healer', 'support', 'balanced'];
+const LISTS = ['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
 const VALID_LINK_ARCANAS = new Set([
   'fool', 'magician', 'priestess', 'empress', 'emperor', 'hierophant', 'lovers',
   'chariot', 'justice', 'hermit', 'fortune', 'strength', 'hanged', 'hanged man',
@@ -26,26 +29,41 @@ export function gameOfKey(key) {
   return m ? m[1] : null;
 }
 
+/** P3P keeps the two routes apart: p3p_male_Magician and p3p_femc_Magician. Other games use p5r_Magician. */
+const P3P_ROUTE = /^p3p_(male|femc)_/;
+
+export function linkKey(gameId, arcana, femc = false) {
+  return gameId === 'p3p' ? `p3p_${femc ? 'femc' : 'male'}_${arcana}` : `${gameId}_${arcana}`;
+}
+
 export function isValidLinkKey(key) {
   const g = gameOfKey(key);
   if (!g) return false;
-  const arcana = String(key).slice(g.length + 1).split('(')[0].trim().toLowerCase();
+  const arcana = String(key).replace(P3P_ROUTE, 'p3p_').slice(g.length + 1).split('(')[0].trim().toLowerCase();
   return VALID_LINK_ARCANAS.has(arcana);
 }
+
+/** Older vaults saved P3P links without a route. They belong to the protagonist the vault is set to. */
+const routed = (key, femc) => (key.startsWith('p3p_') && !P3P_ROUTE.test(key) ? linkKey('p3p', key.slice(4), femc) : key);
+const isFemc = payload => obj(obj(payload).preferences).p3p_protagonist === 'FEMC';
 
 const gameOfPersona = key => gameOfKey(String(key || '').replace(SERIES_PREFIX, ''));
 const OWNER = {
   ownedPersonas: gameOfPersona,
-  requestKeys: gameOfKey,
+  completedQuests: gameOfKey,
   pinnedSocialLinks: gameOfKey,
   maxedSocialLinks: gameOfKey,
   completedDayTasks: gameOfKey
 };
 
+const requestId = r => `${r.episodeAigis ? 1 : 0}|${r.name}`;
+const uniqRequests = list => [...new Map(list.map(r => [requestId(r), r])).values()];
+
 export function emptyProgress() {
   return {
     ownedPersonas: [],
-    requestKeys: [],
+    completedRequests: [],
+    completedQuests: [],
     pinnedSocialLinks: [],
     maxedSocialLinks: [],
     socialLinkRanks: {},
@@ -54,17 +72,29 @@ export function emptyProgress() {
   };
 }
 
-export function cleanProgress(raw, game) {
+/** Keeps only plain values that belong to this game, in the slot format the Android and web apps read. */
+export function cleanProgress(raw, game, { femc = false } = {}) {
   const src = obj(raw);
   const out = emptyProgress();
   for (const f of LISTS) {
     const isLinkList = f === 'pinnedSocialLinks' || f === 'maxedSocialLinks';
-    const rawList = arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game && (!isLinkList || isValidLinkKey(v)));
-    out[f] = uniq(f === 'ownedPersonas' ? rawList.map(v => v.replace(SERIES_PREFIX, '')) : rawList);
+    let list = arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game);
+    if (isLinkList) list = list.filter(isValidLinkKey).map(k => routed(k, femc));
+    if (f === 'ownedPersonas') list = list.map(v => v.replace(SERIES_PREFIX, ''));
+    out[f] = uniq(list);
   }
-  for (const [key, v] of Object.entries(obj(src.socialLinkRanks))) {
-    if (isPlainText(key) && gameOfKey(key) === game && isValidLinkKey(key) && Number.isInteger(v) && v >= 1 && v <= 10) {
-      out.socialLinkRanks[key] = v;
+  // Older vaults stored request ticks in slots as p3r_Name and p3r_aigis_Name
+  const legacy = arr(src.requestKeys)
+    .filter(k => isPlainText(k) && gameOfKey(k) === game)
+    .map(k => k.slice(game.length + 1))
+    .map(k => (k.startsWith('aigis_') ? { name: k.slice(6), episodeAigis: true } : { name: k }));
+  out.completedRequests = uniqRequests([...legacy, ...arr(src.completedRequests)]
+    .filter(r => r && isPlainText(r.name) && r.isCompleted !== false && (!r.gameId || r.gameId === game))
+    .map(r => ({ gameId: game, name: r.name, isCompleted: true, episodeAigis: Boolean(r.episodeAigis) })));
+  for (const [rawKey, v] of Object.entries(obj(src.socialLinkRanks))) {
+    if (isPlainText(rawKey) && gameOfKey(rawKey) === game && isValidLinkKey(rawKey) && Number.isInteger(v) && v >= 1 && v <= 10) {
+      const key = routed(rawKey, femc);
+      out.socialLinkRanks[key] = Math.max(v, out.socialLinkRanks[key] || 0);
     }
   }
   out.completedDayTasks = uniq(out.completedDayTasks.map(DayPlanner.migrateDayKey));
@@ -72,10 +102,14 @@ export function cleanProgress(raw, game) {
   return out;
 }
 
+const hasProgress = p => Boolean(p.currentDay || Object.keys(p.socialLinkRanks).length || p.completedRequests.length
+  || LISTS.some(f => p[f].length));
+
 /** Monotonic merge: never lowers link ranks, never un-maxes links, never drops owned personas or completed days. */
 export function mergeProgress(a, b) {
   const out = emptyProgress();
   for (const f of LISTS) out[f] = uniq([...arr(a?.[f]), ...arr(b?.[f])]);
+  out.completedRequests = uniqRequests([...arr(a?.completedRequests), ...arr(b?.completedRequests)]);
   for (const p of [a, b]) {
     for (const [k, v] of Object.entries(obj(p?.socialLinkRanks))) {
       if (Number.isInteger(v) && v >= 1 && v <= 10) {
@@ -110,6 +144,8 @@ export function emptyBackupPayload() {
     currentDays: {},
     socialLinkRanks: {},
     playthroughs: {},
+    personaBuilds: {},
+    plannerLevels: {},
     preferences: {
       no_spoilers_mode: 'true',
       p3p_protagonist: 'MALE',
@@ -119,128 +155,123 @@ export function emptyBackupPayload() {
   };
 }
 
+/** One game's part of the top-level fields, which always describe the active playthrough. */
 export function extractGameProgress(payload, gameId) {
   const p = obj(payload);
-  const requestKeys = arr(p.completedRequests)
-    .filter(r => r && r.gameId === gameId && r.isCompleted !== false)
-    .map(r => `${gameId}_${r.episodeAigis ? 'aigis_' : ''}${r.name}`);
-  const raw = {
-    ownedPersonas: arr(p.ownedPersonas),
-    requestKeys,
-    pinnedSocialLinks: arr(p.pinnedSocialLinks),
-    maxedSocialLinks: arr(p.maxedSocialLinks),
-    socialLinkRanks: obj(p.socialLinkRanks),
-    completedDayTasks: arr(p.completedDayTasks),
-    currentDay: p.currentDays?.[gameId] || null
-  };
-  return cleanProgress(raw, gameId);
+  return cleanProgress({
+    ...p,
+    completedRequests: arr(p.completedRequests).filter(r => r && r.gameId === gameId),
+    completedQuests: [],
+    requestKeys: [],
+    currentDay: obj(p.currentDays)[gameId]
+  }, gameId, { femc: isFemc(p) });
 }
 
-/** Monotonic merge of two full BackupPayloads (Android / Web / Cloud Vault compatible). */
+/** How many times a slot was restarted (New Game+) or put back. A copy from an earlier run is out of date. */
+const cleanRun = v => (Number.isInteger(v) && v > 0 ? Math.min(v, MAX_RUN) : 0);
+
+/**
+ * One side's slots, with its top-level progress folded into its own active slot.
+ * `loose` is progress from a side that has no slots, such as an AI assistant's patch.
+ */
+function readSide(payload, game) {
+  const top = extractGameProgress(payload, game);
+  const raw = obj(obj(obj(payload).playthroughs)[game]);
+  const slots = [];
+  for (const s of arr(raw.slots)) {
+    if (!s || !SLOT_ID.test(s.id || '') || slots.length >= MAX_SLOTS || slots.some(x => x.id === s.id)) continue;
+    const femc = isFemc(payload);
+    const run = cleanRun(s.run);
+    slots.push({
+      id: s.id,
+      name: String(s.name || MAIN_NAME).slice(0, MAX_NAME),
+      ...(run ? { run } : {}),
+      progress: cleanProgress(s.progress, game, { femc }),
+      ...(s.undo ? { undo: cleanProgress(s.undo, game, { femc }) } : {})
+    });
+  }
+  if (!slots.length) return { slots, active: null, loose: hasProgress(top) ? top : null };
+  const active = slots.find(s => s.id === raw.active) || slots[0];
+  active.progress = mergeProgress(active.progress, top);
+  return { slots, active: active.id, loose: null };
+}
+
+/** The same playthrough from two sides. A restarted run replaces the old one instead of being filled back in. */
+export function mergeSlot(a, b) {
+  const runA = a.run || 0, runB = b.run || 0;
+  if (runA === runB) {
+    const undo = a.undo && b.undo ? mergeProgress(a.undo, b.undo) : a.undo || b.undo;
+    return { ...a, progress: mergeProgress(a.progress, b.progress), ...(undo ? { undo } : {}) };
+  }
+  const [newer, older] = runA > runB ? [a, b] : [b, a];
+  // The older copy is the run that undo goes back to, so nothing it had is lost
+  const undo = newer.undo && (newer.run - (older.run || 0) === 1) ? mergeProgress(newer.undo, older.progress) : newer.undo;
+  return { ...newer, name: a.name, ...(undo ? { undo } : {}) };
+}
+
+function mergeGame(base, incoming, game) {
+  const a = readSide(base, game), b = readSide(incoming, game);
+  const slots = [...a.slots];
+  for (const s of b.slots) {
+    const at = slots.findIndex(x => x.id === s.id);
+    if (at >= 0) slots[at] = mergeSlot(slots[at], s);
+    else if (slots.length < MAX_SLOTS) slots.push(s);
+  }
+  const loose = a.loose && b.loose ? mergeProgress(a.loose, b.loose) : a.loose || b.loose;
+  if (!slots.length) {
+    return loose ? { active: MAIN, slots: [{ id: MAIN, name: MAIN_NAME, progress: loose }] } : null;
+  }
+  const active = [b.active, a.active].find(id => id && slots.some(s => s.id === id)) || slots[0].id;
+  if (loose) {
+    const at = slots.findIndex(s => s.id === active);
+    slots[at] = { ...slots[at], progress: mergeProgress(slots[at].progress, loose) };
+  }
+  return { active, slots };
+}
+
+function mergeBuilds(a, b) {
+  const out = {};
+  for (const [key, v] of Object.entries({ ...obj(a), ...obj(b) }).slice(-MAX_BUILDS)) {
+    if (!/^(p3fes|p3p|p3r|p4g|p4|p5r|p5)\//.test(key) || !isPlainText(key) || !BUILD_ROLES.includes(obj(v).role)) continue;
+    out[key] = { role: v.role, ...(Array.isArray(v.skills) ? { skills: uniq(v.skills.filter(s => isPlainText(s))).slice(0, 8) } : {}) };
+  }
+  return out;
+}
+
+function mergeLevels(a, b) {
+  return Object.fromEntries(Object.entries({ ...obj(a), ...obj(b) })
+    .filter(([k, v]) => (VALID_GAMES.includes(k) || k === 'p3r_aigis') && Number.isInteger(v) && v >= 1 && v <= 99));
+}
+
+/**
+ * Merge of two full BackupPayloads (Android / Web / Cloud Vault compatible).
+ * Playthroughs are matched by slot id, and within a slot nothing is lowered or removed.
+ * The top-level fields are then rebuilt from each game's active slot, so one run never leaks into another.
+ */
 export function mergeBackups(base, incoming) {
-  const a = { ...emptyBackupPayload(), ...obj(base) };
-  const b = { ...emptyBackupPayload(), ...obj(incoming) };
+  const a = obj(base), b = obj(incoming);
   const out = emptyBackupPayload();
   out.exportTimestamp = Math.max(Number(a.exportTimestamp) || 0, Number(b.exportTimestamp) || 0, Date.now());
   out.favoritePersonas = uniq([...arr(a.favoritePersonas), ...arr(b.favoritePersonas)].filter(v => isPlainText(v)));
   out.favoriteEnemies = uniq([...arr(a.favoriteEnemies), ...arr(b.favoriteEnemies)].filter(v => isPlainText(v)));
   out.recentPersonas = arr(b.recentPersonas).length ? arr(b.recentPersonas) : arr(a.recentPersonas);
   out.recentEnemies = arr(b.recentEnemies).length ? arr(b.recentEnemies) : arr(a.recentEnemies);
+  out.personaBuilds = mergeBuilds(a.personaBuilds, b.personaBuilds);
+  out.plannerLevels = mergeLevels(a.plannerLevels, b.plannerLevels);
+  // Only what a side really says. Defaults filled in for a side that says nothing would undo the player's choices.
+  out.preferences = { ...out.preferences, ...obj(a.preferences), ...obj(b.preferences) };
 
-  // Merge completedRequests monotonically
-  const reqMap = new Map();
-  for (const r of [...arr(a.completedRequests), ...arr(b.completedRequests)]) {
-    if (!r || !VALID_GAMES.includes(r.gameId) || !isPlainText(r.name)) continue;
-    const key = `${r.gameId}|${r.episodeAigis ? 1 : 0}|${r.name}`;
-    const prev = reqMap.get(key);
-    reqMap.set(key, {
-      gameId: r.gameId,
-      name: r.name,
-      isCompleted: Boolean(prev?.isCompleted || r.isCompleted !== false),
-      episodeAigis: Boolean(r.episodeAigis)
-    });
-  }
-  out.completedRequests = [...reqMap.values()];
-
-  out.ownedPersonas = uniq([...arr(a.ownedPersonas), ...arr(b.ownedPersonas)]
-    .filter(v => isPlainText(v) && gameOfPersona(v))
-    .map(v => v.replace(SERIES_PREFIX, '')));
-  out.completedDayTasks = uniq([...arr(a.completedDayTasks), ...arr(b.completedDayTasks)]
-    .filter(v => isPlainText(v))
-    .map(DayPlanner.migrateDayKey)
-    .filter(v => gameOfKey(v)));
-
-  const ranks = {};
-  for (const src of [obj(a.socialLinkRanks), obj(b.socialLinkRanks)]) {
-    for (const [k, v] of Object.entries(src)) {
-      if (isPlainText(k) && isValidLinkKey(k) && Number.isInteger(v) && v >= 1 && v <= 10) {
-        ranks[k] = Math.max(v, ranks[k] || 0);
-      }
-    }
-  }
-  out.socialLinkRanks = ranks;
-
-  const topRanks = Object.keys(ranks).filter(k => ranks[k] === 10);
-  out.maxedSocialLinks = uniq([...arr(a.maxedSocialLinks), ...arr(b.maxedSocialLinks), ...topRanks].filter(v => isPlainText(v) && isValidLinkKey(v)));
-  out.pinnedSocialLinks = uniq([...arr(a.pinnedSocialLinks), ...arr(b.pinnedSocialLinks)]
-    .filter(v => isPlainText(v) && isValidLinkKey(v) && !out.maxedSocialLinks.includes(v)));
-
-  const currentDays = {};
   for (const g of VALID_GAMES) {
-    const da = DayPlanner.normalize(obj(a.currentDays)[g]);
-    const db = DayPlanner.normalize(obj(b.currentDays)[g]);
-    const oa = DayPlanner.ordinal(da) ?? -1;
-    const ob = DayPlanner.ordinal(db) ?? -1;
-    const chosen = ob > oa ? db : (da || db);
-    if (chosen) currentDays[g] = chosen;
+    const record = mergeGame(a, b, g);
+    if (!record) continue;
+    out.playthroughs[g] = record;
+    const now = record.slots.find(s => s.id === record.active).progress;
+    for (const f of ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'completedRequests']) {
+      out[f].push(...now[f]);
+    }
+    Object.assign(out.socialLinkRanks, now.socialLinkRanks);
+    if (now.currentDay) out.currentDays[g] = now.currentDay;
   }
-  out.currentDays = currentDays;
-
-  // Merge playthrough slots per game and keep the active slot synced with top-level state
-  const hasProgress = p => Boolean(
-    p && (
-      p.currentDay
-      || Object.keys(p.socialLinkRanks || {}).length
-      || LISTS.some(f => Array.isArray(p[f]) && p[f].length > 0)
-    )
-  );
-  out.playthroughs = {};
-  for (const g of VALID_GAMES) {
-    const recA = obj(a.playthroughs)[g];
-    const recB = obj(b.playthroughs)[g];
-    const topProg = extractGameProgress(out, g);
-    const hasTop = hasProgress(topProg);
-    if (!recA && !recB && !hasTop) continue;
-    const slots = [];
-    const byId = new Map();
-    for (const s of [...arr(recA?.slots), ...arr(recB?.slots)]) {
-      if (!s || !SLOT_ID.test(s.id || '')) continue;
-      const existing = byId.get(s.id);
-      if (!existing && slots.length < MAX_SLOTS) {
-        const clean = { id: s.id, name: String(s.name || MAIN_NAME).slice(0, MAX_NAME) };
-        if (s.progress) clean.progress = cleanProgress(s.progress, g);
-        slots.push(clean);
-        byId.set(s.id, clean);
-      } else if (existing && s.progress) {
-        existing.progress = existing.progress ? mergeProgress(existing.progress, cleanProgress(s.progress, g)) : cleanProgress(s.progress, g);
-      }
-    }
-    if (!slots.length && hasTop) {
-      const mainSlot = { id: MAIN, name: MAIN_NAME, progress: topProg };
-      slots.push(mainSlot);
-      byId.set(MAIN, mainSlot);
-    }
-    if (slots.length) {
-      const active = recB?.active && byId.has(recB.active) ? recB.active : (recA?.active && byId.has(recA.active) ? recA.active : slots[0].id);
-      if (hasTop) {
-        const activeSlot = byId.get(active) || slots[0];
-        activeSlot.progress = activeSlot.progress ? mergeProgress(activeSlot.progress, topProg) : topProg;
-      }
-      out.playthroughs[g] = { active, slots };
-    }
-  }
-
-  out.preferences = { ...obj(a.preferences), ...obj(b.preferences) };
   return out;
 }
 
@@ -251,6 +282,7 @@ export const Playthroughs = {
   emptyProgress,
   cleanProgress,
   mergeProgress,
+  mergeSlot,
   emptyBackupPayload,
   extractGameProgress,
   mergeBackups

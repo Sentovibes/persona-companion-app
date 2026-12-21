@@ -1,0 +1,93 @@
+package com.persona.companion.data
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import com.persona.companion.data.backup.UserDataBackupManager
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Backups and Cloud Sync use the same restore, run here against the app's real storage. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class BackupRestoreTest {
+    private lateinit var context: Context
+    private lateinit var prefs: UserPreferences
+    private lateinit var slots: PlaythroughStore
+
+    @Before
+    fun setUp() {
+        val dir = System.getProperty("robolectric.dependency.dir")
+        assumeTrue(dir != null && java.io.File(dir).listFiles().orEmpty().any { it.name.endsWith(".jar") && it.length() > 1_000_000 })
+        context = ApplicationProvider.getApplicationContext()
+        prefs = UserPreferences(context)
+        slots = PlaythroughStore(context)
+    }
+
+    private fun export(): JsonObject = runBlocking { JsonParser.parseString(UserDataBackupManager.exportToJson(context)).asJsonObject }
+    private fun restore(json: JsonObject) = runBlocking { UserDataBackupManager.importFromJson(context, json).getOrThrow() }
+
+    private fun lateGame() {
+        prefs.addOwnedPersona("p5_p5r_Arsene")
+        prefs.restoreSocialLinkRank("p5r_Sun", 8)
+        prefs.restoreCurrentDay("p5r", "12/20")
+    }
+
+    @Test
+    fun anOldCopyDoesNotUndoNewGamePlus() = runBlocking {
+        lateGame()
+        val old = export()
+        slots.startNewGamePlus("p5r", keepPersonas = true)
+        restore(old)
+        assertNull(prefs.getCurrentDays()["p5r"])
+        assertEquals(emptyMap<String, Int>(), prefs.getSocialLinkRanks())
+        assertEquals(setOf("p5_p5r_Arsene"), prefs.getOwnedPersonas())
+
+        slots.undoNewGamePlus("p5r")
+        assertEquals("12/20", prefs.getCurrentDays()["p5r"])
+        assertEquals(mapOf("p5r_Sun" to 8), prefs.getSocialLinkRanks())
+    }
+
+    @Test
+    fun newGamePlusFromAnotherDeviceIsFollowed() = runBlocking {
+        lateGame()
+        val before = export()
+        slots.startNewGamePlus("p5r", keepPersonas = false)
+        prefs.restoreCurrentDay("p5r", "4/12")
+        val restarted = export()
+        slots.undoNewGamePlus("p5r")
+
+        // The same device as it was before the restart
+        context.getSharedPreferences("playthroughs", Context.MODE_PRIVATE).edit().clear().commit()
+        restore(before)
+        assertEquals("12/20", prefs.getCurrentDays()["p5r"])
+        restore(restarted)
+        assertEquals("4/12", prefs.getCurrentDays()["p5r"])
+        assertEquals(emptySet<String>(), prefs.getOwnedPersonas())
+        slots.undoNewGamePlus("p5r")
+        assertEquals("12/20", prefs.getCurrentDays()["p5r"])
+    }
+
+    @Test
+    fun savedBuildsAndLevelsAreInTheBackup() {
+        prefs.setPersonaBuild("p5r", "Arsene", UserPreferences.SavedBuild("damage", listOf("Eiha")))
+        prefs.setPersonaBuild("p5r", "Pixie", UserPreferences.SavedBuild("healer", null))
+        prefs.setSkillPlannerLevel("p5r", 42)
+        val file = export()
+        prefs.setPersonaBuild("p5r", "Arsene", null)
+        prefs.setPersonaBuild("p5r", "Pixie", null)
+        prefs.setSkillPlannerLevel("p5r", 0)
+        restore(file)
+        assertEquals(UserPreferences.SavedBuild("damage", listOf("Eiha")), prefs.getPersonaBuild("p5r", "Arsene"))
+        assertEquals(UserPreferences.SavedBuild("healer", null), prefs.getPersonaBuild("p5r", "Pixie"))
+        assertEquals(42, prefs.getSkillPlannerLevel("p5r"))
+    }
+}

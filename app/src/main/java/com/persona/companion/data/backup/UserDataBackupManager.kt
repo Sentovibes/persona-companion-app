@@ -11,6 +11,7 @@ import com.google.gson.annotations.SerializedName
 import com.persona.companion.BuildConfig
 import com.persona.companion.data.AppPreferences
 import com.persona.companion.data.PlaythroughStore
+import com.persona.companion.fusion.BuildPlanner
 import com.persona.companion.data.Playthroughs
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.data.database.AppDatabase
@@ -38,6 +39,8 @@ data class BackupPayload(
     @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
     @SerializedName("playthroughs") val playthroughs: Map<String, PlaythroughRecord> = emptyMap(),
+    @SerializedName("personaBuilds") val personaBuilds: Map<String, UserPreferences.SavedBuild> = emptyMap(),
+    @SerializedName("plannerLevels") val plannerLevels: Map<String, Int> = emptyMap(),
     @SerializedName("preferences") val preferences: Map<String, String> = emptyMap()
 )
 
@@ -104,6 +107,8 @@ object UserDataBackupManager {
             currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
             playthroughs = PlaythroughStore(context).backup(),
+            personaBuilds = userPrefs.getPersonaBuilds(),
+            plannerLevels = userPrefs.getSkillPlannerLevels(),
             preferences = prefsMap
         )
     }
@@ -227,6 +232,16 @@ object UserDataBackupManager {
                 }
             }
 
+            val builds = readPersonaBuilds(rootObj.get("personaBuilds"))
+            userPrefs.restorePersonaBuilds(builds)
+            restoredCount += builds.size
+            rootObj.get("plannerLevels")?.takeIf { it.isJsonObject }?.asJsonObject?.entrySet()?.forEach { (key, value) ->
+                val level = value.takeIf { it.isJsonPrimitive }?.let { runCatching { it.asInt }.getOrNull() }
+                if ((key in Playthroughs.GAMES || key == "p3r_aigis") && level != null && level in 1..99) {
+                    userPrefs.setSkillPlannerLevel(key, level)
+                }
+            }
+
             rootObj.getAsJsonObject("preferences")?.let { prefsObj ->
                 readStringPref(prefsObj, "p3p_protagonist", "p3pProtagonist")?.let { value ->
                     try {
@@ -284,6 +299,19 @@ object UserDataBackupManager {
         } catch (e: Exception) {
             Result.failure(e)
         }
+    }
+
+    private fun readPersonaBuilds(elem: JsonElement?): Map<String, UserPreferences.SavedBuild> {
+        val all = elem?.takeIf { it.isJsonObject }?.asJsonObject ?: return emptyMap()
+        return all.entrySet().mapNotNull { (key, value) ->
+            val build = value.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
+            val role = readStringPref(build, "role")?.takeIf { it in BuildPlanner.ROLES } ?: return@mapNotNull null
+            if (key.substringBefore('/') !in Playthroughs.GAMES || key.substringAfter('/', "").isBlank()) return@mapNotNull null
+            val skills = build.get("skills")?.takeIf { it.isJsonArray }?.asJsonArray
+                ?.mapNotNull { s -> s.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() } }
+                ?.take(BuildPlanner.SLOTS)
+            key to UserPreferences.SavedBuild(role, skills)
+        }.toMap()
     }
 
     private fun inferSeriesId(gameId: String): String = when {

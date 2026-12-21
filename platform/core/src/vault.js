@@ -1,6 +1,6 @@
 import { VALID_GAMES } from './constants.js';
 import { DayPlanner } from './planner.js';
-import { emptyBackupPayload, extractGameProgress, mergeBackups } from './playthroughs.js';
+import { emptyBackupPayload, extractGameProgress, linkKey, mergeBackups } from './playthroughs.js';
 
 function randomHex(bytes = 18) {
   const buf = new Uint8Array(bytes);
@@ -163,13 +163,22 @@ export function createVaultService(store) {
 
   function applySinglePatch(payload, gameId, patch = {}) {
     if (!VALID_GAMES.includes(gameId)) throw new Error(`Unsupported gameId: ${gameId}`);
-    const delta = emptyBackupPayload();
+    // Preferences stay empty unless the patch names one, or the defaults would replace the player's own
+    const delta = { ...emptyBackupPayload(), preferences: {} };
+    const femc = (patch.p3pProtagonist || payload.preferences?.p3p_protagonist) === 'FEMC';
+    const keyOf = name => {
+      const arcana = String(name).trim().replace(new RegExp(`^${gameId}_`), '');
+      return /^(male|femc)_/.test(arcana) && gameId === 'p3p' ? `p3p_${arcana}` : linkKey(gameId, arcana, femc);
+    };
 
     if (patch.currentDay) {
       const normalized = DayPlanner.normalize(patch.currentDay);
       if (!normalized) throw new Error(`Invalid in-game date "${patch.currentDay}". Use M/D format like "6/14".`);
       if (patch.allowBacktrackDate) {
         payload.currentDays = { ...(payload.currentDays || {}), [gameId]: normalized };
+        const record = payload.playthroughs?.[gameId];
+        const slot = record?.slots?.find(s => s.id === record.active);
+        if (slot?.progress) slot.progress.currentDay = normalized;
       } else {
         delta.currentDays[gameId] = normalized;
       }
@@ -202,7 +211,7 @@ export function createVaultService(store) {
       for (const [arcana, rank] of Object.entries(patch.setLinkRanks)) {
         const n = Number(rank);
         if (Number.isInteger(n) && n >= 1 && n <= 10) {
-          const key = arcana.startsWith(`${gameId}_`) ? arcana : `${gameId}_${arcana.trim()}`;
+          const key = keyOf(arcana);
           delta.socialLinkRanks[key] = n;
           if (n === 10) delta.maxedSocialLinks.push(key);
         }
@@ -211,7 +220,7 @@ export function createVaultService(store) {
 
     if (Array.isArray(patch.pinLinks)) {
       for (const arcana of patch.pinLinks) {
-        if (arcana) delta.pinnedSocialLinks.push(arcana.startsWith(`${gameId}_`) ? arcana : `${gameId}_${arcana.trim()}`);
+        if (arcana) delta.pinnedSocialLinks.push(keyOf(arcana));
       }
     }
 
@@ -263,8 +272,9 @@ export function createVaultService(store) {
   function summarizeGame(payload, gameId) {
     const p = extractGameProgress(payload, gameId);
     const ranks = {};
+    const route = linkKey(gameId, '', payload?.preferences?.p3p_protagonist === 'FEMC');
     for (const [k, v] of Object.entries(p.socialLinkRanks)) {
-      ranks[k.replace(`${gameId}_`, '')] = v;
+      ranks[k.replace(route, '').replace(`${gameId}_`, '')] = v;
     }
     const ownedPersonas = [...new Set(p.ownedPersonas.map(k => k.replace(/^p[345]_/, '').replace(`${gameId}_`, '')))];
     const completedDays = [...new Set(p.completedDayTasks.map(k => k.split('|')[1] || k))];
@@ -279,7 +289,7 @@ export function createVaultService(store) {
         linksStarted: Object.keys(ranks).length,
         linksMaxed: p.maxedSocialLinks.length,
         daysCompleted: completedDays.length,
-        requestsCompleted: p.requestKeys.length
+        requestsCompleted: p.completedRequests.length
       },
       socialLinkRanks: ranks,
       ownedPersonas,

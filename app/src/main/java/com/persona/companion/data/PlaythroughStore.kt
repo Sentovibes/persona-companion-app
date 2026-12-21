@@ -119,7 +119,8 @@ class PlaythroughStore(context: Context) {
             if (pending == null) {
                 save(plan.gameId, merged.record)
             } else {
-                val progress = Playthroughs.merge(liveProgress(plan.gameId), pending.progress)
+                val progress = if (merged.replaced) pending.progress
+                    else Playthroughs.merge(liveProgress(plan.gameId), pending.progress)
                 applyPending(plan.gameId, merged.record.copy(pending = pending.copy(progress = progress)))
             }
             merged.skipped

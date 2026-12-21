@@ -2723,8 +2723,8 @@ async function buildWebBackupData() {
 
     const backupData = {
         schemaVersion: 1,
-        appVersion: "9.0.0",
-        versionCode: 91,
+        appVersion: "9.5.0",
+        versionCode: 95,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -2736,6 +2736,8 @@ async function buildWebBackupData() {
         maxedSocialLinks: Array.from(S.maxedSl || []),
         ...plannerBackupFields(),
         playthroughs: await PlaythroughStore.backup(),
+        personaBuilds: cleanPersonaBuilds(savedPersonaBuilds()),
+        plannerLevels: skillPlannerLevels(),
         preferences: {
             p3p_protagonist: S.settings.p3pProtagonist || 'MALE',
             no_spoilers_mode: String(!!S.settings.noSpoilersMode),
@@ -2864,6 +2866,8 @@ async function applyWebBackupData(parsed) {
 
             restoredCount += restorePlannerBackup(data);
             const skippedSlots = slots.finish();
+            restoredCount += restorePersonaBuilds(data.personaBuilds);
+            restoreSkillPlannerLevels(data.plannerLevels);
 
             if (data.preferences && typeof data.preferences === 'object') {
                 const p = data.preferences;

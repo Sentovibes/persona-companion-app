@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { createMemoryVaultStore, createVaultService } from '../platform/core/src/vault.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const text = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
@@ -234,6 +235,79 @@ test('old backups and broken slot data are safe', async () => {
     const broken = boot({ ...START, playthroughs: '{not json' });
     assert.equal(broken.PlaythroughStore.record('p5r').slots.length, 1);
     assert.equal(broken.dump().playthroughs_unreadable, '{not json');
+});
+
+/* One sync the way the clients do it: push this device's backup, then pull the vault and restore it.
+   Only the restore of the slots runs here, so nothing at the top level may be needed for a slot to be right. */
+async function sync(device, vault, id) {
+    const top = device.PlaythroughStore, games = device.Playthroughs.GAMES;
+    const backup = { playthroughs: plain(await top.backup()), ownedPersonas: [], socialLinkRanks: {}, currentDays: {}, completedRequests: [] };
+    for (const g of games) {
+        const rec = backup.playthroughs[g];
+        if (!rec) continue;
+        const now = rec.slots.find(s => s.id === rec.active).progress;
+        backup.ownedPersonas.push(...now.ownedPersonas);
+        backup.completedRequests.push(...now.completedRequests);
+        Object.assign(backup.socialLinkRanks, now.socialLinkRanks);
+        if (now.currentDay) backup.currentDays[g] = now.currentDay;
+    }
+    const { payload } = await vault.importBackup(id, backup);
+    return (await top.prepareRestore(plain(payload))).finish();
+}
+
+test('cloud sync keeps a new playthrough and a New Game+ separate from the run before', async () => {
+    const vault = createVaultService(createMemoryVaultStore());
+    const { vaultId } = await vault.createVault();
+    const phone = boot(START), web = boot({});
+    await sync(phone, vault, vaultId);
+    await sync(web, vault, vaultId);
+    await sync(phone, vault, vaultId);
+    const old = plain(phone.PlaythroughStore.current('p5r'));
+    assert.deepEqual(plain(web.PlaythroughStore.current('p5r').ownedPersonas), old.ownedPersonas);
+    assert.deepEqual(plain(web.PlaythroughStore.current('p5r').requestKeys).sort(), [...old.requestKeys].sort());
+    assert.equal(web.PlaythroughStore.current('p3p').socialLinkRanks.p3p_femc_Star, 4, 'P3P links sync');
+
+    // A second slot starts empty and stays empty
+    phone.PlaythroughStore.add('p5r', 'Second run');
+    const second = phone.PlaythroughStore.record('p5r').slots[1].id;
+    phone.PlaythroughStore.switchTo('p5r', second);
+    await sync(phone, vault, vaultId);
+    assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').ownedPersonas), []);
+    assert.equal(phone.PlaythroughStore.current('p5r').currentDay, null);
+    phone.PlaythroughStore.switchTo('p5r', 'main');
+    assert.equal(phone.PlaythroughStore.current('p5r').currentDay, old.currentDay);
+
+    // New Game+ in the same slot is not undone by the vault or by the other device
+    phone.PlaythroughStore.reset('p5r', true);
+    await sync(phone, vault, vaultId);
+    await sync(web, vault, vaultId);
+    await sync(phone, vault, vaultId);
+    for (const [name, d] of [['phone', phone], ['web', web]]) {
+        const now = d.PlaythroughStore.current('p5r');
+        assert.equal(now.currentDay, null, name);
+        assert.deepEqual(plain(now.socialLinkRanks), {}, name);
+        assert.deepEqual(plain(now.ownedPersonas), old.ownedPersonas, name);
+        assert.equal(d.Playthroughs.slotOf(d.PlaythroughStore.record('p5r'), 'main').undo.currentDay, old.currentDay, name);
+    }
+
+    // Undo travels too
+    web.PlaythroughStore.undo('p5r');
+    await sync(web, vault, vaultId);
+    await sync(phone, vault, vaultId);
+    assert.equal(phone.PlaythroughStore.current('p5r').currentDay, old.currentDay);
+    assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').socialLinkRanks), old.socialLinkRanks);
+});
+
+test('progress logged on another device before it heard about New Game+ goes into the undo copy', () => {
+    const { Playthroughs: P } = boot({});
+    const at = (day, owned = []) => ({ ...plain(P.emptyProgress()), currentDay: day, ownedPersonas: owned });
+    const device = { active: 'main', slots: [{ id: 'main', name: 'Playthrough 1', run: 1, undo: at('12/1', ['p5r_Arsene']) }] };
+    const file = { active: 'main', slots: [{ id: 'main', name: 'Playthrough 1', progress: at('12/5', ['p5r_Pixie']) }] };
+    const m = plain(P.mergeBackup(device, file, at('4/12')));
+    assert.equal(m.sameActive, false);
+    assert.equal(m.record.pending.progress.currentDay, '4/12');
+    assert.equal(m.record.slots[0].undo.currentDay, '12/5');
+    assert.deepEqual(m.record.slots[0].undo.ownedPersonas, ['p5r_Arsene', 'p5r_Pixie']);
 });
 
 test('playthroughs.js shares no top-level names with the other scripts', () => {

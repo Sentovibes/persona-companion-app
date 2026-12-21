@@ -30,13 +30,22 @@ data class PlaythroughCounts(
     val days: Int
 )
 
-/** [sameActive] is false when the backup's current progress belongs in a slot that is not active here. */
-data class PlaythroughMerge(val record: PlaythroughRecord, val sameActive: Boolean, val skipped: List<String>)
+/**
+ * [sameActive] is false when the backup's current progress belongs in a slot, or a run, that is not active here.
+ * [replaced] is true when the active slot moved to a later run from the backup.
+ */
+data class PlaythroughMerge(
+    val record: PlaythroughRecord,
+    val sameActive: Boolean,
+    val skipped: List<String>,
+    val replaced: Boolean = false
+)
 
 /** Playthrough slots and New Game+ reset. Mirrors Playthroughs in docs/playthroughs.js. */
 object Playthroughs {
     const val MAX_SLOTS = 5
     const val MAX_NAME = 30
+    private const val MAX_RUN = 9999
 
     /** The slot every existing user already has, with the same id on every device. */
     const val MAIN = "main"
@@ -178,13 +187,16 @@ object Playthroughs {
             .copy(pending = PlaythroughPending(id, to.progress ?: PlaythroughProgress()))
     }
 
+    private fun nextRun(slot: PlaythroughSlot) = (slot.run + 1).coerceAtMost(MAX_RUN)
+
     fun beginReset(record: PlaythroughRecord, current: PlaythroughProgress, keepPersonas: Boolean): PlaythroughRecord =
-        record.withSlot(record.activeSlot.copy(undo = current))
+        record.withSlot(record.activeSlot.copy(undo = current, run = nextRun(record.activeSlot)))
             .copy(pending = PlaythroughPending(record.active, cleared(current, keepPersonas)))
 
     fun beginUndo(record: PlaythroughRecord): PlaythroughRecord? {
         val undo = record.activeSlot.undo ?: return null
-        return record.copy(pending = PlaythroughPending(record.active, undo, clearUndo = true))
+        return record.withSlot(record.activeSlot.copy(run = nextRun(record.activeSlot)))
+            .copy(pending = PlaythroughPending(record.active, undo, clearUndo = true))
     }
 
     fun finish(record: PlaythroughRecord): PlaythroughRecord {
@@ -194,7 +206,14 @@ object Playthroughs {
             .copy(active = pending.to, pending = null)
     }
 
-    /** Merges a backup's slots into this device. Existing slots are never removed or lowered. */
+    /** The older copy of a restarted slot is the run that undo goes back to, so nothing it had is lost. */
+    private fun olderIntoUndo(newer: PlaythroughSlot, older: PlaythroughSlot, progress: PlaythroughProgress) =
+        newer.undo?.let { if (newer.run - older.run == 1) merge(it, progress) else it }
+
+    /**
+     * Merges a backup's slots into this device. Existing slots are never removed, and are lowered only when the
+     * backup holds a later run of the same slot (New Game+ on another device).
+     */
     fun mergeBackup(device: PlaythroughRecord, file: PlaythroughRecord, current: PlaythroughProgress): PlaythroughMerge {
         if (device.slots.size == 1 && device.slots[0] == PlaythroughSlot(MAIN, MAIN_NAME) && isEmpty(current)) {
             val progress = file.activeSlot.progress ?: PlaythroughProgress()
@@ -202,6 +221,8 @@ object Playthroughs {
         }
         var record = device
         var live: PlaythroughProgress? = null
+        var sameRun = true
+        var replaced = false
         val skipped = mutableListOf<String>()
         file.slots.forEach { incoming ->
             val mine = record.slot(incoming.id)
@@ -220,17 +241,26 @@ object Playthroughs {
                     record = record.copy(slots = record.slots + incoming.copy(name = name, progress = progress))
                 }
             } else {
-                val undo = mine.undo ?: incoming.undo
-                if (incoming.id == record.active) {
-                    live = merge(current, progress)
-                    record = record.withSlot(mine.copy(undo = undo))
+                val active = incoming.id == record.active
+                val here = if (active) current else mine.progress ?: PlaythroughProgress()
+                val (next, result) = when {
+                    incoming.run == mine.run -> mine.copy(undo = mine.undo ?: incoming.undo) to merge(here, progress)
+                    incoming.run > mine.run ->
+                        mine.copy(undo = olderIntoUndo(incoming, mine, here), run = incoming.run) to progress
+                    else -> mine.copy(undo = olderIntoUndo(mine, incoming, progress)) to here
+                }
+                if (active) {
+                    live = result
+                    sameRun = incoming.run == mine.run
+                    replaced = incoming.run > mine.run
+                    record = record.withSlot(next)
                 } else {
-                    record = record.withSlot(mine.copy(undo = undo, progress = merge(mine.progress ?: PlaythroughProgress(), progress)))
+                    record = record.withSlot(next.copy(progress = result))
                 }
             }
         }
         live?.let { record = record.copy(pending = PlaythroughPending(record.active, it)) }
-        return PlaythroughMerge(record, file.active == device.active, skipped)
+        return PlaythroughMerge(record, file.active == device.active && sameRun, skipped, replaced)
     }
 
     // ── Reading ──────────────────────────────────────────────────────────────
@@ -294,7 +324,9 @@ object Playthroughs {
                 id = id,
                 name = slot.text("name")?.let { cleanName(it) } ?: "Playthrough ${slots.size + 1}",
                 progress = slot.child("progress")?.let { readProgress(it, gameId) },
-                undo = slot.child("undo")?.let { readProgress(it, gameId) }
+                undo = slot.child("undo")?.let { readProgress(it, gameId) },
+                run = slot.get("run")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+                    ?.let { runCatching { it.asInt }.getOrNull() }?.coerceIn(0, MAX_RUN) ?: 0
             )
         }
         if (slots.isEmpty()) return null

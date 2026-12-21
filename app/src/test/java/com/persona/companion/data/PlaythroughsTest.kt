@@ -5,6 +5,7 @@ import com.google.gson.JsonParser
 import com.persona.companion.models.PlaythroughProgress
 import com.persona.companion.models.PlaythroughRecord
 import com.persona.companion.models.PlaythroughRequest
+import com.persona.companion.models.PlaythroughSlot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -75,7 +76,36 @@ class PlaythroughsTest {
         assertEquals(PlaythroughProgress(ownedPersonas = p5r.ownedPersonas), pending.pending!!.progress)
         val undo = Playthroughs.beginUndo(Playthroughs.finish(pending))!!
         assertEquals(p5r, undo.pending!!.progress)
-        assertEquals(record, Playthroughs.finish(undo))
+        val undone = Playthroughs.finish(undo)
+        assertEquals("a restart and its undo are both newer than the first copy", 2, undone.activeSlot.run)
+        assertEquals(record.activeSlot, undone.activeSlot.copy(run = 0))
+    }
+
+    @Test
+    fun aLaterRunReplacesAndAnOlderOneIsIgnored() {
+        fun record(run: Int, progress: PlaythroughProgress?, undo: PlaythroughProgress? = null) = PlaythroughRecord(
+            Playthroughs.MAIN, listOf(PlaythroughSlot(Playthroughs.MAIN, "Playthrough 1", progress, undo, run))
+        )
+        val fresh = PlaythroughProgress(currentDay = "4/12")
+        val late = PlaythroughProgress(currentDay = "12/5", ownedPersonas = setOf("p5_p5r_Pixie"))
+
+        // This device restarted. The cloud still has the old run, with a little more in it than the undo copy.
+        val ignored = Playthroughs.mergeBackup(record(1, null, p5r), record(0, late), fresh)
+        assertEquals(false, ignored.sameActive)
+        assertEquals(false, ignored.replaced)
+        assertEquals(fresh, ignored.record.pending!!.progress)
+        assertEquals("12/5", ignored.record.activeSlot.undo!!.currentDay)
+        assertEquals(p5r.ownedPersonas + late.ownedPersonas, ignored.record.activeSlot.undo!!.ownedPersonas)
+
+        // Another device restarted. This one follows.
+        val followed = Playthroughs.mergeBackup(record(0, null), record(1, fresh, p5r), late)
+        assertEquals(false, followed.sameActive)
+        assertEquals(true, followed.replaced)
+        assertEquals(fresh, followed.record.pending!!.progress)
+        assertEquals(1, followed.record.activeSlot.run)
+
+        val json = JsonParser.parseString(gson.toJson(followed.record))
+        assertEquals(1, Playthroughs.readRecord(json, "p5r")!!.activeSlot.run)
     }
 
     @Test

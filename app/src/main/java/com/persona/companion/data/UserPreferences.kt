@@ -193,7 +193,7 @@ class UserPreferences(context: Context) {
     }
 
     // Skill planner - "My level" per game, 0 for no limit
-    private fun getSkillPlannerLevels(): Map<String, Int> {
+    fun getSkillPlannerLevels(): Map<String, Int> {
         val type = TypeToken.getParameterized(Map::class.java, String::class.java, Integer::class.java).type
         return try {
             gson.fromJson<Map<String, Int>>(prefs.getString("skill_planner_level", "{}"), type) ?: emptyMap()
@@ -213,7 +213,7 @@ class UserPreferences(context: Context) {
     // Persona Build Planner - saved builds by "game/persona": role and chosen skills
     data class SavedBuild(val role: String = "balanced", val skills: List<String>? = null)
 
-    private fun getPersonaBuilds(): Map<String, SavedBuild> {
+    fun getPersonaBuilds(): Map<String, SavedBuild> {
         val type = TypeToken.getParameterized(Map::class.java, String::class.java, SavedBuild::class.java).type
         return try {
             gson.fromJson<Map<String, SavedBuild>>(prefs.getString("persona_builds", "{}"), type) ?: emptyMap()
@@ -228,6 +228,11 @@ class UserPreferences(context: Context) {
         val builds = getPersonaBuilds().toMutableMap()
         if (build == null) builds.remove("$gameId/$persona") else builds["$gameId/$persona"] = build
         prefs.edit().putString("persona_builds", gson.toJson(builds)).apply()
+    }
+
+    /** Adds builds from a backup or Cloud Sync. A build saved for the same Persona is replaced. */
+    fun restorePersonaBuilds(builds: Map<String, SavedBuild>) {
+        if (builds.isNotEmpty()) prefs.edit().putString("persona_builds", gson.toJson(getPersonaBuilds() + builds)).apply()
     }
 
     // What's New version tracking

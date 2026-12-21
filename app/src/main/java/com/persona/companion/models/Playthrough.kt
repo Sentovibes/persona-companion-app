@@ -20,12 +20,17 @@ data class PlaythroughRequest(
     val episodeAigis: Boolean = false
 )
 
-/** [progress] is null while the slot is active, because its progress is then the app's live data. */
+/**
+ * [progress] is null while the slot is active, because its progress is then the app's live data.
+ * [run] counts how many times the slot was restarted (New Game+) or put back, so that a sync or an old
+ * backup does not fill the new run back in with the progress of the run before it.
+ */
 data class PlaythroughSlot(
     val id: String,
     val name: String,
     val progress: PlaythroughProgress? = null,
-    val undo: PlaythroughProgress? = null
+    val undo: PlaythroughProgress? = null,
+    val run: Int = 0
 )
 
 /** A change that has been saved but may not have reached the live data yet. */

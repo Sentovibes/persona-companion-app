@@ -189,6 +189,23 @@ function savePersonaBuild(gameId, name, build) {
     try { localStorage.setItem(BUILD_STORE, JSON.stringify(all)); } catch (_) {}
 }
 
+/* Saved builds in backups and Cloud Sync. */
+function cleanPersonaBuilds(raw) {
+    const out = {};
+    Object.entries(raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}).forEach(([key, b]) => {
+        if (!isPlainText(key) || !isKnownGame(key.split('/')[0]) || !b || !PersonaBuild.ROLES.includes(b.role)) return;
+        const skills = Array.isArray(b.skills) ? b.skills.filter(s => isPlainText(s)).slice(0, PersonaBuild.SLOTS) : null;
+        out[key] = { role: b.role, skills };
+    });
+    return out;
+}
+function restorePersonaBuilds(raw) {
+    const incoming = cleanPersonaBuilds(raw);
+    const n = Object.keys(incoming).length;
+    if (n) localStorage.setItem(BUILD_STORE, JSON.stringify({ ...savedPersonaBuilds(), ...incoming }));
+    return n;
+}
+
 /* The section the Persona page shows: closed until asked, unless a build is saved. */
 function buildPlannerSectionHtml(name, color) {
     const key = `${S.game}/${name}`;
