@@ -438,7 +438,7 @@ body {
 .row-main { flex:1; min-width:0; }
 .row-name { font-size:1rem; font-weight:500; color:var(--text); transition:color .15s; }
 .row-sub  { font-size:.875rem; color:var(--text2); margin-top:2px; }
-.row-hint { font-size:.75rem; color:var(--text3); flex-shrink:0; }
+.row-hint { font-size:.75rem; color:var(--text3); min-width:0; overflow-wrap:anywhere; }
 .row-right { text-align:right; flex-shrink:0; }
 .row-hp  { font-size:.875rem; color:var(--text2); font-variant-numeric:tabular-nums; }
 .row-exp { font-size:.75rem; color:var(--text3); margin-top:2px; font-variant-numeric:tabular-nums; }
@@ -1379,6 +1379,8 @@ body {
     letter-spacing: .03em;
 }
 .boss-section-val {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: .85rem;
     color: var(--text);
     line-height: 1.45;

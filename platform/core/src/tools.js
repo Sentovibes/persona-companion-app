@@ -20,13 +20,25 @@ import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
 import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerText, hidesUpcomingEvent } from './spoilers.js';
 import { createImageResolver } from './images.js';
+import { LINK_CHARACTERS } from './link-characters.js';
 import { buildTrace } from './provenance.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
 const stripDiacritics = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const normText = s => stripDiacritics(s).trim().toLowerCase();
+const normText = s => stripDiacritics(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim().toLowerCase();
 const looseNorm = s => normText(s).replace(/[^a-z0-9]/g, '');
+const cleanWikiText = raw => {
+  if (!raw) return undefined;
+  return String(raw)
+    .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+    .replace(/(?<=[A-Za-z])N\d+\b/g, '')
+    .replace(/\s*†/g, '')
+    .replace(/\s*\*+$/g, '')
+    .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
+    .replace(/\u00a0/g, ' ')
+    .trim();
+};
 
 const PERSONA_ALIASES = {
   yoshi: 'yoshitsune',
@@ -493,11 +505,14 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         currentDay: { type: 'string', description: 'Set in-game date in M/D format (e.g. "6/14")' },
+        allowBacktrackDate: { type: 'boolean', description: 'Allow currentDay to move earlier than the saved date' },
         completeDay: { type: 'boolean', description: 'Mark currentDay as completed' },
         advanceDay: { oneOf: [{ type: 'boolean' }, { type: 'integer' }], description: 'Mark currentDay done and advance 1 (true) or N days' },
         setLinkRanks: { type: 'object', additionalProperties: { type: 'integer' }, description: 'Map of Arcana name to rank 1-10 (e.g. {"Chariot": 7})' },
         addOwnedPersonas: { type: 'array', items: { type: 'string' }, description: 'Persona names to mark registered/owned' },
         completeRequests: { type: 'array', items: { type: 'string' }, description: 'Request/Quest names to mark done' },
+        pinLinks: { type: 'array', items: { type: 'string' }, description: 'Arcana names of links to pin' },
+        p3pProtagonist: { type: 'string', enum: ['MALE', 'FEMC'], description: 'Persona 3 Portable protagonist' },
         batch: {
           type: 'array',
           description: 'Optional list of sequential progress patches applied atomically in a single write',
@@ -711,13 +726,17 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     return row;
   }
 
-  function ownedSetFor(payload, gameId) {
-    const set = new Set();
+  // Episode Aigis has its own compendium, saved as "p3r_aigis:Name"
+  function ownedSetFor(payload, gameId, aigis = false) {
+    const set = new Set(), episode = new Set();
     for (const raw of payload?.ownedPersonas || []) {
       const cleaned = String(raw).replace(/^p[345]_/, '');
-      if (cleaned.startsWith(`${gameId}_`)) set.add(cleaned.slice(gameId.length + 1));
+      if (!cleaned.startsWith(`${gameId}_`)) continue;
+      const name = cleaned.slice(gameId.length + 1);
+      if (name.startsWith('aigis:')) episode.add(name.slice(6)); else set.add(name);
     }
-    return set;
+    // Older saves have no Episode Aigis list, so the main one stands in
+    return aigis && episode.size ? episode : set;
   }
 
   function spoilerSettings(payload, gameId, revealSpoilers = false) {
@@ -741,6 +760,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const q = normText(resolvedQuery);
       const lq = looseNorm(resolvedQuery);
       const rawQ = normText(args.query);
+      if (!String(args.query || '').trim()) return { error: 'Pass a query, such as a Persona, skill, item, enemy or character name.' };
       const matches = text => {
         const t = normText(text);
         return t.includes(q) || t.includes(rawQ) || (lq.length >= 2 && looseNorm(t).includes(lq));
@@ -754,7 +774,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       if (category === 'all' || category === 'personas') {
         const personas = await dataLoader.getPersonas(game, { aigis });
-        const owned = ownedSetFor(vault?.payload, game);
+        const owned = ownedSetFor(vault?.payload, game, aigis);
         for (const [name, p] of Object.entries(personas)) {
           if (matches(name) || matches(fusionArcana(p))) {
             results.push({ type: 'persona', name, arcana: fusionArcana(p), level: fusionLevel(p), owned: owned.has(name) });
@@ -804,9 +824,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if ((category === 'all' || category === 'links') && !aigis) {
         const links = await dataLoader.getSocialLinks(game);
         for (const arcana of Object.keys(links || {})) {
-          if (matches(arcana)) {
+          const route = vault?.payload?.preferences?.p3p_protagonist === 'FEMC' ? 'femc' : 'male';
+          const character = (game === 'p3p' ? P3P_LINK_CHARACTERS[route] : LINK_CHARACTERS[game])?.[arcana];
+          if (matches(arcana) || (character && matches(character))) {
             const hidden = hidesLink({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate, spoilerDates });
-            results.push({ type: 'social_link', arcana: hidden ? '[Spoiler Link]' : arcana });
+            results.push({ type: 'social_link', arcana: hidden ? '[Spoiler Link]' : arcana, ...(character && !hidden ? { character } : {}) });
           }
         }
       }
@@ -819,6 +841,14 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
 
+      // Names first: exact, then starting with the query, then containing it. Text matches come last.
+      const score = r => {
+        const name = normText(r.name || r.character || r.arcana);
+        const best = [q, rawQ].map(t => name === t ? 0 : name.startsWith(t) ? 1 : name.split(/[^a-z0-9]+/).includes(t) ? 2 : name.includes(t) ? 3 : 4);
+        return Math.min(...best);
+      };
+      const ranked = results.map((r, i) => ({ r, i, s: score(r) })).sort((a, b) => a.s - b.s || a.i - b.i).map(x => x.r);
+
       const aigisLinksNote = aigis && category === 'links'
         ? 'Persona 3 Reload: Episode Aigis does not have Social Links (the epilogue takes place on a single looping day, 3/31). Omit aigis: true to search base Persona 3 Reload Social Links.'
         : null;
@@ -830,7 +860,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         total: results.length,
         ...(aigisLinksNote ? { note: aigisLinksNote } : {}),
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
-        results: results.slice(0, limit)
+        results: ranked.slice(0, limit)
       };
     },
 
@@ -842,7 +872,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const found = findByName(personas, args.name);
       if (!found) return { error: `Persona "${args.name}" not found in ${GAME_LABELS[game]}.` };
       const vault = await loadVaultContext(args, ctx);
-      const owned = ownedSetFor(vault?.payload, game).has(found.name);
+      const owned = ownedSetFor(vault?.payload, game, aigis).has(found.name);
       const formattedSkills = {};
       for (const [skillName, rawLv] of Object.entries(found.skills || {})) {
         const num = Number(rawLv);
@@ -880,7 +910,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const aigis = game === 'p3r' && Boolean(args.aigis);
       const aigisWarn = aigisWarningsFor(game, args.aigis);
       const vault = await loadVaultContext(args, ctx);
-      const owned = ownedSetFor(vault?.payload, game);
+      const owned = ownedSetFor(vault?.payload, game, aigis);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
       const pinned = [args.target, args.from, ...(args.ingredients || [])].filter(Boolean);
       const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
@@ -917,7 +947,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           includeDlc: effectiveIncludeDlc,
           ownedCount: owned.size,
           maxLevel,
-          ...(aigis ? { note: 'Episode Aigis craftableFromOwned reads your shared p3r Vault Compendium pool (compatible with carrying over base P3R Compendium entries into Episode Aigis).' } : {}),
+          ...(aigis ? { note: 'Episode Aigis craftableFromOwned reads your Episode Aigis compendium, or your main P3R one if you have saved none for Episode Aigis.' } : {}),
           ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
           totalShown: craftable.length,
           craftable,
@@ -943,7 +973,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       }
 
       if (Array.isArray(args.ingredients) && args.ingredients.length >= 2) {
-        const resolved = args.ingredients.map(n => findByName(idx.personaMap, n)?.name || n);
+        const unknown = args.ingredients.filter(n => !findByName(idx.personaMap, n));
+        if (unknown.length) return { error: `Not in ${GAME_LABELS[game]}${effectiveIncludeDlc ? '' : ' without DLC'}: ${unknown.join(', ')}.` };
+        const resolved = args.ingredients.map(n => findByName(idx.personaMap, n).name);
         const result = fuseForward(idx, resolved);
         const trace = buildTrace({
           game, aigis, method: 'forward_fusion_formula',
@@ -1056,7 +1088,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const aigis = game === 'p3r' && Boolean(args.aigis);
       const aigisWarn = aigisWarningsFor(game, args.aigis);
       const vault = await loadVaultContext(args, ctx);
-      const owned = ownedSetFor(vault?.payload, game);
+      const owned = ownedSetFor(vault?.payload, game, aigis);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
       const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const start = findByName(fullIdx.personaMap, args.from);
@@ -1089,7 +1121,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const aigisWarn = aigisWarningsFor(game, args.aigis);
       const allowAlarm = game === 'p5r' && args.allowAlarm !== false;
       const vault = await loadVaultContext(args, ctx);
-      const owned = ownedSetFor(vault?.payload, game);
+      const owned = ownedSetFor(vault?.payload, game, aigis);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
       const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const target = findByName(fullIdx.personaMap, args.target);
@@ -1698,15 +1730,53 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return { ...patchObj, setLinkRanks: cleaned };
       };
 
-      const sanitizedArgs = await sanitizeLinkPatch(args, game);
+      // Names are saved as the game spells them. An unknown one is reported, not saved.
+      const sanitizeNames = async (patchObj, targetGame) => {
+        if (!patchObj || typeof patchObj !== 'object') return patchObj;
+        const episode = targetGame === 'p3r' && Boolean(patchObj.episodeAigis);
+        const out = { ...patchObj };
+        const keepKnown = (names, known, what) => names.flatMap(raw => {
+          const hit = known.get(looseNorm(cleanWikiText(raw) || ''));
+          if (!hit) warnings.push(`Not saved: no ${what} called "${raw}" in ${GAME_LABELS[targetGame]}${episode ? ' (Episode Aigis)' : ''}.`);
+          return hit ? [hit] : [];
+        });
+        if (Array.isArray(patchObj.addOwnedPersonas)) {
+          const known = new Map(Object.keys(await dataLoader.getPersonas(targetGame, { aigis: episode })).map(n => [looseNorm(n), n]));
+          out.addOwnedPersonas = keepKnown(patchObj.addOwnedPersonas.map(n => resolveQueryAlias(n)), known, 'Persona')
+            .map(n => episode ? `aigis:${n}` : n);
+        }
+        if (Array.isArray(patchObj.completeRequests)) {
+          const known = new Map((await dataLoader.getRequests(targetGame, { aigis: episode })).map(r => [looseNorm(cleanWikiText(r.name) || ''), r.name]));
+          out.completeRequests = keepKnown(patchObj.completeRequests, known, 'request');
+        }
+        return out;
+      };
+      const sanitize = async (patchObj, targetGame) => sanitizeNames(await sanitizeLinkPatch(patchObj, targetGame), targetGame);
+
+      const sanitizedArgs = await sanitize(args, game);
       if (Array.isArray(sanitizedArgs.batch)) {
         sanitizedArgs.batch = await Promise.all(
-          sanitizedArgs.batch.map(item => sanitizeLinkPatch(item, item?.game ? requireGame(item.game) : game))
+          sanitizedArgs.batch.map(item => sanitize(item, item?.game ? requireGame(item.game) : game))
         );
       }
 
       const updated = await vaultService.applyProgressPatch(vault.vaultId, game, sanitizedArgs);
       const summary = vaultService.summarizeGame(updated.payload, game);
+      // A save never goes backwards, so say when something was left as it was
+      for (const patch of [sanitizedArgs, ...(Array.isArray(sanitizedArgs.batch) ? sanitizedArgs.batch : [])]) {
+        const target = patch?.game ? requireGame(patch.game) : game;
+        const after = target === game ? summary : vaultService.summarizeGame(updated.payload, target);
+        const asked = patch?.currentDay && DayPlanner.ordinal(patch.currentDay), saved = after.currentDay && DayPlanner.ordinal(after.currentDay);
+        if (asked != null && saved > asked && !patch.advanceDay && !Array.isArray(args.batch)) {
+          warnings.push(`The saved date is still ${after.currentDay}, because ${patch.currentDay} is earlier. Pass allowBacktrackDate: true to go back.`);
+        }
+        for (const [arcana, rank] of Object.entries(patch?.setLinkRanks || {})) {
+          if (after.socialLinkRanks[arcana] > rank && !Array.isArray(args.batch)) warnings.push(`${arcana} is still rank ${after.socialLinkRanks[arcana]}: ranks can't be lowered here.`);
+        }
+        if ((patch?.completeDay || patch?.advanceDay) && !patch.currentDay && !after.currentDay) {
+          warnings.push('No day was completed: no in-game date is saved yet. Pass currentDay too.');
+        }
+      }
       return {
         ok: true,
         version: updated.version,
@@ -1868,7 +1938,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         };
       }
 
-      const owned = ownedSetFor(vault?.payload, game);
+      const owned = ownedSetFor(vault?.payload, game, aigis);
       const learners = [];
       const itemizers = [];
       for (const [pName, p] of Object.entries(personas)) {
@@ -1930,17 +2000,6 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         dataLoader.getQuestGuides(game),
         loadVaultContext(args, ctx)
       ]);
-      const cleanWikiText = raw => {
-        if (!raw) return undefined;
-        return String(raw)
-          .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
-          .replace(/(?<=[A-Za-z])N\d+\b/g, '')
-          .replace(/\s*†/g, '')
-          .replace(/\s*\*+$/g, '')
-          .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
-          .replace(/\u00a0/g, ' ')
-          .trim();
-      };
       // Request names lost wiki leftovers ("04.0", "*", "sic") in the data; match old saved names too.
       const requestNameKey = name => looseNorm(cleanWikiText(name) || '');
       const completedSet = new Set(
@@ -2239,7 +2298,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (guide?.buildPrep) checklist.push(guide.buildPrep);
       if (!yourPersonas.length) {
         const vault = await loadVaultContext(args, ctx);
-        checklist.push(ownedSetFor(vault?.payload, game).size
+        checklist.push(ownedSetFor(vault?.payload, game, aigis).size
           ? 'None of your registered Personas counter this boss yet; fuse one from the list below.'
           : 'Register the Personas you own (update_progress addOwnedPersonas) to see which of yours fit.');
       }
@@ -2346,7 +2405,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       ]);
       const gemNames = fusionIdx?.gemNames || new Set();
 
-      const owned = ownedSetFor(vault?.payload, game);
+      const owned = ownedSetFor(vault?.payload, game, aigis);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
       const eligiblePersonas = effectiveIncludeDlc
         ? personas

@@ -160,6 +160,11 @@ fun DayByDayGuideScreen(
         if (key in maxedLinks) 10 else linkRanks[key] ?: 0
     }
     // Uses the saved day, not the day being viewed.
+    val todayOrdinal = savedDate?.let(DayPlanner::ordinal)
+    val isAhead = { day: DayGuideDay ->
+        val at = DayPlanner.normalizeDate(day.date)?.let(DayPlanner::ordinal)
+        noSpoilers && todayOrdinal != null && at != null && at > todayOrdinal
+    }
     val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
     val visibleLinks = remember(content, spoilerGuard, linkRanks, maxedLinks) {
         TodaySummaryBuilder.visibleLinks(gameId, content?.links.orEmpty(), spoilerGuard, rankOf)
@@ -386,7 +391,8 @@ fun DayByDayGuideScreen(
                                 }
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = month.overview,
+                                    text = if (month.days.isNotEmpty() && month.days.all { isAhead(it) })
+                                        "The overview stays hidden until you reach this month." else month.overview,
                                     color = TextPrimary,
                                     fontSize = 14.sp,
                                     lineHeight = 20.sp
@@ -454,6 +460,7 @@ fun DayByDayGuideScreen(
                             accentColor = accentColor,
                             isCompleted = completedTasks.contains(key),
                             isToday = day.date == savedDate,
+                            hidden = isAhead(day) && DayPlanner.displayCategory(day) in STORY_CATEGORIES,
                             onOpen = { openDay(day.date) },
                             onToggleComplete = { userPrefs.toggleDayTask(key) }
                         )
@@ -485,12 +492,16 @@ private fun MonthButton(label: String, onClick: () -> Unit) {
     }
 }
 
+/** Days that tell the story. No Spoilers Mode hides them in the list until your day reaches them. */
+private val STORY_CATEGORIES = setOf("story", "deadline", "unlock", "event")
+
 @Composable
 private fun DayGuideCard(
     day: DayGuideDay,
     accentColor: Color,
     isCompleted: Boolean,
     isToday: Boolean,
+    hidden: Boolean,
     onOpen: () -> Unit,
     onToggleComplete: () -> Unit
 ) {
@@ -548,7 +559,7 @@ private fun DayGuideCard(
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = day.title,
+                        text = if (hidden) "Hidden until this day" else day.title,
                         color = TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -569,8 +580,8 @@ private fun DayGuideCard(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
+                if (!hidden) Spacer(modifier = Modifier.height(4.dp))
+                if (!hidden) Text(
                     text = day.description,
                     color = TextSecondary,
                     fontSize = 13.sp,

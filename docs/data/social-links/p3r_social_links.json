@@ -962,7 +962,8 @@
         "Item": "Vintage Yagen",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Scathach"
   },
   "Empress": {
     "Details": {
@@ -1500,7 +1501,8 @@
         "Item": "Vintage Yagen",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Alilat"
   },
   "Emperor": {
     "Details": {
@@ -1671,7 +1673,8 @@
           "Description": "Unlocks the fusion of Odin, the ultimate Persona of the Emperor Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Odin"
   },
   "Hierophant": {
     "Details": {
@@ -2045,7 +2048,8 @@
           "Description": "Unlocks the fusion of Kohryu, the ultimate Persona of the Hierophant Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Kohryu"
   },
   "Lovers": {
     "Details": {
@@ -2427,7 +2431,8 @@
         "Item": "Jack Frost Doll",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Cybele"
   },
   "Chariot": {
     "Details": {
@@ -2778,7 +2783,8 @@
         "Item": "Vintage Yagen",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Thor"
   },
   "Justice": {
     "Details": {
@@ -3369,7 +3375,8 @@
         "Item": "Ganesha Bank",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Melchizedek"
   },
   "Hermit": {
     "Details": {
@@ -3581,7 +3588,8 @@
           "Description": "Unlocks the fusion of Arahabaki, the ultimate Persona of the Hermit Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Arahabaki"
   },
   "Fortune": {
     "Details": {
@@ -3935,7 +3943,8 @@
         "Item": "Ganesha Bank",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Lakshmi"
   },
   "Strength": {
     "Details": {
@@ -4610,7 +4619,8 @@
         "Item": "Lucky Charm",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Atavaka"
   },
   "Hanged-Man": {
     "Details": {
@@ -4822,7 +4832,8 @@
           "Description": "Unlocks the fusion of Attis, the ultimate Persona of the Hanged Man Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Attis"
   },
   "Death": {
     "Rank 1: Auto": {
@@ -4858,7 +4869,8 @@
         "Name": "Ultimate Persona",
         "Description": "Unlocks the fusion of Thanatos, the ultimate Persona of the Death Arcana."
       }
-    }
+    },
+    "UltimatePersona": "Thanatos"
   },
   "Temperance": {
     "Details": {
@@ -5180,7 +5192,8 @@
         "Item": "Vintage Yagen",
         "Points": 10
       }
-    ]
+    ],
+    "UltimatePersona": "Yurlungur"
   },
   "Devil": {
     "Details": {
@@ -5336,7 +5349,8 @@
           "Description": "Unlocks the fusion of Beelzebub, the ultimate Persona of the Devil Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Beelzebub"
   },
   "Tower": {
     "Details": {
@@ -5539,7 +5553,8 @@
           "Description": "Unlocks the fusion of Chi You, the ultimate Persona of the Tower Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Chi You"
   },
   "Star": {
     "Details": {
@@ -5823,7 +5838,8 @@
           "Description": "Unlocks the fusion of Helel, the ultimate Persona of the Star Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Helel"
   },
   "Moon": {
     "Details": {
@@ -5972,7 +5988,8 @@
           "Description": "Unlocks the fusion of Sandalphon, the ultimate Persona of the Moon Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Sandalphon"
   },
   "Sun": {
     "Details": {
@@ -6137,7 +6154,8 @@
           "Description": "Unlocks the fusion of Asura, the ultimate Persona of the Sun Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Asura"
   },
   "Judgement": {
     "Rank 1: Auto": {
@@ -6173,7 +6191,8 @@
         "Name": "Ultimate Persona",
         "Description": "Unlocks the fusion of Messiah, the ultimate Persona of the Judgement Arcana."
       }
-    }
+    },
+    "UltimatePersona": "Messiah"
   },
   "Aeon": {
     "Details": {
@@ -6481,7 +6500,8 @@
           "Description": "Unlocks the fusion of Metatron, the ultimate Persona of the Aeon Arcana."
         }
       }
-    }
+    },
+    "UltimatePersona": "Metatron"
   },
   "EXTRA: Social Link Phone Invitations": {
     "4/26": [

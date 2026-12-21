@@ -276,7 +276,9 @@ export function createVaultService(store) {
     for (const [k, v] of Object.entries(p.socialLinkRanks)) {
       ranks[k.replace(route, '').replace(`${gameId}_`, '')] = v;
     }
-    const ownedPersonas = [...new Set(p.ownedPersonas.map(k => k.replace(/^p[345]_/, '').replace(`${gameId}_`, '')))];
+    const allOwned = [...new Set(p.ownedPersonas.map(k => k.replace(/^p[345]_/, '').replace(`${gameId}_`, '')))];
+    const ownedPersonas = allOwned.filter(n => !n.startsWith('aigis:'));
+    const episodeAigisPersonas = allOwned.filter(n => n.startsWith('aigis:')).map(n => n.slice(6));
     const completedDays = [...new Set(p.completedDayTasks.map(k => k.split('|')[1] || k))];
     return {
       gameId,
@@ -293,6 +295,7 @@ export function createVaultService(store) {
       },
       socialLinkRanks: ranks,
       ownedPersonas,
+      ...(episodeAigisPersonas.length ? { episodeAigisPersonas } : {}),
       completedDays
     };
   }

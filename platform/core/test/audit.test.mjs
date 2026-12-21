@@ -661,7 +661,7 @@ test('Audit 9: Vanilla P4 vs P4G and Vanilla P5 vs P5R isolation (all 10 version
   const p5Daat = await toolkit.callTool('get_requests', { game: 'p5', query: "Da'at" });
   assert.equal(p5Daat.total, 0, 'Vanilla P5 must not include Royal Da\'at requests');
   const p5AllReqs = await toolkit.callTool('get_requests', { game: 'p5', limit: 30 });
-  assert.equal(p5AllReqs.total, 29, 'Vanilla P5 has 29 Mementos requests (excluding 4 Da\'at requests)');
+  assert.equal(p5AllReqs.total, 26, 'Vanilla P5 has 26 Mementos requests, as on the site and in the app');
   assert.doesNotMatch(JSON.stringify(p5AllReqs), /†|CurseN2|WindN1/, 'Requests must not contain † or N1/N2 wiki footnotes');
   const p5rDaat = await toolkit.callTool('get_requests', { game: 'p5r', query: "Da'at" });
   assert.equal(p5rDaat.total, 4, 'P5R keeps all 4 Da\'at requests');
@@ -831,11 +831,11 @@ test('Audit 10: P3R Episode Aigis isolation, boss prep, spoilers, request backfi
   const p3fesAnanta = await toolkit.callTool('get_persona', { game: 'p3fes', name: 'Ananta' });
   assert.equal(p3fesAnanta.skills.Infinity, 'Special');
 
-  // 10. Non-p3r aigis: true emits warnings; Episode Aigis craftableFromOwned documents shared p3r Vault pool
+  // 10. Non-p3r aigis: true emits warnings; Episode Aigis craftableFromOwned says which compendium it used
   const p5rAigis = await toolkit.callTool('get_persona', { game: 'p5r', aigis: true, name: 'Arsene' });
   assert.match((p5rAigis.warnings || []).join(' '), /only applies to Persona 3 Reload/i);
   const aigisCraftable = await toolkit.callTool('fuse_personas', { game: 'p3r', aigis: true, craftableFromOwned: true, syncKey });
-  assert.match(aigisCraftable.note || '', /shared p3r Vault Compendium/i);
+  assert.match(aigisCraftable.note || '', /your main P3R one if you have saved none/i);
 });
 
 test('Audit 11: P5 & P5R classroom, crosswords & Leblanc TV quizzes (backfilled questions, Month/Type queries, typos & chronological order)', async () => {

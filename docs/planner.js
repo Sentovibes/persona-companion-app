@@ -396,9 +396,12 @@ const readJson = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; }
 };
 
-S.slRanks = readJson('sl_ranks', {});
-S.completedDays = new Set(readJson('completed_days', []).map(DayPlanner.migrateDayKey));
-S.currentDays = readJson('current_days', {});
+function loadPlannerState() {
+    S.slRanks = readJson('sl_ranks', {});
+    S.completedDays = new Set(readJson('completed_days', []).map(DayPlanner.migrateDayKey));
+    S.currentDays = readJson('current_days', {});
+}
+loadPlannerState();
 S.plan = { game: null, protagonist: null, data: null, date: null, month: null, list: false, others: false, year: false, filter: 'all' };
 
 function slRankByKey(key) {
@@ -412,15 +415,15 @@ function slRank(arcana) { return slRankByKey(getSlPrefKey(S.game, arcana)); }
 function setSlRankByKey(key, value) {
     const rank = Math.min(10, Math.max(0, Math.round(value)));
     if (rank === 0) delete S.slRanks[key]; else S.slRanks[key] = rank;
-    localStorage.setItem('sl_ranks', JSON.stringify(S.slRanks));
+    saveLocal('sl_ranks', JSON.stringify(S.slRanks));
     if (rank === 10) {
         S.maxedSl.add(key);
         S.pinnedSl.delete(key);
-        localStorage.setItem('pinned_sl', JSON.stringify([...S.pinnedSl]));
+        saveLocal('pinned_sl', JSON.stringify([...S.pinnedSl]));
     } else {
         S.maxedSl.delete(key);
     }
-    localStorage.setItem('maxed_sl', JSON.stringify([...S.maxedSl]));
+    saveLocal('maxed_sl', JSON.stringify([...S.maxedSl]));
 }
 
 function stepSlRank(arcana, by) {
@@ -446,13 +449,13 @@ function setCurrentDay(gameId, date) {
     const normalized = DayPlanner.normalize(date);
     if (!normalized) return;
     S.currentDays[gameId] = normalized;
-    localStorage.setItem('current_days', JSON.stringify(S.currentDays));
+    saveLocal('current_days', JSON.stringify(S.currentDays));
 }
 
 function setDayDone(gameId, date, done) {
     const key = DayPlanner.dayKey(gameId, date);
     if (done) S.completedDays.add(key); else S.completedDays.delete(key);
-    localStorage.setItem('completed_days', JSON.stringify([...S.completedDays]));
+    saveLocal('completed_days', JSON.stringify([...S.completedDays]));
 }
 
 /* Backup fields use the same names and formats as the Android app. */
@@ -473,7 +476,7 @@ function restorePlannerBackup(data) {
             S.completedDays.add(DayPlanner.migrateDayKey(key));
             restored++;
         });
-        localStorage.setItem('completed_days', JSON.stringify([...S.completedDays]));
+        saveLocal('completed_days', JSON.stringify([...S.completedDays]));
     }
     Object.entries(data.currentDays || {}).forEach(([gameId, date]) => {
         const incoming = DayPlanner.ordinal(String(date));
@@ -789,7 +792,7 @@ function renderMonthPanel(data, month, viewed) {
             <h2>${escHtml(month.month)}</h2>
             ${cells.length ? `<button type="button" class="btn-quiet" data-plan="layout" data-k="layout">${S.plan.list ? 'Calendar' : 'List'}</button>` : ''}
         </div>
-        <p class="month-overview">${escHtml(month.overview || '')}</p>
+        <p class="month-overview">${escHtml(days.length && days.every(d => hidesDay(S.game, d)) ? 'The overview stays hidden until you reach this month.' : month.overview || '')}</p>
         <div class="month-progress"><span>${doneCount} of ${days.length} days done</span><div class="req-progress-bar"><div class="req-progress-fill" style="width:${pct}%;background:var(--game)"></div></div></div>
         ${asList ? renderDayList(days) : renderCalendar(month.month, cells, viewed)}
     </section>`;
@@ -847,16 +850,24 @@ function renderCalendar(month, cells, viewed, filter = 'all') {
         ${key ? `<ul class="cal-legend">${key}</ul>` : ''}`;
 }
 
+/* No Spoilers Mode: days after yours that tell the story. With no day set, nothing is known to be ahead. */
+const STORY_DAYS = new Set(['story', 'deadline', 'unlock', 'event']);
+function hidesDay(gameId, day) {
+    const today = DayPlanner.ordinal(S.currentDays[gameId]), at = DayPlanner.ordinal(DayPlanner.normalize(day.date));
+    return S.settings.noSpoilersMode && today !== null && at !== null && at > today;
+}
+
 function renderDayList(days) {
     const saved = S.currentDays[S.game];
     return `<ul class="day-list">${days.map(d => {
         const date = DayPlanner.normalize(d.date);
         const category = DayPlanner.displayCategory(d);
         const done = S.completedDays.has(DayPlanner.dayKey(S.game, date));
+        const hidden = STORY_DAYS.has(category) && hidesDay(S.game, d);
         return `<li class="${done ? 'is-done' : ''} ${date === saved ? 'is-today' : ''}">
             <button type="button" class="day-open" data-plan="view" data-v="${date}" data-k="d-${date}">
                 <span class="day-date">${date}</span>
-                <span class="day-body"><span class="day-title">${escHtml(d.title)}</span><span class="day-cat mark-${category}">${CATEGORY_LABELS[category] || 'Story'}</span><span class="day-desc">${escHtml(d.description)}</span></span>
+                <span class="day-body"><span class="day-title">${hidden ? 'Hidden until this day' : escHtml(d.title)}</span><span class="day-cat mark-${category}">${CATEGORY_LABELS[category] || 'Story'}</span>${hidden ? '' : `<span class="day-desc">${escHtml(d.description)}</span>`}</span>
             </button>
             <button type="button" class="step-btn day-check" data-plan="done" data-v="${date}" data-k="x-${date}" aria-pressed="${done}" aria-label="Mark ${date} done">${ICONS.check}</button>
         </li>`;
@@ -900,7 +911,7 @@ document.addEventListener('click', event => {
         case 'done': setDayDone(S.game, value, !S.completedDays.has(DayPlanner.dayKey(S.game, value))); repaintPlanner(); break;
         case 'request':
             if (S.completedRequests.has(value)) S.completedRequests.delete(value); else S.completedRequests.add(value);
-            localStorage.setItem('completed_requests', JSON.stringify([...S.completedRequests]));
+            saveLocal('completed_requests', JSON.stringify([...S.completedRequests]));
             repaintPlanner();
             break;
         case 'link':

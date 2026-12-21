@@ -39,7 +39,7 @@ function boot(store = {}) {
         ${between(app, 'function plainTextSet', 'function cleanRecents')}
         ${between(app, 'function requestKey', 'function markAigis')}
         ${between(planner, 'const DayPlanner', '/* ── Link availability')}
-        ${between(planner, 'const readJson', "S.slRanks =")}
+        ${between(planner, 'const readJson', 'function loadPlannerState')}
         const getGameRequestsPool = async () => ${JSON.stringify(POOL)};
         ${source}
         globalThis.out = { Playthroughs, PlaythroughStore, S };`, ctx);

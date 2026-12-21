@@ -614,6 +614,7 @@ function onPlaythroughSubmit(e) {
     if (!Playthroughs.cleanName(value)) {
         ptView.error = 'Use letters, numbers and simple punctuation';
         renderPlaythroughs();
+        document.getElementById('ptName').value = value;
         return;
     }
     ptDo(() => mode === 'add' ? PlaythroughStore.add(game, value) : PlaythroughStore.rename(game, id, value));

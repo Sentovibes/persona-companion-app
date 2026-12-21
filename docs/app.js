@@ -159,6 +159,33 @@ const S = {
 
 /* ── Boot ──────────────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+    loadSavedState();
+    if (localStorage.getItem('p3r_aigis') === '1') setAigisMode(true, false);
+    if (S.settings.vhAutoSync) {
+        startVhSync();
+    }
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        initAutoUpdatingServiceWorker();
+    }
+    // Restore location: URL hash wins, then last visited, else home
+    const h = location.hash && location.hash !== '#' ? location.hash : (localStorage.getItem('last_loc') || '');
+    if (h && h.replace('#','')) applyHash(h); else buildHome();
+    window.addEventListener('hashchange', () => {
+        // Ignore echoes of our own hash writes — only react when the hash differs from current state
+        if (location.hash.replace(/^#/,'') !== currentHash()) applyHash(location.hash);
+    });
+    window.addEventListener('popstate', closeSubView);
+    // Another tab saved something: read it, so this tab's next save does not undo it
+    window.addEventListener('storage', e => {
+        if (e.key === null || SAVED_KEYS.includes(e.key)) { loadSavedState(); loadPlannerState(); }
+    });
+    initKeyboardShortcuts();
+    initBackToTop();
+});
+
+const SAVED_KEYS = ['favs', 'owned_personas', 'completed_requests', 'pinned_sl', 'maxed_sl', 'recent_items', 'settings', 'sl_ranks', 'completed_days', 'current_days'];
+
+function loadSavedState() {
     const readStore = key => {
         try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; }
     };
@@ -179,27 +206,21 @@ document.addEventListener('DOMContentLoaded', () => {
         S.recents = { personas:[], enemies:[] };
     }
     S.settings = { ...DEFAULT_SETTINGS, ...cleanSettings(readStore('settings')) };
-    if (localStorage.getItem('p3r_aigis') === '1') setAigisMode(true, false);
-    if (S.settings.vhAutoSync) {
-        startVhSync();
+}
+
+/* Full or blocked storage must not stop the page from working. */
+let storageWarned = false;
+function saveLocal(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (_) {
+        if (!storageWarned) { storageWarned = true; alert('Your browser would not save this change. Its storage may be full or blocked.'); }
+        return false;
     }
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        initAutoUpdatingServiceWorker();
-    }
-    // Restore location: URL hash wins, then last visited, else home
-    const h = location.hash && location.hash !== '#' ? location.hash : (localStorage.getItem('last_loc') || '');
-    if (h && h.replace('#','')) applyHash(h); else buildHome();
-    window.addEventListener('hashchange', () => {
-        // Ignore echoes of our own hash writes — only react when the hash differs from current state
-        if (location.hash.replace(/^#/,'') !== currentHash()) applyHash(location.hash);
-    });
-    initKeyboardShortcuts();
-    initBackToTop();
-});
+}
 
 /* ── Deep links (#series/game/section) ─────────────────────────────────────── */
 function currentHash() {
     if (S.screen === 'search') return 'search';
+    if (S.screen === 'settings') return 'settings';
     if (S.screen === 'saved') return S.savedTab === 'recent' ? 'recent' : 'favorites';
     if (!S.series) return '';
     if (S.screen === 'game' || !S.game) return S.series;
@@ -217,7 +238,44 @@ function openPersonaLink(sec, raw) {
     try { name = decodeURIComponent(raw); } catch (_) { return false; }
     if (sec === 'fusion') { openFusionForPersona(name); return true; }
     if (sec === 'personas') { jumpToPersona(name); return true; }
-    return false;
+    const open = {
+        enemies: () => { S.listMode = 'enemies'; navigate('list'); },
+        items: () => { S.listMode = 'items'; navigate('items'); },
+        skills: () => { S.listMode = 'skills'; navigate('skills'); },
+        sociallinks: openSocialLinks
+    }[sec];
+    if (!open) return false;
+    open();
+    const gameId = S.game;
+    whenLoaded(() => S.game !== gameId ? false : sec === 'sociallinks' ? S.slData : S.rawData[`${sec}_${gameId}`], data => {
+        if (sec === 'sociallinks') {
+            const hit = data.find(([arcana]) => arcana.toLowerCase() === name.toLowerCase());
+            if (!hit) return linkNotFound(name);
+            if (hidesLink(gameId, hit[0]) && !isRevealed(gameId, 'link|' + hit[0])) return;
+            return openSlDetail(hit[0]);
+        }
+        const hit = (Array.isArray(data) ? data : Object.entries(data).map(([n, v]) => ({ name: n, ...v }))).find(x => x.name.toLowerCase() === name.toLowerCase());
+        if (!hit) return linkNotFound(name);
+        if (sec === 'enemies') {
+            if ((hit.isBoss || hit.isMiniBoss) && hidesBoss(gameId, hit.name) && !isRevealed(gameId, 'boss|' + hit.name)) return;
+            openEnemy(hit.name, hit.area);
+        } else if (sec === 'items') openItem(hit.name, hit.category);
+        else openSkill(hit.name);
+    });
+    return true;
+}
+
+/* Runs `then` with the data once `ready` returns it. Gives up after 10 seconds, or when `ready` returns false. */
+function whenLoaded(ready, then, tries = 50) {
+    const data = ready();
+    if (data === false) return;
+    if (data) then(data);
+    else if (tries > 0) setTimeout(() => whenLoaded(ready, then, tries - 1), 200);
+}
+
+function linkNotFound(name) {
+    const el = document.querySelector('.screen.active .list-content');
+    if (el) el.insertAdjacentHTML('afterbegin', `<p class="hint" role="status">Nothing called "${escHtml(name)}" is in this game.</p>`);
 }
 
 function applyHash(h) {
@@ -271,7 +329,7 @@ function applyHash(h) {
             for (const s of SERIES) {
                 const g = s.games.find(gm => gm.id === parts[0]);
                 if (g) {
-                    S.series = s.id; S.game = g.id;
+                    switchGame(g.id);
                     const sec = parts[1];
                     if (!sec) { navigate('category'); return; }
                     if (parts[2] && openPersonaLink(sec, parts[2])) return;
@@ -294,9 +352,10 @@ function applyHash(h) {
         S.series = series.id;
         const game = series.games.find(g => g.id === parts[1]);
         if (!game) { navigate('game', S.series); return; }
-        S.game = game.id;
+        switchGame(game.id);
         const sec = parts[2];
         if (!sec) { navigate('category'); return; }
+        if (parts[3] && openPersonaLink(sec, parts[3])) return;
         if (['personas','enemies','classroom'].includes(sec)) { S.listMode = sec; navigate('list'); }
         else if (sec === 'items')       { S.listMode = 'items';    navigate('items'); }
         else if (sec === 'skills')      { S.listMode = 'skills';   navigate('skills'); }
@@ -312,11 +371,31 @@ function applyHash(h) {
 
 function syncHash() {
     const h = currentHash();
-    localStorage.setItem('last_loc', h);
+    saveLocal('last_loc', h);
     if (window._applyingHash) return;
+    const marked = !!history.state?.sub;
     if (location.hash.replace(/^#/,'') !== h) {
-        location.hash = h;  // the hashchange listener ignores writes matching currentHash()
+        // the hashchange listener ignores writes matching currentHash()
+        if (inSubView()) history.replaceState(null, '', '#' + h); // the list this entry belongs to
+        else if (marked) location.replace('#' + h);
+        else location.hash = h;
+    } else if (marked) {
+        if (!inSubView()) history.back();
+        return;
     }
+    if (inSubView()) history.pushState({ sub: true }, '', location.href);
+}
+
+/* On a phone an entry opens over its list. It gets its own history step, so Back returns to the list. */
+function inSubView() {
+    return S.screen === 'detail' || S.screen === 'sldetail' || !!document.querySelector('.pane-detail.mobile-open');
+}
+
+function closeSubView() {
+    if (history.state?.sub || !inSubView() || location.hash.replace(/^#/,'') !== currentHash()) return;
+    const pane = document.querySelector('.pane-detail.mobile-open');
+    if (pane) closeMobilePane(pane.id);
+    else navigate(S.screen === 'sldetail' ? 'sociallinks' : 'list');
 }
 
 /* ── Keyboard shortcuts ────────────────────────────────────────────────────── */
@@ -374,13 +453,14 @@ function isTablet() { return window.innerWidth >= 840; }
 
 function openMobilePane(paneId) {
     const pane = document.getElementById(paneId);
-    if (pane && !isTablet()) pane.classList.add('mobile-open');
+    if (pane && !isTablet()) { pane.classList.add('mobile-open'); syncHash(); }
 }
 
 function closeMobilePane(paneId) {
     const pane = document.getElementById(paneId);
     if (!pane) return;
     pane.classList.remove('mobile-open');
+    syncHash();
     A11y.paneClosed();
 }
 
@@ -612,12 +692,19 @@ function buildGameScreen(seriesId) {
 }
 
 function selectGame(seriesId, gameId) {
-    S.series = seriesId; S.game = gameId;
+    switchGame(gameId, true);
+    navigate('category');
+}
+
+/* Every way into a game goes through here, so nothing from the last one is left open or filtered. */
+function switchGame(gameId, reset = S.game !== gameId) {
+    S.series = inferSeriesForGame(gameId); S.game = gameId;
+    if (!reset) return;
+    S.arcanaFilter=''; S.itemQuery=''; S.skillQuery=''; S.requestQuery=''; S.slQuery=''; S.negoQuery=''; S.aigisOnly=false; S.slData=null;
     S.query=''; S.sort='arcana'; S.enemyTab='enemies'; S.itemView='items'; S.itemFilter=null;
     S.enemySort='level'; S.enemySortDir=1; resetListFilters(); S.favOnly=false; S.ownedFilter='all'; S.classroomFilter='all'; S.hideCompletedReq=false;
     S.fusion = { personas:null, query:'', selected:null, recipes:null, ownedOnly:false, mode:'reverse', forwardSubTab:'chamber', forwardSlots:[null,null,null], forwardSource:null, forwardQuery:'', activePickerSlot:null, skillRouteTarget:null, skillRouteSkill:null, skillRouteSkills:[], skillsList:null }; // reset on game change
     resetDetailPanes();
-    navigate('category');
 }
 
 // Side panes (tablet/desktop) must not keep showing the previous game's entry
@@ -827,7 +914,7 @@ const DLC_NAMES_BY_GAME = {
                   'Tsukiyomi','Tsukiyomi Picaro','Messiah','Messiah Picaro',
                   'Izanagi-no-Okami','Izanagi-no-Okami Picaro'])
 };
-const SPOILER_BOSS_REGEX = /adachi|sagiri|marie|kusumi|izanami|akechi|shido|yaldabaoth|maruki|azathoth|kadmon|lavenza|nyx|erebus|ryoji/i;
+const SPOILER_BOSS_REGEX = /adachi|sagiri|marie|kusumi|izanami|akechi|shido|yaldabaoth|maruki|azathoth|kadmon|lavenza|nyx|erebus|ryoji|chidori|\bjin\b|takaya|shadow rise|rise's shadow|mitsuo|magatsu-izanagi|\bcrow\b|\bloki\b|robin hood|samael|human sacrifice|holy grail|god of control|yoshizawa|cendrillon|caroline & justine/i;
 
 function isDlcPersona(gameId, name, p) {
     return Boolean((p && p.isDlc) || (DLC_NAMES_BY_GAME[gameId] && DLC_NAMES_BY_GAME[gameId].has(name)));
@@ -860,7 +947,7 @@ function toggleOwnedPersona(name, ev) {
     } else {
         S.ownedPersonas.add(shortKey);
     }
-    localStorage.setItem('owned_personas', JSON.stringify(Array.from(S.ownedPersonas)));
+    saveLocal('owned_personas', JSON.stringify(Array.from(S.ownedPersonas)));
 
     const series = SERIES.find(s => s.id === S.series);
     const color = series?.color || '#2196F3';
@@ -1098,7 +1185,7 @@ function renderEnemies(data, q, color, el) {
             </div>
             <div class="row-right">
                 <div class="row-hp">${enemyHp(e)} HP</div>
-                <div class="row-exp">${e.exp||''} EXP</div>
+                <div class="row-exp">${e.exp ? `${e.exp} EXP` : ''}</div>
             </div>
         </div>`}).join('');
 }
@@ -1190,8 +1277,8 @@ function renderClassroom(data, q, el) {
         <div class="filter-scroll-row" style="padding:4px 0 10px">
             <button class="sort-chip ${curFilter==='all'?'active':''}" style="${curFilter==='all'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('all')">All (${all.length})</button>
             <button class="sort-chip ${curFilter==='exams'?'active':''}" style="${curFilter==='exams'?'color:#FF7043;background:#FF704322':''}" onclick="setClassroomFilter('exams')">Exams</button>
-            ${S.game === 'p5r' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>
-            <button class="sort-chip ${curFilter==='tvquiz'?'active':''}" style="${curFilter==='tvquiz'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('tvquiz')">TV Quiz</button>` : ''}
+            ${S.game === 'p5r' ? `<button class="sort-chip ${curFilter==='crosswords'?'active':''}" style="${curFilter==='crosswords'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('crosswords')">Crosswords</button>` : ''}
+            ${S.series === 'p5' ? `<button class="sort-chip ${curFilter==='tvquiz'?'active':''}" style="${curFilter==='tvquiz'?`color:${color};background:${color}22`:''}" onclick="setClassroomFilter('tvquiz')">TV Quiz</button>` : ''}
             ${availableMonths.map(m => {
                 const key = 'm_' + m;
                 const active = curFilter === key;
@@ -1209,7 +1296,8 @@ function renderClassroom(data, q, el) {
         const targetM = parseInt(curFilter.slice(2), 10);
         items = items.filter(qa => (qa.Date ? parseInt(qa.Date.split('/')[0], 10) : null) === targetM);
     }
-    if (q) items = items.filter(qa=>(qa.Question||'').toLowerCase().includes(q)||(qa.Answer||'').toLowerCase().includes(q)||(qa.Date||'').toLowerCase().includes(q));
+    const fq = foldText(q);
+    if (q) items = items.filter(qa => [qa.Question, qa.Answer, qa.Date].some(t => foldText(t).includes(fq)));
     if (!items.length) { el.innerHTML = filterBarHtml + `<div class="empty-state">No answers found</div>`; return; }
 
     let html = filterBarHtml;
@@ -1280,7 +1368,7 @@ async function buildSocialLinksScreen() {
 
 function setSlP3PProtagonist(mc) {
     S.settings.p3pProtagonist = mc;
-    localStorage.setItem('settings', JSON.stringify(S.settings));
+    saveLocal('settings', JSON.stringify(S.settings));
     S.slData = null;
     buildSocialLinksScreen();
 }
@@ -1376,7 +1464,7 @@ function togglePinSl(arcana, ev) {
     } else {
         S.pinnedSl.add(key);
     }
-    localStorage.setItem('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
+    saveLocal('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
     const series = SERIES.find(s => s.id === S.series);
     renderSlList(series?.color || '#2196F3');
     if (S.slDetail === arcana) buildSlDetailScreen();
@@ -1389,16 +1477,16 @@ function toggleMaxSl(arcana, ev) {
         S.maxedSl.delete(key);
         if (S.slRanks[key] === 10) {
             S.slRanks[key] = 9;
-            localStorage.setItem('sl_ranks', JSON.stringify(S.slRanks));
+            saveLocal('sl_ranks', JSON.stringify(S.slRanks));
         }
     } else {
         S.maxedSl.add(key);
         if (S.pinnedSl.has(key)) {
             S.pinnedSl.delete(key);
-            localStorage.setItem('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
+            saveLocal('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
         }
     }
-    localStorage.setItem('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
+    saveLocal('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
     const series = SERIES.find(s => s.id === S.series);
     renderSlList(series?.color || '#2196F3');
     if (S.slDetail === arcana) buildSlDetailScreen();
@@ -1419,10 +1507,10 @@ function renderSlRowHtml(arcana, data, color) {
         <div class="row-card" onclick="event.stopPropagation(); markRevealed(S.game, 'link|${esc(arcana)}'); renderSlList('${color}');">
             <div class="row-main">
                 <div style="display:flex;align-items:center;gap:8px">
-                    <span class="row-name" style="color:#E57373;font-size:1.02rem;font-weight:700">Concealed Confidant (Spoiler)</span>
+                    <span class="row-name" style="color:#E57373;font-size:1.02rem;font-weight:700">Concealed ${S.series === 'p5' ? 'Confidant' : 'Social Link'} (Spoiler)</span>
                     <span class="sort-chip" style="font-size:0.65rem;padding:2px 6px;background:rgba(229,115,115,0.2);color:#FF9E9E">Reveal</span>
                 </div>
-                <div class="row-sub" style="margin-top:3px;color:var(--text3)">Plot-critical confidant hidden · Tap to view</div>
+                <div class="row-sub" style="margin-top:3px;color:var(--text3)">Plot-critical ${S.series === 'p5' ? 'confidant' : 'link'} hidden · Tap to view</div>
             </div>
         </div>`;
     }
@@ -1726,7 +1814,7 @@ function buildSlDetailScreen() {
             <div class="awakening-req">Unlocked at Rank 10</div>
         </div>`;
     }
-    if (data.ThirdAwakening) {
+    if (data.ThirdAwakening && S.game !== 'p5' && S.game !== 'p4') { // Royal and Golden only
         html += `<div class="awakening-card" style="border-color:#FFD700">
             <div class="awakening-title">Third Awakening</div>
             <div class="awakening-name">${data.ThirdAwakening.Persona || data.ThirdAwakening}</div>
@@ -2036,7 +2124,6 @@ function renderPersonaDetail(name, p, color, containerId) {
 }
 
 function renderEnemyDetail(name, e, color, containerId) {
-    console.log('Rendering enemy:', name, containerId);
     const el = document.getElementById(containerId||'detailContent');
     if (!el) return;
     const isBoss = e.isBoss || e.isMiniBoss;
@@ -2075,30 +2162,21 @@ function renderEnemyDetail(name, e, color, containerId) {
 
     // Negotiation Cheat Sheet for P5/P5R
     if (S.series === 'p5' && !isBoss) {
+        if (!S.negoData) ensureNegotiationLoaded().then(data => { if (data && S.detail?.data === e) renderEnemyDetail(name, e, color, containerId); });
         const pName = e.persona_name || name;
-        const shadowList = S.negoData?.p5?.shadows || S.negoData?.shadows || [];
-        const personality = (shadowList.find(s => s.name === name || s.persona_name === pName)?.personality) ||
-            (e.arcana === "Lovers" || e.arcana === "Priestess" || e.arcana === "Empress" ? "Timid" :
-            e.arcana === "Magician" || e.arcana === "Chariot" || e.arcana === "Sun" ? "Upbeat" :
-            e.arcana === "Death" || e.arcana === "Moon" || e.arcana === "Hanged Man" ? "Gloomy" : "Irritable");
+        const personality = (S.negoData?.p5?.shadows || []).find(s => s.name === name || s.persona_name === pName)?.personality;
+        const matrix = S.negoData?.p5?.personality_matrix?.[personality];
 
-        const matrix = {
-            'Upbeat':    { best: 'Funny / Joke', ok: 'Serious', bad: 'Vague', color: '#FFB74D' },
-            'Timid':     { best: 'Kind / Gentle', ok: 'Vague', bad: 'Funny', color: '#81C784' },
-            'Gloomy':    { best: 'Vague / Ambiguous', ok: 'Serious', bad: 'Kind', color: '#64B5F6' },
-            'Irritable': { best: 'Serious / Direct', ok: 'Vague', bad: 'Kind', color: '#E57373' }
-        }[personality] || { best: 'Serious', ok: 'Vague', bad: 'Kind', color: '#E57373' };
-
-        html += `
+        if (matrix) html += `
         <div class="section-card" style="border-color:${matrix.color}44">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <div class="section-title" style="margin:0">Shadow Negotiation</div>
                 <span class="route-step-badge" style="background:${matrix.color}22;color:${matrix.color}">${personality}</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
-                <div class="nego-row-badge"><span>Best Response [Likes]:</span><span class="nego-badge-best">${matrix.best}</span></div>
-                <div class="nego-row-badge"><span>Neutral Response [OK]:</span><span class="nego-badge-ok">${matrix.ok}</span></div>
-                <div class="nego-row-badge"><span>Worst Response [Hates]:</span><span class="nego-badge-bad">${matrix.bad}</span></div>
+                <div class="nego-row-badge"><span>Best Response [Likes]:</span><span class="nego-badge-best">${matrix.best_type}</span></div>
+                <div class="nego-row-badge"><span>Neutral Response [OK]:</span><span class="nego-badge-ok">${matrix.ok_type}</span></div>
+                <div class="nego-row-badge"><span>Worst Response [Hates]:</span><span class="nego-badge-bad">${matrix.bad_type}</span></div>
             </div>
             <button class="slot-action-btn" style="width:100%;margin-top:10px;font-size:.82rem" onclick="openNegotiation()"><span>Open Negotiation Guide</span>${CHEVRON_SM_SVG}</button>
         </div>`;
@@ -2440,7 +2518,7 @@ function buildSettingsScreen() {
     <div class="section-card" style="margin-top:12px">
         <div class="section-title">About &amp; Legal</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div style="font-size:0.82rem;color:var(--text2)">Persona Companion Web v9.0.0 · Offline-first reference tool</div>
+            <div style="font-size:0.82rem;color:var(--text2)">Persona Companion Web v${APP_VERSION} · Offline-first reference tool</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <a href="privacy.html" style="font-size:0.82rem;font-weight:600;color:var(--brass);text-decoration:none">Privacy Policy</a>
                 <a href="https://github.com/Sentovibes/persona-companion-app" target="_blank" rel="noopener" style="font-size:0.82rem;font-weight:600;color:var(--text2);text-decoration:none">GitHub</a>
@@ -2466,7 +2544,7 @@ function setAigisMode(on, rebuild = true) {
         if (S.globalSearch) S.globalSearch.indexedKey = '';
     }
     if (rebuild) {
-        try { localStorage.setItem('p3r_aigis', on ? '1' : '0'); } catch (_) {}
+        try { saveLocal('p3r_aigis', on ? '1' : '0'); } catch (_) {}
         if (S.screen === 'fusion') {
             const placeholder = document.getElementById('fusionDetailPlaceholder'), content = document.getElementById('fusionDetailContent');
             if (placeholder) placeholder.style.display = 'flex';
@@ -2491,18 +2569,19 @@ function renderEpisodeSwitch(id, show) {
 
 function toggleSetting(key) {
     S.settings[key] = !S.settings[key];
-    localStorage.setItem('settings', JSON.stringify(S.settings));
+    saveLocal('settings', JSON.stringify(S.settings));
     const el = document.getElementById('toggle-'+key);
     if (el) el.classList.toggle('on', S.settings[key]);
     if (key === 'noSpoilersMode') refreshSpoilerHint();
     Object.keys(S.rawData).forEach(k=>{ if(k.startsWith('personas_')) delete S.rawData[k]; });
     if (S.globalSearch) S.globalSearch.indexedKey = '';
+    if (key === 'showDlc' || key === 'showEpisodeAigis') S.fusion = { ...S.fusion, personas: null, game: null, selected: null, recipes: null };
     if (key === 'showEpisodeAigis') setAigisMode(localStorage.getItem('p3r_aigis') === '1', false);
 }
 
 function setDefaultGameWeb(seriesId, gameId) {
     S.settings['defaultGame_' + seriesId] = gameId;
-    localStorage.setItem('settings', JSON.stringify(S.settings));
+    saveLocal('settings', JSON.stringify(S.settings));
     buildSettingsScreen();
 }
 
@@ -2723,7 +2802,7 @@ async function buildWebBackupData() {
 
     const backupData = {
         schemaVersion: 1,
-        appVersion: "9.5.0",
+        appVersion: APP_VERSION,
         versionCode: 95,
         exportTimestamp: Date.now(),
         favoritePersonas,
@@ -2785,7 +2864,7 @@ async function applyWebBackupData(parsed) {
                     }
                 });
             });
-            localStorage.setItem('favs', JSON.stringify(Array.from(S.favorites)));
+            saveLocal('favs', JSON.stringify(Array.from(S.favorites)));
 
             if (Array.isArray(data.recentPersonas) || Array.isArray(data.recentEnemies)) {
                 const mergeRecent = (existing, incoming) => {
@@ -2805,7 +2884,7 @@ async function applyWebBackupData(parsed) {
                 };
                 S.recents.personas = mergeRecent(S.recents.personas, cleanRecents(data.recentPersonas));
                 S.recents.enemies = mergeRecent(S.recents.enemies, cleanRecents(data.recentEnemies));
-                localStorage.setItem('recent_items', JSON.stringify(S.recents));
+                saveLocal('recent_items', JSON.stringify(S.recents));
             }
 
             if (Array.isArray(data.completedRequests)) {
@@ -2838,7 +2917,7 @@ async function applyWebBackupData(parsed) {
                         S.completedRequests.delete(key);
                     }
                 });
-                localStorage.setItem('completed_requests', JSON.stringify(Array.from(S.completedRequests)));
+                saveLocal('completed_requests', JSON.stringify(Array.from(S.completedRequests)));
             }
 
             if (Array.isArray(data.ownedPersonas)) {
@@ -2850,18 +2929,18 @@ async function applyWebBackupData(parsed) {
                         restoredCount++;
                     }
                 });
-                localStorage.setItem('owned_personas', JSON.stringify(Array.from(S.ownedPersonas)));
+                saveLocal('owned_personas', JSON.stringify(Array.from(S.ownedPersonas)));
             }
 
             if (Array.isArray(data.pinnedSocialLinks)) {
                 if (!S.pinnedSl) S.pinnedSl = new Set();
                 data.pinnedSocialLinks.forEach(k => { if (isPlainText(k)) { S.pinnedSl.add(k); restoredCount++; } });
-                localStorage.setItem('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
+                saveLocal('pinned_sl', JSON.stringify(Array.from(S.pinnedSl)));
             }
             if (Array.isArray(data.maxedSocialLinks)) {
                 if (!S.maxedSl) S.maxedSl = new Set();
                 data.maxedSocialLinks.forEach(k => { if (isPlainText(k)) { S.maxedSl.add(k); restoredCount++; } });
-                localStorage.setItem('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
+                saveLocal('maxed_sl', JSON.stringify(Array.from(S.maxedSl)));
             }
 
             restoredCount += restorePlannerBackup(data);
@@ -2894,7 +2973,7 @@ async function applyWebBackupData(parsed) {
                 else if (p.defaultGame_p5 !== undefined) S.settings.defaultGame_p5 = p.defaultGame_p5;
 
                 S.settings = { ...DEFAULT_SETTINGS, ...cleanSettings(S.settings) };
-                localStorage.setItem('settings', JSON.stringify(S.settings));
+                saveLocal('settings', JSON.stringify(S.settings));
                 S.slData = null;
                 S.globalSearch.indexedKey = '';
             }
@@ -2955,8 +3034,8 @@ async function cloudSyncAction(mode) {
     const base = (urlInput?.value || '').trim().replace(/\/+$/, '');
     let key = (keyInput?.value || '').trim();
     if (!base) { if (status) status.textContent = 'Enter an API Endpoint URL first.'; return; }
-    localStorage.setItem('cloud_sync_url', base);
-    if (key) localStorage.setItem('cloud_sync_key', key);
+    saveLocal('cloud_sync_url', base);
+    if (key) saveLocal('cloud_sync_key', key);
 
     const setStatus = text => { if (status) status.textContent = text; if (typeof A11y !== 'undefined') A11y.announce(text); };
 
@@ -2973,7 +3052,7 @@ async function cloudSyncAction(mode) {
             if (!res.ok || !data.syncKey) throw new Error(data.error || `HTTP ${res.status}`);
             key = data.syncKey;
             if (keyInput) keyInput.value = key;
-            localStorage.setItem('cloud_sync_key', key);
+            saveLocal('cloud_sync_key', key);
             setStatus(`Created Vault! Save your key: ${key}`);
         } else if (mode === 'push') {
             if (!key) { setStatus('Paste your pc_... Sync Key or click "New Key & Push".'); return; }
@@ -3047,7 +3126,7 @@ function toggleFavorite() {
         const btn = document.getElementById(btnId);
         if (btn) { btn.innerHTML = nowFav ? heartFilled : heartEmpty; btn.style.color = nowFav ? c : ''; }
     });
-    localStorage.setItem('favs', JSON.stringify([...S.favorites]));
+    saveLocal('favs', JSON.stringify([...S.favorites]));
     // Refresh row hearts if the list is visible (tablet two-pane)
     if (document.getElementById('screen-list')?.classList.contains('active')) {
         renderList(S.rawData[`${S.listMode}_${S.game}`]||{}, c);
@@ -3055,8 +3134,11 @@ function toggleFavorite() {
 }
 function shareDetail() {
     if (!S.detail) return;
-    if (navigator.share) navigator.share({title:S.detail.name,text:S.detail.name});
-    else navigator.clipboard?.writeText(S.detail.name+'\n'+window.location.href).then(()=>alert('Copied!'));
+    const { type, name } = S.detail;
+    const url = `${location.origin}${location.pathname}#${S.game}/${type === 'enemy' ? 'enemies' : 'personas'}/${encodeURIComponent(name)}`;
+    const text = `${name} (${getGameMeta(S.game).title})`;
+    if (navigator.share) navigator.share({ title: name, text, url }).catch(() => {});
+    else navigator.clipboard?.writeText(text + '\n' + url).then(() => alert('Link copied'));
 }
 function showLoading() { document.getElementById('listContent').innerHTML=`<div class="loading-wrap"><div class="spinner"></div><div>Loading…</div></div>`; }
 function showEmpty(msg) { document.getElementById('listContent').innerHTML=`<div class="empty-state">${msg}</div>`; }
@@ -3097,34 +3179,10 @@ async function ensureFusionData(onLoading, onError) {
             if (!pRes.ok) throw new Error('Failed to load personas');
             const allPersonas = await pRes.json();
 
-            // DLC persona names per game (fallback for JSONs without isDlc field)
-            const DLC_NAMES = {
-                p3fes: new Set(),
-                p3p:   new Set(),
-                p3r:   new Set(['Arsene','Captain Kidd','Zorro','Carmen','Goemon','Johanna','Milady',
-                                'Robin Hood','Cendrillon','Satanael','Seiten Taisei A','Mercurius',
-                                'Hecate','Kamu Susano-o','Anat','Astarte','Loki A','Vanadis',
-                                'Izanagi','Magatsu-Izanagi','Kaguya']),
-                p4:    new Set(),
-                p4g:   new Set(),
-                p5:    new Set(['Izanagi','Izanagi Picaro','Orpheus','Orpheus Picaro','Ariadne',
-                                'Ariadne Picaro','Asterius','Asterius Picaro','Thanatos','Thanatos Picaro',
-                                'Magatsu-Izanagi','Magatsu-Izanagi Picaro','Kaguya','Kaguya Picaro',
-                                'Tsukiyomi','Tsukiyomi Picaro','Messiah','Messiah Picaro']),
-                p5r:   new Set(['Orpheus F','Orpheus F Picaro','Izanagi','Izanagi Picaro','Orpheus',
-                                'Orpheus Picaro','Raoul','Athena','Athena Picaro','Ariadne','Ariadne Picaro',
-                                'Asterius','Asterius Picaro','Thanatos','Thanatos Picaro',
-                                'Magatsu-Izanagi','Magatsu-Izanagi Picaro','Kaguya','Kaguya Picaro',
-                                'Tsukiyomi','Tsukiyomi Picaro','Messiah','Messiah Picaro',
-                                'Izanagi-no-Okami','Izanagi-no-Okami Picaro'])
-            };
-            const gameDlc = DLC_NAMES[S.game] || new Set();
-
             // Filter DLC / EpisodeAigis
             const personaMap = {};
             Object.entries(allPersonas).forEach(([name, p]) => {
-                const isDlc = p.isDlc || gameDlc.has(name);
-                if (!S.settings.showDlc && isDlc) return;
+                if (!S.settings.showDlc && isDlcPersona(S.game, name, p)) return;
                 if (!S.settings.showEpisodeAigis && p.episodeAigis) return;
                 personaMap[name] = { ...p, name };
             });
@@ -3137,7 +3195,7 @@ async function ensureFusionData(onLoading, onError) {
             // Load special fusions
             let specialData = {};
             try {
-                const sRes = await fetch(SPECIAL_PATHS[S.game] + '?v=' + Date.now());
+                const sRes = await fetch(SPECIAL_PATHS[S.game]);
                 if (sRes.ok) specialData = await sRes.json();
             } catch(e) {}
             let gemChart = null;
@@ -3507,7 +3565,8 @@ function clearFusionSelectionPane() {
 function onFusionSearch(val) {
     S.fusion.query = val;
     document.getElementById('fusionSearchClear').style.display = val?'block':'none';
-    if (S.fusion.mode !== 'tree' && S.fusion.selected) return;
+    // Typing goes back to the list to search it
+    if (S.fusion.mode !== 'tree' && S.fusion.selected && !isTablet()) { S.fusion.selected = null; S.fusion.recipes = null; }
     const series = SERIES.find(s=>s.id===S.series);
     debounceSearch(()=>renderFusionPersonaList(series?.color||'#2196F3'));
 }
@@ -5116,7 +5175,7 @@ async function buildRequestsScreen() {
     document.getElementById('requestSearchClear').style.display = S.requestQuery ? 'block' : 'none';
     
     if (S.game === 'p3r') {
-        if (!S.p3rRequestMode) S.p3rRequestMode = 'main';
+        if (!S.p3rRequestMode || !S.settings.showEpisodeAigis) S.p3rRequestMode = 'main';
     }
     const reqPath = (S.game === 'p3r' && S.p3rRequestMode === 'aigis') 
         ? './data/requests/aigis_requests.json' 
@@ -5145,7 +5204,7 @@ function renderRequests(data, color) {
     const el = document.getElementById('requestContent');
     const doneCount = data.filter(req => S.completedRequests.has(requestKey(S.game, req))).length;
     const pct = data.length ? Math.round(doneCount / data.length * 100) : 0;
-    const toggleHtml = S.game === 'p3r' ? `
+    const toggleHtml = S.game === 'p3r' && S.settings.showEpisodeAigis ? `
         <div class="sort-bar" style="margin-bottom:10px">
             <button class="sort-chip ${S.p3rRequestMode !== 'aigis' ? 'active' : ''}"
                     style="${S.p3rRequestMode !== 'aigis' ? `color:${color};border-color:${color}` : ''}"
@@ -5250,7 +5309,7 @@ function toggleRequestComplete() {
     } else {
         S.completedRequests.add(id);
     }
-    localStorage.setItem('completed_requests', JSON.stringify([...S.completedRequests]));
+    saveLocal('completed_requests', JSON.stringify([...S.completedRequests]));
     openRequest(req.name);
     buildRequestsScreen(); // refresh list
 }
@@ -5808,13 +5867,13 @@ function toggleQuestDone(questKey) {
     } else {
         S.completedRequests.add(questKey);
     }
-    localStorage.setItem('completed_requests', JSON.stringify([...S.completedRequests]));
+    saveLocal('completed_requests', JSON.stringify([...S.completedRequests]));
     buildGuidesScreen();
 }
 
 function setP3PProtagonist(mc) {
     S.settings.p3pProtagonist = mc;
-    localStorage.setItem('settings', JSON.stringify(S.settings));
+    saveLocal('settings', JSON.stringify(S.settings));
     document.getElementById('tog-male')?.classList.toggle('on', mc === 'MALE');
     document.getElementById('tog-femc')?.classList.toggle('on', mc === 'FEMC');
     S.slData = null; // force reload
@@ -6133,7 +6192,7 @@ async function startVhSync() {
         S.velvetHex.connected = true;
         S.velvetHex.data = data;
         S.settings.vhAutoSync = true;
-        localStorage.setItem('settings', JSON.stringify(S.settings));
+        saveLocal('settings', JSON.stringify(S.settings));
         
         if (!S.velvetHex.timer) {
             S.velvetHex.timer = setInterval(pollVhState, 3000);
@@ -6155,7 +6214,7 @@ function stopVhSync() {
     S.velvetHex.connected = false;
     S.velvetHex.data = null;
     S.settings.vhAutoSync = false;
-    localStorage.setItem('settings', JSON.stringify(S.settings));
+    saveLocal('settings', JSON.stringify(S.settings));
     if (S.velvetHex.timer) {
         clearInterval(S.velvetHex.timer);
         S.velvetHex.timer = null;
@@ -6192,9 +6251,7 @@ function renderWeeklyClassroomOutlook(allQuestions, color) {
         curMonth = S.velvetHex.data.calendar.month;
         curDay = S.velvetHex.data.calendar.day;
     } else {
-        // Fallback default: early game (May 10) so user can immediately preview 7-day outlook
-        curMonth = 5;
-        curDay = 10;
+        [curMonth, curDay] = (S.currentDays[S.game] || '5/10').split('/').map(Number);
     }
 
     if (!curMonth || !curDay) return '';
@@ -6267,7 +6324,7 @@ function renderWeeklyClassroomOutlook(allQuestions, color) {
             <div class="weekly-outlook-title" style="color:${color}">
                 ${CALENDAR_SVG}
                 <span>7-Day Classroom & Exam Outlook</span>
-                ${isLive ? '<span class="velvethex-status-badge connected"><span class="velvethex-dot"></span>LIVE</span>' : '<span style="font-size:0.68rem;color:var(--text2);font-weight:400;text-transform:none">(Preview Mode)</span>'}
+                ${isLive ? '<span class="velvethex-status-badge connected"><span class="velvethex-dot"></span>LIVE</span>' : '<span style="font-size:0.68rem;color:var(--text2);font-weight:400;text-transform:none">' + (S.currentDays[S.game] ? '(from your day)' : '(example: set your day in Today)') + '</span>'}
             </div>
             <div class="weekly-outlook-meta">${startDateStr} – ${endDateStr} (${totalQuestionsFound} scheduled)</div>
         </div>
@@ -6327,7 +6384,7 @@ function renderInheritanceSection(gameId, inheritsType) {
 
 /* ── Recent Viewing History ───────────────────────────────────────────────── */
 function saveRecents() {
-    localStorage.setItem('recent_items', JSON.stringify(S.recents));
+    saveLocal('recent_items', JSON.stringify(S.recents));
 }
 
 function recordRecent(kind, seriesId, gameId, name) {
@@ -6442,6 +6499,7 @@ async function buildSavedScreen() {
         return;
     }
 
+    await Promise.all([...new Set((S.recents?.enemies || []).map(it => it.gameId))].map(ensureGameEnemiesLoaded)); // For the pictures
     const recentPersonas = (S.recents?.personas || []).map(it => {
         const meta = getGameMeta(it.gameId);
         return {
@@ -6452,11 +6510,12 @@ async function buildSavedScreen() {
     });
     const recentEnemies = (S.recents?.enemies || []).map(it => {
         const meta = getGameMeta(it.gameId);
+        const known = Object.values(S.rawData[`enemies_${it.gameId}`] || {}).find(e => e.name === it.name);
         return {
             kind: 'enemy', gameId: it.gameId, seriesId: it.seriesId || meta.seriesId,
             shortGame: meta.short, color: meta.color, name: it.name, timestamp: it.timestamp || 0,
             isBossOrMini: true,
-            sub: `${meta.title} · Enemy`, imgUrl: getEnemyImageFilename(it.name, it.gameId)
+            sub: `${meta.title} · Enemy`, imgUrl: getEnemyImageFilename(known?.persona_name || it.name, it.gameId)
         };
     });
 
@@ -6517,7 +6576,7 @@ function toggleSavedFavorite(evt, idx) {
     const it = window._savedRenderedEntries?.[idx];
     if (!it || !it.favKey) return;
     S.favorites.delete(it.favKey);
-    localStorage.setItem('favs', JSON.stringify(Array.from(S.favorites)));
+    saveLocal('favs', JSON.stringify(Array.from(S.favorites)));
     buildSavedScreen();
 }
 
@@ -6542,8 +6601,7 @@ async function openSavedEntry(idx) {
     if (it.kind === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.name)) {
         markRevealed(it.gameId, 'boss|' + it.name);
     }
-    S.series = it.seriesId || inferSeriesForGame(it.gameId);
-    S.game = it.gameId;
+    switchGame(it.gameId);
     S.query = '';
     S.favOnly = false;
     S.aigisOnly = false;
@@ -6654,16 +6712,12 @@ async function fetchJsonCached(url) {
     if (S.globalSearch.urlCache[url] !== undefined) return S.globalSearch.urlCache[url];
     try {
         const res = await fetch(url);
-        if (!res.ok) {
-            S.globalSearch.urlCache[url] = null;
-            return null;
-        }
+        if (!res.ok) return null;
         const json = await res.json();
         S.globalSearch.urlCache[url] = json;
         return json;
     } catch (_) {
-        S.globalSearch.urlCache[url] = null;
-        return null;
+        return null; // Offline: try again next time
     }
 }
 
@@ -6687,7 +6741,7 @@ async function ensureGlobalSearchIndex() {
     });
     if (S.settings.showEpisodeAigis) urls.add('./data/requests/aigis_requests.json');
 
-    await Promise.allSettled(Array.from(urls).map(u => fetchJsonCached(u)));
+    const complete = (await Promise.all(Array.from(urls).map(u => fetchJsonCached(u)))).every(Boolean);
 
     const entries = [];
     for (const gid of ALL_GAME_IDS) {
@@ -6750,7 +6804,7 @@ async function ensureGlobalSearchIndex() {
                 if (!it || !it.name) return;
                 entries.push({
                     category:'item', catLabel:'Item', gameId:gid, shortGame:meta.short, color:meta.color,
-                    title:it.name, subtitle:it.category || it.effect || 'Item',
+                    title:it.name, itemCategory:it.category, subtitle:it.category || it.effect || 'Item',
                     searchBlob:`${it.name} ${it.category || ''} ${it.effect || ''} ${it.description || ''}`.toLowerCase()
                 });
             });
@@ -6758,7 +6812,7 @@ async function ensureGlobalSearchIndex() {
 
         const reqRaw = S.globalSearch.urlCache[REQUEST_PATHS[gid]];
         if (reqRaw) {
-            const reqList = normalizeListData(reqRaw, 'requests');
+            const reqList = requestsForGame(normalizeListData(reqRaw, 'requests'), gid);
             const mainKey = `requests_${gid}_${gid === 'p3r' ? 'main' : 'all'}`;
             S.rawData[mainKey] = S.rawData[mainKey] || reqList;
             reqList.forEach(req => {
@@ -6775,7 +6829,7 @@ async function ensureGlobalSearchIndex() {
             const aigisRaw = S.globalSearch.urlCache['./data/requests/aigis_requests.json'];
             if (aigisRaw) {
                 const aigisList = normalizeListData(aigisRaw, 'requests');
-                S.rawData['requests_p3r_aigis'] = S.rawData['requests_p3r_aigis'] || aigisList;
+                S.rawData['requests_p3r_aigis'] = S.rawData['requests_p3r_aigis'] || markAigis(aigisList);
                 aigisList.forEach(req => {
                     if (!req || !req.name) return;
                     entries.push({
@@ -6822,17 +6876,25 @@ async function ensureGlobalSearchIndex() {
     }
 
     S.globalSearch.entries = entries;
-    S.globalSearch.indexedKey = configKey;
+    entries.forEach(e => { e.searchBlob = foldText(e.searchBlob); e.flat = flatText(e.title); });
+    S.globalSearch.indexedKey = complete ? configKey : '';
     S.globalSearch.indexing = false;
     if (S.screen === 'search') renderGlobalSearchResults();
 }
+
+/* Accents and curly quotes should not matter; flatText also ignores spaces and hyphens ("jackfrost"). */
+function foldText(text) {
+    return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').toLowerCase();
+}
+function flatText(text) { return foldText(text).replace(/[^\p{L}\p{N}]+/gu, ''); }
 
 function renderGlobalSearchResults() {
     const statusEl = document.getElementById('globalSearchStatus');
     const resultsEl = document.getElementById('globalSearchResults');
     if (!statusEl || !resultsEl) return;
 
-    const q = (S.globalSearch.query || '').trim().toLowerCase();
+    const q = foldText(S.globalSearch.query).trim();
+    const flat = flatText(q);
     const totalIndexed = S.globalSearch.entries.length;
     if (!q) {
         window._searchRenderedResults = [];
@@ -6847,11 +6909,12 @@ function renderGlobalSearchResults() {
     for (const item of S.globalSearch.entries) {
         if (S.globalSearch.game !== 'all' && item.gameId !== S.globalSearch.game) continue;
         if (S.globalSearch.category !== 'all' && item.category !== S.globalSearch.category) continue;
-        if (!item.searchBlob.includes(q)) continue;
+        if (!item.searchBlob.includes(q) && !(flat.length > 2 && item.flat.includes(flat))) continue;
 
-        const titleLc = item.title.toLowerCase();
+        const titleLc = foldText(item.title);
         let score = 5;
         if (titleLc === q) score = 100;
+        else if (flat && item.flat === flat) score = 90;
         else if (titleLc.startsWith(q)) score = 60;
         else if (titleLc.includes(' ' + q)) score = 35;
         else if (titleLc.includes(q)) score = 20;
@@ -6874,7 +6937,7 @@ function renderGlobalSearchResults() {
     resultsEl.innerHTML = capped.map((it, idx) => {
         const hidesSl = it.category === 'sociallink' && hidesLink(it.gameId, it.arcana) && !isRevealed(it.gameId, 'link|' + it.arcana);
         const conceal = hidesSl || (it.category === 'enemy' && it.isBossOrMini && hidesBoss(it.gameId, it.title) && !isRevealed(it.gameId, 'boss|' + it.title));
-        const titleText = hidesSl ? 'Concealed Confidant (Spoiler)' : conceal ? 'Concealed Boss (Spoiler)' : it.title;
+        const titleText = hidesSl ? `Concealed ${it.gameId.startsWith('p5') ? 'Confidant' : 'Social Link'} (Spoiler)` : conceal ? 'Concealed Boss (Spoiler)' : it.title;
         const subText = hidesSl ? 'Hidden by No Spoilers Mode' : conceal ? 'Late-game boss hidden by No Spoilers Mode' : it.subtitle;
         return `
         <div class="row-card" onclick="openGlobalSearchResult(${idx})">
@@ -6900,8 +6963,7 @@ async function openGlobalSearchResult(idx) {
         markRevealed(it.gameId, 'link|' + it.arcana);
     }
 
-    S.series = inferSeriesForGame(it.gameId);
-    S.game = it.gameId;
+    switchGame(it.gameId);
     S.favOnly = false;
     S.aigisOnly = false;
     S.arcanaFilter = '';
@@ -6937,7 +6999,7 @@ async function openGlobalSearchResult(idx) {
         S.itemQuery = '';
         S.listMode = 'items';
         navigate('items');
-        openItem(it.title);
+        openItem(it.title, it.itemCategory);
         if (!isTablet()) document.getElementById('itemDetailContentWrap')?.scrollIntoView({ behavior: A11y.motion() });
     } else if (it.category === 'request') {
         if (it.gameId === 'p3r') S.p3rRequestMode = it.p3rMode || 'main';
@@ -6973,6 +7035,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
+const APP_VERSION = '9.5.0';
 const APP_BUILD_VERSION = '694';
 
 function initAutoUpdatingServiceWorker() {
@@ -7093,7 +7156,7 @@ async function toggleOfflineDownload() {
         const stored = new Set((await cache.keys()).map(r => r.url));
         const todo = [...wanted].filter(([url, hash]) => have[url] !== hash || !stored.has(url));
         let finished = wanted.size - todo.length, failed = 0;
-        const save = () => localStorage.setItem('offline_hashes', JSON.stringify(have));
+        const save = () => saveLocal('offline_hashes', JSON.stringify(have));
         const worker = async () => {
             while (todo.length && !run.signal.aborted) {
                 const [url, hash] = todo.shift();
@@ -7113,7 +7176,7 @@ async function toggleOfflineDownload() {
         const total = (await cache.keys()).length;
         if (run.signal.aborted) setOfflineStatus(`Stopped. ${total} files are saved`, false);
         else if (failed) setOfflineStatus(`${failed} files could not be saved. Try again`, false);
-        else { localStorage.setItem('offline_total', String(total)); setOfflineStatus('Everything is saved on this device', false); }
+        else { saveLocal('offline_total', String(total)); setOfflineStatus('Everything is saved on this device', false); }
     } catch (_) {
         setOfflineStatus(run.signal.aborted ? 'Stopped' : 'Download failed. Check your connection, then try again', false);
     } finally {

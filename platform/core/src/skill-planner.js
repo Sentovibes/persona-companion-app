@@ -469,7 +469,7 @@ export function planSkills({
   const supportsAlarm = gameId === 'p5r';
   const effectiveAllowAlarm = supportsAlarm && Boolean(allowAlarm);
   const target = personaMap[targetName];
-  const wanted = (skillNames || []).filter(Boolean);
+  const wanted = (Array.isArray(skillNames) ? skillNames : String(skillNames || '').split(',')).map(s => String(s).trim()).filter(Boolean);
   if (!target || !wanted.length) return null;
 
   const info = {};

@@ -149,7 +149,8 @@ object SocialLinkLoader {
                 }
             }
 
-            val thirdAwakening = arcanaData.optJSONObject("ThirdAwakening")?.let { t ->
+            // Royal and Golden only
+            val thirdAwakening = arcanaData.optJSONObject("ThirdAwakening").takeIf { gameId != "p5" && gameId != "p4" }?.let { t ->
                 com.persona.companion.models.ThirdAwakening(
                     persona     = t.optString("Persona"),
                     name        = t.optString("Name").takeIf { it.isNotEmpty() },

@@ -336,11 +336,7 @@ export function createGameDataFacade(readJson) {
       const key = gameId === 'p3r' && aigis ? 'p3r_aigis' : gameId;
       const list = normalizeList(await readJson(REQUEST_PATHS[key]), 'requests');
       if (gameId === 'p5') {
-        return list.filter(r =>
-          !/\bDa'at\b/i.test(r?.location || '')
-          && !/^1\/1[34]\b/.test(r?.available || '')
-          && !/final palace/i.test(r?.available || '')
-        );
+        return list.filter(r => !r?.royalOnly);
       }
       if (gameId === 'p3r' && aigis) {
         return list.map(r => {
