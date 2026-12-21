@@ -63,7 +63,9 @@ object SocialLinkLoader {
             if (isP5RExclusive && gameId == "p5") continue
 
             // Parse Details block
-            val details = arcanaData.optJSONObject("Details")?.let { d ->
+            // Akechi can only be met in Royal; in the original his ranks come from the story
+            val storyOnly = gameId == "p5" && arcanaData.optBoolean("P5R Reworked", false)
+            val details = arcanaData.optJSONObject("Details")?.takeUnless { storyOnly }?.let { d ->
                 SocialLinkDetails(
                     trigger    = d.optString("Trigger").takeIf { it.isNotEmpty() },
                     schedule   = d.optString("Schedule").takeIf { it.isNotEmpty() },

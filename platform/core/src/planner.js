@@ -137,6 +137,13 @@ export const DaySlots = {
 };
 const GROUP_ORDER = { started: 0, canStart: 1, notTracked: 2 };
 
+/* National holidays on each game's calendar (2009, 2011 and 2016 dates). */
+const HOLIDAYS = {
+    p3: new Set(['4/29', '5/3', '5/4', '5/5', '5/6', '7/20', '9/21', '9/22', '9/23', '10/12', '11/3', '11/23', '12/23', '1/1', '1/11']),
+    p4: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '9/19', '9/23', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9']),
+    p5: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '8/11', '9/19', '9/22', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9'])
+};
+
 function wordDate(text) {
   const month = SHORT_MONTHS.indexOf(String(text || '').slice(0, 3).toLowerCase());
   return month < 0 ? null : DayPlanner.ordinal(`${month + 1}/${String(text).split(' ')[1] || ''}`);
@@ -147,7 +154,7 @@ const dayNames = text => new Set([...String(text || '').matchAll(/\b(Mon|Tue|Wed
 function noteFor(schedule, time) {
   const notes = [];
   if (/irregular/i.test(schedule)) notes.push('Irregular days');
-  if (/rainy/i.test(time)) notes.push('Not in the rain');
+  if (/rainy/i.test(`${time} ${schedule}`)) notes.push('Not in the rain');
   if (/Won't appear after Rank Up/i.test(schedule)) notes.push('Away for 3 days after a rank up');
   if (/Excluding Holidays|During Holidays/i.test(schedule)) notes.push('Not on holidays');
   if (/During School Days/i.test(schedule)) notes.push('School days only');
@@ -263,6 +270,20 @@ export const LinkAvailability = {
     }
     return days.size ? days : null;
   },
+  /* Whether a schedule covers a date: true, false, or null when it has no fixed days.
+     Schedules name holidays apart from weekdays, as in "Mon, Thu - Classroom | Sundays & Holidays - Junes". */
+  meetsOn(gameId, schedule, date) {
+      const text = schedule || '';
+      const weekday = DayPlanner.weekday(gameId, date);
+      if (HOLIDAYS[gameId.slice(0, 2)]?.has(DayPlanner.normalize(date))) {
+          if (/Excluding[^)]*Holidays|During School Days|^Weekdays - [^|]*$/i.test(text)) return false;
+          if (/Holidays/i.test(text)) return true;
+      }
+      if (weekday === 0 && /Sundays? (?:& |and |\(and )?(?:Certain )?Holidays/i.test(text)) return true;
+      if (gameId === 'p4g' && weekday === 2 && /Golden: also Tue/i.test(text)) return true;
+      const days = this.scheduledDays(schedule, date);
+      return days ? weekday !== null && days.has(weekday) : null;
+  },
   isAvailableOn(gameId, linkInfo, date) {
     const weekday = DayPlanner.weekday(gameId, date);
     if (weekday === null) return false;
@@ -270,8 +291,7 @@ export const LinkAvailability = {
     const startMatch = START_RE.exec(linkInfo.trigger || linkInfo.requirements || '');
     const startAt = startMatch ? wordDate(startMatch[1]) : null;
     if (startAt !== null && today !== null && today < startAt) return false;
-    const days = this.scheduledDays(linkInfo.schedule || linkInfo.availability, date);
-    return days ? days.has(weekday) : false;
+    return this.meetsOn(gameId, linkInfo.schedule || linkInfo.availability, date) === true;
   },
   forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false, deadlines = null, femc = false } = {}) {
     const slots = DaySlots.of(dayEntry?.guide);
@@ -319,8 +339,7 @@ export const LinkAvailability = {
       const details = data?.Details;
       if (!details) continue;
       const schedule = details.Schedule || '';
-      const days = this.scheduledDays(schedule, dayEntry.date);
-      if (!days || !days.has(weekday)) continue;
+      if (this.meetsOn(gameId, schedule, dayEntry.date) !== true) continue;
       if (!DaySlots.suits(slots, details['Time of Day'])) continue;
       const except = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule);
       if (except && wordDate(except[1]) === today) continue;

@@ -56,6 +56,35 @@ object LinkAvailability {
         return days.takeIf { it.isNotEmpty() }
     }
 
+    /** National holidays on each game's calendar (2009, 2011 and 2016 dates). */
+    private val HOLIDAYS = mapOf(
+        "p3" to setOf("4/29", "5/3", "5/4", "5/5", "5/6", "7/20", "9/21", "9/22", "9/23", "10/12", "11/3", "11/23", "12/23", "1/1", "1/11"),
+        "p4" to setOf("4/29", "5/3", "5/4", "5/5", "7/18", "9/19", "9/23", "10/10", "11/3", "11/23", "12/23", "1/1", "1/9"),
+        "p5" to setOf("4/29", "5/3", "5/4", "5/5", "7/18", "8/11", "9/19", "9/22", "10/10", "11/3", "11/23", "12/23", "1/1", "1/9")
+    )
+    private val CLOSED_ON_HOLIDAYS = Regex("""Excluding[^)]*Holidays|During School Days|^Weekdays - [^|]*$""", RegexOption.IGNORE_CASE)
+    private val SUNDAYS_TOO = Regex("""Sundays? (?:& |and |\(and )?(?:Certain )?Holidays""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Whether a schedule covers a date: true, false, or null when it has no fixed days.
+     * Schedules name holidays apart from weekdays, as in "Mon, Thu - Classroom | Sundays & Holidays - Junes".
+     */
+    fun meetsOn(gameId: String, schedule: String?, date: String): Boolean? {
+        val text = schedule.orEmpty()
+        val weekday = DayPlanner.weekday(gameId, date)
+        if (DayPlanner.normalizeDate(date) in HOLIDAYS[gameId.take(2)].orEmpty()) {
+            if (CLOSED_ON_HOLIDAYS.containsMatchIn(text)) return false
+            if (text.contains("Holidays", ignoreCase = true)) return true
+        }
+        if (weekday == DayOfWeek.SUNDAY && SUNDAYS_TOO.containsMatchIn(text)) return true
+        if (gameId == "p4g" && weekday == DayOfWeek.TUESDAY && text.contains("Golden: also Tue", ignoreCase = true)) return true
+        return scheduledDays(schedule, date)?.let { weekday in it }
+    }
+
+    /** The one date a schedule rules out ("Except Jan 25"), if any. */
+    fun exceptOrdinal(schedule: String?): Int? =
+        EXCEPT_DATE.find(schedule.orEmpty())?.let { wordDateOrdinal(it.groupValues[1]) }
+
     fun startOrdinal(trigger: String?): Int? =
         trigger?.let { START_DATE.find(it) }?.let { wordDateOrdinal(it.groupValues[1]) }
 
@@ -72,17 +101,14 @@ object LinkAvailability {
         val slots = DaySlots.of(guide)
         if (!slots.any) return emptyList()
         val today = DayPlanner.ordinal(day.date) ?: return emptyList()
-        val weekday = DayPlanner.weekday(gameId, day.date) ?: return emptyList()
+        if (DayPlanner.weekday(gameId, day.date) == null) return emptyList()
         val schoolNote = schoolWarning(timeline, today)
 
         val options = links.mapNotNull { link ->
             val details = link.details ?: return@mapNotNull null
             val schedule = details.schedule
-            val days = scheduledDays(schedule, day.date) ?: return@mapNotNull null
-            if (weekday !in days || !slots.suits(details.timeOfDay)) return@mapNotNull null
-
-            val excluded = schedule?.let { EXCEPT_DATE.find(it) }?.let { wordDateOrdinal(it.groupValues[1]) }
-            if (excluded == today) return@mapNotNull null
+            if (meetsOn(gameId, schedule, day.date) != true || !slots.suits(details.timeOfDay)) return@mapNotNull null
+            if (exceptOrdinal(schedule) == today) return@mapNotNull null
 
             val rank = rankOf(link.arcana)
             if (rank >= MAX_RANK) return@mapNotNull null
@@ -138,7 +164,7 @@ object LinkAvailability {
     private fun note(schedule: String, time: String): String? {
         val notes = mutableListOf<String>()
         if (schedule.contains("irregular", ignoreCase = true)) notes += "Irregular days"
-        if (time.contains("rainy", ignoreCase = true)) notes += "Not in the rain"
+        if ("$time $schedule".contains("rainy", ignoreCase = true)) notes += "Not in the rain"
         if (schedule.contains("Won't appear after Rank Up", ignoreCase = true)) notes += "Away for 3 days after a rank up"
         if (schedule.contains("Excluding Holidays", ignoreCase = true) ||
             schedule.contains("During Holidays", ignoreCase = true)
@@ -147,7 +173,7 @@ object LinkAvailability {
         return notes.joinToString(". ").takeIf { it.isNotEmpty() }
     }
 
-    private fun schoolWarning(timeline: List<PlannedDay>, today: Int): String? {
+    fun schoolWarning(timeline: List<PlannedDay>, today: Int): String? {
         val examDays = timeline
             .filter { it.guide?.category.equals("exam", ignoreCase = true) }
             .mapNotNull { DayPlanner.ordinal(it.date) }

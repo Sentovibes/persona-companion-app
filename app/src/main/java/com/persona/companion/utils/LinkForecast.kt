@@ -86,9 +86,7 @@ object LinkForecast {
                 if (!slots.suits(details.timeOfDay)) return@count false
                 val at = DayPlanner.ordinal(day.date) ?: return@count false
                 if (at < today || at > end || (start != null && at < start)) return@count false
-                val meets = LinkAvailability.scheduledDays(details.schedule, day.date)
-                val weekday = DayPlanner.weekday(gameId, day.date)
-                meets == null || weekday == null || weekday in meets
+                DayPlanner.weekday(gameId, day.date) == null || LinkAvailability.meetsOn(gameId, details.schedule, day.date) != false
             }
             when {
                 days < needed -> item(ForecastStatus.NOT_ENOUGH, days)

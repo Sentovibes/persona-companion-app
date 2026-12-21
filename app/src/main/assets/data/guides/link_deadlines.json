@@ -406,6 +406,11 @@
         "arcana": "Lovers",
         "date": "7/23",
         "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Hanged Man",
+        "date": "6/15",
+        "condition": "Meet Naoki in a story scene, then talk to him on Classroom Building 1F three more times. Needs Understanding rank 3."
       }
     ]
   },
@@ -500,6 +505,30 @@
         "arcana": "Fortune",
         "date": "10/21",
         "condition": "Needs Knowledge rank 5 and Courage rank 5; talk to Naoto, then to the man in black near Aiya."
+      },
+      {
+        "arcana": "Hanged Man",
+        "date": "6/20",
+        "condition": "Meet Naoki in a story scene, then talk to him on Classroom Building 1F three more times. Needs Understanding rank 3."
+      }
+    ],
+    "closed": [
+      {
+        "arcana": "Hierophant",
+        "from": "11/3",
+        "to": "1/23"
+      },
+      {
+        "arcana": "Justice",
+        "from": "11/4",
+        "to": "1/22"
+      }
+    ],
+    "gates": [
+      {
+        "arcana": "Aeon",
+        "rank": 5,
+        "from": "7/24"
       }
     ]
   },
@@ -613,7 +642,8 @@
         "arcana": "Faith",
         "rank": 5,
         "by": "12/17",
-        "why": "Needed to continue in the third semester"
+        "why": "Needed to continue in the third semester",
+        "continues": true
       }
     ],
     "starts": [

@@ -186,6 +186,13 @@ const LinkAvailability = (() => {
     const SCHOOL = /classroom|school|corridor|hallway|shujin|faculty|student council|practice building|laboratory/i;
     const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
+    /* National holidays on each game's calendar (2009, 2011 and 2016 dates). */
+    const HOLIDAYS = {
+        p3: new Set(['4/29', '5/3', '5/4', '5/5', '5/6', '7/20', '9/21', '9/22', '9/23', '10/12', '11/3', '11/23', '12/23', '1/1', '1/11']),
+        p4: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '9/19', '9/23', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9']),
+        p5: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '8/11', '9/19', '9/22', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9'])
+    };
+
     function wordDate(text) {
         const month = MONTHS.indexOf(text.slice(0, 3).toLowerCase());
         return month < 0 ? null : DayPlanner.ordinal(`${month + 1}/${text.split(' ')[1] || ''}`);
@@ -208,15 +215,36 @@ const LinkAvailability = (() => {
         return days.size ? days : null;
     }
 
+    /* Whether a schedule covers a date: true, false, or null when it has no fixed days.
+       Schedules name holidays apart from weekdays, as in "Mon, Thu - Classroom | Sundays & Holidays - Junes". */
+    function meetsOn(gameId, schedule, date) {
+        const text = schedule || '';
+        const weekday = DayPlanner.weekday(gameId, date);
+        if (HOLIDAYS[gameId.slice(0, 2)]?.has(DayPlanner.normalize(date))) {
+            if (/Excluding[^)]*Holidays|During School Days|^Weekdays - [^|]*$/i.test(text)) return false;
+            if (/Holidays/i.test(text)) return true;
+        }
+        if (weekday === 0 && /Sundays? (?:& |and |\(and )?(?:Certain )?Holidays/i.test(text)) return true;
+        if (gameId === 'p4g' && weekday === 2 && /Golden: also Tue/i.test(text)) return true;
+        const days = scheduledDays(schedule, date);
+        return days ? weekday !== null && days.has(weekday) : null;
+    }
+
     function startOrdinal(trigger) {
         const m = START.exec(trigger || '');
+        return m ? wordDate(m[1]) : null;
+    }
+
+    /* The one date a schedule rules out ("Except Jan 25"), if any. */
+    function exceptOrdinal(schedule) {
+        const m = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule || '');
         return m ? wordDate(m[1]) : null;
     }
 
     function noteFor(schedule, time) {
         const notes = [];
         if (/irregular/i.test(schedule)) notes.push('Irregular days');
-        if (/rainy/i.test(time)) notes.push('Not in the rain');
+        if (/rainy/i.test(`${time} ${schedule}`)) notes.push('Not in the rain');
         if (/Won't appear after Rank Up/i.test(schedule)) notes.push('Away for 3 days after a rank up');
         if (/Excluding Holidays|During Holidays/i.test(schedule)) notes.push('Not on holidays');
         if (/During School Days/i.test(schedule)) notes.push('School days only');
@@ -260,11 +288,9 @@ const LinkAvailability = (() => {
             const details = data.Details;
             if (!details) return;
             const schedule = details.Schedule || '';
-            const days = scheduledDays(schedule, day.date);
-            if (!days || !days.has(weekday)) return;
+            if (meetsOn(gameId, schedule, day.date) !== true) return;
             if (!DayPlanner.slotSuits(slots, details['Time of Day'])) return;
-            const except = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule);
-            if (except && wordDate(except[1]) === today) return;
+            if (exceptOrdinal(schedule) === today) return;
             const rank = rankOf(arcana);
             if (rank >= 10) return;
             const extra = starts[arcana];
@@ -300,7 +326,7 @@ const LinkAvailability = (() => {
         }).length;
     }
 
-    return { scheduledDays, startOrdinal, startsFor, forDay, irregularCount };
+    return { scheduledDays, meetsOn, startOrdinal, startsFor, exceptOrdinal, schoolWarning, forDay, irregularCount };
 })();
 
 /* ── Can a link still be finished? ─────────────────────────────────────────── */
@@ -344,8 +370,7 @@ const LinkForecast = (() => {
             const days = open.filter(d => {
                 if (d.at < today || d.at > end || (start !== null && d.at < start)) return false;
                 if (!DayPlanner.slotSuits(d.slots, details['Time of Day'])) return false;
-                const meets = LinkAvailability.scheduledDays(details.Schedule, d.date);
-                return !meets || d.weekday === null || meets.has(d.weekday);
+                return d.weekday === null || LinkAvailability.meetsOn(gameId, details.Schedule, d.date) !== false;
             }).length;
             const needed = goal - rank;
             const status = days < needed ? 'out' : days < needed * 2 ? 'tight' : 'ok';
@@ -530,7 +555,9 @@ async function loadPlan() {
         months,
         timeline: DayPlanner.buildTimeline(months, questions, crosswords, tvQuizzes),
         links: Object.entries(links).filter(([arcana, d]) => !arcana.startsWith('EXTRA:') &&
-            !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4')),
+            !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4'))
+            // Akechi can only be met in Royal; in the original his ranks come from the story
+            .map(([arcana, d]) => game === 'p5' && d['P5R Reworked'] ? [arcana, { ...d, Details: undefined }] : [arcana, d]),
         requests: requestsForGame(normalizeListData(requests, 'requests'), game),
         rules: deadlines[game] || null
     };
