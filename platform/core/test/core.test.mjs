@@ -492,3 +492,16 @@ test('saved builds and planner levels travel in the vault, and bad ones are drop
   assert.deepEqual(payload.personaBuilds, { 'p5r/Arsene': { role: 'damage', skills: ['Eiha'] }, 'p5r/Pixie': { role: 'healer' } });
   assert.deepEqual(payload.plannerLevels, { p5r: 40, p3r_aigis: 70 });
 });
+
+test('get_today_plan says which half of the day is free and only offers links that fit', async () => {
+  const toolkit = createPersonaToolkit({ dataLoader, vaultService: createVaultService(createMemoryVaultStore()) });
+  const plan = (game, date) => toolkit.callTool('get_today_plan', { game, date, noSpoilers: false });
+  const story = await plan('p5r', '8/25');
+  assert.deepEqual(story.freeTime, { daytime: false, evening: true, summary: 'Free in the evening, daytime is taken' });
+  assert.ok(story.availableLinks.length > 0 && story.availableLinks.every(l => l.time !== 'Daytime'));
+  const moon = await plan('p3r', '7/7');
+  assert.equal(moon.freeTime.evening, false);
+  assert.ok(moon.availableLinks.length > 0 && moon.availableLinks.every(l => l.time !== 'Evening'));
+  const exam = await plan('p5r', '5/11');
+  assert.deepEqual([exam.freeTime.daytime, exam.freeTime.evening, exam.availableLinks.length], [null, null, 0]);
+});

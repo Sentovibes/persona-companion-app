@@ -66,7 +66,11 @@ test('boss guides find the date of the boss they cover', () => {
     assert.equal(at('p4g', 'Kunino-Sagiri'), '11/20');
     assert.equal(at('p4g', "Kusumi-no-Okami (Marie's Hollow Forest Boss)"), '2/13');
     assert.equal(at('p4', 'Izanami-no-Okami (True Final Boss)'), '3/20');
-    assert.equal(at('p5r', 'Shadow Sae (Leviathan / Sae Niijima)'), '11/20');
+    assert.equal(at('p5r', 'Shadow Sae (Leviathan / Sae Niijima)'), '11/19');
+    assert.equal(at('p5r', 'Goro Akechi (Confidant Duel)'), '11/2', 'the name spelled out in full wins');
+    assert.equal(at('p5r', 'Black Mask (Goro Akechi)'), '11/24');
+    assert.equal(at('p3r', 'Takaya & Jin (Moonlight Bridge)'), '11/3');
+    assert.equal(at('p4g', "Rise's Shadow"), '6/25', 'open from the day the dungeon opens');
     assert.equal(at('p5r', 'Yaldabaoth (God of Control)'), '12/24');
     assert.equal(at('p5r', 'Dr. Takuto Maruki, Azathoth & Adam Kadmon'), '2/3');
     assert.equal(at('p3r', 'Takaya & Jin (Tartarus 254F / End)'), '1/31', 'the latest match wins');

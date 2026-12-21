@@ -107,6 +107,34 @@ const SHORT_MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 's
 const START_RE = /(?:Automatic on|Available starting(?: on)?|Earliest possible on|any time starting(?: on)?|Starting on) ([A-Z][a-z]+ \d{1,2})/i;
 const SCHOOL_RE = /classroom|school|corridor|hallway|shujin|faculty|student council|practice building|laboratory/i;
 const BUSY_CATS = new Set(['story', 'event', 'exam']);
+
+/* Which halves of a day are yours. The guide marks this per date in `free`; a story, event or exam
+   day without a mark is unknown, so neither half is offered but nothing is claimed about it either.
+   docs/planner.js and DaySlots.kt match this. */
+export const DaySlots = {
+  of(guide) {
+    const free = guide?.free;
+    if (free) return { daytime: free === 'both' || free === 'day', evening: free === 'both' || free === 'evening', known: true };
+    const open = !(guide && BUSY_CATS.has(DayPlanner.displayCategory(guide)));
+    return { daytime: open, evening: open, known: open };
+  },
+  /* A link with no fixed time, or one that moves between the two, can use either half. */
+  suits(slots, time) {
+    const daytime = /daytime/i.test(time || '');
+    const evening = /evening/i.test(time || '');
+    if (daytime === evening) return slots.daytime || slots.evening;
+    return daytime ? slots.daytime : slots.evening;
+  },
+  text(guide) {
+    if (!guide) return '';
+    const { daytime, evening, known } = this.of(guide);
+    if (!known) return "The guide doesn't say if you get free time";
+    if (daytime && evening) return 'Free in the daytime and evening';
+    if (daytime) return 'Free in the daytime, evening is taken';
+    if (evening) return 'Free in the evening, daytime is taken';
+    return 'No free time';
+  }
+};
 const GROUP_ORDER = { started: 0, canStart: 1, notTracked: 2 };
 
 function wordDate(text) {
@@ -246,7 +274,8 @@ export const LinkAvailability = {
     return days ? days.has(weekday) : false;
   },
   forDay(gameId, dayEntry, timeline, linksObj, { rankOf = () => 0, isPinned = () => false, isHidden = () => false, deadlines = null, femc = false } = {}) {
-    if (dayEntry?.guide && BUSY_CATS.has((dayEntry.guide.category || 'story').toLowerCase())) return [];
+    const slots = DaySlots.of(dayEntry?.guide);
+    if (!slots.daytime && !slots.evening) return [];
     const today = DayPlanner.ordinal(dayEntry?.date);
     const weekday = DayPlanner.weekday(gameId, dayEntry?.date);
     if (today === null || weekday === null) return [];
@@ -292,6 +321,7 @@ export const LinkAvailability = {
       const schedule = details.Schedule || '';
       const days = this.scheduledDays(schedule, dayEntry.date);
       if (!days || !days.has(weekday)) continue;
+      if (!DaySlots.suits(slots, details['Time of Day'])) continue;
       const except = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule);
       if (except && wordDate(except[1]) === today) continue;
       const rank = rankOf(arcana);
@@ -369,6 +399,7 @@ export const LinkAvailability = {
     return warnings.sort((a, b) => a.daysLeft - b.daysLeft);
   },
   isBusyDay(guide) {
-    return Boolean(guide && BUSY_CATS.has(DayPlanner.displayCategory(guide)));
+    const slots = DaySlots.of(guide);
+    return !slots.daytime && !slots.evening;
   }
 };

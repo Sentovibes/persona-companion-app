@@ -16,17 +16,19 @@ function spoilerWords(text) {
     return String(text).toLowerCase().replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 }
 
-/* Boss guides use longer titles than the enemy list, so match on words and keep the latest date. */
+/* Boss guides use longer titles than the enemy list, so match on words. A name the title spells out in full wins,
+   the longest one first: "Goro Akechi (Confidant Duel)" is the Duel, not Goro Akechi. Otherwise the latest date. */
 function guideSpoilerDate(title, bosses) {
     const all = new Set(spoilerWords(title));
     const parts = title.split('(')[0].split(/[&,/]/).map(spoilerWords).filter(p => p.length);
-    let best = null;
-    Object.entries(bosses || {}).forEach(([name, date]) => {
+    const at = date => DayPlanner.ordinal(date) ?? 0;
+    const matches = Object.entries(bosses || {}).map(([name, date]) => {
         const words = spoilerWords(name);
-        const same = words.every(w => all.has(w)) || parts.some(p => p.every(w => words.includes(w)));
-        if (same && (best === null || DayPlanner.ordinal(date) > DayPlanner.ordinal(best))) best = date;
-    });
-    return best;
+        if (words.every(w => all.has(w))) return { size: words.length, date };
+        return parts.some(p => p.every(w => words.includes(w))) ? { size: 0, date } : null;
+    }).filter(Boolean);
+    matches.sort((a, b) => b.size - a.size || at(b.date) - at(a.date));
+    return matches[0]?.date ?? null;
 }
 
 function spoilerDateOf(gameId, kind, name) {

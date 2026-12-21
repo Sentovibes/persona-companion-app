@@ -264,3 +264,36 @@ test('whole-game calendar filters and counts match the shared fixtures', () => {
         assert.ok(g.whole.freeDays > 0 && g.whole.deadlines > 0, id);
     }
 });
+
+test('daytime and evening are kept apart on every guide day, the same on the web, server and Android', async () => {
+    // Regenerate after a deliberate change: UPDATE_FIXTURES=1 node --test tests/web.test.mjs
+    const { DaySlots } = await import('../platform/core/src/planner.js');
+    const P = forecast.DayPlanner;
+    const files = { p3fes: 'p3fes', p3p: 'p3p_male', p3r: 'p3r', p4: 'p4+p4g', p4g: 'p4+p4g', p5: 'p5+p5r', p5r: 'p5+p5r' };
+    const guides = json('docs/data/guides/day_guides.json');
+    assert.deepEqual(guides, json('app/src/main/assets/data/guides/day_guides.json'));
+    const out = {};
+    for (const g of guides) {
+        const timeline = P.buildTimeline(g.months, [], []);
+        const links = Object.entries(json(`docs/data/social-links/${files[g.gameId]}_social_links.json`)).filter(([, d]) => d?.Details);
+        out[g.gameId] = {};
+        for (const day of timeline.filter(d => d.guide)) {
+            const id = `${g.gameId} ${day.date}`;
+            assert.ok([undefined, 'both', 'day', 'evening', 'none'].includes(day.guide.free), id);
+            const slots = P.daySlots(day.guide);
+            assert.deepEqual({ ...slots }, DaySlots.of(day.guide), id);
+            assert.equal(P.slotText(day.guide), DaySlots.text(day.guide), id);
+            const shown = forecast.LinkAvailability.forDay(g.gameId, day, timeline, links, () => 1, () => false);
+            if (!slots.evening) assert.ok(!shown.some(o => o.time === 'Evening'), id);
+            if (!slots.daytime) assert.ok(!shown.some(o => o.time === 'Daytime'), id);
+            out[g.gameId][day.date] = `${slots.known ? '' : '?'}${slots.daytime ? 'D' : '-'}${slots.evening ? 'E' : '-'} ${shown.length}`;
+        }
+    }
+    const file = 'tests/day-slots-fixtures.json';
+    if (process.env.UPDATE_FIXTURES) fs.writeFileSync(path.join(ROOT, file), JSON.stringify(out, null, 1) + '\n');
+    assert.deepEqual(out, json(file));
+    // A story day with a free evening, a full moon, and a day with nothing free
+    assert.match(out.p5r['8/25'], /^-E [1-9]/);
+    assert.match(out.p3r['7/7'], /^D- [1-9]/);
+    assert.match(out.p4g['5/14'], /^-- 0/);
+});

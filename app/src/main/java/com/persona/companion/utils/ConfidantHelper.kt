@@ -76,7 +76,7 @@ object ConfidantHelper {
                 "Chariot" -> "Rio Iwasaki"
                 "Justice" -> "Ken Amada"
                 "Hermit" -> "Saori Hasegawa"
-                "Fortune" -> "Keisuke Hiraga"
+                "Fortune" -> "Ryoji Mochizuki"
                 "Strength" -> "Koromaru"
                 "Hanged-Man", "Hanged Man" -> "Maiko Oohashi"
                 "Death" -> "Pharos"

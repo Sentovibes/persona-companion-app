@@ -4,7 +4,8 @@
       "Chidori Yoshino": "11/22",
       "Jin Shirato": "1/31",
       "Takaya Sakaki": "1/31",
-      "Nyx Avatar": "1/31"
+      "Nyx Avatar": "1/31",
+      "Erebus": "3/31"
     },
     "links": {
       "Death": "6/12",
@@ -20,7 +21,8 @@
     },
     "links": {
       "Death": "6/12",
-      "Judgement": "12/31"
+      "Judgement": "12/31",
+      "Fortune": "11/9"
     }
   },
   "p3r": {
@@ -29,7 +31,8 @@
       "Chidori Yoshino": "11/22",
       "Jin Shirato": "1/31",
       "Takaya Sakaki": "1/31",
-      "Nyx Avatar": "1/31"
+      "Nyx Avatar": "1/31",
+      "Erebus": "3/31"
     },
     "links": {
       "Death": "6/12",
@@ -40,14 +43,14 @@
     "bosses": {
       "Shadow Yosuke": "4/15",
       "Shadow Chie": "4/17",
-      "Shadow Yukiko": "4/29",
-      "Shadow Kanji": "6/4",
-      "Shadow Rise": "7/9",
+      "Shadow Yukiko": "4/17",
+      "Shadow Kanji": "5/19",
+      "Shadow Rise": "6/25",
       "Shadow Teddie": "7/9",
-      "Shadow Mitsuo": "8/12",
-      "Shadow Naoto": "10/5",
+      "Shadow Mitsuo": "7/29",
+      "Shadow Naoto": "9/17",
       "Kunino-sagiri": "11/20",
-      "Tohru Adachi": "12/24",
+      "Tohru Adachi": "12/8",
       "Ameno-sagiri": "12/24",
       "Izanami": "3/20"
     },
@@ -57,14 +60,14 @@
     "bosses": {
       "Shadow Yosuke": "4/15",
       "Shadow Chie": "4/17",
-      "Shadow Yukiko": "4/29",
-      "Shadow Kanji": "6/4",
-      "Shadow Rise": "7/9",
+      "Shadow Yukiko": "4/17",
+      "Shadow Kanji": "5/19",
+      "Shadow Rise": "6/25",
       "Shadow Teddie": "7/9",
-      "Shadow Mitsuo": "8/12",
-      "Shadow Naoto": "10/5",
+      "Shadow Mitsuo": "7/29",
+      "Shadow Naoto": "9/17",
       "Kunino-sagiri": "11/20",
-      "Tohru Adachi": "12/24",
+      "Tohru Adachi": "12/8",
       "Ameno-sagiri": "12/24",
       "Izanami": "3/20",
       "Marie": "2/13",
@@ -76,13 +79,13 @@
   },
   "p5": {
     "bosses": {
-      "Shadow Madarame": "6/5",
-      "Shadow Kaneshiro": "7/9",
-      "Cognitive Wakaba Isshiki": "8/21",
-      "Shadow Okumura": "10/11",
-      "Shadow Sae Niijima": "11/20",
-      "Goro Akechi": "12/18",
-      "Shadow Shido": "12/18",
+      "Shadow Madarame": "5/16",
+      "Shadow Kaneshiro": "6/19",
+      "Cognitive Wakaba Isshiki": "8/20",
+      "Shadow Okumura": "9/15",
+      "Shadow Sae Niijima": "11/19",
+      "Goro Akechi": "11/24",
+      "Shadow Shido": "11/24",
       "Holy Grail": "12/24",
       "God of Control, Yaldabaoth": "12/24"
     },
@@ -93,16 +96,16 @@
   },
   "p5r": {
     "bosses": {
-      "Shadow Madarame": "6/5",
-      "Shadow Kaneshiro": "7/9",
-      "Cognitive Wakaba Isshiki": "8/21",
-      "Shadow Okumura": "10/11",
-      "Shadow Sae Niijima": "11/20",
-      "Goro Akechi": "12/18",
-      "Shadow Shido": "12/18",
+      "Shadow Madarame": "5/16",
+      "Shadow Kaneshiro": "6/19",
+      "Cognitive Wakaba Isshiki": "8/20",
+      "Shadow Okumura": "9/15",
+      "Shadow Sae Niijima": "11/19",
+      "Goro Akechi": "11/24",
+      "Shadow Shido": "11/24",
       "Holy Grail": "12/24",
       "God of Control, Yaldabaoth": "12/24",
-      "Goro Akechi (Duel)": "11/17",
+      "Goro Akechi (Duel)": "11/2",
       "Sumire Yoshizawa": "1/9",
       "Dr. Takuto Maruki": "2/3"
     },

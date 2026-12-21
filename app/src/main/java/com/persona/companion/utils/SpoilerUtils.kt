@@ -82,17 +82,24 @@ object SpoilerUtils {
     private fun words(text: String): List<String> =
         text.lowercase().replace(POSSESSIVE, "").split(NOT_WORD).filter { it.isNotEmpty() }
 
-    /** Boss guides use longer titles than the enemy list, so match on words and keep the latest date. */
+    /**
+     * Boss guides use longer titles than the enemy list, so match on words. A name the title spells out in full wins,
+     * the longest one first: "Goro Akechi (Confidant Duel)" is the Duel, not Goro Akechi. Otherwise the latest date.
+     */
     fun guideSpoilerDate(title: String, bosses: Map<String, String>): String? {
         val all = words(title).toSet()
         val parts = title.substringBefore('(').split(NAME_BREAK).map { words(it) }.filter { it.isNotEmpty() }
         return bosses.entries
-            .filter { (name, _) ->
+            .mapNotNull { (name, date) ->
                 val own = words(name)
-                all.containsAll(own) || parts.any { own.containsAll(it) }
+                when {
+                    all.containsAll(own) -> own.size to date
+                    parts.any { own.containsAll(it) } -> 0 to date
+                    else -> null
+                }
             }
-            .maxByOrNull { DayPlanner.ordinal(it.value) ?: 0 }
-            ?.value
+            .maxWithOrNull(compareBy({ it.first }, { DayPlanner.ordinal(it.second) ?: 0 }))
+            ?.second
     }
 }
 

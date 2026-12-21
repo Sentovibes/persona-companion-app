@@ -78,7 +78,9 @@ data class DayGuideDay(
     val date: String,
     val title: String,
     val category: String,
-    val description: String
+    val description: String,
+    /** "both", "day", "evening" or "none". Null when the category says enough or the guide doesn't say. */
+    val free: String? = null
 )
 
 data class CrosswordSubClue(

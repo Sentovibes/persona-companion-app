@@ -97,7 +97,6 @@ object DayPlanner {
         "all" to "Everything", "deadline" to "Deadlines", "exam" to "Exams",
         "unlock" to "Unlocks", "story" to "Story & events", "answers" to "Answers"
     )
-    private val BUSY_CATEGORIES = setOf("story", "event", "exam")
 
     /** Whether a calendar square stands out under [filter]. docs/planner.js matches this. */
     fun matchesFilter(cell: CalendarCell, filter: String): Boolean {
@@ -115,7 +114,7 @@ object DayPlanner {
         val categories = ahead.map { displayCategory(it.guide!!) }
         return CalendarSummary(
             daysLeft = ahead.size,
-            freeDays = categories.count { it !in BUSY_CATEGORIES },
+            freeDays = ahead.count { DaySlots.of(it.guide!!).any },
             deadlines = categories.count { it == "deadline" },
             examDays = categories.count { it == "exam" }
         )

@@ -27,6 +27,86 @@
         "arcana": "Lovers",
         "date": "7/25",
         "condition": "Needs max Charm (Charismatic); after the Yakushima trip."
+      },
+      {
+        "arcana": "Magician",
+        "date": "4/22",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/24",
+        "condition": "Join a sports club; forced to start by 5/27 if you haven't."
+      },
+      {
+        "arcana": "Hermit",
+        "date": "4/29",
+        "condition": "Play the online game on the laptop in your room (Sundays and holidays)."
+      },
+      {
+        "arcana": "Strength",
+        "date": "4/28",
+        "condition": "Ask to walk Yuko home during both the Chariot rank 2 and rank 3 events."
+      },
+      {
+        "arcana": "Moon",
+        "date": "4/28",
+        "condition": "Needs Magician (Kenji) rank 3, Charm rank 3 and an Odd Morsel from Tartarus; answer his quiz: Pheromone Coffee, Green, Hagakure Bowl."
+      },
+      {
+        "arcana": "Hanged-Man",
+        "date": "5/6",
+        "condition": "Give Maiko a Weird Takoyaki and a Mad Bull first."
+      },
+      {
+        "arcana": "Justice",
+        "date": "5/7",
+        "condition": "Needs Emperor rank 1; talk to Chihiro on three separate days first."
+      },
+      {
+        "arcana": "Temperance",
+        "date": "5/8",
+        "condition": "Needs Hierophant rank 3 and Academics rank 2 (to read the note on the Home Ec door)."
+      },
+      {
+        "arcana": "Tower",
+        "date": "5/23",
+        "condition": "Needs Strength (Yuko) rank 4 and Courage rank 2; help the bartender at Club Escapade take orders."
+      },
+      {
+        "arcana": "Death",
+        "date": "6/12",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Fortune",
+        "date": "6/17",
+        "condition": "Join the Art Club."
+      },
+      {
+        "arcana": "Devil",
+        "date": "6/23",
+        "condition": "Needs Hermit rank 4 and Charm rank 4; pay Tanaka 20,000 yen, then 10,000 yen twice more on separate evenings."
+      },
+      {
+        "arcana": "Star",
+        "date": "8/5",
+        "condition": "Needs Courage rank 4 (Tough)."
+      },
+      {
+        "arcana": "Sun",
+        "date": "8/9",
+        "condition": "Needs Hanged-Man (Maiko) rank 3 and Academics rank 4 (Smart); get Akinari's pen from Koromaru."
+      },
+      {
+        "arcana": "Judgement",
+        "date": "12/31",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Aeon",
+        "date": "1/8",
+        "condition": "Talk to Aigis in your classroom."
       }
     ]
   },
@@ -36,8 +116,15 @@
       {
         "arcana": "Fortune",
         "protagonist": "FEMC",
-        "rank": 10,
+        "rank": 9,
         "by": "12/1",
+        "why": "Needed for rank 10 on 12/31"
+      },
+      {
+        "arcana": "Moon",
+        "protagonist": "FEMC",
+        "rank": 10,
+        "by": "10/3",
         "why": "Last day for this link"
       }
     ],
@@ -165,11 +252,115 @@
   },
   "p3r": {
     "lastDay": "1/31",
-    "targets": []
+    "targets": [],
+    "starts": [
+      {
+        "arcana": "Magician",
+        "date": "4/22"
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/23",
+        "condition": "Join a sports club; forced to start on 5/28 if you haven't."
+      },
+      {
+        "arcana": "Hierophant",
+        "date": "4/25",
+        "condition": "Talk to the couple at Bookworms, take a leaf from the persimmon tree at school, and show it to them."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "4/27",
+        "condition": "Join the Student Council: after Mitsuru invites you on 4/27, talk to Ms. Toriumi in the Faculty Office."
+      },
+      {
+        "arcana": "Hermit",
+        "date": "4/29",
+        "condition": "Play the online game on the laptop in your room (Sundays and holidays)."
+      },
+      {
+        "arcana": "Moon",
+        "date": "4/28",
+        "condition": "Needs Magician (Kenji) rank 3, Charm rank 2 and an Odd Morsel from Tartarus; answer his quiz: Pheromone Coffee, Red, Hagakure Bowl."
+      },
+      {
+        "arcana": "Justice",
+        "date": "5/7",
+        "condition": "Needs Emperor rank 1; talk to Chihiro on three separate days first."
+      },
+      {
+        "arcana": "Temperance",
+        "date": "5/8",
+        "condition": "Needs Hierophant rank 3 and Academics rank 2 (to read the note on the Home Ec door)."
+      },
+      {
+        "arcana": "Hanged-Man",
+        "date": "5/11",
+        "condition": "Give Maiko a Weird Takoyaki and a Mad Bull first (from 5/6); the link starts the next time you talk to her on a later day."
+      },
+      {
+        "arcana": "Fortune",
+        "date": "6/17",
+        "condition": "Join the Art Club."
+      },
+      {
+        "arcana": "Priestess",
+        "date": "6/19",
+        "condition": "Needs max Courage (Badass) and Fortune rank 1."
+      },
+      {
+        "arcana": "Death",
+        "date": "6/12",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "7/25",
+        "condition": "Needs max Charm (Charismatic)."
+      },
+      {
+        "arcana": "Star",
+        "date": "8/5",
+        "condition": "Needs Courage rank 4 (Tough)."
+      },
+      {
+        "arcana": "Sun",
+        "date": "8/9",
+        "condition": "Needs Hanged-Man (Maiko) rank 3 and Academics rank 4 (Smart); get Akinari's pen from Koromaru, then talk to him on a Sunday."
+      },
+      {
+        "arcana": "Empress",
+        "date": "11/21",
+        "condition": "Needs Academics rank 6 (Genius)."
+      },
+      {
+        "arcana": "Judgement",
+        "date": "12/31",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Aeon",
+        "date": "1/8",
+        "condition": "Talk to Aigis in your classroom."
+      }
+    ]
   },
   "p4": {
     "lastDay": "12/23",
-    "targets": [],
+    "targets": [
+      {
+        "arcana": "Justice",
+        "rank": 10,
+        "by": "11/3",
+        "why": "Last day for this link"
+      },
+      {
+        "arcana": "Hierophant",
+        "rank": 10,
+        "by": "11/2",
+        "why": "Last day for this link"
+      }
+    ],
     "starts": [
       {
         "arcana": "Death",
@@ -180,6 +371,41 @@
         "arcana": "Moon",
         "date": "5/13",
         "condition": "Needs Strength (Kou or Daisuke) rank 4 and Courage rank 3 (Brave); talk to Ai after school first (flag from 4/27)."
+      },
+      {
+        "arcana": "Magician",
+        "date": "4/16",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/18",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Strength",
+        "date": "4/19",
+        "condition": "Join the basketball or soccer club."
+      },
+      {
+        "arcana": "Sun",
+        "date": "4/25",
+        "condition": "Join the drama or music club."
+      },
+      {
+        "arcana": "Priestess",
+        "date": "5/17",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "6/9",
+        "condition": "Talk to the girl by the stairs on Classroom Building 2F, then to Kanji."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "7/23",
+        "condition": "Starts automatically."
       }
     ]
   },
@@ -209,6 +435,71 @@
         "arcana": "Moon",
         "date": "5/13",
         "condition": "Needs Strength (Kou or Daisuke) rank 4 and Courage rank 3 (Brave); talk to Ai after school first (flag from 4/27)."
+      },
+      {
+        "arcana": "Magician",
+        "date": "4/16",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Chariot",
+        "date": "4/18",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Aeon",
+        "date": "4/18",
+        "condition": "Visit the Velvet Room and listen to Marie; capped at rank 4 until 7/24."
+      },
+      {
+        "arcana": "Strength",
+        "date": "4/19",
+        "condition": "Join the basketball or soccer club."
+      },
+      {
+        "arcana": "Sun",
+        "date": "4/25",
+        "condition": "Join the drama or music club."
+      },
+      {
+        "arcana": "Jester",
+        "date": "5/13",
+        "condition": "Find Adachi at Junes (day) or the Shopping District (night)."
+      },
+      {
+        "arcana": "Priestess",
+        "date": "5/17",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Empress",
+        "date": "5/19",
+        "condition": "Needs Knowledge rank 3; visit Margaret in the Velvet Room."
+      },
+      {
+        "arcana": "Devil",
+        "date": "5/25",
+        "condition": "Needs Diligence rank 3; take the hospital janitor job and work it twice."
+      },
+      {
+        "arcana": "Tower",
+        "date": "5/25",
+        "condition": "Needs Understanding rank 5; take the tutor job."
+      },
+      {
+        "arcana": "Emperor",
+        "date": "6/9",
+        "condition": "Talk to the girl by the stairs on Classroom Building 2F, then to Kanji."
+      },
+      {
+        "arcana": "Lovers",
+        "date": "7/23",
+        "condition": "Starts automatically."
+      },
+      {
+        "arcana": "Fortune",
+        "date": "10/21",
+        "condition": "Needs Knowledge rank 5 and Courage rank 5; talk to Naoto, then to the man in black near Aiya."
       }
     ]
   },

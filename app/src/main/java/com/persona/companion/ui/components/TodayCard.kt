@@ -31,6 +31,7 @@ import com.persona.companion.models.QuestionType
 import com.persona.companion.models.RequestEntity
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DayPlanner
+import com.persona.companion.utils.DaySlots
 import com.persona.companion.utils.ForecastStatus
 import com.persona.companion.utils.LinkForecastItem
 import com.persona.companion.utils.LinkGroup
@@ -211,6 +212,8 @@ private fun DayContent(
                 Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                 Spacer(Modifier.height(4.dp))
                 Text(guide.description, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(6.dp))
+                Text(DaySlots.of(guide).text, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 

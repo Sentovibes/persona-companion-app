@@ -38,6 +38,7 @@ private val changes = listOf(
         "Day guide",
         listOf(
             Change("Almost every day now has its own advice instead of a generic line: class answers, who to see, rainy-day options and deadlines."),
+            Change("Daytime and evening are now separate. A story scene by day no longer hides who you can see that evening, and Today says which half is free."),
             Change("Links you can't start yet no longer show up on Today.")
         )
     ),
@@ -46,7 +47,7 @@ private val changes = listOf(
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
             Change("Quest guides sit with the request checklist under Requests & Quests."),
-            Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again.")
+            Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again. Dungeon bosses unlock when the dungeon opens.")
         )
     ),
     ChangeGroup(

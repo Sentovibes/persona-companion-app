@@ -1336,7 +1336,7 @@ function getSlCharacterName(gameId, arcana) {
             'Fool': 'SEES', 'Magician': 'Junpei Iori', 'Priestess': 'Fuuka Yamagishi', 'Empress': 'Mitsuru Kirijo',
             'Emperor': 'Hidetoshi Odagiri', 'Hierophant': 'Bunkichi & Mitsuko', 'Lovers': 'Yukari Takeba',
             'Chariot': 'Rio Iwasaki', 'Justice': 'Ken Amada', 'Hermit': 'Saori Hasegawa',
-            'Fortune': 'Keisuke Hiraga', 'Strength': 'Koromaru', 'Hanged-Man': 'Maiko Oohashi',
+            'Fortune': 'Ryoji Mochizuki', 'Strength': 'Koromaru', 'Hanged-Man': 'Maiko Oohashi',
             'Hanged Man': 'Maiko Oohashi', 'Death': 'Pharos', 'Temperance': 'Bebe (Andre)',
             'Devil': 'President Tanaka', 'Tower': 'Mutatsu (Monk)', 'Star': 'Akihiko Sanada',
             'Moon': 'Shinjiro Aragaki', 'Sun': 'Akinari Kamiki', 'Judgement': 'Nyx Annihilation Team',

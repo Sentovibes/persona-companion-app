@@ -44,16 +44,17 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 
 **Guides**
 - **Day-by-day guide rewritten**: Almost every day in all seven games now has its own advice (class answers, who to see, weather and rainy-day options, deadlines) instead of a generic line. Links you can't start yet no longer show on Today.
+- **Daytime and evening kept apart**: A story scene by day no longer hides everyone you could see that evening, and the other way round. Today says which half is free, and the Calendar's free days count both.
 - **Boss guides rechecked**: Over 300 corrections, 87 missing fights added (Black Mask Akechi, Chidori, the missing P3 guardians, P4G Hollow Forest and more), fake fights removed, and every guide has a prep checklist.
 - **Persona 5 TV Quiz**: Answers for all 11 Leblanc TV quiz shows (Knowledge +1), on the Today card and next to the classroom answers.
 - **Episode Aigis trades**: With Episode Aigis on in Persona 3 Reload, Items shows the confirmed Mayoido Antiques trades for that story (partial list).
 
 **Easier to use**
 - **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
-- **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it.
+- **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it. Dungeon bosses now unlock when the dungeon opens, not on its deadline.
 
 **Cloud Sync**
-- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
+- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
 
 **Corrected data**
 - Every game's skills (costs, power, hit and ailment rates, unique skills), enemies, social link rewards, skill cards, negotiation answers, Shuffle Time, requests and teammate data were checked against game data and guide sites, with hundreds of fixes. Vanilla Persona 5 now shows its own Twins requests instead of Royal's.

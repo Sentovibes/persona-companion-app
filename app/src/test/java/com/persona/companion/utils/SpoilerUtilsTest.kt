@@ -54,6 +54,12 @@ class SpoilerUtilsTest {
         val none = guard("p5r", null)
         assertFalse(none.hidesBoss("p5r", "Shadow Okumura"))
         assertTrue(none.hidesLink("p5r", "Justice", "Goro Akechi"))
+
+        // Portable: Fortune is Ryoji on the female route and Keisuke on the male one
+        val october = guard("p3p", "10/1")
+        assertTrue(october.hidesLink("p3p", "Fortune", ConfidantHelper.getCharacterName("p3p_femc", "Fortune")))
+        assertFalse(october.hidesLink("p3p", "Fortune", ConfidantHelper.getCharacterName("p3p", "Fortune")))
+        assertFalse(guard("p3p", "11/9").hidesLink("p3p", "Fortune", "Ryoji Mochizuki"))
         assertFalse(guard("p5r", null, enabled = false).hidesLink("p5r", "Justice", "Goro Akechi"))
     }
 
@@ -64,7 +70,11 @@ class SpoilerUtilsTest {
         assertEquals("11/20", at("p4g", "Kunino-Sagiri"))
         assertEquals("2/13", at("p4g", "Kusumi-no-Okami (Marie's Hollow Forest Boss)"))
         assertEquals("3/20", at("p4", "Izanami-no-Okami (True Final Boss)"))
-        assertEquals("11/20", at("p5r", "Shadow Sae (Leviathan / Sae Niijima)"))
+        assertEquals("11/19", at("p5r", "Shadow Sae (Leviathan / Sae Niijima)"))
+        assertEquals("11/2", at("p5r", "Goro Akechi (Confidant Duel)"))
+        assertEquals("11/24", at("p5r", "Black Mask (Goro Akechi)"))
+        assertEquals("11/3", at("p3r", "Takaya & Jin (Moonlight Bridge)"))
+        assertEquals("6/25", at("p4g", "Rise's Shadow"))
         assertEquals("12/24", at("p5r", "Yaldabaoth (God of Control)"))
         assertEquals("2/3", at("p5r", "Dr. Takuto Maruki, Azathoth & Adam Kadmon"))
         assertEquals("1/31", at("p3r", "Takaya & Jin (Tartarus 254F / End)"))

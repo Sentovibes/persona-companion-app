@@ -14,7 +14,7 @@ import {
   indexFusionData
 } from './fusion.js';
 import { findFusionPaths } from './fusion-path.js';
-import { DayPlanner, LinkAvailability } from './planner.js';
+import { DayPlanner, DaySlots, LinkAvailability } from './planner.js';
 import { emptyBackupPayload, linkKey, mergeBackups } from './playthroughs.js';
 import { ItemFilters, Shops } from './shops.js';
 import { inheritanceText, planSkills } from './skill-planner.js';
@@ -197,6 +197,12 @@ function femcWarningsFor(game, rawFemc) {
   return rawFemc === true && game !== 'p3p'
     ? [`femc: true only applies to Persona 3 Portable (p3p); ignored for ${GAME_LABELS[game]}.`]
     : [];
+}
+
+/* Daytime and evening are separate slots. null means the guide doesn't say. */
+function freeTimeFor(guide) {
+  const { daytime, evening, known } = DaySlots.of(guide);
+  return { daytime: known ? daytime : null, evening: known ? evening : null, summary: DaySlots.text(guide) };
 }
 
 function validateDateInput(rawDate, game, hint = 'Pass a single M/D date (e.g. "6/8").') {
@@ -456,7 +462,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_today_plan',
-    description: 'Get a complete day-by-day briefing for an in-game date: classroom answers, crossword, TV quiz, day guide, available Social Links/Confidants, upcoming exams/deadlines, and link deadline warnings.',
+    description: 'Get a complete day-by-day briefing for an in-game date: classroom answers, crossword, TV quiz, day guide, whether the daytime and the evening are each free (freeTime), Social Links/Confidants that fit the free slots, upcoming exams/deadlines, and link deadline warnings.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1613,6 +1619,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         completed,
         ...(calendarNote ? { note: calendarNote } : {}),
         guide: todayEntry.guide,
+        ...(todayEntry.guide ? { freeTime: freeTimeFor(todayEntry.guide) } : {}),
         classroomAnswers: todayEntry.questions,
         crosswords: todayEntry.crosswords,
         ...(tvQuizzes.length ? { tvQuiz: tvQuizzes.find(t => DayPlanner.normalize(t.date) === date) || null } : {}),

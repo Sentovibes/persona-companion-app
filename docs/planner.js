@@ -127,15 +127,42 @@ const DayPlanner = (() => {
         return filter === 'story' ? category === 'story' || category === 'event' : category === filter;
     }
 
+    /* Which halves of a day are yours. The guide marks this per date in `free`; a story, event or exam
+       day without a mark is unknown, so neither half is offered but nothing is claimed about it either.
+       DaySlots.kt and platform/core/src/planner.js match this. */
+    function daySlots(guide) {
+        const free = guide && guide.free;
+        if (free) return { daytime: free === 'both' || free === 'day', evening: free === 'both' || free === 'evening', known: true };
+        const open = !(guide && BUSY.has(displayCategory(guide)));
+        return { daytime: open, evening: open, known: open };
+    }
+
+    /* A link with no fixed time, or one that moves between the two, can use either half. */
+    function slotSuits(slots, time) {
+        const daytime = /daytime/i.test(time || '');
+        const evening = /evening/i.test(time || '');
+        if (daytime === evening) return slots.daytime || slots.evening;
+        return daytime ? slots.daytime : slots.evening;
+    }
+
+    function slotText(guide) {
+        if (!guide) return '';
+        const { daytime, evening, known } = daySlots(guide);
+        if (!known) return "The guide doesn't say if you get free time";
+        if (daytime && evening) return 'Free in the daytime and evening';
+        if (daytime) return 'Free in the daytime, evening is taken';
+        if (evening) return 'Free in the evening, daytime is taken';
+        return 'No free time';
+    }
+
     /* Guide days after `from` (or the whole game), how many leave free time, and what is coming. */
     function calendarSummary(timeline, from) {
         const start = from ? ordinal(from) ?? -Infinity : -Infinity;
-        const categories = timeline
-            .filter(d => d.guide && (ordinal(d.date) ?? -Infinity) > start)
-            .map(d => displayCategory(d.guide));
+        const ahead = timeline.filter(d => d.guide && (ordinal(d.date) ?? -Infinity) > start);
+        const categories = ahead.map(d => displayCategory(d.guide));
         return {
             daysLeft: categories.length,
-            freeDays: categories.filter(c => !BUSY.has(c)).length,
+            freeDays: ahead.filter(d => { const s = daySlots(d.guide); return s.daytime || s.evening; }).length,
             deadlines: categories.filter(c => c === 'deadline').length,
             examDays: categories.filter(c => c === 'exam').length
         };
@@ -149,12 +176,11 @@ const DayPlanner = (() => {
         return date ? dayKey(m[1], date) : key;
     }
 
-    return { ordinal, normalize, monthName, weekday, displayCategory, buildTimeline, parseRequestDate, upcoming, monthGrid, matchesFilter, calendarSummary, CALENDAR_FILTERS, CALENDAR_FILTER_LABELS, dayKey, migrateDayKey, MONTHS, WEEKDAYS };
+    return { ordinal, normalize, monthName, weekday, displayCategory, buildTimeline, parseRequestDate, upcoming, monthGrid, matchesFilter, calendarSummary, daySlots, slotSuits, slotText, CALENDAR_FILTERS, CALENDAR_FILTER_LABELS, dayKey, migrateDayKey, MONTHS, WEEKDAYS };
 })();
 
 /* ── Link availability ─────────────────────────────────────────────────────── */
 const LinkAvailability = (() => {
-    const BUSY = new Set(['story', 'event', 'exam']);
     const ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const START = /(?:Automatic on|Available starting(?: on)?|Earliest possible on|any time starting(?: on)?|Starting on) ([A-Z][a-z]+ \d{1,2})/i;
     const SCHOOL = /classroom|school|corridor|hallway|shujin|faculty|student council|practice building|laboratory/i;
@@ -222,7 +248,9 @@ const LinkAvailability = (() => {
     }
 
     function forDay(gameId, day, timeline, links, rankOf, isPinned, starts = {}) {
-        if (!day?.guide || BUSY.has((day.guide.category || 'story').toLowerCase())) return [];
+        if (!day?.guide) return [];
+        const slots = DayPlanner.daySlots(day.guide);
+        if (!slots.daytime && !slots.evening) return [];
         const today = DayPlanner.ordinal(day.date);
         const weekday = DayPlanner.weekday(gameId, day.date);
         if (today === null || weekday === null) return [];
@@ -234,6 +262,7 @@ const LinkAvailability = (() => {
             const schedule = details.Schedule || '';
             const days = scheduledDays(schedule, day.date);
             if (!days || !days.has(weekday)) return;
+            if (!DayPlanner.slotSuits(slots, details['Time of Day'])) return;
             const except = /Except ([A-Z][a-z]+ \d{1,2})/.exec(schedule);
             if (except && wordDate(except[1]) === today) return;
             const rank = rankOf(arcana);
@@ -282,11 +311,19 @@ const LinkForecast = (() => {
     const SHOW_TARGET_DAYS = 45;
     const MISSED_DAYS = 7;
 
+    /* An unmarked event day might still leave time, so it counts here. */
+    function possibleSlots(guide) {
+        const slots = DayPlanner.daySlots(guide);
+        const maybe = !slots.known && !CLOSED.has(DayPlanner.displayCategory(guide));
+        return maybe ? { daytime: true, evening: true } : slots;
+    }
+
     function forDay(gameId, date, timeline, links, rankOf, isPinned, rules, protagonist) {
         const today = DayPlanner.ordinal(date);
         if (today === null || !rules) return [];
-        const open = timeline.filter(d => d.guide && !CLOSED.has((d.guide.category || 'story').toLowerCase()))
-            .map(d => ({ date: d.date, at: DayPlanner.ordinal(d.date), weekday: DayPlanner.weekday(gameId, d.date) }));
+        const open = timeline.filter(d => d.guide)
+            .map(d => ({ date: d.date, at: DayPlanner.ordinal(d.date), weekday: DayPlanner.weekday(gameId, d.date), slots: possibleSlots(d.guide) }))
+            .filter(d => d.slots.daytime || d.slots.evening);
         const found = [];
         links.forEach(([arcana, data]) => {
             const details = data.Details;
@@ -306,6 +343,7 @@ const LinkForecast = (() => {
             const start = rank === 0 ? LinkAvailability.startOrdinal(details.Trigger) : null;
             const days = open.filter(d => {
                 if (d.at < today || d.at > end || (start !== null && d.at < start)) return false;
+                if (!DayPlanner.slotSuits(d.slots, details['Time of Day'])) return false;
                 const meets = LinkAvailability.scheduledDays(details.Schedule, d.date);
                 return !meets || d.weekday === null || meets.has(d.weekday);
             }).length;
@@ -647,7 +685,7 @@ function renderTodayCard(data, day, index) {
                 <p>${weekday === null ? '' : `${DayPlanner.WEEKDAYS[weekday]}. `}${status}</p></div>
             <button type="button" class="step-btn" data-plan="view" data-v="${next ? next.date : ''}" data-k="next" aria-label="Next day" ${next ? '' : 'disabled'}>${ICONS.next}</button>
         </header>
-        ${day.guide ? `<div class="today-guide"><h3>${escHtml(day.guide.title)}</h3><p>${escHtml(day.guide.description)}</p></div>` : ''}
+        ${day.guide ? `<div class="today-guide"><h3>${escHtml(day.guide.title)}</h3><p>${escHtml(day.guide.description)}</p><p class="today-slots">${escHtml(DayPlanner.slotText(day.guide))}</p></div>` : ''}
         ${sections.join('')}
         <div class="today-actions">${actions}</div>
     </article>`;

@@ -1,5 +1,6 @@
 package com.persona.companion.utils
 
+import com.persona.companion.models.DayGuideDay
 import com.persona.companion.models.LinkRules
 import com.persona.companion.models.SocialLink
 
@@ -38,6 +39,13 @@ object LinkForecast {
     private val CLOSED_CATEGORIES = setOf("story", "exam")
     private val ANY_TIME = Regex("any ?time", RegexOption.IGNORE_CASE)
 
+    /** An unmarked event day might still leave time, so it counts here. */
+    private fun possibleSlots(guide: DayGuideDay): DaySlots {
+        val slots = DaySlots.of(guide)
+        val maybe = !slots.known && DayPlanner.displayCategory(guide) !in CLOSED_CATEGORIES
+        return if (maybe) DaySlots(daytime = true, evening = true, known = false) else slots
+    }
+
     fun forDay(
         gameId: String,
         date: String,
@@ -50,7 +58,7 @@ object LinkForecast {
     ): List<LinkForecastItem> {
         val today = DayPlanner.ordinal(date) ?: return emptyList()
         if (rules == null) return emptyList()
-        val open = timeline.filter { it.guide != null && it.guide.category.lowercase() !in CLOSED_CATEGORIES }
+        val open = timeline.mapNotNull { day -> day.guide?.let { day to possibleSlots(it) } }.filter { it.second.any }
 
         return links.mapNotNull { link ->
             val details = link.details ?: return@mapNotNull null
@@ -74,7 +82,8 @@ object LinkForecast {
             }
 
             val start = if (rank == 0) LinkAvailability.startOrdinal(details.trigger) else null
-            val days = open.count { day ->
+            val days = open.count { (day, slots) ->
+                if (!slots.suits(details.timeOfDay)) return@count false
                 val at = DayPlanner.ordinal(day.date) ?: return@count false
                 if (at < today || at > end || (start != null && at < start)) return@count false
                 val meets = LinkAvailability.scheduledDays(details.schedule, day.date)

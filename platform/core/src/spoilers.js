@@ -57,22 +57,29 @@ function spoilerWords(text) {
   return String(text || '').toLowerCase().replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 }
 
+/**
+ * Boss guides use longer titles than the enemy list, so match on words. A name the title spells out in full wins,
+ * the longest one first: "Goro Akechi (Confidant Duel)" is the Duel, not Goro Akechi. Otherwise the latest date.
+ */
 export function guideSpoilerDate(title, bosses) {
   const all = new Set(spoilerWords(title));
   const parts = String(title || '').split('(')[0].split(/[&,/]/).map(spoilerWords).filter(p => p.length);
-  let best = null;
-  for (const [name, date] of Object.entries(bosses || {})) {
+  const at = date => DayPlanner.ordinal(date) ?? 0;
+  const matches = Object.entries(bosses || {}).map(([name, date]) => {
     const words = spoilerWords(name);
-    const same = words.every(w => all.has(w)) || parts.some(p => p.every(w => words.includes(w)));
-    if (same && (best === null || DayPlanner.ordinal(date) > DayPlanner.ordinal(best))) best = date;
-  }
-  return best;
+    if (words.every(w => all.has(w))) return { size: words.length, date };
+    return parts.some(p => p.every(w => words.includes(w))) ? { size: 0, date } : null;
+  }).filter(Boolean);
+  matches.sort((a, b) => b.size - a.size || at(b.date) - at(a.date));
+  return matches[0]?.date ?? null;
 }
 
 export function spoilerDateOf(spoilerDates, gameId, kind, name, { femc = false } = {}) {
   if (kind === 'links' && gameId === 'p3p' && femc && Object.hasOwn(P3P_FEMC_SPOILER_LINK_DATES, name)) {
     return P3P_FEMC_SPOILER_LINK_DATES[name];
   }
+  // P3P's male Fortune link (Keisuke) is no spoiler; the date in the data is for Ryoji
+  if (kind === 'links' && gameId === 'p3p' && Object.hasOwn(P3P_FEMC_SPOILER_LINK_DATES, name)) return null;
   const dates = spoilerDates?.[gameId]?.[kind];
   if (dates && Object.hasOwn(dates, name)) return dates[name];
   if (kind === 'links' && EXTRA_SPOILER_LINK_DATES[gameId] && Object.hasOwn(EXTRA_SPOILER_LINK_DATES[gameId], name)) {

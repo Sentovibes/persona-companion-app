@@ -3,13 +3,13 @@
     "from": "9/10",
     "whole": {
       "daysLeft": 291,
-      "freeDays": 223,
+      "freeDays": 250,
       "deadlines": 11,
       "examDays": 20
     },
     "fromDay": {
       "daysLeft": 145,
-      "freeDays": 114,
+      "freeDays": 124,
       "deadlines": 5,
       "examDays": 10
     },
@@ -108,13 +108,13 @@
     "from": "9/10",
     "whole": {
       "daysLeft": 290,
-      "freeDays": 219,
+      "freeDays": 247,
       "deadlines": 16,
       "examDays": 21
     },
     "fromDay": {
       "daysLeft": 144,
-      "freeDays": 114,
+      "freeDays": 124,
       "deadlines": 10,
       "examDays": 11
     },
@@ -213,13 +213,13 @@
     "from": "9/10",
     "whole": {
       "daysLeft": 291,
-      "freeDays": 212,
+      "freeDays": 250,
       "deadlines": 26,
       "examDays": 20
     },
     "fromDay": {
       "daysLeft": 145,
-      "freeDays": 112,
+      "freeDays": 124,
       "deadlines": 14,
       "examDays": 11
     },
@@ -318,13 +318,13 @@
     "from": "8/17",
     "whole": {
       "daysLeft": 244,
-      "freeDays": 178,
+      "freeDays": 189,
       "deadlines": 19,
       "examDays": 20
     },
     "fromDay": {
       "daysLeft": 121,
-      "freeDays": 84,
+      "freeDays": 88,
       "deadlines": 13,
       "examDays": 11
     },
@@ -415,13 +415,13 @@
     "from": "9/5",
     "whole": {
       "daysLeft": 283,
-      "freeDays": 199,
+      "freeDays": 217,
       "deadlines": 13,
       "examDays": 25
     },
     "fromDay": {
       "daysLeft": 141,
-      "freeDays": 95,
+      "freeDays": 103,
       "deadlines": 9,
       "examDays": 16
     },
@@ -528,13 +528,13 @@
     "from": "8/15",
     "whole": {
       "daysLeft": 244,
-      "freeDays": 163,
+      "freeDays": 183,
       "deadlines": 9,
       "examDays": 12
     },
     "fromDay": {
       "daysLeft": 121,
-      "freeDays": 77,
+      "freeDays": 86,
       "deadlines": 6,
       "examDays": 6
     },
@@ -633,13 +633,13 @@
     "from": "8/27",
     "whole": {
       "daysLeft": 268,
-      "freeDays": 178,
+      "freeDays": 218,
       "deadlines": 9,
       "examDays": 12
     },
     "fromDay": {
       "daysLeft": 133,
-      "freeDays": 84,
+      "freeDays": 99,
       "deadlines": 5,
       "examDays": 6
     },

@@ -26,7 +26,6 @@ object LinkAvailability {
 
     private const val MAX_RANK = 10
     private const val EXAM_WARNING_DAYS = 7
-    private val BUSY_CATEGORIES = setOf("story", "event", "exam")
     private val ANY_DAY = Regex("""^(every|any) day""", RegexOption.IGNORE_CASE)
     private val DAY_NAME = Regex("""\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\b""")
     private val EXTRA_DAYS = Regex("""Also available during (.+?) until ([A-Z][a-z]+ \d{1,2})""")
@@ -70,7 +69,8 @@ object LinkAvailability {
         isPinned: (String) -> Boolean
     ): List<LinkOption> {
         val guide = day.guide ?: return emptyList()
-        if (guide.category.lowercase() in BUSY_CATEGORIES) return emptyList()
+        val slots = DaySlots.of(guide)
+        if (!slots.any) return emptyList()
         val today = DayPlanner.ordinal(day.date) ?: return emptyList()
         val weekday = DayPlanner.weekday(gameId, day.date) ?: return emptyList()
         val schoolNote = schoolWarning(timeline, today)
@@ -79,7 +79,7 @@ object LinkAvailability {
             val details = link.details ?: return@mapNotNull null
             val schedule = details.schedule
             val days = scheduledDays(schedule, day.date) ?: return@mapNotNull null
-            if (weekday !in days) return@mapNotNull null
+            if (weekday !in days || !slots.suits(details.timeOfDay)) return@mapNotNull null
 
             val excluded = schedule?.let { EXCEPT_DATE.find(it) }?.let { wordDateOrdinal(it.groupValues[1]) }
             if (excluded == today) return@mapNotNull null
