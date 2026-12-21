@@ -54,6 +54,7 @@ fun GameCalendarScreen(
     val userPrefs = remember { UserPreferences(context) }
     val currentDays by userPrefs.currentDaysFlow.collectAsState(initial = userPrefs.getCurrentDays())
     val completed by userPrefs.completedDayTasksFlow.collectAsState(initial = userPrefs.getCompletedDayTasks())
+    val noSpoilers by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val savedDate = currentDays[gameId]
     var filter by rememberSaveable(gameId) { mutableStateOf("all") }
 
@@ -123,7 +124,7 @@ fun GameCalendarScreen(
         ) {
             item(key = "summary", span = { GridItemSpan(maxLineSpan) }) {
                 SummaryCard(savedDate, summary, upcoming.map { e ->
-                    "${e.title}: ${e.date}, " + if (e.daysAway == 1) "tomorrow" else "in ${e.daysAway} days"
+                    "${if (noSpoilers && e.category == "deadline") "Story deadline" else e.title}: ${e.date}, " + if (e.daysAway == 1) "tomorrow" else "in ${e.daysAway} days"
                 }, accent)
             }
             item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {

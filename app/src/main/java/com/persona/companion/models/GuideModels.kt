@@ -107,7 +107,11 @@ data class LinkRules(
     val lastDay: String,
     val targets: List<LinkTarget>,
     /** Earliest day each link can start, for links whose data has no start date. Null in older data. */
-    val starts: List<LinkStart>? = null
+    val starts: List<LinkStart>? = null,
+    /** Stretches when a link can't be met. */
+    val closed: List<LinkClosed>? = null,
+    /** Ranks that only open from a date, when the rank data doesn't say so. */
+    val gates: List<LinkGate>? = null
 ) {
     /** Start dates that apply to this protagonist (P3P has two routes), by arcana. */
     fun startsFor(protagonist: String?): Map<String, LinkStart> =
@@ -122,12 +126,18 @@ data class LinkStart(
     val condition: String? = null
 )
 
+data class LinkClosed(val arcana: String, val from: String, val to: String)
+
+data class LinkGate(val arcana: String, val rank: Int, val from: String)
+
 data class LinkTarget(
     val arcana: String,
     val rank: Int,
     val by: String,
     val why: String,
-    val protagonist: String? = null
+    val protagonist: String? = null,
+    /** The link goes on after this date once the rank is reached (P5R third semester). */
+    val continues: Boolean? = null
 )
 
 /** A Leblanc TV quiz show question (Persona 5 / Royal). A correct answer gives Knowledge +1. */

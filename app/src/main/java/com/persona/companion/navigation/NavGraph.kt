@@ -159,6 +159,10 @@ sealed class Screen(val route: String) {
         fun createRoute(seriesId: String, gameId: String) = "calendar/$seriesId/$gameId"
     }
 
+    object RoutePlanner : Screen("route_planner/{seriesId}/{gameId}") {
+        fun createRoute(seriesId: String, gameId: String) = "route_planner/$seriesId/$gameId"
+    }
+
     object NewsUpdates : Screen("news_updates/{seriesId}/{gameId}") {
         fun createRoute(seriesId: String, gameId: String) = "news_updates/$seriesId/$gameId"
     }
@@ -565,6 +569,26 @@ fun NavGraph(navController: NavHostController) {
         }
 
         composable(
+            route = Screen.RoutePlanner.route,
+            arguments = listOf(
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("gameId")   { type = NavType.StringType }
+            )
+        ) { back ->
+            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
+            val gameId   = back.arguments?.getString("gameId")    ?: return@composable
+            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.ROUTE) {
+                com.persona.companion.ui.screens.RouteScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onOpenDay = { date -> navController.navigate(Screen.DayGuide.createRoute(seriesId, gameId, date)) },
+                    onOpenLink = { arcana -> navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana)) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+
+        composable(
             route = Screen.DayGuide.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
@@ -589,6 +613,7 @@ fun NavGraph(navController: NavHostController) {
                     onOpenLink = { arcana ->
                         navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
                     },
+                    onOpenRoute = { navController.navigate(Screen.RoutePlanner.createRoute(seriesId, gameId)) },
                     onBack = { navController.popBackStack() }
                 )
             }

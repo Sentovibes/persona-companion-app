@@ -17,12 +17,12 @@ class RequestRepository(
         return requestDao.getRequestsForGame(gameId)
     }
 
-    fun getCompletedCount(gameId: String): Flow<Int> {
-        return requestDao.getCompletedRequestCount(gameId)
+    fun getCompletedCount(gameId: String, aigis: Boolean): Flow<Int> {
+        return requestDao.getCompletedRequestCount(gameId, aigis)
     }
 
-    fun getTotalCount(gameId: String): Flow<Int> {
-        return requestDao.getTotalRequestCount(gameId)
+    fun getTotalCount(gameId: String, aigis: Boolean): Flow<Int> {
+        return requestDao.getTotalRequestCount(gameId, aigis)
     }
 
     suspend fun syncRequestsIfNeeded(gameId: String, requestPath: String, aigisRequestPath: String? = null) = withContext(Dispatchers.IO) {

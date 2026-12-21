@@ -134,11 +134,8 @@ fun EnemyDetailScreen(
     val deviceType = rememberDeviceType()
     val textScale = rememberTextScaleFactor()
     
-    // Track view in history (extract seriesId and gameId from enemyId if needed)
     LaunchedEffect(enemy) {
-        // For now, we'll use gameId passed in. In a full implementation, 
-        // you might want to pass seriesId as well
-        userPrefs.addRecentEnemy("persona", gameId, enemy.name)
+        userPrefs.addRecentEnemy(gameId.take(2), gameId, enemy.name)
     }
     
     // Broadcast to cast if connected

@@ -82,6 +82,12 @@ data class DungeonGroup(
     val personas: List<FloorPersona>
 )
 
+private val CLASSIC_SHUFFLE = mapOf("p3fes" to "p3_classic", "p3p" to "p3_classic", "p4" to "p4_classic")
+
+private val PERSONALITY_COLORS = mapOf(
+    "Upbeat" to Color(0xFFFFB74D), "Timid" to Color(0xFF81C784), "Gloomy" to Color(0xFF64B5F6), "Irritable" to Color(0xFFE57373)
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NegotiationGuideScreen(
@@ -94,7 +100,7 @@ fun NegotiationGuideScreen(
     val game = remember(gameId) { SeriesData.findGame(seriesId, gameId) }
     val accentColor = series?.color ?: Persona5Red
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var selectedTab by remember { mutableStateOf(0) } // 0: Skills & EXP by Rank, 1: Personas by Floor, 2: Major Arcana
     var selectedRank by remember { mutableStateOf(1) }
     var selectedDungeonIndex by remember { mutableStateOf(0) }
@@ -105,7 +111,11 @@ fun NegotiationGuideScreen(
     var minorRanks by remember { mutableStateOf<List<MinorRankDetail>>(emptyList()) }
     var dungeonGroups by remember { mutableStateOf<List<DungeonGroup>>(emptyList()) }
 
-    LaunchedEffect(Unit) {
+    // FES, Portable and the original P4 have the older card game, with its own notes
+    var classicSections by remember { mutableStateOf<List<Pair<String, List<Pair<String, String>>>>>(emptyList()) }
+    var matrixCards by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+
+    LaunchedEffect(gameId) {
         try {
             val jsonStr = context.assets.open("data/negotiation/negotiation_data.json").bufferedReader().use { it.readText() }
             val root = JSONObject(jsonStr)
@@ -113,6 +123,13 @@ fun NegotiationGuideScreen(
             if (seriesId == "p5" && root.has("p5")) {
                 val p5 = root.getJSONObject("p5")
                 
+                p5.optJSONObject("personality_matrix")?.let { m ->
+                    matrixCards = m.keys().asSequence().map { name ->
+                        val row = m.getJSONObject(name)
+                        listOf(name, row.optString("best_type"), row.optString("ok_type"), row.optString("bad_type"))
+                    }.toList()
+                }
+
                 // Shadows
                 if (p5.has("shadows")) {
                     val sArray = p5.getJSONArray("shadows")
@@ -130,42 +147,20 @@ fun NegotiationGuideScreen(
                         }
 
                         val pMatrixEntry = matrixObj?.optJSONObject(pType)
-                        val defaultBest = when (pType) {
-                            "Upbeat" -> "Funny / Joke"
-                            "Timid" -> "Kind / Gentle"
-                            "Gloomy" -> "Vague / Ambiguous"
-                            "Irritable" -> "Serious / Direct"
-                            else -> "Serious"
-                        }
-                        val defaultOk = when (pType) {
-                            "Upbeat" -> "Serious"
-                            "Timid" -> "Vague / Ambiguous"
-                            "Gloomy" -> "Serious"
-                            "Irritable" -> "Vague / Ambiguous"
-                            else -> "Vague"
-                        }
-                        val defaultBad = when (pType) {
-                            "Upbeat" -> "Vague / Ambiguous"
-                            "Timid" -> "Funny / Joke"
-                            "Gloomy" -> "Kind / Gentle"
-                            "Irritable" -> "Kind / Gentle"
-                            else -> "Kind"
-                        }
-
                         val best = sObj.optString("best").ifBlank {
                             pMatrixEntry?.optString("best_type")?.ifBlank { null }
                                 ?: pMatrixEntry?.optString("likes")?.ifBlank { null }
-                                ?: defaultBest
+                                ?: ""
                         }
                         val ok = sObj.optString("ok").ifBlank {
                             pMatrixEntry?.optString("ok_type")?.ifBlank { null }
                                 ?: pMatrixEntry?.optString("neutral")?.ifBlank { null }
-                                ?: defaultOk
+                                ?: ""
                         }
                         val bad = sObj.optString("bad").ifBlank {
                             pMatrixEntry?.optString("bad_type")?.ifBlank { null }
                                 ?: pMatrixEntry?.optString("hates")?.ifBlank { null }
-                                ?: defaultBad
+                                ?: ""
                         }
 
                         sList.add(
@@ -200,6 +195,16 @@ fun NegotiationGuideScreen(
                     }
                     sunPerks = perksList
                 }
+            } else if (gameId in CLASSIC_SHUFFLE) {
+                val sec = root.getJSONObject(CLASSIC_SHUFFLE.getValue(gameId))
+                fun rows(key: String, title: String, text: String): List<Pair<String, String>> {
+                    val array = sec.optJSONArray(key) ?: return emptyList()
+                    return (0 until array.length()).map { array.getJSONObject(it) }.map { it.optString(title) to it.optString(text) }
+                }
+                classicSections = listOf(
+                    "How it works" to rows("mechanics", "title", "desc"),
+                    "Cards" to rows("minor_arcana", "suit", "effect") + rows("card_types", "card", "effect")
+                )
             } else {
                 // P3 or P4 Shuffle Time & Arcana
                 val sectionKey = if (seriesId == "p3") "p3" else "p4"
@@ -292,9 +297,10 @@ fun NegotiationGuideScreen(
         } catch (_: Exception) {}
     }
 
-    val pageTitle = when (seriesId) {
-        "p5" -> "Shadow Negotiation Guide"
-        "p3" -> "Shuffle Time & Tartarus Personas"
+    val pageTitle = when {
+        seriesId == "p5" -> "Shadow Negotiation Guide"
+        gameId in CLASSIC_SHUFFLE -> "Shuffle Time"
+        seriesId == "p3" -> "Shuffle Time & Tartarus Personas"
         else -> "Shuffle Time, Skills & Personas"
     }
 
@@ -362,10 +368,9 @@ fun NegotiationGuideScreen(
 
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PersonalityCard("Upbeat", "Funny / Joke", "Serious", "Vague / Ambiguous", Color(0xFFFFB74D))
-                        PersonalityCard("Timid", "Kind / Gentle", "Vague / Ambiguous", "Funny / Joke", Color(0xFF81C784))
-                        PersonalityCard("Gloomy", "Vague / Ambiguous", "Serious", "Kind / Gentle", Color(0xFF64B5F6))
-                        PersonalityCard("Irritable", "Serious / Direct", "Vague / Ambiguous", "Kind / Gentle", Color(0xFFE57373))
+                        matrixCards.forEach { (name, best, ok, bad) ->
+                            PersonalityCard(name, best, ok, bad, PERSONALITY_COLORS[name] ?: accentColor)
+                        }
                     }
                 }
 
@@ -487,6 +492,22 @@ fun NegotiationGuideScreen(
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text("Worst [Hates]: ${shadow.bad}", color = Color(0xFFE57373).readable(), fontSize = 11.sp)
+                        }
+                    }
+                }
+            } else if (gameId in CLASSIC_SHUFFLE) {
+                classicSections.forEach { (title, rows) ->
+                    item { Text(title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) }
+                    items(rows) { (name, text) ->
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier.fillMaxWidth().dpadStop().readAsOne()
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(text, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                            }
                         }
                     }
                 }

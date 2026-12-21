@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const text = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
 const html = text('docs/index.html'), css = text('docs/styles.css'), app = text('docs/app.js');
-const scripts = { app, planner: text('docs/planner.js'), playthroughs: text('docs/playthroughs.js'), skillPlanner: text('docs/skill-planner.js'), spoilers: text('docs/spoilers.js') };
+const scripts = { app, planner: text('docs/planner.js'), routePlanner: text('docs/route-planner.js'), playthroughs: text('docs/playthroughs.js'), skillPlanner: text('docs/skill-planner.js'), spoilers: text('docs/spoilers.js') };
 const templates = { html, ...scripts };
 
 const ctx = vm.createContext({ document: { title: 'Home', addEventListener() {} }, window: {} });

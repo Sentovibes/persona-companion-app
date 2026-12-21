@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Style
@@ -35,6 +36,7 @@ data class SectionPart(val key: String, val label: String, val icon: ImageVector
 object GameSections {
     const val TODAY = "today"
     const val CALENDAR = "calendar"
+    const val ROUTE = "route"
     const val CLASSROOM = "classroom"
     const val LINKS = "links"
     const val PERSONAS = "personas"
@@ -58,6 +60,7 @@ object GameSections {
             GameSection.TODAY -> listOfNotNull(
                 SectionPart(TODAY, "Today", Icons.Default.Event, Screen.DayGuide.createRoute(seriesId, gameId)),
                 SectionPart(CALENDAR, "Calendar", Icons.Default.CalendarMonth, Screen.GameCalendar.createRoute(seriesId, gameId)),
+                game.socialLinkPath?.let { SectionPart(ROUTE, "Route", Icons.Default.Route, Screen.RoutePlanner.createRoute(seriesId, gameId)) },
                 if (gameId in CLASSROOM_GAMES) SectionPart(
                     CLASSROOM, if (isP5) "Class & Quiz" else "Classroom", Icons.Default.School,
                     Screen.ClassroomAnswers.createRoute(seriesId, gameId)

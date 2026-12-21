@@ -227,6 +227,10 @@ fun GlobalSearchScreen(
                         )
                     }
                 }
+            } else if (state.results.isEmpty() && state.isLoading) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = AccentBrass)
+                }
             } else if (state.results.isEmpty()) {
                 Box(
                     modifier = Modifier
@@ -244,7 +248,8 @@ fun GlobalSearchScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
-                    items(state.results, key = { "${it.gameId}_${it.category.name}_${it.title}" }) { item ->
+                    // No key: several enemies share a name
+                    items(state.results) { item ->
                         val isHidden = when (item.category) {
                             SearchCategory.ENEMY -> spoilerGuard.hidesBoss(item.gameId, item.title)
                             SearchCategory.SOCIAL_LINK -> spoilerGuard.hidesLink(item.gameId, item.extraInfo.orEmpty(), item.title)

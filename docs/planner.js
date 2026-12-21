@@ -563,7 +563,7 @@ async function loadPlan() {
     };
     if (S.game !== game) return data;
     const sameGame = S.plan.game === game;
-    S.plan = { game, protagonist, data, date: sameGame ? S.plan.date : null, month: sameGame ? S.plan.month : null, list: S.plan.list, others: false, year: sameGame && S.plan.year, filter: sameGame ? S.plan.filter || 'all' : 'all' };
+    S.plan = { game, protagonist, data, date: sameGame ? S.plan.date : null, month: sameGame ? S.plan.month : null, list: S.plan.list, others: false, year: sameGame && S.plan.year, route: sameGame && S.plan.route, filter: sameGame ? S.plan.filter || 'all' : 'all' };
     return data;
 }
 
@@ -625,9 +625,10 @@ function paintPlanner(container, data, color) {
         <div class="planner" style="--game:${color};--game-ink:${ink}">
             <div class="planner-months" role="group" aria-label="Month">
                 <button type="button" class="month-btn" data-plan="year" data-k="year" aria-pressed="${!!S.plan.year}">Whole game</button>
-                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${!S.plan.year && m === month}">${escHtml(m.month)}</button>`).join('')}
+                <button type="button" class="month-btn" data-plan="route" data-k="route" aria-pressed="${!!S.plan.route}">Route</button>
+                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${!S.plan.year && !S.plan.route && m === month}">${escHtml(m.month)}</button>`).join('')}
             </div>
-            ${S.plan.year ? renderYearCalendar(data) : `<div class="planner-grid">
+            ${S.plan.route ? renderRoutePlan(data) : S.plan.year ? renderYearCalendar(data) : `<div class="planner-grid">
                 ${renderTodayCard(data, day, index)}
                 ${renderMonthPanel(data, month, day)}
             </div>`}
@@ -679,6 +680,7 @@ function renderTodayCard(data, day, index) {
             `${t.choice ? t.choice + ': ' : ''}${t.answer} (${t.reward || 'Knowledge +1'})`)).join(''), go('tvquiz', 'All quizzes')));
     }
 
+    sections.push(renderRouteToday(data, day));
     sections.push(renderForecastSection(data, day));
     sections.push(renderLinksSection(data, day));
 
@@ -812,7 +814,7 @@ function renderYearCalendar(data) {
     return `<section class="today-card year-summary">
             <h2>${saved ? `From your day, ${escHtml(saved)}` : 'The whole game'}</h2>
             <p>${sum.daysLeft} days left · ${sum.freeDays} with free time · ${sum.deadlines} deadline${sum.deadlines === 1 ? '' : 's'} · ${sum.examDays} exam days</p>
-            ${coming.map(e => `<p class="year-next">${escHtml(e.title)}: ${escHtml(e.date)}, ${e.daysAway === 1 ? 'tomorrow' : `in ${e.daysAway} days`}</p>`).join('')}
+            ${coming.map(e => `<p class="year-next">${S.settings.noSpoilersMode && e.category === 'deadline' ? 'Story deadline' : escHtml(e.title)}: ${escHtml(e.date)}, ${e.daysAway === 1 ? 'tomorrow' : `in ${e.daysAway} days`}</p>`).join('')}
             ${saved ? '' : '<p class="hint">Set your current day in Today to count from it.</p>'}
         </section>
         <div class="planner-months year-filters" role="group" aria-label="Show">${chips}</div>
@@ -868,13 +870,23 @@ document.addEventListener('click', event => {
     const { timeline } = S.plan.data;
     const day = timeline[viewedDayIndex(timeline)];
     switch (el.dataset.plan) {
-        case 'month': S.plan.month = value; S.plan.year = false; repaintPlanner(); break;
+        case 'month': S.plan.month = value; S.plan.year = S.plan.route = false; repaintPlanner(); break;
         case 'layout': S.plan.list = !S.plan.list; repaintPlanner(); break;
-        case 'year': S.plan.year = !S.plan.year; repaintPlanner(); break;
+        case 'route': S.plan.route = !S.plan.route; S.plan.year = false; repaintPlanner(); break;
+        case 'route-all': S.plan.routeAll = !S.plan.routeAll; repaintPlanner(); break;
+        case 'route-pace': saveRoutePrefs({ pace: value }); repaintPlanner(); break;
+        case 'route-dungeon': saveRoutePrefs({ dungeonDays: Number(value) }); repaintPlanner(); break;
+        case 'route-skip': {
+            const { skip } = routePrefs();
+            saveRoutePrefs({ skip: skip.includes(value) ? skip.filter(a => a !== value) : [...skip, value] });
+            repaintPlanner();
+            break;
+        }
+        case 'year': S.plan.year = !S.plan.year; S.plan.route = false; repaintPlanner(); break;
         case 'filter': S.plan.filter = value; repaintPlanner(); break;
         case 'forecast': S.plan.forecast = !S.plan.forecast; repaintPlanner(); break;
         case 'others': S.plan.others = !S.plan.others; repaintPlanner(); break;
-        case 'view': S.plan.date = value; S.plan.month = null; S.plan.year = false; repaintPlanner(true); break;
+        case 'view': S.plan.date = value; S.plan.month = null; S.plan.year = S.plan.route = false; repaintPlanner(true); break;
         case 'back': S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
         case 'set': setCurrentDay(S.game, day.date); S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
         case 'end': {

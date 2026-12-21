@@ -52,14 +52,16 @@ fun ClassroomAnswersScreen(
     val classroomData by viewModel.classroomData.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val error by viewModel.error.collectAsState()
+    // The crosswords are Royal's; the TV quiz is in both
     val supportsCrosswords = gameId == "p5r"
+    val hasQuizzes = gameId == "p5" || gameId == "p5r"
     var selectedTab by remember(gameId) { mutableIntStateOf(0) }
     var crosswords by remember(gameId) { mutableStateOf<List<CrosswordPuzzle>>(emptyList()) }
     var tvQuizzes by remember(gameId) { mutableStateOf<List<TvQuiz>>(emptyList()) }
 
     LaunchedEffect(gameId) {
         viewModel.loadClassroomAnswers(gameId)
-        if (supportsCrosswords) {
+        if (hasQuizzes) {
             crosswords = withContext(Dispatchers.IO) {
                 JsonLoader.loadCrosswords(context, gameId)
             }
@@ -76,7 +78,7 @@ fun ClassroomAnswersScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            if (supportsCrosswords) "Classroom & Quizzes - $gameName" else "Classroom Answers - $gameName",
+                            if (hasQuizzes) "Classroom & Quizzes - $gameName" else "Classroom Answers - $gameName",
                             color = TextPrimary,
                             modifier = Modifier.asHeading()
                         )
@@ -88,9 +90,9 @@ fun ClassroomAnswersScreen(
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
                 )
-                if (supportsCrosswords) {
+                if (hasQuizzes) {
                     TabRow(
-                        selectedTabIndex = selectedTab,
+                        selectedTabIndex = if (supportsCrosswords) selectedTab else minOf(selectedTab, 1),
                         containerColor = Surface,
                         contentColor = Persona5Red.readable()
                     ) {
@@ -99,7 +101,7 @@ fun ClassroomAnswersScreen(
                             onClick = { selectedTab = 0 },
                             text = { Text("Classroom", fontWeight = FontWeight.SemiBold) }
                         )
-                        Tab(
+                        if (supportsCrosswords) Tab(
                             selected = selectedTab == 1,
                             onClick = { selectedTab = 1 },
                             text = { Text("Crosswords (${crosswords.size})", fontWeight = FontWeight.SemiBold) }
@@ -121,7 +123,7 @@ fun ClassroomAnswersScreen(
         ) {
             if (supportsCrosswords && selectedTab == 1) {
                 CrosswordPuzzlesList(puzzles = crosswords)
-            } else if (supportsCrosswords && selectedTab == 2) {
+            } else if (hasQuizzes && selectedTab == 2) {
                 TvQuizList(quizzes = tvQuizzes)
             } else {
                 when {

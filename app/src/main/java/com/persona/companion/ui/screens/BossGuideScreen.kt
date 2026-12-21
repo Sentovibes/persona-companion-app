@@ -43,7 +43,7 @@ fun BossGuideScreen(
     }
     val bosses = bossData?.bosses ?: emptyList()
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val filteredBosses = remember(searchQuery, bosses) {
         bosses.filter {
             it.name.contains(searchQuery, ignoreCase = true) ||

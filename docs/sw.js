@@ -11,6 +11,7 @@ const PRECACHE_URLS = [
     './spoilers.js?v=694',
     './data/guides/spoiler_dates.json',
     './planner.js?v=694',
+    './route-planner.js?v=694',
     './playthroughs.js?v=694',
     './skill-planner.js?v=694',
     './build-planner.js?v=694',

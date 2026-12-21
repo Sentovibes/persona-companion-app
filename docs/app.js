@@ -4452,7 +4452,30 @@ async function buildNegotiationScreen() {
         }
     }
 
+    const classic = CLASSIC_SHUFFLE[S.game];
+    if (classic) {
+        if (titleEl) titleEl.textContent = 'Shuffle Time';
+        if (tabBar) tabBar.innerHTML = '';
+        S.negoTab = null;
+        const el = document.getElementById('negotiationContent');
+        if (el) el.innerHTML = renderClassicShuffle(S.negoData?.[classic] || {});
+        return;
+    }
+
     renderNegotiationContent(color);
+}
+
+/* FES, Portable and the original P4 have the older card game, with its own notes. */
+const CLASSIC_SHUFFLE = { p3fes: 'p3_classic', p3p: 'p3_classic', p4: 'p4_classic' };
+
+function renderClassicShuffle(data) {
+    const section = (title, rows) => rows.length ? `<div class="section-card"><div class="section-title">${title}</div>
+        <div class="guide-two-col-grid" style="font-size:.85rem;color:var(--text2);line-height:1.5">${rows.map(([name, text]) => `
+            <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;margin:0"><strong style="color:var(--text);font-size:.95rem">${escHtml(name)}</strong><div>${escHtml(text)}</div></div>`).join('')}</div></div>` : '';
+    return `<div class="guide-wide-layout">
+        ${section('How it works', (data.mechanics || []).map(m => [m.title, m.desc]))}
+        ${section('Cards', [...(data.minor_arcana || []).map(c => [c.suit, c.effect]), ...(data.card_types || []).map(c => [c.card, c.effect])])}
+    </div>`;
 }
 
 function setNegoTab(tab) {
@@ -4539,112 +4562,16 @@ function renderNegotiationMatrix(color) {
 
         <!-- 2x2 Matrix of Personalities -->
         <div class="nego-matrix-grid">
-            <!-- Upbeat -->
-            <div class="nego-card" style="border-color:#FFB74D">
-                <div class="nego-card-header">
-                    <span class="nego-personality-title" style="color:#FFB74D">Upbeat</span>
-                    <span class="route-step-badge" style="background:#FFB74D22;color:#FFB74D">Loves Jokes</span>
-                </div>
-                <div style="font-size:.82rem;color:var(--text2);line-height:1.4">
-                    High energy and cheerful. Loves clever, funny, and witty remarks. Dislikes indecisive or vague answers.
-                </div>
+            ${Object.entries(S.negoData?.p5?.personality_matrix || {}).map(([name, m]) => `
+            <div class="nego-card" style="border-color:${m.color}">
+                <div class="nego-card-header"><span class="nego-personality-title" style="color:${m.color}">${escHtml(name)}</span></div>
+                <div style="font-size:.82rem;color:var(--text2);line-height:1.4">${escHtml(m.description)}</div>
                 <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-                    <div class="nego-row-badge"><span>Best [Likes]:</span><span class="nego-badge-best">Funny / Joke</span></div>
-                    <div class="nego-row-badge"><span>Neutral [OK]:</span><span class="nego-badge-ok">Serious</span></div>
-                    <div class="nego-row-badge"><span>Worst [Hates]:</span><span class="nego-badge-bad">Vague / Ambiguous</span></div>
+                    <div class="nego-row-badge"><span>Best [Likes]:</span><span class="nego-badge-best">${escHtml(m.best_type)}</span></div>
+                    <div class="nego-row-badge"><span>Neutral [OK]:</span><span class="nego-badge-ok">${escHtml(m.ok_type)}</span></div>
+                    <div class="nego-row-badge"><span>Worst [Hates]:</span><span class="nego-badge-bad">${escHtml(m.bad_type)}</span></div>
                 </div>
-            </div>
-
-            <!-- Timid -->
-            <div class="nego-card" style="border-color:#81C784">
-                <div class="nego-card-header">
-                    <span class="nego-personality-title" style="color:#81C784">Timid</span>
-                    <span class="route-step-badge" style="background:#81C78422;color:#81C784">Gentle / Kind</span>
-                </div>
-                <div style="font-size:.82rem;color:var(--text2);line-height:1.4">
-                    Easily frightened and cautious. Responds best to kindness, empathy, and gentleness. Never joke or tease them.
-                </div>
-                <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-                    <div class="nego-row-badge"><span>Best [Likes]:</span><span class="nego-badge-best">Kind / Gentle</span></div>
-                    <div class="nego-row-badge"><span>Neutral [OK]:</span><span class="nego-badge-ok">Vague / Ambiguous</span></div>
-                    <div class="nego-row-badge"><span>Worst [Hates]:</span><span class="nego-badge-bad">Funny / Joke</span></div>
-                </div>
-            </div>
-
-            <!-- Gloomy -->
-            <div class="nego-card" style="border-color:#64B5F6">
-                <div class="nego-card-header">
-                    <span class="nego-personality-title" style="color:#64B5F6">Gloomy</span>
-                    <span class="route-step-badge" style="background:#64B5F622;color:#64B5F6">Aloof / Vague</span>
-                </div>
-                <div style="font-size:.82rem;color:var(--text2);line-height:1.4">
-                    Melancholy and cynical. Prefers mysterious, casual, or vague replies. Dislikes overly sweet sympathy.
-                </div>
-                <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-                    <div class="nego-row-badge"><span>Best [Likes]:</span><span class="nego-badge-best">Vague / Ambiguous</span></div>
-                    <div class="nego-row-badge"><span>Neutral [OK]:</span><span class="nego-badge-ok">Serious</span></div>
-                    <div class="nego-row-badge"><span>Worst [Hates]:</span><span class="nego-badge-bad">Kind / Gentle</span></div>
-                </div>
-            </div>
-
-            <!-- Irritable -->
-            <div class="nego-card" style="border-color:#E57373">
-                <div class="nego-card-header">
-                    <span class="nego-personality-title" style="color:#E57373">Irritable</span>
-                    <span class="route-step-badge" style="background:#E5737322;color:#E57373">Serious / Direct</span>
-                </div>
-                <div style="font-size:.82rem;color:var(--text2);line-height:1.4">
-                    Aggressive and impatient. Demands direct, serious, and no-nonsense responses. Hates soft, timid excuses.
-                </div>
-                <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
-                    <div class="nego-row-badge"><span>Best [Likes]:</span><span class="nego-badge-best">Serious / Direct</span></div>
-                    <div class="nego-row-badge"><span>Neutral [OK]:</span><span class="nego-badge-ok">Vague / Ambiguous</span></div>
-                    <div class="nego-row-badge"><span>Worst [Hates]:</span><span class="nego-badge-bad">Kind / Gentle</span></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Quick Summary Table -->
-        <div class="section-card">
-            <div class="section-title">Quick Reference Table</div>
-            <div style="overflow-x:auto">
-                <table style="width:100%;border-collapse:collapse;font-size:.85rem;text-align:left">
-                    <thead>
-                        <tr style="border-bottom:1px solid var(--hairline-strong);color:var(--text2)">
-                            <th style="padding:8px">Personality</th>
-                            <th style="padding:8px">Best [Likes]</th>
-                            <th style="padding:8px">Neutral [OK]</th>
-                            <th style="padding:8px">Worst [Hates]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr style="border-bottom:1px solid var(--hairline-soft)">
-                            <td style="padding:8px;font-weight:700;color:#FFB74D">Upbeat</td>
-                            <td style="padding:8px"><span class="nego-badge-best">Funny</span></td>
-                            <td style="padding:8px"><span class="nego-badge-ok">Serious</span></td>
-                            <td style="padding:8px"><span class="nego-badge-bad">Vague</span></td>
-                        </tr>
-                        <tr style="border-bottom:1px solid var(--hairline-soft)">
-                            <td style="padding:8px;font-weight:700;color:#81C784">Timid</td>
-                            <td style="padding:8px"><span class="nego-badge-best">Kind</span></td>
-                            <td style="padding:8px"><span class="nego-badge-ok">Vague</span></td>
-                            <td style="padding:8px"><span class="nego-badge-bad">Funny</span></td>
-                        </tr>
-                        <tr style="border-bottom:1px solid var(--hairline-soft)">
-                            <td style="padding:8px;font-weight:700;color:#64B5F6">Gloomy</td>
-                            <td style="padding:8px"><span class="nego-badge-best">Vague</span></td>
-                            <td style="padding:8px"><span class="nego-badge-ok">Serious</span></td>
-                            <td style="padding:8px"><span class="nego-badge-bad">Kind</span></td>
-                        </tr>
-                        <tr>
-                            <td style="padding:8px;font-weight:700;color:#E57373">Irritable</td>
-                            <td style="padding:8px"><span class="nego-badge-best">Serious</span></td>
-                            <td style="padding:8px"><span class="nego-badge-ok">Vague</span></td>
-                            <td style="padding:8px"><span class="nego-badge-bad">Kind</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            </div>`).join('')}
         </div>
     </div>`;
 }
@@ -7195,7 +7122,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

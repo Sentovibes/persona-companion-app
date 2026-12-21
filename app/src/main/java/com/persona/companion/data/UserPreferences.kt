@@ -120,7 +120,9 @@ class UserPreferences(context: Context) {
     fun getRecentEnemies(): List<RecentItem> {
         val json = prefs.getString("recent_enemies", "[]") ?: "[]"
         val type = TypeToken.getParameterized(List::class.java, RecentItem::class.java).type
-        return gson.fromJson(json, type) ?: emptyList()
+        val saved: List<RecentItem> = gson.fromJson(json, type) ?: emptyList()
+        // Older versions saved "persona" as the series
+        return saved.map { it.copy(seriesId = it.gameId.take(2)) }
     }
     fun addRecentEnemy(seriesId: String, gameId: String, enemyName: String) {
         val recents = getRecentEnemies().toMutableList()
@@ -208,6 +210,25 @@ class UserPreferences(context: Context) {
         val levels = getSkillPlannerLevels().toMutableMap()
         if (level in 1..99) levels[gameId] = level else levels.remove(gameId)
         prefs.edit().putString("skill_planner_level", gson.toJson(levels)).apply()
+    }
+
+    // Route planner - pace, dungeon days and links left out, per game (and route in P3P)
+    data class RoutePrefs(val pace: String = "best", val dungeonDays: Int = 2, val skip: List<String> = emptyList())
+
+    private fun getAllRoutePrefs(): Map<String, RoutePrefs> {
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, RoutePrefs::class.java).type
+        return try {
+            gson.fromJson<Map<String, RoutePrefs>>(prefs.getString("route_prefs", "{}"), type) ?: emptyMap()
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    fun getRoutePrefs(gameId: String): RoutePrefs = getAllRoutePrefs()[getSocialLinkKey(gameId, "route")] ?: RoutePrefs()
+
+    fun setRoutePrefs(gameId: String, value: RoutePrefs) {
+        val all = getAllRoutePrefs() + (getSocialLinkKey(gameId, "route") to value)
+        prefs.edit().putString("route_prefs", gson.toJson(all)).apply()
     }
 
     // Persona Build Planner - saved builds by "game/persona": role and chosen skills

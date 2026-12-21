@@ -60,9 +60,11 @@ class CloudSyncManager(context: Context) {
     suspend fun link(rawKey: String): Outcome = guarded {
         val key = rawKey.trim()
         if (!SYNC_KEY.matches(key)) return@guarded Outcome.Failure("A Sync Key starts with pc_ followed by 36 letters and digits.")
-        // Validate first, so a mistyped key is never saved
-        request("GET", "/api/v1/vault/backup", key = key)
+        // Read first, so a mistyped key is never saved
+        val existing = request("GET", "/api/v1/vault/backup", key = key)
         prefs.edit().putString(KEY_SYNC, key).apply()
+        // Take the vault's settings before sending this device's, which may still be the defaults
+        existing.get("backup")?.takeIf { it.isJsonObject }?.let { UserDataBackupManager.importFromJson(appContext, it.asJsonObject).getOrThrow() }
         syncLocked()
     }
 

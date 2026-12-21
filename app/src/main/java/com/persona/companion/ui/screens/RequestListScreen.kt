@@ -5,7 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -92,6 +92,13 @@ fun RequestListScreen(
                     unfocusedTextColor = TextPrimary,
                     cursorColor = accentColor
                 ),
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.onSearchQueryChanged("") }) {
+                            Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
+                        }
+                    }
+                },
                 shape = RoundedCornerShape(8.dp),
                 singleLine = true
             )
@@ -117,7 +124,16 @@ fun RequestListScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(requests, key = { "${it.id ?: ""}_${it.episodeAigis == true}_${it.name}" }) { request ->
+                    val hasAigis = requests.any { it.episodeAigis == true }
+                    itemsIndexed(requests, key = { _, it -> "${it.id ?: ""}_${it.episodeAigis == true}_${it.name}" }) { index, request ->
+                        val aigis = request.episodeAigis == true
+                        if (hasAigis && (index == 0 || aigis != (requests[index - 1].episodeAigis == true))) {
+                            Text(
+                                if (aigis) "Episode Aigis" else "Main story",
+                                color = TextPrimary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.asHeading().padding(top = 4.dp, bottom = 8.dp)
+                            )
+                        }
                         RequestCard(
                             request = request,
                             accentColor = accentColor,

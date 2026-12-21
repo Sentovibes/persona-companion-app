@@ -61,7 +61,7 @@ fun SkillListScreen(
     val cardSources by viewModel.cardSources.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var openSkill by remember { mutableStateOf<Skill?>(null) }
 
     LaunchedEffect(gameId) {

@@ -97,6 +97,7 @@ fun DayByDayGuideScreen(
     onOpenClassroom: () -> Unit,
     onOpenRequests: () -> Unit,
     onOpenLink: (String) -> Unit,
+    onOpenRoute: () -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -183,6 +184,15 @@ fun DayByDayGuideScreen(
                 content?.linkRules, userPrefs.getP3PProtagonist().name
             )
         }.orEmpty()
+    }
+
+    // Planned from your saved day, so days ahead show what the same route has for them
+    val routePrefs = remember(gameId) { userPrefs.getRoutePrefs(gameId) }
+    val routePlan by rememberRoutePlan(
+        gameId, savedDate, timeline, content?.links.orEmpty(), content?.linkRules, linkRanks, maxedLinks, pinnedLinks, routePrefs
+    )
+    val visibleNames = remember(visibleLinks) {
+        visibleLinks.associate { l -> l.arcana to listOfNotNull(l.arcana, l.characterName?.takeIf { it != l.arcana }).joinToString(", ") }
     }
 
     fun viewDay(date: String?) {
@@ -306,6 +316,10 @@ fun DayByDayGuideScreen(
                                 links = linkOptions,
                                 forecast = forecast,
                                 irregularLinks = irregularLinks,
+                                route = routePlan?.visits.orEmpty().filter { it.date == day.date },
+                                dungeonDay = day.date in routePlan?.dungeon.orEmpty(),
+                                routeName = { visibleNames[it] },
+                                onOpenRoute = onOpenRoute,
                                 linkWord = if (seriesId == "p5") "Confidant" else "Social Link",
                                 weekday = DayPlanner.weekday(gameId, day.date),
                                 accentColor = accentColor,

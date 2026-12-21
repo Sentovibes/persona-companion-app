@@ -65,7 +65,7 @@ fun PersonaListScreen(
     val state   by vm.state.collectAsState()
     val ownedPersonas by userPrefs.ownedPersonasFlow.collectAsState(initial = userPrefs.getOwnedPersonas())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
-    var ownershipFilter by remember { mutableStateOf("ALL") } // "ALL", "OWNED", "MISSING", "ULTIMATES"
+    var ownershipFilter by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("ALL") } // "ALL", "OWNED", "MISSING", "ULTIMATES"
     var showFilterSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(game.dataPath, game.aigisDataPath) {

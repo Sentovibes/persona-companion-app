@@ -49,8 +49,20 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
     private val _state = MutableStateFlow(PersonaListState())
     val state = _state.asStateFlow()
 
+    private var loadedKey: String? = null
+
     fun load(dataPath: String, aigisDataPath: String? = null, seriesId: String = "", gameId: String = "") {
         Log.d(TAG, "load() called with dataPath: $dataPath, aigisDataPath: $aigisDataPath")
+        // Coming back from a Persona's page keeps the search, filters and place in the list
+        val key = prefs.getSettings().let { "$dataPath|$aigisDataPath|${it.showDlc}|${it.showEpisodeAigis}" }
+        if (key == loadedKey && _state.value.personas.isNotEmpty()) {
+            _state.update { s ->
+                val favorites = userPrefs.getFavoritePersonas()
+                s.copy(favorites = favorites, filtered = applyFiltersAndSort(s.personas, s.filters, favorites, s.query, s.seriesId, s.gameId, s.sortBy))
+            }
+            return
+        }
+        loadedKey = key
         _state.update { it.copy(
             isLoading = true, 
             query = "", 

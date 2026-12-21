@@ -49,7 +49,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
 
     // Cached index of search items per game
     private val gameItemsCache = java.util.concurrent.ConcurrentHashMap<String, List<SearchResultItem>>()
-    private var isIndexing = false
+    @Volatile private var isIndexing = false
     private var searchJob: Job? = null
 
     init {
@@ -132,6 +132,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                 game.enemyPath?.let { path ->
                     try {
                         val enemies = JsonLoader.loadEnemies(getApplication(), path)
+                            .filter { settings.showEpisodeAigis || it.episodeAigis != true }
                         enemies.forEach { e ->
                             val isSpoiler = SpoilerUtils.isSpoilerBoss(e.name)
                             val typeLabel = when {
@@ -231,6 +232,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                 game.requestPath?.let { path ->
                     try {
                         val reqs = JsonLoader.loadRequests(getApplication(), path)
+                            .filter { game.id != "p5" || it.royalOnly != true }
                         reqs.forEach { rq ->
                             items.add(
                                 SearchResultItem(
@@ -299,7 +301,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
         ).take(120) // Limit display count for fast UI rendering
 
         withContext(Dispatchers.Main) {
-            _state.value = _state.value.copy(results = filtered, isLoading = false)
+            _state.value = _state.value.copy(results = filtered, isLoading = isIndexing)
         }
     }
 }

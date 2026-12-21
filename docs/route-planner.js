@@ -20,34 +20,42 @@ const RoutePlanner = (() => {
         return [...String(text || '').matchAll(NEEDS)].map(m => ({ arcana: plain(m[1]), rank: Number(m[2]) }));
     }
 
-    /* Weekdays a link can be met. Loose links have no fixed days in the data, so they are planned on any day and marked. */
+    /* "Tue, Fri (Manual) / Thu, Sun (Auto)": both halves give ranks. */
+    const bothHalves = schedule => /\(Auto\)/.test(schedule) ? schedule.replace(/\([^)]*\)/g, '').replace('/', ',') : schedule;
+
+    /* Loose links have no fixed days in the data, so they are planned on any day and marked. */
+    function isLoose(schedule, date) {
+        if (/irregular/i.test(schedule)) return true;
+        return !/^weekdays/i.test(schedule) && !LinkAvailability.scheduledDays(schedule, date);
+    }
+
     function meets(gameId, schedule, date) {
+        const met = LinkAvailability.meetsOn(gameId, schedule, date);
+        if (met !== null) return met;
         const weekday = DayPlanner.weekday(gameId, date);
-        // "Tue, Fri (Manual) / Thu, Sun (Auto)": both halves give ranks
-        const text = /\(Auto\)/.test(schedule) ? schedule.replace(/\([^)]*\)/g, '').replace('/', ',') : schedule;
-        const met = LinkAvailability.meetsOn(gameId, text, date);
-        if (met !== null) return { met, loose: /irregular/i.test(schedule) };
-        if (/^weekdays/i.test(schedule)) return { met: weekday > 0 && weekday < 6, loose: false };
-        if (/^club days/i.test(schedule)) return { met: weekday !== 0, loose: true };
-        return { met: true, loose: true };
+        if (/^weekdays/i.test(schedule)) return weekday > 0 && weekday < 6;
+        return !/^club days/i.test(schedule) || weekday !== 0;
     }
 
     /* What each rank asks for, and the day it opens ("Locked until 8/28"), from the rank list. */
     function rankNotes(data, rules, arcana) {
         const notes = {}, gates = {};
+        let auto = null;
         const read = (key, value) => {
             const n = /^Rank (\d+)/.exec(key), text = value?.Requirements;
-            if (!n || typeof text !== 'string' || /^If you chose/i.test(text)) return;
+            if (!n || typeof text !== 'string' || !text || /^If you chose/i.test(text)) return;
             const rank = Number(n[1]);
             if (rank in notes) return;
             notes[rank] = text;
+            // "Rank 1: Auto" on a fixed date costs no visit
+            if (rank === 1 && /: Auto/.test(key) && /^\d{1,2}\/\d{1,2}$/.test(text)) auto = DayPlanner.ordinal(text);
             const gate = /(?:Locked until|Available Starting) (\d{1,2}\/\d{1,2})/i.exec(text);
             if (gate) gates[rank] = DayPlanner.ordinal(gate[1]);
         };
         Object.entries(data).forEach(([key, value]) => read(key, value));
         Object.entries(data['Rank Up Progression'] || {}).forEach(([key, value]) => read(key, value));
         (rules?.gates || []).filter(g => g.arcana === arcana).forEach(g => { gates[g.rank] = DayPlanner.ordinal(g.from); });
-        return { notes, gates };
+        return { notes, gates, auto };
     }
 
     const applies = (rule, protagonist) => !rule.protagonist || rule.protagonist === protagonist;
@@ -67,11 +75,13 @@ const RoutePlanner = (() => {
         const trackedBases = new Set(links.filter(([a]) => rankOf(a) > 0).map(([a]) => baseName(a)));
         links.forEach(([arcana, data]) => {
             const details = data.Details;
-            const rank = rankOf(arcana);
+            const saved = rankOf(arcana);
+            let rank = saved;
             if (!details || rank >= MAX_RANK) return;
             if (rank === 0 && arcana.includes('(') && (trackedBases.has(baseName(arcana)) || variants.has(baseName(arcana)))) return;
             const target = (rules?.targets || []).find(t => t.arcana === arcana && applies(t, protagonist));
-            const { notes, gates } = rankNotes(data, rules, arcana);
+            const { notes, gates, auto } = rankNotes(data, rules, arcana);
+            if (saved === 0 && auto !== null) rank = 1;
             const deadline = Math.min(target && !target.continues ? DayPlanner.ordinal(target.by) : lastDay, lastDay);
             // Ranks that only open after the last day come from the story
             const late = Object.keys(gates).map(Number).filter(r => gates[r] > deadline);
@@ -82,17 +92,17 @@ const RoutePlanner = (() => {
             if (arcana.includes('(')) variants.add(baseName(arcana));
             if (skip.includes(arcana)) return;
             const extra = starts[arcana] || starts[baseName(arcana)];
-            const start = rank > 0 ? null : LinkAvailability.startOrdinal(details.Trigger) ?? (extra ? DayPlanner.ordinal(extra.date) : null);
+            const start = saved > 0 ? null : auto ?? LinkAvailability.startOrdinal(details.Trigger) ?? (extra ? DayPlanner.ordinal(extra.date) : null);
             jobs.push({
                 arcana, rank, goal, target, start, time,
-                schedule: details.Schedule || '',
-                condition: rank > 0 ? '' : extra?.condition || details.Trigger || '',
-                needs: rank > 0 ? [] : needsFrom(`${details.Trigger || ''} ${extra?.condition || ''}`),
+                schedule: bothHalves(details.Schedule || ''),
+                condition: saved > 0 ? '' : extra?.condition || details.Trigger || '',
+                needs: saved > 0 || auto !== null ? [] : needsFrom(`${details.Trigger || ''} ${extra?.condition || ''}`),
                 wholeDay: /entire day/i.test(time),
                 wait: /Won't appear after Rank Up/i.test(details.Schedule || '') ? 4 : 0,
                 deadline, notes, gates,
                 closed: (rules?.closed || []).filter(c => c.arcana === arcana).map(c => [DayPlanner.ordinal(c.from), DayPlanner.ordinal(c.to)]),
-                pinned: !!isPinned(arcana), loose: false, usable: new Set(), before: []
+                pinned: !!isPinned(arcana), loose: isLoose(bothHalves(details.Schedule || ''), from), usable: new Set(), before: []
             });
         });
 
@@ -102,9 +112,7 @@ const RoutePlanner = (() => {
             if (job.closed.some(([a, b]) => day.at >= a && day.at <= b)) return false;
             const except = LinkAvailability.exceptOrdinal(job.schedule);
             if (except !== null && except === day.at) return false;
-            const { met, loose } = meets(gameId, job.schedule, day.date);
-            job.loose = loose;
-            if (!met) return false;
+            if (!meets(gameId, job.schedule, day.date)) return false;
             const schoolOnly = p3 && /Exams/i.test(job.schedule) || /School Days/i.test(job.schedule);
             if (schoolOnly && LinkAvailability.schoolWarning(timeline, day.at)) return false;
             const byDay = /daytime/i.test(job.time), byNight = /evening/i.test(job.time);
@@ -244,3 +252,141 @@ const RoutePlanner = (() => {
 
     return { plan, needsFrom, PACES, DUNGEON_DAYS };
 })();
+
+/* ── Screen ────────────────────────────────────────────────────────────────── */
+const ROUTE_PREFS_KEY = 'route_prefs';
+const ROUTE_AHEAD = 14;
+
+/* Pace, dungeon days and links left out, per game (and route in P3P). Kept on this device. */
+function routePrefs() {
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(ROUTE_PREFS_KEY)) || {}; } catch (_) { /* unreadable: use defaults */ }
+    const own = all[getSlPrefKey(S.game, 'route')] || {};
+    return {
+        pace: own.pace in RoutePlanner.PACES ? own.pace : 'best',
+        dungeonDays: RoutePlanner.DUNGEON_DAYS.includes(own.dungeonDays) ? own.dungeonDays : 2,
+        skip: Array.isArray(own.skip) ? own.skip.filter(a => typeof a === 'string') : []
+    };
+}
+
+function saveRoutePrefs(change) {
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(ROUTE_PREFS_KEY)) || {}; } catch (_) { /* start again */ }
+    all[getSlPrefKey(S.game, 'route')] = { ...routePrefs(), ...change };
+    localStorage.setItem(ROUTE_PREFS_KEY, JSON.stringify(all));
+}
+
+/* The plan from your saved day, or from the first day when none is set. */
+function currentRoute(data) {
+    const from = S.currentDays[S.game] || data.timeline[0]?.date;
+    const prefs = routePrefs();
+    const pinned = arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana));
+    const key = JSON.stringify([S.game, S.settings.p3pProtagonist, from, prefs, data.links.map(([a]) => [slRank(a), pinned(a)])]);
+    if (S.plan.routeKey !== key) {
+        S.plan.routePlan = RoutePlanner.plan(S.game, from, data.timeline, data.links, slRank,
+            { rules: data.rules, protagonist: S.settings.p3pProtagonist, isPinned: pinned, ...prefs });
+        S.plan.routeKey = key;
+    }
+    return S.plan.routePlan;
+}
+
+/* Links still hidden by No Spoilers Mode take part in the plan, so the timing holds, but are not named. */
+function routeLinkName(arcana) {
+    if (slRank(arcana) === 0 && hidesLink(S.game, arcana)) return { name: 'Hidden link', hidden: true };
+    const who = getSlCharacterName(S.game, arcana);
+    return { name: who ? `${who}, ${arcana}` : arcana, hidden: false };
+}
+
+function routeVisitRow(visit) {
+    const { name, hidden } = routeLinkName(visit.arcana);
+    const lines = [
+        visit.loose ? 'No fixed days. Check they are around' : '',
+        visit.note && !hidden && !S.settings.noSpoilersMode ? visit.note : ''
+    ].filter(Boolean);
+    return `<button type="button" class="link-row" ${hidden ? 'disabled' : `data-plan="link" data-v="${escHtml(visit.arcana)}"`} data-k="rv-${visit.date}-${visit.slot}">
+        <span class="link-top"><strong>${escHtml(name)}</strong><span>${visit.up ? `To rank ${visit.rank}` : 'Build points'}</span></span>
+        <span class="link-line">${visit.slot === 'daytime' ? 'Daytime' : 'Evening'}</span>
+        ${lines.map(l => `<span class="link-line">${escHtml(l)}</span>`).join('')}
+    </button>`;
+}
+
+function renderRouteToday(data, day) {
+    const saved = S.currentDays[S.game];
+    if (!saved || DayPlanner.ordinal(day.date) < DayPlanner.ordinal(saved)) return '';
+    const plan = currentRoute(data);
+    if (!plan || !(plan.visits.length || plan.links.length)) return '';
+    const visits = plan.visits.filter(v => v.date === day.date);
+    const body = visits.length ? visits.map(routeVisitRow).join('')
+        : plan.dungeon.includes(day.date) ? '<p class="hint">A good day for the dungeon: few links are around.</p>' : '';
+    if (!body) return '';
+    return plannerSection('Suggested for this day', body, '<button type="button" class="link-btn" data-plan="route" data-k="route-open">Whole route</button>');
+}
+
+function renderRoutePlan(data) {
+    const saved = S.currentDays[S.game];
+    const plan = currentRoute(data);
+    const prefs = routePrefs();
+    const word = S.series === 'p5' ? 'Confidant' : 'Social Link';
+    if (!plan) return '<div class="empty-state">No route can be planned for this game yet.</div>';
+    const planned = plan.links.length;
+    const done = plan.links.filter(l => l.finish).length;
+    const headline = !planned ? `Nothing left to plan. Every ${word.toLowerCase()} you kept is finished.`
+        : done === planned ? `All ${planned} ${word.toLowerCase()}s left can finish in time.`
+        : `${done} of ${planned} ${word.toLowerCase()}s can finish in time.`;
+    const choice = (kind, value, label, on) => `<button type="button" class="month-btn" data-plan="${kind}" data-v="${value}" data-k="${kind}-${value}" aria-pressed="${on}">${label}</button>`;
+
+    // The next two weeks with something to do
+    const from = DayPlanner.ordinal(saved || data.timeline[0].date);
+    const span = S.plan.routeAll ? Infinity : ROUTE_AHEAD;
+    const upcoming = data.timeline.filter(d => d.guide && DayPlanner.ordinal(d.date) >= from && DayPlanner.ordinal(d.date) < from + span)
+        .map(d => ({ day: d, visits: plan.visits.filter(v => v.date === d.date), dungeon: plan.dungeon.includes(d.date), open: plan.open.filter(o => o.date === d.date) }))
+        .filter(x => x.visits.length || x.dungeon || x.open.length);
+    const free = open => open.length === 2 ? 'Free all day' : open[0].slot === 'daytime' ? 'Daytime free' : 'Evening free';
+    const rows = upcoming.map(({ day, visits, dungeon, open }) => {
+        const weekday = DayPlanner.weekday(S.game, day.date);
+        return `<li class="route-day"><button type="button" class="route-date" data-plan="view" data-v="${day.date}" data-k="rd-${day.date}" aria-label="Open ${day.date}"><b>${day.date}</b><span>${weekday === null ? '' : DayPlanner.WEEKDAYS[weekday].slice(0, 3)}</span></button>
+            <div class="route-visits">${visits.map(routeVisitRow).join('')}
+            ${dungeon ? `<p class="hint">${S.series === 'p3' ? 'Evening kept for Tartarus' : 'Kept for the dungeon'}</p>` : ''}
+            ${open.length ? `<p class="hint">${free(open)} for stats, jobs or requests</p>` : ''}</div></li>`;
+    }).join('');
+
+    const order = l => l.finish ? DayPlanner.ordinal(l.finish) : -1;
+    const finishes = [...plan.links].sort((a, b) => order(a) - order(b)).map(l => {
+        const { name, hidden } = routeLinkName(l.arcana);
+        const line = l.finish ? `Rank ${l.goal} by ${l.finish}` : `Reaches rank ${l.reaches} of ${l.goal} before ${l.by}`;
+        return `<li><div><strong>${escHtml(name)}</strong><span class="${l.finish ? '' : 'link-line warn'}">${escHtml(line)}</span></div>
+            ${hidden ? '' : `<button type="button" class="link-btn" data-plan="route-skip" data-v="${escHtml(l.arcana)}" data-k="rs-${escHtml(l.arcana)}" aria-label="Leave out ${escHtml(name)}">Leave out</button>`}</li>`;
+    }).join('');
+    const skipped = prefs.skip.filter(a => data.links.some(([x]) => x === a)).map(a => {
+        const { name } = routeLinkName(a);
+        return `<li><div><strong>${escHtml(name)}</strong><span>Left out</span></div>
+            <button type="button" class="link-btn" data-plan="route-skip" data-v="${escHtml(a)}" data-k="rs-${escHtml(a)}" aria-label="Put back ${escHtml(name)}">Put back</button></li>`;
+    }).join('');
+    const story = plan.noTime.map(a => routeLinkName(a)).filter(x => !x.hidden).map(x => x.name);
+
+    return `<div class="route-grid">
+        <section class="today-card year-summary">
+            <h2>${saved ? `Route from your day, ${escHtml(saved)}` : 'Route for the whole game'}</h2>
+            <p>${headline}</p>
+            <p>${plan.openDaytimes} daytimes and ${plan.openEvenings} evenings stay free for stats, jobs, requests and dungeons.</p>
+            ${saved ? '' : '<p class="hint">Set your current day in Today, and your ranks in the links, to plan from where you are.</p>'}
+            <div class="route-options">
+                <div role="group" aria-label="How fast ranks go up"><span class="route-label">Ranks</span><div class="route-choices">
+                    ${choice('route-pace', 'best', 'Every visit', prefs.pace === 'best')}${choice('route-pace', 'casual', 'Some take two', prefs.pace === 'casual')}</div></div>
+                <div role="group" aria-label="Days kept for dungeons each month"><span class="route-label">Dungeon days a month</span><div class="route-choices">
+                    ${RoutePlanner.DUNGEON_DAYS.map(n => choice('route-dungeon', n, n, prefs.dungeonDays === n)).join('')}</div></div>
+            </div>
+            <p class="hint">A suggestion from schedules and deadlines. It can't see the weather or your social stats, so check anything a rank asks for.</p>
+        </section>
+        <section class="month-panel">
+            <div class="month-head"><h2>${S.plan.routeAll ? 'Every day' : 'Next two weeks'}</h2>
+                <button type="button" class="btn-quiet" data-plan="route-all" data-k="route-all">${S.plan.routeAll ? 'Two weeks' : 'Every day'}</button></div>
+            ${rows ? `<ul class="route-days">${rows}</ul>` : '<p class="hint">No free time in this stretch.</p>'}
+        </section>
+        <section class="month-panel">
+            <div class="month-head"><h2>When each one finishes</h2></div>
+            <ul class="event-list">${finishes}${skipped}</ul>
+            ${story.length ? `<p class="hint">Not planned, because they follow the story or their own quest: ${escHtml(story.join('; '))}.</p>` : ''}
+        </section>
+    </div>`;
+}

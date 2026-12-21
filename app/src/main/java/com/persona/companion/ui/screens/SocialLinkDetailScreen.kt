@@ -92,7 +92,7 @@ fun SocialLinkDetailScreen(
     // Add theme color for the game
     val primaryColor = when (gameId) {
         "p5", "p5r" -> Persona5Red
-        "p3", "p3p", "p3r" -> Persona3Blue
+        "p3fes", "p3p", "p3r" -> Persona3Blue
         "p4", "p4g" -> Persona4Yellow
         else -> TextPrimary
     }

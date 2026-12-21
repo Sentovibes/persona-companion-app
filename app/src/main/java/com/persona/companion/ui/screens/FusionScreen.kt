@@ -74,6 +74,14 @@ fun FusionScreen(
         viewModel.loadData(context, seriesId, gameId, dataPath, initialPersonaName)
     }
 
+    // Back closes the open Persona or tree first, unless this screen was opened for that Persona
+    val openInReverse = state.calculatorMode == CalculatorMode.REVERSE && state.selectedPersona != null &&
+        state.selectedPersona?.name != initialPersonaName
+    val openTree = state.calculatorMode == CalculatorMode.FUSION_TREE && state.treeTarget != null
+    androidx.activity.compose.BackHandler(enabled = openInReverse || openTree) {
+        if (openTree) viewModel.clearTreeTarget() else viewModel.clearSelection()
+    }
+
     // Opened from a skill: start the skill planner with that skill, once
     var skillHandled by androidx.compose.runtime.saveable.rememberSaveable(initialSkill) { mutableStateOf(initialSkill == null) }
     LaunchedEffect(skillHandled, state.allAvailableSkills) {
@@ -186,6 +194,7 @@ fun FusionScreen(
                 }
                 state.calculatorMode == CalculatorMode.FORWARD -> {
                     ForwardFusionView(
+                        gameId = gameId,
                         state = state,
                         viewModel = viewModel,
                         onPersonaDetailClick = onPersonaClick
@@ -628,6 +637,7 @@ fun SkillRoutesView(
 
 @Composable
 fun ForwardFusionView(
+    gameId: String,
     state: com.persona.companion.ui.viewmodels.FusionState,
     viewModel: FusionViewModel,
     onPersonaDetailClick: (String) -> Unit
@@ -666,6 +676,7 @@ fun ForwardFusionView(
         when (state.forwardSubTab) {
             ForwardSubTab.CALCULATOR -> {
                 ForwardCalculatorTab(
+                    gameId = gameId,
                     state = state,
                     viewModel = viewModel,
                     onOpenPicker = { slotIndex -> activePickerSlot = slotIndex },
@@ -717,6 +728,7 @@ fun ForwardFusionView(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ForwardCalculatorTab(
+    gameId: String,
     state: com.persona.companion.ui.viewmodels.FusionState,
     viewModel: FusionViewModel,
     onOpenPicker: (Int) -> Unit,
@@ -965,7 +977,13 @@ fun ForwardCalculatorTab(
                             Spacer(modifier = Modifier.height(12.dp))
                             Text("Affinities", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                             Spacer(modifier = Modifier.height(8.dp))
-                            PersonaResistancesRow(persona = result)
+                            com.persona.companion.ui.components.AffinityElementMatrix(
+                                gameId = gameId,
+                                grouped = mapOf(
+                                    "Weak" to result.weaknesses, "Resist" to result.resistances, "Null" to result.nullifies,
+                                    "Repel" to result.repels, "Absorb" to result.absorbs
+                                )
+                            )
 
                             // 6. Skills Table
                             if (!result.skills.isNullOrEmpty()) {
@@ -1346,56 +1364,6 @@ fun IngredientSlotCard(
                 TextButton(onClick = onSelectClick) {
                     Text("Browse", modifier = Modifier.spokenAs("Browse $label"))
                 }
-            }
-        }
-    }
-}
-
-@Composable
-fun PersonaResistancesRow(persona: Persona) {
-    val elements = listOf("Phys", "Fire", "Ice", "Elec", "Wind", "Light", "Dark")
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        elements.forEach { elem ->
-            val isWeak = persona.weaknesses.any { it.equals(elem, ignoreCase = true) }
-            val isResist = persona.resistances.any { it.equals(elem, ignoreCase = true) }
-            val isNull = persona.nullifies.any { it.equals(elem, ignoreCase = true) }
-            val isRepel = persona.repels.any { it.equals(elem, ignoreCase = true) }
-            val isDrain = persona.absorbs.any { it.equals(elem, ignoreCase = true) }
-
-            val label = when {
-                isWeak -> "Wk"
-                isResist -> "Str"
-                isNull -> "Nul"
-                isRepel -> "Rpl"
-                isDrain -> "Dr"
-                else -> "-"
-            }
-            val color = when {
-                isWeak -> Color(0xFFE57373)
-                isResist -> Color(0xFF81C784)
-                isNull -> Color(0xFFB0BEC5)
-                isRepel -> Color(0xFF64B5F6)
-                isDrain -> Color(0xFFFFD54F)
-                else -> TextDisabled
-            }
-
-            val spoken = when {
-                isWeak -> "weak"
-                isResist -> "resists"
-                isNull -> "nullifies"
-                isRepel -> "repels"
-                isDrain -> "drains"
-                else -> "normal"
-            }
-            Column(
-                modifier = Modifier.spokenAs("$elem, $spoken"),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(elem, style = MaterialTheme.typography.labelSmall, color = TextSecondary, fontSize = 10.sp)
-                Text(label, style = MaterialTheme.typography.labelSmall, color = color.readable(), fontWeight = FontWeight.SemiBold)
             }
         }
     }

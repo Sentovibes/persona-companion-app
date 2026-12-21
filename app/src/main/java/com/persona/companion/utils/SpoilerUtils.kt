@@ -23,6 +23,10 @@ object SpoilerUtils {
         "lavenza", "caroline & justine"
     )
 
+    // Whole names only: "jin" is not in "Tenjin Musha", nor "crow" in "Executioner's Crown"
+    private val SPOILER_BOSS_REGEX =
+        Regex("\\b(?:${SPOILER_BOSS_NAMES.joinToString("|") { Regex.escape(it) }})\\b", RegexOption.IGNORE_CASE)
+
     // Personas tied to endgame/plot-twist revelations
     private val SPOILER_PERSONA_NAMES = setOf(
         "satanael", "izanagi-no-okami", "izanagi-no-okami picaro",
@@ -43,8 +47,7 @@ object SpoilerUtils {
     )
 
     fun isSpoilerBoss(name: String): Boolean {
-        val lower = name.trim().lowercase()
-        return SPOILER_BOSS_NAMES.any { lower.contains(it) }
+        return SPOILER_BOSS_REGEX.containsMatchIn(name)
     }
 
     fun isSpoilerPersona(name: String): Boolean {

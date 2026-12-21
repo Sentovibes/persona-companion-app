@@ -157,4 +157,25 @@ class ScreenSmokeTest {
             compose.waitForIdle()
         }
     }
+
+    @Test
+    fun routePlansFromTheSavedDay() {
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        prefs.setCurrentDay("p5r", "7/13")
+        prefs.setCurrentDay("p4g", "5/4")
+        start()
+        for ((series, game, day) in listOf(Triple("p5", "p5r", "7/13"), Triple("p4", "p4g", "5/4"))) {
+            open(Screen.RoutePlanner.createRoute(series, game))
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithText("Route from your day, $day").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText("Some take two").performClick()
+            compose.waitForIdle()
+            org.junit.Assert.assertEquals("casual", prefs.getRoutePrefs(game).pace)
+            open(Screen.DayGuide.createRoute(series, game))
+        }
+        compose.waitUntil(timeoutMillis = 60_000) {
+            compose.onAllNodesWithText("Whole route", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 }

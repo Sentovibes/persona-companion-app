@@ -309,8 +309,7 @@ fun SettingsScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceCard)
                         .clickable(role = Role.Button) {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/sentovibes"))
-                            context.startActivity(intent)
+                            UpdateChecker.openLink(context, "https://ko-fi.com/sentovibes")
                         }
                         .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically

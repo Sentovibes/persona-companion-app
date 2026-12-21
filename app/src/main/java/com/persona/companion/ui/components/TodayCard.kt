@@ -37,6 +37,7 @@ import com.persona.companion.utils.LinkForecastItem
 import com.persona.companion.utils.LinkGroup
 import com.persona.companion.utils.LinkOption
 import com.persona.companion.utils.PlannedDay
+import com.persona.companion.utils.RouteVisit
 import java.time.DayOfWeek
 
 private const val MAX_FORECAST = 5
@@ -51,6 +52,10 @@ fun TodayCard(
     links: List<LinkOption>,
     forecast: List<LinkForecastItem>,
     irregularLinks: Int,
+    route: List<RouteVisit>,
+    dungeonDay: Boolean,
+    routeName: (String) -> String?,
+    onOpenRoute: () -> Unit,
     linkWord: String,
     weekday: DayOfWeek?,
     accentColor: Color,
@@ -125,6 +130,10 @@ fun TodayCard(
                     links = if (shownDate == day.date) links else emptyList(),
                     forecast = if (shownDate == day.date) forecast else emptyList(),
                     irregularLinks = if (shownDate == day.date) irregularLinks else 0,
+                    route = if (shownDate == day.date) route else emptyList(),
+                    dungeonDay = dungeonDay && shownDate == day.date,
+                    routeName = routeName,
+                    onOpenRoute = onOpenRoute,
                     linkWord = linkWord,
                     onOpenLink = onOpenLink,
                     timeline = timeline,
@@ -188,6 +197,10 @@ private fun DayContent(
     links: List<LinkOption>,
     forecast: List<LinkForecastItem>,
     irregularLinks: Int,
+    route: List<RouteVisit>,
+    dungeonDay: Boolean,
+    routeName: (String) -> String?,
+    onOpenRoute: () -> Unit,
     linkWord: String,
     onOpenLink: (String) -> Unit,
     timeline: List<PlannedDay>,
@@ -255,6 +268,13 @@ private fun DayContent(
             }
         }
 
+        if (route.isNotEmpty() || dungeonDay) {
+            Section("Suggested for this day", "Whole route", onOpenRoute) {
+                route.forEach { RouteVisitRow(it, routeName(it.arcana), showNote = !hideStoryTitles, onOpenLink) }
+                if (route.isEmpty()) Text("A good day for the dungeon: few links are around.", color = TextSecondary, fontSize = 12.sp)
+            }
+        }
+
         if (forecast.isNotEmpty()) ForecastSection(forecast, hideStoryTitles, onOpenLink)
 
         if (links.isNotEmpty()) LinksSection(links, irregularLinks, linkWord, onOpenLink)
@@ -278,6 +298,28 @@ private fun DayContent(
                     Text("${opening.size - MAX_REQUESTS} more in Requests", color = TextSecondary, fontSize = 12.sp)
                 }
             }
+        }
+    }
+}
+
+/** One visit from the route planner. A null [name] is a link No Spoilers Mode still hides. */
+@Composable
+fun RouteVisitRow(visit: RouteVisit, name: String?, showNote: Boolean, onOpenLink: (String) -> Unit) {
+    Surface(
+        onClick = { onOpenLink(visit.arcana) },
+        enabled = name != null,
+        shape = RoundedCornerShape(6.dp),
+        color = SurfaceRaised,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(name ?: "Hidden link", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(if (visit.up) "To rank ${visit.rank}" else "Build points", color = TextSecondary, fontSize = 12.sp)
+            }
+            Text(if (visit.evening) "Evening" else "Daytime", color = TextSecondary, fontSize = 12.sp)
+            if (visit.loose) Text("No fixed days. Check they are around", color = TextSecondary, fontSize = 12.sp)
+            if (visit.note.isNotEmpty() && name != null && showNote) Text(visit.note, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
         }
     }
 }

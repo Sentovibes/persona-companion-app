@@ -59,8 +59,8 @@ fun EnemyListScreen(
     val isCompactView = remember { userPrefs.isCompactView() }
     val spoilerGuard = rememberSpoilerGuard()
     val state by viewModel.state.collectAsState()
-    var selectedTab by remember { mutableStateOf(EnemyTab.ENEMIES) }
-    var searchQuery by remember { mutableStateOf("") }
+    var selectedTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(EnemyTab.ENEMIES) }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var showFilterSheet by remember { mutableStateOf(false) }
     
     LaunchedEffect(enemyPath, aigisEnemyPath) {

@@ -110,6 +110,7 @@ class FusionViewModel : ViewModel() {
 
     private var fusionCalculator: FusionCalculator? = null
     private var loadedPath: String? = null
+    private var loadedKey: String? = null
     private var loadedGame: String = ""
 
     // Skill planner inputs, and the plans already worked out for the loaded compendium
@@ -125,6 +126,10 @@ class FusionViewModel : ViewModel() {
         dataPath: String,
         initialPersonaName: String? = null
     ) {
+        // Coming back from a Persona's page keeps what was open
+        val settingsKey = AppPreferences(context).getSettings().let { "$dataPath|${it.showDlc}|${it.showEpisodeAigis}" }
+        if (loadedKey == settingsKey && _state.value.personas.isNotEmpty() && _state.value.errorMessage == null) return
+        loadedKey = settingsKey
         // Choices made with one compendium do not belong to the other
         if (loadedPath != null && loadedPath != dataPath) {
             skillRouteJob?.cancel()
@@ -145,13 +150,7 @@ class FusionViewModel : ViewModel() {
                     // DLC persona names per game (fallback for JSONs without isDlc field)
                     val dlcNames: Set<String> = when (gameId) {
                         "p3fes", "p3p" -> emptySet()
-                        "p3r" -> setOf(
-                            "Arsene", "Captain Kidd", "Zorro", "Carmen", "Goemon",
-                            "Johanna", "Milady", "Robin Hood", "Cendrillon", "Satanael",
-                            "Seiten Taisei A", "Mercurius", "Hecate", "Kamu Susano-o",
-                            "Anat", "Astarte", "Loki A", "Vanadis", "Izanagi",
-                            "Magatsu-Izanagi", "Kaguya"
-                        )
+                        "p3r" -> JsonLoader.P3R_DLC
                         "p4" -> emptySet()
                         "p4g" -> emptySet()
                         "p5" -> setOf(
@@ -313,6 +312,7 @@ class FusionViewModel : ViewModel() {
                 val recipes = withContext(Dispatchers.Default) {
                     calculator?.calculateFusionsFor(persona) ?: emptyList()
                 }
+                if (_state.value.selectedPersona != persona) return@launch // Another Persona was picked meanwhile
                 _state.value = _state.value.copy(
                     fusionRecipes = recipes,
                     isLoading = false
@@ -349,6 +349,10 @@ class FusionViewModel : ViewModel() {
                 }
             }
 
+            if (_state.value.selectedPersona != persona) {
+                if (_state.value.selectedPersona == null) _state.value = _state.value.copy(isLoading = false)
+                return@launch
+            }
             _state.value = _state.value.copy(
                 fusionType = type,
                 fusionRecipes = recipes,
@@ -413,7 +417,7 @@ class FusionViewModel : ViewModel() {
                     recipeOverrides = overrides
                 )
             }
-            _state.value = _state.value.copy(fusionTreeRoot = root)
+            if (_state.value.treeTarget == target) _state.value = _state.value.copy(fusionTreeRoot = root)
         }
     }
 

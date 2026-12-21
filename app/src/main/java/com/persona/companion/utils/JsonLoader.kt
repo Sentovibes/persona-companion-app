@@ -13,6 +13,13 @@ private const val TAG = "JsonLoader"
 object JsonLoader {
     private val gson = Gson()
 
+    /** P3R's compendium data has no DLC mark. The same names are in docs/app.js. */
+    val P3R_DLC = setOf(
+        "Arsene", "Captain Kidd", "Zorro", "Carmen", "Goemon", "Johanna", "Milady", "Robin Hood", "Cendrillon", "Satanael",
+        "Seiten Taisei A", "Mercurius", "Hecate", "Kamu Susano-o", "Anat", "Astarte", "Loki A", "Vanadis", "Izanagi",
+        "Magatsu-Izanagi", "Kaguya"
+    )
+
     fun loadPersonas(context: Context, path: String): List<Persona> {
         return try {
             Log.d(TAG, "Loading personas from stream: $path")
@@ -28,7 +35,11 @@ object JsonLoader {
                 val type = TypeToken.getParameterized(Map::class.java, String::class.java, Persona::class.java).type
                 val personaMap: Map<String, Persona> = gson.fromJson(jsonElement, type) ?: emptyMap()
                 personaMap.map { (name, persona) ->
-                    persona.copy(name = name, isP5Data = path.contains("persona5/"))
+                    persona.copy(
+                        name = name,
+                        isP5Data = path.contains("persona5/"),
+                        isDlc = if (path.endsWith("reload_personas.json") && name in P3R_DLC) true else persona.isDlc
+                    )
                 }.sortedBy { it.level ?: 0 }
             } else {
                 emptyList()

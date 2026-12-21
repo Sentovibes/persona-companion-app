@@ -2730,6 +2730,17 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 /* Whole-game calendar */
 .cal-cell.is-dim { background: transparent; }
 .cal-cell.is-dim .cal-num { color: var(--text3); }
+.route-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.route-options { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 12px 0; }
+.route-label { display: block; margin-bottom: 4px; font-size: .8125rem; color: var(--text2); }
+.route-choices { display: flex; gap: 8px; }
+.route-days { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.route-day { display: flex; gap: 12px; }
+.route-date { flex: 0 0 52px; min-height: 40px; display: flex; flex-direction: column; align-items: flex-start; padding-top: 10px; color: var(--text); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.route-date span { font-size: .75rem; color: var(--text2); }
+.route-visits { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.link-row:disabled { cursor: default; }
+@media (min-width: 900px) { .route-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .route-grid > .year-summary { grid-column: 1 / -1; } }
 .year-summary h2 { font-size: 1rem; margin: 0 0 4px; }
 .year-summary p { margin: 2px 0; font-size: .875rem; color: var(--text2); }
 .year-summary .year-next { color: var(--game); font-weight: 600; }

@@ -55,7 +55,7 @@ fun SocialLinksScreen(
     val error by viewModel.error.collectAsState()
     val context = LocalContext.current
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
 
     val themeColor = when {
         gameId.startsWith("p5") -> Persona5Red
