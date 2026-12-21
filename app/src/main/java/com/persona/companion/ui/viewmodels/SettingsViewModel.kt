@@ -32,6 +32,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     init {
         refreshLegacyImagesStatus()
+        // A restored backup or a sync can change these while the screen is open
+        viewModelScope.launch { prefs.getSettingsFlow().collect { fresh -> _settings.value = fresh } }
     }
 
     fun refreshLegacyImagesStatus() {

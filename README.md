@@ -41,6 +41,7 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Party guide**: Each teammate's Personas, weaknesses, a suggested 8-skill build and ways to boost them (bike rides in P4G, Theurgies and incense in P3R, Jazz Jin in P5R, and more). Pick any boss or dungeon to see who to bring and the skills each teammate has by then.
 - **Boss Team Planner**: Every boss guide gets a "Plan my team" section: set your level and see what to hit, what to guard against, your best registered Personas for the fight, and what to fuse next with the cheapest recipe you can make.
 - **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
+- **Route Planner**: Suggests who to see on every remaining day, day and evening, from your own ranks, with a relaxed or full pace, dungeon days, and links you want to skip. It knows start dates, deadlines, holidays and ranks that wait for the story, and says which links won't fit. Names only, no answers or story.
 
 **Guides**
 - **Day-by-day guide rewritten**: Almost every day in all seven games now has its own advice (class answers, who to see, weather and rainy-day options, deadlines) instead of a generic line. Links you can't start yet no longer show on Today.
@@ -52,6 +53,11 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 **Easier to use**
 - **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
 - **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it. Dungeon bosses now unlock when the dungeon opens, not on its deadline.
+
+- **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly.
+
+**Fixed**
+- A crash when a search found several enemies with the same name. Recently viewed enemies now show up. Fusion results show the right resistances in every game. Persona 5 negotiation cards show the right neutral and worst answers. Shuffle Time follows each game's own rules. Linking a second device to Cloud Sync no longer replaces the first one's settings.
 
 **Cloud Sync**
 - **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
@@ -219,7 +225,7 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 - [x] **AI Assistant Platform**: MCP server, Open API and Cloud Progress Vault.
 
 **Coming in v9.5.0**
-- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner** and **Whole-game Calendar**.
+- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner**.
 - [x] **Cloud Sync on Android**, with delete-anytime cloud data.
 - [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
 - [x] **Mayoido Antiques for Episode Aigis** (partial list).

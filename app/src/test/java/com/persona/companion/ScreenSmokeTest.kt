@@ -5,6 +5,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -177,5 +179,29 @@ class ScreenSmokeTest {
         compose.waitUntil(timeoutMillis = 60_000) {
             compose.onAllNodesWithText("Whole route", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
+    }
+
+    private fun waitForText(text: String) = compose.waitUntil(timeoutMillis = 60_000) {
+        compose.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** Many enemies share a name in one game, which used to crash the results list. */
+    @Test
+    fun searchHandlesRepeatedNames() {
+        start()
+        open(Screen.Search.route)
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya")
+        waitForText("Lv")
+        compose.onNode(androidx.compose.ui.test.hasScrollToIndexAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Maya", substring = true)))
+            .performScrollToIndex(20)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun shuffleTimeFollowsTheGame() {
+        start()
+        open(Screen.NegotiationGuide.createRoute("p3", "p3fes")); waitForText("Classic Shuffle Time")
+        open(Screen.NegotiationGuide.createRoute("p4", "p4")); waitForText("Classic Shuffle Time")
+        open(Screen.NegotiationGuide.createRoute("p5", "p5r")); waitForText("Funny / Vague")
     }
 }

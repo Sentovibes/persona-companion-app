@@ -28,6 +28,7 @@ private val changes = listOf(
         "New planners",
         listOf(
             Change("Calendar: every month of the game on one screen, with filters for deadlines, exams, unlocks and story days, and how many free days you have left. Open a game, Today & Links, then Calendar in the bottom bar."),
+            Change("Route planner: who to see on each day you have left, worked out from your own ranks. Open a game, Today & Links, then Route in the bottom bar."),
             Change("Build planner: plan a Persona's 8 skills for damage, healing or support at your level, and see where each skill comes from. Open any Persona and tap Plan a build."),
             Change("Boss team plan: for any boss, your best Personas for the fight and what to fuse next. Open a boss in Battle, Bosses."),
             Change("Party guide: each teammate's Personas, weaknesses, builds and ways to make them stronger. Pick any boss to see who to bring and the 8 skills each teammate has by then. Open a game, Personas & Fusion, then Party."),
@@ -66,6 +67,8 @@ private val changes = listOf(
     ChangeGroup(
         "Fixes",
         listOf(
+            Change("Search no longer crashes when several enemies share a name, and lists keep your search when you go back."),
+            Change("Negotiation cards, fusion resistances and Shuffle Time tips are right for each game."),
             Change("Margaret's requests in Persona 4 had fusions that could not work. They are corrected.", Persona4Yellow),
             Change("Boss guides were rechecked, with over 300 corrections and 87 missing fights added."),
             Change("Skills, enemies, link rewards, skill cards, negotiation, Shuffle Time, requests and teammates were checked against game data in every game, with hundreds of fixes.")
