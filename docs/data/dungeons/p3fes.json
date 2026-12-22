@@ -951,7 +951,7 @@
         ],
         "do": [
           "Two giants give the best EXP so far, about 690 each: Minotaur IV and Jotun of Power.",
-          "Furious Gigas falls to wind or light. Fire does nothing to Phantom Lord, and dark comes back.",
+          "Furious Gigas falls to wind or light. Phantom Lord ignores fire and reflects dark.",
           "Request 24 wants 5 Tiara's Hairs from Shouting Tiaras on 102F to 113F, from 8/7 to 9/3. The reward is an Attack Mirror. Ice or dark knocks them down, fire heals them.",
           "These floors are the best place to go from level 34 to 39."
         ],
@@ -1526,6 +1526,7 @@
           {
             "what": "Indigo Cape",
             "where": "Gold chest, 165F, 178F or 187F",
+            "note": "Makes it easier to escape from fights.",
             "kind": "chest"
           },
           {
@@ -1543,6 +1544,7 @@
           {
             "what": "Shadow Sensor",
             "where": "Gold chest, 167F or 189F",
+            "note": "Fewer surprise attacks from Shadows.",
             "kind": "chest"
           },
           {
@@ -2690,11 +2692,13 @@
           {
             "what": "Ice Charm",
             "where": "Rare chest, 14F",
+            "note": "Dodges ice more often.",
             "kind": "chest"
           },
           {
             "what": "Flame Charm",
             "where": "Rare chest, 14F",
+            "note": "Dodges fire more often.",
             "kind": "chest"
           },
           {
@@ -2785,6 +2789,7 @@
           {
             "what": "Power Enhancer",
             "where": "Rare chest, 3F",
+            "note": "Starts each fight with raised attack.",
             "kind": "chest"
           },
           {
@@ -2936,6 +2941,7 @@
           {
             "what": "Slash Ward",
             "where": "Rare chest, 3F",
+            "note": "Dodges Slash attacks more often.",
             "kind": "chest"
           },
           {
@@ -2947,6 +2953,7 @@
           {
             "what": "Strike Ward",
             "where": "Rare chest, 4F or 5F",
+            "note": "Dodges Strike attacks more often.",
             "kind": "chest"
           }
         ],
@@ -3132,26 +3139,31 @@
           {
             "what": "Eye of Flame",
             "where": "Rare chest, 1F",
+            "note": "Dodges fire much more often.",
             "kind": "chest"
           },
           {
             "what": "Eye of Ice",
             "where": "Rare chest, 3F",
+            "note": "Dodges ice much more often.",
             "kind": "chest"
           },
           {
             "what": "Eye of Wind",
             "where": "Rare chest, 6F",
+            "note": "Dodges wind much more often.",
             "kind": "chest"
           },
           {
             "what": "Baseball Jersey",
             "where": "Rare chest, 8F",
+            "note": "Armor for Ken.",
             "kind": "chest"
           },
           {
             "what": "S.Outfit Mitsuru",
             "where": "Rare chest, 8F",
+            "note": "Armor for Mitsuru.",
             "kind": "chest"
           }
         ],
@@ -3366,6 +3378,7 @@
           {
             "what": "Lightning Armlet",
             "where": "Rare chest, 3F",
+            "note": "Protects against Shock.",
             "kind": "chest"
           }
         ],
@@ -3471,6 +3484,7 @@
           {
             "what": "Spirit Bracers",
             "where": "Rare chest, 19F",
+            "note": "Survives one deadly hit with 1 HP.",
             "kind": "chest"
           },
           {
@@ -3556,6 +3570,7 @@
           {
             "what": "Ring of Serenity",
             "where": "Rare chest, 3F",
+            "note": "Protects against Rage.",
             "kind": "chest"
           }
         ],
@@ -3986,11 +4001,13 @@
           {
             "what": "Magic Ring",
             "where": "Rare chest, 24F",
+            "note": "Raises maximum SP by 30%.",
             "kind": "chest"
           },
           {
             "what": "Centurion",
             "where": "Rare chest, 24F or 25F",
+            "note": "Shoes for Metis, evasion 130.",
             "kind": "chest"
           },
           {
@@ -4008,6 +4025,7 @@
           {
             "what": "Meseauzer",
             "where": "Rare chest, 25F",
+            "note": "Armor for Metis, defense 165.",
             "kind": "chest"
           },
           {

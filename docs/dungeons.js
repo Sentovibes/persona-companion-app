@@ -3,10 +3,11 @@
    Loaded after app.js and planner.js. */
 const DungeonGuide = (() => {
     /* What fights here, lowest level first. `area` in the enemy files names the places, split by " / ". */
+    const lives = (dungeon, area) => area.split(' / ').some(part => (dungeon.areaMatch || []).some(a => part.startsWith(a)))
+        && !(dungeon.areaExcept || []).some(a => area.includes(a));
+
     function foes(dungeon, enemies) {
-        const lives = area => area.split(' / ').some(part => (dungeon.areaMatch || []).some(a => part.startsWith(a)))
-            && !(dungeon.areaExcept || []).some(a => area.includes(a));
-        const here = enemies.filter(e => lives(String(e.area || '')))
+        const here = enemies.filter(e => lives(dungeon, String(e.area || '')))
             .sort((a, b) => (a.level || 0) - (b.level || 0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
         return {
             bosses: here.filter(e => e.isBoss),
@@ -83,6 +84,14 @@ const DungeonGuide = (() => {
             .some(part => (dungeon.areaMatch || []).some(a => part.startsWith(a)) && onFloors(part)));
     }
 
+    /* The enemy a fight means. A guardian often shares its name with an ordinary enemy of later floors. */
+    function fightEnemy(dungeon, step, name, enemies) {
+        const known = enemies.filter(e => e.name === name), here = known.filter(e => lives(dungeon, String(e.area || '')));
+        const list = here.length ? here : known, onFloors = stepShadows(dungeon, step, list), door = step.title.includes('Monad Door');
+        const rank = e => (String(e.area).includes('Monad Door') === door ? 0 : 4) + (onFloors.includes(e) ? 0 : 2) + (e.isBoss || e.isMiniBoss ? 0 : 1);
+        return list.map((e, i) => [rank(e), e.level || 0, i, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2])[0]?.[3] || null;
+    }
+
     /* Everything to pick up, with the area it is in. */
     const allLoot = dungeon => [
         ...dungeon.steps.flatMap(s => (s.loot || []).map(x => ({ ...x, step: s.title }))),
@@ -106,7 +115,7 @@ const DungeonGuide = (() => {
         return { dungeon, total, done, next, daysLeft: ends === null ? null : ends - at };
     }
 
-    return { foes, bestElements, bestText, status, weakText, attackElements, fight, planDay, middleLevel, slug, stepKey, stepShadows, allLoot, current };
+    return { foes, bestElements, bestText, status, weakText, attackElements, fight, planDay, middleLevel, slug, stepKey, stepShadows, fightEnemy, allLoot, current };
 })();
 
 /* open: the areas shown open, by position. team: whether "Who to bring" is open. */
@@ -193,14 +202,10 @@ function dungeonLootHtml(list, withStep) {
         <br>${escHtml(x.where)}${withStep && x.step ? ` <span class="party-role">(${escHtml(x.step)})</span>` : ''}${x.note ? `<br><span class="party-role">${escHtml(x.note)}</span>` : ''}</li>`).join('')}</ul>`;
 }
 
-function dungeonStepHtml(d, s, i, all, gameId, color) {
+function dungeonStepHtml(d, s, i, enemies, shadows, gameId, color) {
     const done = dungeonStepDone(gameId, d, s), open = dungeonView.open.has(i);
-    const enemies = S.rawData[`enemies_${gameId}`] || [];
-    const foes = (s.fights || []).map(f => {
-        const known = enemies.filter(e => e.name === f.enemy);
-        return { tip: f.tip, enemy: known.find(e => all.has(e)) || known[0] };
-    }).filter(f => f.enemy);
-    const here = DungeonGuide.stepShadows(d, s, [...all].filter(e => !e.isBoss && !e.isMiniBoss));
+    const foes = (s.fights || []).map(f => ({ tip: f.tip, enemy: DungeonGuide.fightEnemy(d, s, f.enemy, enemies) })).filter(f => f.enemy);
+    const here = DungeonGuide.stepShadows(d, s, shadows);
     const best = DungeonGuide.bestElements(here, dungeonWeak(gameId));
     const count = (n, one, many) => n ? `${n} ${n === 1 ? one : many}` : '';
     const facts = [
@@ -228,15 +233,15 @@ function dungeonStepHtml(d, s, i, all, gameId, color) {
 }
 
 function dungeonHtml(d, gameId, color) {
-    const { bosses, minis, shadows } = DungeonGuide.foes(d, S.rawData[`enemies_${gameId}`] || []);
+    const enemies = S.rawData[`enemies_${gameId}`] || [];
+    const { bosses, minis, shadows } = DungeonGuide.foes(d, enemies);
     const skillEl = S.rawData[`bossSkillEl_${gameId}`] || {};
     const best = DungeonGuide.bestElements(shadows, dungeonWeak(gameId));
     const attacks = DungeonGuide.attackElements(shadows, e => (e.skills || []).map(sk => bossNormalizeElement(gameId, skillEl[sk])).filter(Boolean));
     const status = DungeonGuide.status(d, S.currentDays[gameId]);
     const done = dungeonDoneCount(gameId, d), total = d.steps.length, level = skillPlannerLevel(gameId);
-    const all = new Set([...bosses, ...minis, ...shadows]);
-    const inSteps = new Set(d.steps.flatMap(s => (s.fights || []).map(f => f.enemy)));
-    const others = [...bosses, ...minis].filter(e => !inSteps.has(e.name));
+    const inSteps = new Set(d.steps.flatMap(s => (s.fights || []).map(f => DungeonGuide.fightEnemy(d, s, f.enemy, enemies))));
+    const others = [...bosses, ...minis].filter(e => !inSteps.has(e));
     const loot = DungeonGuide.allLoot(d);
     const card = (title, body) => body ? `<section class="section-card"><h2 class="section-title">${title}</h2>${body}</section>` : '';
     const line = (name, text) => text ? `<p class="party-text"><strong>${name}:</strong> ${escHtml(text)}</p>` : '';
@@ -266,7 +271,7 @@ function dungeonHtml(d, gameId, color) {
         <section class="section-card">
             <div class="dungeon-walk-head"><h2 class="section-title">Walkthrough</h2>
                 <button type="button" class="dungeon-link" onclick="openAllDungeonSteps(${!allOpen})">${allOpen ? 'Close all' : 'Open all'}</button></div>
-            <ol class="dungeon-steps">${d.steps.map((s, i) => dungeonStepHtml(d, s, i, all, gameId, color)).join('')}</ol>
+            <ol class="dungeon-steps">${d.steps.map((s, i) => dungeonStepHtml(d, s, i, enemies, shadows, gameId, color)).join('')}</ol>
         </section>
         ${d.loot?.length ? card('Found anywhere here', dungeonLootHtml(d.loot)) : ''}
         ${others.length ? card('Other strong enemies', foes(others)) : ''}

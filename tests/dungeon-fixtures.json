@@ -35,7 +35,8 @@
   "steps": [
    {
     "key": "p3fes|thebel-block|before-the-first-climb",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|thebel-block|2f-to-4f",
@@ -44,7 +45,8 @@
      "Cowardly Maya",
      "Merciful Maya",
      "Muttering Tiara"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|thebel-block|5f-first-guardians",
@@ -53,6 +55,9 @@
      "Cowardly Maya",
      "Merciful Maya",
      "Muttering Tiara"
+    ],
+    "fights": [
+     "Venus Eagle 5"
     ]
    },
    {
@@ -65,6 +70,9 @@
      "Magic Hand",
      "Obsessed Cupid",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Grave Beetle 7"
     ]
    },
    {
@@ -77,6 +85,9 @@
      "Magic Hand",
      "Obsessed Cupid",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Dancing Hand 7"
     ]
    },
    {
@@ -90,6 +101,9 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Trance Twins 6"
     ]
    },
    {
@@ -103,6 +117,9 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Rampage Drive 8"
     ]
    },
    {
@@ -116,21 +133,25 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|thebel-block|16f-barrier-and-old-document-01",
     "shadows": [
      "Wealth Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|thebel-block|before-the-full-moon",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|thebel-block|later-wealth-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -211,6 +232,10 @@
      "Soul Dancer",
      "Phantom Mage",
      "Bestial Wheel"
+    ],
+    "fights": [
+     "Phantom Mage 12",
+     "Bestial Wheel 15"
     ]
    },
    {
@@ -219,6 +244,9 @@
      "Treasure Hand",
      "Soul Dancer",
      "Bestial Wheel"
+    ],
+    "fights": [
+     "Crying Table 14"
     ]
    },
    {
@@ -232,6 +260,10 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
+    ],
+    "fights": [
+     "Soul Dancer 11",
+     "Laughing Table 11"
     ]
    },
    {
@@ -245,6 +277,9 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
+    ],
+    "fights": [
+     "Change Relic 17"
     ]
    },
    {
@@ -258,17 +293,20 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|arqa-block|40f-barrier-and-old-document-02",
     "shadows": [
      "Treasure Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|arqa-block|between-the-two-visits",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|arqa-block|41f-to-46f",
@@ -281,6 +319,10 @@
      "Steel Gigas",
      "Haughty Maya",
      "Jealous Cupid"
+    ],
+    "fights": [
+     "Phantom Master 17",
+     "Jealous Cupid 20"
     ]
    },
    {
@@ -288,6 +330,9 @@
     "shadows": [
      "Treasure Hand",
      "Adamant Beetle"
+    ],
+    "fights": [
+     "Golden Beetle 19"
     ]
    },
    {
@@ -300,6 +345,10 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
+    ],
+    "fights": [
+     "Killing Hand 22",
+     "Adamant Beetle 19"
     ]
    },
    {
@@ -312,6 +361,9 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
+    ],
+    "fights": [
+     "Intrepid Knight 26"
     ]
    },
    {
@@ -324,17 +376,20 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|arqa-block|64f-barrier-and-old-document-03",
     "shadows": [
      "Treasure Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|arqa-block|any-time-treasure-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -415,6 +470,11 @@
      "Silent Book",
      "Mach Wheel",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Silent Book 27",
+     "Avenger Knight 30",
+     "Creation Relic 26"
     ]
    },
    {
@@ -427,6 +487,9 @@
      "Silent Book",
      "Mach Wheel",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Furious Gigas 29"
     ]
    },
    {
@@ -443,6 +506,10 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Killer Twins 26",
+     "Ardent Dancer 30"
     ]
    },
    {
@@ -459,6 +526,9 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Fanatic Tower 34"
     ]
    },
    {
@@ -475,7 +545,8 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|yabbashah-block|89f-barrier-and-old-document-04",
@@ -491,11 +562,13 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|yabbashah-block|between-the-two-visits",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|yabbashah-block|90f-to-97f",
@@ -505,6 +578,10 @@
      "Justice Sword",
      "Ice Raven",
      "Mind Dice"
+    ],
+    "fights": [
+     "Ice Raven 33",
+     "Mind Dice 33"
     ]
    },
    {
@@ -514,6 +591,9 @@
      "Insidious Maya",
      "Justice Sword",
      "Mind Dice"
+    ],
+    "fights": [
+     "Magical Magus 38"
     ]
    },
    {
@@ -528,6 +608,12 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Minotaur IV 37",
+     "Jotun of Power 38",
+     "Phantom Lord 36",
+     "Almighty Hand 34"
     ]
    },
    {
@@ -542,6 +628,9 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Natural Dancer 40"
     ]
    },
    {
@@ -556,17 +645,20 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|yabbashah-block|114f-barrier-and-old-document-05",
     "shadows": [
      "Supreme Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|yabbashah-block|any-time-supreme-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -649,6 +741,11 @@
      "Blue Sigil",
      "Champion Knight",
      "Tranquil Idol"
+    ],
+    "fights": [
+     "Tranquil Idol 41",
+     "Killer Drive 41",
+     "Constancy Relic 39"
     ]
    },
    {
@@ -659,6 +756,9 @@
      "Blue Sigil",
      "Champion Knight",
      "Tranquil Idol"
+    ],
+    "fights": [
+     "Arcane Turret 41"
     ]
    },
    {
@@ -674,6 +774,9 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
+    ],
+    "fights": [
+     "Death Twins 42"
     ]
    },
    {
@@ -689,6 +792,9 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
+    ],
+    "fights": [
+     "Sleeping Table 50"
     ]
    },
    {
@@ -704,13 +810,15 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|tziah-block|139f-barrier-and-old-document-06",
     "shadows": [
      "Opulent Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|tziah-block|140f-to-145f",
@@ -722,6 +830,11 @@
      "Order Giant",
      "Death Seeker",
      "Solid Castle"
+    ],
+    "fights": [
+     "Flowing Sand 48",
+     "Liberating Idol 47",
+     "Death Seeker 49"
     ]
    },
    {
@@ -734,6 +847,9 @@
      "Order Giant",
      "Death Seeker",
      "Solid Castle"
+    ],
+    "fights": [
+     "Hell Knight 48"
     ]
    },
    {
@@ -750,6 +866,12 @@
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
+    ],
+    "fights": [
+     "Minotaur III 55",
+     "Hakurou Musha 54",
+     "Mighty Cyclops 56",
+     "Growth Relic 50"
     ]
    },
    {
@@ -764,6 +886,9 @@
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
+    ],
+    "fights": [
+     "Mythical Gigas 50"
     ]
    },
    {
@@ -778,17 +903,20 @@
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|tziah-block|164f-barrier-and-old-document-07",
     "shadows": [
      "Opulent Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|tziah-block|any-time-opulent-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -872,6 +1000,12 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Mighty Beast 57",
+     "Crazy Twins 56",
+     "Scarlet Turret 58",
+     "Kaiden Musha 57"
     ]
    },
    {
@@ -883,6 +1017,9 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Judgement Sword 54"
     ]
    },
    {
@@ -894,13 +1031,17 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|harabah-block|180f-second-guardians",
     "shadows": [
      "Luxury Hand",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Stasis Giant 58"
     ]
    },
    {
@@ -914,12 +1055,20 @@
      "Power Castle",
      "Red Sigil",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Hell Knight 60",
+     "Red Sigil 61",
+     "Immoral Snake 59"
     ]
    },
    {
     "key": "p3fes|harabah-block|190f-third-guardian",
     "shadows": [
      "Luxury Hand"
+    ],
+    "fights": [
+     "Phantom King 57"
     ]
    },
    {
@@ -931,12 +1080,20 @@
      "Curse Dice",
      "Fate Seeker",
      "Pistil Mother"
+    ],
+    "fights": [
+     "Pistil Mother 63",
+     "Fate Seeker 62",
+     "Jotun of Blood 66"
     ]
    },
    {
     "key": "p3fes|harabah-block|201f-fourth-guardians",
     "shadows": [
      "Luxury Hand"
+    ],
+    "fights": [
+     "Royal Dancer 61"
     ]
    },
    {
@@ -948,6 +1105,11 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
+    ],
+    "fights": [
+     "Perpetual Sand 65",
+     "Prime Magus 65",
+     "Mad Cyclops 66"
     ]
    },
    {
@@ -959,6 +1121,9 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
+    ],
+    "fights": [
+     "Reckoning Dice 62"
     ]
    },
    {
@@ -970,17 +1135,20 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|harabah-block|214f-barrier-and-old-document-08",
     "shadows": [
      "Luxury Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|harabah-block|any-time-luxury-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1067,7 +1235,8 @@
   "steps": [
    {
     "key": "p3fes|adamah-block|before-it-opens",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|215f-to-219f",
@@ -1078,6 +1247,12 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
+    ],
+    "fights": [
+     "Death Dice 66",
+     "Death Castle 68",
+     "Slaughter Drive 66",
+     "Onnen Musha 70"
     ]
    },
    {
@@ -1089,6 +1264,9 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
+    ],
+    "fights": [
+     "Noble Seeker 63"
     ]
    },
    {
@@ -1100,12 +1278,16 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|228f-second-guardians",
     "shadows": [
      "Glorious Hand"
+    ],
+    "fights": [
+     "Carnal Snake 67"
     ]
    },
    {
@@ -1119,12 +1301,20 @@
      "Daring Gigas",
      "Infinite Sand",
      "Minotaur II"
+    ],
+    "fights": [
+     "Minotaur II 71",
+     "Royal Dancer 69",
+     "Infinite Sand 71"
     ]
    },
    {
     "key": "p3fes|adamah-block|236f-third-guardian",
     "shadows": [
      "Glorious Hand"
+    ],
+    "fights": [
+     "World Balance 72"
     ]
    },
    {
@@ -1139,6 +1329,11 @@
      "Carnal Snake",
      "Nemean Beast",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jotun of Evil 77",
+     "Wicked Turret 75",
+     "Nemean Beast 76"
     ]
    },
    {
@@ -1153,6 +1348,9 @@
      "Carnal Snake",
      "Nemean Beast",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Fierce Cyclops 71"
     ]
    },
    {
@@ -1169,6 +1367,10 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Minotaur I 74",
+     "Jotun of Evil 77"
     ]
    },
    {
@@ -1185,6 +1387,9 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jotun of Grief 73"
     ]
    },
    {
@@ -1201,7 +1406,8 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|254f-barrier",
@@ -1217,11 +1423,13 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|before-the-last-night",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|255f-to-257f",
@@ -1236,7 +1444,8 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|258f-first-fight-of-the-last-night",
@@ -1251,6 +1460,9 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jin Shirato 74"
     ]
    },
    {
@@ -1266,23 +1478,32 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|262f-second-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Takaya Sakaki 75"
+    ]
    },
    {
     "key": "p3fes|adamah-block|263f-last-stop",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|adamah-block|the-top",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nyx Avatar 76"
+    ]
    },
    {
     "key": "p3fes|adamah-block|any-time-requests",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1335,19 +1556,32 @@
   "steps": [
    {
     "key": "p3fes|monad|how-to-open-it",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|monad|floors-1-to-5",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Acheron Seeker 96",
+     "Void Giant 98",
+     "Vehement Idol 89",
+     "White Sigil 92"
+    ]
    },
    {
     "key": "p3fes|monad|floors-6-to-9",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chaos Cyclops 98"
+    ]
    },
    {
     "key": "p3fes|monad|floor-10",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Elizabeth / Theodore 99"
+    ]
    }
   ],
   "status": {
@@ -1398,7 +1632,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-malebolge|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-malebolge|1f-to-7f",
@@ -1409,11 +1644,18 @@
      "Justice Sword",
      "Wild Beast",
      "Stoic Snake"
+    ],
+    "fights": [
+     "Stoic Snake 30"
     ]
    },
    {
     "key": "p3fes|the-answer-malebolge|8f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Visceral Maya 29",
+     "Immortal Gigas 30"
+    ]
    },
    {
     "key": "p3fes|the-answer-malebolge|9f-to-14f",
@@ -1422,11 +1664,13 @@
      "Vicious Raven",
      "Sky Balance",
      "Creation Relic"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-malebolge|15f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1483,7 +1727,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-cocytus|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-cocytus|1f-to-8f",
@@ -1497,11 +1742,20 @@
      "Elegant Mother",
      "Tranquil Idol",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Elegant Mother 33",
+     "Avenger Knight 35",
+     "Obsessed Cupid 31"
     ]
    },
    {
     "key": "p3fes|the-answer-cocytus|9f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Soul Dancer 35",
+     "Brilliant Cyclops 37"
+    ]
    },
    {
     "key": "p3fes|the-answer-cocytus|10f-to-14f",
@@ -1513,11 +1767,16 @@
      "Heat Balance",
      "Dogmatic Tower",
      "Blue Sigil"
+    ],
+    "fights": [
+     "Blue Sigil 38",
+     "Imprudent Maya 34"
     ]
    },
    {
     "key": "p3fes|the-answer-cocytus|15f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1583,7 +1842,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-caina|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-caina|1f-to-6f",
@@ -1596,11 +1856,19 @@
      "Champion Knight",
      "Jotun of Power",
      "Royal Dancer"
+    ],
+    "fights": [
+     "Jotun of Power 40",
+     "Royal Dancer 41"
     ]
    },
    {
     "key": "p3fes|the-answer-caina|7f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Death Castle 38",
+     "El Dorado Beast 40"
+    ]
    },
    {
     "key": "p3fes|the-answer-caina|8f-to-13f",
@@ -1614,19 +1882,30 @@
      "Burning Beetle",
      "Grave Beetle",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Grave Beetle 44",
+     "Burning Beetle 44",
+     "Mach Wheel 41"
     ]
    },
    {
     "key": "p3fes|the-answer-caina|14f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Merciless Maya 40",
+     "Harem Dancer 44"
+    ]
    },
    {
     "key": "p3fes|the-answer-caina|15f-to-19f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-caina|20f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1701,7 +1980,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-antenora|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-antenora|1f-to-9f",
@@ -1716,11 +1996,21 @@
      "Flowing Sand",
      "Liberating Idol",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Minotaur IV 46",
+     "Hell Knight 45",
+     "Affection Relic 49"
     ]
    },
    {
     "key": "p3fes|the-answer-antenora|10f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Judgement Sword 48",
+     "Brave Wheel 47",
+     "Ice Raven 49"
+    ]
    },
    {
     "key": "p3fes|the-answer-antenora|11f-to-19f",
@@ -1735,19 +2025,32 @@
      "Red Sigil",
      "Regal Mother",
      "Stasis Giant"
+    ],
+    "fights": [
+     "Red Sigil 50",
+     "Death Dice 49",
+     "Death Seeker 48",
+     "Berserk Turret 52"
     ]
    },
    {
     "key": "p3fes|the-answer-antenora|20f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Wrathful Book 50",
+     "Primitive Idol 50",
+     "Shouting Tiara 50"
+    ]
    },
    {
     "key": "p3fes|the-answer-antenora|21f-to-24f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-antenora|25f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1816,7 +2119,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-ptolomea|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-ptolomea|1f-to-7f",
@@ -1829,11 +2133,22 @@
      "Immoral Snake",
      "Magical Magus",
      "Pistil Mother"
+    ],
+    "fights": [
+     "Adamant Beetle 50",
+     "Pistil Mother 53",
+     "Ardent Dancer 50",
+     "Scarlet Turret 55"
     ]
    },
    {
     "key": "p3fes|the-answer-ptolomea|8f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Cowardly Maya 55",
+     "Wondrous Magus 55",
+     "Crying Table 55"
+    ]
    },
    {
     "key": "p3fes|the-answer-ptolomea|9f-to-16f",
@@ -1850,19 +2165,29 @@
      "Vehement Idol",
      "Bestial Wheel",
      "Minotaur III"
+    ],
+    "fights": [
+     "Bestial Wheel 57",
+     "Phantom Lord 54",
+     "Minotaur III 61"
     ]
    },
    {
     "key": "p3fes|the-answer-ptolomea|17f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Neo Minotaur 58"
+    ]
    },
    {
     "key": "p3fes|the-answer-ptolomea|18f-to-24f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-ptolomea|25f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -1932,7 +2257,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-judecca|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-judecca|1f-to-7f",
@@ -1948,11 +2274,21 @@
      "Harmony Giant",
      "Minotaur II",
      "Phantom Hero"
+    ],
+    "fights": [
+     "Minotaur II 60",
+     "World Balance 57",
+     "Noble Seeker 56",
+     "Phantom Hero 64"
     ]
    },
    {
     "key": "p3fes|the-answer-judecca|8f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Slaughter Drive 62",
+     "Spastic Turret 62"
+    ]
    },
    {
     "key": "p3fes|the-answer-judecca|9f-to-16f",
@@ -1969,19 +2305,31 @@
      "Power Castle",
      "Mythical Gigas",
      "Loss Giant"
+    ],
+    "fights": [
+     "Mythical Gigas 65",
+     "Hakurou Musha 61",
+     "Fate Seeker 60",
+     "Loss Giant 67"
     ]
    },
    {
     "key": "p3fes|the-answer-judecca|17f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Conceited Maya 63",
+     "Jotun of Blood 63"
+    ]
    },
    {
     "key": "p3fes|the-answer-judecca|18f-to-24f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-judecca|25f-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -2066,7 +2414,8 @@
   "steps": [
    {
     "key": "p3fes|the-answer-empyrean|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-empyrean|1f-to-8f",
@@ -2084,11 +2433,21 @@
      "Natural Dancer",
      "Intrepid Knight",
      "Grudge Tower"
+    ],
+    "fights": [
+     "Grand Magus 65",
+     "Change Relic 68",
+     "Fanatic Tower 67",
+     "Grudge Tower 70"
     ]
    },
    {
     "key": "p3fes|the-answer-empyrean|9f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Acheron Seeker 70",
+     "Rebellious Cyclops 70"
+    ]
    },
    {
     "key": "p3fes|the-answer-empyrean|10f-to-18f",
@@ -2109,23 +2468,43 @@
      "Mighty Cyclops",
      "Rampage Drive",
      "Indolent Maya A"
+    ],
+    "fights": [
+     "Minotaur I 70",
+     "Jotun of Grief 74",
+     "Reckoning Dice 73",
+     "Phantom King 72",
+     "Rampage Drive 75"
     ]
    },
    {
     "key": "p3fes|the-answer-empyrean|19f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Tenjin Musha 77",
+     "Kaiden Musha 76",
+     "Onnen Musha 76"
+    ]
    },
    {
     "key": "p3fes|the-answer-empyrean|20f-to-26f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chaos Cyclops 75",
+     "Mighty Cyclops 75"
+    ]
    },
    {
     "key": "p3fes|the-answer-empyrean|before-the-last-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-empyrean|27f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "??? 76"
+    ]
    }
   ],
   "status": {
@@ -2171,23 +2550,39 @@
   "steps": [
    {
     "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|preparation",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|first-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Ken Amada 77",
+     "Akihiko Sanada 77"
+    ]
    },
    {
     "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|second-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Koromaru 77",
+     "Junpei Iori 77"
+    ]
    },
    {
     "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|third-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Mitsuru Kirijo 77",
+     "Yukari Takeba 77"
+    ]
    },
    {
     "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|the-last-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Erebus 80"
+    ]
    }
   ],
   "status": {
@@ -2238,7 +2633,8 @@
   "steps": [
    {
     "key": "p3p|thebel-block|before-the-first-climb",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|thebel-block|2f-to-4f",
@@ -2247,7 +2643,8 @@
      "Cowardly Maya",
      "Merciful Maya",
      "Muttering Tiara"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|thebel-block|5f-first-guardians",
@@ -2256,6 +2653,9 @@
      "Cowardly Maya",
      "Merciful Maya",
      "Muttering Tiara"
+    ],
+    "fights": [
+     "Venus Eagle 5"
     ]
    },
    {
@@ -2268,6 +2668,9 @@
      "Magic Hand",
      "Obsessed Cupid",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Grave Beetle 7"
     ]
    },
    {
@@ -2280,6 +2683,9 @@
      "Magic Hand",
      "Obsessed Cupid",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Dancing Hand 7"
     ]
    },
    {
@@ -2293,6 +2699,9 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Trance Twins 6"
     ]
    },
    {
@@ -2306,6 +2715,9 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Rampage Drive 8"
     ]
    },
    {
@@ -2319,21 +2731,25 @@
      "Obsessed Cupid",
      "Trance Twins",
      "Grave Beetle"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|thebel-block|16f-barrier-and-old-document-01",
     "shadows": [
      "Wealth Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|thebel-block|before-the-full-moon",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|thebel-block|later-wealth-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -2414,6 +2830,10 @@
      "Soul Dancer",
      "Phantom Mage",
      "Bestial Wheel"
+    ],
+    "fights": [
+     "Phantom Mage 12",
+     "Bestial Wheel 15"
     ]
    },
    {
@@ -2422,6 +2842,9 @@
      "Treasure Hand",
      "Soul Dancer",
      "Bestial Wheel"
+    ],
+    "fights": [
+     "Crying Table 14"
     ]
    },
    {
@@ -2435,6 +2858,10 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
+    ],
+    "fights": [
+     "Soul Dancer 11",
+     "Laughing Table 11"
     ]
    },
    {
@@ -2448,6 +2875,9 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
+    ],
+    "fights": [
+     "Change Relic 17"
     ]
    },
    {
@@ -2461,20 +2891,23 @@
      "Bestial Wheel",
      "Spurious Book",
      "Vicious Raven"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|arqa-block|40f-barrier-and-old-document-02",
     "shadows": [
      "Treasure Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|arqa-block|between-the-two-visits",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
-    "key": "p3p|arqa-block|41f-to-44f",
+    "key": "p3p|arqa-block|41f-to-46f-missing-person-on-45f",
     "shadows": [
      "Treasure Hand",
      "Phantom Master",
@@ -2484,19 +2917,10 @@
      "Steel Gigas",
      "Haughty Maya",
      "Jealous Cupid"
-    ]
-   },
-   {
-    "key": "p3p|arqa-block|45f-missing-person",
-    "shadows": [
-     "Treasure Hand",
-     "Phantom Master",
-     "Sky Balance",
-     "Bronze Dice",
-     "Adamant Beetle",
-     "Steel Gigas",
-     "Haughty Maya",
-     "Jealous Cupid"
+    ],
+    "fights": [
+     "Phantom Master 17",
+     "Jealous Cupid 20"
     ]
    },
    {
@@ -2504,10 +2928,13 @@
     "shadows": [
      "Treasure Hand",
      "Adamant Beetle"
+    ],
+    "fights": [
+     "Golden Beetle 19"
     ]
    },
    {
-    "key": "p3p|arqa-block|48f-to-50f",
+    "key": "p3p|arqa-block|48f-to-58f-missing-person-on-51f",
     "shadows": [
      "Treasure Hand",
      "Adamant Beetle",
@@ -2516,30 +2943,10 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
-    ]
-   },
-   {
-    "key": "p3p|arqa-block|51f-missing-person",
-    "shadows": [
-     "Treasure Hand",
-     "Adamant Beetle",
-     "Crying Table",
-     "Maniacal Book",
-     "Killing Hand",
-     "Dark Eagle",
-     "Enslaved Beast"
-    ]
-   },
-   {
-    "key": "p3p|arqa-block|52f-to-58f",
-    "shadows": [
-     "Treasure Hand",
-     "Adamant Beetle",
-     "Crying Table",
-     "Maniacal Book",
-     "Killing Hand",
-     "Dark Eagle",
-     "Enslaved Beast"
+    ],
+    "fights": [
+     "Killing Hand 22",
+     "Adamant Beetle 19"
     ]
    },
    {
@@ -2552,10 +2959,13 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
+    ],
+    "fights": [
+     "Intrepid Knight 26"
     ]
    },
    {
-    "key": "p3p|arqa-block|61f-missing-person",
+    "key": "p3p|arqa-block|60f-to-63f-missing-person-on-61f",
     "shadows": [
      "Treasure Hand",
      "Adamant Beetle",
@@ -2564,17 +2974,20 @@
      "Killing Hand",
      "Dark Eagle",
      "Enslaved Beast"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|arqa-block|64f-barrier-and-old-document-03",
     "shadows": [
      "Treasure Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|arqa-block|any-time-treasure-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -2645,7 +3058,7 @@
   "loot": 30,
   "steps": [
    {
-    "key": "p3p|yabbashah-block|65f-to-68f",
+    "key": "p3p|yabbashah-block|65f-to-71f-missing-person-on-69f",
     "shadows": [
      "Supreme Hand",
      "Indolent Maya",
@@ -2655,19 +3068,11 @@
      "Silent Book",
      "Mach Wheel",
      "Avenger Knight"
-    ]
-   },
-   {
-    "key": "p3p|yabbashah-block|69f-missing-person",
-    "shadows": [
-     "Supreme Hand",
-     "Indolent Maya",
-     "Killer Twins",
-     "Dogmatic Tower",
-     "Lustful Snake",
-     "Silent Book",
-     "Mach Wheel",
-     "Avenger Knight"
+    ],
+    "fights": [
+     "Silent Book 27",
+     "Avenger Knight 30",
+     "Creation Relic 26"
     ]
    },
    {
@@ -2680,10 +3085,13 @@
      "Silent Book",
      "Mach Wheel",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Furious Gigas 29"
     ]
    },
    {
-    "key": "p3p|yabbashah-block|73f-to-82f",
+    "key": "p3p|yabbashah-block|73f-to-84f-missing-person-on-83f",
     "shadows": [
      "Supreme Hand",
      "Indolent Maya",
@@ -2696,22 +3104,10 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
-    ]
-   },
-   {
-    "key": "p3p|yabbashah-block|83f-missing-person",
-    "shadows": [
-     "Supreme Hand",
-     "Indolent Maya",
-     "Killer Twins",
-     "Lustful Snake",
-     "Silent Book",
-     "Devoted Cupid",
-     "Mach Wheel",
-     "Golden Beetle",
-     "Jupiter Eagle",
-     "Ardent Dancer",
-     "Avenger Knight"
+    ],
+    "fights": [
+     "Killer Twins 26",
+     "Ardent Dancer 30"
     ]
    },
    {
@@ -2728,6 +3124,9 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
+    ],
+    "fights": [
+     "Fanatic Tower 34"
     ]
    },
    {
@@ -2744,7 +3143,8 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|yabbashah-block|89f-barrier-and-old-document-04",
@@ -2760,30 +3160,26 @@
      "Jupiter Eagle",
      "Ardent Dancer",
      "Avenger Knight"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|yabbashah-block|between-the-two-visits",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
-    "key": "p3p|yabbashah-block|90f-to-94f",
+    "key": "p3p|yabbashah-block|90f-to-97f-missing-person-on-95f",
     "shadows": [
      "Supreme Hand",
      "Insidious Maya",
      "Justice Sword",
      "Ice Raven",
      "Mind Dice"
-    ]
-   },
-   {
-    "key": "p3p|yabbashah-block|95f-missing-person",
-    "shadows": [
-     "Supreme Hand",
-     "Insidious Maya",
-     "Justice Sword",
-     "Ice Raven",
-     "Mind Dice"
+    ],
+    "fights": [
+     "Ice Raven 33",
+     "Mind Dice 33"
     ]
    },
    {
@@ -2793,10 +3189,13 @@
      "Insidious Maya",
      "Justice Sword",
      "Mind Dice"
+    ],
+    "fights": [
+     "Magical Magus 38"
     ]
    },
    {
-    "key": "p3p|yabbashah-block|99f-to-109f",
+    "key": "p3p|yabbashah-block|99f-to-109f-missing-people-on-101f-and-108f",
     "shadows": [
      "Supreme Hand",
      "Insidious Maya",
@@ -2807,33 +3206,12 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
-    ]
-   },
-   {
-    "key": "p3p|yabbashah-block|101f-missing-person",
-    "shadows": [
-     "Supreme Hand",
-     "Insidious Maya",
-     "Justice Sword",
-     "Mind Dice",
-     "Almighty Hand",
-     "Furious Gigas",
-     "Phantom Lord",
-     "Minotaur IV"
-    ]
-   },
-   {
-    "key": "p3p|yabbashah-block|108f-missing-person",
-    "shadows": [
-     "Supreme Hand",
-     "Insidious Maya",
-     "Justice Sword",
-     "Mind Dice",
-     "Almighty Hand",
-     "Shouting Tiara",
-     "Furious Gigas",
-     "Phantom Lord",
-     "Minotaur IV"
+    ],
+    "fights": [
+     "Minotaur IV 37",
+     "Jotun of Power 38",
+     "Phantom Lord 36",
+     "Almighty Hand 34"
     ]
    },
    {
@@ -2848,6 +3226,9 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Natural Dancer 40"
     ]
    },
    {
@@ -2862,17 +3243,20 @@
      "Furious Gigas",
      "Phantom Lord",
      "Minotaur IV"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|yabbashah-block|114f-barrier-and-old-document-05",
     "shadows": [
      "Supreme Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|yabbashah-block|any-time-supreme-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -2948,23 +3332,18 @@
   "loot": 30,
   "steps": [
    {
-    "key": "p3p|tziah-block|115f-to-119f",
+    "key": "p3p|tziah-block|115f-to-121f-missing-person-on-120f",
     "shadows": [
      "Opulent Hand",
      "Ill-fated Maya",
      "Blue Sigil",
      "Champion Knight",
      "Tranquil Idol"
-    ]
-   },
-   {
-    "key": "p3p|tziah-block|120f-missing-person",
-    "shadows": [
-     "Opulent Hand",
-     "Ill-fated Maya",
-     "Blue Sigil",
-     "Champion Knight",
-     "Tranquil Idol"
+    ],
+    "fights": [
+     "Tranquil Idol 41",
+     "Killer Drive 41",
+     "Constancy Relic 39"
     ]
    },
    {
@@ -2975,10 +3354,13 @@
      "Blue Sigil",
      "Champion Knight",
      "Tranquil Idol"
+    ],
+    "fights": [
+     "Arcane Turret 41"
     ]
    },
    {
-    "key": "p3p|tziah-block|123f-to-130f",
+    "key": "p3p|tziah-block|123f-to-134f-missing-person-on-131f",
     "shadows": [
      "Opulent Hand",
      "Ill-fated Maya",
@@ -2990,21 +3372,9 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
-    ]
-   },
-   {
-    "key": "p3p|tziah-block|131f-missing-person",
-    "shadows": [
-     "Opulent Hand",
-     "Ill-fated Maya",
-     "Blue Sigil",
-     "Champion Knight",
-     "Tranquil Idol",
-     "Death Twins",
-     "Writhing Tiara",
-     "Elegant Mother",
-     "Magical Magus",
-     "Brave Wheel"
+    ],
+    "fights": [
+     "Death Twins 42"
     ]
    },
    {
@@ -3020,10 +3390,13 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
+    ],
+    "fights": [
+     "Sleeping Table 50"
     ]
    },
    {
-    "key": "p3p|tziah-block|137f-missing-person",
+    "key": "p3p|tziah-block|136f-to-138f-missing-person-on-137f",
     "shadows": [
      "Opulent Hand",
      "Ill-fated Maya",
@@ -3035,13 +3408,15 @@
      "Elegant Mother",
      "Magical Magus",
      "Brave Wheel"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|tziah-block|139f-barrier-and-old-document-06",
     "shadows": [
      "Opulent Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|tziah-block|140f-to-145f",
@@ -3053,6 +3428,11 @@
      "Order Giant",
      "Death Seeker",
      "Solid Castle"
+    ],
+    "fights": [
+     "Flowing Sand 48",
+     "Liberating Idol 47",
+     "Death Seeker 49"
     ]
    },
    {
@@ -3065,10 +3445,13 @@
      "Order Giant",
      "Death Seeker",
      "Solid Castle"
+    ],
+    "fights": [
+     "Hell Knight 48"
     ]
    },
    {
-    "key": "p3p|tziah-block|149f-missing-person",
+    "key": "p3p|tziah-block|147f-to-159f-missing-people-on-149f-152f-and-158f",
     "shadows": [
      "Opulent Hand",
      "Liberating Idol",
@@ -3076,49 +3459,17 @@
      "Flowing Sand",
      "Order Giant",
      "Death Seeker",
-     "Solid Castle"
-    ]
-   },
-   {
-    "key": "p3p|tziah-block|151f-to-159f",
-    "shadows": [
-     "Opulent Hand",
-     "Liberating Idol",
-     "Visceral Maya",
-     "Order Giant",
-     "Death Seeker",
+     "Solid Castle",
      "Conviction Sword",
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
-    ]
-   },
-   {
-    "key": "p3p|tziah-block|152f-missing-person",
-    "shadows": [
-     "Opulent Hand",
-     "Liberating Idol",
-     "Visceral Maya",
-     "Order Giant",
-     "Death Seeker",
-     "Conviction Sword",
-     "Wondrous Magus",
-     "Regal Mother",
-     "Minotaur III"
-    ]
-   },
-   {
-    "key": "p3p|tziah-block|158f-missing-person",
-    "shadows": [
-     "Opulent Hand",
-     "Liberating Idol",
-     "Visceral Maya",
-     "Order Giant",
-     "Death Seeker",
-     "Conviction Sword",
-     "Wondrous Magus",
-     "Regal Mother",
-     "Minotaur III"
+    ],
+    "fights": [
+     "Minotaur III 55",
+     "Hakurou Musha 54",
+     "Mighty Cyclops 56",
+     "Growth Relic 50"
     ]
    },
    {
@@ -3133,6 +3484,9 @@
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
+    ],
+    "fights": [
+     "Mythical Gigas 50"
     ]
    },
    {
@@ -3147,17 +3501,20 @@
      "Wondrous Magus",
      "Regal Mother",
      "Minotaur III"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|tziah-block|164f-barrier-and-old-document-07",
     "shadows": [
      "Opulent Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|tziah-block|any-time-opulent-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -3233,7 +3590,7 @@
   "loot": 28,
   "steps": [
    {
-    "key": "p3p|harabah-block|165f-to-167f",
+    "key": "p3p|harabah-block|165f-to-170f-missing-person-on-168f",
     "shadows": [
      "Luxury Hand",
      "Imprudent Maya",
@@ -3241,17 +3598,12 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
-    ]
-   },
-   {
-    "key": "p3p|harabah-block|168f-missing-person",
-    "shadows": [
-     "Luxury Hand",
-     "Imprudent Maya",
-     "Apostate Tower",
-     "Crazy Twins",
-     "Mighty Beast",
-     "Ruinous Idol"
+    ],
+    "fights": [
+     "Mighty Beast 57",
+     "Crazy Twins 56",
+     "Scarlet Turret 58",
+     "Kaiden Musha 57"
     ]
    },
    {
@@ -3263,10 +3615,13 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Judgement Sword 54"
     ]
    },
    {
-    "key": "p3p|harabah-block|175f-missing-person",
+    "key": "p3p|harabah-block|172f-to-179f-missing-person-on-175f",
     "shadows": [
      "Luxury Hand",
      "Imprudent Maya",
@@ -3274,28 +3629,21 @@
      "Crazy Twins",
      "Mighty Beast",
      "Ruinous Idol"
-    ]
-   },
-   {
-    "key": "p3p|harabah-block|176f-to-179f",
-    "shadows": [
-     "Luxury Hand",
-     "Imprudent Maya",
-     "Apostate Tower",
-     "Crazy Twins",
-     "Mighty Beast",
-     "Ruinous Idol"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|harabah-block|180f-second-guardians",
     "shadows": [
      "Luxury Hand",
      "Ruinous Idol"
+    ],
+    "fights": [
+     "Stasis Giant 58"
     ]
    },
    {
-    "key": "p3p|harabah-block|181f-to-184f",
+    "key": "p3p|harabah-block|181f-to-189f-missing-person-on-185f",
     "shadows": [
      "Luxury Hand",
      "Gracious Cupid",
@@ -3305,25 +3653,20 @@
      "Power Castle",
      "Red Sigil",
      "Ruinous Idol"
-    ]
-   },
-   {
-    "key": "p3p|harabah-block|185f-missing-person",
-    "shadows": [
-     "Luxury Hand",
-     "Gracious Cupid",
-     "Battle Wheel",
-     "Immoral Snake",
-     "Hell Knight",
-     "Power Castle",
-     "Red Sigil",
-     "Ruinous Idol"
+    ],
+    "fights": [
+     "Hell Knight 60",
+     "Red Sigil 61",
+     "Immoral Snake 59"
     ]
    },
    {
     "key": "p3p|harabah-block|190f-third-guardian",
     "shadows": [
      "Luxury Hand"
+    ],
+    "fights": [
+     "Phantom King 57"
     ]
    },
    {
@@ -3335,16 +3678,24 @@
      "Curse Dice",
      "Fate Seeker",
      "Pistil Mother"
+    ],
+    "fights": [
+     "Pistil Mother 63",
+     "Fate Seeker 62",
+     "Jotun of Blood 66"
     ]
    },
    {
     "key": "p3p|harabah-block|201f-fourth-guardians",
     "shadows": [
      "Luxury Hand"
+    ],
+    "fights": [
+     "Royal Dancer 61"
     ]
    },
    {
-    "key": "p3p|harabah-block|202f-to-210f",
+    "key": "p3p|harabah-block|202f-to-210f-missing-person-on-203f",
     "shadows": [
      "Luxury Hand",
      "Iron Dice",
@@ -3352,17 +3703,11 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
-    ]
-   },
-   {
-    "key": "p3p|harabah-block|203f-missing-person",
-    "shadows": [
-     "Luxury Hand",
-     "Iron Dice",
-     "Judgement Sword",
-     "Perpetual Sand",
-     "Prime Magus",
-     "Stasis Giant"
+    ],
+    "fights": [
+     "Perpetual Sand 65",
+     "Prime Magus 65",
+     "Mad Cyclops 66"
     ]
    },
    {
@@ -3374,6 +3719,9 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
+    ],
+    "fights": [
+     "Reckoning Dice 62"
     ]
    },
    {
@@ -3385,17 +3733,20 @@
      "Perpetual Sand",
      "Prime Magus",
      "Stasis Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|harabah-block|214f-barrier-and-old-document-08",
     "shadows": [
      "Luxury Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|harabah-block|any-time-luxury-hand",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -3482,7 +3833,8 @@
   "steps": [
    {
     "key": "p3p|adamah-block|before-it-opens",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|215f-to-219f",
@@ -3493,6 +3845,12 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
+    ],
+    "fights": [
+     "Death Dice 66",
+     "Death Castle 68",
+     "Slaughter Drive 66",
+     "Onnen Musha 70"
     ]
    },
    {
@@ -3504,10 +3862,13 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
+    ],
+    "fights": [
+     "Noble Seeker 63"
     ]
    },
    {
-    "key": "p3p|adamah-block|221f-to-223f",
+    "key": "p3p|adamah-block|221f-to-227f-missing-person-on-224f",
     "shadows": [
      "Glorious Hand",
      "Amenti Raven",
@@ -3515,23 +3876,16 @@
      "Death Dice",
      "Green Sigil",
      "Death Castle"
-    ]
-   },
-   {
-    "key": "p3p|adamah-block|224f-missing-person",
-    "shadows": [
-     "Glorious Hand",
-     "Amenti Raven",
-     "Bigoted Maya",
-     "Death Dice",
-     "Green Sigil",
-     "Death Castle"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|228f-second-guardians",
     "shadows": [
      "Glorious Hand"
+    ],
+    "fights": [
+     "Carnal Snake 67"
     ]
    },
    {
@@ -3545,12 +3899,20 @@
      "Daring Gigas",
      "Infinite Sand",
      "Minotaur II"
+    ],
+    "fights": [
+     "Minotaur II 71",
+     "Royal Dancer 69",
+     "Infinite Sand 71"
     ]
    },
    {
     "key": "p3p|adamah-block|236f-third-guardian",
     "shadows": [
      "Glorious Hand"
+    ],
+    "fights": [
+     "World Balance 72"
     ]
    },
    {
@@ -3565,6 +3927,11 @@
      "Carnal Snake",
      "Nemean Beast",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jotun of Evil 77",
+     "Wicked Turret 75",
+     "Nemean Beast 76"
     ]
    },
    {
@@ -3579,10 +3946,13 @@
      "Carnal Snake",
      "Nemean Beast",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Fierce Cyclops 71"
     ]
    },
    {
-    "key": "p3p|adamah-block|245f-to-249f",
+    "key": "p3p|adamah-block|245f-to-251f-missing-person-on-250f",
     "shadows": [
      "Glorious Hand",
      "Devious Maya",
@@ -3595,22 +3965,10 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
-   },
-   {
-    "key": "p3p|adamah-block|250f-missing-person",
-    "shadows": [
-     "Glorious Hand",
-     "Devious Maya",
-     "Wrathful Book",
-     "Emperor Beetle",
-     "Platinum Dice",
-     "Eternal Eagle",
-     "Minotaur I",
-     "Carnal Snake",
-     "Nemean Beast",
-     "Noble Seeker",
-     "Harmony Giant"
+    ],
+    "fights": [
+     "Minotaur I 74",
+     "Jotun of Evil 77"
     ]
    },
    {
@@ -3627,7 +3985,27 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jotun of Grief 73"
     ]
+   },
+   {
+    "key": "p3p|adamah-block|253f",
+    "shadows": [
+     "Glorious Hand",
+     "Devious Maya",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Minotaur I",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Noble Seeker",
+     "Harmony Giant"
+    ],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|254f-barrier",
@@ -3643,11 +4021,13 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|before-the-last-night",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|255f-to-257f",
@@ -3662,7 +4042,8 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|258f-first-fight-of-the-last-night",
@@ -3677,6 +4058,9 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
+    ],
+    "fights": [
+     "Jin Shirato 74"
     ]
    },
    {
@@ -3692,23 +4076,32 @@
      "Nemean Beast",
      "Noble Seeker",
      "Harmony Giant"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|262f-second-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Takaya Sakaki 75"
+    ]
    },
    {
     "key": "p3p|adamah-block|263f-last-stop",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|adamah-block|the-top",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nyx Avatar 76"
+    ]
    },
    {
     "key": "p3p|adamah-block|any-time-requests",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -3759,19 +4152,32 @@
   "steps": [
    {
     "key": "p3p|monad|how-to-open-it",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|monad|floors-1-to-5",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Acheron Seeker 96",
+     "Void Giant 98",
+     "Vehement Idol 89",
+     "White Sigil 92"
+    ]
    },
    {
     "key": "p3p|monad|floors-6-to-9",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chaos Cyclops 98"
+    ]
    },
    {
     "key": "p3p|monad|floor-10",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Elizabeth / Theodore 99"
+    ]
    }
   ],
   "status": {
@@ -3831,63 +4237,106 @@
   "steps": [
    {
     "key": "p3p|vision-quest|paradigm-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3p|vision-quest|priestess-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Priestess (Vision Quest) 60"
+    ]
    },
    {
     "key": "p3p|vision-quest|empress-and-emperor-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Emperor & Empress (Vision Quest) 65"
+    ]
    },
    {
     "key": "p3p|vision-quest|hierophant-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hierophant (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|lovers-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Lovers (Vision Quest) 75"
+    ]
    },
    {
     "key": "p3p|vision-quest|chariot-and-justice-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chariot & Justice (Vision Quest) 80"
+    ]
    },
    {
     "key": "p3p|vision-quest|hermit-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hermit (Vision Quest) 85"
+    ]
    },
    {
     "key": "p3p|vision-quest|fortune-and-strength-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fortune & Strength (Vision Quest) 90"
+    ]
    },
    {
     "key": "p3p|vision-quest|hanged-man-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hanged Man (Vision Quest) 95"
+    ]
    },
    {
     "key": "p3p|vision-quest|power-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Power Guardians (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|magic-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Magic Guardians (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|resistance-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Resistance Guardians (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|speed-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Speed Guardian (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|luck-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Luck Guardian (Vision Quest) 70"
+    ]
    },
    {
     "key": "p3p|vision-quest|pandora-s-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Margaret (Vision Quest) 99"
+    ]
    }
   ],
   "status": {
@@ -3940,11 +4389,13 @@
   "steps": [
    {
     "key": "p3r|thebel-block|before-the-first-climb-4-20-and-4-21",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|1f-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|2f-to-4f",
@@ -3952,7 +4403,8 @@
      "Cowardly Maya",
      "Merciless Maya",
      "Muttering Tiara"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|5f-first-gatekeeper",
@@ -3960,6 +4412,9 @@
      "Cowardly Maya",
      "Merciless Maya",
      "Muttering Tiara"
+    ],
+    "fights": [
+     "Ruthless Ice Raven 5"
     ]
    },
    {
@@ -3970,7 +4425,8 @@
      "Muttering Tiara",
      "Magic Hand",
      "Obsessed Cupid"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|11f-second-gatekeeper",
@@ -3979,6 +4435,10 @@
      "Muttering Tiara",
      "Magic Hand",
      "Obsessed Cupid"
+    ],
+    "fights": [
+     "Barbaric Beast Wheel 7",
+     "Magic Hand 4"
     ]
    },
    {
@@ -3991,7 +4451,8 @@
      "Trance Twins",
      "Grave Beetle",
      "Wealth Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|17f-third-gatekeeper",
@@ -4003,6 +4464,9 @@
      "Trance Twins",
      "Grave Beetle",
      "Wealth Hand"
+    ],
+    "fights": [
+     "Swift Axle 9"
     ]
    },
    {
@@ -4015,15 +4479,18 @@
      "Trance Twins",
      "Grave Beetle",
      "Wealth Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|22f-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|thebel-block|before-the-full-moon-on-5-9",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -4118,7 +4585,8 @@
   "steps": [
    {
     "key": "p3r|arqa-block|before-you-go-5-10",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|23f-to-27f",
@@ -4129,7 +4597,8 @@
      "Heat Balance",
      "Black Raven",
      "Treasure Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|28f-first-gatekeeper",
@@ -4140,6 +4609,10 @@
      "Heat Balance",
      "Black Raven",
      "Treasure Hand"
+    ],
+    "fights": [
+     "Will O' Wisp Raven 12",
+     "Lightning Eagle 11"
     ]
    },
    {
@@ -4155,6 +4628,9 @@
      "Treasure Hand",
      "Wild Beast",
      "Steel Gigas B"
+    ],
+    "fights": [
+     "Steel Gigas B 14"
     ]
    },
    {
@@ -4167,6 +4643,12 @@
      "Spurious Book",
      "Treasure Hand",
      "Wild Beast"
+    ],
+    "fights": [
+     "Heretic Magus 14",
+     "Grievous Table 13",
+     "Disturbing Dice 14",
+     "Slaughter Twins 13"
     ]
    },
    {
@@ -4184,19 +4666,30 @@
      "Soul Dancer",
      "Venus Eagle",
      "Enslaved Beast B"
+    ],
+    "fights": [
+     "Phantom Mage 13",
+     "Enslaved Beast B 16"
     ]
    },
    {
     "key": "p3r|arqa-block|42f-fourth-gatekeeper",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Clairvoyant Relic 17"
+    ]
    },
    {
     "key": "p3r|arqa-block|43f-first-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|full-moon-on-6-8",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Emperor & Empress 18"
+    ]
    },
    {
     "key": "p3r|arqa-block|44f-to-46f-from-6-13",
@@ -4207,6 +4700,9 @@
      "Sky Balance",
      "Precious Hand",
      "Bestial Wheel B"
+    ],
+    "fights": [
+     "Bestial Wheel B 21"
     ]
    },
    {
@@ -4218,6 +4714,10 @@
      "Sky Balance",
      "Precious Hand",
      "Bestial Wheel B"
+    ],
+    "fights": [
+     "Servant Tower 18",
+     "Enslaved Cupid 17"
     ]
    },
    {
@@ -4232,7 +4732,8 @@
      "Precious Hand",
      "Steel Gigas",
      "Bestial Wheel B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|54f-sixth-gatekeeper",
@@ -4245,6 +4746,10 @@
      "Maniacal Book",
      "Precious Hand",
      "Steel Gigas"
+    ],
+    "fights": [
+     "Lascivious Lady 20",
+     "Profligate Gigas 19"
     ]
    },
    {
@@ -4262,6 +4767,9 @@
      "Jealous Cupid",
      "Adamant Beetle",
      "Lustful Snake B"
+    ],
+    "fights": [
+     "Lustful Snake B 24"
     ]
    },
    {
@@ -4279,6 +4787,9 @@
      "Jealous Cupid",
      "Adamant Beetle",
      "Lustful Snake B"
+    ],
+    "fights": [
+     "Fleetfooted Cavalry 23"
     ]
    },
    {
@@ -4299,15 +4810,18 @@
      "Phantom Master",
      "Enslaved Beast",
      "Lustful Snake B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|69f-second-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|arqa-block|last-night-7-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -4399,7 +4913,8 @@
   "steps": [
    {
     "key": "p3r|yabbashah-block|before-you-go-7-18",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|70f-to-76f",
@@ -4412,6 +4927,9 @@
      "Golden Beetle",
      "Supreme Hand",
      "Wild Drive B"
+    ],
+    "fights": [
+     "Wild Drive B 28"
     ]
    },
    {
@@ -4425,6 +4943,9 @@
      "Golden Beetle",
      "Supreme Hand",
      "Wild Drive B"
+    ],
+    "fights": [
+     "Ochlocratic Sand 28"
     ]
    },
    {
@@ -4441,7 +4962,8 @@
      "Silent Book",
      "Supreme Hand",
      "Wild Drive B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|82f-second-gatekeeper",
@@ -4456,6 +4978,11 @@
      "Mach Wheel",
      "Silent Book",
      "Supreme Hand"
+    ],
+    "fights": [
+     "Arcanist Decapitator 29",
+     "Heat Overseer 28",
+     "Sky Overseer 28"
     ]
    },
    {
@@ -4475,19 +5002,31 @@
      "Jupiter Eagle",
      "Avenger Knight",
      "Jotun of Power B"
+    ],
+    "fights": [
+     "Jotun of Power B 32"
     ]
    },
    {
     "key": "p3r|yabbashah-block|90f-third-gatekeeper",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Deviant Convict 32",
+     "Tome of Atrophy 31"
+    ]
    },
    {
     "key": "p3r|yabbashah-block|91f-fourth-gatekeeper",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dependent Partner 33",
+     "Controlling Partner 33"
+    ]
    },
    {
     "key": "p3r|yabbashah-block|92f-first-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|93f-to-98f-from-8-8",
@@ -4499,6 +5038,10 @@
      "Furious Gigas",
      "Invaluable Hand",
      "Champion Knight B"
+    ],
+    "fights": [
+     "Champion Knight B 36",
+     "Invaluable Hand 35"
     ]
    },
    {
@@ -4511,6 +5054,10 @@
      "Furious Gigas",
      "Invaluable Hand",
      "Champion Knight B"
+    ],
+    "fights": [
+     "Venomous Magus 35",
+     "Five Fingers of Blight 33"
     ]
    },
    {
@@ -4526,7 +5073,8 @@
      "Shouting Tiara",
      "Almighty Hand",
      "Champion Knight B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|105f-sixth-gatekeeper",
@@ -4540,6 +5088,10 @@
      "Invaluable Hand",
      "Shouting Tiara",
      "Almighty Hand"
+    ],
+    "fights": [
+     "Bloody Maria 37",
+     "Executioner's Crown 36"
     ]
    },
    {
@@ -4557,6 +5109,10 @@
      "Minotaur IV",
      "Phantom Lord",
      "Elegant Mother B"
+    ],
+    "fights": [
+     "Elegant Mother B 40",
+     "Phantom Lord 38"
     ]
    },
    {
@@ -4574,6 +5130,9 @@
      "Minotaur IV",
      "Phantom Lord",
      "Elegant Mother B"
+    ],
+    "fights": [
+     "Imposing Skyscraper 40"
     ]
    },
    {
@@ -4592,15 +5151,18 @@
      "Phantom Lord",
      "Jotun of Power",
      "Elegant Mother B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|118f-second-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|yabbashah-block|last-night-9-4",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -4700,7 +5262,8 @@
   "steps": [
    {
     "key": "p3r|tziah-block|before-you-go-9-10",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|tziah-block|119f-to-124f-missing-person-on-120f",
@@ -4713,6 +5276,10 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Hakurou Musha B"
+    ],
+    "fights": [
+     "Bold Checkmate 43",
+     "Hakurou Musha B 44"
     ]
    },
    {
@@ -4726,6 +5293,11 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Hakurou Musha B"
+    ],
+    "fights": [
+     "Rampaging Sand 39",
+     "Heartless Relic 42",
+     "Raging Turret 42"
     ]
    },
    {
@@ -4742,7 +5314,8 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Hakurou Musha B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|tziah-block|132f-third-gatekeeper",
@@ -4757,6 +5330,9 @@
      "Writhing Tiara",
      "Opulent Hand",
      "Bold Checkmate"
+    ],
+    "fights": [
+     "Terminal Table 43"
     ]
    },
    {
@@ -4775,6 +5351,10 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Order Giant B"
+    ],
+    "fights": [
+     "Elegant Mother 41",
+     "Order Giant B 47"
     ]
    },
    {
@@ -4793,6 +5373,11 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Order Giant B"
+    ],
+    "fights": [
+     "Jotun of Authority 44",
+     "Purging Right Hand 42",
+     "Subservient Left Hand 42"
     ]
    },
    {
@@ -4813,15 +5398,20 @@
      "Opulent Hand",
      "Bold Checkmate",
      "Order Giant B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|tziah-block|143f-fifth-gatekeeper",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Isolated Castle 47"
+    ]
    },
    {
     "key": "p3r|tziah-block|144f-first-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|tziah-block|145f-to-150f-from-10-6-missing-person-on-146f",
@@ -4834,6 +5424,11 @@
      "Ethereal Hand",
      "Reticent Checkmate",
      "Scarlet Turret B"
+    ],
+    "fights": [
+     "Reticent Checkmate 51",
+     "Scarlet Turret B 51",
+     "Liberating Idol 44"
     ]
    },
    {
@@ -4847,6 +5442,10 @@
      "Ethereal Hand",
      "Reticent Checkmate",
      "Scarlet Turret B"
+    ],
+    "fights": [
+     "Pagoda of Disaster 49",
+     "Tome of Persecution 47"
     ]
    },
    {
@@ -4862,6 +5461,9 @@
      "Ethereal Hand",
      "Reticent Checkmate",
      "Scarlet Turret B"
+    ],
+    "fights": [
+     "Flowing Sand 45"
     ]
    },
    {
@@ -4876,6 +5478,9 @@
      "Order Giant",
      "Ethereal Hand",
      "Reticent Checkmate"
+    ],
+    "fights": [
+     "Dancing Beast Wheel 50"
     ]
    },
    {
@@ -4895,6 +5500,10 @@
      "Ethereal Hand",
      "Reticent Checkmate",
      "Ruinous Idol B"
+    ],
+    "fights": [
+     "Ruinous Idol B 54",
+     "Wondrous Magus 48"
     ]
    },
    {
@@ -4914,6 +5523,9 @@
      "Ethereal Hand",
      "Reticent Checkmate",
      "Ruinous Idol B"
+    ],
+    "fights": [
+     "Demented Knight 52"
     ]
    },
    {
@@ -4935,15 +5547,22 @@
      "Mighty Cyclops",
      "Reticent Checkmate",
      "Ruinous Idol B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|tziah-block|170f-and-171f-two-gatekeepers-in-a-row",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Cruel Greatsword 54",
+     "Serpent of Absurdity 52",
+     "Invigorated Gigas 55"
+    ]
    },
    {
     "key": "p3r|tziah-block|172f-second-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -5042,7 +5661,8 @@
   "steps": [
    {
     "key": "p3r|harabah-block|before-you-go-11-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|harabah-block|173f-to-178f-missing-person-on-177f",
@@ -5055,6 +5675,10 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Curse Dice B"
+    ],
+    "fights": [
+     "Curse Dice B 60",
+     "Principled Checkmate 59"
     ]
    },
    {
@@ -5068,6 +5692,9 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Curse Dice B"
+    ],
+    "fights": [
+     "Cultist of the Storm 58"
     ]
    },
    {
@@ -5083,7 +5710,8 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Curse Dice B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|harabah-block|184f-second-gatekeeper",
@@ -5097,6 +5725,10 @@
      "Gracious Cupid",
      "Luxury Hand",
      "Principled Checkmate"
+    ],
+    "fights": [
+     "Executive Greatsword 58",
+     "Merciless Judge 59"
     ]
    },
    {
@@ -5114,6 +5746,9 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Jotun of Blood B"
+    ],
+    "fights": [
+     "Jotun of Blood B 63"
     ]
    },
    {
@@ -5131,6 +5766,10 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Jotun of Blood B"
+    ],
+    "fights": [
+     "Resentful Surveillant 58",
+     "Chaos Panzer 60"
     ]
    },
    {
@@ -5150,6 +5789,9 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Jotun of Blood B"
+    ],
+    "fights": [
+     "Immoral Snake 57"
     ]
    },
    {
@@ -5168,6 +5810,9 @@
      "Luxury Hand",
      "Principled Checkmate",
      "Jotun of Blood B"
+    ],
+    "fights": [
+     "Necromachinery 63"
     ]
    },
    {
@@ -5187,11 +5832,13 @@
      "Power Castle",
      "Principled Checkmate",
      "Jotun of Blood B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|harabah-block|198f-first-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|harabah-block|199f-to-202f-from-12-10",
@@ -5203,6 +5850,11 @@
      "Miracle Hand",
      "Dutiful Checkmate",
      "Daring Gigas B"
+    ],
+    "fights": [
+     "Miracle Hand 64",
+     "Dutiful Checkmate 65",
+     "Daring Gigas B 66"
     ]
    },
    {
@@ -5215,6 +5867,10 @@
      "Miracle Hand",
      "Dutiful Checkmate",
      "Daring Gigas B"
+    ],
+    "fights": [
+     "Luckless Cupid 61",
+     "Icebreaker Lion 63"
     ]
    },
    {
@@ -5233,6 +5889,9 @@
      "Miracle Hand",
      "Dutiful Checkmate",
      "Daring Gigas B"
+    ],
+    "fights": [
+     "Curse Dice 60"
     ]
    },
    {
@@ -5250,6 +5909,11 @@
      "Jotun of Blood",
      "Miracle Hand",
      "Dutiful Checkmate"
+    ],
+    "fights": [
+     "Blazing Middle Sibling 64",
+     "Voltaic Youngest Sibling 64",
+     "Deadly Eldest Sibling 65"
     ]
    },
    {
@@ -5271,6 +5935,9 @@
      "Miracle Hand",
      "Dutiful Checkmate",
      "Jotun of Evil B"
+    ],
+    "fights": [
+     "Jotun of Evil B 69"
     ]
    },
    {
@@ -5291,6 +5958,9 @@
      "Miracle Hand",
      "Dutiful Checkmate",
      "Jotun of Evil B"
+    ],
+    "fights": [
+     "Scornful Dice 66"
     ]
    },
    {
@@ -5314,15 +5984,20 @@
      "Slaughter Drive",
      "Dutiful Checkmate",
      "Jotun of Evil B"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|harabah-block|225f-last-gatekeeper-of-the-block",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Minotaur Nulla 69"
+    ]
    },
    {
     "key": "p3r|harabah-block|226f-second-barrier",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -5415,7 +6090,8 @@
   "steps": [
    {
     "key": "p3r|adamah-block|before-you-go-january",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|adamah-block|227f-to-229f",
@@ -5427,6 +6103,11 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Glorious Hand 70",
+     "Divine Mother B 72",
+     "Final Checkmate 72"
     ]
    },
    {
@@ -5439,6 +6120,9 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Obsessive Sand 69"
     ]
    },
    {
@@ -5455,6 +6139,9 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Death Dice 65"
     ]
    },
    {
@@ -5470,6 +6157,11 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Foot Soldier 68",
+     "Mage Soldier 68",
+     "Comeback Castle 70"
     ]
    },
    {
@@ -5489,6 +6181,9 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Emperor Beetle 68"
     ]
    },
    {
@@ -5505,6 +6200,9 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Overseer of Creation 72"
     ]
    },
    {
@@ -5523,7 +6221,8 @@
      "Glorious Hand",
      "Divine Mother B",
      "Final Checkmate"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|adamah-block|246f-and-247f-two-gatekeepers-in-a-row",
@@ -5532,6 +6231,11 @@
      "Death Castle",
      "Glorious Hand",
      "Final Checkmate"
+    ],
+    "fights": [
+     "Appropriating Noble 74",
+     "Invasive Serpent 72",
+     "High Judge of Hell 75"
     ]
    },
    {
@@ -5547,6 +6251,10 @@
      "Fierce Cyclops",
      "Final Checkmate",
      "Tenjin Musha C"
+    ],
+    "fights": [
+     "Tenjin Musha C 79",
+     "Jotun of Evil 70"
     ]
    },
    {
@@ -5555,6 +6263,11 @@
      "Glorious Hand",
      "Final Checkmate",
      "Tenjin Musha C"
+    ],
+    "fights": [
+     "Cultist of Death 77",
+     "Hedonistic Sinner 78",
+     "Genocidal Mercenary 79"
     ]
    },
    {
@@ -5563,15 +6276,20 @@
      "Glorious Hand",
      "Final Checkmate",
      "Tenjin Musha C"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|adamah-block|any-floor-the-reaper-for-request-100",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "The Reaper 90"
+    ]
    },
    {
     "key": "p3r|adamah-block|before-1-31",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|adamah-block|1-31-257f-and-258f",
@@ -5581,6 +6299,9 @@
      "Grand Magus",
      "Wicked Turret",
      "Tenjin Musha C"
+    ],
+    "fights": [
+     "Grand Magus 73"
     ]
    },
    {
@@ -5591,6 +6312,9 @@
      "Grand Magus",
      "Wicked Turret",
      "Tenjin Musha C"
+    ],
+    "fights": [
+     "Jin Shirato 80"
     ]
    },
    {
@@ -5603,15 +6327,22 @@
      "Wicked Turret",
      "Harmony Giant",
      "Tenjin Musha C"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p3r|adamah-block|1-31-263f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Takaya Sakaki 81"
+    ]
    },
    {
     "key": "p3r|adamah-block|1-31-top-of-tartarus",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nyx Avatar 81"
+    ]
    }
   ],
   "status": {
@@ -5685,43 +6416,81 @@
   "steps": [
    {
     "key": "p3r|monad-doors|how-a-door-works",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|monad-doors|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|monad-doors|after-the-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|monad-doors|70f-to-89f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Elegant Mother 28",
+     "Phantom Mage 29",
+     "Red Sigil 30"
+    ]
    },
    {
     "key": "p3r|monad-doors|93f-to-117f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nemean Beast 36",
+     "Eternal Eagle 37",
+     "Chaos Cyclops 38"
+    ]
    },
    {
     "key": "p3r|monad-doors|119f-to-142f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Judgment Sword 43",
+     "Minotaur III 44",
+     "Grand Magus 45"
+    ]
    },
    {
     "key": "p3r|monad-doors|145f-to-168f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Crazy Twins 50",
+     "Emperor Beetle 51",
+     "Death Castle 52"
+    ]
    },
    {
     "key": "p3r|monad-doors|173f-to-197f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "World Balance 59",
+     "Eternal Sand 60",
+     "Void Giant 61"
+    ]
    },
    {
     "key": "p3r|monad-doors|199f-to-224f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Rampage Drive 65",
+     "Vehement Idol 66",
+     "Phantom King 67"
+    ]
    },
    {
     "key": "p3r|monad-doors|227f-to-251f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fanatic Tower 71",
+     "Reckoning Dice 74",
+     "Intrepid Knight 77"
+    ]
    }
   ],
   "status": {
@@ -5834,39 +6603,94 @@
   "steps": [
    {
     "key": "p3r|monad-passages-and-monad-depths|how-a-passage-works",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|91f-yabbashah-from-7-18",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Cowardly Maya 33",
+     "Magical Magus 34",
+     "Rampage Drive 34",
+     "Shouting Tiara 33"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|117f-yabbashah-from-8-8",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bronze Dice 40",
+     "Muttering Tiara 39",
+     "Iron Dice 40",
+     "Silent Book 39",
+     "Platinum Dice 41"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|143f-tziah-from-9-10",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dogmatic Tower 48",
+     "Immoral Snake 47",
+     "Natural Dancer 48",
+     "Vehement Idol 48"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|171f-tziah-from-10-6",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Minotaur II 55",
+     "Haunted Castle 55",
+     "Spiritual Castle 55",
+     "Intrepid Knight 55",
+     "Change Relic 55"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|197f-harabah-from-11-6",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Amorous Snake 64",
+     "Devious Maya 62",
+     "Heat Balance 62",
+     "Sky Balance 62",
+     "Light Balance 63",
+     "Omnipotent Balance 64"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|225f-harabah-from-12-10",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Morbid Book 70",
+     "Phantom Master 69",
+     "White Hand 69",
+     "Pink Hand 69",
+     "Black Hand 69",
+     "Silver Hand 69",
+     "Gold Hand 70"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|255f-adamah-january",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hallowed Turret 80",
+     "Kaiden Musha 79",
+     "Hakurou Musha 79",
+     "Tenjin Musha 80",
+     "Onnen Musha 79",
+     "Shadow of the Void 81"
+    ]
    },
    {
     "key": "p3r|monad-passages-and-monad-depths|255f-the-deepest-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Elizabeth 99"
+    ]
    }
   ],
   "status": {
@@ -5918,31 +6742,67 @@
   "steps": [
    {
     "key": "p3r|malebolge|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|malebolge|b1-and-b2",
-    "shadows": []
+    "shadows": [
+     "Spurious Book",
+     "Wealth Hand",
+     "Insidious Maya",
+     "Justice Sword",
+     "Stoic Snake"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|malebolge|b3-to-b6",
-    "shadows": []
+    "shadows": [
+     "Spurious Book",
+     "Wealth Hand",
+     "Corrupt Tower",
+     "Insidious Maya",
+     "Justice Sword",
+     "Wild Beast",
+     "Stoic Snake"
+    ],
+    "fights": [
+     "Stoic Snake 30",
+     "Wealth Hand 25"
+    ]
    },
    {
     "key": "p3r|malebolge|b7-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|malebolge|b8-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shouting Tiara 29",
+     "Wrathful Book 30"
+    ]
    },
    {
     "key": "p3r|malebolge|b9-to-b14",
-    "shadows": []
+    "shadows": [
+     "Wealth Hand",
+     "Magic Hand",
+     "Vicious Raven",
+     "Sky Balance",
+     "Stoic Snake",
+     "Creation Relic"
+    ],
+    "fights": [
+     "Sky Balance 30"
+    ]
    },
    {
     "key": "p3r|malebolge|b15-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6009,39 +6869,94 @@
   "steps": [
    {
     "key": "p3r|cocytus|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|cocytus|b1-to-b3",
-    "shadows": []
+    "shadows": [
+     "Muttering Tiara",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Venus Eagle",
+     "Curse Dice",
+     "Precious Hand",
+     "Avenger Knight",
+     "Dignified Checkmate"
+    ],
+    "fights": [
+     "Curse Dice 33",
+     "Avenger Knight 35"
+    ]
    },
    {
     "key": "p3r|cocytus|b4-to-b7",
-    "shadows": []
+    "shadows": [
+     "Muttering Tiara",
+     "Obsessed Cupid",
+     "Laughing Table",
+     "Trance Twins",
+     "Venus Eagle",
+     "Curse Dice",
+     "Elegant Mother",
+     "Precious Hand",
+     "Tranquil Idol",
+     "Avenger Knight",
+     "Dignified Checkmate"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|cocytus|greedy-shadows-from-b1-on",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dignified Checkmate 35"
+    ]
    },
    {
     "key": "p3r|cocytus|b8-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|cocytus|b9-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Wondrous Magus 37",
+     "Cowardly Maya 37",
+     "Crying Table 37"
+    ]
    },
    {
     "key": "p3r|cocytus|monad-doors",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Elegant Mother 36",
+     "Phantom Mage 37",
+     "Red Sigil 38"
+    ]
    },
    {
     "key": "p3r|cocytus|b10-to-b14",
-    "shadows": []
+    "shadows": [
+     "Precious Hand",
+     "Imprudent Maya",
+     "Dancing Hand",
+     "Dignified Checkmate",
+     "Maniacal Book",
+     "Steel Gigas",
+     "Heat Balance",
+     "Dogmatic Tower",
+     "Blue Sigil"
+    ],
+    "fights": [
+     "Imprudent Maya 34"
+    ]
    },
    {
     "key": "p3r|cocytus|b15-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6113,47 +7028,122 @@
   "steps": [
    {
     "key": "p3r|caina|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|caina|b1-to-b5",
-    "shadows": []
+    "shadows": [
+     "Bigoted Maya",
+     "Jealous Cupid",
+     "Furious Gigas",
+     "Soul Dancer",
+     "Constancy Relic",
+     "Solid Castle",
+     "Champion Knight",
+     "Jotun of Power",
+     "Royal Dancer",
+     "Supreme Hand",
+     "Bold Checkmate"
+    ],
+    "fights": [
+     "Royal Dancer 41",
+     "Jotun of Power 40",
+     "Supreme Hand 41",
+     "Bold Checkmate 43"
+    ]
    },
    {
     "key": "p3r|caina|b6-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|caina|b7-first-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Natural Dancer 43",
+     "Harem Dancer 44"
+    ]
    },
    {
     "key": "p3r|caina|between-b7-and-b14",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|caina|b8-to-b12",
-    "shadows": []
+    "shadows": [
+     "Bigoted Maya",
+     "Jealous Cupid",
+     "Furious Gigas",
+     "Soul Dancer",
+     "Constancy Relic",
+     "Ill-Fated Maya",
+     "Bronze Dice",
+     "Champion Knight",
+     "Conviction Sword",
+     "Jotun of Power",
+     "Mach Wheel",
+     "Royal Dancer",
+     "Supreme Hand",
+     "Wild Drive",
+     "Arcane Turret",
+     "Bold Checkmate",
+     "Order Giant",
+     "Burning Beetle",
+     "Ruinous Idol"
+    ],
+    "fights": [
+     "Burning Beetle 44",
+     "Ruinous Idol 45",
+     "Order Giant 43"
+    ]
    },
    {
     "key": "p3r|caina|b13-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|caina|b14-second-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Judgment Sword 46",
+     "Harmony Giant 47"
+    ]
    },
    {
     "key": "p3r|caina|monad-doors-in-caina",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nemean Beast 43",
+     "Eternal Eagle 44",
+     "Chaos Cyclops 45"
+    ]
    },
    {
     "key": "p3r|caina|b15-to-b19",
-    "shadows": []
+    "shadows": [
+     "Ill-Fated Maya",
+     "Bronze Dice",
+     "Conviction Sword",
+     "Mach Wheel",
+     "Supreme Hand",
+     "Wild Drive",
+     "Arcane Turret",
+     "Bold Checkmate",
+     "Order Giant",
+     "Burning Beetle",
+     "Grave Beetle",
+     "Ruinous Idol"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|caina|b20-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6227,55 +7217,163 @@
   "steps": [
    {
     "key": "p3r|antenora|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|antenora|b1-to-b4",
-    "shadows": []
+    "shadows": [
+     "Enslaved Beast",
+     "Black Raven",
+     "Killing Hand",
+     "Killer Twins",
+     "Light Balance",
+     "Hell Knight",
+     "Minotaur IV",
+     "Affection Relic",
+     "Ethereal Hand",
+     "Reticent Checkmate"
+    ],
+    "fights": [
+     "Affection Relic 49",
+     "Hell Knight 46"
+    ]
    },
    {
     "key": "p3r|antenora|b5-to-b8",
-    "shadows": []
+    "shadows": [
+     "Enslaved Beast",
+     "Black Raven",
+     "Killing Hand",
+     "Killer Twins",
+     "Light Balance",
+     "Hell Knight",
+     "Killer Drive",
+     "Flowing Sand",
+     "Liberating Idol",
+     "Minotaur IV",
+     "Affection Relic",
+     "Ethereal Hand",
+     "Reticent Checkmate"
+    ],
+    "fights": [
+     "Liberating Idol 47",
+     "Flowing Sand 47",
+     "Ethereal Hand 49",
+     "Reticent Checkmate 51"
+    ]
    },
    {
     "key": "p3r|antenora|b9-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|antenora|b10-first-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Frivolous Maya 52"
+    ]
    },
    {
     "key": "p3r|antenora|between-b10-and-b20",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|antenora|b11-to-b15",
-    "shadows": []
+    "shadows": [
+     "Enslaved Beast",
+     "Black Raven",
+     "Killing Hand",
+     "Killer Twins",
+     "Light Balance",
+     "Hell Knight",
+     "Killer Drive",
+     "Desirous Maya",
+     "Flowing Sand",
+     "Grieving Tiara",
+     "Liberating Idol",
+     "Minotaur IV",
+     "Dark Eagle",
+     "Phantom Master",
+     "Affection Relic",
+     "Ethereal Hand",
+     "Red Sigil",
+     "Regal Mother",
+     "Reticent Checkmate",
+     "Berserk Turret"
+    ],
+    "fights": [
+     "Berserk Turret 52",
+     "Regal Mother 51"
+    ]
    },
    {
     "key": "p3r|antenora|b16-to-b18",
-    "shadows": []
+    "shadows": [
+     "Desirous Maya",
+     "Grieving Tiara",
+     "Dark Eagle",
+     "Phantom Master",
+     "Death Seeker",
+     "Ethereal Hand",
+     "Prime Magus",
+     "Death Dice",
+     "Red Sigil",
+     "Regal Mother",
+     "Reticent Checkmate",
+     "Berserk Turret"
+    ],
+    "fights": [
+     "Prime Magus 49",
+     "Death Dice 50"
+    ]
    },
    {
     "key": "p3r|antenora|b19-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|antenora|b20-second-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Avenger Knight 54",
+     "Death Castle 55"
+    ]
    },
    {
     "key": "p3r|antenora|monad-doors-in-antenora",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Minotaur III 51",
+     "Grand Magus 52",
+     "Judgment Sword 50"
+    ]
    },
    {
     "key": "p3r|antenora|b21-to-b24",
-    "shadows": []
+    "shadows": [
+     "Desirous Maya",
+     "Grieving Tiara",
+     "Phantom Master",
+     "Death Seeker",
+     "Ethereal Hand",
+     "Death Dice",
+     "Wicked Turret",
+     "Red Sigil",
+     "Regal Mother",
+     "Reticent Checkmate",
+     "Stasis Giant",
+     "Berserk Turret"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|antenora|b25-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6352,47 +7450,134 @@
   "steps": [
    {
     "key": "p3r|ptolomea|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|ptolomea|b1-to-b6",
-    "shadows": []
+    "shadows": [
+     "Death Twins",
+     "Devoted Cupid",
+     "Adamant Beetle",
+     "Ardent Dancer",
+     "Jotun of Evil",
+     "Immoral Snake",
+     "Pistil Mother",
+     "Scarlet Turret",
+     "Luxury Hand",
+     "Principled Checkmate"
+    ],
+    "fights": [
+     "Scarlet Turret 55",
+     "Jotun of Evil 52",
+     "Immoral Snake 53",
+     "Luxury Hand 58",
+     "Principled Checkmate 59"
+    ]
    },
    {
     "key": "p3r|ptolomea|b7-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|ptolomea|b8-first-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Slaughter Drive 58",
+     "Spastic Turret 60"
+    ]
    },
    {
     "key": "p3r|ptolomea|b9-to-b12",
-    "shadows": []
+    "shadows": [
+     "Devoted Cupid",
+     "Adamant Beetle",
+     "Ardent Dancer",
+     "Jotun of Evil",
+     "Apostate Tower",
+     "Immoral Snake",
+     "Magical Magus",
+     "Pistil Mother",
+     "Scarlet Turret",
+     "Luxury Hand",
+     "Principled Checkmate"
+    ],
+    "fights": [
+     "Magical Magus 54"
+    ]
    },
    {
     "key": "p3r|ptolomea|b13-to-b15",
-    "shadows": []
+    "shadows": [
+     "Indolent Maya",
+     "Silent Book",
+     "Almighty Hand",
+     "Bestial Wheel",
+     "Writhing Tiara",
+     "Iron Dice",
+     "Mind Dice",
+     "Luxury Hand",
+     "Perpetual Sand",
+     "Vehement Idol",
+     "Principled Checkmate",
+     "Minotaur III"
+    ],
+    "fights": [
+     "Minotaur III 61",
+     "Vehement Idol 58",
+     "Mind Dice 57"
+    ]
    },
    {
     "key": "p3r|ptolomea|b16-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|ptolomea|b17-second-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Acheron Seeker 63",
+     "Ice Raven 61"
+    ]
    },
    {
     "key": "p3r|ptolomea|monad-doors-in-ptolomea",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "World Balance 60",
+     "Death Castle 59",
+     "Crazy Twins 57",
+     "Emperor Beetle 58"
+    ]
    },
    {
     "key": "p3r|ptolomea|b18-to-b24",
-    "shadows": []
+    "shadows": [
+     "Indolent Maya",
+     "Silent Book",
+     "Almighty Hand",
+     "Bestial Wheel",
+     "Writhing Tiara",
+     "Jupiter Eagle",
+     "Phantom Lord",
+     "Iron Dice",
+     "Mind Dice",
+     "Luxury Hand",
+     "Perpetual Sand",
+     "Vehement Idol",
+     "Principled Checkmate",
+     "Minotaur III"
+    ],
+    "fights": [
+     "Phantom Lord 56"
+    ]
    },
    {
     "key": "p3r|ptolomea|b25-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6471,47 +7656,131 @@
   "steps": [
    {
     "key": "p3r|judecca|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|judecca|b1-to-b6",
-    "shadows": []
+    "shadows": [
+     "Haughty Maya",
+     "Infinite Sand",
+     "Mighty Beast",
+     "Noble Seeker",
+     "World Balance",
+     "Growth Relic",
+     "Lustful Snake",
+     "Daring Gigas",
+     "Harmony Giant",
+     "Minotaur II",
+     "Miracle Hand",
+     "Phantom Hero",
+     "Dutiful Checkmate"
+    ],
+    "fights": [
+     "World Balance 60",
+     "Phantom Hero 65",
+     "Harmony Giant 62",
+     "Miracle Hand 64",
+     "Dutiful Checkmate 67"
+    ]
    },
    {
     "key": "p3r|judecca|b7-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|judecca|b8-first-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Red Sigil 65",
+     "Killer Twins 67"
+    ]
    },
    {
     "key": "p3r|judecca|b9-to-b12",
-    "shadows": []
+    "shadows": [
+     "Haughty Maya",
+     "Mighty Beast",
+     "Noble Seeker",
+     "Fierce Cyclops",
+     "World Balance",
+     "Lustful Snake",
+     "Harmony Giant",
+     "Minotaur II",
+     "Miracle Hand",
+     "Phantom Hero",
+     "Dutiful Checkmate"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|judecca|b13-to-b15",
-    "shadows": []
+    "shadows": [
+     "Angry Table",
+     "Fate Seeker",
+     "Golden Beetle",
+     "Hakurou Musha",
+     "Miracle Hand",
+     "Silver Dice",
+     "Dutiful Checkmate",
+     "Loss Giant",
+     "Mythical Gigas"
+    ],
+    "fights": [
+     "Loss Giant 68",
+     "Mythical Gigas 68",
+     "Hakurou Musha 64",
+     "Angry Table 62"
+    ]
    },
    {
     "key": "p3r|judecca|b16-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|judecca|b17-second-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Reckoning Dice 71",
+     "Eternal Sand 70"
+    ]
    },
    {
     "key": "p3r|judecca|monad-doors-in-judecca",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Eternal Sand 65",
+     "Vehement Idol 68",
+     "Void Giant 66",
+     "Rampage Drive 67"
+    ]
    },
    {
     "key": "p3r|judecca|b18-to-b24",
-    "shadows": []
+    "shadows": [
+     "Angry Table",
+     "Fate Seeker",
+     "Golden Beetle",
+     "Hakurou Musha",
+     "Miracle Hand",
+     "Silver Dice",
+     "Carnal Snake",
+     "Phantom Mage",
+     "Green Sigil",
+     "Devious Maya",
+     "Dutiful Checkmate",
+     "Power Castle",
+     "Loss Giant",
+     "Mythical Gigas"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|judecca|b25-end-of-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6603,55 +7872,177 @@
   "steps": [
    {
     "key": "p3r|empyrean|before-you-go-in",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|empyrean|b1-to-b4",
-    "shadows": []
+    "shadows": [
+     "Amenti Raven",
+     "Gracious Cupid",
+     "Amorous Snake",
+     "Sleeping Table",
+     "Battle Wheel",
+     "Grand Magus",
+     "King Castle",
+     "Glorious Hand",
+     "Grudge Tower",
+     "Final Checkmate"
+    ],
+    "fights": [
+     "Grudge Tower 73",
+     "Grand Magus 70",
+     "Glorious Hand 73",
+     "Final Checkmate 75"
+    ]
    },
    {
     "key": "p3r|empyrean|b5-to-b7",
-    "shadows": []
+    "shadows": [
+     "Amenti Raven",
+     "Gracious Cupid",
+     "Amorous Snake",
+     "Sleeping Table",
+     "Grand Magus",
+     "King Castle",
+     "Void Giant",
+     "White Sigil",
+     "Fanatic Tower",
+     "Glorious Hand",
+     "Grudge Tower",
+     "Final Checkmate"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|empyrean|b8-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|empyrean|b9-first-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Tenjin Musha 73",
+     "Onnen Musha 73",
+     "Kaiden Musha 73"
+    ]
    },
    {
     "key": "p3r|empyrean|b10-to-b14",
-    "shadows": []
+    "shadows": [
+     "Gracious Cupid",
+     "Sleeping Table",
+     "Grand Magus",
+     "King Castle",
+     "Void Giant",
+     "Crazy Twins",
+     "Natural Dancer",
+     "Change Relic",
+     "Divine Mother",
+     "Doom Sword",
+     "Glorious Hand",
+     "Grudge Tower",
+     "Hallowed Turret",
+     "Intrepid Knight",
+     "Mad Cyclops",
+     "Eternal Eagle",
+     "Mighty Cyclops",
+     "Platinum Dice",
+     "Chaos Cyclops",
+     "Final Checkmate",
+     "Minotaur I",
+     "Nemean Beast",
+     "Indolent Maya B"
+    ],
+    "fights": [
+     "Mad Cyclops 73",
+     "Chaos Cyclops 75",
+     "Mighty Cyclops 74",
+     "Indolent Maya B 99"
+    ]
    },
    {
     "key": "p3r|empyrean|b15-to-b17",
-    "shadows": []
+    "shadows": [
+     "Crazy Twins",
+     "Divine Mother",
+     "Doom Sword",
+     "Glorious Hand",
+     "Mad Cyclops",
+     "Eternal Eagle",
+     "Mighty Cyclops",
+     "Platinum Dice",
+     "Chaos Cyclops",
+     "Emperor Beetle",
+     "Final Checkmate",
+     "Minotaur I",
+     "Nemean Beast",
+     "Indolent Maya B"
+    ],
+    "fights": []
    },
    {
     "key": "p3r|empyrean|b18-rest-before-the-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|empyrean|b19-second-boss-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Neo Minotaur 75",
+     "Rebellious Cyclops 75"
+    ]
    },
    {
     "key": "p3r|empyrean|monad-doors-in-empyrean",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Phantom King 73",
+     "Reckoning Dice 75",
+     "Fanatic Tower 74",
+     "Intrepid Knight 76"
+    ]
    },
    {
     "key": "p3r|empyrean|b20-to-b25",
-    "shadows": []
+    "shadows": [
+     "Crazy Twins",
+     "Divine Mother",
+     "Doom Sword",
+     "Glorious Hand",
+     "Mad Cyclops",
+     "Eternal Eagle",
+     "Mighty Cyclops",
+     "Platinum Dice",
+     "Chaos Cyclops",
+     "Emperor Beetle",
+     "Eternal Sand",
+     "Final Checkmate",
+     "Minotaur I",
+     "Nemean Beast",
+     "Phantom King",
+     "Reckoning Dice",
+     "Jotun of Grief",
+     "Rampage Drive",
+     "Indolent Maya B"
+    ],
+    "fights": [
+     "Jotun of Grief 79"
+    ]
    },
    {
     "key": "p3r|empyrean|b26-the-strongest-fight-of-this-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "??? 90"
+    ]
    },
    {
     "key": "p3r|empyrean|after-the-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    }
   ],
   "status": {
@@ -6697,27 +8088,44 @@
   "steps": [
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|before-you-enter",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|colosseo-purgatorio-first-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Ken 90",
+     "Akihiko 90"
+    ]
    },
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|colosseo-purgatorio-second-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Koromaru 90",
+     "Junpei 90"
+    ]
    },
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|colosseo-purgatorio-third-fight",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Yukari 90",
+     "Mitsuru 90"
+    ]
    },
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|before-the-final-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|colosseo-purgatorio-and-the-final-door|behind-the-last-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Erebus 95"
+    ]
    }
   ],
   "status": {
@@ -6770,31 +8178,55 @@
   "steps": [
    {
     "key": "p3r|monad-chambers|how-to-open-it",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p3r|monad-chambers|the-reaper",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "The Reaper 90"
+    ]
    },
    {
     "key": "p3r|monad-chambers|room-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Visceral Maya 90",
+     "Immortal Gigas 90"
+    ]
    },
    {
     "key": "p3r|monad-chambers|room-2",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Primitive Idol 91",
+     "Heat Balance 91",
+     "Sky Balance 91"
+    ]
    },
    {
     "key": "p3r|monad-chambers|room-3",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "El Dorado Beast 93",
+     "Amorous Snake 93"
+    ]
    },
    {
     "key": "p3r|monad-chambers|room-4",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Change Relic 95",
+     "Brilliant Cyclops 95"
+    ]
    },
    {
     "key": "p3r|monad-chambers|room-5",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Joker 99"
+    ]
    }
   ],
   "status": {
@@ -6854,18 +8286,23 @@
   "steps": [
    {
     "key": "p4|yukiko-s-castle|before-you-enter-4-17",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|yukiko-s-castle|first-visit-1f",
     "shadows": [
      "Lying Hablerie",
      "Calm Pesce"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4|yukiko-s-castle|first-visit-2f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Chie 6"
+    ]
    },
    {
     "key": "p4|yukiko-s-castle|second-visit-3f-to-5f",
@@ -6876,6 +8313,11 @@
      "Bronze Dice",
      "Secret Bambino",
      "Positive King"
+    ],
+    "fights": [
+     "Trance Twins 7",
+     "Positive King 11",
+     "Bronze Dice 10"
     ]
    },
    {
@@ -6887,6 +8329,9 @@
      "Bronze Dice",
      "Secret Bambino",
      "Positive King"
+    ],
+    "fights": [
+     "Avenger Knight 11"
     ]
    },
    {
@@ -6900,15 +8345,28 @@
      "Magical Magus",
      "Avenger Knight",
      "Heat Balance"
+    ],
+    "fights": [
+     "Magical Magus 14",
+     "Laughing Table 10",
+     "Avenger Knight 15",
+     "Phantom Mage 13",
+     "Heat Balance 15"
     ]
    },
    {
     "key": "p4|yukiko-s-castle|8f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Yukiko 15"
+    ]
    },
    {
     "key": "p4|yukiko-s-castle|come-back-optional-boss-on-8f-from-5-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Contrarian King 17"
+    ]
    }
   ],
   "status": {
@@ -6973,11 +8431,13 @@
   "steps": [
    {
     "key": "p4|steamy-bathhouse|in-town-5-18-and-5-19",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|steamy-bathhouse|entrance-the-fox",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|steamy-bathhouse|1f-and-2f",
@@ -6987,6 +8447,11 @@
      "Bribed Fuzz",
      "Monopolizing Cupid",
      "Wealth Hand"
+    ],
+    "fights": [
+     "Monopolizing Cupid 18",
+     "Bribed Fuzz 17",
+     "Wealth Hand 20"
     ]
    },
    {
@@ -7002,6 +8467,12 @@
      "Vicious Raven",
      "Wealth Hand",
      "Iron Dice"
+    ],
+    "fights": [
+     "Nizam Beast 18",
+     "Phantom Master 20",
+     "Dancing Hand 20",
+     "Iron Dice 21"
     ]
    },
    {
@@ -7017,6 +8488,9 @@
      "Tranquil Idol",
      "Egotistical King",
      "Wondrous Magus"
+    ],
+    "fights": [
+     "Daring Gigas 24"
     ]
    },
    {
@@ -7034,15 +8508,27 @@
      "Killer Twins",
      "Wondrous Magus",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Grave Beetle 26",
+     "Wondrous Magus 25",
+     "Killer Twins 24",
+     "Egotistical King 23"
     ]
    },
    {
     "key": "p4|steamy-bathhouse|11f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kanji 25"
+    ]
    },
    {
     "key": "p4|steamy-bathhouse|come-back-optional-boss-on-11f-from-6-7",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Intolerant Officer 27"
+    ]
    }
   ],
   "status": {
@@ -7113,7 +8599,8 @@
   "steps": [
    {
     "key": "p4|marukyu-striptease|in-town-6-24-and-6-25",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|marukyu-striptease|1f-to-4f",
@@ -7128,6 +8615,12 @@
      "Sonic Raven",
      "Rain Wheel",
      "Treasure Hand"
+    ],
+    "fights": [
+     "Death Seeker 28",
+     "Creation Relic 27",
+     "Persistent Fuzz 29",
+     "Treasure Hand 30"
     ]
    },
    {
@@ -7140,6 +8633,11 @@
      "Enslaved Beast",
      "Killing Hand",
      "Rainy Brother 3"
+    ],
+    "fights": [
+     "Liberating Idol 31",
+     "Killing Hand 32",
+     "Enslaved Beast 32"
     ]
    },
    {
@@ -7156,6 +8654,9 @@
      "Blooming Bambino",
      "Large Basalt",
      "Rain Leg Musha"
+    ],
+    "fights": [
+     "Amorous Snake 33"
     ]
    },
    {
@@ -7176,19 +8677,34 @@
      "Rain Leg Musha",
      "Arcane Turret",
      "Mighty Cyclops"
+    ],
+    "fights": [
+     "Arcane Turret 35",
+     "Champion Knight 34",
+     "Blooming Bambino 33",
+     "Large Basalt 33"
     ]
    },
    {
     "key": "p4|marukyu-striptease|11f-first-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Rise 35"
+    ]
    },
    {
     "key": "p4|marukyu-striptease|11f-second-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Teddie 35"
+    ]
    },
    {
     "key": "p4|marukyu-striptease|come-back-optional-boss-on-11f-from-7-12",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Momentary Child 37"
+    ]
    }
   ],
   "status": {
@@ -7261,7 +8777,8 @@
   "steps": [
    {
     "key": "p4|void-quest|in-town-7-27-to-7-29",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|void-quest|chapters-1-and-2",
@@ -7277,6 +8794,11 @@
      "Spurious Book",
      "Fate Seeker",
      "Supreme Hand"
+    ],
+    "fights": [
+     "Lustful Snake 37",
+     "Corrupt Tower 36",
+     "Supreme Hand 40"
     ]
    },
    {
@@ -7291,7 +8813,8 @@
      "Fate Seeker",
      "Rainy Sister 2",
      "Supreme Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4|void-quest|chapters-4-to-6",
@@ -7313,6 +8836,12 @@
      "Rainy Pot",
      "Blue Sigil",
      "Rain End Musha"
+    ],
+    "fights": [
+     "Fate Seeker 40",
+     "Blue Sigil 42",
+     "Spurious Book 39",
+     "Strength Beetle 40"
     ]
    },
    {
@@ -7326,6 +8855,9 @@
      "Ardent Dancer",
      "Monomaniac Fuzz",
      "Beastly Gigas"
+    ],
+    "fights": [
+     "Killing Hand 42"
     ]
    },
    {
@@ -7342,15 +8874,27 @@
      "Steel Machine",
      "Protective Lexy",
      "Scarlet Turret"
+    ],
+    "fights": [
+     "Scarlet Turret 46",
+     "Beastly Gigas 45",
+     "Protective Lexy 46",
+     "Leading Idol 43"
     ]
    },
    {
     "key": "p4|void-quest|last-chapter-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Mitsuo 45"
+    ]
    },
    {
     "key": "p4|void-quest|come-back-optional-boss-in-the-last-chapter-from-8-13",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Escapist Soldier 47"
+    ]
    }
   ],
   "status": {
@@ -7428,7 +8972,8 @@
   "steps": [
    {
     "key": "p4|secret-laboratory|in-town-9-16-and-9-17",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|secret-laboratory|b1f-and-b2f",
@@ -7442,6 +8987,12 @@
      "Inviting Nyogo",
      "Royal Dancer",
      "Opulent Hand"
+    ],
+    "fights": [
+     "Flattering Hablerie 47",
+     "Inviting Nyogo 47",
+     "Royal Dancer 47",
+     "Opulent Hand 50"
     ]
    },
    {
@@ -7455,6 +9006,11 @@
      "Shallow Okina",
      "Furious Gigas",
      "Opulent Hand"
+    ],
+    "fights": [
+     "Dismayed Panzer 48",
+     "Flowing Sand 47",
+     "Red Sigil 48"
     ]
    },
    {
@@ -7468,7 +9024,8 @@
      "Shallow Okina",
      "Furious Gigas",
      "Opulent Hand"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4|secret-laboratory|b5f-and-b6f-research-card",
@@ -7482,6 +9039,11 @@
      "Immoral Snake",
      "Mach Wheel",
      "World Balance"
+    ],
+    "fights": [
+     "Chaos Fuzz 51",
+     "Mach Wheel 52",
+     "Fail Gene 52"
     ]
    },
    {
@@ -7495,6 +9057,9 @@
      "Shallow Okina",
      "Furious Gigas",
      "Opulent Hand"
+    ],
+    "fights": [
+     "Dominating Machine 53"
     ]
    },
    {
@@ -7519,15 +9084,27 @@
      "Power Castle",
      "Hell Knight",
      "Dominating Machine"
+    ],
+    "fights": [
+     "Order Giant 53",
+     "Hell Knight 55",
+     "Wicked Turret 53",
+     "Fierce Cyclops 53"
     ]
    },
    {
     "key": "p4|secret-laboratory|b9f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Naoto 55"
+    ]
    },
    {
     "key": "p4|secret-laboratory|come-back-optional-boss-on-b9f-from-10-6",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Extreme Vessel 57"
+    ]
    }
   ],
   "status": {
@@ -7607,7 +9184,8 @@
   "steps": [
    {
     "key": "p4|heaven|before-you-enter-11-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|heaven|1f-and-2f",
@@ -7623,6 +9201,12 @@
      "Raindrop Castle",
      "Rash Panzer",
      "Luxury Hand"
+    ],
+    "fights": [
+     "Prime Magus 56",
+     "Dark Eagle 57",
+     "Maniacal Book 58",
+     "Luxury Hand 60"
     ]
    },
    {
@@ -7647,6 +9231,13 @@
      "Green Sigil",
      "Revelation Pesce",
      "Stasis Giant"
+    ],
+    "fights": [
+     "Phantom Lord 61",
+     "Dry Dexy 61",
+     "Light Balance 62",
+     "Green Sigil 63",
+     "Chaos Cyclops 63"
     ]
    },
    {
@@ -7661,6 +9252,9 @@
      "Green Sigil",
      "Revelation Pesce",
      "Stasis Giant"
+    ],
+    "fights": [
+     "World Balance 63"
     ]
    },
    {
@@ -7674,19 +9268,34 @@
      "Rain Wind Musha",
      "Hallowed Turret",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Hallowed Turret 66",
+     "Minotaur IV 66",
+     "Jotun of Blood 65",
+     "Intrepid Knight 65"
     ]
    },
    {
     "key": "p4|heaven|10f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Kunino-sagiri 65"
+    ]
    },
    {
     "key": "p4|heaven|come-back-optional-boss-on-10f-from-11-22",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Lost Okina 67"
+    ]
    },
    {
     "key": "p4|heaven|new-game-plus-extra-opponent-on-10f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Margaret 96"
+    ]
    }
   ],
   "status": {
@@ -7771,7 +9380,8 @@
   "steps": [
    {
     "key": "p4|magatsu-inaba|before-you-enter-from-12-8",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|magatsu-inaba|magatsu-inaba-1-and-2",
@@ -7782,6 +9392,11 @@
      "Jupiter Eagle",
      "Vehement Idol",
      "Glorious Hand"
+    ],
+    "fights": [
+     "Vehement Idol 68",
+     "Fickle Papillon 67",
+     "Infinite Sand 67"
     ]
    },
    {
@@ -7801,6 +9416,12 @@
      "Battle Wheel",
      "Silent Book",
      "Valuing Nyogo"
+    ],
+    "fights": [
+     "Fanatic Tower 69",
+     "Pistil Mother 69",
+     "Yearning Pot 70",
+     "Glorious Hand 70"
     ]
    },
    {
@@ -7815,6 +9436,9 @@
      "Battle Wheel",
      "Silent Book",
      "Valuing Nyogo"
+    ],
+    "fights": [
+     "Chaos Fuzz 70"
     ]
    },
    {
@@ -7832,6 +9456,12 @@
      "Reformed Okina",
      "Change Relic",
      "Phantom King"
+    ],
+    "fights": [
+     "Phantom King 75",
+     "Reformed Okina 73",
+     "Immortal Gigas 73",
+     "Happy Gene 73"
     ]
    },
    {
@@ -7853,11 +9483,20 @@
      "Harmony Giant",
      "Minotaur I",
      "Solemn Machine"
+    ],
+    "fights": [
+     "Envious Giant 75",
+     "Earnest Calocy 74",
+     "Solemn Machine 78"
     ]
    },
    {
     "key": "p4|magatsu-inaba|last-floor-two-bosses",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Tohru Adachi 73",
+     "Ameno-sagiri 75"
+    ]
    }
   ],
   "status": {
@@ -7932,19 +9571,23 @@
   "steps": [
    {
     "key": "p4|yomotsu-hirasaka|say-goodbye-3-20",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|yomotsu-hirasaka|do-not-go-home",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|yomotsu-hirasaka|look-for-the-answer",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|yomotsu-hirasaka|shopping-district-south",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4|yomotsu-hirasaka|1f-and-2f",
@@ -7957,6 +9600,12 @@
      "Eternal Sand",
      "Primitive Idol",
      "Silent Nyogo"
+    ],
+    "fights": [
+     "Divine Mother 76",
+     "Wrathful Book 76",
+     "Primitive Idol 77",
+     "Crazy Twins 76"
     ]
    },
    {
@@ -7970,6 +9619,9 @@
      "Mistress Pot",
      "Phantom Hero",
      "Grand Magus"
+    ],
+    "fights": [
+     "Neo Minotaur 78"
     ]
    },
    {
@@ -7985,6 +9637,12 @@
      "Jotun of Grief",
      "Moon Okina",
      "Next Gene"
+    ],
+    "fights": [
+     "Phantom Hero 78",
+     "Grand Magus 79",
+     "Jotun of Grief 80",
+     "Eternal Eagle 79"
     ]
    },
    {
@@ -7998,6 +9656,9 @@
      "Ptarmigan Panzer",
      "Rebellious Cyclops",
      "Stoic Snake"
+    ],
+    "fights": [
+     "Sleeping Table 82"
     ]
    },
    {
@@ -8015,11 +9676,20 @@
      "Successful Junecy",
      "Void Giant",
      "Heartless Machine"
+    ],
+    "fights": [
+     "Neo Minotaur 82",
+     "Heartless Machine 83",
+     "Acheron Seeker 79",
+     "Ptarmigan Panzer 81"
     ]
    },
    {
     "key": "p4|yomotsu-hirasaka|9f-last-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Izanami 90"
+    ]
    }
   ],
   "status": {
@@ -8080,7 +9750,8 @@
   "steps": [
    {
     "key": "p4g|yukiko-s-castle|before-you-enter-4-17",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yukiko-s-castle|first-visit-1f",
@@ -8088,15 +9759,20 @@
      "Lying Hablerie",
      "Calm Pesce",
      "Heat Balance"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|yukiko-s-castle|first-visit-2f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Chie 6"
+    ]
    },
    {
     "key": "p4g|yukiko-s-castle|second-visit-entrance-from-4-18",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yukiko-s-castle|3f-and-4f",
@@ -8112,6 +9788,12 @@
      "Positive King",
      "Burning Beetle",
      "Phantom Mage"
+    ],
+    "fights": [
+     "Trance Twins 7",
+     "Laughing Table 10",
+     "Bronze Dice 10",
+     "Happiness Hand 10"
     ]
    },
    {
@@ -8125,6 +9807,9 @@
      "Burning Beetle",
      "Phantom Mage",
      "Magical Magus"
+    ],
+    "fights": [
+     "Avenger Knight 11"
     ]
    },
    {
@@ -8140,15 +9825,28 @@
      "Magical Magus",
      "Avenger Knight",
      "Heat Balance"
+    ],
+    "fights": [
+     "Magical Magus 14",
+     "Phantom Mage 13",
+     "Avenger Knight 15",
+     "Positive King 11",
+     "Heat Balance 15"
     ]
    },
    {
     "key": "p4g|yukiko-s-castle|8f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Yukiko 15"
+    ]
    },
    {
     "key": "p4g|yukiko-s-castle|come-back-optional-boss-on-8f-from-5-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Contrarian King 17"
+    ]
    }
   ],
   "status": {
@@ -8213,7 +9911,8 @@
   "steps": [
    {
     "key": "p4g|steamy-bathhouse|in-town-5-18-and-5-19",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|steamy-bathhouse|baths-1-and-2",
@@ -8228,6 +9927,12 @@
      "Dancing Hand",
      "Wealth Hand",
      "Iron Dice"
+    ],
+    "fights": [
+     "Nizam Beast 18",
+     "Dancing Hand 20",
+     "Monopolizing Cupid 18",
+     "Wealth Hand 20"
     ]
    },
    {
@@ -8243,7 +9948,8 @@
      "Vicious Raven",
      "Wealth Hand",
      "Tranquil Idol"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|steamy-bathhouse|baths-4-to-6",
@@ -8265,6 +9971,12 @@
      "Tranquil Idol",
      "Egotistical King",
      "Wondrous Magus"
+    ],
+    "fights": [
+     "Phantom Master 20",
+     "Egotistical King 23",
+     "Wondrous Magus 25",
+     "Tranquil Idol 22"
     ]
    },
    {
@@ -8282,6 +9994,9 @@
      "Tranquil Idol",
      "Egotistical King",
      "Wondrous Magus"
+    ],
+    "fights": [
+     "Daring Gigas 24"
     ]
    },
    {
@@ -8303,15 +10018,26 @@
      "Killer Twins",
      "Wondrous Magus",
      "Grave Beetle"
+    ],
+    "fights": [
+     "Grave Beetle 26",
+     "Killer Twins 24",
+     "Crying Table 24"
     ]
    },
    {
     "key": "p4g|steamy-bathhouse|bath-11-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kanji 25"
+    ]
    },
    {
     "key": "p4g|steamy-bathhouse|come-back-optional-boss-on-bath-11-from-6-7",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Intolerant Officer 27"
+    ]
    }
   ],
   "status": {
@@ -8381,7 +10107,8 @@
   "steps": [
    {
     "key": "p4g|marukyu-striptease|in-town-6-24-and-6-25",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|marukyu-striptease|1f-and-2f",
@@ -8396,6 +10123,12 @@
      "Sonic Raven",
      "Treasure Hand",
      "Venus Eagle"
+    ],
+    "fights": [
+     "Death Seeker 28",
+     "Creation Relic 27",
+     "Persistent Fuzz 29",
+     "Treasure Hand 30"
     ]
    },
    {
@@ -8414,7 +10147,8 @@
      "Venus Eagle",
      "Enslaved Beast",
      "Large Basalt"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|marukyu-striptease|4f-to-6f",
@@ -8438,6 +10172,12 @@
      "Large Basalt",
      "Champion Knight",
      "Rain Leg Musha"
+    ],
+    "fights": [
+     "Liberating Idol 31",
+     "Champion Knight 34",
+     "Blooming Bambino 33",
+     "Silver Dice 31"
     ]
    },
    {
@@ -8458,6 +10198,9 @@
      "Champion Knight",
      "Arcane Turret",
      "Mighty Cyclops"
+    ],
+    "fights": [
+     "Amorous Snake 33"
     ]
    },
    {
@@ -8480,19 +10223,33 @@
      "Rain Leg Musha",
      "Arcane Turret",
      "Mighty Cyclops"
+    ],
+    "fights": [
+     "Arcane Turret 35",
+     "Sky Balance 30",
+     "Mighty Cyclops 35"
     ]
    },
    {
     "key": "p4g|marukyu-striptease|11f-first-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Rise 35"
+    ]
    },
    {
     "key": "p4g|marukyu-striptease|11f-second-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Teddie 35"
+    ]
    },
    {
     "key": "p4g|marukyu-striptease|come-back-optional-boss-on-11f-from-7-12",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Momentary Child 37"
+    ]
    }
   ],
   "status": {
@@ -8565,7 +10322,8 @@
   "steps": [
    {
     "key": "p4g|void-quest|in-town-7-27-to-7-29",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|void-quest|chapters-1-and-2",
@@ -8582,6 +10340,12 @@
      "Fate Seeker",
      "Supreme Hand",
      "Blue Sigil"
+    ],
+    "fights": [
+     "Blue Sigil 42",
+     "Lustful Snake 37",
+     "Corrupt Tower 36",
+     "Supreme Hand 40"
     ]
    },
    {
@@ -8602,7 +10366,8 @@
      "Blue Sigil",
      "Rain End Musha",
      "Leading Idol"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|void-quest|chapters-4-to-6",
@@ -8632,6 +10397,12 @@
      "Monomaniac Fuzz",
      "Protective Lexy",
      "Scarlet Turret"
+    ],
+    "fights": [
+     "Fate Seeker 40",
+     "Strength Beetle 40",
+     "Leading Idol 43",
+     "Anguish Basalt 41"
     ]
    },
    {
@@ -8650,6 +10421,10 @@
      "Ardent Dancer",
      "Monomaniac Fuzz",
      "Scarlet Turret"
+    ],
+    "fights": [
+     "Killing Hand 42",
+     "Almighty Hand 40"
     ]
    },
    {
@@ -8671,15 +10446,26 @@
      "Steel Machine",
      "Protective Lexy",
      "Scarlet Turret"
+    ],
+    "fights": [
+     "Scarlet Turret 46",
+     "Beastly Gigas 45",
+     "Protective Lexy 46"
     ]
    },
    {
     "key": "p4g|void-quest|chapter-10-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Mitsuo 45"
+    ]
    },
    {
     "key": "p4g|void-quest|come-back-optional-boss-in-chapter-10-from-8-13",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Escapist Soldier 47"
+    ]
    }
   ],
   "status": {
@@ -8757,7 +10543,8 @@
   "steps": [
    {
     "key": "p4g|secret-laboratory|in-town-9-16-and-9-17",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|secret-laboratory|b1f-and-b2f",
@@ -8773,6 +10560,12 @@
      "Furious Gigas",
      "Mighty Beast",
      "Opulent Hand"
+    ],
+    "fights": [
+     "Flattering Hablerie 47",
+     "Mighty Beast 50",
+     "Furious Gigas 50",
+     "Opulent Hand 50"
     ]
    },
    {
@@ -8792,6 +10585,12 @@
      "Opulent Hand",
      "Order Giant",
      "Power Castle"
+    ],
+    "fights": [
+     "Red Sigil 48",
+     "Order Giant 53",
+     "Dismayed Panzer 48",
+     "Shallow Okina 49"
     ]
    },
    {
@@ -8811,7 +10610,8 @@
      "Opulent Hand",
      "Order Giant",
      "Power Castle"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|secret-laboratory|b5f",
@@ -8827,6 +10627,11 @@
      "Fierce Cyclops",
      "Mind Dice",
      "Wicked Turret"
+    ],
+    "fights": [
+     "World Balance 52",
+     "Wicked Turret 53",
+     "Fierce Cyclops 53"
     ]
    },
    {
@@ -8845,6 +10650,9 @@
      "Truth Pesce",
      "Wicked Turret",
      "Power Castle"
+    ],
+    "fights": [
+     "Mach Wheel 52"
     ]
    },
    {
@@ -8864,6 +10672,9 @@
      "Opulent Hand",
      "Order Giant",
      "Power Castle"
+    ],
+    "fights": [
+     "Dominating Machine 53"
     ]
    },
    {
@@ -8887,15 +10698,26 @@
      "Power Castle",
      "Hell Knight",
      "Dominating Machine"
+    ],
+    "fights": [
+     "Hell Knight 55",
+     "Dominating Machine 57",
+     "Mind Dice 53"
     ]
    },
    {
     "key": "p4g|secret-laboratory|b9f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Naoto 55"
+    ]
    },
    {
     "key": "p4g|secret-laboratory|come-back-optional-boss-on-b9f-from-10-6",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Extreme Vessel 57"
+    ]
    }
   ],
   "status": {
@@ -8975,7 +10797,8 @@
   "steps": [
    {
     "key": "p4g|heaven|before-you-enter-11-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|heaven|1f-to-3f",
@@ -9000,6 +10823,13 @@
      "Revelation Pesce",
      "Stasis Giant",
      "Rain Wind Musha"
+    ],
+    "fights": [
+     "Dark Eagle 57",
+     "Prime Magus 56",
+     "Apostate Tower 59",
+     "Luxury Hand 60",
+     "Maniacal Book 58"
     ]
    },
    {
@@ -9022,7 +10852,8 @@
      "Revelation Pesce",
      "Stasis Giant",
      "Rain Wind Musha"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|heaven|5f-and-6f",
@@ -9043,6 +10874,12 @@
      "Rain Wind Musha",
      "Hallowed Turret",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Phantom Lord 61",
+     "Light Balance 62",
+     "Angry Table 62",
+     "Intrepid Knight 65"
     ]
    },
    {
@@ -9063,6 +10900,9 @@
      "Rain Wind Musha",
      "Hallowed Turret",
      "Minotaur IV"
+    ],
+    "fights": [
+     "World Balance 63"
     ]
    },
    {
@@ -9081,19 +10921,34 @@
      "Rain Wind Musha",
      "Hallowed Turret",
      "Minotaur IV"
+    ],
+    "fights": [
+     "Hallowed Turret 66",
+     "Minotaur IV 66",
+     "Jotun of Blood 65",
+     "Blossom Nyogo 63"
     ]
    },
    {
     "key": "p4g|heaven|10f-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Kunino-sagiri 65"
+    ]
    },
    {
     "key": "p4g|heaven|come-back-optional-boss-on-10f-from-11-22",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Lost Okina 67"
+    ]
    },
    {
     "key": "p4g|heaven|new-game-plus-extra-opponent-on-10f-3-20",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Margaret 96"
+    ]
    }
   ],
   "status": {
@@ -9178,7 +11033,8 @@
   "steps": [
    {
     "key": "p4g|magatsu-inaba|before-you-enter-from-12-8",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|magatsu-inaba|magatsu-inaba-1",
@@ -9192,6 +11048,11 @@
      "Pistil Mother",
      "Glorious Hand",
      "Nemean Beast"
+    ],
+    "fights": [
+     "Great King 68",
+     "Vehement Idol 68",
+     "Fickle Papillon 67"
     ]
    },
    {
@@ -9207,7 +11068,8 @@
      "Glorious Hand",
      "Nemean Beast",
      "Yearning Pot"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|magatsu-inaba|mandala-worlds-1-and-2",
@@ -9230,6 +11092,12 @@
      "Minotaur III",
      "Minotaur II",
      "Minotaur I"
+    ],
+    "fights": [
+     "Yearning Pot 70",
+     "Minotaur III 75",
+     "Pistil Mother 69",
+     "Glorious Hand 70"
     ]
    },
    {
@@ -9253,6 +11121,9 @@
      "Minotaur III",
      "Minotaur II",
      "Minotaur I"
+    ],
+    "fights": [
+     "Chaos Fuzz 70"
     ]
    },
    {
@@ -9275,6 +11146,12 @@
      "Minotaur II",
      "Harmony Giant",
      "Minotaur I"
+    ],
+    "fights": [
+     "Minotaur I 77",
+     "Minotaur II 76",
+     "Death Dice 73",
+     "Noble Seeker 74"
     ]
    },
    {
@@ -9294,6 +11171,10 @@
      "Harmony Giant",
      "Minotaur I",
      "Solemn Machine"
+    ],
+    "fights": [
+     "Envious Giant 75",
+     "Solemn Machine 78"
     ]
    },
    {
@@ -9309,11 +11190,16 @@
      "Glorious Hand",
      "Nemean Beast",
      "Yearning Pot"
-    ]
+    ],
+    "fights": []
    },
    {
     "key": "p4g|magatsu-inaba|last-floor-two-bosses",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Tohru Adachi 73",
+     "Ameno-sagiri 75"
+    ]
    }
   ],
   "status": {
@@ -9379,15 +11265,18 @@
   "steps": [
    {
     "key": "p4g|hollow-forest|unlock-it-in-december",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|hollow-forest|unlock-it-on-1-2",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|hollow-forest|entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|hollow-forest|floors-1-to-3",
@@ -9399,6 +11288,11 @@
      "Praying Nyogo",
      "Wheeled Bambino",
      "Calm Machine"
+    ],
+    "fights": [
+     "Calm Machine 76",
+     "Reverent Table 74",
+     "Isolated Hand 80"
     ]
    },
    {
@@ -9410,6 +11304,9 @@
      "Superstitious Okina",
      "Gauntlet Hand",
      "Praying Nyogo"
+    ],
+    "fights": [
+     "Gorgeous King 77"
     ]
    },
    {
@@ -9427,6 +11324,12 @@
      "Stone Panzer",
      "Wheeled Bambino",
      "Calm Machine"
+    ],
+    "fights": [
+     "Superstitious Okina 74",
+     "Gauntlet Hand 75",
+     "Stone Panzer 75",
+     "Lawless Fuzz 74"
     ]
    },
    {
@@ -9439,6 +11342,9 @@
      "Lawless Fuzz",
      "Stone Panzer",
      "Calm Machine"
+    ],
+    "fights": [
+     "Heaven's Giant 77"
     ]
    },
    {
@@ -9454,11 +11360,20 @@
      "Calm Machine",
      "Harmonious Giant",
      "Indignant Machine"
+    ],
+    "fights": [
+     "Execution Sword 75",
+     "Clear Sky Musha 75",
+     "Indignant Machine 77"
     ]
    },
    {
     "key": "p4g|hollow-forest|floor-10-two-bosses",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Marie 77",
+     "Kusumi-no-Okami 77"
+    ]
    }
   ],
   "status": {
@@ -9533,19 +11448,23 @@
   "steps": [
    {
     "key": "p4g|yomotsu-hirasaka|say-goodbye-3-20",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yomotsu-hirasaka|do-not-go-home",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yomotsu-hirasaka|look-for-the-answer",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yomotsu-hirasaka|shopping-district-south",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p4g|yomotsu-hirasaka|paths-1-and-2",
@@ -9561,6 +11480,12 @@
      "Mistress Pot",
      "Phantom Hero",
      "Grand Magus"
+    ],
+    "fights": [
+     "Grand Magus 79",
+     "Divine Mother 76",
+     "Phantom Hero 78",
+     "Silent Nyogo 77"
     ]
    },
    {
@@ -9582,6 +11507,9 @@
      "El Dorado Beast",
      "Neo Minotaur",
      "Reckoning Dice"
+    ],
+    "fights": [
+     "Neo Minotaur 78"
     ]
    },
    {
@@ -9605,6 +11533,12 @@
      "Successful Junecy",
      "Void Giant",
      "Heartless Machine"
+    ],
+    "fights": [
+     "Berserk Turret 80",
+     "Eternal Eagle 79",
+     "Acheron Seeker 79",
+     "Moon Okina 80"
     ]
    },
    {
@@ -9622,6 +11556,9 @@
      "Successful Junecy",
      "Void Giant",
      "Heartless Machine"
+    ],
+    "fights": [
+     "Sleeping Table 82"
     ]
    },
    {
@@ -9642,11 +11579,19 @@
      "Successful Junecy",
      "Void Giant",
      "Heartless Machine"
+    ],
+    "fights": [
+     "Neo Minotaur 82",
+     "Reckoning Dice 82",
+     "El Dorado Beast 82"
     ]
    },
    {
     "key": "p4g|yomotsu-hirasaka|path-9-last-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Izanami 90"
+    ]
    }
   ],
   "status": {
@@ -9707,83 +11652,120 @@
   "steps": [
    {
     "key": "p5|kamoshida-s-palace|story-visits-4-11-4-12-4-15",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Eligor Bicorn x2 3",
+     "Belphegor 5"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|west-building-1f-kitchen",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|west-building-2f-barred-map-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|central-hall-2f-over-the-chandeliers",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|east-building-2f-dining-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Troublesome Maid 6"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|east-building-2f-vent-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|east-building-3f-the-three-side-rooms",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|east-building-3f-library",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|east-building-annex-before-the-chapel",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|chapel",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Archangel 9"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|annex-corridor-to-the-roof-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|old-castle-roof",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Brutal Cavalryman 9"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|central-tower-lower-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|hidden-passage-and-central-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Twilight Prostitute 7"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|central-tower-middle-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|swinging-blades-find-the-two-eyes",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "War-Hungry Horseman 16"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|central-tower-upper-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|central-tower-slave-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Slime Mara 12"
+    ]
    },
    {
     "key": "p5|kamoshida-s-palace|throne-room-floor-secure-the-route",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kamoshida-s-palace|boss-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kamoshida 11"
+    ]
    }
   ],
   "status": {
@@ -9842,75 +11824,106 @@
   "steps": [
    {
     "key": "p5|madarame-s-palace|story-visit-5-16",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|sp-exhibition-room-from-5-18",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|1st-exhibition-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|2nd-exhibition-room-gold-vase",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Regent D 10"
+    ]
    },
    {
     "key": "p5|madarame-s-palace|2nd-exhibition-room-restrooms",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|2nd-exhibition-room-trapped-gallery",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|central-garden-end-of-the-first-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|second-visit-joker-and-ryuji",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nue 15",
+     "Ippon-Datara Koppa Tengu x4 15"
+    ]
    },
    {
     "key": "p5|madarame-s-palace|treasure-hall-lounge-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|treasure-hall-lounge-laser-maze",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|treasure-hall-lounge-security-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shiki-Ouji 16"
+    ]
    },
    {
     "key": "p5|madarame-s-palace|treasure-hall-gallery-linked-paintings",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|treasure-hall-gallery-lounge",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|golden-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|main-treasure-hall-security-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hunting Wolf Spirit 15"
+    ]
    },
    {
     "key": "p5|madarame-s-palace|main-treasure-hall-east-ramp",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bringer of Misfortune 21"
+    ]
    },
    {
     "key": "p5|madarame-s-palace|main-treasure-hall-secure-the-route",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|madarame-s-palace|boss-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Madarame 18"
+    ]
    }
   ],
   "status": {
@@ -9974,83 +11987,118 @@
   "steps": [
    {
     "key": "p5|kaneshiro-s-palace|story-visit-6-20",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chivalrous Fiend 19",
+     "Sui-Ki Oni x 2 21"
+    ]
    },
    {
     "key": "p5|kaneshiro-s-palace|front-hall-1f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|front-hall-2f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Twin-Headed Guardian 21",
+     "Equine Sage 17"
+    ]
    },
    {
     "key": "p5|kaneshiro-s-palace|elevator-room-and-first-safe-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|banker-passageway-west-side",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|banker-passageway-back-to-the-safe-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|camera-hall-and-lower-hallway",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|switching-off-the-camera-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|the-two-keys",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fuu-Ki 26",
+     "Sui-Ki 21"
+    ]
    },
    {
     "key": "p5|kaneshiro-s-palace|laundering-office-upper-hallways",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|laundering-office-lower-hallways",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|laundering-office-lower-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-lift-and-first-panel",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fuu-Ki Sui-Ki Kin-Ki 26"
+    ]
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-1f",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-2f-electric-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-2f-upper-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|golden-guard-and-the-vault-walls",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Take-Minakata Oni x 2 29"
+    ]
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-3f-money-shelves",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|vault-3f-last-code",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|kaneshiro-s-palace|boss-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kaneshiro 25"
+    ]
    }
   ],
   "status": {
@@ -10102,79 +12150,107 @@
   "steps": [
    {
     "key": "p5|futaba-s-palace|pyramid-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|desert-town",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Garuda 29"
+    ]
    },
    {
     "key": "p5|futaba-s-palace|underground-cavern",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|underground-passage",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Mot Lamia Naga 38"
+    ]
    },
    {
     "key": "p5|futaba-s-palace|hall-of-the-giant-bow",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-sarcophagi",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|great-corridor-first-seal",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-rejection-spear-trap",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-rejection-second-bow",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|great-corridor-first-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-guilt-first-code",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-guilt-second-code",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|great-corridor-second-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-sanctuary-trap-maze",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-sanctuary-two-coffins",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-sanctuary-altar",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Mot Lamia Naga 38"
+    ]
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-sanctuary-light-path-and-statues",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|great-corridor-third-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|futaba-s-palace|chamber-of-emptiness-calling-card-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bearer of the Scales 37",
+     "Cognitive Wakaba Isshiki 34"
+    ]
    }
   ],
   "status": {
@@ -10235,59 +12311,87 @@
   "steps": [
    {
     "key": "p5|okumura-s-palace|side-entrance-and-scan-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Cognitive Haru's Fiance 38"
+    ]
    },
    {
     "key": "p5|okumura-s-palace|lower-passageway-and-server-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|barracks-chief-clerk",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-AM and Corporobo MDL-WKR x2 43",
+     "Rebellious Elephant 44"
+    ]
    },
    {
     "key": "p5|okumura-s-palace|barracks-section-chief-and-chief-director",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-DM and Corporobo MDL-WKR x3 43",
+     "Corporobo MDL-GM and Corporobo MDL-WKR x4 43"
+    ]
    },
    {
     "key": "p5|okumura-s-palace|facility-surroundings",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Awakened God 35"
+    ]
    },
    {
     "key": "p5|okumura-s-palace|export-line",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|production-line",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|disposal-line",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|fifteen-robots",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-CH x 15 43"
+    ]
    },
    {
     "key": "p5|okumura-s-palace|central-factory",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|transfer-line-first-part",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|transfer-line-second-part",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|weapon-production",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|okumura-s-palace|weapon-maintenance-calling-card-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Okumura 43"
+    ]
    }
   ],
   "status": {
@@ -10350,59 +12454,91 @@
   "steps": [
    {
     "key": "p5|niijima-s-palace|roof-and-main-floor-first-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Ose 45"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|staff-passageway-guard-on-the-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Midnight Queen 43"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|staff-passageway-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Auspicious Pachyderm 53"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|members-floor-and-dice-game-back-rooms",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|niijima-s-palace|dice-game-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nebiros 54"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|slot-room-side-halls",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Life-Draining Spirit 42"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|slot-room-the-big-machine",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|niijima-s-palace|high-limit-card",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Norn 52"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|high-limit-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|niijima-s-palace|house-of-darkness-first-half",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|niijima-s-palace|house-of-darkness-second-half",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Raja Naga 55"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|battle-arena",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Battle Arena ( Ganesha x2, Rangda x3, Thor x1) 52"
+    ]
    },
    {
     "key": "p5|niijima-s-palace|bridge-to-the-treasure",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|niijima-s-palace|manager-s-area-11-19",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Sae Niijima 53"
+    ]
    }
   ],
   "status": {
@@ -10471,83 +12607,125 @@
   "steps": [
    {
     "key": "p5|shido-s-palace|entrance-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Guard Dog of Hades 55"
+    ]
    },
    {
     "key": "p5|shido-s-palace|central-passage",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|central-hall-membership-card",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|restaurant-first-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Yamata no Orochi 56"
+    ]
    },
    {
     "key": "p5|shido-s-palace|mid-starboard-hallway-to-the-switch",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|mid-starboard-hallway-chests-and-lift",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|pool-deck-second-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Forneus 57"
+    ]
    },
    {
     "key": "p5|shido-s-palace|upper-starboard-hallway-west-side",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|upper-starboard-hallway-east-side",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|back-deck",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58"
+    ]
    },
    {
     "key": "p5|shido-s-palace|entertainment-hall-third-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hanuman Garuda x2 58"
+    ]
    },
    {
     "key": "p5|shido-s-palace|lower-port-hallway-south-switch",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|lower-port-hallway-north-switch-and-exit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|side-deck-safe-room-and-west-end",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58"
+    ]
    },
    {
     "key": "p5|shido-s-palace|mid-port-hallway",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|central-hall-ask-about-the-it-president",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|shido-s-palace|side-deck-fourth-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Oberon Titania x2 59"
+    ]
    },
    {
     "key": "p5|shido-s-palace|engine-room-fifth-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58",
+     "Ongyo-Ki 60"
+    ]
    },
    {
     "key": "p5|shido-s-palace|engine-room-way-out",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Guard Dog of Hades 55",
+     "Goro Akechi 61"
+    ]
    },
    {
     "key": "p5|shido-s-palace|calling-card-and-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Shido 63"
+    ]
    }
   ],
   "status": {
@@ -10604,43 +12782,61 @@
   "steps": [
    {
     "key": "p5|depths-of-mementos|before-12-24",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|prison-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Melchizedek x2 60"
+    ]
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-2",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-3",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-4",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Abaddon 74"
+    ]
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-5",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Belial and Nebiros x2 68"
+    ]
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|prison-passageway-7",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|depths-of-mementos|temple",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Holy Grail 75"
+    ]
    }
   ],
   "status": {
@@ -10696,39 +12892,61 @@
   "steps": [
    {
     "key": "p5|qliphoth-world|prison-cells",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|qliphoth-world|shibuya-station-square",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|qliphoth-world|path-to-the-holy-grail-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Uriel and Angel x2 72"
+    ]
    },
    {
     "key": "p5|qliphoth-world|path-to-the-holy-grail-2",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Abyssal King of Avarice 74",
+     "Raphael 73"
+    ]
    },
    {
     "key": "p5|qliphoth-world|path-to-the-holy-grail-3",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Gabriel 74"
+    ]
    },
    {
     "key": "p5|qliphoth-world|path-to-the-holy-grail-4",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|qliphoth-world|in-front-of-the-shrine",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Michael and Angel x2 75"
+    ]
    },
    {
     "key": "p5|qliphoth-world|holy-grail",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Holy Grail 75"
+    ]
    },
    {
     "key": "p5|qliphoth-world|last-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "God of Control, Yaldabaoth 75"
+    ]
    }
   ],
   "status": {
@@ -10922,7 +13140,8 @@
   "steps": [
    {
     "key": "p5|mementos|how-to-do-one-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|mementos|path-of-qimranut",
@@ -10932,6 +13151,9 @@
      "Gallows Flower",
      "Regent D",
      "Viscid Rotting Meat"
+    ],
+    "fights": [
+     "Shadow Nakanohara 15"
     ]
    },
    {
@@ -10953,6 +13175,13 @@
      "Viscid Rotting Meat",
      "Hanging Tree Spirit",
      "Heavenly Punisher"
+    ],
+    "fights": [
+     "Shadow Takanashi 16",
+     "Shadow Sakoda 21",
+     "Shadow Makigami 22",
+     "Shadow Shimizu 22",
+     "Brutal Cavalryman 9"
     ]
    },
    {
@@ -10973,6 +13202,15 @@
      "Noisy Mountain Spirit",
      "Night Chimera",
      "Bringer of Misfortune"
+    ],
+    "fights": [
+     "Shadow Odo 23",
+     "Shadow Oyamada 23",
+     "Shadow Uchimura 34",
+     "Shadow Takase F 30",
+     "Shadow Takase M 31",
+     "Shadow Mogami 35",
+     "Bringer of Misfortune 21"
     ]
    },
    {
@@ -10993,6 +13231,16 @@
      "Demonic Warrior",
      "Gathering Devil",
      "Defeated Avenger"
+    ],
+    "fights": [
+     "Shadow Tsuboi 35",
+     "Shadow Fukurai 47",
+     "Shadow Tsuda 40",
+     "Shadow Naguri 32",
+     "Shadow Kishi 39",
+     "Shadow Honjo 30",
+     "Shadow Jochi 40",
+     "Defeated Avenger 29"
     ]
    },
    {
@@ -11007,6 +13255,13 @@
      "Corpse-Eating Corpse",
      "Chanting Baboon",
      "Bearer of the Scales"
+    ],
+    "fights": [
+     "Shadow Akitsu 39",
+     "Shadow Nejima 45",
+     "Shadow Togo 48",
+     "Shadow Kiritani 50",
+     "Bearer of the Scales 37"
     ]
    },
    {
@@ -11024,6 +13279,14 @@
      "Dark Sun",
      "Rebellious Elephant",
      "The Shadowed One"
+    ],
+    "fights": [
+     "Shadow Isshiki 50",
+     "Shadow Magario F 47",
+     "Shadow Magario M 48",
+     "Shadow Oda 62",
+     "Shadow Wakasa 60",
+     "Rebellious Elephant 44"
     ]
    },
    {
@@ -11059,15 +13322,25 @@
      "Rhetorician of the Sea",
      "Nimble Monkey King",
      "Unfaithful Dream-King"
+    ],
+    "fights": [
+     "Shadow Asakura 99",
+     "Quaking Lady of Shadow 55",
+     "Unfaithful Dream-King 66"
     ]
    },
    {
     "key": "p5|mementos|path-of-iweleth",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5|mementos|optional-strong-fights",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "The Reaper 85",
+     "Caroline & Justine 99"
+    ]
    }
   ],
   "status": {
@@ -11129,83 +13402,124 @@
   "steps": [
    {
     "key": "p5r|kamoshida-s-palace|story-visits-4-11-4-12-4-15",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Eligor Bicorn x2 3",
+     "Belphegor 5"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|west-building-1f-kitchen",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|west-building-2f-barred-map-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|central-hall-2f-over-the-chandeliers",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-2f-dining-hall-gates",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Troublesome Housemaid 6"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-2f-kitchen-to-the-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-3f-safe-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Brutal Cavalryman 9"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-3f-the-three-side-rooms",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-3f-library",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dirty Two-Horned Beast 4"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|east-building-annex-and-chapel",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Archangel 9"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|annex-corridor-and-red-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|old-castle-roof",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Brutal Cavalryman 9"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|tower-window-and-green-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|central-tower-lower-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|hidden-passage-and-blue-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Slime Mara 12"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|central-tower-middle-level",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Zealous Messenger 9"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|swinging-blades-find-the-two-eyes",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "War-Hungry Horseman 16"
+    ]
    },
    {
     "key": "p5r|kamoshida-s-palace|central-tower-upper-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|throne-room-floor-secure-the-route",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kamoshida-s-palace|boss-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kamoshida 11"
+    ]
    }
   ],
   "status": {
@@ -11267,83 +13581,120 @@
   "steps": [
    {
     "key": "p5r|madarame-s-palace|story-visit-5-16",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|sp-exhibition-room-from-5-18",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|1st-exhibition-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bringer of Misfortune 18"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|2nd-exhibition-room-gold-vase",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Regent D 10"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|2nd-exhibition-room-restrooms",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|2nd-exhibition-room-trapped-gallery",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|upper-floor-of-the-gallery-red-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|central-garden-end-of-the-first-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|second-visit-joker-and-ryuji",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nue 15",
+     "Ippon-Datara Koppa Tengu x4 15"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|treasure-hall-lounge-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|treasure-hall-lounge-laser-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Kurama Tengu and Koppa Tengu x2 16"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|treasure-hall-lounge-password-and-big-painting",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bringer of Misfortune 18"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|treasure-hall-gallery-linked-paintings",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|treasure-hall-gallery-storeroom-and-green-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|area-marked-first-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|area-marked-the-real-sayuri",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|main-treasure-hall-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hunting Wolf Spirit 15"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|main-treasure-hall-vent-and-blue-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Arahabaki 17"
+    ]
    },
    {
     "key": "p5r|madarame-s-palace|main-treasure-hall-secure-the-route",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|madarame-s-palace|boss-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Madarame 18"
+    ]
    }
   ],
   "status": {
@@ -11406,83 +13757,127 @@
   "steps": [
    {
     "key": "p5r|kaneshiro-s-palace|story-visit-6-20",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chivalrous Fiend 20",
+     "Sui-Ki Oni x 2 21"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|front-hall-1f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Twin-Headed Guardian 21"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|front-hall-2f",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Equine Sage 17",
+     "Queen's Necklace D 15"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|elevator-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|banker-passageway-lower-level",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Chivalrous Fiend 20"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|banker-passageway-middle-level",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|red-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Defeated Avenger 26"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|banker-passageway-back-to-the-safe-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|the-two-start-keys",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fuu-Ki 26",
+     "Sui-Ki 21"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|laundering-office-upper-hallways",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|laundering-office-scaffolding-green-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|laundering-office-lower-hallway",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|laundering-office-lower-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|lift-to-the-vault",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fuu-Ki Sui-Ki Kin-Ki 26"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|underground-vault-first-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|underground-vault-first-block",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Battle Fiend 24"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|underground-vault-second-block",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|vault-switches-blue-will-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Kumbhanda 26",
+     "Cerberus 25"
+    ]
    },
    {
     "key": "p5r|kaneshiro-s-palace|underground-vault-third-block",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|kaneshiro-s-palace|treasure-and-calling-card",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kaneshiro 25"
+    ]
    }
   ],
   "status": {
@@ -11537,83 +13932,114 @@
   "steps": [
    {
     "key": "p5r|futaba-s-palace|pyramid-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|desert-town",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Garuda 29"
+    ]
    },
    {
     "key": "p5r|futaba-s-palace|underground-cavern",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|underground-passage",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Mot Lamia Naga 38"
+    ]
    },
    {
     "key": "p5r|futaba-s-palace|hall-of-the-giant-bow",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sarcophagi",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|great-corridor-first-seal",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-rejection-spear-trap",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-rejection-second-bow",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|great-corridor-first-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-guilt-first-code",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-guilt-second-code",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|great-corridor-second-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sanctuary-trap-maze",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sanctuary-two-coffins",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sanctuary-altar",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Mot Lamia Naga 38"
+    ]
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sanctuary-light-path",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-sanctuary-statue-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Alilat 33"
+    ]
    },
    {
     "key": "p5r|futaba-s-palace|great-corridor-third-mural",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|futaba-s-palace|chamber-of-emptiness-calling-card-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Bearer of the Scales 34",
+     "Cognitive Wakaba Isshiki 34"
+    ]
    }
   ],
   "status": {
@@ -11676,63 +14102,95 @@
   "steps": [
    {
     "key": "p5r|okumura-s-palace|side-entrance-and-scan-door",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Cognitive Haru's Fiance 38"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|lower-passageway-and-server-room",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|barracks-chief-clerk",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-AM and Corporobo MDL-WKR x2 43"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|barracks-section-chief-and-chief-director",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-DM and Corporobo MDL-WKR x3 43",
+     "Corporobo MDL-GM and Corporobo MDL-WKR x4 43"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|facility-surroundings",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Awakened God 35"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|export-line-blue-arm-and-green-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|export-line-purple-and-yellow-arm",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|production-line",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|disposal-line",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Rebellious Elephant 43"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|fifteen-robots",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Corporobo MDL-CH x 15 43"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|central-factory",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|transfer-line-first-part",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Melchizedek 42"
+    ]
    },
    {
     "key": "p5r|okumura-s-palace|transfer-line-second-part",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|weapon-production",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|okumura-s-palace|weapon-maintenance-calling-card-day",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Okumura 45"
+    ]
    }
   ],
   "status": {
@@ -11799,59 +14257,95 @@
   "steps": [
    {
     "key": "p5r|niijima-s-palace|roof-and-main-floor-first-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Ose 45"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|staff-only-area-guard-on-the-stairs",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Midnight Queen 43"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|staff-only-area-red-seed-and-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Auspicious Pachyderm 53"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|members-floor-and-dice-game-back-rooms",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Quaking Lady of Shadow 53"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|dice-game-control-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Nebiros 54"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|slot-room-back-rooms",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Jatayu 51"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|slot-room-the-big-machine",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|niijima-s-palace|high-limit-card",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Norn 57"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|high-limit-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baal 52"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|house-of-darkness-first-half",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|niijima-s-palace|house-of-darkness-second-half",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Raja Naga 55"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|battle-arena",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Battle Arena ( Ganesha x2, Rangda x3, Thor x1) 52"
+    ]
    },
    {
     "key": "p5r|niijima-s-palace|bridge-to-the-manager-s-area",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|niijima-s-palace|manager-s-area-11-19",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Sae Niijima 53"
+    ]
    }
   ],
   "status": {
@@ -11923,87 +14417,132 @@
   "steps": [
    {
     "key": "p5r|shido-s-palace|entrance-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Guard Dog of Hades 55"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|central-passage",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|central-hall-member-s-card",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|restaurant-first-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Yamata no Orochi 56"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|mid-starboard-hallway-to-the-switch",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|mid-starboard-hallway-red-seed-and-lift",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|pool-deck-second-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Forneus 57"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|upper-starboard-hallway-west-side",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|upper-starboard-hallway-east-side",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|back-deck",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|entertainment-hall-third-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Hanuman Garuda x2 58"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|lower-port-hallway-lower-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|lower-port-hallway-upper-floor",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|side-deck-safe-room-and-west-end",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|mid-port-hallway",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|central-hall-ask-about-the-it-president",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|shido-s-palace|side-deck-climb-and-blue-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Kali and Dakini x2 63"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|side-deck-suites-fourth-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Oberon Titania x2 59"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|engine-room-fifth-letter",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Baphomet x2 58",
+     "Ongyo-Ki 60"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|engine-room-way-out",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Guard Dog of Hades 55",
+     "Goro Akechi 61"
+    ]
    },
    {
     "key": "p5r|shido-s-palace|calling-card-and-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Shido 63"
+    ]
    }
   ],
   "status": {
@@ -12057,43 +14596,63 @@
   "steps": [
    {
     "key": "p5r|depths-of-mementos|before-12-24",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|depths-of-mementos|prison-entrance",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Melchizedek x2 60"
+    ]
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-2",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-3",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Abyssal King of Avarice 75"
+    ]
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-4",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Throne x2 72"
+    ]
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-5",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dominion x3 68"
+    ]
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-6",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|depths-of-mementos|prison-passageway-7",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|depths-of-mementos|path-to-the-shrine",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Holy Grail 75"
+    ]
    }
   ],
   "status": {
@@ -12149,39 +14708,61 @@
   "steps": [
    {
     "key": "p5r|qliphoth-world|prison-cells",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|qliphoth-world|shibuya-station-square",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|qliphoth-world|path-to-the-holy-grail-1",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Uriel and Angel x2 72"
+    ]
    },
    {
     "key": "p5r|qliphoth-world|path-to-the-holy-grail-2",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Abyssal King of Avarice 75",
+     "Raphael 73"
+    ]
    },
    {
     "key": "p5r|qliphoth-world|path-to-the-holy-grail-3",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Gabriel 74"
+    ]
    },
    {
     "key": "p5r|qliphoth-world|path-to-the-holy-grail-4",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Michael and Angel x2 75"
+    ]
    },
    {
     "key": "p5r|qliphoth-world|in-front-of-the-shrine",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|qliphoth-world|holy-grail",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Holy Grail 75"
+    ]
    },
    {
     "key": "p5r|qliphoth-world|last-boss",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "God of Control, Yaldabaoth 75"
+    ]
    }
   ],
   "status": {
@@ -12258,83 +14839,127 @@
   "steps": [
    {
     "key": "p5r|maruki-s-palace|story-visit-in-october",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Byakhee 42"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-2-entrance-hall",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Macabre x2 73"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-2-test-track",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Belial x2 82",
+     "Hastur 78"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-9-corridor-and-auditorium",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Sumire Yoshizawa 77"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-12-staff-id",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Loa x5 70",
+     "Dionysus and Chimera 71"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-12-warehouse",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|story-visit-1-12-monitoring-room",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Scathach and Cu Chulainn 79"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|clear-the-way-in-mementos",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|monitoring-room-red-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|monitoring-room-first-password",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|research-ward-up-to-the-password-door",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|research-ward-green-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|exam-room-first-and-second-question",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|exam-room-third-question",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|treatment-room-videotape",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Evil Voracious Dragon 86"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|treatment-room-stairs-in-the-middle",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Surt 84"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|twilight-corridor-first-half",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|maruki-s-palace|twilight-corridor-chests-and-blue-seed",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Fafnir 85"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|twilight-corridor-way-out",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Siegfried 84"
+    ]
    },
    {
     "key": "p5r|maruki-s-palace|2-2-and-2-3-the-end",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Dr. Takuto Maruki 90"
+    ]
    }
   ],
   "status": {
@@ -12462,16 +15087,22 @@
   "steps": [
    {
     "key": "p5r|mementos|how-to-do-one-visit",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|mementos|jose-flowers-shop-and-stamps",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|mementos|path-of-qimranut",
     "shadows": [
      "Viscid Rotting Meat"
+    ],
+    "fights": [
+     "Shadow Nakanohara 15",
+     "Brutal Cavalryman 9"
     ]
    },
    {
@@ -12480,12 +15111,29 @@
      "Piggyback Demon",
      "Wavering Tree Spirit",
      "Embittered Blacksmith"
+    ],
+    "fights": [
+     "Shadow Takanashi 16",
+     "Shadow Ono 19",
+     "Shadow Sakoda 21",
+     "Shadow Aino 16",
+     "Shadow Shimizu 22"
     ]
    },
    {
     "key": "p5r|mementos|path-of-chemdah",
     "shadows": [
      "Noisy Mountain Spirit"
+    ],
+    "fights": [
+     "Shadow Odo 23",
+     "Shadow Oyamada 23",
+     "Shadow Uchimura 34",
+     "Shadow Makigami 22",
+     "Shadow Takase M 31",
+     "Shadow Takase F 30",
+     "Shadow Mogami 35",
+     "Bringer of Misfortune 18"
     ]
    },
    {
@@ -12495,6 +15143,16 @@
      "Raging Water Demon",
      "Samurai Killer",
      "Gathering Devil"
+    ],
+    "fights": [
+     "Shadow Tsuboi 35",
+     "Shadow Fukurai 47",
+     "Shadow Tsuda 40",
+     "Shadow Naguri 32",
+     "Shadow Kishi 39",
+     "Shadow Honjo 30",
+     "Shadow Jochi 40",
+     "Defeated Avenger 26"
     ]
    },
    {
@@ -12502,29 +15160,64 @@
     "shadows": [
      "Corpse-Eating Corpse",
      "Monk of the Valley"
+    ],
+    "fights": [
+     "Shadow Akitsu 39",
+     "Shadow Nejima 45",
+     "Shadow Togo 48",
+     "Shadow Kiritani 50",
+     "Bearer of the Scales 34"
     ]
    },
    {
     "key": "p5r|mementos|path-of-adyeshach",
     "shadows": [
      "Fused Ghost"
+    ],
+    "fights": [
+     "Shadow Isshiki 50",
+     "Shadow Magario M 48",
+     "Shadow Magario F 47",
+     "Shadow Oda 62",
+     "Shadow Wakasa 60",
+     "Rebellious Elephant 43"
     ]
    },
    {
     "key": "p5r|mementos|path-of-sheriruth",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Arihara 65",
+     "Shadow Asakura 99",
+     "Quaking Lady of Shadow 53",
+     "The Blackened Fury 63"
+    ]
    },
    {
     "key": "p5r|mementos|path-of-iweleth",
-    "shadows": []
+    "shadows": [],
+    "fights": []
    },
    {
     "key": "p5r|mementos|path-of-da-at",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "Shadow Kagami 80",
+     "Shadow Minamoto 81",
+     "Shadow Fuwa 77",
+     "Shadow Amasaki 80",
+     "Abyssal King of Avarice 75"
+    ]
    },
    {
     "key": "p5r|mementos|optional-strong-fights",
-    "shadows": []
+    "shadows": [],
+    "fights": [
+     "The Reaper 85",
+     "Jose 90",
+     "Goro Akechi (Duel) 52",
+     "Caroline & Justine 99"
+    ]
    }
   ],
   "status": {

@@ -4146,6 +4146,10 @@
       },
       {
         "title": "B1 and B2",
+        "floors": [
+          1,
+          2
+        ],
         "do": [
           "Ordinary floors change on every visit, like in Tartarus. Shadows here are at level 25 to 26.",
           "Attack from behind for a free first turn, then use fire on Insidious Maya and electricity on Spurious Book.",
@@ -4175,6 +4179,10 @@
       },
       {
         "title": "B3 to B6",
+        "floors": [
+          3,
+          6
+        ],
         "do": [
           "Ice knocks down Corrupt Tower, wind knocks down Justice Sword, light or dark knocks down Wild Beast.",
           "One Twilight Fragment lies on some random floors. Collect them all, bosses guard locked chests from the next door on.",
@@ -4243,6 +4251,10 @@
       },
       {
         "title": "B7: rest before the boss",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "No Shadows on this floor. Heal the party before you take the stairs.",
           "If Aigis is below level 28, fight on B5 and B6 first."
@@ -4251,6 +4263,10 @@
       },
       {
         "title": "B8: boss floor",
+        "floors": [
+          8,
+          8
+        ],
         "do": [
           "Three enemies around level 30 wait here: one book with two tiaras.",
           "Choose a Persona without a weakness to light or electricity."
@@ -4282,6 +4298,10 @@
       },
       {
         "title": "B9 to B14",
+        "floors": [
+          9,
+          14
+        ],
         "do": [
           "Shadows here reach level 31 and all cast on the whole party.",
           "Fire knocks down Magic Hand, ice knocks down Vicious Raven, which heals from fire.",
@@ -4297,6 +4317,10 @@
       },
       {
         "title": "B15: end of the door",
+        "floors": [
+          15,
+          15
+        ],
         "do": [
           "No second boss waits here. Walk to the end to finish the door.",
           "Afterwards the shops in the Paulownia Mall and Elizabeth's requests are open.",
@@ -4337,6 +4361,10 @@
       },
       {
         "title": "B1 to B3",
+        "floors": [
+          1,
+          3
+        ],
         "do": [
           "Shadows start at level 31. Wind knocks down Muttering Tiara, Slash or dark knocks down Obsessed Cupid.",
           "Pierce or ice knocks down Venus Eagle, light or electricity knocks down Trance Twins.",
@@ -4355,6 +4383,10 @@
       },
       {
         "title": "B4 to B7",
+        "floors": [
+          4,
+          7
+        ],
         "do": [
           "Shadows reach level 35.",
           "Light knocks down Elegant Mother, dark heals her. She charms the party.",
@@ -4386,6 +4418,10 @@
       },
       {
         "title": "B8: rest before the boss",
+        "floors": [
+          8,
+          8
+        ],
         "do": [
           "No Shadows here. Heal, and go back to the clock if SP is low.",
           "Put on Personas for Aigis with fire and ice. Take someone with electricity."
@@ -4394,6 +4430,10 @@
       },
       {
         "title": "B9: boss floor",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "Three enemies at level 37, each falls to a different element. Drop all three and use the All-Out Attack.",
           "Open the locked chests after the fight."
@@ -4485,6 +4525,10 @@
       },
       {
         "title": "B10 to B14",
+        "floors": [
+          10,
+          14
+        ],
         "do": [
           "Shadows up to level 38, no further boss.",
           "Fire knocks down Dancing Hand, electricity Steel Gigas, Slash Blue Sigil, Strike Dogmatic Tower.",
@@ -4500,6 +4544,10 @@
       },
       {
         "title": "B15: end of the door",
+        "floors": [
+          15,
+          15
+        ],
         "do": [
           "Walk to the end to finish the door.",
           "Then look for a Twilight Fragment in the lounge of the dormitory, buy gear and hand in requests."
@@ -4536,6 +4584,10 @@
       },
       {
         "title": "B1 to B5",
+        "floors": [
+          1,
+          5
+        ],
         "do": [
           "Shadows at level 36 to 40. Ice knocks down Jealous Cupid and Constancy Relic.",
           "Wind knocks down Soul Dancer, Solid Castle and Royal Dancer.",
@@ -4577,6 +4629,10 @@
       },
       {
         "title": "B6: rest before the boss",
+        "floors": [
+          6,
+          6
+        ],
         "do": [
           "No Shadows here. Heal and prepare Strike, fire or electricity: Harem Dancer blocks most other things."
         ],
@@ -4584,6 +4640,10 @@
       },
       {
         "title": "B7: first boss floor",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "Enemies at level 43 to 44. Open the locked chests after the fight."
         ],
@@ -4639,6 +4699,10 @@
       },
       {
         "title": "B8 to B12",
+        "floors": [
+          8,
+          12
+        ],
         "do": [
           "B8 and B9 still have the Shadows of the first part. From B10 on they change.",
           "Ice knocks down Burning Beetle, Order Giant and Mach Wheel. Wind knocks down Bronze Dice and Ruinous Idol.",
@@ -4661,6 +4725,10 @@
       },
       {
         "title": "B13: rest before the boss",
+        "floors": [
+          13,
+          13
+        ],
         "do": [
           "No Shadows here. Heal, or go back to the clock.",
           "Protect Yukari from electricity on the next floor, or take Metis for wind."
@@ -4669,6 +4737,10 @@
       },
       {
         "title": "B14: second boss floor",
+        "floors": [
+          14,
+          14
+        ],
         "do": [
           "Enemies at level 46 to 47. Light and dark do nothing on either of them."
         ],
@@ -4739,6 +4811,10 @@
       },
       {
         "title": "B15 to B19",
+        "floors": [
+          15,
+          19
+        ],
         "do": [
           "Last part, no further boss. Fire knocks down Grave Beetle from B17 on.",
           "Good floors to reach level 47. The next door starts at level 43 to 48.",
@@ -4747,6 +4823,10 @@
       },
       {
         "title": "B20: end of the door",
+        "floors": [
+          20,
+          20
+        ],
         "do": [
           "Walk to the end to finish the door. After it Fuuka and Metis get a second Theurgy.",
           "From now on an attack from behind also causes Distress. Try for it in every fight.",
@@ -4785,6 +4865,10 @@
       },
       {
         "title": "B1 to B4",
+        "floors": [
+          1,
+          4
+        ],
         "do": [
           "Shadows at level 43 to 45. Wind knocks down Hell Knight and Killing Hand, fire Enslaved Beast, ice Minotaur IV.",
           "Light knocks down Black Raven and Killer Twins. Light and dark come back from Light Balance, use fire or wind there."
@@ -4802,6 +4886,10 @@
       },
       {
         "title": "B5 to B8",
+        "floors": [
+          5,
+          8
+        ],
         "do": [
           "Shadows up to level 48. Strike or electricity knocks down Killer Drive.",
           "Any physical attack knocks down Flowing Sand. All elements come back at you, and it can kill with light.",
@@ -4836,6 +4924,10 @@
       },
       {
         "title": "B9: rest before the boss",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "No Shadows here. Heal and choose four members who do damage with magic. Physical attacks heal the boss."
         ],
@@ -4843,6 +4935,10 @@
       },
       {
         "title": "B10: first boss floor",
+        "floors": [
+          10,
+          10
+        ],
         "do": [
           "The boss is at level 52. It calls a Jotun of Blood to help.",
           "Open the locked chests after the fight."
@@ -4888,6 +4984,10 @@
       },
       {
         "title": "B11 to B15",
+        "floors": [
+          11,
+          15
+        ],
         "do": [
           "B11 and B12 still have the Shadows of the first part. From B13 on they change.",
           "Dark knocks down Regal Mother, light Phantom Master, Slash or ice Red Sigil, wind Desirous Maya."
@@ -4905,6 +5005,10 @@
       },
       {
         "title": "B16 to B18",
+        "floors": [
+          16,
+          18
+        ],
         "do": [
           "Fire knocks down Prime Magus and Grieving Tiara, Pierce Dark Eagle, light Death Seeker."
         ],
@@ -4921,6 +5025,10 @@
       },
       {
         "title": "B19: rest before the boss",
+        "floors": [
+          19,
+          19
+        ],
         "do": [
           "No Shadows here. Heal and refill SP.",
           "Give Aigis a Persona that blocks dark, because the next boss can kill at once with it."
@@ -4929,6 +5037,10 @@
       },
       {
         "title": "B20: second boss floor",
+        "floors": [
+          20,
+          20
+        ],
         "do": [
           "Enemies at level 54 to 55, both without a weakness. Light and dark do nothing."
         ],
@@ -4993,6 +5105,10 @@
       },
       {
         "title": "B21 to B24",
+        "floors": [
+          21,
+          24
+        ],
         "do": [
           "Last part, no further boss. Wind knocks down Stasis Giant.",
           "Electricity knocks down Wicked Turret. Pierce comes back at you, and its Pierce attacks after Charge are dangerous."
@@ -5000,6 +5116,10 @@
       },
       {
         "title": "B25: end of the door",
+        "floors": [
+          25,
+          25
+        ],
         "do": [
           "Walk to the end to finish the door. Look for a Twilight Fragment in the hallway on the fourth floor of the dormitory.",
           "Request 59 opens now. It asks for the Bloody Button of the Reaper. Leave it for the end of the episode, he is far too strong here."
@@ -5038,6 +5158,10 @@
       },
       {
         "title": "B1 to B6",
+        "floors": [
+          1,
+          6
+        ],
         "do": [
           "Shadows from level 51 up. Ice knocks down Death Twins and Pistil Mother, electricity Devoted Cupid.",
           "Slash knocks down Immoral Snake, fire Ardent Dancer.",
@@ -5076,6 +5200,10 @@
       },
       {
         "title": "B7: rest before the boss",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "No Shadows here. Heal and fill all Theurgy gauges, they decide the next fight.",
           "Give Aigis a Persona with ice or electricity."
@@ -5084,6 +5212,10 @@
       },
       {
         "title": "B8: first boss floor",
+        "floors": [
+          8,
+          8
+        ],
         "do": [
           "Enemies at level 58 to 60. Avoid attacks on all enemies: ice knocks down one of them and heals the other.",
           "The locked chests behind the boss cost 7 fragments together."
@@ -5127,6 +5259,10 @@
       },
       {
         "title": "B9 to B12",
+        "floors": [
+          9,
+          12
+        ],
         "do": [
           "Still the Shadows of the first part, plus three new ones.",
           "Fire knocks down Apostate Tower, which heals the others. Strike knocks down Magical Magus."
@@ -5140,6 +5276,10 @@
       },
       {
         "title": "B13 to B15",
+        "floors": [
+          13,
+          15
+        ],
         "do": [
           "New Shadows from here to the end. Any physical attack knocks down Perpetual Sand, which ignores all elements.",
           "Electricity knocks down Iron Dice, wind Indolent Maya, Slash or fire Silent Book, Strike or ice Writhing Tiara.",
@@ -5162,6 +5302,10 @@
       },
       {
         "title": "B16: rest before the boss",
+        "floors": [
+          16,
+          16
+        ],
         "do": [
           "No Shadows here. Heal and refill SP items.",
           "Junpei hits both enemies of the next floor where it hurts. Akihiko suffers from ice there."
@@ -5170,6 +5314,10 @@
       },
       {
         "title": "B17: second boss floor",
+        "floors": [
+          17,
+          17
+        ],
         "do": [
           "Enemies at level 61 to 63. Fill the Theurgy gauges first.",
           "The locked chests behind the boss cost 9 fragments together."
@@ -5264,6 +5412,10 @@
       },
       {
         "title": "B18 to B24",
+        "floors": [
+          18,
+          24
+        ],
         "do": [
           "Last part, no further boss. Wind knocks down Bestial Wheel, Pierce or dark Jupiter Eagle.",
           "The tough Minotaur and the many Perpetual Sands make these the best training floors of this door."
@@ -5277,6 +5429,10 @@
       },
       {
         "title": "B25: end of the door",
+        "floors": [
+          25,
+          25
+        ],
         "do": [
           "Walk to the end to finish the door. A new Twilight Fragment lies on the landing of the dormitory stairs and one at Game Parade.",
           "Trade for the Hazakura of Request 8 first, then hand in Requests 9 and 29."
@@ -5314,6 +5470,10 @@
       },
       {
         "title": "B1 to B6",
+        "floors": [
+          1,
+          6
+        ],
         "do": [
           "Shadows from level 58 up. Wind knocks down Haughty Maya and Daring Gigas, ice Minotaur II and Lustful Snake.",
           "Fire knocks down Mighty Beast, electricity Noble Seeker, Pierce Growth Relic, Strike Infinite Sand.",
@@ -5352,6 +5512,10 @@
       },
       {
         "title": "B7: rest before the boss",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "No Shadows here. Heal and fill the Theurgy gauges.",
           "Protect or replace Mitsuru, the next fight burns the party. Ice from Aigis or Metis is safer."
@@ -5360,6 +5524,10 @@
       },
       {
         "title": "B8: first boss floor",
+        "floors": [
+          8,
+          8
+        ],
         "do": [
           "Enemies at level 65 to 67. Light and dark do nothing.",
           "The locked chests behind the boss cost 7 fragments."
@@ -5409,12 +5577,20 @@
       },
       {
         "title": "B9 to B12",
+        "floors": [
+          9,
+          12
+        ],
         "do": [
           "The Shadows of the first part go on. Slash or Pierce knocks down Fierce Cyclops, which heals from fire and wind."
         ]
       },
       {
         "title": "B13 to B15",
+        "floors": [
+          13,
+          15
+        ],
         "do": [
           "New Shadows from here to the end. Slash or wind knocks down Angry Table, Pierce or light Fate Seeker.",
           "Light or dark knocks down Silver Dice, dark Golden Beetle, fire Hakurou Musha."
@@ -5440,6 +5616,10 @@
       },
       {
         "title": "B16: rest before the boss",
+        "floors": [
+          16,
+          16
+        ],
         "do": [
           "No Shadows here. Heal, and bring your best physical attackers with Theurgy ready.",
           "Give Aigis a Persona with strong Slash, Strike or Pierce skills."
@@ -5448,6 +5628,10 @@
       },
       {
         "title": "B17: second boss floor",
+        "floors": [
+          17,
+          17
+        ],
         "do": [
           "Enemies at level 70 to 71. Neither has a weakness and every element is blocked, reflected or heals.",
           "Critical hits are the only way to knock them down, so raise the critical chance."
@@ -5541,6 +5725,10 @@
       },
       {
         "title": "B18 to B24",
+        "floors": [
+          18,
+          24
+        ],
         "do": [
           "Last part, no further boss. Strike or ice knocks down Carnal Snake, light Phantom Mage, electricity or Slash Green Sigil.",
           "Dark knocks down Devious Maya, which revives others. Ice knocks down Power Castle, and wind comes back from it.",
@@ -5557,6 +5745,10 @@
       },
       {
         "title": "B25: end of the door",
+        "floors": [
+          25,
+          25
+        ],
         "do": [
           "Walk to the end to finish the door. A new Twilight Fragment lies at the karaoke bar.",
           "Hand in Request 10, then trade for the Pandemonium. It ignores all resistances, so use it before you hand it in for Request 11."
@@ -5594,6 +5786,10 @@
       },
       {
         "title": "B1 to B4",
+        "floors": [
+          1,
+          4
+        ],
         "do": [
           "Shadows from level 67 up. Strike knocks down Gracious Cupid, fire Battle Wheel, ice Amorous Snake, electricity Sleeping Table.",
           "Wind knocks down Amenti Raven, and fire comes back from it.",
@@ -5634,6 +5830,10 @@
       },
       {
         "title": "B5 to B7",
+        "floors": [
+          5,
+          7
+        ],
         "do": [
           "Dark knocks down King Castle, which resists all physical attacks. Slash or wind knocks down White Sigil, ice Void Giant, light Fanatic Tower.",
           "White Sigil uses Megidolaon, so take it out first."
@@ -5641,6 +5841,10 @@
       },
       {
         "title": "B8: rest before the boss",
+        "floors": [
+          8,
+          8
+        ],
         "do": [
           "No Shadows here. Heal and prepare physical attacks, they work on all three enemies of the next floor."
         ],
@@ -5648,6 +5852,10 @@
       },
       {
         "title": "B9: first boss floor",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "Three warriors at level 73, none with a weakness. Light and dark do nothing.",
           "Use Slash, Strike and Pierce. Attacks with an element on everyone heal one of them.",
@@ -5690,6 +5898,10 @@
       },
       {
         "title": "B10 to B14",
+        "floors": [
+          10,
+          14
+        ],
         "do": [
           "B10 to B12 bring Change Relic (Pierce) and Hallowed Turret (dark). From B13 on the Shadows change again.",
           "Fire knocks down Doom Sword and Nemean Beast, dark Divine Mother, Pierce or ice Eternal Eagle.",
@@ -5716,6 +5928,10 @@
       },
       {
         "title": "B15 to B17",
+        "floors": [
+          15,
+          17
+        ],
         "do": [
           "Finish Emperor Beetle first. It has only 644 HP, but it uses Concentrate and Megidolaon.",
           "Minotaur I resists physical attacks and hits back at times. Use magic on it."
@@ -5723,6 +5939,10 @@
       },
       {
         "title": "B18: rest before the boss",
+        "floors": [
+          18,
+          18
+        ],
         "do": [
           "No Shadows here. Heal, then bring Akihiko or a Persona with electricity: it is the only element that works on both enemies."
         ],
@@ -5730,6 +5950,10 @@
       },
       {
         "title": "B19: second boss floor",
+        "floors": [
+          19,
+          19
+        ],
         "do": [
           "Two enemies at level 75 without a weakness."
         ],
@@ -5793,6 +6017,10 @@
       },
       {
         "title": "B20 to B25",
+        "floors": [
+          20,
+          25
+        ],
         "do": [
           "Last ordinary floors, Shadows up to level 80. After B26 there are no more.",
           "Ice knocks down Rampage Drive, electricity Reckoning Dice, light Phantom King, any physical attack Eternal Sand.",
@@ -5807,6 +6035,10 @@
       },
       {
         "title": "B26: the strongest fight of this door",
+        "floors": [
+          26,
+          26
+        ],
         "do": [
           "Heal and save first. This enemy is at level 90, far above everything before it.",
           "Bring full Theurgy gauges, SP items and a member who can heal everyone."

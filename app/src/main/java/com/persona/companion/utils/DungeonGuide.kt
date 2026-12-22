@@ -12,11 +12,15 @@ class DungeonFoes(val bosses: List<Enemy>, val minis: List<Enemy>, val shadows: 
 
 /** Kept in step with DungeonGuide in docs/dungeons.js through tests/dungeon-fixtures.json. */
 object DungeonGuide {
+    private fun lives(dungeon: Dungeon, enemy: Enemy): Boolean {
+        val area = (enemy.area as String?).orEmpty()
+        return area.split(" / ").any { part -> dungeon.areaMatch.orEmpty().any { part.startsWith(it) } } &&
+            dungeon.areaExcept.orEmpty().none { it in area }
+    }
+
     /** What fights here, lowest level first. */
     fun foes(dungeon: Dungeon, enemies: List<Enemy>): DungeonFoes {
-        fun lives(area: String) = area.split(" / ").any { part -> dungeon.areaMatch.orEmpty().any { part.startsWith(it) } } &&
-            dungeon.areaExcept.orEmpty().none { it in area }
-        val here = enemies.filter { lives((it.area as String?).orEmpty()) }
+        val here = enemies.filter { lives(dungeon, it) }
             .sortedWith(compareBy<Enemy> { it.level }.thenBy { it.name })
         return DungeonFoes(
             bosses = here.filter { it.isBoss },
@@ -102,6 +106,17 @@ object DungeonGuide {
         return shadows.filter { e ->
             (e.area as String?).orEmpty().split(" / ").any { part -> dungeon.areaMatch.orEmpty().any { part.startsWith(it) } && onFloors(part) }
         }
+    }
+
+    /** The enemy a fight means. A guardian often shares its name with an ordinary enemy of later floors. */
+    fun fightEnemy(dungeon: Dungeon, step: DungeonStep, name: String, enemies: List<Enemy>): Enemy? {
+        val known = enemies.filter { it.name == name }
+        val list = known.filter { lives(dungeon, it) }.ifEmpty { known }
+        val onFloors = stepShadows(dungeon, step, list).toSet()
+        val door = "Monad Door" in step.title
+        return list.minWithOrNull(compareBy({ e ->
+            (if (("Monad Door" in (e.area as String?).orEmpty()) == door) 0 else 4) + (if (e in onFloors) 0 else 2) + (if (e.isBoss || e.isMiniBoss) 0 else 1)
+        }, { it.level }))
     }
 
     /** Everything to pick up, with the area it is in. */

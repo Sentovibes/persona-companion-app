@@ -297,3 +297,11 @@ test('daytime and evening are kept apart on every guide day, the same on the web
     assert.match(out.p3r['7/7'], /^D- [1-9]/);
     assert.match(out.p4g['5/14'], /^-- 0/);
 });
+
+test('every script on the page can load', () => {
+    const files = [...text('docs/index.html').matchAll(/<script[^>]*\ssrc="([^":?]+\.js)/g)].map(m => 'docs/' + m[1]);
+    assert.ok(files.includes('docs/app.js') && files.includes('docs/dungeons.js'));
+    for (const f of [...files, 'docs/sw.js']) assert.doesNotThrow(() => new vm.Script(text(f), { filename: f }), f);
+    // They share one global scope, so the same const in two files stops the second one
+    assert.doesNotThrow(() => new vm.Script(files.map(text).join('\n;\n')), 'a name is declared in two files');
+});

@@ -75,7 +75,8 @@ function compute() {
                 best: best.length ? DungeonGuide.bestText(best, f.shadows.length) : '',
                 attacks: DungeonGuide.attackElements(f.shadows, elements),
                 level: DungeonGuide.middleLevel(d), day: DungeonGuide.planDay(d, '9/20'), loot: DungeonGuide.allLoot(d).length,
-                steps: d.steps.map(s => ({ key: DungeonGuide.stepKey(game, d, s), shadows: DungeonGuide.stepShadows(d, s, f.shadows).map(e => e.name) })),
+                steps: d.steps.map(s => ({ key: DungeonGuide.stepKey(game, d, s), shadows: DungeonGuide.stepShadows(d, s, f.shadows).map(e => e.name),
+                    fights: (s.fights || []).map(x => { const e = DungeonGuide.fightEnemy(d, s, x.enemy, enemies); return `${e.name} ${e.level}`; }) })),
                 status: Object.fromEntries(days.map(t => [t || 'none', DungeonGuide.status(d, t)]))
             };
         });
@@ -116,6 +117,13 @@ test('Today shows the dungeon to go on with', () => {
     assert.equal(at('p5r', '4/25', false).daysLeft, 6);
     assert.notEqual(at('p5r', '4/25', true).name, "Kamoshida's Palace");
     assert.equal(at('p3r', '6/1', false).name, 'Arqa Block');
+});
+
+test('a guardian is not mistaken for an ordinary enemy with the same name', () => {
+    const at = (game, name, step) => json(FIXTURES).find(d => d.game === game && d.name === name).steps.find(s => s.key.endsWith('|' + step)).fights;
+    assert.ok(at('p3fes', 'Harabah Block', '171f-first-guardians').includes('Judgement Sword 54'));
+    assert.ok(at('p4', "Yukiko's Castle", '6f-and-7f').includes('Avenger Knight 15'));
+    assert.ok(at('p4', "Yukiko's Castle", '5f-warp-doors-and-the-glass-key').includes('Avenger Knight 11'));
 });
 
 test('areas know which enemies live on their floors', () => {

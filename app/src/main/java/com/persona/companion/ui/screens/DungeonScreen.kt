@@ -167,10 +167,9 @@ private fun DungeonDetail(
     val foes = remember(d, content) { DungeonGuide.foes(d, content.enemies) }
     val best = remember(foes) { DungeonGuide.bestElements(gameId, foes.shadows) }
     val attacks = remember(foes) { DungeonGuide.attackElements(gameId, foes.shadows, content.skillElements) }
-    val here = remember(foes) { (foes.bosses + foes.minis + foes.shadows).toSet() }
     val others = remember(foes) {
-        val inSteps = steps.flatMap { s -> s.fights.orEmpty().map { it.enemy } }.toSet()
-        (foes.bosses + foes.minis).filter { it.name !in inSteps }
+        val inSteps = steps.flatMap { s -> s.fights.orEmpty().mapNotNull { DungeonGuide.fightEnemy(d, s, it.enemy, content.enemies) } }.toSet()
+        (foes.bosses + foes.minis).filter { it !in inSteps }
     }
     val loot = remember(d) { DungeonGuide.allLoot(d) }
 
@@ -291,8 +290,7 @@ private fun DungeonDetail(
                 step = steps[i], done = done[i], open = i in openSteps, last = i == steps.lastIndex, accent = accent,
                 fights = remember(steps[i], content) {
                     steps[i].fights.orEmpty().mapNotNull { f ->
-                        val known = content.enemies.filter { it.name == f.enemy }
-                        (known.find { it in here } ?: known.firstOrNull())?.let { it to f.tip }
+                        DungeonGuide.fightEnemy(d, steps[i], f.enemy, content.enemies)?.let { it to f.tip }
                     }
                 },
                 shadows = remember(steps[i], foes) { DungeonGuide.stepShadows(d, steps[i], foes.shadows) },

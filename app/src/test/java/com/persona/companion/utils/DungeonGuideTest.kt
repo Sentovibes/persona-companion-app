@@ -66,6 +66,8 @@ class DungeonGuideTest {
                 d.steps!!.zip(steps).forEach { (step, w) ->
                     assertTrue(step.actions.isNotEmpty())
                     assertEquals("$game ${step.title}", w.getAsJsonArray("shadows").map { it.asString }, DungeonGuide.stepShadows(d, step, foes.shadows).map { it.name })
+                    assertEquals("$game ${step.title}", w.getAsJsonArray("fights").map { it.asString },
+                        step.fights.orEmpty().map { f -> DungeonGuide.fightEnemy(d, step, f.enemy, enemies)!!.let { "${it.name} ${it.level}" } })
                 }
                 for ((day, text) in want.getAsJsonObject("status").entrySet()) {
                     assertEquals("$game ${d.name} $day", text.asString, DungeonGuide.status(d, day.takeIf { it != "none" }))
