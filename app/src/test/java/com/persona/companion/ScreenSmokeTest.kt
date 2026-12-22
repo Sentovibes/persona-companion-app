@@ -277,25 +277,6 @@ class ScreenSmokeTest {
     }
 
     @Test
-    fun dailyPuzzleCanBeSolved() {
-        start()
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        open(Screen.Puzzle.route)
-        waitForText("Your Personas")
-        val day = com.persona.companion.fusion.DailyPuzzle.dayIndex(java.time.LocalDate.now())
-        val list = context.assets.open("data/puzzles/p5r.json").bufferedReader()
-            .use { com.google.gson.Gson().fromJson(it, Array<com.persona.companion.models.FusionPuzzle>::class.java) }.toList()
-        val puzzle = com.persona.companion.fusion.DailyPuzzle.pick(list, day)
-        for (name in puzzle.steps.flatten()) {
-            compose.onNode(androidx.compose.ui.test.hasText(name) and androidx.compose.ui.test.isSelectable()).performScrollTo().performClick()
-            compose.waitForIdle()
-        }
-        waitForText("Solved in ${puzzle.steps.size} fusions")
-        val saved = com.persona.companion.data.UserPreferences(context).getPuzzleSave()
-        org.junit.Assert.assertEquals(1, saved.streak?.streak)
-    }
-
-    @Test
     fun recapCardIsDrawn() {
         start()
         open(Screen.Category.createRoute("p5", "p5r"))

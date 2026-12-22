@@ -7,7 +7,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { calcFusionRecipes, fuseForward, fuseTriangle } from '../platform/core/src/fusion.js';
-import { loadIndex } from '../tools/build-puzzles.mjs';
+import { loadIndex } from '../tools/fusion-index.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const text = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^\uFEFF/, '');

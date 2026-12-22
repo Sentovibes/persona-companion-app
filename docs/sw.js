@@ -14,7 +14,6 @@ const PRECACHE_URLS = [
     './route-planner.js?v=696',
     './playthroughs.js?v=696',
     './dungeons.js?v=696',
-    './puzzle.js?v=696',
     './fusion-list.js?v=696',
     './recap.js?v=696',
     './skill-planner.js?v=696',

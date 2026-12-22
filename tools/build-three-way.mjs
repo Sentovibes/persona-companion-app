@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadIndex } from './build-puzzles.mjs';
+import { loadIndex } from './fusion-index.mjs';
 import { calcFusionRecipes, calcTriangleRecipes } from '../platform/core/src/fusion.js';
 
 const FEW = 12, KEEP = 24;

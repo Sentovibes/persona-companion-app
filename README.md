@@ -46,7 +46,6 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 
 **New things to do**
 - **Enemy scanner (Android)**: Point your phone at a fight and see what the enemy is weak to. Open a game, Battle, Enemies, then the camera in the search bar. It reads the enemy's name on your phone, live or from a screenshot, and shows its affinities, where it appears, each form of a boss, and which answers it likes in Persona 5. English games only. Pictures are never saved or uploaded.
-- **Daily fusion puzzle**: A new puzzle every day for each game. You get a few Personas and a target to fuse in as few steps as you can, with stars, a streak and a result to share. The same puzzle for everyone, on Android and the website.
 - **Recap card**: Turn any playthrough into a picture to share, with Personas registered, links maxed, requests, days and your strongest Persona. Open a game, Playthroughs, then Recap card.
 
 **Guides**
@@ -240,7 +239,7 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 
 **Coming in v9.5.0**
 - [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner**.
-- [x] **Dungeon guides**, a **daily fusion puzzle** and a **playthrough recap card**.
+- [x] **Dungeon guides** and a **playthrough recap card**.
 - [x] **Cloud Sync on Android**, with delete-anytime cloud data.
 - [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
 - [x] **Mayoido Antiques for Episode Aigis** (partial list).

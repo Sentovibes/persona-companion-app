@@ -29,7 +29,6 @@ private val changes = listOf(
         listOf(
             Change("Enemy scanner: point your phone at a fight, or pick a screenshot, and see what the enemy is weak to. Open a game, Battle, Enemies, then the camera in the search bar. Reads English names."),
             Change("Dungeon guides: a walkthrough to tick off for every Palace, TV dungeon and Tartarus block, with puzzles, fights and treasure in each area, and who to bring. Open a game, Battle, then Dungeons in the bottom bar."),
-            Change("Daily fusion puzzle: fuse the target Persona in as few steps as you can. There is a new one for each game every day, on the home screen."),
             Change("Recap card: a picture of your playthrough to share. Open a game, Playthroughs, then Recap card.")
         )
     ),

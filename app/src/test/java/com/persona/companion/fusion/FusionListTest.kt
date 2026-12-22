@@ -21,9 +21,11 @@ class FusionListTest {
 
     private fun load(gameId: String): Loaded {
         val game = SeriesData.allSeries.flatMap { it.games }.first { it.id == gameId }
-        // The same Personas as the daily puzzle: no DLC
-        val personas = DailyPuzzle.pool(gameId, JsonParser.parseString(asset(game.dataPath)).asJsonObject.entrySet()
-            .map { (name, v) -> gson.fromJson(v, Persona::class.java).copy(name = name) }.sortedBy { it.level ?: 0 })
+        // The fixtures leave out DLC and Episode Aigis Personas
+        val dlc = FusionData.dlcNames(gameId)
+        val personas = JsonParser.parseString(asset(game.dataPath)).asJsonObject.entrySet()
+            .map { (name, v) -> gson.fromJson(v, Persona::class.java).copy(name = name) }
+            .filter { it.isDlc != true && it.name !in dlc && it.episodeAigis != true }.sortedBy { it.level ?: 0 }
         val engine = FusionCalculator(
             FusionData.parseChart(asset(FusionData.chartPath(gameId)!!))!!, personas,
             FusionData.parseSpecials(asset(FusionData.specialPath(gameId)!!)),

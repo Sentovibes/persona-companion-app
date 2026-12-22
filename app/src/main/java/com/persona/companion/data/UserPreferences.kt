@@ -224,13 +224,6 @@ class UserPreferences(context: Context) {
         }
     }
 
-    /** The daily fusion puzzle's progress on this device. */
-    fun getPuzzleSave(): com.persona.companion.models.PuzzleSave =
-        runCatching { gson.fromJson(prefs.getString("fusion_puzzle", "{}"), com.persona.companion.models.PuzzleSave::class.java) }.getOrNull()
-            ?: com.persona.companion.models.PuzzleSave()
-
-    fun setPuzzleSave(save: com.persona.companion.models.PuzzleSave) = prefs.edit().putString("fusion_puzzle", gson.toJson(save)).apply()
-
     // Fusion shopping lists, one per game and playthrough. They stay on this device.
     private fun getFusionLists(): Map<String, com.persona.companion.models.FusionListSave> {
         val type = TypeToken.getParameterized(Map::class.java, String::class.java, com.persona.companion.models.FusionListSave::class.java).type
