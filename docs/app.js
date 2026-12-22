@@ -5920,9 +5920,7 @@ async function renderQuestGuides(container, color) {
                             ` : ''}
 
                             ${(q.walkthrough || q.guide || q.description) ? `
-                                <div class="quest-guide-text">
-                                    ${q.walkthrough || q.guide || q.description}
-                                </div>
+                                <div class="quest-guide-text" style="white-space:pre-line">${(q.walkthrough || q.guide || q.description).trim()}</div>
                             ` : ''}
                         </div>
                     `;
