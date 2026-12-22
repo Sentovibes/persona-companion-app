@@ -147,15 +147,10 @@ private fun BuildPlannerBody(
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Your level: $level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text("Your level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Text("Suggestions only use skills you can get by then", color = TextSecondary, fontSize = 12.sp)
             }
-            IconButton(onClick = { level = (level - 1).coerceAtLeast(1); userPrefs.setSkillPlannerLevel(levelKey, level) }) {
-                Icon(Icons.Default.Remove, contentDescription = "Lower level", tint = accent.readable())
-            }
-            IconButton(onClick = { level = (level + 1).coerceAtMost(99); userPrefs.setSkillPlannerLevel(levelKey, level) }) {
-                Icon(Icons.Default.Add, contentDescription = "Raise level", tint = accent.readable())
-            }
+            LevelStepper(level, accent) { level = it; userPrefs.setSkillPlannerLevel(levelKey, it) }
         }
         if (suggestion.main != null) {
             Text("Built around ${suggestion.main}", color = TextSecondary, fontSize = 12.sp)

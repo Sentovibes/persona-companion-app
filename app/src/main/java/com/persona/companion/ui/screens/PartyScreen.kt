@@ -37,6 +37,7 @@ import com.persona.companion.fusion.SkillRouteRanker
 import com.persona.companion.models.Teammate
 import com.persona.companion.models.TeammateGuide
 import com.persona.companion.models.TeammateSkill
+import com.persona.companion.ui.components.LevelStepper
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.theme.*
@@ -334,13 +335,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.fightItems(
         PartyCard(accent) {
             Text(boss.name, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text("Level ${plan.cap}", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                IconButton(onClick = { onLevel((plan.cap - 1).coerceAtLeast(1)) }) {
-                    Icon(Icons.Default.Remove, contentDescription = "Lower level", tint = accent.readable())
-                }
-                IconButton(onClick = { onLevel((plan.cap + 1).coerceAtMost(99)) }) {
-                    Icon(Icons.Default.Add, contentDescription = "Raise level", tint = accent.readable())
-                }
+                Text("Your level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                LevelStepper(plan.cap, accent, onLevel)
             }
             FightLine("Hit", fight.weaknesses.joinToString(", ").ifEmpty { "No known weakness. Use your strongest attacks." }, AccentGreen)
             if (fight.attacks.isNotEmpty()) FightLine("Guard against", fight.attacks.joinToString(", "), Color(0xFFFFB74D))

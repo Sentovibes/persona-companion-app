@@ -39,6 +39,9 @@ class PlaythroughStore(context: Context) {
     /** The slot being played, without waiting for a switch that was cut short. */
     fun activeSlot(gameId: String): String = stored(gameId).active
 
+    /** How many times that slot was restarted or restored. */
+    fun activeRun(gameId: String): Int = stored(gameId).activeSlot.run
+
     suspend fun overview(gameId: String): PlaythroughOverview = change {
         PlaythroughOverview(ready(gameId), liveProgress(gameId))
     }

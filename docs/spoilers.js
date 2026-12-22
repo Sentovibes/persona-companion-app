@@ -58,7 +58,10 @@ function revealBossGuide(title) {
 /* Spoilers the player taps to reveal stay revealed (saved on this device) until reset in Settings. */
 const REVEALED_SPOILERS_KEY = 'revealed_spoilers';
 const revealedSpoilers = new Set((() => {
-    try { return JSON.parse(localStorage.getItem(REVEALED_SPOILERS_KEY) || '[]'); } catch { return []; }
+    try {
+        const saved = JSON.parse(localStorage.getItem(REVEALED_SPOILERS_KEY) || '[]');
+        return Array.isArray(saved) ? saved : [];
+    } catch { return []; }
 })());
 
 function isRevealed(gameId, key) {

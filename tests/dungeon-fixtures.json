@@ -4901,7 +4901,7 @@
    "Weak to Pierce",
    "No weakness"
   ],
-  "best": "Dark hits 6 of 29 enemies, Pierce 5, Fire 5, Elec 5",
+  "best": "Dark hits 7 of 29 enemies, Pierce 5, Fire 5, Elec 5",
   "attacks": [
    "Strike",
    "Pierce",
@@ -5250,7 +5250,7 @@
    "Weak to Light",
    "No weakness"
   ],
-  "best": "Elec hits 8 of 33 enemies, Strike 7, Ice 5, Wind 4",
+  "best": "Elec hits 8 of 33 enemies, Strike 7, Dark 6, Light 5",
   "attacks": [
    "Strike",
    "Pierce",
@@ -15055,9 +15055,9 @@
    "Weak to Psy",
    "No weakness",
    "Weak to Fire, Bless",
-   "No weakness",
+   "Weak to Elec",
    "Weak to Bless",
-   "No weakness",
+   "Weak to Elec",
    "No weakness",
    "Weak to Fire",
    "Weak to Ice, Bless",

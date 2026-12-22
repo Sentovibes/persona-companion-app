@@ -112,7 +112,7 @@ const A11y = (() => {
         screen.querySelectorAll(TOGGLES).forEach(el => {
             if (el.tagName === 'BUTTON' && isToggleAction(el.getAttribute('onclick'))) setAttr(el, 'aria-pressed', el.classList.contains('active'));
         });
-        const fav = !!S.detail && S.favorites.has(`${S.game}_${S.detail.name}`);
+        const fav = !!S.detail && isFavorite(S.detail.type, S.detail.name);
         ['favBtn', 'favBtnPhone'].forEach(id => {
             const btn = byId(id);
             setAttr(btn, 'aria-pressed', fav);

@@ -182,6 +182,7 @@ fun ItemListScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
+            com.persona.companion.ui.components.EpisodeSwitch(gameId, AccentBrass)
             if (hasShops) {
                 ModeSwitch(showShops = showShops, onChange = { showShops = it })
             }

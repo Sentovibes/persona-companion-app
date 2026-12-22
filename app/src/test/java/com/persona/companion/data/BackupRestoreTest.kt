@@ -76,6 +76,31 @@ class BackupRestoreTest {
         assertEquals("12/20", prefs.getCurrentDays()["p5r"])
     }
 
+    /** One field of the wrong shape used to stop the restore part-way, after the fields before it were applied. */
+    @Test
+    fun anOddlyShapedFieldDoesNotStopTheRestore() {
+        val file = JsonParser.parseString(
+            """{"favoritePersonas":"not a list","recentPersonas":[{"gameId":"p5r","name":"Arsene","timestamp":"yesterday"}],
+               "socialLinkRanks":[],"preferences":[],"currentDays":{"p5r":"6/1"},"ownedPersonas":["p5_p5r_Arsene"]}"""
+        ).asJsonObject
+        restore(file)
+        assertEquals("6/1", prefs.getCurrentDays()["p5r"])
+        assertEquals(setOf("p5_p5r_Arsene"), prefs.getOwnedPersonas())
+        assertEquals(listOf("Arsene"), prefs.getRecentPersonas().map { it.name })
+    }
+
+    /** Persona 3 Reload must leave Episode Aigis at once when a restore turns the setting off. */
+    @Test
+    fun aRestoreThatHidesEpisodeAigisLeavesIt() {
+        AppPreferences(context).setShowEpisodeAigis(true)
+        EpisodeMode.set(context, true)
+        assertEquals(true, EpisodeMode.isAigis)
+        restore(JsonParser.parseString("""{"preferences":{"show_episode_aigis":"false"}}""").asJsonObject)
+        assertEquals(false, EpisodeMode.isAigis)
+        AppPreferences(context).setShowEpisodeAigis(true)
+        EpisodeMode.set(context, false)
+    }
+
     @Test
     fun savedBuildsAndLevelsAreInTheBackup() {
         prefs.setPersonaBuild("p5r", "Arsene", UserPreferences.SavedBuild("damage", listOf("Eiha")))

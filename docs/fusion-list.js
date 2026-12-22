@@ -187,16 +187,18 @@ const FusionList = (() => {
    added the Personas that ticking a step registered, so taking the tick back undoes that too. fresh is what a new
    list would have been when a Persona was added half way: once that changes, the list offers to update itself. */
 const FUSION_LIST_KEY = 'fusion_lists';
+const fusionListRun = () => { const r = PlaythroughStore.record(S.game); return r.slots?.find(s => s.id === r.active)?.run || 0; };
 const fusionListId = () => `${skillLevelKey(S.game)}/${PlaythroughStore.record(S.game).active}`;
 
 function readFusionList() {
     const raw = readJson(FUSION_LIST_KEY, {})?.[fusionListId()], map = S.fusion.personaMap || {};
     const names = v => Array.isArray(v) ? v.filter(n => typeof n === 'string' && map[n]) : [];
-    const list = { targets: names(raw?.targets).slice(0, FusionList.MAX_TARGETS), steps: [], done: [], added: names(raw?.added) };
+    const list = { targets: names(raw?.targets).slice(0, FusionList.MAX_TARGETS), steps: [], done: [], added: (raw?.run || 0) === fusionListRun() ? names(raw?.added) : [] };
     const good = s => s && map[s.name] && ['get', 'buy', 'fuse'].includes(s.kind)
         && (s.kind !== 'fuse' || Array.isArray(s.from) && s.from.length > 1 && s.from.every(f => Array.isArray(f) && map[f[1]]));
     // A list with a Persona that is hidden now (DLC turned off) is made again
-    if (Array.isArray(raw?.steps) && raw.steps.every(good)) {
+    // So is one ticked before New Game+: its Personas may be gone
+    if (Array.isArray(raw?.steps) && raw.steps.every(good) && (raw.run || 0) === fusionListRun()) {
         list.steps = raw.steps;
         if (Array.isArray(raw.fresh)) list.fresh = raw.fresh;
         list.done = [...new Set(Array.isArray(raw.done) ? raw.done : [])].filter(i => Number.isInteger(i) && i >= 0 && i < raw.steps.length);
@@ -206,7 +208,7 @@ function readFusionList() {
 
 function saveFusionList(list) {
     const all = readJson(FUSION_LIST_KEY, {}), out = all && typeof all === 'object' && !Array.isArray(all) ? all : {};
-    if (list.targets.length) out[fusionListId()] = list; else delete out[fusionListId()];
+    if (list.targets.length) out[fusionListId()] = { ...list, run: fusionListRun() }; else delete out[fusionListId()];
     saveLocal(FUSION_LIST_KEY, JSON.stringify(out));
 }
 
@@ -248,8 +250,17 @@ function fusionListOwned(it, without = []) {
     return Object.keys(S.fusion.personaMap).filter(n => n === it.starter || isPersonaOwned(S.game, n) && !skip.has(n));
 }
 
-const planFusionList = (it, targets, without, keep) =>
-    FusionList.build(it.data, targets, fusionListOwned(it, without), skillPlannerLevel(S.game), keep);
+/* The last few plans are kept: ticking a step asks for the same one again. */
+function planFusionList(it, targets, without, keep) {
+    const owned = fusionListOwned(it, without), level = skillPlannerLevel(S.game);
+    const key = JSON.stringify([targets, owned, level, keep || 0]);
+    const memo = it.plans || (it.plans = new Map());
+    if (!memo.has(key)) {
+        if (memo.size >= 4) memo.delete(memo.keys().next().value);
+        memo.set(key, JSON.stringify(FusionList.build(it.data, targets, owned, level, keep)));
+    }
+    return JSON.parse(memo.get(key));
+}
 
 /* A new list from today's compendium and level. Targets already made are left out. */
 async function remakeFusionList(targets) {
@@ -264,6 +275,8 @@ async function remakeFusionList(targets) {
 async function addToFusionList(name) {
     const list = readFusionList();
     S.fusion.query = '';
+    S.fusion.adding = false;
+    syncHash();
     if (list.targets.includes(name)) return renderFusionList();
     if (list.targets.length >= FusionList.MAX_TARGETS) { alert(`A list holds up to ${FusionList.MAX_TARGETS} Personas. Finish or remove one first.`); return renderFusionList(); }
     const targets = [...list.targets, name];
@@ -332,7 +345,7 @@ function fusionListHtml(it, list) {
     const sum = FusionList.totals(list.steps, levelOf), all = list.steps.map((s, i) => i);
     const gets = all.filter(i => list.steps[i].kind === 'get'), rest = all.filter(i => list.steps[i].kind !== 'get');
     const numbers = new Map(rest.map((i, n) => [i, n + 1])), left = all.length - list.done.length;
-    const same = JSON.stringify(planFusionList(it, list.targets, list.added)) === JSON.stringify(list.fresh || list.steps);
+    const same = !list.done.length || JSON.stringify(planFusionList(it, list.targets, list.added)) === JSON.stringify(list.fresh || list.steps);
     const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
     const totals = [
         sum.buys ? `Buy ${sum.buys} for about ${yenText(sum.yen)}` : '', sum.gets ? `get ${sum.gets} yourself` : '',
@@ -345,20 +358,32 @@ function fusionListHtml(it, list) {
             <button type="button" class="btn-quiet" onclick="clearFusionList()">Clear</button></div>
         <ul class="list-targets" aria-label="Personas you want">${list.targets.map(n => `<li>
             <button type="button" onclick="selectTreeTarget('${esc(n)}')" title="See its fusion tree">${escHtml(n)}</button>
-            <button type="button" aria-label="Remove ${escHtml(n)}" onclick="removeFromFusionList('${esc(n)}')">✕</button></li>`).join('')}</ul>
+            <button type="button" aria-label="Remove ${escHtml(n)}" onclick="removeFromFusionList('${esc(n)}')">✕</button></li>`).join('')}
+            ${isTablet() || list.targets.length >= FusionList.MAX_TARGETS ? '' : '<li class="list-add"><button type="button" onclick="pickForFusionList()">+ Add</button></li>'}</ul>
         <div class="boss-plan-level">
             <label for="fusionListLevel">Your level</label>
             <input id="fusionListLevel" type="number" inputmode="numeric" min="1" max="99" placeholder="Any" value="${level || ''}" onchange="setFusionListLevel(this.value)">
             <span class="hint">${level && sum.level > level ? `You need level ${sum.level} for all of it.` : `Room for ${sum.room} at once.`}</span>
         </div>
         ${none ? '<p class="hint list-tip">You haven\'t marked any registered Personas for this game. Mark yours in the Persona list and this gets much shorter.</p>' : ''}
-        ${!same && list.done.length ? `<div class="list-stale"><p>Your level or compendium changed since you started this list.</p>
+        ${!same ? `<div class="list-stale"><p>Your level or compendium changed since you started this list.</p>
             <button type="button" class="btn-quiet" onclick="remakeFusionList()">Update the list</button></div>` : ''}
         ${left ? '' : '<div class="list-stale"><p><strong>All done.</strong> Everything on this list is yours.</p></div>'}
         ${gets.length ? `<h3 class="dungeon-label">Get these first</h3>${steps(gets)}` : ''}
         ${rest.length ? `<h3 class="dungeon-label">${sum.fusions ? 'Then buy and fuse in this order' : 'Buy from the compendium'}</h3>${steps(rest)}` : ''}
         <p class="hint">Prices are estimated from level. Ticking a step also marks that Persona as registered.${S.game.startsWith('p5') ? ' Once a Palace is gone, look for its Shadows in Mementos.' : ''}</p>
     </div>`;
+}
+
+/* On a phone the list takes the place of the picker, so adding another Persona swaps them. */
+function pickForFusionList() {
+    S.fusion.adding = true;
+    return renderFusionList().then(() => document.getElementById('fusionSearch')?.focus());
+}
+function showFusionList() {
+    S.fusion.adding = false;
+    S.fusion.query = '';
+    return renderFusionList();
 }
 
 function removeFromFusionList(name) { return remakeFusionList(readFusionList().targets.filter(n => n !== name)); }
@@ -373,7 +398,8 @@ async function renderFusionList() {
     const color = SERIES.find(s => s.id === S.series)?.color || '#2196F3', game = S.game;
     const placeholder = document.getElementById('fusionDetailPlaceholder'), pane = document.getElementById('fusionDetailContent');
     let list = readFusionList();
-    if (isTablet() || !list.targets.length || S.fusion.query) renderFusionPersonaList(color);
+    const picking = !list.targets.length || S.fusion.query || S.fusion.adding;
+    if (isTablet() || picking) renderFusionPersonaList(color);
     if (!list.targets.length) {
         if (placeholder) placeholder.style.display = '';
         if (pane) { pane.style.display = 'none'; document.getElementById('fusionRecipeContent').innerHTML = ''; }
@@ -382,7 +408,7 @@ async function renderFusionList() {
     const search = document.getElementById('fusionSearch');
     search.value = S.fusion.query || '';
     document.getElementById('fusionSearchClear').style.display = search.value ? 'block' : 'none';
-    if (!S.fusion.listData && !isTablet() && !S.fusion.query) {
+    if (!S.fusion.listData && !isTablet() && !picking) {
         document.getElementById('fusionContent').innerHTML = '<div class="loading-wrap"><div class="spinner"></div><div>Working out your list…</div></div>';
     }
     const it = await fusionListData();
@@ -397,9 +423,11 @@ async function renderFusionList() {
     if (isTablet()) {
         placeholder.style.display = 'none';
         pane.style.display = 'flex';
+        // The pane's close button would have nothing to close
+        pane.classList.add('is-list');
         document.getElementById('fusionDetailTitle').textContent = 'Shopping list';
         document.getElementById('fusionRecipeContent').innerHTML = html;
-    } else if (!S.fusion.query) {
+    } else if (!picking) {
         document.getElementById('fusionContent').innerHTML = html;
     }
 }

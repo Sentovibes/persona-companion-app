@@ -373,6 +373,7 @@ async function renderDungeonTeam() {
     const plan = planBossTeam(gameId, fight, S.fusion.personaMap, skillEl, level);
     const label = text => `<h3 class="dungeon-label">${text}</h3>`;
     box.innerHTML = `
+        ${episodeSwitchHtml()}
         <div class="boss-plan-level">
             <label for="dungeonLevel">Your level</label>
             <button type="button" class="boss-plan-step" aria-label="Lower level" onclick="setDungeonLevel(${level - 1})">−</button>

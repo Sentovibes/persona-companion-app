@@ -318,7 +318,8 @@ const walk = dir => fs.readdirSync(path.join(DOCS, dir), { withFileTypes: true }
 const offline = [...new Set([...walk('data'), ...walk('assets'), 'data/image-index.json'])].filter(f => !f.endsWith('.DS_Store')).sort().map(f => {
     let bytes = out.has(f) ? Buffer.from(out.get(f)) : fs.readFileSync(path.join(DOCS, f));
     if (/\.(json|svg)$/.test(f)) bytes = Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'));
-    return [f.split('/').map(encodeURIComponent).join('/'), createHash('sha1').update(bytes).digest('hex').slice(0, 8)];
+    // The address exactly as the browser asks for it. encodeURIComponent would change "p4+p4g" and the file would never match.
+    return [new URL(f.replace(/[%?#]/g, encodeURIComponent), 'https://x/').pathname.slice(1), createHash('sha1').update(bytes).digest('hex').slice(0, 8)];
 });
 out.set('offline-files.json', `{"files":[\n${offline.map(f => JSON.stringify(f)).join(',\n')}\n]}\n`);
 

@@ -52,6 +52,8 @@ fun RequestListScreen(
     val requests by viewModel.requests.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val hideDone by viewModel.hideDone.collectAsState()
+    val progress by viewModel.progress.collectAsState()
 
     LaunchedEffect(gameId, requestPath, aigisRequestPath) {
         viewModel.loadRequests(gameId, requestPath, aigisRequestPath)
@@ -107,19 +109,43 @@ fun RequestListScreen(
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = accentColor)
                 }
-            } else if (requests.isEmpty() && searchQuery.isNotEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("No requests found matching \"$searchQuery\"", color = TextSecondary)
-                }
             } else {
-                Text(
-                    text = "${requests.size} requests available",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextSecondary,
-                    modifier = Modifier.announceChanges().padding(horizontal = 16.dp, vertical = 4.dp)
-                )
-                
-                LazyColumn(
+                val (done, total) = progress
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                ) {
+                    Text(
+                        text = "$done of $total done" + if (requests.size != total) ", showing ${requests.size}" else "",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = TextSecondary,
+                        modifier = Modifier.weight(1f).announceChanges()
+                    )
+                    FilterChip(
+                        selected = hideDone,
+                        onClick = { viewModel.setHideDone(!hideDone) },
+                        label = { Text("Hide done", fontSize = 12.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = accentColor.copy(alpha = 0.25f),
+                            selectedLabelColor = TextPrimary,
+                            labelColor = TextSecondary
+                        )
+                    )
+                }
+                if (requests.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            when {
+                                searchQuery.isNotBlank() && hideDone -> "Nothing left to do matches \"$searchQuery\""
+                                searchQuery.isNotBlank() -> "No requests found matching \"$searchQuery\""
+                                hideDone && total > 0 -> "Every request is done."
+                                // Nothing has arrived yet
+                                else -> ""
+                            },
+                            color = TextSecondary
+                        )
+                    }
+                } else LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)

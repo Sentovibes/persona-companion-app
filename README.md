@@ -60,10 +60,12 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
 - **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it. Dungeon bosses now unlock when the dungeon opens, not on its deadline.
 
-- **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly.
+- **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly. Requests can hide what is done, and Settings and Search are one tap away inside a game.
 
 **Fixed**
 - A crash when a search found several enemies with the same name. Recently viewed enemies now show up. Fusion results show the right resistances in every game. Persona 5 negotiation cards show the right neutral and worst answers. Shuffle Time follows each game's own rules. Linking a second device to Cloud Sync no longer replaces the first one's settings.
+- Persona 5 has its own negotiation list instead of Royal's, and 19 Royal shadows had the wrong personality. Persona 4 Personas no longer show a Light and Dark resistance they don't have.
+- Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.
 
 **Cloud Sync**
 - **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).

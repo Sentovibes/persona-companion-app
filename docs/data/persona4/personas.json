@@ -61,7 +61,7 @@
                                   "Growth 2":  74,
                                   "Auto-Maraku":  75
                               },
-                   "resists":  "--nw-SS-",
+                   "resists":  "--nw----",
                    "inherits":  "support"
                },
     "Alraune":  {
@@ -83,7 +83,7 @@
                                    "Null Enervate":  45,
                                    "Enervate Boost":  46
                                },
-                    "resists":  "-ss-wSn-",
+                    "resists":  "-ss-w-n-",
                     "inherits":  "recovery"
                 },
     "Ananta":  {
@@ -105,7 +105,7 @@
                                   "Invigorate 3":  63,
                                   "Null Exhaust":  64
                               },
-                   "resists":  "s-dw-SS-",
+                   "resists":  "s-dw----",
                    "inherits":  "phys"
                },
     "Andras":  {
@@ -127,7 +127,7 @@
                                   "Zionga":  24,
                                   "Dodge Wind":  25
                               },
-                   "resists":  "---nwSS-",
+                   "resists":  "---nw---",
                    "inherits":  "recovery"
                },
     "Angel":  {
@@ -171,7 +171,7 @@
                                   "Mahamaon":  64,
                                   "Hama Boost":  65
                               },
-                   "resists":  "-----nS-",
+                   "resists":  "-----n--",
                    "inherits":  "light"
                },
     "Anzu":  {
@@ -193,7 +193,7 @@
                                 "Mahama":  19,
                                 "Auto-Sukukaja":  20
                             },
-                 "resists":  "-w-snSS-",
+                 "resists":  "-w-sn---",
                  "inherits":  "wind"
              },
     "Apsaras":  {
@@ -213,7 +213,7 @@
                                    "Me Patra":  6,
                                    "Bufu":  7
                                },
-                    "resists":  "-w---SS-",
+                    "resists":  "-w------",
                     "inherits":  "recovery"
                 },
     "Ara Mitama":  {
@@ -234,7 +234,7 @@
                                       "Blue Wall":  22,
                                       "Dodge Elec":  23
                                   },
-                       "resists":  "s--w-SS-",
+                       "resists":  "s--w----",
                        "inherits":  "phys"
                    },
     "Arahabaki":  {
@@ -300,7 +300,7 @@
                                  "Angelic Grace":  95,
                                  "Null Physical":  96
                              },
-                  "resists":  "s-nn-SS-",
+                  "resists":  "s-nn----",
                   "inherits":  "almighty"
               },
     "Ares":  {
@@ -321,7 +321,7 @@
                                 "Dekaja":  29,
                                 "Power Charge":  30
                             },
-                 "resists":  "s---wnS-",
+                 "resists":  "s---wn--",
                  "inherits":  "phys"
              },
     "Asura":  {
@@ -343,7 +343,7 @@
                                  "Spell Master":  90,
                                  "Unshaken Will":  92
                              },
-                  "resists":  "-ns-wnS-",
+                  "resists":  "-ns-wn--",
                   "inherits":  "fire",
                   "unlock":  "Maxed Social Link: Sun Rank 10"
               },
@@ -366,7 +366,7 @@
                                    "Mind Charge":  76,
                                    "Arms Master":  79
                                },
-                    "resists":  "n-w--nS-",
+                    "resists":  "n-w--n--",
                     "inherits":  "light"
                 },
     "Atropos":  {
@@ -387,7 +387,7 @@
                                    "Evade Fire":  69,
                                    "Wind Amp":  70
                                },
-                    "resists":  "-w--nSS-",
+                    "resists":  "-w--n---",
                     "inherits":  "wind"
                 },
     "Attis":  {
@@ -409,7 +409,7 @@
                                  "Maragidyne":  87,
                                  "Mamudoon":  88
                              },
-                  "resists":  "-n--rSw-",
+                  "resists":  "-n--r-w-",
                   "inherits":  "fire",
                   "unlock":  "Maxed Social Link: Hanged Rank 10"
               },
@@ -432,7 +432,7 @@
                                       "Mudo Boost":  80,
                                       "Stagnant Air":  82
                                   },
-                       "resists":  "-wd--Sn-",
+                       "resists":  "-wd---n-",
                        "inherits":  "ice"
                    },
     "Barong":  {
@@ -454,7 +454,7 @@
                                   "High Counter":  71,
                                   "Maziodyne":  72
                               },
-                   "resists":  "---nwSS-",
+                   "resists":  "---nw---",
                    "inherits":  "phys"
                },
     "Beelzebub":  {
@@ -499,7 +499,7 @@
                                   "Fire Amp":  72,
                                   "Maragidyne":  73
                               },
-                   "resists":  "-----Sr-",
+                   "resists":  "------r-",
                    "inherits":  "dark"
                },
     "Belphegor":  {
@@ -543,7 +543,7 @@
                                   "Brain Shake":  19,
                                   "Resist Confuse":  20
                               },
-                   "resists":  "-n--wSS-",
+                   "resists":  "-n--w---",
                    "inherits":  "phys"
                },
     "Black Frost":  {
@@ -566,7 +566,7 @@
                                        "Agidyne":  43,
                                        "Mudoon":  44
                                    },
-                        "resists":  "-dd--Sr-",
+                        "resists":  "-dd---r-",
                         "inherits":  "dark"
                     },
     "Byakko":  {
@@ -588,7 +588,7 @@
                                   "Ice Amp":  67,
                                   "Mabufudyne":  68
                               },
-                   "resists":  "-wdn-nS-",
+                   "resists":  "-wdn-n--",
                    "inherits":  "ice"
                },
     "Cerberus":  {
@@ -610,7 +610,7 @@
                                     "Fire Amp":  57,
                                     "Auto-Sukukaja":  58
                                 },
-                     "resists":  "-rw--SS-",
+                     "resists":  "-rw-----",
                      "inherits":  "fire"
                  },
     "Clotho":  {
@@ -632,7 +632,7 @@
                                   "Garudyne":  49,
                                   "Null Enervate":  50
                               },
-                   "resists":  "----rSS-",
+                   "resists":  "----r---",
                    "inherits":  "wind"
                },
     "Cu Chulainn":  {
@@ -655,7 +655,7 @@
                                        "Garudyne":  51,
                                        "Wind Amp":  53
                                    },
-                        "resists":  "s-w-rSS-",
+                        "resists":  "s-w-r---",
                         "inherits":  "wind"
                     },
     "Cu Sith":  {
@@ -677,7 +677,7 @@
                                    "White Wall":  14,
                                    "Traesto":  15
                                },
-                    "resists":  "-w--sSS-",
+                    "resists":  "-w--s---",
                     "inherits":  "wind"
                 },
     "Cybele":  {
@@ -698,7 +698,7 @@
                                   "Samarecarm":  68,
                                   "Mediarahan":  70
                               },
-                   "resists":  "-snw-SS-",
+                   "resists":  "-snw----",
                    "inherits":  "recovery"
                },
     "Daisoujou":  {
@@ -743,7 +743,7 @@
                                      "Fire Amp":  51,
                                      "Resist Physical":  52
                                  },
-                      "resists":  "w--nsnS-",
+                      "resists":  "w--nsn--",
                       "inherits":  "fire"
                   },
     "Dis":  {
@@ -765,7 +765,7 @@
                                "Agidyne":  43,
                                "Mind Charge":  44
                            },
-                "resists":  "-r---SS-",
+                "resists":  "-r------",
                 "inherits":  "fire"
             },
     "Dominion":  {
@@ -831,7 +831,7 @@
                                    "Dodge Ice":  40,
                                    "Crazy Chain":  41
                                },
-                    "resists":  "-nw-sSS-",
+                    "resists":  "-nw-s---",
                     "inherits":  "phys"
                 },
     "Forneus":  {
@@ -852,7 +852,7 @@
                                    "Poisma":  8,
                                    "Dodge Elec":  10
                                },
-                    "resists":  "--sw-Sn-",
+                    "resists":  "--sw--n-",
                     "inherits":  "ice"
                 },
     "Fortuna":  {
@@ -873,7 +873,7 @@
                                    "Auto-Sukukaja":  40,
                                    "Wind Boost":  41
                                },
-                    "resists":  "-n-wnSS-",
+                    "resists":  "-n-wn---",
                     "inherits":  "wind"
                 },
     "Futsunushi":  {
@@ -896,7 +896,7 @@
                                       "Arms Master":  85,
                                       "Firm Stance":  86
                                   },
-                       "resists":  "n----Sw-",
+                       "resists":  "n-----w-",
                        "inherits":  "phys",
                        "unlock":  "Maxed Social Link: Chariot Rank 10"
                    },
@@ -919,7 +919,7 @@
                                   "Wind Boost":  47,
                                   "Null Exhaust":  49
                               },
-                   "resists":  "-w---SS-",
+                   "resists":  "-w------",
                    "inherits":  "wind"
                },
     "Gabriel":  {
@@ -962,7 +962,7 @@
                                    "Endure":  55,
                                    "Magarudyne":  56
                                },
-                    "resists":  "---wnSS-",
+                    "resists":  "---wn---",
                     "inherits":  "wind"
                 },
     "Ganga":  {
@@ -984,7 +984,7 @@
                                  "Mediarama":  33,
                                  "Evade Fire":  35
                              },
-                  "resists":  "-wd--Sw-",
+                  "resists":  "-wd---w-",
                   "inherits":  "ice"
               },
     "Garuda":  {
@@ -1006,7 +1006,7 @@
                                   "Repel Wind":  62,
                                   "Auto-Sukukaja":  63
                               },
-                   "resists":  "---wrrS-",
+                   "resists":  "---wrr--",
                    "inherits":  "recovery"
                },
     "Gdon":  {
@@ -1028,7 +1028,7 @@
                                 "Fire Boost":  35,
                                 "Evade Ice":  36
                             },
-                 "resists":  "-dw--SS-",
+                 "resists":  "-dw-----",
                  "inherits":  "fire"
              },
     "Genbu":  {
@@ -1050,7 +1050,7 @@
                                  "Resist Physical":  45,
                                  "Evade Elec":  46
                              },
-                  "resists":  "--nw-SS-",
+                  "resists":  "--nw----",
                   "inherits":  "ice"
               },
     "Ghoul":  {
@@ -1072,7 +1072,7 @@
                                  "Rakunda":  13,
                                  "Poison Boost":  14
                              },
-                  "resists":  "-wn--wS-",
+                  "resists":  "-wn--w--",
                   "inherits":  "ailment"
               },
     "Girimehkala":  {
@@ -1116,7 +1116,7 @@
                                   "Mabufula":  38,
                                   "Ice Boost":  39
                               },
-                   "resists":  "--n--wS-",
+                   "resists":  "--n--w--",
                    "inherits":  "ice"
                },
     "Hachiman":  {
@@ -1137,7 +1137,7 @@
                                     "Dekunda":  74,
                                     "Revolution":  75
                                 },
-                     "resists":  "--nn-Sw-",
+                     "resists":  "--nn--w-",
                      "inherits":  "elec"
                  },
     "Hanuman":  {
@@ -1159,7 +1159,7 @@
                                    "Endure":  47,
                                    "Power Charge":  48
                                },
-                    "resists":  "s-nw-SS-",
+                    "resists":  "s-nw----",
                     "inherits":  "phys"
                 },
     "Hariti":  {
@@ -1180,7 +1180,7 @@
                                   "Arrow Rain":  62,
                                   "Samarecarm":  64
                               },
-                   "resists":  "--nwsSS-",
+                   "resists":  "--nws---",
                    "inherits":  "recovery"
                },
     "Helel":  {
@@ -1226,7 +1226,7 @@
                                       "Absorb Fire":  71,
                                       "Fire Amp":  73
                                   },
-                       "resists":  "-r---wS-",
+                       "resists":  "-r---w--",
                        "inherits":  "fire"
                    },
     "High Pixie":  {
@@ -1248,7 +1248,7 @@
                                       "Dodge Fire":  26,
                                       "Trafuri":  27
                                   },
-                       "resists":  "--wn-SS-",
+                       "resists":  "--wn----",
                        "inherits":  "elec"
                    },
     "Hitokoto-Nushi":  {
@@ -1270,7 +1270,7 @@
                                           "Elec Boost":  46,
                                           "Auto-Masuku":  47
                                       },
-                           "resists":  "-wn-nSS-",
+                           "resists":  "-wn-n---",
                            "inherits":  "ailment"
                        },
     "Hokuto Seikun":  {
@@ -1292,7 +1292,7 @@
                                          "Counterstrike":  50,
                                          "Ziodyne":  51
                                      },
-                          "resists":  "-w-r-SS-",
+                          "resists":  "-w-r----",
                           "inherits":  "elec"
                       },
     "Horus":  {
@@ -1313,7 +1313,7 @@
                                  "Matarukaja":  71,
                                  "Absorb Wind":  73
                              },
-                  "resists":  "-w-n-rS-",
+                  "resists":  "-w-n-r--",
                   "inherits":  "recovery"
               },
     "Hua Po":  {
@@ -1335,7 +1335,7 @@
                                   "Dodge Ice":  29,
                                   "Fire Boost":  30
                               },
-                   "resists":  "-nw--SS-",
+                   "resists":  "-nw-----",
                    "inherits":  "fire"
                },
     "Incubus":  {
@@ -1400,7 +1400,7 @@
                                   "Absorb Wind":  77,
                                   "Salvation":  78
                               },
-                   "resists":  "---nwSS-",
+                   "resists":  "---nw---",
                    "inherits":  "recovery",
                    "unlock":  "Maxed Social Link: Lovers Rank 10"
                },
@@ -1424,7 +1424,7 @@
                                 "Salvation":  85,
                                 "Null Elec":  86
                             },
-                 "resists":  "--rw-SS-",
+                 "resists":  "--rw----",
                  "inherits":  "recovery",
                  "unlock":  "Maxed Social Link: Empress Rank 10"
              },
@@ -1445,7 +1445,7 @@
                                    "Rakunda":  3,
                                    "Tarukaja":  5
                                },
-                    "resists":  "---swSn-",
+                    "resists":  "---sw-n-",
                     "inherits":  "elec"
                 },
     "Izanagi-no-Okami":  {
@@ -1472,7 +1472,7 @@
                                             "Elec Amp":  98,
                                             "Wind Amp":  99
                                         },
-                             "resists":  "sssssSS-",
+                             "resists":  "sssss---",
                              "inherits":  "almighty",
                              "unlock":  "Story Progression: Clear True Ending"
                          },
@@ -1495,7 +1495,7 @@
                                       "Dodge Fire":  20,
                                       "Mind Charge":  25
                                   },
-                       "resists":  "-wn--SS-",
+                       "resists":  "-wn-----",
                        "inherits":  "ice"
                    },
     "Jatayu":  {
@@ -1516,7 +1516,7 @@
                                   "Repel Elec":  65,
                                   "Magarudyne":  66
                               },
-                   "resists":  "---wdSS-",
+                   "resists":  "---wd---",
                    "inherits":  "wind"
                },
     "Jinn":  {
@@ -1537,7 +1537,7 @@
                                 "Null Physical":  67,
                                 "Valiant Dance":  68
                             },
-                 "resists":  "-d-w-SS-",
+                 "resists":  "-d-w----",
                  "inherits":  "fire"
              },
     "Kaiwan":  {
@@ -1559,7 +1559,7 @@
                                   "Life Drain":  28,
                                   "Spirit Drain":  29
                               },
-                   "resists":  "w----Sn-",
+                   "resists":  "w-----n-",
                    "inherits":  "support"
                },
     "Kali":  {
@@ -1580,7 +1580,7 @@
                                 "High Counter":  54,
                                 "Power Charge":  55
                             },
-                 "resists":  "--nw-Sn-",
+                 "resists":  "--nw--n-",
                  "inherits":  "ice"
              },
     "Kartikeya":  {
@@ -1601,7 +1601,7 @@
                                      "Growth 2":  70,
                                      "Primal Force":  75
                                  },
-                      "resists":  "---r-SS-",
+                      "resists":  "---r----",
                       "inherits":  "elec"
                   },
     "Kikuri-Hime":  {
@@ -1623,7 +1623,7 @@
                                        "Resist Dark":  53,
                                        "Divine Grace":  54
                                    },
-                        "resists":  "-n-s-Sw-",
+                        "resists":  "-n-s--w-",
                         "inherits":  "recovery"
                     },
     "King Frost":  {
@@ -1646,7 +1646,7 @@
                                       "Null Fire":  27,
                                       "Anima Freeze":  28
                                   },
-                       "resists":  "-wd--SS-",
+                       "resists":  "-wd-----",
                        "inherits":  "ice"
                    },
     "Kin-Ki":  {
@@ -1667,7 +1667,7 @@
                                   "Revolution":  59,
                                   "Power Charge":  60
                               },
-                   "resists":  "n----SS-",
+                   "resists":  "n-------",
                    "inherits":  "phys"
                },
     "Kohryu":  {
@@ -1690,7 +1690,7 @@
                                   "Spell Master":  82,
                                   "Salvation":  83
                               },
-                   "resists":  "---r-nS-",
+                   "resists":  "---r-n--",
                    "inherits":  "elec",
                    "unlock":  "Maxed Social Link: Hierophant Rank 10"
                },
@@ -1713,7 +1713,7 @@
                                         "Red Wall":  52,
                                         "Resist Elec":  53
                                     },
-                         "resists":  "-s-wdSS-",
+                         "resists":  "-s-wd---",
                          "inherits":  "wind"
                      },
     "Kusi Mitama":  {
@@ -1735,7 +1735,7 @@
                                        "Traesto":  33,
                                        "Exhaust Boost":  34
                                    },
-                        "resists":  "---wnSS-",
+                        "resists":  "---wn---",
                         "inherits":  "wind"
                     },
     "Lachesis":  {
@@ -1757,7 +1757,7 @@
                                     "Red Wall":  56,
                                     "Resist Exhaust":  57
                                 },
-                     "resists":  "--swnSS-",
+                     "resists":  "--swn---",
                      "inherits":  "wind"
                  },
     "Lamia":  {
@@ -1779,7 +1779,7 @@
                                  "Soul Break":  30,
                                  "Maragion":  32
                              },
-                  "resists":  "-s-s-Sn-",
+                  "resists":  "-s-s--n-",
                   "inherits":  "ailment"
               },
     "Leanan Sidhe":  {
@@ -1801,7 +1801,7 @@
                                         "Samarecarm":  46,
                                         "Divine Grace":  47
                                     },
-                         "resists":  "-wn-sSS-",
+                         "resists":  "-wn-s---",
                          "inherits":  "recovery"
                      },
     "Legion":  {
@@ -1888,7 +1888,7 @@
                                 "Null Fire":  69,
                                 "Niflheim":  70
                             },
-                 "resists":  "-wd--Sn-",
+                 "resists":  "-wd---n-",
                  "inherits":  "ice",
                  "unlock":  "Maxed Social Link: Fool Rank 10"
              },
@@ -1935,7 +1935,7 @@
                                 "Ailment Boost":  83,
                                 "Fire Amp":  84
                             },
-                 "resists":  "-dw--SS-",
+                 "resists":  "-dw-----",
                  "inherits":  "fire",
                  "unlock":  "Maxed Social Link: Magician Rank 10"
              },
@@ -1959,7 +1959,7 @@
                                     "Fire Amp":  84,
                                     "Mudo Boost":  85
                                 },
-                     "resists":  "-d-r-Sn-",
+                     "resists":  "-d-r--n-",
                      "inherits":  "phys",
                      "unlock":  "Maxed Social Link: Death Rank 10"
                  },
@@ -2024,7 +2024,7 @@
                                     "Arms Master":  74,
                                     "Enduring Soul":  76
                                 },
-                     "resists":  "nn-w-Sw-",
+                     "resists":  "nn-w--w-",
                      "inherits":  "light"
                  },
     "Matador":  {
@@ -2046,7 +2046,7 @@
                                    "Auto-Sukukaja":  29,
                                    "Survive Light":  30
                                },
-                    "resists":  "-w---Sr-",
+                    "resists":  "-w----r-",
                     "inherits":  "phys"
                 },
     "Melchizedek":  {
@@ -2110,7 +2110,7 @@
                                    "Repel Dark":  76,
                                    "Heaven\u0027s Blade":  79
                                },
-                    "resists":  "sn--wnS-",
+                    "resists":  "sn--wn--",
                     "inherits":  "phys"
                 },
     "Mithra":  {
@@ -2132,7 +2132,7 @@
                                   "Hama Boost":  36,
                                   "Null Mute":  37
                               },
-                   "resists":  "--nw-nS-",
+                   "resists":  "--nw-n--",
                    "inherits":  "light"
                },
     "Mokoi":  {
@@ -2154,7 +2154,7 @@
                                  "Soul Break":  18,
                                  "Exhaust Boost":  19
                              },
-                  "resists":  "-wn--SS-",
+                  "resists":  "-wn-----",
                   "inherits":  "support"
               },
     "Mot":  {
@@ -2175,7 +2175,7 @@
                                "Ghastly Wail":  49,
                                "Mudo Boost":  50
                            },
-                "resists":  "---nwSr-",
+                "resists":  "---nw-r-",
                 "inherits":  "dark"
             },
     "Mother Harlot":  {
@@ -2217,7 +2217,7 @@
                                    "Mazionga":  37,
                                    "Rage Boost":  38
                                },
-                    "resists":  "-swr-SS-",
+                    "resists":  "-swr----",
                     "inherits":  "elec"
                 },
     "Narasimha":  {
@@ -2238,7 +2238,7 @@
                                      "Mahamaon":  51,
                                      "Auto-Mataru":  53
                                  },
-                      "resists":  "sw---nS-",
+                      "resists":  "sw---n--",
                       "inherits":  "light"
                   },
     "Nata Taishi":  {
@@ -2260,7 +2260,7 @@
                                        "Resist Dizzy":  9,
                                        "Soul Break":  10
                                    },
-                        "resists":  "-s-w-SS-",
+                        "resists":  "-s-w----",
                         "inherits":  "phys"
                     },
     "Nebiros":  {
@@ -2348,7 +2348,7 @@
                                        "Garula":  28,
                                        "Resist Enervate":  29
                                    },
-                        "resists":  "---wnSS-",
+                        "resists":  "---wn---",
                         "inherits":  "recovery"
                     },
     "Norn":  {
@@ -2371,7 +2371,7 @@
                                 "Insta-Heal":  77,
                                 "Debilitate":  79
                             },
-                 "resists":  "--swdSS-",
+                 "resists":  "--swd---",
                  "inherits":  "wind",
                  "unlock":  "Maxed Social Link: Fortune Rank 10"
              },
@@ -2394,7 +2394,7 @@
                                    "Null Poison":  31,
                                    "Null Enervate":  32
                                },
-                    "resists":  "--wr-SS-",
+                    "resists":  "--wr----",
                     "inherits":  "ailment"
                 },
     "Obariyon":  {
@@ -2416,7 +2416,7 @@
                                     "Resist Physical":  17,
                                     "Single Shot":  18
                                 },
-                     "resists":  "ss---SS-",
+                     "resists":  "ss------",
                      "inherits":  "phys"
                  },
     "Oberon":  {
@@ -2438,7 +2438,7 @@
                                   "Mazio":  16,
                                   "Dodge Wind":  17
                               },
-                   "resists":  "-s-nwSS-",
+                   "resists":  "-s-nw---",
                    "inherits":  "elec"
                },
     "Odin":  {
@@ -2460,7 +2460,7 @@
                                 "Mind Charge":  80,
                                 "Panta Rhei":  81
                             },
-                 "resists":  "-w-ndSS-",
+                 "resists":  "-w-nd---",
                  "inherits":  "elec",
                  "unlock":  "Maxed Social Link: Emperor Rank 10"
              },
@@ -2483,7 +2483,7 @@
                                       "Elec Boost":  46,
                                       "Null Wind":  47
                                   },
-                       "resists":  "---rwSS-",
+                       "resists":  "---rw---",
                        "inherits":  "elec"
                    },
     "Omoikane":  {
@@ -2506,7 +2506,7 @@
                                     "Resist Poison":  11,
                                     "Resist Elec":  12
                                 },
-                     "resists":  "--ws-SS-",
+                     "resists":  "--ws----",
                      "inherits":  "elec"
                  },
     "Ongyo-Ki":  {
@@ -2551,7 +2551,7 @@
                                "Endure":  34,
                                "Power Charge":  35
                            },
-                "resists":  "sn---SS-",
+                "resists":  "sn------",
                 "inherits":  "phys"
             },
     "Orobas":  {
@@ -2572,7 +2572,7 @@
                                   "Resist Dizzy":  11,
                                   "Sharp Student":  12
                               },
-                   "resists":  "-sw--SS-",
+                   "resists":  "-sw-----",
                    "inherits":  "fire"
                },
     "Orthrus":  {
@@ -2593,7 +2593,7 @@
                                    "Maragion":  44,
                                    "Null Ice":  45
                                },
-                    "resists":  "-nw--SS-",
+                    "resists":  "-nw-----",
                     "inherits":  "fire"
                 },
     "Ose":  {
@@ -2615,7 +2615,7 @@
                                "Auto-Sukukaja":  35,
                                "Survive Light":  36
                            },
-                "resists":  "s---nwS-",
+                "resists":  "s---nw--",
                 "inherits":  "phys"
             },
     "Pabilsag":  {
@@ -2657,7 +2657,7 @@
                                    "Dodge Elec":  41,
                                    "Divine Grace":  43
                                },
-                    "resists":  "-wn--SS-",
+                    "resists":  "-wn-----",
                     "inherits":  "recovery"
                 },
     "Pazuzu":  {
@@ -2679,7 +2679,7 @@
                                   "Navas Nebula":  41,
                                   "Cool Breeze":  42
                               },
-                   "resists":  "--r--wS-",
+                   "resists":  "--r--w--",
                    "inherits":  "dark"
                },
     "Phoenix":  {
@@ -2701,7 +2701,7 @@
                                    "Fire Boost":  26,
                                    "Maragion":  27
                                },
-                    "resists":  "--wn-SS-",
+                    "resists":  "--wn----",
                     "inherits":  "wind"
                 },
     "Pixie":  {
@@ -2721,7 +2721,7 @@
                                  "Me Patra":  4,
                                  "Trafuri":  8
                              },
-                  "resists":  "-w--sSS-",
+                  "resists":  "-w--s---",
                   "inherits":  "recovery"
               },
     "Power":  {
@@ -2744,7 +2744,7 @@
                                  "Survive Dark":  32,
                                  "Null Confuse":  33
                              },
-                  "resists":  "-s-wnSw-",
+                  "resists":  "-s-wn-w-",
                   "inherits":  "light"
               },
     "Principality":  {
@@ -2787,7 +2787,7 @@
                                      "Auto-Rakukaja":  37,
                                      "Resist Ice":  38
                                  },
-                      "resists":  "-dw--SS-",
+                      "resists":  "-dw-----",
                       "inherits":  "fire"
                   },
     "Queen Mab":  {
@@ -2809,7 +2809,7 @@
                                      "Mazionga":  29,
                                      "Resist Confuse":  30
                                  },
-                      "resists":  "---nwSS-",
+                      "resists":  "---nw---",
                       "inherits":  "elec"
                   },
     "Rakshasa":  {
@@ -2831,7 +2831,7 @@
                                     "Dodge Physical":  27,
                                     "Power Charge":  28
                                 },
-                     "resists":  "s-w--SS-",
+                     "resists":  "s-w-----",
                      "inherits":  "phys"
                  },
     "Rangda":  {
@@ -2852,7 +2852,7 @@
                                   "Mustard Bomb":  51,
                                   "Repel Physical":  55
                               },
-                   "resists":  "r-w--SS-",
+                   "resists":  "r-w-----",
                    "inherits":  "fire"
                },
     "Raphael":  {
@@ -2894,7 +2894,7 @@
                                        "Media":  14,
                                        "Null Rage":  16
                                    },
-                        "resists":  "--s-wSS-",
+                        "resists":  "--s-w---",
                         "inherits":  "recovery"
                     },
     "Samael":  {
@@ -2916,7 +2916,7 @@
                                   "Mudo Boost":  40,
                                   "Survive Light":  41
                               },
-                   "resists":  "--snwSn-",
+                   "resists":  "--snw-n-",
                    "inherits":  "dark"
                },
     "Sandalphon":  {
@@ -2960,7 +2960,7 @@
                                    "Dekaja":  8,
                                    "Traesto":  11
                                },
-                    "resists":  "---wsSS-",
+                    "resists":  "---ws---",
                     "inherits":  "wind"
                 },
     "Sarasvati":  {
@@ -2982,7 +2982,7 @@
                                      "Dekaja":  21,
                                      "Null Wind":  23
                                  },
-                      "resists":  "--n-wSS-",
+                      "resists":  "--n-w---",
                       "inherits":  "recovery"
                   },
     "Satan":  {
@@ -3004,7 +3004,7 @@
                                  "Black Viper":  81,
                                  "Null Wind":  82
                              },
-                  "resists":  "-r--wSr-",
+                  "resists":  "-r--w-r-",
                   "inherits":  "almighty"
               },
     "Saturnus":  {
@@ -3025,7 +3025,7 @@
                                     "Growth 3":  79,
                                     "Spell Master":  81
                                 },
-                     "resists":  "-dw-nSS-",
+                     "resists":  "-dw-n---",
                      "inherits":  "fire"
                  },
     "Scathach":  {
@@ -3047,7 +3047,7 @@
                                     "Wind Amp":  84,
                                     "Mind Charge":  85
                                 },
-                     "resists":  "-wd-nSS-",
+                     "resists":  "-wd-n---",
                      "inherits":  "ice",
                      "unlock":  "Maxed Social Link: Priestess Rank 10"
                  },
@@ -3070,7 +3070,7 @@
                                   "Elec Boost":  52,
                                   "Resist Exhaust":  53
                               },
-                   "resists":  "-w--nSS-",
+                   "resists":  "-w--n---",
                    "inherits":  "ice"
                },
     "Senri":  {
@@ -3091,7 +3091,7 @@
                                  "Media":  11,
                                  "Trafuri":  14
                              },
-                  "resists":  "-n-w-SS-",
+                  "resists":  "-n-w----",
                   "inherits":  "recovery"
               },
     "Setanta":  {
@@ -3113,7 +3113,7 @@
                                    "Auto-Maraku":  39,
                                    "Null Fire":  40
                                },
-                    "resists":  "-w-n-SS-",
+                    "resists":  "-w-n----",
                     "inherits":  "elec"
                 },
     "Seth":  {
@@ -3134,7 +3134,7 @@
                                 "Wind Amp":  73,
                                 "Evade Elec":  74
                             },
-                 "resists":  "--rw-SS-",
+                 "resists":  "--rw----",
                  "inherits":  "wind"
              },
     "Shiisaa":  {
@@ -3156,7 +3156,7 @@
                                    "Resist Fire":  25,
                                    "Null Rage":  26
                                },
-                    "resists":  "-wsn-Sw-",
+                    "resists":  "-wsn--w-",
                     "inherits":  "elec"
                 },
     "Shiki-Ouji":  {
@@ -3177,7 +3177,7 @@
                                       "Growth 2":  59,
                                       "Null Physical":  62
                                   },
-                       "resists":  "-nn-wSS-",
+                       "resists":  "-nn-w---",
                        "inherits":  "fire"
                    },
     "Shiva":  {
@@ -3199,7 +3199,7 @@
                                  "Megidolaon":  84,
                                  "Pralaya":  87
                              },
-                  "resists":  "--dr-SS-",
+                  "resists":  "--dr----",
                   "inherits":  "elec",
                   "unlock":  "Maxed Social Link: Tower Rank 10"
               },
@@ -3222,7 +3222,7 @@
                                      "Rainy Death":  68,
                                      "God\u0027s Hand":  70
                                  },
-                      "resists":  "n-s-wSS-",
+                      "resists":  "n-s-w---",
                       "inherits":  "phys"
                   },
     "Skadi":  {
@@ -3244,7 +3244,7 @@
                                  "Repel Fire":  59,
                                  "Spell Master":  60
                              },
-                  "resists":  "-wd-sSS-",
+                  "resists":  "-wd-s---",
                   "inherits":  "ice"
               },
     "Slime":  {
@@ -3265,7 +3265,7 @@
                                  "Fear Boost":  5,
                                  "Resist Physical":  7
                              },
-                  "resists":  "sw---SS-",
+                  "resists":  "sw------",
                   "inherits":  "phys"
               },
     "Sraosha":  {
@@ -3331,7 +3331,7 @@
                                   "Tetra Break":  60,
                                   "Enduring Soul":  62
                               },
-                   "resists":  "-wdr-SS-",
+                   "resists":  "-wdr----",
                    "inherits":  "ice"
                },
     "Suparna":  {
@@ -3353,7 +3353,7 @@
                                    "Evade Fire":  82,
                                    "Elec Amp":  83
                                },
-                    "resists":  "---wnSS-",
+                    "resists":  "---wn---",
                     "inherits":  "wind"
                 },
     "Surt":  {
@@ -3375,7 +3375,7 @@
                                 "Fire Amp":  75,
                                 "Null Ice":  76
                             },
-                 "resists":  "-rw-nSS-",
+                 "resists":  "-rw-n---",
                  "inherits":  "fire"
              },
     "Suzaku":  {
@@ -3397,7 +3397,7 @@
                                   "Fire Amp":  59,
                                   "Auto-Masuku":  60
                               },
-                   "resists":  "-rw--SS-",
+                   "resists":  "-rw-----",
                    "inherits":  "fire"
                },
     "Sylph":  {
@@ -3418,7 +3418,7 @@
                                  "Media":  13,
                                  "Magaru":  14
                              },
-                  "resists":  "---wsSS-",
+                  "resists":  "---ws---",
                   "inherits":  "wind"
               },
     "Tam Lin":  {
@@ -3441,7 +3441,7 @@
                                    "Evade Physical":  58,
                                    "Enduring Soul":  59
                                },
-                    "resists":  "ss-n-nS-",
+                    "resists":  "ss-n-n--",
                     "inherits":  "phys"
                 },
     "Taotie":  {
@@ -3463,7 +3463,7 @@
                                   "Null Enervate":  40,
                                   "Torrent Shot":  41
                               },
-                   "resists":  "-----Sr-",
+                   "resists":  "------r-",
                    "inherits":  "almighty"
                },
     "Taowu":  {
@@ -3507,7 +3507,7 @@
                                 "Null Physical":  69,
                                 "Thunder Reign":  70
                             },
-                 "resists":  "s--dwSS-",
+                 "resists":  "s--dw---",
                  "inherits":  "elec"
              },
     "Thoth":  {
@@ -3572,7 +3572,7 @@
                                  "Kill Rush":  18,
                                  "Resist Fear":  19
                              },
-                  "resists":  "--ws-SS-",
+                  "resists":  "--ws----",
                   "inherits":  "elec"
               },
     "Titania":  {
@@ -3593,7 +3593,7 @@
                                    "Regenerate 2":  31,
                                    "Mind Charge":  32
                                },
-                    "resists":  "-wn--SS-",
+                    "resists":  "-wn-----",
                     "inherits":  "ice"
                 },
     "Triglav":  {
@@ -3615,7 +3615,7 @@
                                    "Blue Wall":  48,
                                    "Power Charge":  49
                                },
-                    "resists":  "s--w-SS-",
+                    "resists":  "s--w----",
                     "inherits":  "phys"
                 },
     "Trumpeter":  {
@@ -3661,7 +3661,7 @@
                                       "Maziodyne":  76,
                                       "Repel Elec":  77
                                   },
-                       "resists":  "---rwSn-",
+                       "resists":  "---rw-n-",
                        "inherits":  "elec"
                    },
     "Ukobach":  {
@@ -3682,7 +3682,7 @@
                                    "Resist Fire":  6,
                                    "Fire Break":  7
                                },
-                    "resists":  "-sw--SS-",
+                    "resists":  "-sw-----",
                     "inherits":  "fire"
                 },
     "Undine":  {
@@ -3703,7 +3703,7 @@
                                   "Mediarama":  36,
                                   "Ice Boost":  37
                               },
-                   "resists":  "-wd--SS-",
+                   "resists":  "-wd-----",
                    "inherits":  "recovery"
                },
     "Unicorn":  {
@@ -3725,7 +3725,7 @@
                                    "Recarm":  33,
                                    "Mazionga":  34
                                },
-                    "resists":  "--n-wSw-",
+                    "resists":  "--n-w-w-",
                     "inherits":  "elec"
                 },
     "Uriel":  {
@@ -3768,7 +3768,7 @@
                                     "Arm Chopper":  11,
                                     "Mabufu":  12
                                 },
-                     "resists":  "--s-wSS-",
+                     "resists":  "--s-w---",
                      "inherits":  "ice"
                  },
     "Vasuki":  {
@@ -3790,7 +3790,7 @@
                                   "Mahamaon":  76,
                                   "Ziodyne":  77
                               },
-                   "resists":  "--sn-Sw-",
+                   "resists":  "--sn--w-",
                    "inherits":  "light"
                },
     "Vetala":  {
@@ -3812,7 +3812,7 @@
                                   "Ghastly Wail":  23,
                                   "Fear Boost":  24
                               },
-                   "resists":  "-w--sSs-",
+                   "resists":  "-w--s-s-",
                    "inherits":  "ailment"
                },
     "Virtue":  {
@@ -3856,7 +3856,7 @@
                                   "Power Charge":  78,
                                   "Angelic Grace":  79
                               },
-                   "resists":  "-wn--nS-",
+                   "resists":  "-wn--n--",
                    "inherits":  "almighty",
                    "unlock":  "Maxed Social Link: Temperance Rank 10"
                },
@@ -3902,7 +3902,7 @@
                                    "Rampage":  19,
                                    "Elec Boost":  21
                                },
-                    "resists":  "---nwSS-",
+                    "resists":  "---nw---",
                     "inherits":  "elec"
                 },
     "Yaksini":  {
@@ -3924,7 +3924,7 @@
                                    "Bufula":  22,
                                    "Auto-Tarukaja":  23
                                },
-                    "resists":  "-wns-SS-",
+                    "resists":  "-wns----",
                     "inherits":  "ice"
                 },
     "Yamata-no-Orochi":  {
@@ -3945,7 +3945,7 @@
                                             "Resist Enervate":  38,
                                             "Ice Boost":  39
                                         },
-                             "resists":  "-wnnwSS-",
+                             "resists":  "-wnnw---",
                              "inherits":  "ice"
                          },
     "Yatagarasu":  {
@@ -3967,7 +3967,7 @@
                                       "Diarahan":  45,
                                       "Cool Breeze":  46
                                   },
-                       "resists":  "--w-snS-",
+                       "resists":  "--w-sn--",
                        "inherits":  "support"
                    },
     "Yatsufusa":  {
@@ -3990,7 +3990,7 @@
                                      "Maragidyne":  54,
                                      "Mind Charge":  55
                                  },
-                      "resists":  "-d--rnS-",
+                      "resists":  "-d--rn--",
                       "inherits":  "fire"
                   },
     "Yomotsu-Ikusa":  {
@@ -4011,7 +4011,7 @@
                                          "Poison Mist":  26,
                                          "Poison Boost":  27
                                      },
-                          "resists":  "-ws--Sn-",
+                          "resists":  "-ws---n-",
                           "inherits":  "ailment"
                       },
     "Yomotsu-Shikome":  {
@@ -4032,7 +4032,7 @@
                                            "Mudo":  10,
                                            "Ghastly Wail":  11
                                        },
-                            "resists":  "-ws--SS-",
+                            "resists":  "-ws-----",
                             "inherits":  "ailment"
                         },
     "Yoshitsune":  {
@@ -4054,7 +4054,7 @@
                                       "Elec Amp":  79,
                                       "Hassou Tobi":  83
                                   },
-                       "resists":  "ns-r-rS-",
+                       "resists":  "ns-r-r--",
                        "inherits":  "phys"
                    },
     "Yurlungur":  {
@@ -4075,7 +4075,7 @@
                                      "Samarecarm":  74,
                                      "Repel Light":  75
                                  },
-                      "resists":  "-wd-sSS-",
+                      "resists":  "-wd-s---",
                       "inherits":  "ailment"
                   },
     "Zaou-Gongen":  {
@@ -4098,7 +4098,7 @@
                                        "Fire Amp":  95,
                                        "Vorpal Blade":  96
                                    },
-                        "resists":  "-r-w-SS-",
+                        "resists":  "-r-w----",
                         "inherits":  "fire",
                         "unlock":  "Maxed Social Link: Strength Rank 10"
                     }

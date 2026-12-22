@@ -17,6 +17,8 @@ import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.PlayArrow
@@ -44,6 +46,7 @@ import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
 import com.persona.companion.navigation.GameSection
 import com.persona.companion.navigation.GameSections
+import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.components.PlaythroughsCard
 import com.persona.companion.ui.theme.*
 
@@ -82,6 +85,15 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                    }
+                },
+                // The same two as the home screen, so you need not go back for them
+                actions = {
+                    IconButton(onClick = { navController.navigate(Screen.Search.route) }) {
+                        Icon(Icons.Default.Search, contentDescription = "Search", tint = TextPrimary)
+                    }
+                    IconButton(onClick = { navController.navigate(Screen.Settings.route) }) {
+                        Icon(Icons.Default.Settings, contentDescription = "Settings", tint = TextPrimary)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)

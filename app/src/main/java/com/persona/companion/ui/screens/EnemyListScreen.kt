@@ -408,7 +408,8 @@ fun EnemyCard(
             }
         }
         
-        Column(horizontalAlignment = Alignment.End) {
+        // HP and EXP would give a hidden boss away
+        if (!isConcealed) Column(horizontalAlignment = Alignment.End) {
             Text(
                 text = "${enemy.displayHp} HP",
                 style = MaterialTheme.typography.bodySmall,

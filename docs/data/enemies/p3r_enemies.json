@@ -8876,7 +8876,7 @@
       "agility": 99,
       "luck": 99
     },
-    "resists": "----------",
+    "resists": "--------w-",
     "skills": [
       "Strike Attack"
     ],
@@ -8960,7 +8960,7 @@
       "agility": 16,
       "luck": 10
     },
-    "resists": "------w-n-",
+    "resists": "------wwn-",
     "skills": [
       "Slash Attack",
       "Assault Dive",
@@ -9052,7 +9052,7 @@
       "agility": 13,
       "luck": 15
     },
-    "resists": "-----n--n-",
+    "resists": "-----n-wn-",
     "skills": [
       "Strike Attack",
       "Mudo",
@@ -9611,7 +9611,7 @@
       "agility": 99,
       "luck": 99
     },
-    "resists": "----------",
+    "resists": "--------w-",
     "skills": [
       "Strike Attack",
       "Sukukaja",
@@ -9795,7 +9795,7 @@
       "agility": 24,
       "luck": 24
     },
-    "resists": "---w--d-p-",
+    "resists": "---w--dwp-",
     "skills": [
       "Strike Attack",
       "Ghastly Wail",
@@ -9826,7 +9826,7 @@
       "agility": 24,
       "luck": 20
     },
-    "resists": "rrr--d----",
+    "resists": "rrr--d--w-",
     "skills": [
       "Pierce Attack",
       "Vile Assault",
@@ -9989,7 +9989,7 @@
       "agility": 28,
       "luck": 27
     },
-    "resists": "---n----p-",
+    "resists": "---n---wp-",
     "skills": [
       "Strike Attack",
       "Agidyne",
@@ -10081,7 +10081,7 @@
       "agility": 27,
       "luck": 26
     },
-    "resists": "nnnww-w---",
+    "resists": "nnnww-w-w-",
     "skills": [
       "Strike Attack",
       "Torrent Shot",
@@ -10233,7 +10233,7 @@
       "agility": 30,
       "luck": 28
     },
-    "resists": "----------",
+    "resists": "-------ww-",
     "skills": [
       "Slash Attack",
       "Tempest Slash",
@@ -10396,7 +10396,7 @@
       "agility": 31,
       "luck": 28
     },
-    "resists": "r-r-------",
+    "resists": "r-r-----w-",
     "skills": [
       "Slash Attack",
       "Tempest Slash",
@@ -10803,7 +10803,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "w--w------",
+    "resists": "wrrwrrrrr-",
     "skills": [
       "Strike Attack",
       "Bufudyne",
@@ -10835,7 +10835,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "-w--w-----",
+    "resists": "rwrrwrrrr-",
     "skills": [
       "Strike Attack",
       "Maragion",
@@ -10866,7 +10866,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "w----w----",
+    "resists": "wrrrrwrrr-",
     "skills": [
       "Strike Attack",
       "Garudyne",
@@ -10896,7 +10896,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "-w----w---",
+    "resists": "rwrrrrwrr-",
     "skills": [
       "Strike Attack",
       "Ziodyne",
@@ -10929,7 +10929,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "--w----w--",
+    "resists": "rrwrrrrwr-",
     "skills": [
       "Strike Attack",
       "Eigaon",
@@ -10960,7 +10960,7 @@
       "agility": 15,
       "luck": 15
     },
-    "resists": "--w-----w-",
+    "resists": "rrwrrrrrw-",
     "skills": [
       "Strike Attack",
       "Kougaon",
@@ -11022,7 +11022,7 @@
       "agility": 12,
       "luck": 12
     },
-    "resists": "----------",
+    "resists": "rrrrrrrrr-",
     "skills": [
       "Strike Attack",
       "Megido",

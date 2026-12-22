@@ -397,10 +397,12 @@ const readJson = (key, fallback) => {
 };
 
 function loadPlannerState() {
-    S.slRanks = readJson('sl_ranks', {});
-    S.completedDays = new Set(readJson('completed_days', []).map(DayPlanner.migrateDayKey));
+    // A value of the wrong shape counts as no progress, so it cannot stop every screen from loading
+    const map = (key, good) => Object.fromEntries(Object.entries(readJson(key, {})).filter(([, v]) => good(v)));
+    S.slRanks = map('sl_ranks', v => Number.isFinite(Number(v)));
+    S.completedDays = new Set([...plainTextSet(readJson('completed_days', []))].map(DayPlanner.migrateDayKey));
     S.dungeonSteps = plainTextSet(readJson('dungeon_steps', []));
-    S.currentDays = readJson('current_days', {});
+    S.currentDays = map('current_days', v => typeof v === 'string' && /^\d{1,2}\/\d{1,2}$/.test(v));
 }
 loadPlannerState();
 S.plan = { game: null, protagonist: null, data: null, date: null, month: null, list: false, others: false, year: false, filter: 'all' };
@@ -962,7 +964,7 @@ function renderCrosswords(q, el, filterBarHtml) {
         }).catch(e => { el.innerHTML = filterBarHtml + `<div class="empty-state">Crosswords could not load (${escHtml(e.message)}). Check your connection and reopen this tab.</div>`; });
         return;
     }
-    const has = text => (text || '').toLowerCase().includes(q);
+    const has = text => foldText(text).includes(q);
     const list = S.crosswords.filter(c => !q || has(c.clue) || has(c.answer) || has(c.date) || `#${c.number}` === q || c.subClues.some(s => has(s.clue) || has(s.answer)));
     el.innerHTML = filterBarHtml + (list.length ? list.map(c => `
         <div class="qa-card">
@@ -982,7 +984,7 @@ function renderTvQuizzes(q, el, filterBarHtml) {
         }).catch(e => { el.innerHTML = filterBarHtml + `<div class="empty-state">TV quiz answers could not load (${escHtml(e.message)}). Check your connection and reopen this tab.</div>`; });
         return;
     }
-    const has = text => (text || '').toLowerCase().includes(q);
+    const has = text => foldText(text).includes(q);
     const list = S.tvQuizzes.filter(t => !q || has(t.question) || has(t.answer) || has(t.date));
     el.innerHTML = filterBarHtml
         + `<p class="qa-note">Watch the quiz show on the Leblanc TV on these Thursdays. A correct answer gives Knowledge +1 and does not use your time slot.</p>`
@@ -1061,6 +1063,7 @@ function selectTreeTarget(name) {
     S.fusion.tree = { target: name, picks: {}, cache: S.fusion.tree?.cache || {} };
     S.fusion.mode = 'tree';
     buildFusionScreen();
+    syncHash();
 }
 
 function swapTreeRecipe(name) {
@@ -1072,6 +1075,7 @@ function swapTreeRecipe(name) {
 function clearTreeTarget() {
     S.fusion.tree = null;
     buildFusionScreen();
+    syncHash();
 }
 
 function renderTreeNode(node) {
@@ -1091,6 +1095,7 @@ function renderFusionTree() {
     const pane = document.getElementById('fusionDetailContent');
     const target = S.fusion.tree?.target;
     if (!target || !S.fusion.personaMap[target]) return renderFusionList();
+    pane?.classList.remove('is-list');
     const root = buildTreeNode(target, 0, new Set());
     const html = `<div class="fusion-tree">
         <div class="tree-head"><div><h2>${escHtml(target)}</h2>

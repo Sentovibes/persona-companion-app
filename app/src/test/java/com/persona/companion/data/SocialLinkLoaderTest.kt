@@ -1,0 +1,55 @@
+package com.persona.companion.data
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** The link files hold more than links and ranks. Only real ones may reach the screens. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class SocialLinkLoaderTest {
+    private lateinit var context: Context
+
+    @Before
+    fun setUp() {
+        val dir = System.getProperty("robolectric.dependency.dir")
+        assumeTrue(dir != null && java.io.File(dir).listFiles().orEmpty().any { it.name.endsWith(".jar") && it.length() > 1_000_000 })
+        context = ApplicationProvider.getApplicationContext()
+    }
+
+    private fun links(game: String) = SocialLinkLoader.loadSocialLinks(context, game)!!.socialLinks
+
+    @Test
+    fun reloadsExtraBlocksAreNotLinks() {
+        val reload = links("p3r")
+        assertEquals(22, reload.size)
+        assertTrue(reload.none { it.arcana.startsWith("EXTRA:") })
+    }
+
+    @Test
+    fun onlyRanksBecomeRankCards() {
+        for (game in listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r")) {
+            for (link in links(game)) {
+                val odd = link.ranks.filterNot { it.rankName.startsWith("Rank ") }
+                assertTrue("$game ${link.arcana}: ${odd.map { it.rankName }}", odd.isEmpty())
+            }
+        }
+    }
+
+    @Test
+    fun thirdAwakeningIsItsOwnCardInGoldenAndRoyalOnly() {
+        assertNotNull(links("p4g").first { it.arcana == "Magician" }.thirdAwakening)
+        assertNotNull(links("p5r").first { it.arcana == "Priestess" }.thirdAwakening)
+        assertNull(links("p4").first { it.arcana == "Magician" }.thirdAwakening)
+        assertNull(links("p5").first { it.arcana == "Priestess" }.thirdAwakening)
+    }
+}

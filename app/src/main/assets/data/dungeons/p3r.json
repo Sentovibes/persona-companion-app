@@ -696,7 +696,7 @@
         ],
         "do": [
           "Someone waits on 50F from 6/18 to 7/6. Fuuka tells you when you are close. Explore the whole floor until you find the person.",
-          "Precious Hand, the gold hand from 44F to 68F, gives over 2,000 EXP. It has no weakness, so use your best single attacks.",
+          "Precious Hand, the gold hand from 44F to 68F, gives over 2,000 EXP. Dark knocks it down.",
           "Maniacal Book buffs the group. Burn it first, light does nothing to it.",
           "Crying Table from 52F poisons and charms. Ice knocks it down."
         ],
@@ -878,7 +878,7 @@
         ],
         "do": [
           "The third person waits on 64F from 6/26 to 7/6.",
-          "Phantom Master uses Mudo and blocks dark and electricity. It has no weakness, so kill it with fire, ice or physical attacks before it acts.",
+          "Phantom Master uses Mudo and blocks dark and electricity. Light knocks it down, so hit it before it acts.",
           "Killing Hand causes Fear and Distress and falls to wind. Enslaved Beast falls to fire and gives the best EXP of the normal Shadows.",
           "Good floors to reach level 23 or more before the next block."
         ],
@@ -1319,7 +1319,7 @@
         "do": [
           "Koromaru joins on 8/8, Ken on 8/28. Koromaru's dark magic knocks down half of the Shadows up here.",
           "Some Shadows now walk around with an ailment. An angry one attacks harder, a confused or poisoned one is an easy fight.",
-          "Invaluable Hand, the gold hand from 93F to 117F, gives over 6,000 EXP. It raises Tetrakarn and Makarakarn, so test it with a weak attack first.",
+          "Invaluable Hand, the gold hand from 93F to 117F, gives over 6,000 EXP. Dark knocks it down. It raises Tetrakarn and Makarakarn, so test it with a weak attack first.",
           "A tougher Champion Knight can appear from 93F to 104F. It drops Black Quartz."
         ],
         "fights": [
@@ -1826,7 +1826,7 @@
           131
         ],
         "do": [
-          "Champion Knight from 127F heals from electricity, resists physical attacks and has no weakness. Use fire, ice, wind or dark.",
+          "Champion Knight from 127F heals from electricity and resists physical attacks. Dark knocks it down.",
           "Writhing Tiara throws Pierce back and weakens your party. Dark knocks it down.",
           "Opulent Hand, the gold hand from 119F to 142F, gives over 8,000 EXP. Strike knocks it down.",
           "Request 64 wants one Sumptuous Coin from a gold hand in this block. It pays seven Topaz."
@@ -2110,7 +2110,7 @@
         ],
         "do": [
           "Maiko waits on 146F from 10/21 to 11/2. If you do not bring her back, the Hanged Man link ends for this playthrough.",
-          "Visceral Maya ignores all physical attacks. Fire, ice or wind knocks it down.",
+          "Visceral Maya ignores all physical attacks. Fire, ice, wind or dark knocks it down.",
           "Liberating Idol from 147F uses Fear and Ghastly Wail and throws ice back. Drop it with electricity first.",
           "Ethereal Hand, the gold hand from here to 168F, gives over 10,000 EXP. Electricity knocks it down."
         ],

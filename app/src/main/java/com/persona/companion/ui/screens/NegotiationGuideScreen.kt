@@ -130,9 +130,11 @@ fun NegotiationGuideScreen(
                     }.toList()
                 }
 
-                // Shadows
-                if (p5.has("shadows")) {
-                    val sArray = p5.getJSONArray("shadows")
+                // Shadows. The original game has its own list: Royal renamed some shadows,
+                // added others and changed a few personalities.
+                val listKey = if (gameId == "p5" && p5.has("shadows_p5")) "shadows_p5" else "shadows"
+                if (p5.has(listKey)) {
+                    val sArray = p5.getJSONArray(listKey)
                     val matrixObj = if (p5.has("personality_matrix")) p5.getJSONObject("personality_matrix") else null
                     val sList = mutableListOf<ShadowEntry>()
                     for (i in 0 until sArray.length()) {

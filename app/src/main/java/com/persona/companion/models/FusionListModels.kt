@@ -18,5 +18,7 @@ data class FusionListSave(
     val steps: List<FusionListStep>? = null,
     val done: List<Int>? = null,
     val added: List<String>? = null,
-    val fresh: List<FusionListStep>? = null
+    val fresh: List<FusionListStep>? = null,
+    /** The playthrough's New Game+ count when this was saved. */
+    val run: Int? = null
 )

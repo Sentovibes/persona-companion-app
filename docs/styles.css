@@ -2631,6 +2631,9 @@ button.category-row { width: 100%; }
 .list-targets li { display: flex; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); background: var(--raised); }
 .list-targets button { min-height: 40px; padding: 4px 4px 4px 12px; font-size: .875rem; font-weight: 600; color: var(--text); }
 .list-targets button + button { min-width: 40px; padding: 4px 8px; color: var(--text2); }
+.list-targets .list-add button { padding: 4px 12px; color: var(--brass); }
+.list-back { margin: 0 0 8px; }
+#fusionDetailContent.is-list .top-bar-actions { display: none; }
 .list-steps { list-style: none; display: flex; flex-direction: column; }
 .list-step { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); }
 .list-step > div { flex: 1; min-width: 0; padding-top: 6px; }
@@ -2663,6 +2666,7 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 
 .episode-switch { display: flex; gap: 8px; padding: 0 16px 12px; flex-shrink: 0; }
 #fusionEpisodes { padding-top: 12px; padding-bottom: 0; }
+.episode-switch.in-plan { padding: 0 0 12px; }
 .episode-btn { flex: 1; text-align: center; min-height: 40px; font: inherit; font-size: .85rem; color: var(--text); background: var(--velvet-2); border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); cursor: pointer; }
 .episode-btn[aria-pressed=true] { background: #1A6FCC; border-color: #1A6FCC; color: #fff; }
 

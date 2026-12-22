@@ -234,6 +234,8 @@ function toggleBuildPlanner(name) {
 }
 
 const buildDataCache = {};
+/* The kept Persona lists follow Show DLC and Episode Aigis, so they are read again after either changes. */
+function clearBuildData(gameId) { (gameId ? [gameId] : Object.keys(buildDataCache)).forEach(id => delete buildDataCache[id]); }
 async function buildPlannerData(gameId) {
     if (buildDataCache[gameId]) return buildDataCache[gameId];
     const ready = await ensureFusionData(null, null);

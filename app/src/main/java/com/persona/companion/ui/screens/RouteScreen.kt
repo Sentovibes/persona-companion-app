@@ -256,12 +256,12 @@ fun RouteScreen(
             items(finishes, key = { "link-${it.arcana}" }) { link ->
                 val name = nameOf(link.arcana)
                 FinishRow(name ?: "Hidden link", finishText(link), late = link.finish == null, action = "Leave out".takeIf { name != null }) {
-                    update(prefs.copy(skip = prefs.skip + link.arcana))
+                    update(prefs.copy(skip = (prefs.skip + link.arcana).distinct()))
                 }
             }
-            items(prefs.skip.filter { it in linkByArcana }, key = { "skip-$it" }) { arcana ->
+            items(prefs.skip.distinct().filter { it in linkByArcana }, key = { "skip-$it" }) { arcana ->
                 FinishRow(nameOf(arcana) ?: "Hidden link", "Left out", late = false, action = "Put back") {
-                    update(prefs.copy(skip = prefs.skip - arcana))
+                    update(prefs.copy(skip = prefs.skip.filter { it != arcana }))
                 }
             }
             val story = p.noTime.mapNotNull { nameOf(it) }

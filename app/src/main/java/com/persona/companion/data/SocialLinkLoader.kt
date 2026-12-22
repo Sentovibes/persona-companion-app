@@ -55,7 +55,9 @@ object SocialLinkLoader {
         val arcanaIter = root.keys()
         while (arcanaIter.hasNext()) {
             val arcana = arcanaIter.next()
-            val arcanaData = root.getJSONObject(arcana)
+            // Reload's file ends with "EXTRA:" blocks (phone invitations, film festival, Koromaru walks). They are not links.
+            if (arcana.startsWith("EXTRA:")) continue
+            val arcanaData = root.optJSONObject(arcana) ?: continue
 
             val isP4GExclusive = arcanaData.optBoolean("P4G Exclusive", false)
             val isP5RExclusive = arcanaData.optBoolean("P5R Exclusive", false)
@@ -81,7 +83,8 @@ object SocialLinkLoader {
             val topKeys = arcanaData.keys()
             while (topKeys.hasNext()) {
                 val key = topKeys.next()
-                if (key in listOf("P4G Exclusive", "P5R Exclusive", "P5R Reworked", "Details", "Rank Up Progression")) continue
+                // Only "Rank ..." entries are ranks. Other blocks, such as ThirdAwakening, are read further down.
+                if (!key.startsWith("Rank ") || key == "Rank Up Progression") continue
                 val rankData = arcanaData.optJSONObject(key) ?: continue
                 val benefit = rankData.optJSONObject("Benefit")?.let { b ->
                     com.persona.companion.models.SocialLinkBenefit(

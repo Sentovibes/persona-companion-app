@@ -93,11 +93,12 @@ fun TeamPlan(
     teammatesAt: ((level: Int, fight: BossFight, skillElements: Map<String, String>) -> List<String>)? = null
 ) {
     val context = LocalContext.current
-    val game = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId) }
+    // Persona 3 Reload has a second compendium for Episode Aigis
+    val dataPath = remember(seriesId, gameId, EpisodeMode.isAigis) { SeriesData.findGame(seriesId, gameId)?.dataPath }
     val fusionVm: FusionViewModel = viewModel(key = "boss-plan-$gameId")
     val fusionState by fusionVm.state.collectAsState()
-    LaunchedEffect(gameId) {
-        game?.dataPath?.let { fusionVm.loadData(context, seriesId, gameId, it) }
+    LaunchedEffect(gameId, dataPath) {
+        dataPath?.let { fusionVm.loadData(context, seriesId, gameId, it) }
     }
 
     val userPrefs = remember { UserPreferences(context) }
@@ -137,6 +138,7 @@ fun TeamPlan(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.asHeading()
         )
+        EpisodeSwitch(gameId, accentColor)
         LevelRow(level, targetLevel, target, accentColor) { new ->
             level = new
             userPrefs.setSkillPlannerLevel(levelKey, new)
@@ -195,7 +197,7 @@ fun TeamPlan(
 private fun LevelRow(level: Int, bossLevel: Int, target: String, accent: Color, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.weight(1f)) {
-            Text("Your level: $level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text("Your level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             val gap = bossLevel - level
             val note = when {
                 bossLevel <= 0 -> "Personas up to your level"
@@ -205,12 +207,7 @@ private fun LevelRow(level: Int, bossLevel: Int, target: String, accent: Color, 
             }
             Text(note, color = if (gap >= 3) AccentRed.readable() else TextSecondary, fontSize = 12.sp)
         }
-        IconButton(onClick = { onChange((level - 1).coerceAtLeast(1)) }) {
-            Icon(Icons.Default.Remove, contentDescription = "Lower level", tint = accent.readable())
-        }
-        IconButton(onClick = { onChange((level + 1).coerceAtMost(99)) }) {
-            Icon(Icons.Default.Add, contentDescription = "Raise level", tint = accent.readable())
-        }
+        LevelStepper(level, accent, onChange)
     }
 }
 

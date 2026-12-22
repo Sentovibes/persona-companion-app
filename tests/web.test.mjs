@@ -101,6 +101,29 @@ test('backup values cannot carry markup or unknown games', () => {
     assert.deepEqual([...safety.plainTextSet(['p5r_Arsene', bad, 7])], ['p5r_Arsene']);
 });
 
+test('an enemy that shares a Persona\'s name has its own favourite', async () => {
+    const saved = {};
+    const fav = run(
+        'const S = { game: "p5r", favorites: new Set(["p5r_Arsene", "p5r_Beguiling Girl", "p5r_Garuda"]), rawData: { personas_p5r: { Arsene: {}, Garuda: {} }, enemies_p5r: { Garuda: {}, "Beguiling Girl": {} } } };\n' +
+        'const localStorage = { getItem: k => saved[k] ?? null }; const saved = {};\n' +
+        'const saveLocal = (k, v) => { saved[k] = v; }; const isKnownGame = g => g === "p5r";\n' +
+        'const ensureGamePersonasLoaded = async () => {}, ensureGameEnemiesLoaded = async () => {};\n' +
+        section('const ENEMY_FAV', '// Backup files and stored data are untrusted'),
+        'S, saved, isFavorite, favKeyFor, splitWebFavoriteKey, typeOldFavorites'
+    );
+    // Before the move, an old heart counts for an enemy unless a Persona has the name
+    assert.equal(fav.isFavorite('enemy', 'Beguiling Girl'), true);
+    assert.equal(fav.isFavorite('enemy', 'Garuda'), false);
+    assert.equal(fav.isFavorite('persona', 'Garuda'), true);
+    await fav.typeOldFavorites();
+    assert.deepEqual([...fav.S.favorites].sort(), ['p5r_Arsene', 'p5r_Garuda', 'p5r_enemy:Beguiling Girl']);
+    assert.equal(fav.saved.favs_typed, '1');
+    fav.S.favorites.add(fav.favKeyFor('enemy', 'Garuda'));
+    assert.equal(fav.isFavorite('enemy', 'Garuda'), true);
+    assert.deepEqual({ ...fav.splitWebFavoriteKey('p5r_enemy:Garuda') }, { gameId: 'p5r', name: 'Garuda', enemy: true });
+    assert.deepEqual({ ...fav.splitWebFavoriteKey('p5r_Garuda') }, { gameId: 'p5r', name: 'Garuda', enemy: false });
+});
+
 test('esc keeps a value inside its quoted handler argument', () => {
     const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
     for (const v of ['Hermit\'s "Oath"', "a');alert(1);('", '\\', "\\');x('", 'Emperor & Empress', 'line\nbreak']) {
@@ -115,6 +138,26 @@ test('P3R and Episode Aigis request ticks are separate', () => {
     const keys = [...main, ...aigis].map(r => safety.requestKey('p3r', r));
     assert.equal(new Set(keys).size, keys.length);
     assert.equal(safety.requestKey('p3r', { id: '5' }), 'p3r_req_5', 'existing saved ticks must keep their key');
+});
+
+test('each Persona 5 version has its own negotiation list, without bosses', () => {
+    const nego = json('docs/data/negotiation/negotiation_data.json').p5;
+    for (const [game, key, personas] of [['p5', 'shadows_p5', 'persona5/personas'], ['p5r', 'shadows', 'persona5/royal_personas']]) {
+        const foes = json(`docs/data/enemies/${game}_enemies.json`);
+        const compendium = json(`docs/data/${personas}.json`);
+        const talkable = foes.filter(e => !e.isBoss && !e.isMiniBoss);
+        assert.deepEqual(nego[key].map(s => s.name).sort(), talkable.map(e => e.name).sort(), `${game}: exactly the shadows you can talk to`);
+        for (const s of nego[key]) {
+            const kind = nego.personality_matrix[s.personality];
+            assert.ok(kind, `${game} ${s.name}: unknown personality ${s.personality}`);
+            assert.deepEqual([s.best, s.ok, s.bad], [kind.best_type, kind.ok_type, kind.bad_type], `${game} ${s.name}: answers match its personality`);
+            assert.equal(s.persona_name, talkable.find(e => e.name === s.name).persona_name, `${game} ${s.name}: Persona matches the enemy list`);
+            assert.ok(compendium[s.persona_name], `${game} ${s.name}: ${s.persona_name} is in this game's compendium`);
+        }
+    }
+    // The website and the Android screen both pick the list by game
+    assert.match(app, /S\.game === 'p5' \? p5\?\.shadows_p5 : p5\?\.shadows/);
+    assert.match(text('app/src/main/java/com/persona/companion/ui/screens/NegotiationGuideScreen.kt'), /gameId == "p5" && p5\.has\("shadows_p5"\)/);
 });
 
 test('every Persona 5 request opens an enemy that exists', () => {
@@ -152,6 +195,16 @@ test('web and Android share the same enemy, request and fusion data', () => {
     for (const dir of ['enemies', 'fusion-charts', 'special-fusions', 'requests']) {
         for (const f of fs.readdirSync(path.join(ROOT, 'docs/data', dir))) {
             assert.deepEqual(json(`docs/data/${dir}/${f}`), json(`app/src/main/assets/data/${dir}/${f}`), `${dir}/${f}`);
+        }
+    }
+});
+
+test('Persona resistances use only the known codes', () => {
+    // w weak, s resist, n null, r repel, d drain. A capital S once marked "normal, but instant kills land half as often"
+    // in the Persona 4 files, and every screen read it as Resist.
+    for (const [game, [personas]] of [...Object.entries(GAMES), ['aigis', AIGIS]]) {
+        for (const [name, p] of Object.entries(json(`docs/data/${personas}.json`))) {
+            assert.match(p.resists, /^[-wsnrd]+$/, `${game} ${name}: ${p.resists}`);
         }
     }
 });
@@ -298,6 +351,45 @@ test('daytime and evening are kept apart on every guide day, the same on the web
     assert.match(out.p5r['8/25'], /^-E [1-9]/);
     assert.match(out.p3r['7/7'], /^D- [1-9]/);
     assert.match(out.p4g['5/14'], /^-- 0/);
+});
+
+test('short links open the game they name, also where a series has the same id', () => {
+    const opened = [];
+    const S = { screen: 'home' };
+    const ctx = vm.createContext({ S, opened, window: { innerWidth: 400 }, sessionStorage: { removeItem() {}, getItem: () => null, setItem() {} }, localStorage: { getItem: () => null, setItem() {} },
+        navigate: to => opened.push(to), openPersonaLink: (sec, name) => { opened.push(`${S.game}/${sec}/${name}`); return true; }, switchGame: id => { S.game = id; } });
+    const series = section('const SERIES = [', '\n];') + '\n];';
+    vm.runInContext(series.replace('const SERIES', 'var SERIES') + '\n' + section('function applyHash(', '\n}\n') + '\n}\n', ctx);
+    for (const link of ['p5/personas/Arsene', 'p4/fusion/Izanagi', 'p5r/personas/Arsene']) {
+        opened.length = 0;
+        ctx.applyHash('#' + link);
+        assert.equal(opened.at(-1), link);
+    }
+});
+
+test('the offline list names every file the way the browser asks for it', () => {
+    const listed = new Set(json('docs/offline-files.json').files.map(([f]) => f));
+    const wanted = [...new Set([...app.matchAll(/['"`](?:\.\/)?(data\/[\w+./-]+\.json)['"`]/g)].map(m => new URL(m[1], 'https://x/').pathname.slice(1)))];
+    assert.ok(wanted.some(f => f.includes('+')) && wanted.length > 30);
+    assert.deepEqual(wanted.filter(f => !listed.has(f)), []);
+});
+
+test('quests with the same number are ticked for one giver only, and older ticks still count', () => {
+    const quests = json('docs/data/guides/quest_guides.json');
+    const S = { game: 'p4g', guidesData: { quest: quests }, completedRequests: new Set() };
+    const code = section('const questId = ', 'function toggleQuestDone(') + section('function toggleQuestDone(', '\n    saveLocal(') + '\n}\nthis.done = isQuestDone; this.toggle = toggleQuestDone;';
+    const ctx = vm.createContext({ S });
+    vm.runInContext(code, ctx);
+    const givers = quests.filter(g => g.gameId === 'p4g' && g.quests.some(q => String(q.id) === '1'));
+    assert.ok(givers.length > 1);
+    const done = () => givers.filter(g => ctx.done({ ...g.quests.find(q => String(q.id) === '1'), giverName: g.giver })).map(g => g.giver);
+    ctx.toggle(givers[0].giver, '1');
+    assert.deepEqual(done(), [givers[0].giver]);
+    assert.ok([...S.completedRequests].every(k => k.startsWith('p4g_quest_')));
+    S.completedRequests = new Set(['p4g_quest_1']);
+    assert.equal(done().length, givers.length);
+    ctx.toggle(givers[0].giver, '1');
+    assert.deepEqual(done(), givers.slice(1).map(g => g.giver));
 });
 
 test('every script on the page can load', () => {

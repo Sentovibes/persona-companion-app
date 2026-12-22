@@ -167,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         initAutoUpdatingServiceWorker();
     }
+    setTimeout(typeOldFavorites, 4000);
     // Restore location: URL hash wins, then last visited, else home
     const h = location.hash && location.hash !== '#' ? location.hash : (localStorage.getItem('last_loc') || '');
     if (h && h.replace('#','')) applyHash(h); else buildHome();
@@ -327,7 +328,8 @@ function applyHash(h) {
         }
 
         const series = SERIES.find(s => s.id === parts[0]);
-        if (!series) {
+        // "p4" and "p5" name both a series and a game: #p5/personas/Arsene means the original Persona 5
+        if (!series || (parts[1] && !series.games.some(g => g.id === parts[1]))) {
             for (const s of SERIES) {
                 const g = s.games.find(gm => gm.id === parts[0]);
                 if (g) {
@@ -348,8 +350,7 @@ function applyHash(h) {
                     return;
                 }
             }
-            navigate('home');
-            return;
+            if (!series) { navigate('home'); return; }
         }
         S.series = series.id;
         const game = series.games.find(g => g.id === parts[1]);
@@ -378,7 +379,7 @@ function syncHash() {
     const marked = !!history.state?.sub;
     if (location.hash.replace(/^#/,'') !== h) {
         // the hashchange listener ignores writes matching currentHash()
-        if (inSubView()) history.replaceState(null, '', '#' + h); // the list this entry belongs to
+        if (inSubView() && S.screen !== 'fusion') history.replaceState(null, '', '#' + h); // the list this entry belongs to
         else if (marked) location.replace('#' + h);
         else location.hash = h;
     } else if (marked) {
@@ -390,13 +391,19 @@ function syncHash() {
 
 /* On a phone an entry opens over its list. It gets its own history step, so Back returns to the list. */
 function inSubView() {
-    return S.screen === 'detail' || S.screen === 'sldetail' || !!document.querySelector('.pane-detail.mobile-open');
+    return fusionSubView() || S.screen === 'detail' || S.screen === 'sldetail' || !!document.querySelector('.pane-detail.mobile-open');
+}
+
+/* On a phone a Persona's recipes or tree replace the picker on the Fusion page. */
+function fusionSubView() {
+    return S.screen === 'fusion' && !isTablet() && !!(S.fusion.mode === 'reverse' ? S.fusion.selected : S.fusion.mode === 'tree' && S.fusion.tree?.target);
 }
 
 function closeSubView() {
     if (history.state?.sub || !inSubView() || location.hash.replace(/^#/,'') !== currentHash()) return;
     const pane = document.querySelector('.pane-detail.mobile-open');
     if (pane) closeMobilePane(pane.id);
+    else if (fusionSubView()) clearFusionSelection();
     else navigate(S.screen === 'sldetail' ? 'sociallinks' : 'list');
 }
 
@@ -452,6 +459,13 @@ function initBackToTop() {
 
 /* ── Navigation ────────────────────────────────────────────────────────────── */
 function isTablet() { return window.innerWidth >= 840; }
+/* Turning a tablet can cross that width. The Fusion page lays itself out differently on each side, so it is drawn again. */
+let wasTablet = isTablet();
+window.addEventListener('resize', () => {
+    if (wasTablet === isTablet()) return;
+    wasTablet = !wasTablet;
+    if (S.screen === 'fusion') buildFusionScreen();
+});
 
 function openMobilePane(paneId) {
     const pane = document.getElementById(paneId);
@@ -705,7 +719,7 @@ function selectGame(seriesId, gameId) {
 function switchGame(gameId, reset = S.game !== gameId) {
     S.series = inferSeriesForGame(gameId); S.game = gameId;
     if (!reset) return;
-    S.arcanaFilter=''; S.itemQuery=''; S.skillQuery=''; S.requestQuery=''; S.slQuery=''; S.negoQuery=''; S.aigisOnly=false; S.slData=null;
+    S.arcanaFilter=''; S.itemQuery=''; S.skillQuery=''; S.requestQuery=''; S.slQuery=''; S.negoQuery=''; S.guideQuery=''; S.aigisOnly=false; S.slData=null;
     S.query=''; S.sort='arcana'; S.enemyTab='enemies'; S.itemView='items'; S.itemFilter=null;
     S.enemySort='level'; S.enemySortDir=1; resetListFilters(); S.favOnly=false; S.ownedFilter='all'; S.classroomFilter='all'; S.hideCompletedReq=false;
     S.fusion = { personas:null, query:'', selected:null, recipes:null, ownedOnly:false, mode:'reverse', forwardSubTab:'chamber', forwardSlots:[null,null,null], forwardSource:null, forwardQuery:'', activePickerSlot:null, skillRouteTarget:null, skillRouteSkill:null, skillRouteSkills:[], skillsList:null }; // reset on game change
@@ -888,7 +902,7 @@ async function loadAndRender(color) {
 }
 
 function renderList(data, color) {
-    const q = S.query.toLowerCase();
+    const q = foldText(S.query);
     const el = document.getElementById('listContent');
     if (S.listMode==='personas')  renderPersonas(data, q, color, el);
     else if (S.listMode==='enemies')   renderEnemies(data, q, color, el);
@@ -999,9 +1013,9 @@ function renderPersonas(data, q, color, el) {
         </div>`;
 
     let items = allEntries.filter(([name, p]) =>
-        !q || name.toLowerCase().includes(q) || (p.arcana||p.race||'').toLowerCase().includes(q));
+        !q || foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q));
     if (S.arcanaFilter) items = items.filter(([name, p]) => (p.arcana||p.race||'').toLowerCase() === S.arcanaFilter.toLowerCase());
-    if (S.favOnly) items = items.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
+    if (S.favOnly) items = items.filter(([name])=>isFavorite('persona', name));
     items = items.filter(([name, p]) => personaPassesFilters(name, p));
     if (S.ownedFilter === 'owned') items = items.filter(([name]) => isPersonaOwned(S.game, name));
     else if (S.ownedFilter === 'missing') items = items.filter(([name]) => !isPersonaOwned(S.game, name));
@@ -1052,7 +1066,7 @@ function personaRow(name, p, color) {
     const arcana = p.arcana||p.race||'Unknown';
     const skills = p.skills ? Object.keys(p.skills).length : 0;
     const weakRow = renderWeaknessRow(p, S.game);
-    const isFav = S.favorites.has(`${S.game}_${name}`);
+    const isFav = isFavorite('persona', name);
     const isOwned = isPersonaOwned(S.game, name);
     const imgUrl = getPersonaImageFilename(name);
     return `<div class="row-card persona-row-card" onclick="openPersona('${esc(name)}')">
@@ -1130,8 +1144,8 @@ function renderEnemies(data, q, color, el) {
     });
     let pool = S.enemyTab==='enemies'?enemies:S.enemyTab==='mini_bosses'?miniBosses:mainBosses;
     const total = pool.length;
-    if (q) pool = pool.filter(([name,e])=>name.toLowerCase().includes(q)||(e.arcana||'').toLowerCase().includes(q)||(e.area||'').toLowerCase().includes(q));
-    if (S.favOnly) pool = pool.filter(([name])=>S.favorites.has(`${S.game}_${name}`));
+    if (q) pool = pool.filter(([name,e])=>foldText(name).includes(q)||foldText(e.arcana||'').includes(q)||foldText(e.area||'').includes(q));
+    if (S.favOnly) pool = pool.filter(([name])=>isFavorite('enemy', name));
     if (S.aigisOnly) pool = pool.filter(([,e])=>e.episodeAigis);
     pool = pool.filter(([, e]) => enemyPassesFilters(e));
     if (!pool.length) { showEmpty(S.favOnly ? 'No favorites yet. Open an enemy and tap the heart.' : (S.aigisOnly ? 'No Episode Aigis enemies found' : 'No enemies found')); return; }
@@ -1145,7 +1159,7 @@ function renderEnemies(data, q, color, el) {
     el.innerHTML = countLine + pool.map(([name,e])=>{
         const elems = ELEMENTS[S.series]||ELEMENTS.p5;
         const resists = e.resists ? parseResistSummary(e.resists, elems) : '';
-        const isFav = S.favorites.has(`${S.game}_${name}`);
+        const isFav = isFavorite('enemy', name);
         const imgUrl = getEnemyImageFilename(e.persona_name || name, S.game);
         const isConcealed = (e.isBoss || e.isMiniBoss) && hidesBoss(S.game, name) && !isRevealed(S.game, 'boss|' + name);
 
@@ -1350,12 +1364,14 @@ async function buildSocialLinksScreen() {
 
     if (!S.slData) {
         document.getElementById('slContent').innerHTML = `<div class="loading-wrap"><div class="spinner"></div><div>Loading…</div></div>`;
+        const game = S.game, path = SL_PATHS[game];
+        const current = () => S.game === game && SL_PATHS[game] === path;
         try {
-            const path = SL_PATHS[S.game];
             if (!path) { document.getElementById('slContent').innerHTML=`<div class="empty-state">Not available</div>`; return; }
             const r = await fetch(path);
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
+            if (!current()) return; // another game was opened while this one loaded
             // Filter P5/P5R and P4/P4G exclusives
             S.slData = Object.entries(raw).filter(([arcana, data]) => {
                 if (arcana.startsWith('EXTRA:')) return false;
@@ -1364,7 +1380,7 @@ async function buildSocialLinksScreen() {
                 return true;
             });
         } catch(e) {
-            document.getElementById('slContent').innerHTML=`<div class="empty-state">Failed to load: ${e.message}</div>`;
+            if (current()) document.getElementById('slContent').innerHTML=`<div class="empty-state">Failed to load: ${e.message}</div>`;
             return;
         }
     }
@@ -1546,12 +1562,12 @@ function renderSlRowHtml(arcana, data, color) {
 }
 
 function renderSlList(color) {
-    const q = S.slQuery.toLowerCase();
+    const q = foldText(S.slQuery);
     let items = S.slData||[];
     if (q) {
         items = items.filter(([arcana]) => {
-            const char = (getSlCharacterName(S.game, arcana) || '').toLowerCase();
-            return arcana.toLowerCase().includes(q) || char.includes(q);
+            const char = foldText(getSlCharacterName(S.game, arcana));
+            return foldText(arcana).includes(q) || char.includes(q);
         });
     }
 
@@ -1975,8 +1991,7 @@ function showListDetailPane() {
     const paneContent = document.getElementById('listDetailContent');
     paneContent.style.display = 'flex';
     document.getElementById('listDetailTitle').textContent = S.detail.name;
-    const favId = `${S.game}_${S.detail.name}`;
-    const isFav = S.favorites.has(favId);
+    const isFav = isFavorite(S.detail.type, S.detail.name);
     const heartFilled = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
     const heartEmpty = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>`;
     document.getElementById('favBtn').innerHTML = isFav ? heartFilled : heartEmpty;
@@ -1993,8 +2008,7 @@ function buildDetailScreen() {
     const series = SERIES.find(s=>s.id===S.series);
     const color  = series?.color||'#2196F3';
     document.getElementById('detailTitle').textContent = S.detail.name;
-    const favId = `${S.game}_${S.detail.name}`;
-    const isFav = S.favorites.has(favId);
+    const isFav = isFavorite(S.detail.type, S.detail.name);
     const heartFilled = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
     const heartEmpty = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>`;
     document.getElementById('favBtnPhone').innerHTML = isFav ? heartFilled : heartEmpty;
@@ -2168,8 +2182,8 @@ function renderEnemyDetail(name, e, color, containerId) {
     // Negotiation Cheat Sheet for P5/P5R
     if (S.series === 'p5' && !isBoss) {
         if (!S.negoData) ensureNegotiationLoaded().then(data => { if (data && S.detail?.data === e) renderEnemyDetail(name, e, color, containerId); });
-        const pName = e.persona_name || name;
-        const personality = (S.negoData?.p5?.shadows || []).find(s => s.name === name || s.persona_name === pName)?.personality;
+        // By the shadow's own name: the same Persona can have another personality under another title
+        const personality = negoShadows().find(s => s.name === name)?.personality;
         const matrix = S.negoData?.p5?.personality_matrix?.[personality];
 
         if (matrix) html += `
@@ -2543,6 +2557,7 @@ function setAigisMode(on, rebuild = true) {
     if (path !== PERSONA_PATHS.p3r) {
         PERSONA_PATHS.p3r = path;
         delete S.rawData.personas_p3r;
+        clearBuildData('p3r');
         if (S.game === 'p3r') {
             S.fusion = { ...S.fusion, personas: null, game: null, selected: null, recipes: null, forwardSlots: [null, null, null], forwardSource: null, activePickerSlot: null, skillRouteTarget: null, skillRouteSkill: null, skillRouteSkills: [], skillsList: null, treeTarget: null };
             if (S.detail?.type === 'persona') S.detail = null;
@@ -2560,6 +2575,12 @@ function setAigisMode(on, rebuild = true) {
             const placeholder = document.getElementById('listDetailPlaceholder'), content = document.getElementById('listDetailContent');
             if (placeholder && content && !S.detail) { placeholder.style.display = 'flex'; content.style.display = 'none'; }
             buildListScreen();
+        } else if (S.screen === 'items') {
+            resetDetailPanes();
+            buildItemsScreen();
+        } else if (S.screen === 'guides') {
+            if (S.guideTab === 'dungeon') repaintDungeon();
+            else document.querySelectorAll('[id^="bossPlan-"]:not([hidden])').forEach(box => renderBossPlan(Number(box.id.slice(9))));
         }
     }
 }
@@ -2567,11 +2588,14 @@ function setAigisMode(on, rebuild = true) {
 function renderEpisodeSwitch(id, show) {
     const el = document.getElementById(id);
     if (!el) return;
-    const visible = show && S.game === 'p3r' && S.settings.showEpisodeAigis;
-    el.style.display = visible ? 'flex' : 'none';
-    el.innerHTML = visible ? [[false, 'Main story'], [true, 'Episode Aigis']].map(([on, label]) =>
-        `<button type="button" class="episode-btn" aria-pressed="${isAigisMode() === on}" onclick="setAigisMode(${on})">${label}</button>`).join('') : '';
+    const buttons = show ? episodeButtons() : '';
+    el.style.display = buttons ? 'flex' : 'none';
+    el.innerHTML = buttons;
 }
+const episodeButtons = () => S.game === 'p3r' && S.settings.showEpisodeAigis ? [[false, 'Main story'], [true, 'Episode Aigis']].map(([on, label]) =>
+        `<button type="button" class="episode-btn" aria-pressed="${isAigisMode() === on}" onclick="setAigisMode(${on})">${label}</button>`).join('') : '';
+/* The same switch inside a team plan, which uses the chosen story's Personas. */
+const episodeSwitchHtml = () => episodeButtons() && `<div class="episode-switch in-plan" role="group" aria-label="Compendium">${episodeButtons()}</div>`;
 
 function toggleSetting(key) {
     S.settings[key] = !S.settings[key];
@@ -2580,6 +2604,7 @@ function toggleSetting(key) {
     if (el) el.classList.toggle('on', S.settings[key]);
     if (key === 'noSpoilersMode') refreshSpoilerHint();
     Object.keys(S.rawData).forEach(k=>{ if(k.startsWith('personas_')) delete S.rawData[k]; });
+    clearBuildData();
     if (S.globalSearch) S.globalSearch.indexedKey = '';
     if (key === 'showDlc' || key === 'showEpisodeAigis') S.fusion = { ...S.fusion, personas: null, game: null, selected: null, recipes: null };
     if (key === 'showEpisodeAigis') setAigisMode(localStorage.getItem('p3r_aigis') === '1', false);
@@ -2652,10 +2677,41 @@ async function getGameRequestsPool(gameId) {
     return pool;
 }
 
+/* A Persona's heart is saved as "game_name", an enemy's as "game_enemy:name": 44 Persona 5 mini-bosses
+   share a Persona's name. Enemy hearts from before the marker are moved over by typeOldFavorites. */
+const ENEMY_FAV = 'enemy:';
 function splitWebFavoriteKey(rawKey) {
     const idx = rawKey.indexOf('_');
     if (idx <= 0) return null;
-    return { gameId: rawKey.slice(0, idx), name: rawKey.slice(idx + 1) };
+    const rest = rawKey.slice(idx + 1), enemy = rest.startsWith(ENEMY_FAV);
+    return { gameId: rawKey.slice(0, idx), name: enemy ? rest.slice(ENEMY_FAV.length) : rest, enemy };
+}
+const favKeyFor = (type, name, game = S.game) => `${game}_${type === 'enemy' ? ENEMY_FAV : ''}${name}`;
+const isPersonaName = (game, name) => Object.prototype.hasOwnProperty.call(S.rawData[`personas_${game}`] || {}, name);
+const oldFavoritesTyped = () => { try { return localStorage.getItem('favs_typed') === '1'; } catch (_) { return false; } };
+function isFavorite(type, name, game = S.game) {
+    if (S.favorites.has(favKeyFor(type, name, game))) return true;
+    // An enemy's heart from before the marker, unless that name is a Persona's
+    return type === 'enemy' && !oldFavoritesTyped() && S.favorites.has(`${game}_${name}`) && !isPersonaName(game, name);
+}
+/* Old enemy hearts get the marker, once, when their game's lists are loaded. A name both lists have stays the Persona's. */
+async function typeOldFavorites() {
+    if (oldFavoritesTyped()) return;
+    const old = [...S.favorites].map(k => [k, splitWebFavoriteKey(k)]).filter(([, p]) => p && !p.enemy && isKnownGame(p.gameId));
+    const games = [...new Set(old.map(([, p]) => p.gameId))];
+    await Promise.all(games.flatMap(g => [ensureGamePersonasLoaded(g), ensureGameEnemiesLoaded(g)]));
+    let changed = false, all = true;
+    for (const [key, p] of old) {
+        const enemies = S.rawData[`enemies_${p.gameId}`];
+        if (!S.rawData[`personas_${p.gameId}`] || !enemies) { all = false; continue; }
+        const known = Array.isArray(enemies) ? enemies.some(e => e.name === p.name) : Object.prototype.hasOwnProperty.call(enemies, p.name);
+        if (isPersonaName(p.gameId, p.name) || !known || !S.favorites.has(key)) continue;
+        S.favorites.delete(key);
+        S.favorites.add(favKeyFor('enemy', p.name, p.gameId));
+        changed = true;
+    }
+    if (changed) saveLocal('favs', JSON.stringify([...S.favorites]));
+    if (all) saveLocal('favs_typed', '1');
 }
 
 // Backup files and stored data are untrusted: keep only plain text for games the app knows
@@ -2769,7 +2825,7 @@ async function buildWebBackupData() {
         const seriesId = inferSeriesForGame(parsed.gameId);
         const canonicalId = `${seriesId}_${parsed.gameId}_${parsed.name}`;
         const personaMap = S.rawData[`personas_${parsed.gameId}`];
-        if (personaMap && Object.prototype.hasOwnProperty.call(personaMap, parsed.name)) {
+        if (!parsed.enemy && personaMap && Object.prototype.hasOwnProperty.call(personaMap, parsed.name)) {
             favoritePersonas.push(canonicalId);
         } else {
             favoriteEnemies.push(canonicalId);
@@ -2860,17 +2916,17 @@ async function applyWebBackupData(parsed) {
             let restoredCount = 0;
             if (!S.favorites) S.favorites = new Set();
 
-            [data.favoritePersonas, data.favoriteEnemies].forEach(arr => {
+            [data.favoritePersonas, data.favoriteEnemies].forEach((arr, enemies) => {
                 if (!Array.isArray(arr)) return;
                 arr.forEach(item => {
-                    const key = parseBackupFavoriteToWebKey(item);
-                    if (key) {
-                        S.favorites.add(key);
-                        restoredCount++;
-                    }
+                    const key = parseBackupFavoriteToWebKey(item), parsed = key && splitWebFavoriteKey(key);
+                    if (!parsed) return;
+                    S.favorites.add(enemies && !parsed.enemy ? favKeyFor('enemy', parsed.name, parsed.gameId) : key);
+                    restoredCount++;
                 });
             });
             saveLocal('favs', JSON.stringify(Array.from(S.favorites)));
+            typeOldFavorites();
 
             if (Array.isArray(data.recentPersonas) || Array.isArray(data.recentEnemies)) {
                 const mergeRecent = (existing, incoming) => {
@@ -3121,10 +3177,11 @@ function clearSearch() { document.getElementById('searchInput').value=''; onSear
 
 function toggleFavorite() {
     if (!S.detail) return;
-    const id=`${S.game}_${S.detail.name}`;
+    const { type, name } = S.detail, id = favKeyFor(type, name);
     const c=SERIES.find(s=>s.id===S.series)?.color||'#f00';
-    const wasFav = S.favorites.has(id);
-    if (wasFav) { S.favorites.delete(id); } else { S.favorites.add(id); }
+    const wasFav = isFavorite(type, name);
+    // An enemy's old heart has no marker
+    if (wasFav) { if (!S.favorites.delete(id)) S.favorites.delete(`${S.game}_${name}`); } else { S.favorites.add(id); }
     const nowFav = !wasFav;
     const heartFilled = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
     const heartEmpty = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>`;
@@ -3246,6 +3303,7 @@ async function buildFusionScreen() {
     }
     const placeholder = document.getElementById('fusionDetailPlaceholder');
     const detailContent = document.getElementById('fusionDetailContent');
+    detailContent?.classList.remove('is-list');
 
     if (S.fusion.mode === 'forward') {
         if (placeholder) placeholder.style.display = 'none';
@@ -3284,6 +3342,8 @@ function updateFusionTabUI() {
 
 function setFusionMode(mode) {
     S.fusion.mode = mode;
+    S.fusion.adding = false;
+    document.getElementById('fusionDetailContent')?.classList.remove('is-list');
     updateFusionTabUI();
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
@@ -3312,24 +3372,27 @@ function setFusionMode(mode) {
             renderFusionPersonaList(color);
         }
     }
+    syncHash();
 }
 
 /* ── Reverse Fusion (How to craft target Persona) ────────────────────────── */
 function renderFusionPersonaList(color) {
     const el = document.getElementById('fusionContent');
-    const q  = (S.fusion.query || '').toLowerCase();
+    const q  = foldText(S.fusion.query || '');
     document.getElementById('fusionSearch').value = S.fusion.query || '';
     document.getElementById('fusionSearchClear').style.display = q ? 'block' : 'none';
 
     let items = S.fusion.personas || [];
     if (q) items = items.filter(name => {
         const p = S.fusion.personaMap[name];
-        return name.toLowerCase().includes(q) || (p.arcana||p.race||'').toLowerCase().includes(q);
+        return foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q);
     });
 
     if (!items.length) { el.innerHTML = `<div class="empty-state">No personas found</div>`; return; }
 
+    const listed = S.fusion.mode === 'tree' && !isTablet() ? readFusionList().targets.length : 0;
     el.innerHTML = `<div class="fusion-hint">${S.fusion.mode === 'tree' ? 'Tap the Personas you want. You get one list of what to buy and fuse, in order.' : 'Select a persona to see fusion recipes'}</div>` +
+        (listed ? `<button type="button" class="btn-quiet list-back" onclick="showFusionList()">Back to your list (${listed})</button>` : '') +
         items.map(name => {
             const p = S.fusion.personaMap[name];
             const level = p.level??p.lvl??'?';
@@ -3374,6 +3437,7 @@ function selectFusionPersona(name) {
         showFusionDetailPane(color);
     } else {
         renderFusionResults(color);
+        syncHash();
     }
 }
 
@@ -3538,7 +3602,7 @@ function clearFusionSelection() {
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
     if (S.fusion.mode === 'tree') {
-        if (S.fusion.tree?.target) clearTreeTarget(); else clearFusionList();
+        if (S.fusion.tree?.target) clearTreeTarget();
         return;
     }
     if (S.fusion.mode === 'forward') {
@@ -3556,6 +3620,7 @@ function clearFusionSelection() {
         clearFusionSelectionPane();
     } else {
         renderFusionPersonaList(color);
+        syncHash();
     }
 }
 
@@ -3572,7 +3637,7 @@ function onFusionSearch(val) {
     S.fusion.query = val;
     document.getElementById('fusionSearchClear').style.display = val?'block':'none';
     // Typing goes back to the list to search it
-    if (S.fusion.mode !== 'tree' && S.fusion.selected && !isTablet()) { S.fusion.selected = null; S.fusion.recipes = null; }
+    if (S.fusion.mode !== 'tree' && S.fusion.selected && !isTablet()) { S.fusion.selected = null; S.fusion.recipes = null; syncHash(); }
     const series = SERIES.find(s=>s.id===S.series);
     debounceSearch(() => S.fusion.mode === 'tree' && !val ? renderFusionTree() : renderFusionPersonaList(series?.color||'#2196F3'));
 }
@@ -3916,11 +3981,11 @@ function renderForwardOutputListHtml(color) {
         return `<div class="empty-state" style="padding:24px;border:1px dashed var(--hairline-soft);border-radius:var(--r-lg)">Select a base Persona on the left to explore all possible forward combinations</div>`;
     }
     const allRecipes = calcForwardFusionsFromWeb(S.fusion.forwardSource);
-    const q = (S.fusion.forwardQuery || '').toLowerCase();
+    const q = foldText(S.fusion.forwardQuery || '');
     const filtered = q ? allRecipes.filter(r =>
-        r.result.name.toLowerCase().includes(q) ||
-        (r.result.data.arcana||'').toLowerCase().includes(q) ||
-        r.other.name.toLowerCase().includes(q)
+        foldText(r.result.name).includes(q) ||
+        foldText(r.result.data.arcana||'').includes(q) ||
+        foldText(r.other.name).includes(q)
     ) : allRecipes;
 
     if (!filtered.length) {
@@ -3951,11 +4016,11 @@ function renderForwardOutputList(color) {
     const countEl = document.getElementById('forwardOutputCount');
     if (!listEl) return;
     const allRecipes = calcForwardFusionsFromWeb(S.fusion.forwardSource);
-    const q = (S.fusion.forwardQuery || '').toLowerCase();
+    const q = foldText(S.fusion.forwardQuery || '');
     const filtered = q ? allRecipes.filter(r =>
-        r.result.name.toLowerCase().includes(q) ||
-        (r.result.data.arcana||'').toLowerCase().includes(q) ||
-        r.other.name.toLowerCase().includes(q)
+        foldText(r.result.name).includes(q) ||
+        foldText(r.result.data.arcana||'').includes(q) ||
+        foldText(r.other.name).includes(q)
     ) : allRecipes;
 
     if (countEl) {
@@ -4215,11 +4280,11 @@ function renderPersonaPickerModal() {
 }
 
 function renderPickerModalItems(query, color) {
-    const q = (query || '').toLowerCase();
+    const q = foldText(query || '');
     const personas = S.fusion.personas || [];
     const filtered = q ? personas.filter(name => {
         const p = S.fusion.personaMap[name];
-        return name.toLowerCase().includes(q) || (p.arcana||p.race||'').toLowerCase().includes(q);
+        return foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q);
     }) : personas;
 
     if (!filtered.length) return `<div class="empty-state">No personas match search</div>`;
@@ -4289,12 +4354,12 @@ function closeSkillPicker() {
 }
 
 function renderSkillPickerModalItems(query, color) {
-    const q = (query || '').toLowerCase();
+    const q = foldText(query || '');
     const skills = S.rawData[`skills_${S.game}`] || [];
     const filtered = q ? skills.filter(sk =>
-        sk.name.toLowerCase().includes(q) ||
-        (sk.element||sk.type||'').toLowerCase().includes(q) ||
-        (sk.effect||'').toLowerCase().includes(q)
+        foldText(sk.name).includes(q) ||
+        foldText(sk.element||sk.type||'').includes(q) ||
+        foldText(sk.effect||'').includes(q)
     ) : skills;
 
     if (!filtered.length) return `<div class="empty-state">No skills match search</div>`;
@@ -4667,8 +4732,8 @@ function renderNegotiationLookupList(color) {
     const listEl = document.getElementById('negoShadowList');
     if (!listEl) return;
 
-    const data = S.negoData?.p5?.shadows || [];
-    const q = (S.negoQuery || '').toLowerCase();
+    const data = negoShadows();
+    const q = foldText(S.negoQuery || '');
     const filter = S.negoFilter || 'all';
 
     let items = data;
@@ -4677,9 +4742,9 @@ function renderNegotiationLookupList(color) {
     }
     if (q) {
         items = items.filter(s =>
-            s.name.toLowerCase().includes(q) ||
-            s.persona_name.toLowerCase().includes(q) ||
-            s.arcana.toLowerCase().includes(q)
+            foldText(s.name).includes(q) ||
+            foldText(s.persona_name).includes(q) ||
+            foldText(s.arcana).includes(q)
         );
     }
 
@@ -4917,11 +4982,12 @@ function renderP4MinorArcanaGuide(color) {
 async function buildItemsScreen() {
     const series = SERIES.find(s=>s.id===S.series);
     const color  = series?.color||'#2196F3';
+    renderEpisodeSwitch('itemEpisodes', true);
     document.getElementById('itemSearch').value = S.itemQuery;
     document.getElementById('itemSearchClear').style.display = S.itemQuery ? 'block' : 'none';
     
     // Check if we need to load data
-    const key = `items_${S.game}`;
+    const game = S.game, key = `items_${game}`;
     if (!S.rawData[key]) {
         showLoadingItem();
         try {
@@ -4929,14 +4995,16 @@ async function buildItemsScreen() {
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
             S.rawData[key] = normalizeListData(raw, 'items');
-        } catch(e) { showEmptyItem('Failed to load: '+e.message); return; }
+        } catch(e) { if (S.game === game) showEmptyItem('Failed to load: '+e.message); return; }
     }
+    if (S.game !== game) return; // another game was opened while this one loaded
     if (S.game === 'p3r' && isAigisMode() && !S.rawData.items_p3r_aigis) {
         try {
             const r = await fetch(AIGIS_ITEM_PATH);
             if (!r.ok) throw new Error(r.statusText);
             S.rawData.items_p3r_aigis = normalizeListData(await r.json(), 'items').map(it => ({ ...it, episodeAigis: true }));
         } catch (_) { S.rawData.items_p3r_aigis = []; }
+        if (S.game !== game) return;
     }
     renderItems(S.rawData[key], color);
 }
@@ -4950,7 +5018,7 @@ function storyItems(gameId, items) {
 
 function renderItems(data, color) {
     data = storyItems(S.game, data);
-    const q = S.itemQuery.toLowerCase();
+    const q = foldText(S.itemQuery);
     const el = document.getElementById('itemContent');
     const searchBox = document.getElementById('itemSearch');
     if (searchBox) searchBox.placeholder = S.itemView === 'shops' && hasShopGuide() ? 'Search shop items...' : 'Search items...';
@@ -4958,10 +5026,10 @@ function renderItems(data, color) {
         el.innerHTML = itemViewToggleHtml(color) + renderShopGuideHtml(data, color);
         return;
     }
-    let items = data.filter(it => it.name.toLowerCase().includes(q)
-        || (it.category||'').toLowerCase().includes(q)
-        || (it.effect||'').toLowerCase().includes(q)
-        || (it.description||'').toLowerCase().includes(q));
+    let items = data.filter(it => foldText(it.name).includes(q)
+        || foldText(it.category||'').includes(q)
+        || foldText(it.effect||'').includes(q)
+        || foldText(it.description||'').includes(q));
     items = ItemFilters.apply(items, itemFilter());
 
     if (!items.length) { el.innerHTML = itemViewToggleHtml(color) + `<div class="empty-state">No items found</div>`; return; }
@@ -5045,7 +5113,7 @@ async function buildSkillsScreen() {
     document.getElementById('skillSearch').value = S.skillQuery;
     document.getElementById('skillSearchClear').style.display = S.skillQuery ? 'block' : 'none';
     
-    const key = `skills_${S.game}`;
+    const game = S.game, key = `skills_${game}`;
     if (!S.rawData[key]) {
         showLoadingSkill();
         try {
@@ -5053,15 +5121,16 @@ async function buildSkillsScreen() {
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
             S.rawData[key] = normalizeListData(raw, 'skills');
-        } catch(e) { showEmptySkill('Failed to load: '+e.message); return; }
+        } catch(e) { if (S.game === game) showEmptySkill('Failed to load: '+e.message); return; }
     }
+    if (S.game !== game) return; // another game was opened while this one loaded
     renderSkills(S.rawData[key], color);
 }
 
 function renderSkills(data, color) {
-    const q = S.skillQuery.toLowerCase();
+    const q = foldText(S.skillQuery);
     const el = document.getElementById('skillContent');
-    let items = data.filter(sk => sk.name.toLowerCase().includes(q) || (sk.element||sk.type||'').toLowerCase().includes(q));
+    let items = data.filter(sk => foldText(sk.name).includes(q) || foldText(sk.element||sk.type||'').includes(q));
     
     if (!items.length) { el.innerHTML = `<div class="empty-state">No skills found</div>`; return; }
 
@@ -5186,7 +5255,8 @@ async function buildRequestsScreen() {
     const reqPath = (S.game === 'p3r' && S.p3rRequestMode === 'aigis') 
         ? './data/requests/aigis_requests.json' 
         : REQUEST_PATHS[S.game];
-    const key = `requests_${S.game}_${S.game === 'p3r' ? S.p3rRequestMode : 'all'}`;
+    const game = S.game, mode = S.game === 'p3r' ? S.p3rRequestMode : 'all', key = `requests_${game}_${mode}`;
+    const current = () => S.game === game && (game !== 'p3r' || S.p3rRequestMode === mode);
     if (!S.rawData[key]) {
         showLoadingRequest();
         try {
@@ -5194,9 +5264,10 @@ async function buildRequestsScreen() {
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
             const list = normalizeListData(raw, 'requests');
-            S.rawData[key] = S.game === 'p3r' && S.p3rRequestMode === 'aigis' ? markAigis(list) : requestsForGame(list, S.game);
-        } catch(e) { showEmptyRequest('Failed to load: '+e.message); return; }
+            S.rawData[key] = mode === 'aigis' ? markAigis(list) : requestsForGame(list, game);
+        } catch(e) { if (current()) showEmptyRequest('Failed to load: '+e.message); return; }
     }
+    if (!current()) return; // another game or story was opened while this one loaded
     renderRequests(S.rawData[key], color);
 }
 
@@ -5206,7 +5277,7 @@ function setP3rRequestMode(mode) {
 }
 
 function renderRequests(data, color) {
-    const q = S.requestQuery.toLowerCase();
+    const q = foldText(S.requestQuery);
     const el = document.getElementById('requestContent');
     const doneCount = data.filter(req => S.completedRequests.has(requestKey(S.game, req))).length;
     const pct = data.length ? Math.round(doneCount / data.length * 100) : 0;
@@ -5228,7 +5299,9 @@ function renderRequests(data, color) {
             </div>
             <div class="req-progress-bar"><div class="req-progress-fill" style="width:${pct}%;background:${color}"></div></div>
         </div>`;
-    let items = data.filter(req => req.name.toLowerCase().includes(q) || (req.giver||'').toLowerCase().includes(q));
+    // The name, the reward, and who or what it is about
+    const searched = req => [req.name, req.reward, req.giver, req.quest_giver, req.target, req.target_name, req.target_enemy, req.remarks, req.location];
+    let items = q ? data.filter(req => searched(req).some(v => typeof v === 'string' && foldText(v).includes(q))) : data;
     if (S.hideCompletedReq) items = items.filter(req => !S.completedRequests.has(requestKey(S.game, req)));
 
     if (!items.length) { el.innerHTML = toggleHtml + progressHtml + `<div class="empty-state">${S.hideCompletedReq?'All matching requests are completed':'No requests found'}</div>`; return; }
@@ -5431,11 +5504,13 @@ async function renderBossGuides(container, color) {
             if (!r.ok) throw new Error(r.statusText);
             S.guidesData.boss = await r.json();
         } catch (e) {
+            if (S.guideTab !== 'boss') return;
             container.innerHTML = `<div class="empty-state">Failed to load boss guides: ${e.message}</div>`;
             return;
         }
     }
 
+    if (S.guideTab !== 'boss') return; // another tab was opened while this one loaded
     const gameEntry = S.guidesData.boss.find(g => g.gameId === S.game);
     const bosses = gameEntry?.bosses || [];
 
@@ -5444,9 +5519,9 @@ async function renderBossGuides(container, color) {
         return;
     }
 
-    const q = (S.guideQuery || '').toLowerCase();
+    const q = foldText(S.guideQuery || '');
     const filtered = bosses.filter(b => {
-        return !q || b.name.toLowerCase().includes(q) || (b.location || '').toLowerCase().includes(q) || (b.strategy || '').toLowerCase().includes(q);
+        return !q || foldText(b.name).includes(q) || foldText(b.location || '').includes(q) || foldText(b.strategy || '').includes(q);
     });
 
     let html = `
@@ -5686,6 +5761,7 @@ async function renderBossPlan(idx) {
         : `<div class="boss-plan-note">Your level is about right for this fight.</div>`;
 
     box.innerHTML = `
+        ${episodeSwitchHtml()}
         <div class="boss-plan-level">
             <label for="bossPlanLevel-${idx}">Your level</label>
             <button type="button" class="boss-plan-step" aria-label="Lower level" onclick="stepBossPlanLevel(${idx}, -1)">−</button>
@@ -5725,11 +5801,13 @@ async function renderQuestGuides(container, color) {
             if (!r.ok) throw new Error(r.statusText);
             S.guidesData.quest = await r.json();
         } catch (e) {
+            if (S.guideTab !== 'quest') return;
             container.innerHTML = `<div class="empty-state">Failed to load quest guides: ${e.message}</div>`;
             return;
         }
     }
 
+    if (S.guideTab !== 'quest') return; // another tab was opened while this one loaded
     // Filter relevant game entries
     let gameEntries = S.guidesData.quest.filter(g => g.gameId === S.game);
     
@@ -5764,15 +5842,13 @@ async function renderQuestGuides(container, color) {
         return;
     }
 
-    const doneCount = allQuests.filter(q => S.completedRequests.has(`${S.game}_quest_${q.id || q.number || q.name || q.title}`)).length;
+    const doneCount = allQuests.filter(isQuestDone).length;
     const pct = Math.round((doneCount / allQuests.length) * 100);
 
-    const query = (S.guideQuery || '').toLowerCase();
+    const query = foldText(S.guideQuery || '');
     let filtered = allQuests.filter(q => {
-        const name = (q.name || q.title || '').toLowerCase();
-        const req = (q.requirement || q.target || q.description || '').toLowerCase();
-        const reward = (q.reward || '').toLowerCase();
-        const walk = (q.walkthrough || '').toLowerCase();
+        const name = foldText(q.name || q.title), req = foldText(q.requirement || q.target || q.description);
+        const reward = foldText(q.reward), walk = foldText(q.walkthrough);
         return !query || name.includes(query) || req.includes(query) || reward.includes(query) || walk.includes(query);
     });
 
@@ -5825,14 +5901,13 @@ async function renderQuestGuides(container, color) {
 
             <div class="quest-list-wrap">
                 ${filtered.length ? filtered.map(q => {
-                    const questKey = `${S.game}_quest_${q.id || q.number || q.name || q.title}`;
-                    const isDone = S.completedRequests.has(questKey);
+                    const isDone = isQuestDone(q);
                     const qNum = q.id || q.number;
                     return `
                         <div class="quest-card ${isDone ? 'completed' : ''}">
                             <div class="quest-card-header">
                                 <div class="quest-title-wrap">
-                                    <input type="checkbox" class="quest-chk" aria-label="Done, ${escHtml(q.title || q.name)}" ${isDone ? 'checked' : ''} onchange="toggleQuestDone('${esc(questKey)}')">
+                                    <input type="checkbox" class="quest-chk" aria-label="Done, ${escHtml(q.title || q.name)}" ${isDone ? 'checked' : ''} onchange="toggleQuestDone('${esc(q.giverName)}', '${esc(String(questId(q)))}')">
                                     <div>
                                         <div class="quest-name" style="${isDone ? 'text-decoration:line-through;color:var(--text3)' : ''}">
                                             ${qNum ? `<span style="color:${color};margin-right:4px">#${qNum}</span> ` : ''}${q.title || q.name}
@@ -5877,11 +5952,27 @@ function setGuideGiverFilter(giver) {
     buildGuidesScreen();
 }
 
-function toggleQuestDone(questKey) {
-    if (S.completedRequests.has(questKey)) {
-        S.completedRequests.delete(questKey);
+/* Quest numbers repeat between givers (Margaret's 1, the Fox's 1), so a repeated number is ticked with its giver.
+   Older ticks have the number alone. They still count for every giver that shares it, until one is changed. */
+const questId = q => q.id || q.number || q.name || q.title;
+function questKeys(giver, id) {
+    const old = `${S.game}_quest_${id}`;
+    const givers = [...new Set((S.guidesData.quest || []).filter(g => g.gameId === S.game && (g.quests || []).some(q => String(questId(q)) === String(id))).map(g => g.giver))];
+    const keyFor = g => givers.length > 1 ? `${S.game}_quest_${g}:${id}` : old;
+    return { key: keyFor(giver), old, others: givers.filter(g => g !== giver).map(keyFor) };
+}
+function isQuestDone(q) {
+    const { key, old } = questKeys(q.giverName, questId(q));
+    return S.completedRequests.has(key) || S.completedRequests.has(old);
+}
+
+function toggleQuestDone(giver, id) {
+    const { key, old, others } = questKeys(giver, id), done = S.completedRequests;
+    if (done.has(key) || done.has(old)) {
+        if (done.delete(old)) others.forEach(k => done.add(k));
+        done.delete(key);
     } else {
-        S.completedRequests.add(questKey);
+        done.add(key);
     }
     saveLocal('completed_requests', JSON.stringify([...S.completedRequests]));
     buildGuidesScreen();
@@ -5937,10 +6028,17 @@ function renderNegoCheatSheet(container, color) {
     container.innerHTML = html;
 }
 
+// The shadows you can talk to in the open game. The original Persona 5 has its own list:
+// Royal renamed some shadows, added others and changed a few personalities.
+function negoShadows() {
+    const p5 = S.negoData?.p5;
+    return (S.game === 'p5' ? p5?.shadows_p5 : p5?.shadows) || [];
+}
+
 function renderNegoLookup(container, color) {
-    const shadows = S.negoData?.p5?.shadows || [];
-    const q = (S.negoQuery || '').toLowerCase();
-    const filtered = shadows.filter(s => !q || s.name.toLowerCase().includes(q) || (s.personality || '').toLowerCase().includes(q));
+    const shadows = negoShadows();
+    const q = foldText(S.negoQuery || '');
+    const filtered = shadows.filter(s => !q || foldText(s.name).includes(q) || foldText(s.personality || '').includes(q));
 
     let html = `
         <div class="guide-wide-layout">
@@ -6461,6 +6559,8 @@ async function buildSavedScreen() {
     if (!el) return;
 
     if (!isRecent) {
+        await typeOldFavorites();
+        if (S.screen !== 'saved' || S.savedTab === 'recent') return;
         const favKeys = Array.from(S.favorites || []);
         if (!favKeys.length) {
             window._savedRenderedEntries = [];
@@ -6482,7 +6582,7 @@ async function buildSavedScreen() {
             const meta = getGameMeta(parsed.gameId);
             const pMap = S.rawData[`personas_${parsed.gameId}`];
             const eData = S.rawData[`enemies_${parsed.gameId}`];
-            if (pMap && Object.prototype.hasOwnProperty.call(pMap, parsed.name)) {
+            if (!parsed.enemy && pMap && Object.prototype.hasOwnProperty.call(pMap, parsed.name)) {
                 const p = pMap[parsed.name];
                 resolved.push({
                     kind: 'persona', favKey: k, gameId: parsed.gameId, seriesId: meta.seriesId,

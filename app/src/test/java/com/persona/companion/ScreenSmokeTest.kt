@@ -1,6 +1,8 @@
 package com.persona.companion
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -126,7 +129,7 @@ class ScreenSmokeTest {
             }
             compose.onNodeWithText("Plan a build").performScrollTo().performClick()
             compose.waitUntil(timeoutMillis = 60_000) {
-                compose.onAllNodesWithText("Your level:", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithText("Your level", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
             compose.waitForIdle()
             if (compose.onAllNodesWithText("Plan inherited skills").fetchSemanticsNodes().isNotEmpty()) {
@@ -157,6 +160,14 @@ class ScreenSmokeTest {
                 compose.onAllNodesWithText("Skills for this fight", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithContentDescription("Raise level").assertExists()
+            // The level can be typed, not only stepped
+            compose.onNodeWithContentDescription("Type a level", substring = true).performScrollTo().performClick()
+            compose.waitForIdle()
+            compose.onNode(hasSetTextAction()).performTextInput("42")
+            compose.onNodeWithText("Set").performClick()
+            compose.waitUntil(timeoutMillis = 60_000) {
+                compose.onAllNodesWithContentDescription("Level 42. Type a level").fetchSemanticsNodes().isNotEmpty()
+            }
             compose.waitForIdle()
         }
     }
@@ -182,6 +193,24 @@ class ScreenSmokeTest {
         }
     }
 
+    /** A link saved as left out twice used to crash the Route screen every time its last rows were drawn. */
+    @Test
+    fun aLinkLeftOutTwiceShowsOnce() {
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        prefs.setCurrentDay("p5r", "7/13")
+        prefs.setRoutePrefs("p5r", com.persona.companion.data.UserPreferences.RoutePrefs(skip = listOf("Moon", "Moon")))
+        start()
+        open(Screen.RoutePlanner.createRoute("p5", "p5r"))
+        waitForText("Route from your day, 7/13")
+        compose.onNode(androidx.compose.ui.test.hasScrollToNodeAction())
+            .performScrollToNode(androidx.compose.ui.test.hasText("Put back", substring = true))
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals(1, compose.onAllNodesWithText("Put back", substring = true).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Put back", substring = true).performClick()
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals(emptyList<String>(), prefs.getRoutePrefs("p5r").skip)
+    }
+
     private fun waitForText(text: String) = compose.waitUntil(timeoutMillis = 60_000) {
         compose.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     }
@@ -204,6 +233,24 @@ class ScreenSmokeTest {
         open(Screen.NegotiationGuide.createRoute("p3", "p3fes")); waitForText("Classic Shuffle Time")
         open(Screen.NegotiationGuide.createRoute("p4", "p4")); waitForText("Classic Shuffle Time")
         open(Screen.NegotiationGuide.createRoute("p5", "p5r")); waitForText("Funny / Vague")
+    }
+
+    /** Royal renamed some shadows and added others, so each version lists its own. */
+    @Test
+    fun negotiationListsTheShadowsOfTheOpenGame() {
+        start()
+        for ((game, there, notThere) in listOf(
+            Triple("p5", "Troublesome Maid", "Troublesome Housemaid"),
+            Triple("p5r", "Troublesome Housemaid", "Shadow Nakanohara")
+        )) {
+            open(Screen.NegotiationGuide.createRoute("p5", game))
+            waitForText("Funny / Vague")
+            val list = compose.onNode(androidx.compose.ui.test.hasScrollToNodeAction())
+            list.performScrollToNode(hasSetTextAction())
+            compose.onNode(hasSetTextAction()).performTextInput(there.substringBefore(' '))
+            list.performScrollToNode(androidx.compose.ui.test.hasText(there, substring = true))
+            org.junit.Assert.assertTrue(game, compose.onAllNodesWithText(notThere, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        }
     }
 
     @Test
@@ -261,6 +308,49 @@ class ScreenSmokeTest {
             val first = prefs.getFusionList("$game/main").steps!!.first()
             org.junit.Assert.assertEquals("$game ${first.name}", first.kind != "buy", prefs.isPersonaOwned("${series}_${game}_${first.name}"))
         }
+    }
+
+    @Test
+    fun shoppingListIsPlannedAgainAfterNewGamePlus() {
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        fun list(run: Int) = com.persona.companion.ui.screens.ShoppingList(prefs, "p5r/main", run)
+        val steps = listOf(com.persona.companion.models.FusionListStep("have", "Arsene", target = true))
+        list(0).save(listOf("Arsene"), steps, listOf(0), listOf("Arsene"))
+        org.junit.Assert.assertEquals(listOf(0), list(0).done)
+        org.junit.Assert.assertEquals(listOf("Arsene"), list(1).targets)
+        org.junit.Assert.assertTrue(list(1).steps.isEmpty() && list(1).done.isEmpty() && list(1).added.isEmpty())
+    }
+
+    @Test
+    fun aHiddenBossKeepsItsHpAndExpHiddenToo() {
+        val boss = com.persona.companion.utils.JsonLoader.loadEnemies(ApplicationProvider.getApplicationContext(), "data/enemies/p3r_enemies.json").first { it.name == "Nyx Avatar" }
+        compose.setContent { PersonaCompanionTheme { com.persona.companion.ui.screens.EnemyCard(boss, "p3r", onClick = {}, isSpoiler = true) } }
+        compose.onNodeWithText("Concealed Boss (Spoiler)").assertExists()
+        compose.onNodeWithText("HP", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Concealed Boss (Spoiler)").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Nyx Avatar").assertExists()
+        compose.onNodeWithText("HP", substring = true).assertExists()
+    }
+
+    @Test
+    fun itemsCanSwitchToEpisodeAigis() {
+        start()
+        open(Screen.ItemList.createRoute("p3", "p3r"))
+        compose.onNodeWithText("Episode Aigis").assertExists()
+    }
+
+    @Test
+    fun requestsSearchByRewardAndHideDone() {
+        start()
+        open(Screen.RequestList.createRoute("p5", "p5r"))
+        waitForText("of 33 done")
+        // Found by its reward, which the name does not mention
+        compose.onNode(hasSetTextAction()).performTextInput("Attachment Pearl")
+        waitForText("showing 1")
+        compose.onNodeWithText("Hide done").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("0 of 33 done", substring = true).assertExists()
     }
 
     @Test

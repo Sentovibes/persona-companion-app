@@ -78,6 +78,8 @@ private val changes = listOf(
         listOf(
             Change("Search no longer crashes when several enemies share a name, and lists keep your search when you go back."),
             Change("Negotiation cards, fusion resistances and Shuffle Time tips are right for each game."),
+            Change("The original Persona 5 has its own negotiation list, and 19 Royal shadows have the right personality.", Persona5Red),
+            Change("Personas in Persona 4 no longer show a Light and Dark resistance they don't have.", Persona4Yellow),
             Change("Margaret's requests in Persona 4 had fusions that could not work. They are corrected.", Persona4Yellow),
             Change("Boss guides were rechecked, with over 300 corrections and 87 missing fights added."),
             Change("Skills, enemies, link rewards, skill cards, negotiation, Shuffle Time, requests and teammates were checked against game data in every game, with hundreds of fixes.")

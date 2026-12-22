@@ -226,10 +226,10 @@ function onItemFilterClick(e) {
 }
 
 function renderShopGuideHtml(items, color) {
-    const q = (S.itemQuery || '').toLowerCase();
+    const q = foldText(S.itemQuery);
     const aigis = S.game === 'p3r' && isAigisMode();
     const shops = Shops.guide(S.game, aigis ? items.filter(it => it.episodeAigis) : items);
-    const match = e => !q || e.item.name.toLowerCase().includes(q) || e.needs.some(n => n.name.toLowerCase().includes(q));
+    const match = e => !q || foldText(e.item.name).includes(q) || e.needs.some(n => foldText(n.name).includes(q));
     let html = aigis ? `<div class="hint" style="margin-top:12px">${escHtml(Shops.AIGIS_NOTE)}</div>` : '';
     for (const shop of shops) {
         const groups = shop.groups.map(g => ({ ...g, entries: g.entries.filter(match) })).filter(g => g.entries.length);

@@ -41,11 +41,13 @@ import com.persona.companion.ui.viewmodels.FusionState
 import com.persona.companion.ui.viewmodels.FusionViewModel
 import com.persona.companion.utils.ArcanaUnlockUtils
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** The saved list of the game, compendium and playthrough on screen. */
-class ShoppingList(private val prefs: UserPreferences, private val key: String) {
-    private var saved by mutableStateOf(prefs.getFusionList(key))
+class ShoppingList(private val prefs: UserPreferences, private val key: String, private val run: Int) {
+    // After New Game+ the ticked Personas may be gone, so the list keeps its targets and is planned again
+    private var saved by mutableStateOf(prefs.getFusionList(key).let { if ((it.run ?: 0) == run) it else FusionListSave(it.targets, run = run) })
 
     /** A Persona picked elsewhere, added as soon as the list is on screen. */
     var addNext by mutableStateOf<String?>(null)
@@ -59,7 +61,7 @@ class ShoppingList(private val prefs: UserPreferences, private val key: String) 
     val basis get() = saved.fresh ?: steps
 
     fun save(targets: List<String> = this.targets, steps: List<FusionListStep> = this.steps, done: List<Int> = this.done, added: List<String> = this.added, fresh: List<FusionListStep>? = saved.fresh) {
-        val next = FusionListSave(targets, steps, done, added, fresh)
+        val next = FusionListSave(targets, steps, done, added, fresh, run)
         if (next == saved) return
         saved = next
         prefs.setFusionList(key, next)
@@ -73,7 +75,10 @@ class ShoppingList(private val prefs: UserPreferences, private val key: String) 
 fun rememberShoppingList(gameId: String): ShoppingList {
     val context = LocalContext.current
     val compendium = EpisodeMode.levelKey(gameId)
-    return remember(compendium) { ShoppingList(UserPreferences(context), "$compendium/${PlaythroughStore(context).activeSlot(gameId)}") }
+    return remember(compendium) {
+        val store = PlaythroughStore(context)
+        ShoppingList(UserPreferences(context), "$compendium/${store.activeSlot(gameId)}", store.activeRun(gameId))
+    }
 }
 
 private fun yen(n: Long) = "¥" + String.format(java.util.Locale.US, "%,d", n)
@@ -98,6 +103,7 @@ fun FusionListView(
     var adding by rememberSaveable(levelKey) { mutableStateOf(false) }
     var clearing by remember { mutableStateOf(false) }
     var full by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     // Behind a link that is not maxed or a story event. DLC you turned on is yours.
     val locked = remember(state.personas, maxedLinks) {
@@ -144,15 +150,19 @@ fun FusionListView(
         // With steps ticked off, the new one goes at the end so nothing you did moves
         if (started && data != null) {
             val targets = list.targets + name
-            list.save(
-                targets = targets, steps = FusionList.build(data.data, listOf(name), owned(data), level, list.steps),
-                fresh = FusionList.build(data.data, targets, owned(data, list.added), level)
-            )
+            val before = list.steps
+            scope.launch {
+                val (steps, fresh) = withContext(Dispatchers.Default) {
+                    FusionList.build(data.data, listOf(name), owned(data), level, before) to FusionList.build(data.data, targets, owned(data, list.added), level)
+                }
+                // Unless the list changed while this was worked out
+                if (list.steps == before && name !in list.targets) list.save(targets = targets, steps = steps, fresh = fresh)
+            }
         } else list.save(targets = list.targets + name)
     }
 
     fun tick(i: Int) {
-        val step = list.steps[i]
+        val step = list.steps.getOrNull(i) ?: return
         val id = prefix + step.name
         val undo = i in list.done
         val isOwned = id in ownedIds
@@ -162,7 +172,7 @@ fun FusionListView(
                 list.save(done = done, added = list.added + step.name)
                 prefs.addOwnedPersona(id)
             }
-            undo && isOwned && step.name in list.added && done.none { list.steps[it].name == step.name } -> {
+            undo && isOwned && step.name in list.added && done.none { list.steps.getOrNull(it)?.name == step.name } -> {
                 list.save(done = done, added = list.added - step.name)
                 prefs.removeOwnedPersona(id)
             }
@@ -233,7 +243,7 @@ fun FusionListView(
             "fuse" -> s.from.orEmpty().map { (how, n) ->
                 if (how == "buy") Triple("Buy ", n, ", ${yen(FusionList.price(levelOf(n)))}")
                 else {
-                    val at = (i - 1 downTo 0).first { steps[it].name == n && steps[it].kind != "buy" }
+                    val at = (i - 1 downTo 0).firstOrNull { steps[it].name == n && steps[it].kind != "buy" }
                     Triple("", n, numbers[at]?.let { ", from step $it" } ?: ", the one you got")
                 }
             }

@@ -3313,7 +3313,7 @@
       "agility": 18,
       "luck": 30
     },
-    "resists": "-----r----",
+    "resists": "----wr----",
     "skills": [
       "Mudoon",
       "Maeiga",
@@ -3415,7 +3415,7 @@
       "agility": 24,
       "luck": 19
     },
-    "resists": "-----wnnnn",
+    "resists": "----dwnnnn",
     "skills": [
       "Megidola",
       "Flash Bomb",
@@ -3476,7 +3476,7 @@
       "agility": 30,
       "luck": 99
     },
-    "resists": "--r------n",
+    "resists": "--r-w----n",
     "skills": [
       "Rampage",
       "Sledgehammer",
@@ -3923,7 +3923,7 @@
       "agility": 15,
       "luck": 12
     },
-    "resists": "r-w-----wn",
+    "resists": "rrw-----wn",
     "skills": [
       "Oni Kagura",
       "Tarukaja",
@@ -4046,7 +4046,7 @@
       "agility": 35,
       "luck": 60
     },
-    "resists": "--rr-rrrwn",
+    "resists": "--rrrrrrwn",
     "skills": [
       "Agidyne",
       "Maragion",

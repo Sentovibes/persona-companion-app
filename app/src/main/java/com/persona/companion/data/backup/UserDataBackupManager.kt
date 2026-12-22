@@ -168,50 +168,50 @@ object UserDataBackupManager {
             val playthroughs = PlaythroughStore(context)
             val playthroughRestore = playthroughs.prepareRestore(rootObj)
 
-            rootObj.getAsJsonArray("favoritePersonas")?.forEach { elem ->
+            rootObj.arrayOrNull("favoritePersonas")?.forEach { elem ->
                 normalizeFavoriteId(elem)?.let {
                     userPrefs.addFavoritePersona(it)
                     restoredCount++
                 }
             }
 
-            rootObj.getAsJsonArray("favoriteEnemies")?.forEach { elem ->
+            rootObj.arrayOrNull("favoriteEnemies")?.forEach { elem ->
                 normalizeFavoriteId(elem)?.let {
                     userPrefs.addFavoriteEnemy(it)
                     restoredCount++
                 }
             }
 
-            parseRecentItems(rootObj.getAsJsonArray("recentPersonas")).asReversed().forEach { item ->
+            parseRecentItems(rootObj.arrayOrNull("recentPersonas")).asReversed().forEach { item ->
                 userPrefs.addRecentPersona(item.seriesId, item.gameId, item.name)
             }
 
-            parseRecentItems(rootObj.getAsJsonArray("recentEnemies")).asReversed().forEach { item ->
+            parseRecentItems(rootObj.arrayOrNull("recentEnemies")).asReversed().forEach { item ->
                 userPrefs.addRecentEnemy(item.seriesId, item.gameId, item.name)
             }
 
-            rootObj.getAsJsonArray("pinnedSocialLinks")?.forEach { elem ->
+            rootObj.arrayOrNull("pinnedSocialLinks")?.forEach { elem ->
                 if (elem.isJsonPrimitive && elem.asString.isNotBlank()) {
                     userPrefs.addPinnedSocialLink(elem.asString)
                     restoredCount++
                 }
             }
 
-            rootObj.getAsJsonArray("maxedSocialLinks")?.forEach { elem ->
+            rootObj.arrayOrNull("maxedSocialLinks")?.forEach { elem ->
                 if (elem.isJsonPrimitive && elem.asString.isNotBlank()) {
                     userPrefs.addMaxedSocialLink(elem.asString)
                     restoredCount++
                 }
             }
 
-            rootObj.getAsJsonArray("ownedPersonas")?.forEach { elem ->
+            rootObj.arrayOrNull("ownedPersonas")?.forEach { elem ->
                 normalizeFavoriteId(elem)?.let {
                     userPrefs.addOwnedPersona(it)
                     restoredCount++
                 }
             }
 
-            rootObj.getAsJsonArray("completedDayTasks")?.forEach { elem ->
+            rootObj.arrayOrNull("completedDayTasks")?.forEach { elem ->
                 if (elem.isJsonPrimitive && elem.asString.isNotBlank()) {
                     userPrefs.addCompletedDayTask(elem.asString)
                     restoredCount++
@@ -224,14 +224,14 @@ object UserDataBackupManager {
             userPrefs.setDungeonSteps(dungeonSteps, done = true)
             restoredCount += dungeonSteps.size
 
-            rootObj.getAsJsonObject("currentDays")?.entrySet()?.forEach { (gameId, value) ->
+            rootObj.objectOrNull("currentDays")?.entrySet()?.forEach { (gameId, value) ->
                 if (gameId.isNotBlank() && value.isJsonPrimitive && value.asString.isNotBlank()) {
                     userPrefs.restoreCurrentDay(gameId, value.asString)
                     restoredCount++
                 }
             }
 
-            rootObj.getAsJsonObject("socialLinkRanks")?.entrySet()?.forEach { (key, value) ->
+            rootObj.objectOrNull("socialLinkRanks")?.entrySet()?.forEach { (key, value) ->
                 if (key.isNotBlank() && value.isJsonPrimitive) {
                     val rank = runCatching { value.asInt }.getOrNull()
                     if (rank != null && rank in 1..10) {
@@ -251,7 +251,7 @@ object UserDataBackupManager {
                 }
             }
 
-            rootObj.getAsJsonObject("preferences")?.let { prefsObj ->
+            rootObj.objectOrNull("preferences")?.let { prefsObj ->
                 readStringPref(prefsObj, "p3p_protagonist", "p3pProtagonist")?.let { value ->
                     try {
                         userPrefs.setP3PProtagonist(UserPreferences.P3PProtagonist.valueOf(value.uppercase()))
@@ -269,7 +269,7 @@ object UserDataBackupManager {
 
             val syncPrefs = context.getSharedPreferences("data_sync", Context.MODE_PRIVATE)
             val pendingByKey = mutableMapOf<String, MutableSet<String>>()
-            rootObj.getAsJsonArray("completedRequests")?.forEach { elem ->
+            rootObj.arrayOrNull("completedRequests")?.forEach { elem ->
                 if (elem.isJsonObject) {
                     val obj = elem.asJsonObject
                     val gameId = obj.get("gameId")?.takeIf { it.isJsonPrimitive }?.asString?.trim() ?: return@forEach
@@ -303,6 +303,9 @@ object UserDataBackupManager {
                 }
                 editor.apply()
             }
+
+            // The restored settings may have turned Episode Aigis off, so the open app must follow at once
+            com.persona.companion.data.EpisodeMode.load(context)
 
             Result.success(RestoreSummary(restoredCount, playthroughs.finishRestore(playthroughRestore)))
         } catch (e: Exception) {
@@ -353,6 +356,11 @@ object UserDataBackupManager {
         return null
     }
 
+    // A backup field as a list or an object. Null when it is missing or has another shape,
+    // so one odd field is skipped instead of stopping the restore half-way.
+    private fun JsonObject.arrayOrNull(name: String) = get(name)?.takeIf { it.isJsonArray }?.asJsonArray
+    private fun JsonObject.objectOrNull(name: String) = get(name)?.takeIf { it.isJsonObject }?.asJsonObject
+
     private fun parseRecentItems(array: com.google.gson.JsonArray?): List<UserPreferences.RecentItem> {
         if (array == null) return emptyList()
         return array.mapNotNull { elem ->
@@ -362,7 +370,8 @@ object UserDataBackupManager {
             val name = obj.get("name")?.takeIf { it.isJsonPrimitive }?.asString?.trim() ?: return@mapNotNull null
             val seriesId = obj.get("seriesId")?.takeIf { it.isJsonPrimitive }?.asString?.trim()
                 ?.takeIf { it.isNotEmpty() } ?: inferSeriesId(gameId)
-            val timestamp = obj.get("timestamp")?.takeIf { it.isJsonPrimitive }?.asLong ?: System.currentTimeMillis()
+            val timestamp = obj.get("timestamp")?.takeIf { it.isJsonPrimitive }?.let { runCatching { it.asLong }.getOrNull() }
+                ?: System.currentTimeMillis()
             if (gameId.isEmpty() || name.isEmpty()) return@mapNotNull null
             UserPreferences.RecentItem(seriesId, gameId, name, timestamp)
         }.take(50)
