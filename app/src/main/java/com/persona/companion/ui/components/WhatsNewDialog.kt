@@ -58,13 +58,14 @@ private val changes = listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
             Change("Quest guides sit with the request checklist under Requests & Quests, and a quest you tick in one is done in the other."),
             Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
+            Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),
             Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again. Dungeon bosses unlock when the dungeon opens.")
         )
     ),
     ChangeGroup(
         "Cloud Sync",
         listOf(
-            Change("Back up your progress and continue on the website. It stays off until you turn it on in Settings, and you can delete your cloud copy there at any time.")
+            Change("Back up your progress and continue on the website or another phone. Un-ticking something on one device un-ticks it on the others. It stays off until you turn it on in Settings, and you can delete your cloud copy there at any time.")
         )
     ),
     ChangeGroup(

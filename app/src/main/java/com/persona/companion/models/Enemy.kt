@@ -21,6 +21,9 @@ data class Enemy(
     val isMiniBoss: Boolean = false,
     val episodeAigis: Boolean? = null  // P3R: Episode Aigis (The Answer) enemies, hidden when the setting is off
 ) {
+    /** Whose picture to show: a Persona 5 shadow under a mask has its real name's picture. */
+    val pictureName: String get() = persona_name ?: name
+
     val displayHp: String
         get() {
             if (hp > 0) return hp.toString()

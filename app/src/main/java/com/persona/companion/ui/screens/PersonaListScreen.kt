@@ -1,13 +1,11 @@
 package com.persona.companion.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -22,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -30,8 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.persona.companion.ui.components.EpisodeSwitch
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.Persona
@@ -42,11 +37,11 @@ import com.persona.companion.ui.components.announceChanges
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.choice
 import com.persona.companion.ui.components.dpadEnter
+import com.persona.companion.ui.components.LevelAvatar
 import com.persona.companion.ui.components.spokenAs
 import com.persona.companion.ui.components.ArcanaHeading
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.PersonaListViewModel
-import com.persona.companion.utils.personaImage
 import com.persona.companion.utils.rememberShouldLoadImages
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -349,7 +344,6 @@ private fun PersonaRow(
     onClick: () -> Unit,
     isCompact: Boolean = false
 ) {
-    val context = LocalContext.current
     val shouldLoadImages = rememberShouldLoadImages()
     
     Surface(
@@ -366,39 +360,24 @@ private fun PersonaRow(
                 .padding(horizontal = if (isCompact) 12.dp else 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-        // Persona image thumbnail (only if images are available)
         if (shouldLoadImages) {
-            AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .personaImage(context, gameId, persona.name)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                modifier = Modifier
-                    .size(if (isCompact) 36.dp else 48.dp)
-                    .clip(CircleShape)
-                    .background(Surface),
-                contentScale = ContentScale.Crop
-            )
-            
-            Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
-        }
-        
-        // Level badge
-        Surface(
-            shape = RoundedCornerShape(if (isCompact) 6.dp else 8.dp),
-            color = accentColor.copy(alpha = 0.15f)
-        ) {
-            Text(
-                text  = "${persona.level}",
-                style = if (isCompact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-                color = accentColor.readable(),
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.spokenAs("Level ${persona.level}").padding(horizontal = if (isCompact) 8.dp else 12.dp, vertical = if (isCompact) 4.dp else 8.dp)
-            )
+            LevelAvatar(name = persona.name, isEnemy = false, gameId = gameId, level = persona.level, accentColor = accentColor)
+        } else {
+            Surface(
+                shape = RoundedCornerShape(if (isCompact) 6.dp else 8.dp),
+                color = accentColor.copy(alpha = 0.15f)
+            ) {
+                Text(
+                    text  = "${persona.level}",
+                    style = if (isCompact) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                    color = accentColor.readable(),
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.spokenAs("Level ${persona.level}").padding(horizontal = if (isCompact) 8.dp else 12.dp, vertical = if (isCompact) 4.dp else 8.dp)
+                )
+            }
         }
 
-        Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
+        Spacer(Modifier.width(if (isCompact) 12.dp else 16.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Row(

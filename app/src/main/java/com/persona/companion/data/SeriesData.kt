@@ -115,6 +115,8 @@ object SeriesData {
 
     fun findSeries(seriesId: String): PersonaSeries? = allSeries.find { it.id == seriesId }
 
+    fun seriesColor(gameId: String): Color = (findSeries(gameId.take(2)) ?: allSeries.first()).color
+
     fun findGame(seriesId: String, gameId: String): Game? =
         findSeries(seriesId)?.games?.find { it.id == gameId }?.let { game ->
             if (gameId == "p3r" && EpisodeMode.isAigis) game.copy(dataPath = EpisodeMode.AIGIS_PERSONAS) else game

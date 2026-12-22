@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,7 +46,7 @@ import com.persona.companion.models.Enemy
 import com.persona.companion.ui.components.AdaptiveDetailLayout
 import com.persona.companion.ui.components.AffinityGroupedSection
 import com.persona.companion.ui.components.FullImageDialog
-import com.persona.companion.ui.components.ProfileImage
+import com.persona.companion.ui.components.Artwork
 import com.persona.companion.utils.ResistanceUtils
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DeviceType
@@ -229,7 +228,7 @@ fun EnemyDetailScreen(
             },
             imageContent = {
                 if (shouldLoadImages) {
-                    EnemyImagePlaceholder(enemy = enemy, deviceType = deviceType, gameId = gameId)
+                    EnemyImagePlaceholder(enemy = enemy, gameId = gameId)
                 }
             }
         )
@@ -237,11 +236,64 @@ fun EnemyDetailScreen(
         // Show full-size image dialog when clicked
         if (showFullImage) {
             FullImageDialog(
-                name = enemy.persona_name ?: enemy.name,
-                isEnemy = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss,
+                name = enemy.pictureName,
+                isEnemy = true,
                 gameId = gameId,
                 onDismiss = { showFullImage = false }
             )
+        }
+    }
+}
+
+/** A boss's picture, name and health in the middle, like on the website. */
+@Composable
+private fun BossHero(enemy: Enemy, gameId: String, onImageClick: () -> Unit) {
+    val accent = SeriesData.seriesColor(gameId)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadStop()
+            .clip(RoundedCornerShape(12.dp))
+            .background(accent.copy(alpha = 0.07f))
+            .padding(horizontal = 16.dp, vertical = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Artwork(
+            name = enemy.pictureName,
+            isEnemy = true,
+            gameId = gameId,
+            modifier = Modifier.padding(bottom = 16.dp).size(120.dp),
+            onClick = onImageClick
+        )
+        Text(
+            text = enemy.name,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = accent.readable(),
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = "${enemy.arcana}, Level ${enemy.level}",
+            style = MaterialTheme.typography.bodyLarge,
+            color = TextSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            listOf(enemy.displayHp to "HP", enemy.displaySp to "SP").forEach { (value, label) ->
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .readAsOne()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(SurfaceCard)
+                        .padding(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = TextPrimary, textAlign = TextAlign.Center)
+                    Text(text = label, style = MaterialTheme.typography.labelMedium, color = TextSecondary)
+                }
+            }
         }
     }
 }
@@ -256,58 +308,53 @@ private fun EnemyStatsContent(
     val deviceType = rememberDeviceType()
     val shouldLoadImages = rememberShouldLoadImages()
     
-    // Basic Info with profile image on phone
-    Card(
-        modifier = Modifier.fillMaxWidth().dpadStop(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard)
+    // Tablets and TVs show the picture in its own column
+    val showArtwork = deviceType == DeviceType.PHONE && shouldLoadImages
+    
+    if (showArtwork && (enemy.isBoss || enemy.isMiniBoss)) BossHero(enemy, gameId, onImageClick)
+    else Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadStop()
+            .clip(RoundedCornerShape(12.dp))
+            .background(SurfaceCard)
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Show profile image on phone only
-            if (deviceType == DeviceType.PHONE && shouldLoadImages) {
-                ProfileImage(
-                    name = enemy.persona_name ?: enemy.name,
-                    isEnemy = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss,
-                    size = 72,
-                    gameId = gameId,
-                    onClick = onImageClick
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = enemy.arcana,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = TextSecondary
                 )
-                Spacer(Modifier.width(16.dp))
+                Text(
+                    text = "Level ${enemy.level}",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = TextPrimary
+                )
             }
-            
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column {
-                    Text(
-                        text = enemy.arcana,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = TextSecondary
-                    )
-                    Text(
-                        text = "Level ${enemy.level}",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextPrimary
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = "${enemy.displayHp} HP",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextPrimary
-                    )
-                    Text(
-                        text = "${enemy.displaySp} SP",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextSecondary
-                    )
-                }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = "${enemy.displayHp} HP",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = TextPrimary
+                )
+                Text(
+                    text = "${enemy.displaySp} SP",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextSecondary
+                )
             }
+        }
+        if (showArtwork) {
+            Artwork(
+                name = enemy.pictureName,
+                isEnemy = true,
+                gameId = gameId,
+                modifier = Modifier.padding(top = 16.dp).fillMaxWidth().height(200.dp),
+                onClick = onImageClick
+            )
         }
     }
     
@@ -524,23 +571,31 @@ private fun EnemyStatsContent(
 }
 
 @Composable
-private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: String) {
+private fun EnemyImagePlaceholder(enemy: Enemy, gameId: String) {
     val context = LocalContext.current
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
     
     // Load image on IO dispatcher
     LaunchedEffect(enemy.name, gameId) {
         bitmap = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val isEnemyImage = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss
-            val nameForImage = enemy.persona_name ?: enemy.name
-            val imagePath = ImageUtils.getImagePath(nameForImage, isEnemy = isEnemyImage, gameId = gameId)
+            val imagePath = ImageUtils.getImagePath(enemy.pictureName, isEnemy = true, gameId = gameId)
             ImageUtils.loadImageFromAssets(context, imagePath)
         }
     }
     
-    when (deviceType) {
-        DeviceType.PHONE -> {
-            // Phone: Small circular profile image
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap!!.asImageBitmap(),
+                contentDescription = "Image of ${enemy.name}",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
+        } else {
+            // Fallback if no image
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -548,55 +603,22 @@ private fun EnemyImagePlaceholder(enemy: Enemy, deviceType: DeviceType, gameId: 
                     .background(SurfaceCard),
                 contentAlignment = Alignment.Center
             ) {
-                com.persona.companion.ui.components.ProfileImage(
-                    name = enemy.persona_name ?: enemy.name,
-                    isEnemy = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss,
-                    size = 64,
-                    gameId = gameId
-                )
-            }
-        }
-        
-        DeviceType.TABLET, DeviceType.TV, DeviceType.CAST -> {
-            // Tablet/TV: Full-size image that fits content
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                if (bitmap != null) {
-                    Image(
-                        bitmap = bitmap!!.asImageBitmap(),
-                        contentDescription = "Image of ${enemy.name}",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Fit
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Person,
+                        contentDescription = null,
+                        tint = TextSecondary.copy(alpha = 0.3f),
+                        modifier = Modifier.size(120.dp)
                     )
-                } else {
-                    // Fallback if no image
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(SurfaceCard),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = null,
-                                tint = TextSecondary.copy(alpha = 0.3f),
-                                modifier = Modifier.size(120.dp)
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Text(
-                                text = enemy.name,
-                                style = MaterialTheme.typography.headlineMedium,
-                                color = TextSecondary
-                            )
-                        }
-                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = enemy.name,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = TextSecondary
+                    )
                 }
             }
         }

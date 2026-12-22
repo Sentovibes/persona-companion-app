@@ -229,7 +229,7 @@ object ShareUtils {
         }
         
         // Try to load and share image if available
-        val imagePath = ImageUtils.getImagePath(enemy.name, isEnemy = true, gameId = gameId)
+        val imagePath = ImageUtils.getImagePath(enemy.pictureName, isEnemy = true, gameId = gameId)
         val bitmap = ImageUtils.loadImageFromAssets(context, imagePath)
         
         if (bitmap != null) {

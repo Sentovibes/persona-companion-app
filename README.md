@@ -59,6 +59,8 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
 - **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it. Dungeon bosses now unlock when the dungeon opens, not on its deadline.
 
+- **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
+
 - **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly. Requests can hide what is done, and Settings and Search are one tap away inside a game.
 
 **Fixed**
@@ -72,7 +74,7 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.
 
 **Cloud Sync**
-- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
+- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Un-ticks, lowered ranks and a date you set back reach your other devices too. It can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
 
 **Corrected data**
 - Every game's skills (costs, power, hit and ailment rates, unique skills), enemies, social link rewards, skill cards, negotiation answers, Shuffle Time, requests and teammate data were checked against game data and guide sites, with hundreds of fixes. Vanilla Persona 5 now shows its own Twins requests instead of Royal's.
@@ -217,7 +219,7 @@ Persona Companion ships a runtime-agnostic open platform under `platform/` so **
 - **Live Remote Stateless MCP (Streamable HTTP):** `https://persona-companion-api.sentovibes.workers.dev/mcp`
 - **Live OpenAPI 3.1 Spec (ChatGPT Actions / Gemini / Devs):** `https://persona-companion-api.sentovibes.workers.dev/openapi.json`
 - **Local Zero-Limit stdio MCP (`platform/mcp/`):** Runs 100% offline with compressed `.json.gz` datasets (~0.89 MB) and local vault persistence (`~/.persona-companion/vault.json`).
-- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.5.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, monotonic merges, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
+- **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.5.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, merges that carry un-ticks between devices, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
 
 ```bash
 # Run platform tests (core, stdio MCP, Worker & D1 vault)

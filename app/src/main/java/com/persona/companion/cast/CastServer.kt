@@ -711,7 +711,8 @@ class CastServer(private val context: Context, port: Int = 8080) : NanoWSD(port)
                     
                     // Load and encode image as base64
                     try {
-                        val imagePath = ImageUtils.getImagePath(enemyName, isEnemy = true)
+                        val picture = (enemy as? com.persona.companion.models.Enemy)?.pictureName ?: enemyName
+                        val imagePath = ImageUtils.getImagePath(picture, isEnemy = true, gameId = gameId)
                         val bitmap = ImageUtils.loadImageFromAssets(context, imagePath)
                         if (bitmap != null) {
                             val outputStream = java.io.ByteArrayOutputStream()

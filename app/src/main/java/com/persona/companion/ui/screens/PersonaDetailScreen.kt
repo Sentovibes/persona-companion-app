@@ -21,6 +21,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -44,7 +48,7 @@ import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.components.AdaptiveDetailLayout
 import com.persona.companion.ui.components.AffinityElementMatrix
 import com.persona.companion.ui.components.FullImageDialog
-import com.persona.companion.ui.components.ProfileImage
+import com.persona.companion.ui.components.Artwork
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadStop
 import com.persona.companion.ui.components.elementIconRes
@@ -207,7 +211,7 @@ fun PersonaDetailScreen(
             },
             imageContent = {
                 if (shouldLoadImages) {
-                    PersonaImageDisplay(persona = p, deviceType = deviceType, gameId = gameId)
+                    PersonaImageDisplay(persona = p, gameId = gameId)
                 }
             }
         )
@@ -273,7 +277,7 @@ private fun PersonaStatsContent(
 }
 
 @Composable
-private fun PersonaImageDisplay(persona: Persona, deviceType: DeviceType, gameId: String) {
+private fun PersonaImageDisplay(persona: Persona, gameId: String) {
     val context = LocalContext.current
 
     val model = remember(persona.name, gameId) {
@@ -283,53 +287,42 @@ private fun PersonaImageDisplay(persona: Persona, deviceType: DeviceType, gameId
             .build()
     }
 
-    when (deviceType) {
-        DeviceType.PHONE -> {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SurfaceCard),
-                contentAlignment = Alignment.Center
-            ) {
-                ProfileImage(name = persona.name, isEnemy = false, size = 64, gameId = gameId)
-            }
-        }
-        DeviceType.TABLET, DeviceType.TV, DeviceType.CAST -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                AsyncImage(
-                    model = model,
-                    contentDescription = "Image of ${persona.name}",
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Fit,
-                    error = androidx.compose.ui.res.painterResource(R.drawable.placeholder_persona)
-                )
-            }
-        }
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        AsyncImage(
+            model = model,
+            contentDescription = "Image of ${persona.name}",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit,
+            error = androidx.compose.ui.res.painterResource(R.drawable.placeholder_persona)
+        )
     }
 }
+
+/** A soft light in the series color behind the artwork, like on the website. */
+private fun artworkGlow(color: Color, size: Size): Brush = Brush.radialGradient(
+    colors = listOf(color.copy(alpha = 0.25f), Color.Transparent),
+    center = Offset(size.width * 0.87f, size.height * 0.4f),
+    radius = size.width * 0.45f
+)
 
 @Composable
 private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "", onImageClick: () -> Unit = {}) {
     val deviceType = rememberDeviceType()
     val shouldLoadImages = rememberShouldLoadImages()
     
+    // Tablets and TVs show the picture in its own column
+    val showArtwork = deviceType == DeviceType.PHONE && shouldLoadImages
+    
     Row(
-        modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(20.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .dpadStop()
+            .clip(RoundedCornerShape(12.dp))
+            .background(SurfaceCard)
+            .then(if (showArtwork) Modifier.drawBehind { drawRect(artworkGlow(accentColor, size)) } else Modifier)
+            .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Show profile image on phone only
-        if (deviceType == DeviceType.PHONE && shouldLoadImages) {
-            ProfileImage(
-                name = persona.name,
-                isEnemy = false,
-                size = 72,
-                gameId = gameId,
-                onClick = onImageClick
-            )
-            Spacer(Modifier.width(16.dp))
-        }
-        
         Surface(shape = RoundedCornerShape(8.dp), color = accentColor.copy(alpha = 0.2f), modifier = Modifier.sizeIn(minWidth = 64.dp, minHeight = 64.dp).spokenAs("Level ${persona.level}")) {
             Box(contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -338,13 +331,22 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
                 }
             }
         }
-        Spacer(Modifier.width(16.dp))
-        Column {
-            Text(text = persona.name, style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
+        Spacer(Modifier.width(if (showArtwork) 14.dp else 16.dp))
+        Column(Modifier.weight(1f)) {
+            Text(text = persona.name, style = if (showArtwork) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium, color = TextPrimary)
             Text(text = "${persona.arcana ?: "Unknown"} Arcana", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
             if (persona.trait != null) {
                 Text(text = "Trait: ${persona.trait}", style = MaterialTheme.typography.labelSmall, color = accentColor.readable())
             }
+        }
+        if (showArtwork) {
+            Artwork(
+                name = persona.name,
+                isEnemy = false,
+                gameId = gameId,
+                modifier = Modifier.padding(start = 16.dp).size(100.dp),
+                onClick = onImageClick
+            )
         }
     }
 }

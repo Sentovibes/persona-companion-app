@@ -1,12 +1,10 @@
 package com.persona.companion.ui.screens
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -18,16 +16,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.persona.companion.models.Enemy
 import com.persona.companion.ui.components.EnemyFilterSheet
 import com.persona.companion.ui.components.asHeading
@@ -36,6 +30,8 @@ import com.persona.companion.ui.components.WeaknessRow
 import com.persona.companion.ui.theme.*
 import com.persona.companion.ui.viewmodels.EnemyListViewModel
 import com.persona.companion.utils.enemyImage
+import com.persona.companion.ui.components.LevelAvatar
+import com.persona.companion.ui.components.notSpoken
 import com.persona.companion.utils.rememberShouldLoadImages
 
 enum class EnemyTab {
@@ -323,16 +319,16 @@ fun EnemyCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-        // Enemy image thumbnail (only if images are available)
         if (shouldLoadImages && !isConcealed) {
-            com.persona.companion.ui.components.ProfileImage(
-                name = enemy.persona_name ?: enemy.name,
-                isEnemy = enemy.persona_name == null || enemy.isBoss || enemy.isMiniBoss,
-                size = if (isCompact) 36 else 48,
-                gameId = gameId
+            LevelAvatar(
+                name = enemy.pictureName,
+                isEnemy = true,
+                gameId = gameId,
+                level = enemy.level,
+                accentColor = com.persona.companion.data.SeriesData.seriesColor(gameId),
+                modifier = Modifier.notSpoken() // the line under the name says it
             )
-            
-            Spacer(Modifier.width(if (isCompact) 8.dp else 12.dp))
+            Spacer(Modifier.width(if (isCompact) 12.dp else 16.dp))
         }
         
         Column(modifier = Modifier.weight(1f)) {
