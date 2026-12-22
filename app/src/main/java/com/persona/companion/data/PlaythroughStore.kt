@@ -6,6 +6,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.persona.companion.data.database.AppDatabase
 import com.persona.companion.data.repositories.RequestRepository
+import com.persona.companion.models.PlaythroughPending
 import com.persona.companion.models.PlaythroughProgress
 import com.persona.companion.models.PlaythroughRecord
 import com.persona.companion.models.PlaythroughRequest
@@ -130,6 +131,26 @@ class PlaythroughStore(context: Context) {
                 applyPending(plan.gameId, merged.record.copy(pending = pending.copy(progress = progress)))
             }
             merged.skipped
+        }
+    }
+
+    /**
+     * Cloud Sync: takes out what another device un-ticked. [dropped] comes from [SyncTicks]. The cloud's values go in
+     * with the same write, so a rank or date that was moved back never shows as missing.
+     */
+    suspend fun settle(vault: JsonObject, dropped: Ticks) = change {
+        val source = vault.get("playthroughs")?.takeIf { it.isJsonObject }?.asJsonObject ?: JsonObject()
+        Playthroughs.GAMES.filter { gameId -> dropped.keys.any { it.startsWith("$gameId/") } }.forEach { gameId ->
+            (Playthroughs.readRecord(source.get(gameId), gameId) ?: Playthroughs.newRecord()).slots.forEach { theirs ->
+                val record = ready(gameId)
+                val mine = record.slot(theirs.id)?.takeIf { it.run == theirs.run } ?: return@forEach
+                val active = mine.id == record.active
+                val here = if (active) liveProgress(gameId) else mine.progress ?: PlaythroughProgress()
+                val kept = Playthroughs.without(here) { field -> dropped["$gameId/${theirs.id}/${theirs.run}/$field"].orEmpty() }
+                val progress = Playthroughs.merge(kept, theirs.progress ?: PlaythroughProgress())
+                if (active) applyPending(gameId, record.copy(pending = PlaythroughPending(record.active, progress)))
+                else save(gameId, record.copy(slots = record.slots.map { if (it.id == mine.id) it.copy(progress = progress) else it }))
+            }
         }
     }
 

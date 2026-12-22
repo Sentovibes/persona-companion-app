@@ -310,7 +310,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
         },
         post: {
           operationId: 'importBackup',
-          summary: 'Merge-import an Android/Web BackupPayload JSON monotonically',
+          summary: 'Merge-import an Android/Web BackupPayload JSON. Adds progress, and takes out what the backup lists in "removed"',
           security: [{ VaultKey: [] }],
           requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
           responses: { '200': { description: 'Merged backup confirmation' } }

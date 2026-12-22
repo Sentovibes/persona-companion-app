@@ -43,6 +43,15 @@ class UserPreferences(context: Context) {
         favorites.remove(personaId)
         prefs.edit().putStringSet("favorite_personas", favorites).apply()
     }
+    /** Cloud Sync: takes out hearts by their short names (p5r_Arsene). */
+    fun removeFavorites(personas: Set<String>, enemies: Set<String>) {
+        if (personas.isEmpty() && enemies.isEmpty()) return
+        prefs.edit()
+            .putStringSet("favorite_personas", getFavoritePersonas().filter { SyncTicks.shortName(it) !in personas }.toSet())
+            .putStringSet("favorite_enemies", getFavoriteEnemies().filter { SyncTicks.shortName(it) !in enemies }.toSet())
+            .apply()
+    }
+
     fun isFavoritePersona(personaId: String): Boolean = getFavoritePersonas().contains(personaId)
 
     // Compendium Ownership (Registered Personas)

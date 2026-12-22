@@ -3113,6 +3113,68 @@ function lastSyncedSettings(key) {
     } catch { return null; }
 }
 
+/* What this browser and the cloud agreed on last time (SyncTicks), saved with the key it belongs to. */
+function agreedTicks(key) {
+    try {
+        const last = JSON.parse(localStorage.getItem('cloud_sync_ticks') || 'null');
+        return last && last.key === key ? last.agreed : null;
+    } catch { return null; }
+}
+
+function rememberAgreedTicks(key, agreed) {
+    // Without this memory the next sync only adds, which is safe. An old one could take back the wrong ticks.
+    try { localStorage.setItem('cloud_sync_ticks', JSON.stringify({ key, agreed })); }
+    catch { localStorage.removeItem('cloud_sync_ticks'); }
+}
+
+/* The backup to sync. Request ticks and hearts are named after lists that are loaded on demand. Without those lists
+   every name would look different, as if the ticks had been removed, so the sync stops instead. */
+async function cloudBackup() {
+    const slots = Playthroughs.GAMES.flatMap(g => PlaythroughStore.record(g).slots).flatMap(s => s.progress ? s.progress.requestKeys : []);
+    const requests = [...(S.completedRequests || []), ...slots];
+    const hearts = [...(S.favorites || [])].map(splitWebFavoriteKey).filter(Boolean).map(f => f.gameId);
+    const missing = [
+        ...await Promise.all([...new Set(requests.filter(k => k.includes('_req_')).map(k => k.split('_')[0]))].map(async g => {
+            const pool = await getGameRequestsPool(g);
+            return !pool.length || (requests.some(k => k.startsWith(`${g}_req_aigis_`)) && !pool.some(r => r.aigis));
+        })),
+        ...await Promise.all([...new Set(hearts)].filter(g => PERSONA_PATHS[g]).map(async g => !await ensureGamePersonasLoaded(g)))
+    ];
+    if (missing.some(Boolean)) throw new Error('some game lists could not be loaded. Check your connection and try again.');
+    return buildWebBackupData();
+}
+
+async function fetchVault(base, key) {
+    const res = await fetch(`${base}/api/v1/vault/backup`, { method: 'GET', headers: { 'x-vault-key': key } });
+    const data = await res.json();
+    if (!res.ok || !data.backup) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+}
+
+/* After sending: remembers what the cloud took. If it can't be read, the last memory stays. */
+async function agreeAfterPush(base, key, mine) {
+    try {
+        const { backup } = await fetchVault(base, key);
+        rememberAgreedTicks(key, SyncTicks.agree(backup, agreedTicks(key), mine, mine));
+    } catch { /* tried again with the next sync */ }
+}
+
+/* Merges the cloud's backup in, and takes out what another device un-ticked. */
+async function mergeVault(key, vault) {
+    const agreed = agreedTicks(key), now = await cloudBackup();
+    const dropped = SyncTicks.dropped(agreed, vault, now), clean = SyncTicks.incoming(vault, agreed, null, now);
+    await PlaythroughStore.settle(clean, dropped);
+    Object.keys(dropped.favoritePersonas || {}).forEach(k => S.favorites.delete(k));
+    Object.keys(dropped.favoriteEnemies || {}).map(splitWebFavoriteKey).filter(Boolean).forEach(f => {
+        S.favorites.delete(favKeyFor('enemy', f.name, f.gameId));
+        if (!isPersonaName(f.gameId, f.name)) S.favorites.delete(`${f.gameId}_${f.name}`);
+    });
+    const count = await applyWebBackupData(clean), after = await cloudBackup();
+    rememberAgreedTicks(key, SyncTicks.agree(vault, agreed, null, after));
+    rememberSyncedSettings(key, after);
+    return count;
+}
+
 async function cloudSyncAction(mode) {
     const urlInput = document.getElementById('cloudSyncUrl');
     const keyInput = document.getElementById('cloudSyncKey');
@@ -3128,7 +3190,7 @@ async function cloudSyncAction(mode) {
     try {
         if (mode === 'create') {
             setStatus('Creating Cloud Vault and uploading backup...');
-            const backup = await buildWebBackupData();
+            const backup = await cloudBackup();
             const res = await fetch(`${base}/api/v1/vault`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
@@ -3140,19 +3202,21 @@ async function cloudSyncAction(mode) {
             if (keyInput) keyInput.value = key;
             saveLocal('cloud_sync_key', key);
             rememberSyncedSettings(key, backup);
+            await agreeAfterPush(base, key, backup);
             setStatus(`Created Vault! Save your key: ${key}`);
         } else if (mode === 'push') {
             if (!key) { setStatus('Paste your pc_... Sync Key or click "New Key & Push".'); return; }
             setStatus('Pushing local progress to Cloud Vault...');
-            const backup = await buildWebBackupData();
+            const backup = await cloudBackup();
             const res = await fetch(`${base}/api/v1/vault/backup`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json', 'x-vault-key': key },
-                body: JSON.stringify({ backup: withoutUnchangedSettings(backup, lastSyncedSettings(key)) })
+                body: JSON.stringify({ backup: withoutUnchangedSettings(SyncTicks.outgoing(backup, agreedTicks(key)), lastSyncedSettings(key)) })
             });
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
             rememberSyncedSettings(key, backup);
+            await agreeAfterPush(base, key, backup);
             const leftOut = (data.skippedPlaythroughs || []).map(s => s.name).join(', ');
             setStatus(`Synced to Cloud Vault (v${data.version || 1}).${leftOut ? ` The cloud is full for some games, so these playthroughs were not stored: ${leftOut}.` : ''}`);
         } else if (mode === 'delete') {
@@ -3164,19 +3228,14 @@ async function cloudSyncAction(mode) {
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
             localStorage.removeItem('cloud_sync_key');
             localStorage.removeItem('cloud_sync_settings');
+            localStorage.removeItem('cloud_sync_ticks');
             if (keyInput) keyInput.value = '';
             setStatus('Cloud vault deleted. Progress in this browser is unchanged.');
         } else if (mode === 'pull') {
             if (!key) { setStatus('Paste your pc_... Sync Key first.'); return; }
             setStatus('Pulling progress from Cloud Vault...');
-            const res = await fetch(`${base}/api/v1/vault/backup`, {
-                method: 'GET',
-                headers: { 'x-vault-key': key }
-            });
-            const data = await res.json();
-            if (!res.ok || !data.backup) throw new Error(data.error || `HTTP ${res.status}`);
-            const count = await applyWebBackupData(data.backup);
-            rememberSyncedSettings(key, await buildWebBackupData());
+            const data = await fetchVault(base, key);
+            const count = await mergeVault(key, data.backup);
             setStatus(`Pulled & merged ${count} records from Cloud Vault (v${data.version || 1}).`);
         }
     } catch (err) {

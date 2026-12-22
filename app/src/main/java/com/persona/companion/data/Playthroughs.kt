@@ -123,6 +123,27 @@ object Playthroughs {
         )
     }
 
+    /** Takes out what another device un-ticked. A rank or date goes only when it still has that value. See [SyncTicks]. */
+    fun without(progress: PlaythroughProgress, gone: (field: String) -> Map<String, String>): PlaythroughProgress {
+        fun Set<String>.minusGone(field: String, name: (String) -> String = { it }): Set<String> {
+            val names = gone(field)
+            return if (names.isEmpty()) this else filter { name(it) !in names }.toSet()
+        }
+        val requests = gone("completedRequests")
+        val ranks = gone("socialLinkRanks")
+        return PlaythroughProgress(
+            ownedPersonas = progress.ownedPersonas.minusGone("ownedPersonas") { SyncTicks.shortName(it) },
+            completedRequests = progress.completedRequests.filter { SyncTicks.requestName(it.name, it.episodeAigis) !in requests }.toSet(),
+            completedQuests = progress.completedQuests.minusGone("completedQuests"),
+            pinnedSocialLinks = progress.pinnedSocialLinks.minusGone("pinnedSocialLinks"),
+            maxedSocialLinks = progress.maxedSocialLinks.minusGone("maxedSocialLinks"),
+            socialLinkRanks = progress.socialLinkRanks.filter { (key, rank) -> ranks[key] != rank.toString() },
+            completedDayTasks = progress.completedDayTasks.minusGone("completedDayTasks") { DayPlanner.migrateDayKey(it) },
+            dungeonSteps = progress.dungeonSteps.minusGone("dungeonSteps"),
+            currentDay = progress.currentDay?.takeIf { gone("currentDay")[""] != it }
+        )
+    }
+
     fun counts(progress: PlaythroughProgress) = PlaythroughCounts(
         personas = progress.ownedPersonas.size,
         requests = progress.completedRequests.size,

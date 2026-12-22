@@ -61,6 +61,24 @@ const OWNER = {
   dungeonSteps: gameOfKey
 };
 
+/**
+ * Request names once carried wiki leftovers ("04.0Emperor", "Name*", "sic"). Older progress can still hold them.
+ * Same rule as legacyRequestName in docs/app.js and RequestDao.kt.
+ */
+const plainRequestName = name => String(name || '')
+  .replace(/\b\d{2}\.0(?=[A-Z])/g, '')
+  .replace(/(?:^|[\s\u00a0]+)\[?sic\]?(?=\s|$|[.,;)])/gi, '')
+  .replace(/\u00a0/g, ' ')
+  .replace(/\s*\*+$/g, '')
+  .trim();
+
+/** How SyncTicks in docs/playthroughs.js and SyncTicks.kt name one entry of a list. */
+const TICK_NAME = {
+  ownedPersonas: k => k.replace(SERIES_PREFIX, ''),
+  completedRequests: r => (r.episodeAigis ? 'aigis:' : '') + plainRequestName(r.name),
+  completedDayTasks: k => DayPlanner.migrateDayKey(k)
+};
+
 const requestId = r => `${r.episodeAigis ? 1 : 0}|${r.name}`;
 const uniqRequests = list => [...new Map(list.map(r => [requestId(r), r])).values()];
 
@@ -200,6 +218,28 @@ function readSide(payload, game) {
   return { slots, active: active.id, loose: null };
 }
 
+/**
+ * Takes out what a device says was un-ticked, lowered or moved back since its last sync:
+ * { "p5r/main/0/ownedPersonas": { "Arsene": "1" }, "p5r/main/0/socialLinkRanks": { "p5r_Fool": "7" } }.
+ * The number after the slot is its run, so an old run never touches a New Game+. A rank or date that another
+ * device changed in the meantime no longer has the value named here, and stays.
+ */
+function retract(slots, game, removed) {
+  for (const slot of slots) {
+    const scope = `${game}/${slot.id}/${slot.run || 0}`;
+    const gone = (field, name, value) => {
+      const group = obj(obj(removed)[`${scope}/${field}`]);
+      return Object.hasOwn(group, name) && String(group[name]) === String(value);
+    };
+    const p = slot.progress;
+    for (const f of [...LISTS, 'completedRequests']) {
+      p[f] = p[f].filter(v => !gone(f, TICK_NAME[f] ? TICK_NAME[f](v) : v, '1'));
+    }
+    for (const [k, v] of Object.entries(p.socialLinkRanks)) if (gone('socialLinkRanks', k, v)) delete p.socialLinkRanks[k];
+    if (p.currentDay && gone('currentDay', '', p.currentDay)) p.currentDay = null;
+  }
+}
+
 /** The same playthrough from two sides. A restarted run replaces the old one instead of being filled back in. */
 export function mergeSlot(a, b) {
   const runA = a.run || 0, runB = b.run || 0;
@@ -215,6 +255,7 @@ export function mergeSlot(a, b) {
 
 function mergeGame(base, incoming, game) {
   const a = readSide(base, game), b = readSide(incoming, game);
+  retract(a.slots, game, obj(incoming).removed);
   const slots = [...a.slots];
   for (const s of b.slots) {
     const at = slots.findIndex(x => x.id === s.id);
@@ -281,7 +322,10 @@ function cleanRecents(list) {
   return out;
 }
 
-const mergeFavorites = (a, b) => uniq([...arr(a), ...arr(b)].filter(v => isPlainText(v))).slice(0, MAX_FAVORITES);
+function mergeFavorites(a, b, removed) {
+  const kept = arr(a).filter(v => isPlainText(v) && !Object.hasOwn(obj(removed), v.replace(SERIES_PREFIX, '')));
+  return uniq([...kept, ...arr(b).filter(v => isPlainText(v))]).slice(0, MAX_FAVORITES);
+}
 
 /**
  * Playthrough slots of an incoming backup that the merged vault does not hold, because a game keeps
@@ -308,15 +352,16 @@ function mergeLevels(a, b) {
 
 /**
  * Merge of two full BackupPayloads (Android / Web / Cloud Vault compatible).
- * Playthroughs are matched by slot id, and within a slot nothing is lowered or removed.
+ * Playthroughs are matched by slot id, and within a slot nothing is lowered or removed, except what the incoming
+ * backup lists in `removed` (see retract).
  * The top-level fields are then rebuilt from each game's active slot, so one run never leaks into another.
  */
 export function mergeBackups(base, incoming) {
   const a = obj(base), b = obj(incoming);
   const out = emptyBackupPayload();
   out.exportTimestamp = Math.max(Number(a.exportTimestamp) || 0, Number(b.exportTimestamp) || 0, Date.now());
-  out.favoritePersonas = mergeFavorites(a.favoritePersonas, b.favoritePersonas);
-  out.favoriteEnemies = mergeFavorites(a.favoriteEnemies, b.favoriteEnemies);
+  out.favoritePersonas = mergeFavorites(a.favoritePersonas, b.favoritePersonas, obj(b.removed).favoritePersonas);
+  out.favoriteEnemies = mergeFavorites(a.favoriteEnemies, b.favoriteEnemies, obj(b.removed).favoriteEnemies);
   // The incoming list replaces the stored one, unless it has nothing usable
   for (const f of ['recentPersonas', 'recentEnemies']) {
     const incomingRecents = cleanRecents(b[f]);

@@ -822,7 +822,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'sync_backup',
-    description: 'Export or merge-import a full Persona Companion App JSON backup (100% compatible with Android app & Web PWA).',
+    description: 'Export or merge-import a full Persona Companion App JSON backup (100% compatible with Android app & Web PWA). A merge only adds, except for entries the app lists in "removed" (un-ticked on that device).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -2812,7 +2812,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return {
           ok: true,
           version: updated.version,
-          message: 'Backup merged cleanly using monotonic rules.',
+          message: 'Backup merged. Nothing was lowered or removed, except what the backup lists in "removed".',
           // Playthrough slots of this backup that were left out because the game already has the most a vault keeps
           skippedPlaythroughs: updated.skippedPlaythroughs || []
         };

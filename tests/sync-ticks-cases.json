@@ -1,0 +1,83 @@
+{
+  "about": "Cloud Sync rules shared by docs/playthroughs.js and SyncTicks.kt. 'mine' is this device, 'vault' the cloud, 'now' this device after sending.",
+  "cases": [
+    {
+      "name": "the first sync sends everything and drops nothing",
+      "agreed": null,
+      "mine": { "favoritePersonas": ["p5_p5r_Arsene"], "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 0, "progress": { "ownedPersonas": ["p5_p5r_Arsene"] } }] } } },
+      "vault": { "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 0, "progress": { "ownedPersonas": ["p5_p5r_Pixie"] } }] } } },
+      "sent": { "favoritePersonas": ["p5_p5r_Arsene"], "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 0, "progress": { "ownedPersonas": ["p5_p5r_Arsene"] } }] } } },
+      "dropped": {}
+    },
+    {
+      "name": "un-ticks, a lowered rank and a date set back are sent, unchanged entries are not",
+      "agreed": {
+        "p5r/main/2/ownedPersonas": { "p5r_Arsene": "1", "p5r_Pixie": "1" },
+        "p5r/main/2/completedRequests": { "First Request": "1", "aigis:Aigis task": "1" },
+        "p5r/main/2/maxedSocialLinks": { "p5r_Sun": "1" },
+        "p5r/main/2/socialLinkRanks": { "p5r_Sun": "10", "p5r_Moon": "3" },
+        "p5r/main/2/completedDayTasks": { "p5r|4/12": "1" },
+        "p5r/main/2/currentDay": { "": "7/13" },
+        "favoritePersonas": { "p5r_Arsene": "1", "p5r_Pixie": "1" },
+        "favoriteEnemies": { "p5r_Mandrake": "1" }
+      },
+      "mine": {
+        "favoritePersonas": ["p5_p5r_Pixie"], "favoriteEnemies": [],
+        "ownedPersonas": ["p5_p5r_Pixie", "p5_p5r_Jack Frost", "p5_p5_Arsene"],
+        "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "currentDays": { "p5r": "7/10", "p5": "5/2" },
+        "completedRequests": [{ "gameId": "p5r", "name": "First Request*", "isCompleted": true }],
+        "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {
+          "ownedPersonas": ["p5_p5r_Pixie", "p5_p5r_Jack Frost"], "completedRequests": [{ "gameId": "p5r", "name": "First Request*", "isCompleted": true }],
+          "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "completedDayTasks": ["p5r_April_4/12_Old title"], "currentDay": "7/10" } }] } }
+      },
+      "vault": { "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {} }] } } },
+      "sent": {
+        "favoritePersonas": [], "favoriteEnemies": [],
+        "ownedPersonas": ["p5_p5r_Jack Frost", "p5_p5_Arsene"],
+        "socialLinkRanks": { "p5r_Sun": 9 }, "currentDays": { "p5r": "7/10", "p5": "5/2" }, "completedRequests": [],
+        "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {
+          "ownedPersonas": ["p5_p5r_Jack Frost"], "completedRequests": [], "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9 }, "completedDayTasks": [], "currentDay": "7/10" } }] } },
+        "removed": {
+          "p5r/main/2/ownedPersonas": { "p5r_Arsene": "1" },
+          "p5r/main/2/completedRequests": { "aigis:Aigis task": "1" },
+          "p5r/main/2/maxedSocialLinks": { "p5r_Sun": "1" },
+          "p5r/main/2/socialLinkRanks": { "p5r_Sun": "10" },
+          "p5r/main/2/currentDay": { "": "7/13" },
+          "favoritePersonas": { "p5r_Arsene": "1" },
+          "favoriteEnemies": { "p5r_Mandrake": "1" }
+        }
+      },
+      "dropped": {
+        "p5r/main/2/ownedPersonas": { "p5r_Pixie": "1" },
+        "p5r/main/2/completedRequests": { "First Request": "1" },
+        "p5r/main/2/socialLinkRanks": { "p5r_Moon": "3" },
+        "p5r/main/2/completedDayTasks": { "p5r|4/12": "1" },
+        "favoritePersonas": { "p5r_Pixie": "1" }
+      }
+    },
+    {
+      "name": "New Game+ and a deleted playthrough are not un-ticks",
+      "agreed": { "p4g/main/0/ownedPersonas": { "p4g_Izanagi": "1" }, "p4g/abc/0/ownedPersonas": { "p4g_Pixie": "1" } },
+      "mine": { "playthroughs": { "p4g": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 1, "progress": { "ownedPersonas": [] } }] } } },
+      "vault": { "playthroughs": { "p4g": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 1, "progress": {} }] } } },
+      "sent": { "playthroughs": { "p4g": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 1, "progress": { "ownedPersonas": [] } }] } } },
+      "dropped": {}
+    },
+    {
+      "name": "the last tick of a game that then left the backup",
+      "agreed": { "p3r/main/0/dungeonSteps": { "p3r|thebel|2f": "1" } },
+      "mine": { "playthroughs": {} },
+      "vault": {},
+      "sent": { "playthroughs": {}, "removed": { "p3r/main/0/dungeonSteps": { "p3r|thebel|2f": "1" } } },
+      "dropped": {}
+    },
+    {
+      "name": "a long list that is suddenly empty was lost, not un-ticked",
+      "agreed": { "p5/main/0/ownedPersonas": { "p5_A": "1", "p5_B": "1", "p5_C": "1", "p5_D": "1", "p5_E": "1", "p5_F": "1", "p5_G": "1", "p5_H": "1", "p5_I": "1", "p5_J": "1" } },
+      "mine": { "playthroughs": {} },
+      "vault": {},
+      "sent": { "playthroughs": {} },
+      "dropped": {}
+    }
+  ]
+}

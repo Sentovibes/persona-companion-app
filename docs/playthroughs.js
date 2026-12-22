@@ -251,6 +251,16 @@ const Playthroughs = (() => {
         return { record, sameActive: file.active === device.active && sameRun, replaced, skipped };
     }
 
+    /* Takes `gone` out of the progress. A rank or date goes only when it still has that value. */
+    function without(p, gone) {
+        const out = { ...p };
+        LISTS.forEach(f => { out[f] = p[f].filter(v => !gone[f].includes(v)); });
+        out.ownedPersonas = p.ownedPersonas.filter(k => !gone.ownedPersonas.includes(k.replace(SERIES_PREFIX, '')));
+        out.socialLinkRanks = Object.fromEntries(Object.entries(p.socialLinkRanks).filter(([k, v]) => gone.socialLinkRanks[k] !== v));
+        if (gone.currentDay && gone.currentDay === p.currentDay) out.currentDay = null;
+        return out;
+    }
+
     /* ── Backup format, shared with Android ── */
     function toBackup(p, game, pool) {
         const { requestKeys, ...rest } = p;
@@ -320,9 +330,138 @@ const Playthroughs = (() => {
     }
 
     return {
-        MAX_SLOTS, MAX_NAME, MAIN, GAMES, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, counts, summary, newRecord,
+        MAX_SLOTS, MAX_NAME, MAIN, GAMES, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, without, counts, summary, newRecord,
         slotOf, cleanName, cleanRecord, nextName, add, rename, remove, beginSwitch, beginReset, beginUndo, finish, mergeBackup,
         toBackup, fromBackup, recordToBackup, recordFromBackup, withoutGame
+    };
+})();
+
+/* ── Cloud Sync: what changed since last time ──────────────────────────────── */
+/* A plain merge can only add, so a device that still has a tick would bring it back after it was removed on another
+   one. Each device therefore remembers what it and the cloud agreed on (`agreed`), and sends only its changes since
+   then, with the ones it took back in `removed`. All of these work on backups. Mirrors SyncTicks.kt on Android, and
+   tests/sync-ticks-cases.json checks both.
+   Entries are kept as { "p5r/main/0/ownedPersonas": { "p5r_Arsene": "1" } }: game, slot, run, field. */
+const SyncTicks = (() => {
+    const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
+    const FAVORITES = ['favoritePersonas', 'favoriteEnemies'];
+    const same = k => k;
+    const NAME = {
+        ownedPersonas: k => k.replace(SERIES_PREFIX, ''),
+        completedRequests: r => (r.episodeAigis ? 'aigis:' : '') + legacyRequestName(r.name),
+        completedQuests: same, pinnedSocialLinks: same, maxedSocialLinks: same,
+        completedDayTasks: k => DayPlanner.migrateDayKey(k), dungeonSteps: same
+    };
+    /* A list this long that is suddenly empty was lost (a cleared or damaged storage), not un-ticked one by one. */
+    const LOST = 10;
+    const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    const has = (entries, group, name, value) => own(entries, group) && own(entries[group], name) && entries[group][name] === value;
+    const gameOf = v => {
+        const m = /^(p3fes|p3p|p3r|p4g|p4|p5r|p5)[_|]/.exec(typeof v === 'object' ? `${v?.gameId}_` : String(v).replace(SERIES_PREFIX, ''));
+        return m ? m[1] : null;
+    };
+
+    function scopes(backup) {
+        const out = {};
+        Object.entries(obj(backup.playthroughs)).forEach(([game, r]) => (r?.slots || []).forEach(s => {
+            out[`${game}/${s.id}/${s.run || 0}`] = true;
+        }));
+        // A game without any progress is left out of a backup
+        Playthroughs.GAMES.forEach(game => { if (!own(backup.playthroughs, game)) out[`${game}/${Playthroughs.MAIN}/0`] = true; });
+        return out;
+    }
+
+    /* The backup with only the entries keep(group, name, value) says yes to. */
+    function filter(backup, keep) {
+        const out = { ...backup }, active = {};
+        const part = (src, scopeOf) => {
+            const p = { ...src };
+            Object.entries(NAME).forEach(([f, name]) => {
+                if (Array.isArray(src[f])) p[f] = src[f].filter(v => { const at = scopeOf(v); return !at || keep(`${at}/${f}`, name(v), '1'); });
+            });
+            if (src.socialLinkRanks) p.socialLinkRanks = Object.fromEntries(Object.entries(src.socialLinkRanks)
+                .filter(([k, v]) => { const at = scopeOf(k); return !at || keep(`${at}/socialLinkRanks`, k, String(v)); }));
+            return p;
+        };
+        const playthroughs = {};
+        Object.entries(obj(backup.playthroughs)).forEach(([game, r]) => {
+            playthroughs[game] = { ...r, slots: (r.slots || []).map(s => {
+                const at = `${game}/${s.id}/${s.run || 0}`;
+                if (s.id === r.active) active[game] = at;
+                const progress = part(obj(s.progress), () => at);
+                if (progress.currentDay && !keep(`${at}/currentDay`, '', progress.currentDay)) progress.currentDay = null;
+                return { ...s, progress };
+            }) };
+        });
+        // The top-level fields repeat each game's active slot
+        Object.assign(out, part(backup, v => active[gameOf(v)]), { playthroughs });
+        if (backup.currentDays) out.currentDays = Object.fromEntries(Object.entries(backup.currentDays)
+            .filter(([game, day]) => !active[game] || keep(`${active[game]}/currentDay`, '', day)));
+        FAVORITES.forEach(f => { if (Array.isArray(backup[f])) out[f] = backup[f].filter(k => keep(f, k.replace(SERIES_PREFIX, ''), '1')); });
+        return out;
+    }
+
+    function entries(backup) {
+        const out = {};
+        filter(backup, (group, name, value) => { (out[group] = out[group] || Object.create(null))[name] = value; return true; });
+        return out;
+    }
+
+    /* What `held` has and the backup does not have any more, or has with another value. */
+    function gone(held, backup) {
+        const now = entries(backup), known = scopes(backup), out = {};
+        Object.entries(held || {}).forEach(([group, names]) => {
+            if (!FAVORITES.includes(group) && !own(known, group.slice(0, group.lastIndexOf('/')))) return;
+            const all = Object.entries(names);
+            if (all.length >= LOST && !own(now, group)) return;
+            const missing = all.filter(([name, value]) => !has(now, group, name, value));
+            if (missing.length) out[group] = Object.fromEntries(missing);
+        });
+        return out;
+    }
+
+    const pick = (held, test) => {
+        const out = {};
+        Object.entries(held || {}).forEach(([group, names]) => {
+            const kept = Object.entries(names).filter(([name, value]) => test(group, name, value));
+            if (kept.length) out[group] = Object.fromEntries(kept);
+        });
+        return out;
+    };
+    const join = (...all) => {
+        const out = {};
+        all.forEach(held => Object.entries(held || {}).forEach(([group, names]) => { out[group] = { ...out[group], ...names }; }));
+        return out;
+    };
+
+    return {
+        /* What to send: this device's changes since `agreed`. Everything when nothing was agreed yet. */
+        outgoing(mine, agreed) {
+            if (!agreed) return mine;
+            const removed = gone(agreed, mine);
+            return { ...filter(mine, (...e) => !has(agreed, ...e)), ...(Object.keys(removed).length ? { removed } : {}) };
+        },
+        /* What to take out here, because another device took it out of the cloud. */
+        dropped(agreed, vault, now) {
+            const here = entries(now);
+            return pick(gone(agreed, vault), (...e) => has(here, ...e));
+        },
+        /* The cloud's backup without what was taken back here and has not reached the cloud yet. `mine` is what
+           was sent a moment ago, so a tick removed during the sync stays removed. */
+        incoming(vault, agreed, mine, now) {
+            const back = [gone(agreed, now), gone(mine ? entries(mine) : null, now)];
+            return filter(vault, (...e) => !back.some(b => has(b, ...e)));
+        },
+        /* What to remember for next time: what the cloud has and this device had too, and what still has to go here. */
+        agree(vault, agreed, mine, after) {
+            const cloud = entries(vault), here = entries(after), sent = mine ? entries(mine) : {};
+            return join(
+                pick(cloud, (...e) => has(here, ...e) || has(sent, ...e) || has(agreed || {}, ...e)),
+                pick(gone(agreed, vault), (...e) => has(here, ...e))
+            );
+        },
+        entries
     };
 })();
 
@@ -425,6 +564,32 @@ const PlaythroughStore = (() => {
                 out[game] = Playthroughs.recordToBackup(record(game), current(game), game, pool);
             }
             return out;
+        },
+
+        /* Cloud Sync: takes out what another device un-ticked. `dropped` comes from SyncTicks. The cloud's values go in
+           with the same write, so a rank or date that was moved back never shows as missing. */
+        async settle(vault, dropped) {
+            for (const game of Playthroughs.GAMES) {
+                if (!Object.keys(dropped).some(g => g.startsWith(`${game}/`))) continue;
+                const pool = await getGameRequestsPool(game);
+                const file = Playthroughs.recordFromBackup((vault.playthroughs || {})[game], game, pool);
+                for (const s of (file || Playthroughs.newRecord()).slots) {
+                    const r = ready(game), mine = Playthroughs.slotOf(r, s.id);
+                    const at = `${game}/${s.id}/${s.run || 0}/`;
+                    if (!mine || (mine.run || 0) !== (s.run || 0)) continue;
+                    const of = f => dropped[at + f] || {}, names = f => Object.keys(of(f));
+                    const gone = Playthroughs.fromBackup({
+                        ...Object.fromEntries(['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'].map(f => [f, names(f)])),
+                        completedRequests: names('completedRequests').map(n => n.startsWith('aigis:') ? { name: n.slice(6), episodeAigis: true } : { name: n }),
+                        socialLinkRanks: Object.fromEntries(Object.entries(of('socialLinkRanks')).map(([k, v]) => [k, Number(v)])),
+                        currentDay: of('currentDay')['']
+                    }, game, pool);
+                    const active = s.id === r.active, here = active ? current(game) : mine.progress || Playthroughs.emptyProgress();
+                    const progress = Playthroughs.merge(Playthroughs.without(here, gone), s.progress || Playthroughs.emptyProgress());
+                    if (active) run(game, { ...r, pending: { to: s.id, progress, clearUndo: false } });
+                    else save(game, { ...r, slots: r.slots.map(x => x.id === s.id ? { ...x, progress } : x) });
+                }
+            }
         },
 
         /* Reads a backup's slots. Returns the top-level data still to restore, and finish() to restore the slots after it. */
