@@ -93,6 +93,31 @@ test('enemies, best elements and dates match the fixtures', () => {
     assert.ok(first.bosses.includes('Shadow Kamoshida'));
 });
 
+// The first dungeon is finished and every other one has its first area ticked.
+const TODAY = 'tests/dungeon-today-fixtures.json';
+function computeToday() {
+    return GAMES.flatMap(game => {
+        const dungeons = json(`docs/data/dungeons/${game}.json`), ticks = new Set();
+        dungeons.forEach((d, i) => d.steps.forEach((s, n) => { if (!i || !n) ticks.add(DungeonGuide.stepKey(game, d, s)); }));
+        return ['4/2', '4/25', '6/1', '7/10', '9/20', '10/20', '12/24', '1/20'].flatMap(day => [new Set(), ticks].map(t => {
+            const at = DungeonGuide.current(game, dungeons, day, t);
+            return { game, day, ticked: t.size > 0, name: at?.dungeon.name ?? null, done: at?.done ?? 0, total: at?.total ?? 0, next: at?.next ?? null, daysLeft: at?.daysLeft ?? null };
+        }));
+    });
+}
+
+test('Today shows the dungeon to go on with', () => {
+    const now = JSON.parse(JSON.stringify(computeToday()));
+    if (process.env.UPDATE_FIXTURES) fs.writeFileSync(path.join(ROOT, TODAY), JSON.stringify(now, null, 1) + '\n');
+    assert.deepEqual(now, json(TODAY));
+    const at = (game, day, ticked) => now.find(r => r.game === game && r.day === day && r.ticked === ticked);
+    assert.equal(at('p5r', '4/2', false).name, null);
+    assert.equal(at('p5r', '4/25', false).name, "Kamoshida's Palace");
+    assert.equal(at('p5r', '4/25', false).daysLeft, 6);
+    assert.notEqual(at('p5r', '4/25', true).name, "Kamoshida's Palace");
+    assert.equal(at('p3r', '6/1', false).name, 'Arqa Block');
+});
+
 test('areas know which enemies live on their floors', () => {
     const d = { areaMatch: ['Magatsu Inaba', 'Magatsu Mandala'] };
     const shadows = ['Magatsu Inaba 1, 2', 'Magatsu Mandala 4-6', 'Magatsu Inaba 1, 2, Magatsu Mandala 1-6 (Rare)', 'Magatsu Mandala 1-3, Su', 'Heaven 5'].map(area => ({ area }));

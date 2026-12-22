@@ -10,32 +10,88 @@
       "Yukiko's Castle"
     ],
     "summary": "The first full dungeon. A short story visit on 4/17 ends on 2F; from the next day you climb freely, and one or two visits are enough.",
+    "plan": "A short story visit on 4/17 ends on 2F. After that, one or two free visits are enough. If you split it, stop after the mini-boss on 5F and come back for 6F to 8F.",
+    "bring": [
+      "3 or 4 Ice Cubes and Firecrackers from Shiroku Store, on sale from 4/18",
+      "Medicine and 2 Revival Beads",
+      "Every item that restores SP. SP runs out first here"
+    ],
     "steps": [
       {
-        "title": "Before you enter",
+        "title": "Before you enter (4/17)",
         "do": [
-          "Nothing to find out in town: the first visit starts by itself on 4/17."
+          "Nothing to find out in town. The first visit starts by itself on 4/17.",
+          "Talk to Teddie at the entrance before you go in. He gives you healing items for free.",
+          "Keep your first Persona, Izanagi. He has no weakness that the 2F boss can use."
+        ],
+        "loot": [
+          {
+            "what": "3 Revival Beads",
+            "where": "Teddie, 4/17",
+            "kind": "item"
+          },
+          {
+            "what": "5 Peach Seeds",
+            "where": "Teddie, 4/17",
+            "note": "Keep one. A later request asks for a Peach Seed.",
+            "kind": "item"
+          },
+          {
+            "what": "5 Soul Drops",
+            "where": "Teddie, 4/17",
+            "note": "10 SP each. Save them for the 2F boss.",
+            "kind": "item"
+          }
+        ],
+        "rest": "Entrance square in the TV world"
+      },
+      {
+        "title": "First visit: 1F",
+        "floors": [
+          1,
+          1
+        ],
+        "do": [
+          "You go in with Yosuke only. The floor is random: open doors until you find the stairs.",
+          "Only two kinds of Shadows live here and both are easy. Hit Calm Pesce with Wind and Lying Hablerie with Electricity.",
+          "Set Yosuke to Direct Command in the tactics menu, so you choose his moves yourself.",
+          "Take Slime if Shuffle Time offers it. It learns Tarunda and Resist Physical, which help on 5F.",
+          "Heal both of you in the menu before you go up."
         ]
       },
       {
-        "title": "First visit, 1F and 2F",
+        "title": "First visit: 2F, boss",
         "floors": [
-          1,
+          2,
           2
         ],
         "do": [
-          "You go in with Yosuke only.",
-          "Teddie gives you 3 Revival Beads, 5 Peach Seeds and 5 Soul Drops.",
-          "The boss on 2F is level 6 and weak to Wind.",
-          "The visit ends after that fight."
+          "The boss waits behind the first door. Go in with full HP and SP.",
+          "The visit ends after this fight. You get Chie for the next one."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Chie",
+            "tip": "Knock her down with Garu, but skip the first All-Out Attack: she answers with Mazio, and that hits Yosuke hard. Let Yosuke guard after her first fall, when she stares at him, and when her green wall ends. While the green wall is up, Wind does little for three turns, so use other attacks."
+          }
         ]
       },
       {
-        "title": "Second visit, entrance",
+        "title": "Second visit: entrance (from 4/18)",
         "do": [
-          "From 4/18 Chie comes along.",
-          "Talk to Teddie at the entrance for 3 Goho-M."
-        ]
+          "Chie comes along now. Talk to Teddie at the entrance for 3 Goho-M.",
+          "A Goho-M takes you back to the entrance, where you can save. Afterwards you can go on from the last floor you reached.",
+          "Use this to finish on a single day: go out, save, go back in, until your SP items are gone.",
+          "4/29 is the last day. Plan the boss a few days earlier."
+        ],
+        "loot": [
+          {
+            "what": "3 Goho-M",
+            "where": "Teddie, second visit",
+            "kind": "item"
+          }
+        ],
+        "rest": "Entrance square in the TV world"
       },
       {
         "title": "3F and 4F",
@@ -44,8 +100,67 @@
           4
         ],
         "do": [
-          "Random floors.",
-          "Open the doors until you find the stairs."
+          "Random floors. Easy targets: Trance Twins (Fire), Magic Hand (Ice), Black Raven (Electricity), Laughing Table (Wind).",
+          "On 4F Positive King appears. Hama from your Persona removes him in one hit, before he can call helpers.",
+          "Open every normal chest: these floors are easy, and Soul Drops and Snuff Souls are common.",
+          "Spend your first Chest Keys here. The two armours below last until the next dungeon.",
+          "From 5/18 two requests need drops from these floors. Accept them first, then come back."
+        ],
+        "fights": [
+          {
+            "enemy": "Trance Twins",
+            "tip": "Mabufu hits your whole team, and Evil Touch frightens one of you. Chie does not mind the Ice, so let her go first."
+          },
+          {
+            "enemy": "Laughing Table",
+            "tip": "Mazio knocks Yosuke down and gives it another turn. Yosuke's Garu before that stops it."
+          },
+          {
+            "enemy": "Bronze Dice",
+            "tip": "It can blow itself up with Last Resort when it is hurt. Knock it down and finish it in one round."
+          },
+          {
+            "enemy": "Happiness Hand",
+            "tip": "A rare golden hand on 3F to 7F. It is hard to hit, but gives far more experience than anything else here. Throw damage items such as Firecracker and Ice Cube, because spells barely hurt it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gentleman's Tux",
+            "where": "Locked chests on 3F, 4F, 6F and 7F",
+            "note": "Armour for the boys, +50 HP. Keep one: from 7/16 a woman in Okina City wants it (request 37).",
+            "kind": "locked"
+          },
+          {
+            "what": "Combat Dress",
+            "where": "Locked chests on 3F, 4F, 6F and 7F",
+            "note": "Armour for the girls, dodges Fire better. Good for Chie against the last boss.",
+            "kind": "locked"
+          },
+          {
+            "what": "Chewing Soul",
+            "where": "Locked chests on 4F and 6F",
+            "note": "Restores 100 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Bead",
+            "where": "Locked chests on 3F",
+            "note": "Full HP for one ally.",
+            "kind": "locked"
+          },
+          {
+            "what": "Fitting Board",
+            "where": "Dropped by Laughing Table, 3F to 6F",
+            "note": "Request Desk Refurbishing, from 5/18. Reward: 5 Royal Jelly.",
+            "kind": "item"
+          },
+          {
+            "what": "Suspicious Pole",
+            "where": "Dropped by Trance Twins, 3F, 4F and 6F",
+            "note": "Request Extracurricular Activities, from 5/18. Reward: 2 Pulsating Stones.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -55,10 +170,58 @@
           5
         ],
         "do": [
-          "This floor always looks the same.",
-          "Walking straight up to certain doors warps you away, so turn round and take the door from the other side.",
-          "The mini-boss Avenger Knight (level 11) waits in the side room and drops the Glass Key.",
-          "Use it on the locked door on this floor to reach the stairs."
+          "This floor always looks the same: a ring of corridors with four rooms.",
+          "Some doors throw you back when you walk up to them. Let it happen, turn round and take the door from the side where you land.",
+          "The mini-boss waits in the room on the right side of the map. Open the fixed chests in the other rooms first.",
+          "Go through the locked door at the top of the map to reach the stairs.",
+          "This is the best place to stop if you want two visits. Use a Goho-M after the fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Avenger Knight",
+            "tip": "He raises his attack or charges first and then hits one of you very hard: all guard that turn. Tarunda from Slime makes him almost harmless. When his red wall blocks Fire, use normal attacks until it is gone. He also knows Mudo, so do not use a Persona that is weak to Dark."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Doors that throw you back",
+            "answer": [
+              "Walk up to the door and let it move you.",
+              "Turn round at once and open the nearest door opposite you."
+            ]
+          },
+          {
+            "where": "Locked door to the stairs",
+            "answer": [
+              "Beat Avenger Knight in the right-hand room for the Glass Key.",
+              "Use the key on the door at the top of the map."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Glass Key",
+            "where": "Dropped by Avenger Knight",
+            "note": "Opens the locked door on 5F.",
+            "kind": "key"
+          },
+          {
+            "what": "3 Goho-M",
+            "where": "5F, fixed chest",
+            "kind": "chest"
+          },
+          {
+            "what": "3 Diamond Shields",
+            "where": "5F, fixed chest",
+            "note": "Raises the defense of the whole team. Use one against the boss on 8F.",
+            "kind": "chest"
+          },
+          {
+            "what": "Kevlar Vest",
+            "where": "5F, locked chest",
+            "note": "Armour for everyone, defense 48. Daidara also sells it after you bring him 4 Moustache Fibers from Positive King.",
+            "kind": "locked"
+          }
         ]
       },
       {
@@ -68,8 +231,71 @@
           7
         ],
         "do": [
-          "Random floors again.",
-          "Heal up before you take the stairs to 8F."
+          "Random floors with the best normal experience of the castle: Magical Magus, Avenger Knight and Burning Beetle.",
+          "Light attacks end most fights here at once: Hama works well on Magical Magus, Phantom Mage, Burning Beetle and Positive King.",
+          "Stay here until you are about level 12 to 15 and your SP items are used up.",
+          "Avenger Knight only shows up on 7F, in fights with a red Shadow or when Positive King calls him.",
+          "Heal fully before you take the stairs to 8F. If SP is low, use a Goho-M first and come back."
+        ],
+        "fights": [
+          {
+            "enemy": "Magical Magus",
+            "tip": "Maragi hits everyone and Agilao can kill Chie in one turn. Beat it first. Your Persona should not be weak to Fire."
+          },
+          {
+            "enemy": "Phantom Mage",
+            "tip": "Mudo can kill you outright, and when you fall the game is over. Knock it down before it acts."
+          },
+          {
+            "enemy": "Avenger Knight",
+            "tip": "He can use Mudo and Power Charge. Fire knocks him down until his red wall is up."
+          },
+          {
+            "enemy": "Positive King",
+            "tip": "He calls more Shadows if he lives too long. One Hama or Mudo is enough."
+          },
+          {
+            "enemy": "Heat Balance",
+            "tip": "It blocks Fire and Ice, but it has little HP. Use normal attacks and Electricity."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Rabbit Foot",
+            "where": "Locked chests on 7F",
+            "note": "+2 Luck, accessory.",
+            "kind": "locked"
+          },
+          {
+            "what": "Fire Pin",
+            "where": "Locked chests on 7F",
+            "note": "Accessory that lowers Fire damage. Wear it on Chie for the boss.",
+            "kind": "locked"
+          },
+          {
+            "what": "Angel Statue",
+            "where": "Dropped by Avenger Knight, 7F",
+            "note": "Request Acquire an Angel Statue, from 5/2. Reward: 3 Chest Keys.",
+            "kind": "item"
+          },
+          {
+            "what": "Demon Statue",
+            "where": "Dropped by Magical Magus, 5F to 7F",
+            "note": "Request Acquire a Demon Statue, from 5/2. Reward: 3 Dokudami Tea.",
+            "kind": "item"
+          },
+          {
+            "what": "Ritz Wire",
+            "where": "Dropped by Heat Balance, 6F and 7F",
+            "note": "Request Acquire a Ritz Wire, from 5/2. Reward: Olympic Tape.",
+            "kind": "item"
+          },
+          {
+            "what": "Golden Cloth",
+            "where": "Dropped by Phantom Mage, 4F to 6F",
+            "note": "Sell 6 to Daidara for the request The Cleaning Club's Passion, from 6/11.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -79,53 +305,59 @@
           8
         ],
         "do": [
-          "Shadow Yukiko (level 15) absorbs Fire and is weak to Ice.",
-          "Her helper, the Charming Prince, can heal her."
+          "Give your own character a Persona that blocks Fire, for example Senri from Shuffle Time or fusion.",
+          "Chie does the damage with Ice but is weak to Fire. Protect her and let Yosuke heal.",
+          "After the win you are free until 4/30. The next dungeon opens in the middle of May."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Yukiko",
+            "tip": "After a burning stare she burns the whole team: everyone guards that turn. Below half HP she does it without warning. White Wall weakens Ice for three turns. Cure Fear at once, because Shivering Rondo hits frightened allies very hard. The prince she calls heals her: knock him down with Electricity and beat him first."
+          }
         ]
       },
       {
-        "title": "Come back: optional boss on 8F",
+        "title": "Come back: optional boss on 8F (from 5/1)",
         "floors": [
           8,
           8
         ],
         "do": [
-          "Contrarian King (level 17) stands on 8F from 5/1.",
-          "You have to climb from 1F again.",
-          "He absorbs Fire and blocks Wind; around level 20 is comfortable.",
-          "Then look at the stairs of the throne for the Suzaku Feather."
+          "You have to climb from 1F again. A new boss waits where the last one stood.",
+          "Accept the requests from 5/2 and 5/18 before you go. Their items drop on 3F to 7F on the way up.",
+          "Come at about level 20. At lower levels one Rampage can end the fight.",
+          "After the win, look at the stairs of the throne. Your Courage goes up as well."
+        ],
+        "fights": [
+          {
+            "enemy": "Contrarian King",
+            "tip": "He opens with Rampage and can hit for more than 200. Keep Tarunda on him all the time and use a Persona that resists physical attacks. Do not use Fire or Wind. Electricity and Ice work. Skip All-Out Attacks and keep Revival Beads ready."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Suzaku Feather",
+            "where": "8F, throne stairs",
+            "note": "Yukiko's weapon, +50 SP. Only after you beat Contrarian King.",
+            "kind": "item"
+          }
         ]
       }
     ],
     "loot": [
       {
-        "where": "8F, throne stairs",
-        "what": "Suzaku Feather",
-        "note": "Yukiko's weapon, +50 SP. Only after you beat Contrarian King.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests on 3F, 4F, 6F and 7F",
-        "what": "Combat Dress",
-        "note": "Armour for the girls. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on 3F, 4F, 6F and 7F",
-        "what": "Gentleman's Tux",
-        "note": "Armour for the boys, +50 HP. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "5F",
-        "what": "Goho-M",
-        "kind": "item"
+        "what": "Peach Seed, Soul Drop, Snuff Soul and Life Stone",
+        "where": "Normal chests on all floors",
+        "note": "The best way to restock. Leave with a Goho-M, go back in and the chests are new.",
+        "kind": "chest"
       }
     ],
     "tips": [
-      "Goho-M brings you to the entrance, where you can save. When you go back in, you can carry on from the floor you left.",
-      "Keep at least one Peach Seed: a later request asks for it.",
       "Gold chests are locked and need a Chest Key. Three requests give you some: Who's the Riddle Master?! (3), Acquire an Angel Statue (3) and Acquire a Charmed Veil (5).",
+      "Most request items only drop after you have accepted the request. Talk to the students before you go back in.",
+      "Attack a Shadow from behind to start the fight with a free round. If it touches you first, it moves first.",
+      "In Golden a trapped chest only starts a fight. You still get the item when you win.",
+      "Sell the drops from Shadows to Daidara. That pays for weapons and unlocks new gear in his shop.",
       "Most floors are random, so do not count on a map from an earlier visit."
     ]
   },
@@ -140,37 +372,200 @@
       "Steamy Bathhouse"
     ],
     "summary": "A plain climb without puzzles, but you have to ask around in town first. One long visit or two shorter ones are enough.",
+    "plan": "Ask two people in town, then climb 11 floors. There is no real puzzle. The boss is much easier with Ice for one helper and Fire for the other, so bring both.",
+    "bring": [
+      "3 or 4 Dokudami Tea for poison and a few Sedatives for rage",
+      "Firecrackers, Ice Cubes and Ball Lightning from Shiroku Store for the golden hand",
+      "Goho-M, medicine and 2 or 3 Revival Beads",
+      "A Persona that resists physical attacks. Both bosses hit with weapons most of the time"
+    ],
     "steps": [
       {
-        "title": "In town, 5/18",
+        "title": "In town (5/18 and 5/19)",
         "do": [
-          "Talk to the woman of the textile shop in the Shopping District, North, in front of Tatsumi Textiles."
+          "5/18: talk to the woman of the textile shop in the Shopping District, North, in front of Tatsumi Textiles.",
+          "5/19: talk to the small boy at the west entrance of Junes. The dungeon opens after that.",
+          "Talk to them in this order. If you start on 5/18, you lose no day.",
+          "Accept the castle requests from 5/2 and 5/18 too, if you still want to pick up those items first."
         ]
       },
       {
-        "title": "In town, 5/19",
-        "do": [
-          "Talk to the small boy at the west entrance of Junes.",
-          "The dungeon opens after that."
-        ]
-      },
-      {
-        "title": "Baths 1 to 6",
+        "title": "Baths 1 and 2",
         "floors": [
           1,
+          2
+        ],
+        "do": [
+          "Random floors. Open doors until you find the stairs.",
+          "Easy to knock down: Autonomic Basalt (Wind), Monopolizing Cupid (Ice), Bribed Fuzz (Fire), Iron Dice (Electricity), Pursuing Pesce (Light).",
+          "Never use Ice when Pursuing Pesce is in the fight. It throws the spell back.",
+          "Nizam Beast has no weakness and 288 HP. Only fight it when your HP is full."
+        ],
+        "fights": [
+          {
+            "enemy": "Nizam Beast",
+            "tip": "Rampage hits your whole team and Double Fangs hits one ally twice. Use a Persona that resists physical attacks."
+          },
+          {
+            "enemy": "Dancing Hand",
+            "tip": "All four elements are weak against it, so use weapons. Stagnant Air makes your team catch ailments more easily, and Balzac puts one ally into a rage."
+          },
+          {
+            "enemy": "Monopolizing Cupid",
+            "tip": "Pulinpa confuses an ally. Recarmdra heals all its friends, but leaves it with 1 HP. Beat it early."
+          },
+          {
+            "enemy": "Wealth Hand",
+            "tip": "The rare golden hand of this dungeon, on every random floor. It is worth 6,000 experience. Throw Firecrackers, Ice Cubes and Ball Lightning, because spells and weapons mostly miss."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Steel Panier",
+            "where": "Locked chests on Baths 2, 6, 7 and 9",
+            "note": "Armour for the girls, +20 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Jingi Fundoshi",
+            "where": "Locked chests on Baths 1, 4, 7 and 8",
+            "note": "Armour for the boys.",
+            "kind": "locked"
+          },
+          {
+            "what": "Kintabi Gusoku",
+            "where": "Locked chests on Baths 2, 6, 8 and 10",
+            "note": "Chie's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Bead",
+            "where": "Locked chests on Baths 1, 4, 7 and 10",
+            "note": "Full HP for one ally.",
+            "kind": "locked"
+          },
+          {
+            "what": "Chewing Soul",
+            "where": "Locked chests on Baths 2 and 5",
+            "note": "Restores 100 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Disinfectant",
+            "where": "Locked chests on Baths 1 and 6",
+            "note": "Accessory against poison. Good for a boy in the boss fight.",
+            "kind": "locked"
+          }
+        ]
+      },
+      {
+        "title": "Bath 3: event floor",
+        "do": [
+          "This floor always looks the same. An event starts in the first room, close to where you arrive.",
+          "Go round the west side and through the door on the east to reach the stairs. Pick up the fixed chests on the way.",
+          "The locked door here is only a shortcut to Bath 4, so walk on. You get its key on Bath 7."
+        ],
+        "loot": [
+          {
+            "what": "3 Goho-M",
+            "where": "Bath 3, fixed chest",
+            "kind": "chest"
+          },
+          {
+            "what": "3 Beads",
+            "where": "Bath 3, fixed chest",
+            "note": "Full HP for one ally. Save them for the boss.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Baths 4 to 6",
+        "floors": [
+          4,
           6
         ],
         "do": [
-          "No puzzles: just find the stairs.",
-          "The locked door on Bath 3 is only a shortcut, so walk on."
+          "Random floors. New here: Vicious Raven (Electricity), Phantom Master (Wind), Selfish Basalt (every element) and Egotistical King (Fire).",
+          "Do not use Light, Dark or Electricity on Egotistical King. Light and Dark come back at you.",
+          "Selfish Basalt falls to any element. It is safe experience for the whole team.",
+          "This is a good place to use your SP and level up. Aim for level 24 or higher before the mini-boss."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom Master",
+            "tip": "It comes when Pursuing Pesce calls it. Ghastly Wail kills every ally who is frightened, so cure Fear first or beat it at once."
+          },
+          {
+            "enemy": "Egotistical King",
+            "tip": "He calls Cupids and knocks Yosuke down with Mazio. Knock him down before he acts."
+          },
+          {
+            "enemy": "Wondrous Magus",
+            "tip": "No weakness, and it burns and shocks the whole team. Kill it first when it comes with others."
+          },
+          {
+            "enemy": "Tranquil Idol",
+            "tip": "Mabufu hits everyone. Let Yukiko guard when you cannot kill it this turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Falcon Eye",
+            "where": "Locked chests on Bath 5",
+            "note": "Accessory that dodges physical attacks better.",
+            "kind": "locked"
+          },
+          {
+            "what": "Cool Beads",
+            "where": "Locked chests on Bath 4",
+            "note": "Accessory against rage. Good for a girl in the boss fight.",
+            "kind": "locked"
+          },
+          {
+            "what": "Old Key",
+            "where": "Dropped by Bribed Fuzz, Baths 1 to 4",
+            "note": "Request Acquire an Old Key, from 6/5. Raises Knowledge and Courage.",
+            "kind": "item"
+          },
+          {
+            "what": "Coal",
+            "where": "Dropped by Selfish Basalt, Baths 5 to 7",
+            "note": "Request Acquire Coal, from 6/5. Reward: 15,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Bath 7: mini-boss",
         "do": [
-          "Daring Gigas (level 24) has no weakness and hits hard with physical attacks after charging up.",
-          "It drops the Bathhouse Key.",
-          "The key opens the door on Bath 3, which only saves time on the way to Bath 4."
+          "This floor always looks the same. Go round the ring to its south door. The mini-boss stands in the middle.",
+          "The stairs are at the bottom right behind it.",
+          "It drops the key for Bath 3. The key only saves time on the way to Bath 4, so you do not have to go back.",
+          "If your SP is low now, use a Goho-M and come back another day. You go on from here."
+        ],
+        "fights": [
+          {
+            "enemy": "Daring Gigas",
+            "tip": "He always does the same: Power Charge, Rebellion, Tarukaja, then Single Shot. Everyone guards after Tarukaja, because an unguarded shot can kill. He can counter weapons, so use spells. Sukunda and Tarunda make him miss and hit softer."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Locked door on Bath 3",
+            "answer": [
+              "Beat Daring Gigas on Bath 7 for the Bathhouse Key.",
+              "The door is optional. Behind it is only a shortcut to Bath 4."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bathhouse Key",
+            "where": "Bath 7, dropped by Daring Gigas",
+            "note": "Opens the shortcut door on Bath 3.",
+            "kind": "key"
+          }
         ]
       },
       {
@@ -180,55 +575,101 @@
           10
         ],
         "do": [
-          "Random floors.",
-          "Heal up before Bath 11."
+          "Random floors with the best experience: Crying Table (Ice), Egotistical King (Fire) and Killer Twins (Fire).",
+          "Hama ends fights with Grave Beetle at once.",
+          "Keep Electricity away from Killer Twins and Egotistical King. The twins throw it back.",
+          "Train here until about level 25, then heal up or leave with a Goho-M before Bath 11."
+        ],
+        "fights": [
+          {
+            "enemy": "Grave Beetle",
+            "tip": "Mamudo can kill several allies in one turn, and the game ends when you fall. Use a Persona that blocks Dark, or beat it first."
+          },
+          {
+            "enemy": "Killer Twins",
+            "tip": "Virus Wave poisons everyone, and a red wall can block your Fire for some turns."
+          },
+          {
+            "enemy": "Crying Table",
+            "tip": "Magaru hits everyone and Diarama heals its friends. Knock it down first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bravery Vessel",
+            "where": "Locked chests on Bath 8",
+            "note": "Accessory against Fear. You will want it two dungeons later.",
+            "kind": "locked"
+          },
+          {
+            "what": "Crooked Cross",
+            "where": "Dropped by Tranquil Idol, Baths 3, 4 and 6 to 8",
+            "note": "Request Acquire a Crooked Cross, from 6/7. Reward: 3 Ointments.",
+            "kind": "item"
+          },
+          {
+            "what": "Reflecting Board",
+            "where": "Dropped by Crying Table, Baths 8 to 10",
+            "note": "Request Desk Refurbishing, Part 2, from 6/7. Reward: 2 Snuff Souls.",
+            "kind": "item"
+          },
+          {
+            "what": "Grand Horn",
+            "where": "Dropped by Grave Beetle, Baths 8 to 10",
+            "note": "Request Acquire a Horn, from 6/9. Reward: 18,000 yen.",
+            "kind": "item"
+          },
+          {
+            "what": "Thick Hide",
+            "where": "Dropped by Dancing Hand, Baths 1, 2 and 5 to 8",
+            "note": "Keep 5 for a later request. The Shadow is rare, so collect them when you can.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Bath 11: boss",
         "do": [
-          "Shadow Kanji (level 25) fights with two helpers and absorbs Electricity.",
-          "Take out Nice Guy first, because he heals and strengthens the others; he is weak to Ice.",
-          "Tough Guy is weak to Fire."
+          "Bring Chie for Ice and Yukiko for Fire. The two helpers are weak to one element each.",
+          "Do not use Electricity on the boss, it heals him.",
+          "After the win the story waits until 6/4. Use the free days for friends."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Kanji",
+            "tip": "Beat Nice Guy first with Ice, because he makes the others stronger. Then beat Tough Guy with Fire. Cure ailments at once: Forbidden Murmur poisons the boys and Roar of Wrath enrages the girls. After Power Charge everyone guards, Swift Strike follows. Fanatical Spark hurts Yosuke badly. Stop using weapons while Tetrakarn protects him."
+          }
         ]
       },
       {
-        "title": "Come back: optional boss on Bath 11",
+        "title": "Come back: optional boss on Bath 11 (from 6/7)",
         "do": [
-          "After 6/4 Intolerant Officer (level 27) waits on Bath 11, and you have to climb all floors again.",
-          "It is weak to Electricity.",
-          "Then look at the stage for the Iron Plate."
+          "You have to climb all floors again.",
+          "Accept the requests from 6/5 to 6/9 first. All of their items drop on the way up.",
+          "Leave Yukiko out and take Kanji. His Electricity knocks the boss down every turn.",
+          "After the win, look at the stage."
+        ],
+        "fights": [
+          {
+            "enemy": "Intolerant Officer",
+            "tip": "He aims Bufula at Yukiko and Garula at Kanji. Let Kanji attack and guard when he is low. Poison Arrow needs Dokudami Tea. Use weapons and spells while he is down, because he resists All-Out Attacks."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Iron Plate",
+            "where": "Bath 11, stage",
+            "note": "Kanji's weapon, +2 Magic. Only after you beat Intolerant Officer.",
+            "kind": "item"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Bath 11, stage",
-        "what": "Iron Plate",
-        "note": "Kanji's weapon, +2 Magic. Only after you beat Intolerant Officer.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests on Baths 1, 4, 7 and 8",
-        "what": "Jingi Fundoshi",
-        "note": "Armour for the boys. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on Baths 2, 6, 7 and 9",
-        "what": "Steel Panier",
-        "note": "Armour for the girls, +20 SP. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on Baths 2, 6, 8 and 10",
-        "what": "Kintabi Gusoku",
-        "note": "Chie's weapon. Needs a Chest Key.",
-        "kind": "locked"
       }
     ],
     "tips": [
-      "Talk to the two people in town in this order. If you start on 5/18, you lose no day."
+      "On rainy days extra Shadows appear. The Rainy Brother and Rainy Sister block everything except Ice, so keep Chie in the team on such days.",
+      "Request items only drop after you have accepted the request, so you cannot collect them on your first climb.",
+      "6/4 is the last day. A few days earlier is safer.",
+      "You can go on from the last floor you reached when you come back. HP and SP are not restored for you."
     ]
   },
   {
@@ -242,29 +683,147 @@
       "Marukyu Striptease"
     ],
     "summary": "A straight climb that ends with two bosses in a row. Ask around in town first; one or two visits are enough.",
+    "plan": "Ask around in town first, then climb 11 floors. The end is two boss fights in a row, so arrive on 11F with many items. One or two visits are enough.",
+    "bring": [
+      "Mouthwash against silence and Dokudami Tea against poison",
+      "Sedatives and something against dizziness, the last boss punishes both",
+      "Firecrackers if you do not take Yukiko, for the mini-boss",
+      "Goho-M, 3 Revival Beads and items that restore SP"
+    ],
     "steps": [
       {
-        "title": "In town, 6/24",
+        "title": "In town (6/24 and 6/25)",
         "do": [
-          "Talk to the fan on the 2nd floor of the Practice Building at school, to the grandmother at Marukyu Tofu in the Shopping District, South, and to the man on the Samegawa riverbank."
-        ]
-      },
-      {
-        "title": "In town, 6/25",
-        "do": [
-          "Talk to the cameraman on the Samegawa riverbank and accept his offer to swap information.",
+          "6/24: talk to the fan on the 2nd floor of the Practice Building at school.",
+          "6/24: talk to the grandmother at Marukyu Tofu in the Shopping District, South, and to the man on the Samegawa riverbank.",
+          "6/25: talk to the cameraman on the Samegawa riverbank and accept his offer to swap information.",
           "The dungeon opens the same day."
         ]
       },
       {
-        "title": "1F to 6F",
+        "title": "1F and 2F",
         "floors": [
           1,
+          2
+        ],
+        "do": [
+          "Random floors. Easy to knock down: Creation Relic and Miss Gene (Electricity), Death Seeker (Light), Idle Basalt (Fire or Electricity).",
+          "Weapons do nothing to Idle Basalt. Use spells.",
+          "Hit Persistent Fuzz with weapons only. All four elements come back at you.",
+          "The Shadows here are 10 levels above the last dungeon. Leave with a Goho-M if you lose half your HP per fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Death Seeker",
+            "tip": "Mind Charge and then Mazio hits everyone very hard. Finish it the moment it charges, or let everyone guard."
+          },
+          {
+            "enemy": "Creation Relic",
+            "tip": "Old One enervates your whole team and Cell Breaker does it to one ally. Knock it down with Electricity before it acts."
+          },
+          {
+            "enemy": "Persistent Fuzz",
+            "tip": "Any elemental spell comes back at you. It has little HP, so two or three weapon hits are enough."
+          },
+          {
+            "enemy": "Treasure Hand",
+            "tip": "The rare golden hand, on 1F to 10F, 10,000 experience. Fire, Ice and Wind do nothing. Use Ball Lightning and weapons."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Armada Bustier",
+            "where": "Locked chests on 1F, 3F, 5F, 7F and 9F",
+            "note": "Armour for the girls, +5 Magic.",
+            "kind": "locked"
+          },
+          {
+            "what": "Purple Suit",
+            "where": "Locked chests on 2F, 4F, 6F, 8F and 10F",
+            "note": "Armour for the boys.",
+            "kind": "locked"
+          },
+          {
+            "what": "Harlot's Mercy",
+            "where": "Locked chests on 2F, 3F, 6F, 8F and 9F",
+            "note": "Yukiko's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Bead",
+            "where": "Locked chests on 1F, 3F, 6F and 9F",
+            "note": "Full HP for one ally.",
+            "kind": "locked"
+          },
+          {
+            "what": "Chewing Soul",
+            "where": "Locked chests on 2F, 4F, 7F and 10F",
+            "note": "Restores 100 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Flower Brooch",
+            "where": "Dropped by Soul Dancer, 1F to 4F",
+            "note": "Request Carbon Copy, from 7/13. Reward: 3 Value Medicines.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "3F: scene",
+        "floors": [
+          3,
+          3
+        ],
+        "do": [
+          "This floor always looks the same. A short scene plays in the first room. There is no fight.",
+          "Go south through the crossing to reach the stairs at the bottom of the map."
+        ]
+      },
+      {
+        "title": "4F to 6F",
+        "floors": [
+          4,
           6
         ],
         "do": [
-          "Random floors without puzzles.",
-          "On 3F a short scene plays; there is no fight."
+          "Random floors. Easy: Venus Eagle (Ice), Forgotten Hablerie (Electricity), Enslaved Beast (Wind), Liberating Idol (Fire).",
+          "Large Basalt falls to Hama or Mudo in one hit.",
+          "Never use Dark on Liberating Idol and never use Ice on Blooming Bambino. One throws it back, the other heals.",
+          "Killing Hand is weak to weapons. Chie and your own sword knock it down.",
+          "Try to reach level 32 or more here before the mini-boss."
+        ],
+        "fights": [
+          {
+            "enemy": "Liberating Idol",
+            "tip": "Rampage hits everyone, and Valiant Dance puts your whole team into a rage. Knock it down with Fire before it acts."
+          },
+          {
+            "enemy": "Champion Knight",
+            "tip": "Power Charge means a very heavy hit next turn, so guard. It has no weakness, but 1,500 experience."
+          },
+          {
+            "enemy": "Blooming Bambino",
+            "tip": "Mabufula hits the whole team and knocks Yukiko down. Beat it before the others."
+          },
+          {
+            "enemy": "Silver Dice",
+            "tip": "It can blow itself up with Last Resort. Use spells, and finish it in one round."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Falcon Eye",
+            "where": "Locked chests on 4F and 9F",
+            "note": "Accessory that dodges physical attacks better.",
+            "kind": "locked"
+          },
+          {
+            "what": "Charmed Veil",
+            "where": "Dropped by Liberating Idol, 3F to 10F",
+            "note": "Request Acquire a Charmed Veil, from 7/12. Reward: 5 Chest Keys.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -275,7 +834,23 @@
         ],
         "do": [
           "The lights go out here, so you only see a little way ahead.",
-          "Amorous Snake (level 33) is weak to Fire and poisons the party."
+          "The stairs room is straight ahead of you, but it stays closed until you win.",
+          "Go round it on the left or right side. The mini-boss stands in the room at the upper middle.",
+          "The light comes back after the fight. Return to the stairs, or leave for today with a Goho-M."
+        ],
+        "fights": [
+          {
+            "enemy": "Amorous Snake",
+            "tip": "It uses Stagnant Air first, then Virus Wave poisons everyone or Mind Slice confuses you. Bring Yukiko or Firecrackers. After it falls, use Fire on it again instead of an All-Out Attack: one target at a time keeps it on the ground longer."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Closed stairs",
+            "answer": [
+              "Beat Amorous Snake. The lights come back and the stairs open."
+            ]
+          }
         ]
       },
       {
@@ -285,8 +860,39 @@
           10
         ],
         "do": [
-          "Random floors.",
-          "Heal up before 11F: two boss fights follow without a break."
+          "Random floors with very good experience: Arcane Turret (2,000), Sky Balance (1,680) and Champion Knight (1,500).",
+          "Hit Sky Balance with Fire or Ice only. Weapons do nothing, and Electricity and Wind come back.",
+          "Weapons come back from Adamant Beetle. Use spells.",
+          "Mighty Cyclops is weak to Ice. Fire does nothing to it.",
+          "Heal up before 11F. Best is a Goho-M, a save and a fresh start, because two bosses follow without a break."
+        ],
+        "fights": [
+          {
+            "enemy": "Arcane Turret",
+            "tip": "No weakness and 546 HP. Mind Charge and then Bufudyne can kill Yukiko in one hit, so let the target guard."
+          },
+          {
+            "enemy": "Sky Balance",
+            "tip": "Garula and Zionga hit one ally hard. It has only 218 HP."
+          },
+          {
+            "enemy": "Mighty Cyclops",
+            "tip": "Maragion hits the whole team and knocks Chie down. Use Ice first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Silver Lump",
+            "where": "Dropped by Silver Dice, 5F to 8F and 10F",
+            "note": "Request Acquire a Silver Lump, from 6/30. Reward: 2 Uplifting Radios.",
+            "kind": "item"
+          },
+          {
+            "what": "Fashionable Dish",
+            "where": "Dropped by Sky Balance, 9F and 10F",
+            "note": "Keep 3 for the request from 8/9. Reward: 10,000 yen and a book. They drop before you accept it.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -296,9 +902,13 @@
           11
         ],
         "do": [
-          "Shadow Rise (level 35) has no weakness.",
-          "At about half HP nothing hits her any more.",
-          "Just guard until the fight ends by itself."
+          "Your HP and SP are refilled after this fight, so spend freely here."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Rise",
+            "tip": "She always uses Fire, then Ice, Electricity and Wind. Let the weak ally guard on that turn. At about half HP nothing hits her any more. Then everyone guards for about three turns until the fight ends by itself."
+          }
         ]
       },
       {
@@ -308,51 +918,49 @@
           11
         ],
         "do": [
-          "Shadow Teddie (level 35) follows at once, but your HP and SP are refilled first.",
-          "He absorbs Ice and uses Ice and physical attacks.",
-          "Guard when he prepares his big attack."
+          "It follows at once, but your HP and SP are full again.",
+          "Yukiko's Fire is strong, but she is weak to Ice. Heal her early or leave her out.",
+          "After the win the story waits until the middle of July."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Teddie",
+            "tip": "After Mind Charge he uses Mabufula: guard. After Ultra Charge the big Nihil Hand comes two turns later: guard on that turn, or everyone falls. Foolish Whisper takes away your spells, so use Mouthwash. Cure dizziness before Nihil Hand, because dizzy allies cannot guard. Do not use Ice, it heals him."
+          }
         ]
       },
       {
-        "title": "Come back: optional boss on 11F",
+        "title": "Come back: optional boss on 11F (from 7/12)",
         "floors": [
           11,
           11
         ],
         "do": [
-          "Once the 7/9 deadline has passed you can return for Momentary Child (level 37), weak to Ice.",
-          "Then look behind the stage for the Bear Claw."
+          "You have to climb from 1F again.",
+          "Accept the requests from 6/30, 7/12 and 7/13 first. All of their items drop on the way up.",
+          "After the win, look behind the stage."
+        ],
+        "fights": [
+          {
+            "enemy": "Momentary Child",
+            "tip": "Knock it down with Ice every turn. Chie or Teddie do this well. It raises its attack and then Rampage hits everyone, so lower its attack and keep HP high."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bear Claw",
+            "where": "11F, back of the stage",
+            "note": "Teddie's weapon. Only after you beat Momentary Child.",
+            "kind": "item"
+          }
         ]
       }
     ],
-    "loot": [
-      {
-        "where": "11F, back of the stage",
-        "what": "Bear Claw",
-        "note": "Teddie's weapon. Only after you beat Momentary Child.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests on 5F and 7F",
-        "what": "Armada Bustier",
-        "note": "Armour for the girls, +5 Magic. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on 4F, 6F and 8F",
-        "what": "Purple Suit",
-        "note": "Armour for the boys. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on 8F",
-        "what": "Harlot's Mercy",
-        "note": "Yukiko's weapon. Needs a Chest Key.",
-        "kind": "locked"
-      }
-    ],
     "tips": [
-      "Fire from Yukiko is strong against the mini-boss, but she is weak to Ice, so take care of her in the last fight on 11F."
+      "On rainy days Rainy Sister 3, Rain Wheel and Rain Leg Musha appear. The first two heal from almost everything: only Ice works on the Sister and only Electricity on the Wheel.",
+      "Armada Bustier is also sold on TV by Tanaka on 7/3 for 20,800 yen.",
+      "7/9 is the last day.",
+      "When you come back you go on from the last floor you reached."
     ]
   },
   {
@@ -366,40 +974,20 @@
       "Void Quest"
     ],
     "summary": "Looks like an old computer game and has two special floors. Getting the information in town takes three days; the dungeon itself takes one or two visits.",
+    "plan": "Looks like an old computer game, with two trick floors. Asking around in town takes three days, so start on 7/27. The dungeon takes one or two visits. Never walk past the chest behind the mini-boss.",
+    "bring": [
+      "About 5 Royal Jelly against exhaustion and 5 Sedatives against Fear, both from Shiroku Store",
+      "Bravery Vessel for your weakest ally. Daidara makes it from 5 Brave Lumber, a drop of Crying Table in the bathhouse",
+      "Goho-M, Revival Beads and SP items",
+      "Spells of all elements. Many Shadows block or throw back one or two of them"
+    ],
     "steps": [
       {
-        "title": "In town, 7/27",
+        "title": "In town (7/27 to 7/29)",
         "do": [
-          "Talk to Kanji at the Samegawa riverbank and to Dojima in the Shopping District, South."
-        ],
-        "puzzles": [
-          {
-            "where": "Chapter 3",
-            "answer": [
-              "Walk into the dead ends on the left or right: you come out on the next piece of corridor in the same direction."
-            ]
-          },
-          {
-            "where": "Chapter 7",
-            "answer": [
-              "Ignore the turning view at the crossroads and keep to the north-west.",
-              "The Orb of Darkness is in the chest behind the mini-boss."
-            ]
-          }
-        ]
-      },
-      {
-        "title": "In town, 7/28",
-        "do": [
-          "Talk to Adachi at Junes and say that you will tell Dojima.",
-          "Then ask the lady at Souzai Daigaku in the Shopping District, North."
-        ]
-      },
-      {
-        "title": "In town, 7/29",
-        "do": [
-          "Talk to the student with the bleached hair in the Shopping District, South.",
-          "The dungeon opens after that."
+          "7/27: talk to Kanji at the Samegawa riverbank and to Dojima in the Shopping District, South.",
+          "7/28: talk to Adachi at Junes and say that you will tell Dojima. Then ask the lady at Souzai Daigaku in the Shopping District, North.",
+          "7/29: talk to the student with the bleached hair in the Shopping District, South. The dungeon opens after that."
         ]
       },
       {
@@ -409,15 +997,78 @@
           2
         ],
         "do": [
-          "Random floors.",
-          "Find the stairs."
+          "Random floors. Easy to knock down: Lustful Snake (Ice), Mad Cyclops (Fire), Justice Sword (Electricity), Corrupt Tower (Wind).",
+          "Dependent Basalt shrugs off all four elements. Hama or Mudo ends the fight.",
+          "Hit Blue Sigil with weapons only. All four elements heal it.",
+          "Look for the golden hand on every random floor. It gives the most experience you can get so far."
+        ],
+        "fights": [
+          {
+            "enemy": "Blue Sigil",
+            "tip": "Megido hits your whole team and cannot be blocked. Weapons knock it down, so attack it first with Chie and your sword."
+          },
+          {
+            "enemy": "Lustful Snake",
+            "tip": "Foolish Whisper takes away the spells of your whole team. Knock it down before it acts."
+          },
+          {
+            "enemy": "Corrupt Tower",
+            "tip": "It calls help, heals and hits everyone with Mazionga. Beat it first and leave Yosuke on guard when he is low."
+          },
+          {
+            "enemy": "Supreme Hand",
+            "tip": "The rare golden hand, on Chapters 1 to 9. It gives 20,000 experience. Most spells do nothing, but weapons and physical skills work well here."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Paladin Armor",
+            "where": "Locked chests in Chapters 2, 4, 6 and 9",
+            "note": "Armour for the boys.",
+            "kind": "locked"
+          },
+          {
+            "what": "Charm Drape",
+            "where": "Locked chests in Chapters 1, 3, 5 and 8",
+            "note": "Armour for the girls, +5 Endurance.",
+            "kind": "locked"
+          },
+          {
+            "what": "Thief Dagger",
+            "where": "Locked chests in Chapters 1, 4, 6 and 8",
+            "note": "Yosuke's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Chewing Soul",
+            "where": "Locked chests in Chapters 1 and 4",
+            "note": "Restores 100 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Bead",
+            "where": "Locked chests in Chapters 3, 6 and 9",
+            "note": "Full HP for one ally.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Chapter 3: broken corridors",
         "do": [
-          "This floor always looks the same.",
-          "The corridors seem to stop, but walking into a dead end on the left or right puts you on the next piece in that direction."
+          "This floor always looks the same. The corridors seem to stop, but the dead ends move you.",
+          "Work your way up piece by piece to the stairs in the top left corner of the map.",
+          "There is another room at the top right if you want to look for chests first."
+        ],
+        "puzzles": [
+          {
+            "where": "Corridors that stop",
+            "answer": [
+              "Walk into a dead end on the left or right side. You land on the next piece in that direction.",
+              "Go outwards, then back inwards one row higher, and repeat. This takes you up the map.",
+              "Do not step on the dead end at the very top in the middle. It sends you back to the entrance."
+            ]
+          }
         ]
       },
       {
@@ -427,16 +1078,80 @@
           6
         ],
         "do": [
-          "Random floors."
+          "Random floors. Easy: Amenti Raven (Electricity), Fate Seeker (Ice), Blind Cupid (Wind), Avarice Bambino and Ardent Dancer (Fire).",
+          "Strength Beetle throws all elements and Light back. Use Dark or weapons.",
+          "Do not use weapons on Fate Seeker, and no Wind on Amenti Raven.",
+          "Spurious Book sometimes puts up a mirror against spells. Hit it with weapons then.",
+          "Save SP for the next floor. If it is below half, leave now and come back."
+        ],
+        "fights": [
+          {
+            "enemy": "Fate Seeker",
+            "tip": "Maragion hits everyone and knocks Chie down. Use Ice before it acts."
+          },
+          {
+            "enemy": "Strength Beetle",
+            "tip": "Power Charge and then Mighty Swing can kill in one hit. The target should guard."
+          },
+          {
+            "enemy": "Leading Idol",
+            "tip": "Mudo can end the game if it hits you. Use a Persona that blocks Dark or beat it with Electricity at once."
+          },
+          {
+            "enemy": "Anguish Basalt",
+            "tip": "Weapons do little. Hama, Mudo or Electricity ends the fight fast."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Leaf Pochette",
+            "where": "Dropped by Blind Cupid, Chapters 2 to 4",
+            "note": "Request Carbon Copy, Part 2, from 8/22. Reward: 3 Macca Leaves.",
+            "kind": "item"
+          },
+          {
+            "what": "Eternal Lamp",
+            "where": "Dropped by Amenti Raven, Chapters 2 to 4",
+            "note": "Request Acquire an Eternal Lamp, from 8/22. Reward: 30,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Chapter 7: turning crossroads",
         "do": [
-          "Every crossroads turns your view.",
-          "Hold on to your direction with the map and keep going north-west to the mini-boss Killing Hand (level 42).",
-          "Knock out its helper first, because it heals.",
-          "Open the chest behind the boss: it holds the Orb of Darkness."
+          "This floor always looks the same: a grid of crossroads. The middle of each crossing turns your view.",
+          "Keep left and go up to the top left corner, then east along the top corridor. The mini-boss door is on its north side.",
+          "After the fight open the chest behind the boss. Without it you cannot reach the last boss.",
+          "The stairs room lies on the right side of the map, near the top.",
+          "You have the key item now, so this is the best place to leave with a Goho-M."
+        ],
+        "fights": [
+          {
+            "enemy": "Killing Hand",
+            "tip": "It calls an Almighty Hand in the first turn. The helper heals with Diarama, so knock it out first with Ice. Killing Hand can call a new one, so then hit the boss with your strongest attacks. Deathbound hits everyone, so keep HP high."
+          },
+          {
+            "enemy": "Almighty Hand",
+            "tip": "Weapons do little to it. It has 284 HP, so two Ice spells are usually enough."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Crossroads that turn you",
+            "answer": [
+              "Do not step on the middle of a crossing. Walk along the wall and your direction stays the same.",
+              "If you were turned, look at the arrow on the map before you walk on."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Orb of Darkness",
+            "where": "Chapter 7, chest behind the mini-boss",
+            "note": "Needed for the door in Chapter 10.",
+            "kind": "key"
+          }
         ]
       },
       {
@@ -446,60 +1161,85 @@
           9
         ],
         "do": [
-          "Random floors.",
-          "Heal up before Chapter 10."
+          "Random floors. Easy: Beastly Gigas (Ice), Ardent Dancer (Fire), Leading Idol (Electricity).",
+          "Steel Machine has only 65 HP but takes almost no damage. Fight it with many small hits. It gives 3,400 experience.",
+          "Do not attack Protective Lexy blindly: one mirror throws weapons back, the other throws spells back.",
+          "Aim for level 45 to 50. Heal up before Chapter 10."
+        ],
+        "fights": [
+          {
+            "enemy": "Scarlet Turret",
+            "tip": "Mind Charge and then Agidyne can kill Chie in one hit. Let her guard and beat it first."
+          },
+          {
+            "enemy": "Beastly Gigas",
+            "tip": "Strong physical attacks and no magic. Knock it down with Ice and finish it."
+          },
+          {
+            "enemy": "Protective Lexy",
+            "tip": "Tetrakarn throws weapons back and Makarakarn throws spells back. Read its last move before you attack."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Culurium",
+            "where": "Dropped by Steel Machine, Chapters 8 and 9",
+            "note": "Request Extracurricular Activities, Part 2, from 9/20. Reward: 2 Mystical Scarabs.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Chapter 10: boss",
         "do": [
-          "The door only opens with the Orb of Darkness.",
-          "The boss (level 45) hides in a shell that you have to break first; it can build the shell again."
+          "The door only opens with the Orb of Darkness from Chapter 7.",
+          "Bring the Royal Jelly and Sedatives. Give the Bravery Vessel to your healer.",
+          "After the win the story waits until 9/16. Use August for friends and requests."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Mitsuo",
+            "tip": "He sits in a shell with 1,400 HP. Break it with your strongest attacks. Its bombs exhaust an ally: use Royal Jelly. After that, the colour of his wall shows his next element, so weak allies guard: red Fire, white Ice, blue Electricity, green Wind. Whisper, Chant and Prayer rebuild the shell, so hit hard then. Cure Fear at once, Ghastly Wail kills frightened allies."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Sealed door in Chapter 10",
+            "answer": [
+              "Use the Orb of Darkness from the chest in Chapter 7."
+            ]
+          }
         ]
       },
       {
-        "title": "Come back: optional boss in Chapter 10",
+        "title": "Come back: optional boss in Chapter 10 (from 8/13)",
         "do": [
-          "After the 8/12 deadline Escapist Soldier (level 47) waits in Chapter 10.",
-          "It resists physical attacks, so use magic.",
-          "Then look at the pile of skulls for the Gaia Sword."
+          "Climb all chapters again. The trick floors work as before.",
+          "Accept the requests from 8/22 and 9/20 first, so that you make this trip only once.",
+          "Take magic users such as Teddie, Kanji and Yukiko. Chie does little damage here.",
+          "After the win, look at the pile of skulls at the back wall. Your Courage goes up too."
+        ],
+        "fights": [
+          {
+            "enemy": "Escapist Soldier",
+            "tip": "Foul Breath and then Mudoon can kill you, so use a Persona that blocks Dark. Crazy Chain hits everyone and enrages, Mind Slice confuses. Keep Sedatives ready and use only magic."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gaia Sword",
+            "where": "Chapter 10, pile of skulls",
+            "note": "Sword for the protagonist. Only after you beat Escapist Soldier.",
+            "kind": "item"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Chapter 7, chest behind the mini-boss",
-        "what": "Orb of Darkness",
-        "note": "Needed for the door in Chapter 10.",
-        "kind": "chest"
-      },
-      {
-        "where": "Chapter 10, pile of skulls",
-        "what": "Gaia Sword",
-        "note": "Sword for the protagonist. Only after you beat Escapist Soldier.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests in Chapters 2, 4 and 6",
-        "what": "Paladin Armor",
-        "note": "Armour for the boys. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests in Chapters 1, 3, 5 and 8",
-        "what": "Charm Drape",
-        "note": "Armour for the girls, +5 Endurance. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests in Chapters 1, 4, 6 and 8",
-        "what": "Thief Dagger",
-        "note": "Yosuke's weapon. Needs a Chest Key.",
-        "kind": "locked"
       }
     ],
     "tips": [
-      "Without the Orb of Darkness you cannot reach the boss, so do not run past the chest in Chapter 7."
+      "Without the Orb of Darkness you cannot reach the boss, so do not run past the chest in Chapter 7.",
+      "On rainy days other Shadows appear: Rainy Castle, Rainy Pot, Rainy Sister 2 and Rainy Brother 2 have one weak element each and heal from or throw back the rest. Check before you attack.",
+      "Request items only drop after you have accepted the request.",
+      "8/12 is the last day. When you come back you go on from the last chapter you reached."
     ]
   },
   {
@@ -513,122 +1253,316 @@
       "Secret Lab"
     ],
     "summary": "You go down instead of up, and two key cards send you back and forth between B4F and B6F. One or two visits are enough.",
+    "plan": "You go down here. Two key cards send you from B4F to B6F, back to B4F and to B6F again. One or two visits are enough. Bring a Persona without any weakness for the last boss.",
+    "bring": [
+      "About 5 Royal Jelly against enervation and 5 Mouthwash against silence, both from Shiroku Store",
+      "More SP items than usual, because you walk B4F to B6F more than once",
+      "Goho-M and 3 Revival Beads",
+      "Two party members who can heal, for the last boss"
+    ],
     "steps": [
       {
-        "title": "In town, 9/16",
+        "title": "In town (9/16 and 9/17)",
         "do": [
-          "Talk to the girl in front of classroom 1-1, then to the girl on the 1st floor of the Practice Building.",
-          "Go to the policeman in the Shopping District, North, then to Chie at the Samegawa riverbank, and back to the same policeman."
+          "9/16: talk to the girl in front of classroom 1-1, then to the girl on the 1st floor of the Practice Building.",
+          "9/16: go to the policeman in the Shopping District, North, then to Chie at the Samegawa riverbank, and back to the same policeman.",
+          "9/17: talk to the policeman in the Shopping District, South. On other days he stands in the North: Monday, Wednesday and Friday North, Tuesday, Thursday and Saturday South.",
+          "Choose the answer about an unusual obsession, then the one about being treated like a child. The dungeon opens after that."
+        ]
+      },
+      {
+        "title": "B1F and B2F",
+        "do": [
+          "Random floors. Easy to knock down: Source Basalt and Inviting Nyogo (Fire), Flattering Hablerie and Mighty Beast (Ice), Insolent Basalt (Wind).",
+          "Many Shadows throw one element back: Source Basalt Ice, Inviting Nyogo Wind, Flattering Hablerie Fire, Insolent Basalt Electricity. Check with the analysis first.",
+          "Hama ends fights with Royal Dancer and Mighty Beast.",
+          "Look for the golden hand here. It is the best experience before December."
         ],
-        "puzzles": [
+        "fights": [
           {
-            "where": "B4F and B6F",
-            "answer": [
-              "B4F door locked, go down to B6F for the Research Card, back up to B4F for the mini-boss and the Leader Card, then through the door on B6F."
-            ]
+            "enemy": "Flattering Hablerie",
+            "tip": "Fire Break and then Agidyne can kill Chie or anyone else. Use Ice before it acts."
+          },
+          {
+            "enemy": "Mighty Beast",
+            "tip": "Crazy Chain hits everyone and puts them into a rage. Knock it down with Ice."
+          },
+          {
+            "enemy": "Furious Gigas",
+            "tip": "No weakness, and Akasha Arts hits everyone hard. High Counter can throw your weapons back, so use Ice or Electricity."
+          },
+          {
+            "enemy": "Opulent Hand",
+            "tip": "The rare golden hand, on B1F to B8F, 30,000 experience. Weapons, physical skills and Almighty spells work. Ice, Electricity and Wind heal it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Red Battlesuit",
+            "where": "Locked chests on B1F, B2F, B7F and B8F",
+            "note": "Armour for the boys, less physical damage.",
+            "kind": "locked"
+          },
+          {
+            "what": "Peach Battlesuit",
+            "where": "Locked chests on B1F and B7F",
+            "note": "Armour for the girls.",
+            "kind": "locked"
+          },
+          {
+            "what": "Death Scudetto",
+            "where": "Locked chests on B2F and B8F",
+            "note": "Kanji's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Chewing Soul",
+            "where": "Locked chests on B2F and B7F",
+            "note": "Restores 100 SP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Bead",
+            "where": "Locked chests on B1F",
+            "note": "Full HP for one ally.",
+            "kind": "locked"
+          },
+          {
+            "what": "Homunculus",
+            "where": "Normal chests on B1F to B8F",
+            "note": "Saves you once when Light or Dark would kill you. Keep them.",
+            "kind": "chest"
+          },
+          {
+            "what": "Crystal Ball",
+            "where": "Dropped by Constancy Relic, B1F and B2F",
+            "note": "Request Acquire a Crystal Ball, from 10/8. Reward: 35,000 yen.",
+            "kind": "item"
+          },
+          {
+            "what": "Proof of Passion",
+            "where": "Dropped by Furious Gigas, B1F to B4F",
+            "note": "Keep 3 for Desk Refurbishing, Part 3, from 9/29. Reward: Bead. They drop before you accept it.",
+            "kind": "item"
           }
         ]
       },
       {
-        "title": "In town, 9/17",
+        "title": "B3F",
         "do": [
-          "Talk to the policeman in the Shopping District, South.",
-          "Choose the answer about an unusual obsession, then the one about being treated like a child.",
-          "The dungeon opens after that."
-        ]
-      },
-      {
-        "title": "B1F to B3F",
-        "do": [
-          "Random floors.",
-          "Find the stairs down."
+          "Random floor. Easy: Flowing Sand and Red Sigil (Ice), Shallow Okina (Electricity), Dogmatic Tower (Wind).",
+          "Weapons and Electricity come back from Power Castle. Use Wind.",
+          "Collect Power Rocks now. They become rare once you accept the request for Fine Coal."
+        ],
+        "fights": [
+          {
+            "enemy": "Red Sigil",
+            "tip": "Maragion hits everyone. Fire and Electricity heal it, Light and Dark come back. Use only Ice."
+          },
+          {
+            "enemy": "Order Giant",
+            "tip": "Power Charge and then Blade of Fury can wipe out the team. Everyone guards. Hama or Electricity before that ends it."
+          },
+          {
+            "enemy": "Dismayed Panzer",
+            "tip": "No weakness. Mustard Bomb hits everyone and enervates. Use Fire or Ice, because Electricity and Wind do nothing."
+          },
+          {
+            "enemy": "Shallow Okina",
+            "tip": "Old One enervates your whole team. Knock it down before it acts."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Power Rock",
+            "where": "Dropped by Power Castle, B3F, B4F, B6F and B7F",
+            "note": "Sell 8 to Daidara for the request Find Me Something to Wear, from 10/12. Reward: Disco Fan for Yukiko.",
+            "kind": "item"
+          },
+          {
+            "what": "Fine Coal",
+            "where": "Dropped by Power Castle, B3F, B4F, B6F and B7F",
+            "note": "Request Acquire Fine Coal, from 10/9. Reward: 40,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "B4F: locked door",
         "do": [
-          "You cannot open this door yet.",
-          "Take the stairs and go on down."
+          "This floor always looks the same. You arrive on the left side.",
+          "The locked door in the main corridor needs a card that you do not have yet.",
+          "Take the stairs in the upper middle and go on down.",
+          "There are more chests at the far right end of the corridor and at the south end of the left corridor."
+        ]
+      },
+      {
+        "title": "B5F",
+        "do": [
+          "Random floor. Easy: Wild Drive (Electricity), Chaos Fuzz (Fire), Fierce Cyclops (weapons), Mind Dice and World Balance (Light or Dark).",
+          "All elements heal Fierce Cyclops. Weapons knock it down.",
+          "Fire is the only element that works on Chaos Fuzz. Everything else comes back."
+        ],
+        "fights": [
+          {
+            "enemy": "World Balance",
+            "tip": "Hamaon and Mudoon can kill you, and then the game is over. Use Light or Dark on it first: it gives 2,300 experience."
+          },
+          {
+            "enemy": "Wicked Turret",
+            "tip": "Mind Charge and then Magarudyne hits everyone. Knock it down with Electricity. It gives 3,330 experience."
+          },
+          {
+            "enemy": "Fierce Cyclops",
+            "tip": "Megidola hits everyone and cannot be blocked. Attack it first with weapons."
+          }
         ]
       },
       {
         "title": "B6F: Research Card",
         "do": [
-          "Open the chest here for the Research Card.",
-          "The door on this floor needs a different card."
+          "This floor always looks the same. You arrive at the top.",
+          "Go down the right side, then west along the bottom corridor to the chest in the far bottom left corner.",
+          "The stairs room is behind a locked door that needs the other card. Walk back up to B4F."
+        ],
+        "fights": [
+          {
+            "enemy": "Mach Wheel",
+            "tip": "Herculean Strike and Black Spot are strong physical attacks. Knock it down with Wind."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Locked door on B4F",
+            "answer": [
+              "Get the Research Card from the chest on B6F and use it on B4F."
+            ]
+          },
+          {
+            "where": "Locked door on B6F",
+            "answer": [
+              "Get the Leader Card from the chest behind the mini-boss on B4F and use it on B6F."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Research Card",
+            "where": "B6F, chest in the bottom left corner",
+            "note": "Opens the door on B4F.",
+            "kind": "key"
+          },
+          {
+            "what": "High-Speed Gear",
+            "where": "Dropped by Mach Wheel, B6F",
+            "note": "Request Acquire a High-Speed Gear, from 10/8. Reward: 3 Physical Mirrors.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Back up to B4F: mini-boss",
         "do": [
-          "The Research Card opens the door.",
-          "Dominating Machine (level 53) has no weakness, and when it starts to stand by it is getting ready to blow itself up.",
-          "Then take the Leader Card from the chest."
+          "Open the locked door with the Research Card. The mini-boss waits in the room at the lower right.",
+          "Take the Leader Card from the chest behind it.",
+          "If you are low, a Goho-M is fine now. You keep the card."
+        ],
+        "fights": [
+          {
+            "enemy": "Dominating Machine",
+            "tip": "Power Charge, then Herculean Strike hits everyone: all guard. Marakukaja or a mirror against physical attacks helps. When its HP is low it stands still for three turns and then blows itself up. Kill it before that, or guard with full HP."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Leader Card",
+            "where": "B4F, chest behind the mini-boss",
+            "note": "Opens the door on B6F.",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "B6F again, then B7F and B8F",
+        "title": "B6F again, B7F and B8F",
         "do": [
-          "The Leader Card opens the door on B6F.",
-          "Go on down and heal up before B9F."
+          "Open the door on B6F with the Leader Card. One chest stands in the room beside the stairs.",
+          "B7F and B8F are random. Hell Knight, Wicked Turret and Mind Dice give the best experience.",
+          "Easy: Elegant Mother (Fire), Jotun of Power (Electricity), Order Giant (Light or Electricity).",
+          "Aim for level 54 or more. Heal up before B9F, or leave and come back with full SP."
+        ],
+        "fights": [
+          {
+            "enemy": "Hell Knight",
+            "tip": "No weakness. Mudoon can kill you, so use a Persona that blocks Dark. Virus Wave poisons everyone."
+          },
+          {
+            "enemy": "Dominating Machine",
+            "tip": "It appears here as a normal Shadow. Rampage hits the whole team."
+          },
+          {
+            "enemy": "Mind Dice",
+            "tip": "Debilitate lowers everything for one ally, and Last Resort blows it up. Hama or Mudo ends it at once."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Branch Headband",
+            "where": "Dropped by Elegant Mother, B8F",
+            "note": "Request A Twin's Independence, from 10/9. Reward: Bead Chain.",
+            "kind": "item"
+          },
+          {
+            "what": "Training Shell",
+            "where": "Dropped by Wicked Turret, B5F to B8F",
+            "note": "Request Acquire a Training Shell, from 10/8. Raises Understanding and Diligence.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "B9F: boss",
         "do": [
-          "Shadow Naoto (level 55) uses all elements and goes for weaknesses.",
-          "Bring a Persona without any."
+          "Your own Persona should have no weakness. The boss uses all elements and goes for weak points.",
+          "Do not rely on Fire, the boss resists it.",
+          "After the win the story waits until the beginning of November."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Naoto",
+            "tip": "Element Zero takes away your defense against elements. Guard for about three turns when that happens. Galgalim Eyes leaves an ally with 1 HP and enervates: heal and use Royal Jelly at once. Mute Ray takes away spells: use Mouthwash. Remove Heat Riser with Dekaja. Two healers make this fight safe."
+          }
         ]
       },
       {
-        "title": "Come back: optional boss",
+        "title": "Come back: optional boss on B9F (from 10/6)",
         "do": [
-          "After the rescue Extreme Vessel (level 57) waits on the lowest floor.",
-          "It is weak to Wind.",
-          "Then look at the operating table for Algernon."
+          "It appears after the rescue. You have to go down from B1F again.",
+          "Some guides give 10/12 as the first day. If it is not there yet, wait a few days.",
+          "Accept the requests from 9/29 to 10/12 first. All of their items drop on the way.",
+          "After the win, look at the operating table."
+        ],
+        "fights": [
+          {
+            "enemy": "Extreme Vessel",
+            "tip": "Knock it down with Wind from Yosuke. After Power Charge or Mind Charge everyone guards. Virus Wave poisons the team. Leave Yukiko out, because Mabufudyne knocks her down."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Algernon",
+            "where": "B9F, operating table",
+            "note": "Naoto's weapon, +5 to all stats. Only after you beat Extreme Vessel.",
+            "kind": "item"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "B6F, chest",
-        "what": "Research Card",
-        "note": "Opens the door on B4F.",
-        "kind": "chest"
-      },
-      {
-        "where": "B4F, chest after the mini-boss",
-        "what": "Leader Card",
-        "note": "Opens the door on B6F.",
-        "kind": "chest"
-      },
-      {
-        "where": "B9F, operating table",
-        "what": "Algernon",
-        "note": "Naoto's weapon, +5 to all stats. Only after you beat Extreme Vessel.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests on B2F",
-        "what": "Red Battlesuit",
-        "note": "Armour for the boys, less physical damage. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on B1F and B7F",
-        "what": "Peach Battlesuit",
-        "note": "Armour for the girls. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on B8F",
-        "what": "Death Scudetto",
-        "note": "Kanji's weapon. Needs a Chest Key.",
-        "kind": "locked"
       }
     ],
     "tips": [
-      "You pass B4F to B6F more than once, so bring a few extra SP items."
+      "You pass B4F to B6F more than once, so bring a few extra SP items.",
+      "10/5 is the last day.",
+      "The items for the Void Quest requests from 8/22 and 9/20 can be fetched on the same day, before you come here.",
+      "On rainy days other Shadows appear. Rainy Brother 1 falls to Electricity only, Rainy Sister 1 and Raindrop Musha to Fire, Rainbow Twins to Ice.",
+      "When you come back you go on from the last floor you reached."
     ]
   },
   {
@@ -643,23 +1577,144 @@
     ],
     "spoiler": true,
     "summary": "No puzzles and nothing to find out in town, but the enemies are a clear step up. One or two visits.",
+    "plan": "No puzzles and nothing to find out in town, but the Shadows are a clear step up and many of them heal from or throw back an element. One or two visits. The boss at the end is long, so bring many items.",
+    "bring": [
+      "Physical and elemental skills for everyone. No single element works on every floor",
+      "Magic Mirrors, or Makarakarn on your Persona, for the bosses on 7F and 10F",
+      "Coloured Paprika from the garden. Each one makes the whole team resist one element for three turns",
+      "Macca Leaves, Revival Beads and SP items"
+    ],
     "steps": [
       {
-        "title": "Before you enter",
+        "title": "Before you enter (11/6)",
         "do": [
-          "The dungeon opens by itself on 11/6.",
-          "No information is needed."
+          "The dungeon opens by itself on 11/6. No information is needed.",
+          "11/20 is the last day. Your team members' links do not move forward during this time, so there is little reason to wait.",
+          "Fetch the open laboratory requests from 9/29 to 10/12 on the same day if you still miss some."
         ]
       },
       {
-        "title": "1F to 6F",
+        "title": "1F to 3F",
         "floors": [
           1,
+          3
+        ],
+        "do": [
+          "Random floors, blue fog. Easy to knock down: Finicky Papillon and Carnal Snake (Ice), Growth Relic and Dark Eagle (Fire), Perpetual Sand (Electricity).",
+          "Curse Dice blocks all four elements. Hama or Mudo ends the fight, and it gives 2,410 experience.",
+          "Weapons knock down Maniacal Book, but do not use Electricity on it.",
+          "Do not use Electricity on Apostate Tower or Wind on Brave Wheel. It heals them."
+        ],
+        "fights": [
+          {
+            "enemy": "Dark Eagle",
+            "tip": "Evil Smile frightens your team and Ghastly Wail then kills everyone who is frightened. Beat it first."
+          },
+          {
+            "enemy": "Prime Magus",
+            "tip": "Mind Charge and then Maragidyne hits everyone very hard. Guard, or beat it before that."
+          },
+          {
+            "enemy": "Apostate Tower",
+            "tip": "Its Break skills take away your resistance, then Mazionga follows. Knock it down with Wind at once."
+          },
+          {
+            "enemy": "Luxury Hand",
+            "tip": "The rare golden hand, on 1F to 9F, 34,000 experience. Fire, Ice and Electricity heal it. Use weapons and Almighty spells."
+          },
+          {
+            "enemy": "Maniacal Book",
+            "tip": "Tetrakarn and Makarakarn throw weapons or spells back. Read its last move before you attack."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Amaterasu Hitoe",
+            "where": "Locked chests on 1F, 3F, 5F and 7F",
+            "note": "Armour for the girls.",
+            "kind": "locked"
+          },
+          {
+            "what": "Tsukuyomi Noshi",
+            "where": "Locked chests on 2F, 4F, 6F and 8F",
+            "note": "Armour for the boys, +5 to all stats.",
+            "kind": "locked"
+          },
+          {
+            "what": "Strega Claw",
+            "where": "Locked chests on 3F, 5F, 7F and 9F",
+            "note": "Teddie's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Animal Guide",
+            "where": "Dropped by Prime Magus, 1F and 2F",
+            "note": "Request The Girl on the Rooftop, Part 2, from 11/22. Reward: Mokoi Doll.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "4F: scene",
+        "floors": [
+          4,
+          4
+        ],
+        "do": [
+          "This floor always looks the same. Only a scene plays here, there is no boss.",
+          "Go south, through the door on the east side, then up the right side and round the north corridor to the stairs in the centre.",
+          "A small room off the top corridor holds a chest."
+        ]
+      },
+      {
+        "title": "5F and 6F",
+        "floors": [
+          5,
           6
         ],
         "do": [
-          "Random floors.",
-          "Find the way up."
+          "Random floors, yellow fog. Easy: Reckless Okina (Electricity), Dry Dexy and Chaos Cyclops (Fire), Devoted Cupid (Ice), Stasis Giant (Wind).",
+          "Hama ends fights with Phantom Lord.",
+          "Never hit Angry Table with weapons, they come back. Use Wind.",
+          "Light and Dark come back from Light Balance. It has no weakness, so use your strongest attacks."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom Lord",
+            "tip": "Mind Charge and then Megido hits everyone and cannot be blocked. Beat it first."
+          },
+          {
+            "enemy": "Light Balance",
+            "tip": "Mahama and Mamudo can kill several of you at once, and the game ends when you fall. Carry a Homunculus or a Persona that blocks both."
+          },
+          {
+            "enemy": "Angry Table",
+            "tip": "Valiant Dance enrages the whole team, and then everyone hits it with weapons and hurts himself. Knock it down first."
+          },
+          {
+            "enemy": "Intrepid Knight",
+            "tip": "It appears in fights with a red Shadow. It resists weapons and gives 5,060 experience. Use Electricity."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "Locked chests on 5F",
+            "note": "Restores all HP and SP of the whole team. Save it for the last dungeon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Classy Lumber",
+            "where": "Dropped by Angry Table, 5F to 7F",
+            "note": "Request Desk Refurbishing, Part 4, from 11/22. Reward: 3 Assault Signals.",
+            "kind": "item"
+          },
+          {
+            "what": "Modest Lamp",
+            "where": "Dropped by Phantom Lord, 5F to 7F",
+            "note": "Request Acquire a Modest Lamp, from 11/22. Reward: 45,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -669,8 +1724,16 @@
           7
         ],
         "do": [
-          "World Balance (level 63) stands in front of the way up, so you have to beat it.",
-          "It has no weakness and uses strong magic of all four elements."
+          "This floor always looks the same. Go through the door north of you into the big room in the middle.",
+          "The mini-boss stands in front of the way up, so you have to beat it.",
+          "Afterwards go west and north to the stairs. There is a chest room at the south end of that corridor.",
+          "This is a good place to leave with a Goho-M and save."
+        ],
+        "fights": [
+          {
+            "enemy": "World Balance",
+            "tip": "It always does Mind Charge and then one strong spell on one ally, in this order: Fire, Ice, Electricity, Wind. The weak ally guards on that turn. A Magic Mirror or Makarakarn throws the spell back and almost wins the fight alone."
+          }
         ]
       },
       {
@@ -680,8 +1743,42 @@
           9
         ],
         "do": [
-          "Random floors.",
-          "Heal up before 10F."
+          "Random floors, orange fog. The best experience before January: Intrepid Knight (Electricity), Hallowed Turret (Ice or Light), Minotaur IV.",
+          "Easy: Conviction Sword (Wind), Natural Dancer (Dark), Blossom Nyogo (Ice).",
+          "Collect 8 Bloody Hides from Jotun of Blood now. A January request needs them, and they drop before you accept it.",
+          "Aim for level 64 or more, then leave with a Goho-M, save, and start 10F with full SP."
+        ],
+        "fights": [
+          {
+            "enemy": "Hallowed Turret",
+            "tip": "Weapons come back. Mahamaon can kill several of you at once, and after Mind Charge comes Ziodyne. Knock it down first."
+          },
+          {
+            "enemy": "Minotaur IV",
+            "tip": "No weakness. Vile Assault hits a fallen ally even harder, so heal at once."
+          },
+          {
+            "enemy": "Jotun of Blood",
+            "tip": "Agidyne and Bufudyne hit one ally each. It has no weakness and resists Fire and Ice."
+          },
+          {
+            "enemy": "Blossom Nyogo",
+            "tip": "Blade of Fury hits everyone several times. Knock it down with Ice."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bloody Hide",
+            "where": "Dropped by Jotun of Blood, 8F and 9F",
+            "note": "Sell 8 to Daidara for Vidar's Boots. You need them for the request Show Me Some Cute Slippers, from 1/17.",
+            "kind": "item"
+          },
+          {
+            "what": "Old Ore",
+            "where": "Dropped by Revelation Pesce, 6F to 9F",
+            "note": "Request Acquire an Old Ore, from 11/22. Reward: Spirit Radio.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -691,59 +1788,73 @@
           10
         ],
         "do": [
-          "Kunino-sagiri (level 65) strengthens itself in one element and gets weaker in another, so watch what it uses.",
-          "When its HP is low it takes control of your party for a few turns: guard until they are back."
+          "Do not bring party members who are weak to each other. Under the boss's control they hit each other.",
+          "Take all four elements with you, for example yourself, Yukiko, Teddie and Naoto.",
+          "After the win the story goes on by itself on 12/3."
+        ],
+        "fights": [
+          {
+            "enemy": "Kunino-sagiri",
+            "tip": "Below three quarters of its HP it makes one element much stronger and the others weak. Guard the first turn after that, then use the same element yourself. At half HP it takes over one ally, at a quarter all three. You cannot cure this: guard for two or three turns with a Persona that resists a lot. Near the end heavy Almighty attacks follow, so keep HP full."
+          }
         ]
       },
       {
-        "title": "Come back: optional boss on 10F",
+        "title": "Come back: optional boss on 10F (from 11/22)",
         "floors": [
           10,
           10
         ],
         "do": [
-          "Later you can return for Lost Okina (level 67).",
-          "It blocks physical attacks and absorbs Ice, so attack with Fire, Electricity and Wind.",
-          "A weak Ice attack, such as Dry Ice, makes it lose its turn.",
-          "Then look at the statues near the entrance of the room for the Chakra Ring."
+          "Accept the four requests from 11/22 first. All of their items drop on the way up.",
+          "Buy Ice Cubes or Dry Ice at Shiroku Store. They make this fight easy.",
+          "Get the ring before January. It halves the SP cost of magic for the rest of the game."
+        ],
+        "fights": [
+          {
+            "enemy": "Lost Okina",
+            "tip": "A weak Ice attack such as Ice Cube or Dry Ice makes him lose his turn. Do it every turn and let the others attack with Fire, Electricity and Wind. Strong Ice only heals him. If he does act, Megidola follows when he knocks somebody down."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Chakra Ring",
+            "where": "10F, statues near the entrance of the boss room",
+            "note": "Halves the SP cost of magic. Only after you beat Lost Okina.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "New Game Plus",
+        "title": "New Game Plus: extra opponent on 10F (3/20)",
+        "floors": [
+          10,
+          10
+        ],
         "do": [
-          "In a later playthrough an extra, very hard opponent waits on 10F on 3/20."
+          "Only in a later playthrough. You need the Empress link at the maximum and all optional bosses beaten.",
+          "On 3/20 visit the Velvet Room for the Aqua Invitation, then go to 10F."
+        ],
+        "fights": [
+          {
+            "enemy": "Margaret",
+            "tip": "The hardest fight of the game. She acts twice per turn. After 50 actions, about 25 turns, she ends it with 9,999 damage. Do not wear the Omnipotent Orb, or she does it at once. She uses Fire, Ice, Electricity and Wind in this order and heals from the element she just used. After Mind Charge everyone guards."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Aqua Invitation",
+            "where": "Velvet Room, 3/20, New Game Plus",
+            "kind": "key"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "10F, statues",
-        "what": "Chakra Ring",
-        "note": "Halves the SP cost of magic. Only after you beat Lost Okina.",
-        "kind": "item"
-      },
-      {
-        "where": "Locked chests on several floors",
-        "what": "Amaterasu Hitoe",
-        "note": "Armour for the girls. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on several floors",
-        "what": "Tsukuyomi Noshi",
-        "note": "Armour for the boys, +5 to all stats. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests on several floors",
-        "what": "Strega Claw",
-        "note": "Teddie's weapon. Needs a Chest Key.",
-        "kind": "locked"
       }
     ],
     "tips": [
-      "Do not fight Kunino-sagiri with party members who are weak to each other: under its control they hit each other.",
-      "Get the Chakra Ring before the next dungeon if you can. It makes the rest of the game much easier."
+      "Get the Chakra Ring before the next dungeon if you can. It makes the rest of the game much easier.",
+      "The colour of the fog shows how high you are: blue on 1F to 3F, yellow on 4F to 6F, orange on 7F to 9F.",
+      "On rainy days Raindrop Castle and Rain Wind Musha appear. Only Wind hurts the Castle well. Fire and Electricity come back from the Musha, so use weapons.",
+      "Homunculus saves you once from Light and Dark death attacks. Keep one in the bag on every floor here."
     ]
   },
   {

@@ -48,6 +48,8 @@ import com.persona.companion.ui.components.notSpoken
 import com.persona.companion.ui.theme.*
 import com.persona.companion.data.ClassroomAnswerLoader
 import com.persona.companion.models.DayGuideMonth
+import com.persona.companion.models.Dungeon
+import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.components.CalendarMarker
 import com.persona.companion.ui.components.MonthCalendar
 import com.persona.companion.ui.components.TodayCard
@@ -56,6 +58,7 @@ import com.persona.companion.data.SocialLinkLoader
 import com.persona.companion.models.LinkRules
 import com.persona.companion.models.SocialLink
 import com.persona.companion.utils.DayPlanner
+import com.persona.companion.utils.DungeonGuide
 import com.persona.companion.utils.JsonLoader
 import com.persona.companion.utils.LinkAvailability
 import com.persona.companion.utils.LinkForecast
@@ -85,7 +88,8 @@ private data class GuideContent(
     val months: List<DayGuideMonth>,
     val timeline: List<PlannedDay>,
     val links: List<SocialLink>,
-    val linkRules: LinkRules?
+    val linkRules: LinkRules?,
+    val dungeons: List<Dungeon>
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,6 +102,7 @@ fun DayByDayGuideScreen(
     onOpenRequests: () -> Unit,
     onOpenLink: (String) -> Unit,
     onOpenRoute: () -> Unit,
+    onOpenDungeon: (String) -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -116,7 +121,8 @@ fun DayByDayGuideScreen(
                 loaded,
                 DayPlanner.buildTimeline(loaded, questions, crosswords, JsonLoader.loadTvQuizzes(context, gameId)),
                 links,
-                JsonLoader.loadLinkRules(context, gameId)
+                JsonLoader.loadLinkRules(context, gameId),
+                JsonLoader.loadDungeons(context, gameId)
             )
         }
     }
@@ -136,6 +142,8 @@ fun DayByDayGuideScreen(
     val linkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
+    val dungeonSteps by userPrefs.dungeonStepsFlow.collectAsState(initial = userPrefs.getDungeonSteps())
+    val spoilers = rememberSpoilerGuard()
     val noSpoilers by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val savedDate = currentDays[gameId]
     // Opened from the Calendar: show that day first
@@ -323,6 +331,10 @@ fun DayByDayGuideScreen(
                                 irregularLinks = irregularLinks,
                                 route = routePlan?.visits.orEmpty().filter { it.date == day.date },
                                 dungeonDay = day.date in routePlan?.dungeon.orEmpty(),
+                                dungeon = remember(content, day.date, dungeonSteps, spoilers) {
+                                    DungeonGuide.current(gameId, content?.dungeons.orEmpty().filterNot { spoilers.hidesDungeon(gameId, it) }, day.date, dungeonSteps)
+                                },
+                                onOpenDungeon = onOpenDungeon,
                                 routeName = { visibleNames[it] },
                                 onOpenRoute = onOpenRoute,
                                 linkWord = if (seriesId == "p5") "Confidant" else "Social Link",

@@ -20,10 +20,6 @@
     "steps": [
       {
         "title": "Story visits (4/11, 4/12, 4/15)",
-        "floors": [
-          4,
-          11
-        ],
         "do": [
           "These three visits run on a fixed route. Free exploration starts on 4/18.",
           "The fight against three Two-Horned Beasts on 4/12 cannot be won. Do not spend SP on it.",
@@ -518,155 +514,423 @@
       "Madarame's Palace"
     ],
     "summary": "A museum full of laser grids, paintings you can walk through and fake pictures. The game sends you home twice, so plan on three infiltration days before the calling card, plus the boss day. 5/16 is a short story visit.",
+    "plan": "Three visits plus the boss day, because the game sends you home twice. Visit 1 ends at the Central Garden, visit 2 is forced on the next day, visit 3 secures the route. 5/16 is a short story visit.",
+    "bring": [
+      "4 lockpicks. Have one ready for the story visit on 5/16, and keep one for the last chest with the Saint's Tunic",
+      "Arginade and Water of Rebirth for SP on the long third visit",
+      "Relax Gel and medicine from the clinic",
+      "A Persona with Agi for the forced fight on the second visit",
+      "A Persona with Mabufu. It clears the Koppa Tengu groups"
+    ],
     "steps": [
       {
-        "title": "Museum entrance and SP Exhibition Room",
+        "title": "Story visit (5/16)",
         "do": [
-          "Climb the truck to get in.",
-          "Open the two chests beside the brochure rack on 5/16, before Shadows guard the room.",
-          "From 5/18 lasers block the way: jump over or slide under them, and unlock the door that leads back as a shortcut."
+          "Climb the truck at the entrance and jump over the wall.",
+          "Go right to the fountain, hop over the pedestals and climb on to the roof. Avoid the guard. One window stands open.",
+          "Drop in, examine the paintings and go north through the rooms, then south to the portrait of Yusuke.",
+          "Go west into the reception hall. Open both chests today: from 5/18 on, Shadows guard this room.",
+          "Take the brochure from the glittering stand, then touch the big sculpture in the round hall. The visit ends there."
         ],
-        "puzzles": [
+        "loot": [
           {
-            "where": "Treasure Hall security room, code from the Madarame statue",
-            "answer": [
-              "1120"
-            ]
+            "what": "Training Whip, Pearl, Snuff Soul",
+            "where": "SP Exhibition Room, south-west corner of the reception hall",
+            "note": "Ann melee weapon, attack 66. Snuff Soul restores 50 SP",
+            "kind": "locked"
           },
           {
-            "where": "Treasure Hall Gallery, linked paintings",
-            "answer": [
-              "Enter the desert painting, go right, go through the red gate and jump out of the green rock painting at the right to press switch 1.",
-              "Go back in, climb the rock to return to the desert, then go right twice to the sea painting.",
-              "Jump out from the boat and press switch 2.",
-              "Start again from the desert, go through the gate, climb the rock and jump out of the new painting at its right end."
-            ]
+            "what": "Protect Mask",
+            "where": "SP Exhibition Room, south-east corner of the reception hall",
+            "note": "Accessory, sometimes evades Curse",
+            "kind": "chest"
           },
           {
-            "where": "Golden stairs, which Sayuri is real",
-            "answer": [
-              "Room with two: the red one on the right.",
-              "Room with a row of them: the third one, with a tree branch behind her.",
-              "Last room: ignore the upper ones and take the one at the bottom of the stairs on the south side, by the blue door."
-            ]
+            "what": "Museum Brochure 1",
+            "where": "Stand in the reception hall",
+            "note": "Shows the first half of the map",
+            "kind": "key"
           }
+        ]
+      },
+      {
+        "title": "SP Exhibition Room (from 5/18)",
+        "do": [
+          "Use the same roof window. Lasers now cross the rooms. Pass only where there are two beams or fewer: slide under or jump over.",
+          "Guards cannot see through the lasers. Wait behind a gate, then strike when they turn away.",
+          "Go north through the room with the partition walls and ambush its guards one by one.",
+          "In the hallway behind it unlock the door on the east side. It skips the laser rooms on later trips.",
+          "Go through the reception hall and past the big sculpture to the north door."
         ]
       },
       {
         "title": "1st Exhibition Room",
         "do": [
-          "The first safe room is at the end of the hallway past the big fountain sculpture.",
-          "Chests are in the north-east and south-west corners of the room behind it."
-        ]
+          "The west door behind the sculpture is locked. Follow the hallway east and north to the safe room.",
+          "In the big room behind it, one chest stands in the north-east corner, one in the south-west part behind a partition.",
+          "Leave on the west side. Go south first and unlock the door you saw before, then take the stairs in the north."
+        ],
+        "loot": [
+          {
+            "what": "Straw Doll",
+            "where": "North-east corner of the room, above the safe room",
+            "note": "Can kill one enemy with Curse",
+            "kind": "chest"
+          },
+          {
+            "what": "Muscle Anklet",
+            "where": "South-west part of the room",
+            "note": "Accessory, Strength +2",
+            "kind": "chest"
+          }
+        ],
+        "rest": "1st Exhibition Room safe room"
       },
       {
         "title": "2nd Exhibition Room, gold vase",
         "do": [
-          "The party is split up.",
-          "Free Ann with the button behind the partition, Ryuji with the button behind the crooked painting, and Morgana from the security room reached through the vent.",
-          "Then touch the vase and beat Regent (weak to Psy and Nuclear, physical hits do little)."
+          "Walk past the gold vase. Lasers split the party and Joker is alone.",
+          "Free the others, see Puzzles. Attack only from behind while you are alone.",
+          "When all are back, touch the vase to start the fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Regent D",
+            "tip": "A Psy or Nuclear skill knocks it down at once: Makami with Frei works. Otherwise Joker and Morgana try Lucky Punch for a critical hit, and Rebellion raises the chance. Talk to it when it is down to take it as a Persona."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Free the team",
+            "answer": [
+              "Ann: climb the storage boxes on the south-east side, drop down behind the guard and press the button behind the partition.",
+              "Ryuji: climb back up and cross to the north side. Third Eye shows footprints to a crooked painting: move it and press the button behind it.",
+              "The open button near the crates only calls a Shadow. Leave it alone.",
+              "Morgana: climb the crates in the north-west and take the vent into the security office.",
+              "Use the computer, step out of the south door to hear the guards, then use the computer again."
+            ]
+          },
+          {
+            "where": "Security office computer",
+            "answer": [
+              "07734, hello upside down. The game fills it in once you have heard the guards"
+            ]
+          }
         ]
+      },
+      {
+        "title": "2nd Exhibition Room, restrooms",
+        "do": [
+          "Follow the hallway east. Lasers block the way north, so climb the ledge in the wall and ambush the Shadow in the lounge.",
+          "The women in the lounge with the round sofa see you from far away. Go into cover early.",
+          "Two restrooms are on the east side. The southern one, for women, has a chest.",
+          "Leave the lounge to the north and turn right for the safe room."
+        ],
+        "loot": [
+          {
+            "what": "Ice Ring",
+            "where": "Women's restroom beside the lounge",
+            "note": "Accessory, a little less Ice damage",
+            "kind": "chest"
+          }
+        ],
+        "rest": "2nd Exhibition Room safe room"
       },
       {
         "title": "2nd Exhibition Room, trapped gallery",
         "do": [
-          "Electric barriers close behind you and three guards appear.",
-          "The button that ends it is behind a crooked painting.",
-          "The Central Garden safe room is the end of this visit."
+          "Follow the long hallway west. Take the stairs in the north: the upper dead end has a chest, the lower one only things to smash.",
+          "Go down again and on to the gallery. Electric barriers close behind you and three guards appear. Take cover at once.",
+          "Beat the guards and open the chest at the west end.",
+          "Use Third Eye to find the crooked painting on one of the columns. The button behind it ends the trap.",
+          "Leave through the golden door in the north."
+        ],
+        "loot": [
+          {
+            "what": "Physical Ointment",
+            "where": "Dead end up the stairs, north branch",
+            "note": "Reflects one physical attack. Good for the boss",
+            "kind": "chest"
+          },
+          {
+            "what": "Exorcism Water",
+            "where": "West end of the gallery",
+            "note": "Removes debuffs from the team",
+            "kind": "chest"
+          }
         ]
+      },
+      {
+        "title": "Central Garden, end of the first visit",
+        "do": [
+          "Follow the hallway north to the folding doors and watch the scene. The way is closed for today.",
+          "Go into the safe room in the south so you can travel there later, then leave.",
+          "The next day after school you must come back, so prepare first: put a Fire Persona on Joker."
+        ],
+        "rest": "Central Garden safe room"
       },
       {
         "title": "Second visit, Joker and Ryuji",
         "do": [
-          "Beat the Nue guard (weak to Fire) and use the terminal.",
-          "On the way out you fight Ippon-Datara with four Koppa Tengu (weak to Ice).",
-          "You are sent home afterwards."
+          "Walk through the open doors into the Treasure Hall. A guard blocks the way.",
+          "After the fight enter the security room on the west side and use the computer.",
+          "Heal up, then go back through the museum to the sculpture hall. A second fight waits there, then the game sends you home."
+        ],
+        "fights": [
+          {
+            "enemy": "Nue",
+            "tip": "Only Joker and Ryuji fight. Joker casts Agi every turn, lowers its defense with Rakunda once and keeps the All-out Attacks going. Ryuji casts Tarukaja on Joker. Its Skull Cracker can confuse: heal early."
+          },
+          {
+            "enemy": "Ippon-Datara Koppa Tengu x4",
+            "tip": "Clear the four Koppa Tengu first with Bufu and Mabufu from Joker and Yusuke. Ann lowers the attack of the big one with Tarunda. It throws Wind back, so finish it with physical attacks."
+          }
         ]
       },
       {
-        "title": "Treasure Hall Lounge",
+        "title": "Treasure Hall Lounge, entrance",
         "do": [
+          "Set your party in the menu, then travel to the Central Garden safe room and go north.",
           "Take the second brochure north of the big Madarame statue.",
-          "Slip through the laser maze to the giant painting on the north wall, walk to the left picture and jump out to reach a vent.",
-          "Unlock the door there, then beat Shiki-Ouji (level 16, weak to Nuclear, physical and guns do nothing).",
-          "Read the statue for the code."
+          "At the split go west to the barred door. The locked chest is in the corner beside it."
+        ],
+        "loot": [
+          {
+            "what": "Museum Brochure 2",
+            "where": "Stand north of the Madarame statue",
+            "note": "Shows the rest of the map and the Treasure",
+            "kind": "key"
+          },
+          {
+            "what": "Wind Ring, Pearl, Snuff Soul",
+            "where": "South-west corner of the lounge, beside the barred door",
+            "note": "A little less Wind damage. Snuff Soul restores 50 SP",
+            "kind": "locked"
+          }
         ]
       },
       {
-        "title": "Treasure Hall Gallery",
+        "title": "Treasure Hall Lounge, laser maze",
         "do": [
-          "Walk through the linked paintings and press two switches outside them (see Puzzles)."
+          "Go east. Lasers close the hallway in front of you, so turn north into the room with the two patrols and take the chest.",
+          "Leave through the north door and go west into the big hall. There is no cover here: strike when a guard shows its back.",
+          "Leave Third Eye on and slide through the gates to the south-west part of the hall for a chest.",
+          "Go to the giant painting on the north wall and walk in. Go left into the next picture, to its left end, and jump out on to the ledge.",
+          "Follow the ledge to the vent, crawl through and take the left way at the split.",
+          "Open the chest and unlock the barred door to the south. Go back to the Central Garden safe room and save before you go north."
+        ],
+        "loot": [
+          {
+            "what": "Sacramental Bread",
+            "where": "Room with two patrols on the east side",
+            "kind": "chest"
+          },
+          {
+            "what": "Hiranya",
+            "where": "South-west part of the laser hall",
+            "note": "Cures ailments of one ally",
+            "kind": "chest"
+          },
+          {
+            "what": "Zodiac Charm",
+            "where": "Behind the vent, beside the barred door",
+            "note": "Accessory, Luck +2",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Treasure Hall Lounge, security room",
+        "do": [
+          "Go through your new shortcut and north to the guard in front of the security room.",
+          "After the fight open the locked chest on the north-east side of the room, then use the computer. It asks for a password.",
+          "Go back south to the shortcut door and listen to the two guards behind it, then beat them.",
+          "Read the big Madarame statue in the entrance hall. Return to the computer and enter the code.",
+          "All lasers and grates in the area are gone now. The guards see much farther than before.",
+          "Go to the room on the east side. The safe room is at its north end, the way on is the east door."
+        ],
+        "fights": [
+          {
+            "enemy": "Shiki-Ouji",
+            "tip": "Physical attacks, guns and Curse do nothing. Use magic from everyone. Frei from Makami knocks it down for an All-out Attack. It enrages your team, so do not let anyone get low. Lower its attack with Tarunda."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Security room computer",
+            "answer": [
+              "1120. You read it at the big Madarame statue"
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Media",
+            "where": "Reward for the fight at the security room",
+            "note": "Skill card, heals the whole team",
+            "kind": "item"
+          },
+          {
+            "what": "Bold Eyepatch, Amethyst, Straw Doll",
+            "where": "North-east side of the security room",
+            "note": "Accessory, sometimes evades physical attacks",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Treasure Hall Lounge safe room"
+      },
+      {
+        "title": "Treasure Hall Gallery, linked paintings",
+        "do": [
+          "The south door leads nowhere. Go north and round the upper walkway, then jump down to the desert painting.",
+          "Walk through the paintings, see Puzzles.",
+          "Stay away from the giant octopus in the sea painting: it throws you down to a strong Shadow."
+        ],
+        "puzzles": [
+          {
+            "where": "Linked paintings",
+            "answer": [
+              "Enter the desert painting and go right. In the next one go through the red gate into the green rock painting.",
+              "Jump out at its right side and press switch 1.",
+              "Go back in, climb the rock on the left and return to the desert.",
+              "Go right, pass the red gate and go on to the sea painting.",
+              "Jump out at the middle of the net that hangs from the boat and press switch 2.",
+              "Drop down to the desert. Go right, through the red gate, and climb the rock.",
+              "You are in the new painting. Jump out at its right end."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Treasure Hall Gallery, lounge",
+        "do": [
+          "Follow the hallway east. Beat the guards one by one from behind the couches and take the chest.",
+          "Go down the ramp. A Shadow hides in the women's restroom. The men's restroom has a chest.",
+          "Leave through the door in the north."
+        ],
+        "loot": [
+          {
+            "what": "Snuff Soul",
+            "where": "First room after the paintings",
+            "note": "Restores 50 SP",
+            "kind": "chest"
+          },
+          {
+            "what": "Straw Doll",
+            "where": "Men's restroom",
+            "note": "Can kill one enemy with Curse",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "Golden stairs",
         "do": [
-          "Pick the real Sayuri in each room to turn a blue doorway gold; a wrong one starts a fight.",
-          "Third Eye does not help here."
+          "Follow the path north and jump down. Go right for the chest, then climb the ledge and ambush the Shadow.",
+          "Go through the blue doorway, then through the next blue doorway at the foot of the stairs.",
+          "Pick the real Sayuri in each room, see Puzzles. It turns a blue doorway gold. A wrong one starts a fight.",
+          "After the last one you are back at the first stairs. Go down this time and through the gold doorway.",
+          "Follow the path west for one more chest, then go north."
+        ],
+        "puzzles": [
+          {
+            "where": "Golden stairs, which Sayuri is real",
+            "answer": [
+              "Room with two: the red one on the right. The gold doorway is up on the ledge to the left.",
+              "Room with a row of them: the third one from the left, with a tree branch behind her. Go through the gold doorway on the right.",
+              "Last room: ignore the upper ones and walk to the end. Drop down beside the blue door. The real one stands there at the bottom of the stairs.",
+              "Third Eye does not help here. Look at the background and the hair in front of her shoulder."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Witch Amulet",
+            "where": "First area, to the right after you jump down",
+            "note": "Accessory, Magic +2",
+            "kind": "chest"
+          },
+          {
+            "what": "Crimson Ring",
+            "where": "Last area, west end of the path behind the gold doorway",
+            "note": "Accessory, a little less Fire damage",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Main Treasure Hall",
+        "title": "Main Treasure Hall, security room",
         "do": [
-          "Open the safe room on the west side and try every option on the terminal north of it (Makami attack, weak to Electric).",
-          "The shutter on the east side opens.",
-          "Follow that hallway past the balcony chest to the last safe room, cross the rafters to see the Treasure, then go back and pull the lever to finish the route."
+          "Watch the scene, then go west to the safe room and save.",
+          "Go north into the security room and try every option on the computer. This starts a fight.",
+          "The shutter on the east side of the hall opens now."
+        ],
+        "fights": [
+          {
+            "enemy": "Hunting Wolf Spirit",
+            "tip": "Three at once. Knock them down with Zio from Ryuji or Joker and use All-out Attack."
+          }
+        ],
+        "rest": "Main Treasure Hall safe room"
+      },
+      {
+        "title": "Main Treasure Hall, east ramp",
+        "do": [
+          "Follow the ramp on the east side. The first side way on the left leads to a balcony with the best chest of this Palace.",
+          "Go on up the hallway. A strong Shadow walks here: sneak past or use magic only.",
+          "In the north, look into the short dead end on the right for another chest.",
+          "Follow the hallway west to the last safe room and save."
+        ],
+        "fights": [
+          {
+            "enemy": "Bringer of Misfortune",
+            "tip": "Same type as the guard in the lounge. Only magic hurts it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Saint's Tunic, Pearl",
+            "where": "Balcony on the east side of the hall",
+            "note": "Male armor, defense 102, far better than the shop. Saves money for Joker or Ryuji",
+            "kind": "locked"
+          },
+          {
+            "what": "Magic Ointment",
+            "where": "Short dead end in the north, before the last safe room",
+            "note": "Reflects one magic attack. Good for the boss",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Upper Main Hall safe room"
+      },
+      {
+        "title": "Main Treasure Hall, secure the route",
+        "do": [
+          "Enter the room next to the safe room. Climb the ladder and walk over the beams until you look down on the Treasure.",
+          "Go back and use the lever on the wall. The route is secure now. Leave through the safe room."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "SP Exhibition Room, south-west corner",
-        "what": "Training Whip",
-        "note": "Locked. Ann melee weapon, attack 66, with a Pearl and a Snuff Soul",
-        "kind": "locked"
       },
       {
-        "where": "SP Exhibition Room, south-east corner",
-        "what": "Protect Mask",
-        "kind": "item"
-      },
-      {
-        "where": "1st Exhibition Room, south-west corner",
-        "what": "Muscle Anklet",
-        "kind": "item"
-      },
-      {
-        "where": "Treasure Hall Lounge, west side by the barred door",
-        "what": "Wind Ring",
-        "note": "Locked, with a Pearl and a Snuff Soul",
-        "kind": "locked"
-      },
-      {
-        "where": "Treasure Hall Lounge, by the security room",
-        "what": "Bold Eyepatch",
-        "note": "Locked. Low chance to evade physical attacks, with an Amethyst and a Straw Doll",
-        "kind": "locked"
-      },
-      {
-        "where": "Treasure Hall Gallery, room after the paintings",
-        "what": "Snuff Soul",
-        "note": "Restores 50 SP",
-        "kind": "chest"
-      },
-      {
-        "where": "Golden stairs, first area",
-        "what": "Witch Amulet",
-        "kind": "item"
-      },
-      {
-        "where": "Main Treasure Hall, balcony on the east route",
-        "what": "Saint's Tunic",
-        "note": "Locked. Male armor, defense 102, the best find here; saves you buying armor for Joker or a teammate",
-        "kind": "locked"
+        "title": "Boss day",
+        "do": [
+          "Travel to the Upper Main Hall safe room and pull the lever again.",
+          "Climb to the beams and meet Morgana. All doors are shut: check the closed door, climb up and run to the blue window.",
+          "Climb out, make your way down and go through the red door to the Central Garden."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Madarame",
+            "tip": "First four painted parts. Use Rampage or other physical attacks on the eyes and the nose, then magic on the mouth: the wrong type heals them. When he appears himself, lower his defense and hit with everything, because the parts return after about two turns. Whoever is painted black should guard."
+          }
+        ]
       }
     ],
     "tips": [
       "Last day for the calling card is 6/3 and for the fight 6/4. Because of the forced exits, start several days before that.",
-      "You need 4 lockpicks for all the locked chests. Have one ready for 5/16.",
       "Makami appears here and knows Frei (Nuclear), which is what Shiki-Ouji is weak to.",
-      "A Persona with Mabufu clears the Koppa Tengu groups.",
-      "The first computer code, after the vase trap, is filled in by itself once you have heard the guards talk."
+      "The clinic and the shops first: better armor for Joker and Ryuji matters more here than weapons.",
+      "Smash vases and pictures on the way. They give things to sell, and sometimes a treasure demon jumps out.",
+      "There is no grappling hook and there are no Will Seeds in the original game."
     ]
   },
   {
@@ -680,159 +944,534 @@
       "Kaneshiro's Palace"
     ],
     "summary": "A floating bank with cameras, two key guards and four number codes. It can be done in one long visit, two are more relaxed.",
+    "plan": "The whole route from 6/21 fits in one long visit, two are more relaxed. The calling card and the fight need one more day. 6/20 is a story visit. Three safe rooms with shortcuts split the way.",
+    "bring": [
+      "3 lockpicks",
+      "SP Adhesive accessories from Takemi's clinic and SP drinks from the vending machines",
+      "Relax Gel, 5 or more, against Fear and for the boss",
+      "New weapons and armor for Joker, Ryuji and Morgana. Makoto finds hers in the Palace"
+    ],
     "steps": [
       {
-        "title": "Way in",
+        "title": "Story visit (6/20)",
         "do": [
-          "The front door is boarded up.",
-          "Use the pig statue to the right of it."
+          "Go in and follow the hallways to the reception room in the north. Examine the pile of money. Two fights with two Oni each follow.",
+          "Before you walk to the exit, take Ann out of the party. The next enemy uses Ice.",
+          "Makoto joins for the fight at the exit. The visit ends after it."
+        ],
+        "fights": [
+          {
+            "enemy": "Chivalrous Fiend",
+            "tip": "They resist physical attacks and guns, so use magic. Confuse one with Pulinpa and hit the other. Tarunda on them keeps the damage low."
+          },
+          {
+            "enemy": "Sui-Ki Oni x 2",
+            "tip": "Makoto's Mafrei hits all three and knocks Sui-Ki down. Beat him first and keep the Oni confused. Do not equip a Persona that is weak to Ice."
+          }
+        ]
+      },
+      {
+        "title": "Front Hall 1F",
+        "floors": [
+          1,
+          1
+        ],
+        "do": [
+          "From 6/21 on, the front door is shut. Examine the golden pig on the far right of the entrance to open a hidden way in.",
+          "The stairs in the first room are a dead end for now. Go into the main hall and ambush the two patrols from behind the benches.",
+          "Enter the counter area through its north-east corner. The chest is at the west end.",
+          "Leave the hall on the west side. Two Shadows stand between you and a chest in the room to the right of the stairs: ambush them from the walls.",
+          "Take the stairs in the north-west corner. The door in the south-west corner opens later, from the other side."
+        ],
+        "loot": [
+          {
+            "what": "Elysian Robe",
+            "where": "Main hall, behind the reception counter, south-west corner",
+            "note": "Female armor, defense 104, a big upgrade for Ann or Makoto",
+            "kind": "chest"
+          },
+          {
+            "what": "Balm of Life",
+            "where": "Room beside the north-west stairs",
+            "note": "Revives with full HP",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Front Hall 2F",
+        "floors": [
+          2,
+          2
+        ],
+        "do": [
+          "Hide behind a pillar at the top of the stairs and ambush the guard dog. A second dog with a guard walks further east.",
+          "Go to the east end and press the red button. The shutter opens a shortcut down to the first room.",
+          "West of the button is the locked monitoring room. Climb the cabinets left of it and crawl into the vent.",
+          "Ambush the guard inside. You face four Orobas.",
+          "Take the Bank Keycard and the map. The card reader on the right of the door lets you out. The guards outside are back."
+        ],
+        "fights": [
+          {
+            "enemy": "Twin-Headed Guardian",
+            "tip": "Every dog in this Palace holds at least one Orthrus. Later ones bring partners, so use a spell that hits all."
+          },
+          {
+            "enemy": "Equine Sage",
+            "tip": "Four at once. One spell on all of them opens the All-out Attack."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bank Keycard",
+            "where": "Monitoring room, after the four Orobas",
+            "kind": "key"
+          },
+          {
+            "what": "Bank Blueprint",
+            "where": "Monitoring room, after the four Orobas",
+            "note": "First map",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Elevator room and first safe room",
+        "do": [
+          "Go back west and take the hallway south. Open the door on its west wall with the keycard.",
+          "Drop on to the roof of the lift and ride down.",
+          "Crawl through the vents to the beams and jump down into the Banker Passageway.",
+          "The first safe room is just north of where you land, on the east side."
+        ],
+        "rest": "Banker Passageway safe room"
+      },
+      {
+        "title": "Banker Passageway, west side",
+        "do": [
+          "Cameras only count when Joker walks through the light. Third Eye shows the beams.",
+          "The way north on the east side is shut. Take the western hallway and kick the electrical box at its north end.",
+          "Go through the west door and ambush the patrol from behind a pillar. Two cameras block the stairs in the west, so go south first.",
+          "Take the first opening on the right. A strong red Shadow guards a room with the second box.",
+          "Follow the hallway to its south end and go round to the west. The room there has the third box and a chest.",
+          "Go back north and up the west stairs. The cameras are off now."
+        ],
+        "loot": [
+          {
+            "what": "Snuff Soul",
+            "where": "South-west room with the third electrical box",
+            "note": "Restores 50 SP",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Banker Passageway, back to the safe room",
+        "do": [
+          "Follow the upper hallway east and down the stairs. A dog walks here.",
+          "The room on the way holds three money bags in front of two cameras. Pass it for now.",
+          "Break the box at the end of the hallway, then go back for the money.",
+          "Open the gate with the card reader. The safe room is right behind it."
+        ],
+        "rest": "Banker Passageway safe room"
+      },
+      {
+        "title": "Camera hall and lower hallway",
+        "do": [
+          "Go through the door just north of the safe room, then through the next room to the hallway behind it.",
+          "Climb the stairs in the south and use the card reader. This opens the door in the south-west corner of Front Hall 1F.",
+          "Go back down and east into the big hall with many stairs and cameras. Cross its south side to the hallway in the east.",
+          "Beat the patrol there. The vent above the cabinets leads only to a breakable.",
+          "Drop down in the south-east corner, beat the next patrol and open the chest.",
+          "Go west to the giant vault door. It needs two keys."
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life",
+            "where": "Lower hallway east of the vault door, north-east corner",
+            "note": "Revives with full HP",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Switching off the camera hall",
+        "do": [
+          "Go on west past the vault door and up the stairs into a long hallway.",
+          "At its south end is a chest beside a door with a card reader.",
+          "Go through the door in the north-west and climb into the vent above. It leads to a closed room with a chest.",
+          "Break both electrical boxes on the west wall. All cameras in the big hall go off.",
+          "Unlock this room from inside with the keycard and enter the big hall by the north-east door."
+        ],
+        "loot": [
+          {
+            "what": "Tarnished Gear",
+            "where": "South end of the hallway, beside the locked door",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          },
+          {
+            "what": "Black Kogatana",
+            "where": "Closed room, only through the vent",
+            "note": "Base item for making a weapon from a Persona later",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "The two keys",
+        "do": [
+          "Walk up to the guard room in the north of the big hall and listen to the two guards.",
+          "Choose to go straight to the monitoring room on Front Hall 2F. Use the radio there to call the first guard.",
+          "Return to the guard room for the second one. You can save in between.",
+          "Open the giant vault door with both keys."
+        ],
+        "fights": [
+          {
+            "enemy": "Fuu-Ki",
+            "tip": "Ryuji and Joker knock him down. He uses Wind on everyone and Ryuji is weak to it, so let Ryuji guard when the fight goes on. Morgana can only use physical attacks here."
+          },
+          {
+            "enemy": "Sui-Ki",
+            "tip": "Equip a Persona that is not weak to Ice. Makoto and Joker knock him down, then All-out Attack. Sleep works on him and on Fuu-Ki."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Right Key",
+            "where": "Fuu-Ki in the monitoring room",
+            "kind": "key"
+          },
+          {
+            "what": "Left Key",
+            "where": "Sui-Ki in the guard room",
+            "kind": "key"
+          },
+          {
+            "what": "Basement Blueprint",
+            "where": "Sui-Ki in the guard room",
+            "note": "Second map",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Laundering Office, upper hallways",
+        "do": [
+          "Follow the long walkway north, go west and take the hall on the south side.",
+          "The cameras here blink. Two Shadows patrol. Move from cover to cover while the lights are off.",
+          "Ambush only where no camera points: after the fight you stand in the same place.",
+          "In the room at the south end, crawl into the vent and jump down.",
+          "Walk south along the ledge and take the next vent. You come out beside a large lift."
+        ]
+      },
+      {
+        "title": "Laundering Office, lower hallways",
+        "do": [
+          "Leave the lift for now. Take the hallway north, past blinking cameras and two patrols.",
+          "The chest is at the east end of the next hallway. Run past three pairs of cameras and stop in the gaps.",
+          "Go back to the west end and through the north door. Climb the stairs and unlock the shortcut to the start of the office.",
+          "This is the last quick way to the first safe room before the vault guards. Save, then take the lift down."
+        ],
+        "loot": [
+          {
+            "what": "Ignis Ring",
+            "where": "East end of the hallway with the three pairs of cameras",
+            "note": "Accessory, reduces Fire damage",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Laundering Office, lower floor",
+        "do": [
+          "A dog guards the chest at the east end of the hallway.",
+          "Go through the south door. There is little cover on the stairs, so ambush the guards with care.",
+          "Take the western stairs: both chests are on that side. A strong red Shadow walks near the locked one.",
+          "The eastern stairs lead only to a breakable.",
+          "Do not walk to the lift in the south yet. The safe room is in the north, on the side away from the lift."
+        ],
+        "loot": [
+          {
+            "what": "Revival Bead",
+            "where": "East end of the hallway where the lift arrives",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead",
+            "where": "Foot of the western stairs, south-west corner",
+            "kind": "chest"
+          },
+          {
+            "what": "Heavy Pound",
+            "where": "North end of the west side, by the red Shadow",
+            "note": "Makoto melee weapon, attack 130, low chance of Dizzy. The chest also holds a Safe Dial and an Old Coin to sell",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Laundering Office safe room"
+      },
+      {
+        "title": "Three guards at the lift",
+        "do": [
+          "Walk south to the lift. Three guards attack together.",
+          "Read the notebook they leave behind. It starts the code puzzle.",
+          "Save again in the north if you need to. The stairs are guarded again. Then take the lift down."
+        ],
+        "fights": [
+          {
+            "enemy": "Fuu-Ki Sui-Ki Kin-Ki",
+            "tip": "Beat Fuu-Ki first, because his Wind knocks Ryuji down. Electric, Nuclear and Psy take down one guard each for an All-out Attack. Do not use physical attacks or guns on Kin-Ki."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Kaneshiro's journal",
+            "where": "After the three guards",
+            "note": "R = C = 0, I = 1, H = 2",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Underground Vault, first door",
+        "do": [
+          "The safe room is just west of the lift.",
+          "Use the panel at the wall in front of the lift, then go west into the first vault."
         ],
         "puzzles": [
           {
-            "where": "Underground Vault, panel at the lift (RICH)",
+            "where": "Panel at the lift (RICH)",
             "answer": [
               "0102"
             ]
-          },
+          }
+        ],
+        "rest": "Underground Vault safe room"
+      },
+      {
+        "title": "Vault: 1F",
+        "floors": [
+          1,
+          1
+        ],
+        "do": [
+          "A dog waits near the bottom of the stairs. Four Shadows walk in the west.",
+          "Enter the room on the west side for a chest and the first golden pig.",
+          "Take the southern hallway down the stairs. Three Shadows walk below, one of them strong and red.",
+          "Go south and take the first turn east to the second pig. The red Shadow is close to it.",
+          "Go back to the north-west corner and climb the vaults there. A doorway leads to a chest.",
+          "Jump down on the other side, go south and take the stairs up to the north. The panel is at the end."
+        ],
+        "puzzles": [
           {
-            "where": "Underground Vault, first ring (REAP)",
+            "where": "Panel of the first vault (REAP)",
             "answer": [
-              "0931"
+              "0931",
+              "Page 1: P = 1. Page 2: E = 9, A = 3"
             ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Wild Clogs",
+            "where": "Room on the west side",
+            "note": "Accessory, resists Fear. Useful in the boss fight",
+            "kind": "chest"
           },
           {
-            "where": "Underground Vault, second ring (HUGE)",
+            "what": "Torn Page 1",
+            "where": "Golden pig in the same room",
+            "kind": "key"
+          },
+          {
+            "what": "Torn Page 2",
+            "where": "Golden pig, first turn east on the lower floor",
+            "kind": "key"
+          },
+          {
+            "what": "Bead",
+            "where": "Above the vaults in the north-west of the lower floor",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Vault: 2F, electric room",
+        "floors": [
+          2,
+          2
+        ],
+        "do": [
+          "One camera at the stairs is always on, one turns. Run past the turning one and break the box at the end of the hallway.",
+          "Leave the door there shut. Jump on to the ledge and follow it to a vent.",
+          "You come out on high shelves above an electric floor. Jump to the locked chest in the middle.",
+          "Go on along the shelves to the next vent and jump down.",
+          "Take the east door north into the electric room. The pig stands at its east wall."
+        ],
+        "loot": [
+          {
+            "what": "Peacemaker HP",
+            "where": "On the containers in the middle of the electric room",
+            "note": "Makoto gun, attack 168. The chest also holds an Aquamarine to sell",
+            "kind": "locked"
+          },
+          {
+            "what": "Torn Page 3",
+            "where": "Golden pig, east wall of the electric room",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Vault: 2F, upper floor",
+        "floors": [
+          2,
+          2
+        ],
+        "do": [
+          "Return to the hallway and follow it west. Watch the patrol and the cameras, then break the box at the end.",
+          "Go up the stairs and cross the area south to the next pig.",
+          "Two dogs appear when you take the page. Hide behind the pig first, then behind the raised blocks.",
+          "Break the box in the east. The electric floor below goes off.",
+          "Enter the code on the panel beside it. Choose to walk back, not to jump back.",
+          "Drop down into the electric room. The chest is in its north-west corner."
+        ],
+        "puzzles": [
+          {
+            "where": "Panel of the second vault (HUGE)",
             "answer": [
-              "2319"
+              "2319",
+              "Page 3: U = A. Page 4: G = P"
             ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Torn Page 4",
+            "where": "Golden pig in the south of the upper floor",
+            "kind": "key"
           },
           {
-            "where": "Underground Vault, third ring, panels behind the golden guard",
-            "answer": [
-              "Press left on the first panel, go through and press the button on the second panel, then go back and press right on the first one."
-            ]
-          },
+            "what": "Midnight Ring",
+            "where": "Lower floor of the electric room, north-west corner",
+            "note": "Accessory, reduces Curse damage",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Golden guard and the vault walls",
+        "do": [
+          "Save before you walk to the next ring. A golden guard stands in front of the control panel.",
+          "After the fight, turn the walls with the two panels.",
+          "Go through the new opening and into the third vault in the north-east."
+        ],
+        "fights": [
           {
-            "where": "Underground Vault, third ring (GOLD)",
+            "enemy": "Take-Minakata Oni x 2",
+            "tip": "Do not equip a Persona that is weak to Electric, and let Morgana guard. Never use Electric on Take-Minakata, he reflects it. Knock him down with Psy and confuse the two Oni."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Two panels behind the golden guard",
             "answer": [
-              "1841"
+              "Press left on the first panel and go through.",
+              "Press the button on the second panel.",
+              "Go back and press right on the first panel."
             ]
           }
         ]
       },
       {
-        "title": "Front Hall",
+        "title": "Vault: 3F, money shelves",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
-          "Look behind the reception counter for the chest.",
-          "Upstairs a guard dog (Orthrus, weak to Ice) blocks the way.",
-          "Climb into the vent and ambush the group of Orobas (weak to Bless) to get the Bank Keycard and the first map.",
-          "The keycard opens the shutter and the door above the lift; ride down on top of the lift."
+          "A dog and a guard walk at the foot of the stairs. The locked chest is in the second room to the west.",
+          "Follow the only way past the cameras to the lower level. The box is on the west wall of that hallway.",
+          "Four Shadows walk in the room with the money shelves.",
+          "Climb the lower shelves on the east side and circle round to the chest on top.",
+          "Go back over the shelves to the west and crawl into the vent.",
+          "The last code panel is in the small room behind it. Open the gate there with the card reader."
+        ],
+        "loot": [
+          {
+            "what": "Revenge Mirror",
+            "where": "Second room to the west of the stairs",
+            "note": "Accessory, low chance to repel physical attacks. The chest also holds a Chewing Soul and an Amethyst",
+            "kind": "locked"
+          },
+          {
+            "what": "Gold-tainted Armor",
+            "where": "Money shelf room, on top of the shelves in the east",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Banker Passageway, cameras",
+        "title": "Vault: 3F, last code",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
-          "The first safe room is just north of where you land.",
-          "Cameras only count when Joker walks through the light.",
-          "Kick the electrical box at the end of a hallway to switch them off."
+          "Go north past a dog to the north wall. The box there switches off three cameras.",
+          "Take the northern branch past a turning camera. Its box and a pig are at the end.",
+          "The hallway to the east and south only leads to a barred door back to the shelf room.",
+          "Go back west to the red Shadow. Run past the camera while it is off and his back is turned.",
+          "Break the box in the alcove north of him and check the pig there.",
+          "Unlock the door in the east with the keycard and go back to the panel in the small room.",
+          "Walk to the centre of the vault. The route is secured."
+        ],
+        "puzzles": [
+          {
+            "where": "Panel of the third vault (GOLD)",
+            "answer": [
+              "1841",
+              "Page 5: O + H = 10. Page 6: L = U + G, D = G"
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Torn Page 6",
+            "where": "Golden pig at the end of the northern branch",
+            "kind": "key"
+          },
+          {
+            "what": "Torn Page 5",
+            "where": "Golden pig in the alcove behind the red Shadow",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "Banker Passageway, two keys",
+        "title": "Boss day",
         "do": [
-          "The vault door needs two keys.",
-          "Switch off the cameras in the big room from the south room reached through a vent, listen to the two guards, then lure one to the monitoring room: Fuu-Ki (weak to Electric).",
-          "Go back for Sui-Ki (weak to Nuclear), who also drops the second map."
+          "Send the calling card by 7/7 at the latest.",
+          "Travel straight to the centre of the vault and take the lift."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Kaneshiro",
+            "tip": "First Kaneshiro alone: save SP and cure Fear. Then Piggytron: use Tarunda and Rakunda. At a third of its HP it becomes a spinning ball. Attack Kaneshiro on top of it, or guard before March of the Piggy."
+          }
         ]
-      },
-      {
-        "title": "Laundering Office",
-        "do": [
-          "Cameras here blink on and off.",
-          "Use the vents on the south side to get to the lift, and unlock the shortcut upstairs.",
-          "Take the western stairs down, that is where the locked chest is."
-        ]
-      },
-      {
-        "title": "Three guards at the bottom",
-        "do": [
-          "Fuu-Ki, Sui-Ki and Kin-Ki attack together: Electric, Nuclear and Psy.",
-          "Read the journal they leave, it starts the code puzzle.",
-          "A safe room is on the side away from the lift."
-        ]
-      },
-      {
-        "title": "Underground Vault, first ring",
-        "do": [
-          "Enter the first code at the lift.",
-          "The two torn pages are in pig statues; a chest hides behind a climbable spot in the north-west."
-        ]
-      },
-      {
-        "title": "Underground Vault, second ring",
-        "do": [
-          "Climb over the containers in the room with electric barriers to reach the locked chest.",
-          "The torn page on the upper floor starts an ambush by two dogs."
-        ]
-      },
-      {
-        "title": "Underground Vault, third ring",
-        "do": [
-          "The golden guard is Take-Minakata with two Oni (weak to Psy).",
-          "The panel behind him turns the walls (see Puzzles).",
-          "The last code panel is in the small room west of the big money room; get there over the shelves and through the vent."
-        ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Front Hall, behind the reception counter",
-        "what": "Elysian Robe",
-        "note": "Female armor, defense 104, a big upgrade for Ann or Makoto",
-        "kind": "item"
-      },
-      {
-        "where": "Banker Passageway, room reached through the vent",
-        "what": "Black Kogatana",
-        "note": "Base item for making a weapon from a Persona later",
-        "kind": "item"
-      },
-      {
-        "where": "Banker Passageway, south of the locked door",
-        "what": "Tarnished Gear",
-        "note": "Dirty armor, wash it",
-        "kind": "locked"
-      },
-      {
-        "where": "Laundering Office, western stairs by the red guard",
-        "what": "Heavy Pound",
-        "note": "Locked. Makoto melee weapon, attack 130, with treasure to sell",
-        "kind": "locked"
-      },
-      {
-        "where": "Underground Vault 2F, on the containers in the barrier room",
-        "what": "Peacemaker HP",
-        "note": "Locked. Makoto gun, attack 168, with an Aquamarine",
-        "kind": "locked"
-      },
-      {
-        "where": "Underground Vault 3F, first rooms to the west",
-        "what": "Revenge Mirror",
-        "note": "Locked. Low chance to repel physical attacks, with a Chewing Soul and an Amethyst",
-        "kind": "locked"
-      },
-      {
-        "where": "Underground Vault 3F, on top of the shelves",
-        "what": "Gold-tainted Armor",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
       }
     ],
     "tips": [
-      "Last day for the calling card is 7/7 and for the fight 7/8.",
-      "You need 3 lockpicks for all the locked chests.",
-      "Bring Personas with Electric and Psy. Makoto covers Nuclear.",
-      "Bring an Ice Persona for the dogs: they are always at least one Orthrus."
+      "Use Electric for Fuu-Ki, Psy for Kin-Ki and Take-Minakata. Makoto covers Nuclear for Sui-Ki.",
+      "Bring an Ice Persona for the dogs: they are always at least one Orthrus.",
+      "Oni has no weakness. Confuse or stun him, or try Lucky Punch for a critical hit.",
+      "Guards come back when you leave an area. Use the shortcuts to save often.",
+      "Boss: put healing on two members. Media covers the attacks on everyone, Diarama the big single hits.",
+      "Boss: Kaneshiro also uses Curse, so do not equip a Persona weak to it.",
+      "The last day for the calling card is 7/7 and for the fight 7/8.",
+      "There is no grappling hook and there are no Will Seeds in the original game."
     ]
   },
   {
@@ -846,187 +1485,454 @@
       "Futaba's Palace"
     ],
     "summary": "A pyramid with light beams, coffin codes and picture puzzles. It has no forced exits, so one long visit is possible, two are more relaxed.",
+    "plan": "The story visit on 7/25 is short. After that nothing forces you out, so one long day works. To split it in two, stop at the middle safe room of the Great Corridor. The calling card and the boss fight are on the same day.",
+    "bring": [
+      "3 lockpicks for the three locked chests",
+      "5 or more Relax Gel against Despair and Brainwash",
+      "Wide Eye Drops or Alert Capsules against Dizzy in the boss fight",
+      "SP items such as SP Adhesive 3, the way is long",
+      "Full ammo for the first fight in the desert town"
+    ],
     "steps": [
       {
-        "title": "Pyramid entrance and desert town",
+        "title": "Pyramid entrance",
         "do": [
-          "Talk to the figure inside, then look at the town from the raised platform outside.",
-          "Chase the bandit until he runs back into the square and beat Garuda (weak to Gun, reflects Wind).",
-          "Bring back the Stolen Papyrus to get the map."
+          "Go in and cross the big pit by the pillars on the left (west) side. Check the sealed door at the far end.",
+          "Walk back towards the exit. Talk to the figure that appears there. You have to fetch something from the town.",
+          "Leave the pyramid and turn left (east). Climb the ledge at the end, look at the town and choose to drive there."
+        ]
+      },
+      {
+        "title": "Desert town",
+        "do": [
+          "Follow the main road and enter the square on the west side. The bandit runs away.",
+          "Chase him around the block next to the square: he stops on the east side of it, then on the south side.",
+          "Turn round and go back the way you came. He runs into the square. Follow him in and the fight starts.",
+          "Return to the pyramid with the papyrus and talk to the figure again. You get the map and fall into the cavern below."
         ],
-        "puzzles": [
+        "fights": [
           {
-            "where": "Chamber of Rejection, room with the statue in the middle",
-            "answer": [
-              "Go north past the statue and press the button first.",
-              "Only then take the Rejection Gem, because arrows block that hallway as long as you carry it."
-            ]
-          },
+            "enemy": "Garuda",
+            "tip": "It hits everyone with strong Wind. Take off any Persona weak to Wind before you enter the square and let Ryuji guard. Fill up your ammo first: gun attacks knock it down for All-Out Attacks."
+          }
+        ],
+        "loot": [
           {
-            "where": "First mural",
-            "answer": [
-              "Finished picture from left to right: bird, Futaba, men in suits.",
-              "Number the slots 1 to 5: move the piece in slot 4 to slot 1, then the piece in slot 3 to slot 2, then the piece in slot 5 to slot 3."
-            ]
-          },
-          {
-            "where": "Chamber of Guilt, first slab (B01010)",
-            "answer": [
-              "1 means lit, 0 means off, counted after the coffin with the blue orb.",
-              "Switch off the 1st, 3rd and 5th, then press the button by the stairs."
-            ]
-          },
-          {
-            "where": "Chamber of Guilt, second slab (R01100 and B10011)",
-            "answer": [
-              "Red row, from the red orb: switch off the 1st, 4th and 5th.",
-              "Blue row, from the blue orb: switch off the 2nd and 3rd.",
-              "Press the button twice."
-            ]
-          },
-          {
-            "where": "Second and third mural",
-            "answer": [
-              "Set the pieces with a border first and build inwards; pieces can be rotated.",
-              "Second picture: Futaba left, Wakaba in the middle, the car right.",
-              "Third picture: Futaba and Wakaba in the middle."
-            ]
+            "what": "Stolen Papyrus",
+            "where": "Dropped by the bandit",
+            "note": "Opens the way into the pyramid",
+            "kind": "key"
           }
         ]
       },
       {
         "title": "Underground cavern",
         "do": [
-          "You drop to the bottom.",
-          "Climb the walls on the west side; three chests are on the way, the last one behind a crawlspace past the exit door."
+          "You land at the bottom. Climb the coffins on the west wall, walk north over the gap and climb the next coffins on the west side.",
+          "Jump south to the next ledge. The first chest is at its south end.",
+          "Go back north and climb once more. Follow the top ledge north and then east over the gap to the second chest.",
+          "Drop down again to the west side of the second level. Climb the wall in its north, then go east over the gap to the north-east corner.",
+          "Climb up there. The third chest is at the north end of this ledge.",
+          "Now go south through the narrow crawlspace. The exit door is on the east side."
+        ],
+        "loot": [
+          {
+            "what": "Seishiki Sword",
+            "where": "First chest, south end of the west ledge",
+            "note": "Yusuke melee weapon, attack 136",
+            "kind": "chest"
+          },
+          {
+            "what": "Black Rock",
+            "where": "Second chest, top ledge in the north, east of the gap",
+            "note": "Base item for itemizing Personas into accessories",
+            "kind": "chest"
+          },
+          {
+            "what": "Gale Cape",
+            "where": "Third chest, top ledge in the north-east, behind the crawlspace",
+            "note": "Accessory, medium chance to evade Wind",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "Underground passage",
         "do": [
-          "Unlock the door to the outside first as a shortcut and save.",
-          "Then fight the Coffin-borne God (Mot, weak to Wind).",
-          "In the room behind, climb the ledge outside the mirror room and press the button: the giant bow opens the wall."
+          "Follow the corridor east and turn south at the end. A chest is in the dead end in the south.",
+          "Leave the strong Shadow between the two pillars in the north alone for now.",
+          "Take the middle corridor west, go up the stairs and open the door at the top. It leads outside: a permanent shortcut. Save there.",
+          "Go back in, down the stairs and north to the guard between the pillars.",
+          "After the fight climb the coffins behind it."
+        ],
+        "fights": [
+          {
+            "enemy": "Mot Lamia Naga",
+            "tip": "Only Mot and Lamia here. It turns someone into a rat at once and calls a Lamia to help. Lamia makes you easier to hit with ailments and can cause Despair: cure that within three turns or the ally falls. Pass turns with Baton Pass until all are down."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Mind Choker",
+            "where": "Dead end at the south end of the passage",
+            "note": "Accessory, +20 SP",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Pyramid entrance, reached through the shortcut door"
+      },
+      {
+        "title": "Hall of the giant bow",
+        "do": [
+          "Jump west from platform to platform, then north to the platforms on the other side. In the north-east is a room with a mirror and a cracked wall.",
+          "Climb the ledge just outside that room and follow it west to the switch. Press it: the giant bow shoots the wall open.",
+          "Drop down in the west and go through the big door."
         ]
       },
       {
         "title": "Chamber of Sarcophagi",
         "do": [
-          "Take the two Abyss Gems from the Anubis statues, one halfway up and one at the top.",
-          "Shadows jump out of the coffins each time.",
-          "Put both gems on the pedestals in the Great Corridor.",
-          "The first safe room is by the next sealed door."
+          "Climb the coffins in the north and walk round to the room in the south. Take the gem from the statue.",
+          "Shadows jump out of the coffins as soon as you leave the room. Hide behind cover at once and ambush them.",
+          "Climb the coffin on the west wall of the corridor, then the next one, up to the top floor.",
+          "The second gem is on the statue in the room on the east side. Then follow the corridor west and take the north door."
+        ],
+        "loot": [
+          {
+            "what": "Abyss Gem x2",
+            "where": "The two statues, one halfway up and one on the top floor",
+            "note": "For the two pedestals in the Great Corridor",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "Chamber of Rejection",
+        "title": "Great Corridor, first seal",
         "do": [
-          "Press the button north of the statue in the middle before you take its gem (see Puzzles).",
-          "Place the gem in the next statue, press the button for the second giant bow and climb the coffins to the locked chest.",
-          "The first mural is behind the broken wall."
+          "Put the two gems on the two stone pedestals on the west side of the platform. The light opens the first big door.",
+          "Drop down, jump over the pillars on the west side and go north up the stairs to the next sealed door.",
+          "The safe room is the door on the right (east). The Chamber of Rejection is the door on the left (west)."
+        ],
+        "rest": "Great Corridor, lower level"
+      },
+      {
+        "title": "Chamber of Rejection, spear trap",
+        "do": [
+          "Follow the corridor. Spears block the way north, so go west and then south. Part of the floor breaks away, walk round it.",
+          "Take the door on the east side. You are in a room with a statue in the middle. Do not take its gem yet.",
+          "Jump over the pillars to the south side, along it and north again to the door in the north.",
+          "Follow the corridor behind that door to its end and press the wall switch. The spears are gone.",
+          "Do not jump down here yet. Go back for the gem first. After you take it, more Shadows appear on the way back."
+        ],
+        "puzzles": [
+          {
+            "where": "Statue in the middle of the pillar room",
+            "answer": [
+              "Press the wall switch behind the north door first.",
+              "Only then take the gem. While you carry it, arrows block the way to that switch.",
+              "Took it too early? Put it back into the statue."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Rejection Gem",
+            "where": "Statue in the middle of the pillar room, after the switch",
+            "note": "For the empty statue further north",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "Chamber of Guilt",
+        "title": "Chamber of Rejection, second bow",
         "do": [
-          "Crawl through the hole after the boulder trap to a hall with coffins that light up.",
-          "Kick down the plank bridge, read the slab, set the coffins and press the button.",
-          "Do it again for the second slab.",
-          "Then climb over the stopped boulders to the second mural, where pieces can also be rotated."
+          "Go past the spears into the room with the big pillar. A chest is on its north side.",
+          "Take the west door and follow the long corridor north to its end. Climb up there and cross to the east side.",
+          "Look into the room on the right (east) for a chest. Just behind it is the empty statue: give it the gem. The arrows further south stop.",
+          "Go east and round to the south to the last switch. The second giant bow breaks the wall of the pillar room.",
+          "Drop down and climb the coffins in the broken wall on the east side.",
+          "Go left (north) to the locked chest, then leave to the east."
+        ],
+        "loot": [
+          {
+            "what": "Black Robe",
+            "where": "North side of the room with the big pillar",
+            "note": "Base item for itemizing Personas into armor",
+            "kind": "chest"
+          },
+          {
+            "what": "Spirit Belt",
+            "where": "Room in the north-east, just before the empty statue",
+            "note": "Accessory, small physical damage reduction",
+            "kind": "chest"
+          },
+          {
+            "what": "Blitz Ring",
+            "where": "Behind the broken wall, room on the left",
+            "note": "Accessory, less Elec damage. With a Snuff Soul and a Turquoise",
+            "kind": "locked"
+          }
         ]
       },
       {
-        "title": "Chamber of Sanctuary, lower part",
+        "title": "Great Corridor, first mural",
         "do": [
-          "Jump the gap to the south for the locked chest.",
-          "In the area behind the crawlspace, press the button for the last giant bow at the north end, then crawl through the hole.",
-          "Third Eye shows a coffin with a button in the northern room; it opens a second one near the hole.",
-          "That opens the room with the Sanctuary Gem.",
-          "Place it on the pedestal behind the western door to make a bridge."
+          "Touch the shining panel, then put the picture in order. No turning is needed here.",
+          "Drop down and walk north through the open door.",
+          "The safe room is now on the left (west). The Chamber of Guilt is on the right (east)."
+        ],
+        "puzzles": [
+          {
+            "where": "First mural (5 pieces, slots 1 to 5 from the left)",
+            "answer": [
+              "Move the piece in slot 4 to slot 1.",
+              "Move the piece in slot 3 to slot 2.",
+              "Move the piece in slot 5 to slot 3.",
+              "Finished picture from left to right: bird, throne, men in suits."
+            ]
+          }
+        ],
+        "rest": "Great Corridor, middle level"
+      },
+      {
+        "title": "Chamber of Guilt, first code",
+        "do": [
+          "Follow the corridor, drop down and watch the scene. Then crawl through the hole on the north side, in the east corner.",
+          "You are in a hall with two rows of coffins. A chest is in the north-east corner.",
+          "Go up the stairs in the south-west and north along the walkway. Kick down the board next to the locked door. It becomes a bridge to the east.",
+          "Go through the door behind it and read the slab at the end of the corridor.",
+          "Return to the hall, set the lights and press the switch at the stairs. The locked door in the north opens."
+        ],
+        "puzzles": [
+          {
+            "where": "First slab: B01010",
+            "answer": [
+              "1 means the light stays on, 0 means you switch it off.",
+              "Use the row with the blue orb. Count from the orb: switch off the 1st, 3rd and 5th light behind it.",
+              "The 2nd and 4th stay on.",
+              "Press the switch at the stairs in the south-west.",
+              "Nothing reacts? Press the switch once first, then set the lights."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Magic Ointment",
+            "where": "North-east corner of the coffin hall",
+            "note": "Reflects one magic attack",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Chamber of Guilt, second code",
+        "do": [
+          "Behind the open door spears block the way east. Walk round on the west side. A chest is in the south part of this ring.",
+          "Go through the door in the north-east corner and read the second slab.",
+          "Go back to the hall, set both rows and press the switch at the stairs two times.",
+          "Boulders now fill the trap corridor. Climb the coffin beside the small hole you came through and cross the boulders to the west.",
+          "Take the door there, go up the stairs, then south and climb up to the Great Corridor."
+        ],
+        "puzzles": [
+          {
+            "where": "Second slab: R01100 and B10011",
+            "answer": [
+              "Row with the red orb, counted from the orb: switch off the 1st, 4th and 5th light.",
+              "Row with the blue orb, counted from the orb: switch off the 2nd and 3rd light.",
+              "All other lights stay on.",
+              "Press the switch at the stairs. Press it again so that the boulders roll and get stuck."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Stamina Sash",
+            "where": "South part of the ring behind the first locked door",
+            "note": "Accessory, +20 HP",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Great Corridor, second mural",
+        "do": [
+          "Solve the picture at the shining panel. This time pieces can also be turned.",
+          "Drop down, go north and save on the right (east). The Chamber of Sanctuary is on the left (west)."
+        ],
+        "puzzles": [
+          {
+            "where": "Second mural (8 pieces, slots 1 to 8 from the left)",
+            "answer": [
+              "Move the piece in slot 5 to slot 1.",
+              "Move the piece in slot 4 to slot 2.",
+              "Move the piece in slot 8 to slot 4.",
+              "Move the piece now in slot 5 to slot 7.",
+              "Turn the piece that is now in slot 5 once.",
+              "Finished picture from left to right: kneeling girl, falling woman, car."
+            ]
+          }
+        ],
+        "rest": "Great Corridor, upper level"
+      },
+      {
+        "title": "Chamber of Sanctuary, trap maze",
+        "do": [
+          "In the first room jump over the gap to the south for a locked chest.",
+          "Walk west along the long stone path into the next area, then north to the big pit. Crawl through the hole in the west wall.",
+          "Go south to the room at the south end and press the switch in it. The spears around the chest disappear.",
+          "The chest is in the short dead end in the middle. Enter it from the north.",
+          "Now go to the north end. Climb the wall beside the crawl hole and press the switch up there to fire the next giant bow.",
+          "Drop down and crawl through the hole in the north."
+        ],
+        "loot": [
+          {
+            "what": "Dogwatch Kimono",
+            "where": "First room, across the gap in the south",
+            "note": "Female armor, defense 117. With a Black Rock and a Turquoise",
+            "kind": "locked"
+          },
+          {
+            "what": "Dust-crusted Gear",
+            "where": "Dead end in the middle of the spear area",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Chamber of Sanctuary, two coffins",
+        "do": [
+          "Press the two hidden buttons (see below) and take the gem from the statue in the hidden room.",
+          "Go back to the hall with the big statue. Shadows jump out several times on the way.",
+          "Take the west door of the hall, go north and climb up. Follow the upper path to its south end and put the gem on the pedestal.",
+          "A path of light crosses the pit. Drop down and walk over it to the door in the east."
+        ],
+        "puzzles": [
+          {
+            "where": "Hidden buttons in the coffins",
+            "answer": [
+              "Turn on Third Eye to see the right coffins.",
+              "First: go north through the hall into the last room. Check the coffin in the right corner of the north wall and press its button.",
+              "Second: return to the room where you crawled in. The coffin in the north-west corner now has a button too. Press it.",
+              "The order is fixed. The second button does nothing before the first."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Sanctuary Gem",
+            "where": "Hidden room behind the second coffin",
+            "note": "For the pedestal above the pit",
+            "kind": "key"
+          }
         ]
       },
       {
         "title": "Chamber of Sanctuary, altar",
         "do": [
-          "Open the locked chest east of the bridge and save.",
-          "Mot attacks again, this time with Lamia and Naga.",
-          "Take the gem from the statue up behind you, carry it over the light platforms to the next pedestal and follow the beam past the giant statues to the third mural."
-        ]
+          "Go east and through the hall with the pillars. The locked chest is in its north-east corner.",
+          "Leave by the south door. The safe room is straight ahead in the south. Heal and save.",
+          "Go east and up to the altar. Three enemies attack together.",
+          "After the fight climb the coffin on the west wall and take the gem from the statue. Then climb the altar itself and leave through the door on the upper level."
+        ],
+        "fights": [
+          {
+            "enemy": "Mot Lamia Naga",
+            "tip": "All three from the start, and Mot keeps calling more Lamias. Knock them down one after the other with Baton Pass and finish with an All-Out Attack. Lower Mot's defense if you have a turn to spare."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Retention Vest",
+            "where": "Pillar hall before the altar, north-east corner",
+            "note": "Male armor, defense 128. With a Turquoise and a Ruby",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Chamber of Sanctuary, south-east before the altar"
       },
       {
-        "title": "Great Corridor, top, and Chamber of Emptiness",
+        "title": "Chamber of Sanctuary, light path and statues",
         "do": [
-          "The last door only opens once the calling card has been sent.",
-          "The lift behind it goes up to the Treasure in the north-west."
+          "Jump west over the light platforms to the other side and put the gem on the pedestal there. A new path of light opens to the south.",
+          "Go back to the crossing and follow it. In the next room a chest stands at the left (east) wall, just before the doorway.",
+          "Climb the cheek of the giant statue to its head and jump from platform to platform over the second statue to the south side.",
+          "A thin ledge on the west side leads to one more chest. Then follow the corridor south to the Great Corridor."
+        ],
+        "loot": [
+          {
+            "what": "Ignis Ring",
+            "where": "Room before the statue hall, east wall",
+            "note": "Accessory, less Fire damage",
+            "kind": "chest"
+          },
+          {
+            "what": "Timeworn Armor",
+            "where": "West end of the thin ledge at the south exit",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Underground cavern, on the wall to the west",
-        "what": "Seishiki Sword",
-        "note": "Yusuke melee weapon, attack 136",
-        "kind": "item"
       },
       {
-        "where": "Chamber of Rejection, behind the wall broken by the second giant bow",
-        "what": "Blitz Ring",
-        "note": "Locked, with a Snuff Soul and a Turquoise",
-        "kind": "locked"
+        "title": "Great Corridor, third mural",
+        "do": [
+          "Solve the last picture. Drop down and walk to the last door in the north. After the scene the route is secured.",
+          "Save, then return to the real world and prepare. Calling card and boss fight are on the same day."
+        ],
+        "puzzles": [
+          {
+            "where": "Third mural (top row 1 to 5, bottom row 6 to 10)",
+            "answer": [
+              "Move slot 2 left to slot 1.",
+              "Move slot 5 down, then left to slot 6. Turn it twice.",
+              "Turn slot 2 twice.",
+              "Move slot 9 left to slot 7.",
+              "Move slot 4 left to slot 3. Turn it once to the right.",
+              "Move slot 10 left to slot 8. Turn it once to the left.",
+              "Move slot 5 down, then left to slot 9. Turn it twice.",
+              "Move slot 10 up to slot 5. Turn it once to the left.",
+              "Turn slot 10 once to the right.",
+              "Finished: patterned border on both outer edges, girl and woman in the middle, chair on the right."
+            ]
+          }
+        ],
+        "rest": "Great Corridor, upper level"
       },
       {
-        "where": "Chamber of Sanctuary, across the gap in the first room",
-        "what": "Dogwatch Kimono",
-        "note": "Locked. Female armor, defense 117, as good as the best in the shop at this point, with a Black Rock and a Turquoise",
-        "kind": "locked"
-      },
-      {
-        "where": "Chamber of Sanctuary, room east of the light bridge",
-        "what": "Retention Vest",
-        "note": "Locked. Male armor, defense 128, as good as the best in the shop at this point, with a Turquoise and a Ruby",
-        "kind": "locked"
-      },
-      {
-        "where": "Chamber of Rejection, alcove north of the pillar",
-        "what": "Black Robe",
-        "note": "Base item for itemizing Personas into armor",
-        "kind": "item"
-      },
-      {
-        "where": "Underground cavern, upper north wall",
-        "what": "Black Rock",
-        "note": "Base item for itemizing Personas into accessories",
-        "kind": "item"
-      },
-      {
-        "where": "Chamber of Guilt, far end of the coffin hall",
-        "what": "Magic Ointment",
-        "kind": "item"
-      },
-      {
-        "where": "Chamber of Sanctuary, room with the spike trap",
-        "what": "Dust-crusted Gear",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Chamber of Sanctuary, upper level in the statue hall",
-        "what": "Timeworn Armor",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Chamber of Emptiness, north-east dead end",
-        "what": "Balm of Life",
-        "note": "Full revive",
-        "kind": "item"
+        "title": "Chamber of Emptiness, calling card day",
+        "do": [
+          "Start from the upper safe room of the Great Corridor. Go through the last door and use the glowing panel to ride the lift up.",
+          "The Shadows are on alert and some groups have two Bearers of the Scales. Sneak past where you can.",
+          "The way winds up to the north-west. The dead end in the north-east has a chest.",
+          "Set party, equipment and Personas before you open the door at the top. The boss is right behind it."
+        ],
+        "fights": [
+          {
+            "enemy": "Bearer of the Scales",
+            "tip": "It uses instant kills of Bless and Curse, and losing Joker ends the game. Give Joker a Persona that blocks both before you attack it, and save often."
+          },
+          {
+            "enemy": "Cognitive Wakaba Isshiki",
+            "tip": "First round: only guard and heal until the big dive, then you get full HP and SP. Second round: send someone to the ballista. When she is down, use physical attacks for three turns. Send a different ally the next time, the same one needs longer. Guard with full HP when she flies up. Cure Dizzy and Despair at once."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life",
+            "where": "North-east dead end",
+            "note": "Full revive",
+            "kind": "chest"
+          }
+        ]
       }
     ],
     "tips": [
       "Last possible day is 8/20. Here you can send the calling card and fight on the same day, but do not count on the final day.",
-      "You need 3 lockpicks for all the locked chests. This is the first Palace where Shadows drop the materials for the Eternal Lockpick, but rarely.",
-      "Anubis uses instant kill skills of Bless and Curse. Give Joker a Persona that blocks both, such as Isis, and save often.",
-      "Boss: Wind attacks and Despair. Bring Relax Gel, and guard when the boss is about to dive."
+      "Do not buy armor before you go: the two locked chests in the Chamber of Sanctuary hold armor as good as the best in the shop at this point.",
+      "This is the first Palace where Shadows drop the materials for the Eternal Lockpick, but rarely: 20 Aluminum Sheets (Thief of Tablets) and 10 Liquid Mercury (Bearer of the Scales).",
+      "Anubis (Bearer of the Scales) uses instant kill skills of Bless and Curse. Give Joker a Persona that blocks both, such as Isis, and save often.",
+      "Keep both Black Rocks. You need them later to turn Personas into accessories."
     ]
   },
   {
@@ -1040,209 +1946,374 @@
       "Okumura's Palace"
     ],
     "summary": "A space station with ID cards, machines you have to break and two airlock mazes. It is long, so plan two infiltration days. The boss fight has a time limit. 9/15 is a short story visit.",
+    "plan": "A short story visit comes first on 9/15. The real work starts on 9/19 and is long, so plan two days and stop at the safe room of the Disposal Line. One more visit is for the boss.",
+    "bring": [
+      "3 lockpicks for the three locked chests",
+      "Personas and skills for all elements, the boss waves need them",
+      "SP items such as SP Adhesive 3, this Palace is long",
+      "Items for revival and against Hunger",
+      "Goho-M in case you want to leave early"
+    ],
     "steps": [
       {
-        "title": "Facility Passageway",
+        "title": "Side entrance and scan door",
         "do": [
-          "Haru joins for the fight at the scan door: the tall one is weak to Psy, the small robots to Fire and Wind.",
-          "Take the lift down and save in the west.",
-          "In the east, climb the ledge at the locked door and crawl to the round room with the terminal, which gives you the map."
+          "Pull the lever in the middle of the round platform. It takes you down to the passageway.",
+          "Follow the only corridor to the big room with the hologram. The scan door is on its east side. On 9/15 the visit ends here.",
+          "From 9/19 on: check the door again for a fight. An ally joins you for it, so leave one of your four slots for her.",
+          "Afterwards open the chest at the east end behind the door. Then take the lift in the north down."
         ],
-        "puzzles": [
+        "fights": [
           {
-            "where": "Barracks, first area: Chief Clerk",
-            "answer": [
-              "The robot in the east.",
-              "Say We're salesmen, then We have sweets."
-            ]
-          },
+            "enemy": "Cognitive Haru's Fiance",
+            "tip": "Use Psy on the tall one, Fire or Wind on the two small robots. The small ones can heal the others once, so knock all three down in one turn and finish with an All-Out Attack."
+          }
+        ],
+        "loot": [
           {
-            "where": "Barracks, second area: Section Chief",
-            "answer": [
-              "The room just south of the workers' room.",
-              "Say Sorry, then The chief director."
-            ]
-          },
-          {
-            "where": "Barracks, third area: Chief Director",
-            "answer": [
-              "The room in the south-west.",
-              "Say Let's talk for a bit, then Let's discuss the past."
-            ]
-          },
-          {
-            "where": "Production Line and Disposal Line consoles",
-            "answer": [
-              "Always choose Lunch.",
-              "It is the only break that is long enough (30 seconds)."
-            ]
-          },
-          {
-            "where": "Transfer Line, first part",
-            "answer": [
-              "North, then east.",
-              "Skip the first lever and go east again.",
-              "Pull the lever there, take the airlock at the end of the hall to the south, pull the lever at the east end, take the airlock to the west and pull the lever with the gold frame.",
-              "Go back, pull the east lever again and use the airlock at the far west end.",
-              "Pull the lever there, go west, then north through the gold airlock to the lift."
-            ]
-          },
-          {
-            "where": "Transfer Line, second part",
-            "answer": [
-              "North, east, east again at the south end, north, east, north at the east end, west, west and pull the lever.",
-              "Then south, north through the middle airlock, east, north.",
-              "Skip the lever: north, south on the other side, north through the east airlock, north again and pull that lever.",
-              "Then south twice to the chest, west, south and west to the lift."
-            ]
+            "what": "Magic Ointment",
+            "where": "Behind the scan door, east end",
+            "note": "Reflects one magic attack",
+            "kind": "chest"
           }
         ]
       },
       {
-        "title": "Barracks, three ID cards",
+        "title": "Lower passageway and server room",
         "do": [
-          "Listen to the workers, then find the real boss in each part (see Puzzles).",
-          "Chief Clerk (red robot): weak to Elec and Nuclear.",
-          "Section Chief (blue robot): weak to Wind and Bless.",
-          "Chief Director (green robot): weak to Psy and Curse.",
-          "The small helpers are weak to Fire and Wind.",
-          "Go back down with the Chief Director ID and take the lift in the north-east."
+          "Go west from the lift. A chest and the safe room are there.",
+          "Go east through the hall to the locked door. Climb the ledge beside it and crawl into the vent.",
+          "You are in a big round room. Go right around the circle to the control terminal on the east side. It gives you the map.",
+          "Follow the circle to its end and leave by the second vent.",
+          "Check the door in the north-east. It needs a Chief Director ID. Go back to the round lift and ride to the Barracks."
+        ],
+        "loot": [
+          {
+            "what": "Druid Amulet",
+            "where": "Room just before the safe room",
+            "note": "Accessory, Ma+3",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Facility Passageway, west end"
+      },
+      {
+        "title": "Barracks, Chief Clerk",
+        "do": [
+          "Walk north into the first room and listen to the workers. Then go back a little and take the corridor east.",
+          "Turn north. The safe room is on the right (east) side of this corridor.",
+          "A strong Shadow walks around the round junction further north. After it go west and north to the long corridor.",
+          "The Chief Clerk is the robot in the room at the east end. The one in the north-west room is a fake.",
+          "After the fight new robots appear in the rooms. Open the door north of the corridor with his ID."
+        ],
+        "fights": [
+          {
+            "enemy": "Corporobo MDL-AM and Corporobo MDL-WKR x2",
+            "tip": "Red robot: Elec and Nuclear. Small robots: Fire and Wind. Take the small ones down with a group skill, then pass the turn on to the red one."
+          },
+          {
+            "enemy": "Rebellious Elephant",
+            "tip": "It reflects physical and gun attacks. Use Bless and finish it fast, because it can kill Joker in one hit."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "First area: Chief Clerk",
+            "answer": [
+              "East end of the long corridor.",
+              "Say We're salesmen, then We have sweets.",
+              "Then choose to attack."
+            ]
+          }
+        ],
+        "rest": "Barracks, east side of the first north corridor"
+      },
+      {
+        "title": "Barracks, Section Chief and Chief Director",
+        "do": [
+          "A chest is in the round junction right behind the door.",
+          "Go east. The workers in the north-east room give hints.",
+          "The Section Chief is in the room south of this corridor, in the middle of the area.",
+          "After the fight go on to the round junction in the east, then south. Open the next door with the new ID.",
+          "Go west and south to the long corridor at the bottom. The Chief Director is in the room on its north side, in the south-west.",
+          "Follow the same corridor west and open the last door with his ID. It is a short way to the lift."
+        ],
+        "fights": [
+          {
+            "enemy": "Corporobo MDL-DM and Corporobo MDL-WKR x3",
+            "tip": "Big robot: Wind and Bless, so one group Wind skill hits all four. He can cause Hunger."
+          },
+          {
+            "enemy": "Corporobo MDL-GM and Corporobo MDL-WKR x4",
+            "tip": "Green robot: Psy and Curse. Small ones: Fire and Wind. Start with the small ones, pass the turn on, then hit the green one."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Second area: Section Chief",
+            "answer": [
+              "The room in the middle, just south of the workers' room.",
+              "Say Sorry, then The chief director."
+            ]
+          },
+          {
+            "where": "Third area: Chief Director",
+            "answer": [
+              "The room in the south-west.",
+              "Say Let's talk for a bit, then Let's discuss the past."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Model Gun",
+            "where": "Round junction right behind the first ID door",
+            "note": "Base item for itemizing Personas into guns",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "Facility Surroundings",
         "do": [
-          "Save, then jump from platform to platform.",
-          "Time your jumps so that you land behind the Shadows."
-        ]
+          "Take the lift down and use the Chief Director ID on the door in the north-east. Ride the next lift up and leave by the north-west door.",
+          "Step on the round disc and use the switch. It flies you to the west side. A Shadow waits there.",
+          "The chest is at the west end, the safe room in the south.",
+          "Jump from platform to platform to the east. There is only one way. Wait until a Shadow turns away before you jump, then attack from behind.",
+          "The second chest is on the double platform in the east, before the path turns north. Follow the path to the factory door."
+        ],
+        "fights": [
+          {
+            "enemy": "Awakened God",
+            "tip": "It reflects physical and gun attacks. Use Psy or Nuclear."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Rasetsu Ofuda",
+            "where": "West end of the landing platform",
+            "note": "Attack up for the party",
+            "kind": "chest"
+          },
+          {
+            "what": "Spyware-laden Gear",
+            "where": "Double platform in the east, before the path turns north",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Facility Surroundings, south side of the landing platform"
       },
       {
         "title": "Export Line",
         "do": [
-          "Walk north until an arm blocks the road, then go to the console with the blue light in the south-west and raise the speed: the arm breaks and becomes a bridge.",
-          "Do the same at the purple console up the ramp and at the yellow one next to the locked chest.",
-          "Jump down onto the last arm from the ledge outside the purple console."
-        ]
+          "Walk up the ramp at the start and climb over the pipes for the first chest. Then go south to the safe room.",
+          "Take the corridor east and walk north along the belt until the robot arm breaks and blocks the way.",
+          "Go back to the south and round to the west. Use the console with the blue light in the south-west corner. Any higher speed works. The blue arm becomes a bridge.",
+          "Cross it, go north on the west side, then west and round through the rooms to the purple console. Raise the speed.",
+          "Go back to the broken purple arm and cross it to the east. The locked chest and the yellow console are here. Break the yellow arm.",
+          "Return to the room with the purple console. Jump from the ledge outside down onto the yellow arm, cross it and take the door in the north."
+        ],
+        "loot": [
+          {
+            "what": "Black Kogatana",
+            "where": "Up the ramp at the start, over the pipes",
+            "note": "Base item for itemizing Personas into melee weapons",
+            "kind": "chest"
+          },
+          {
+            "what": "Fury Blade",
+            "where": "Behind the broken purple arm",
+            "note": "Yusuke melee weapon, attack 170. With a Bead and an Emerald",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Export Line, south end"
       },
       {
         "title": "Production Line",
         "do": [
-          "Clear all Shadows first.",
-          "Choose Lunch at the blue console to stop the blue presses for 30 seconds and run across the far one: a chest is there.",
-          "Start Lunch again from that side, go round to the purple console, choose Lunch there and cross the purple press."
+          "Walk north to the first blue console. Beat every Shadow in the corridor to the west before you touch it.",
+          "Follow the answer list below. Each run takes less than 30 seconds.",
+          "The way out is the door at the west end behind the purple press."
+        ],
+        "puzzles": [
+          {
+            "where": "Consoles and presses",
+            "answer": [
+              "Always choose Lunch. It stops the presses for 30 seconds, all other breaks are too short.",
+              "First blue console: Lunch, then run west to the far blue press and cross it. A chest is there.",
+              "Blue console next to the chest: Lunch. Run back and cross the other blue press in the middle.",
+              "Purple console in the east of that room: Lunch. Run back north and through the purple press next to the first console."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Fragmented Armor",
+            "where": "Behind the far blue press, south-west",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "Disposal Line",
         "do": [
-          "Save.",
-          "Break the purple arm, start Lunch at the west end and run back to the blue press near the entrance.",
-          "The locked chest is over the gap to the east.",
-          "Break the blue arm in the north-west, start Lunch at the yellow console and run to the yellow press."
-        ]
+          "The safe room is south of the entrance. Then go down the ramps to the west.",
+          "Use the purple console: the purple arm becomes a bridge. Cross it and beat all Shadows in the corridor.",
+          "At the west end use the blue console and choose Lunch. Run back east over the arm to the blue press near the purple console.",
+          "Behind the press jump over the gap in the east to the locked chest.",
+          "Go west to the next hall. The console for the blue arm is at its north end. Break the arm, then cross it at the south end.",
+          "Beat the Shadows here. The second chest is in the narrow end in the far east.",
+          "The yellow console is in the room in the middle. Choose Lunch, run back north over the blue arm and through the yellow press in the north-west."
+        ],
+        "loot": [
+          {
+            "what": "No Mercy",
+            "where": "East side, over the gap near the blue press",
+            "note": "Ann gun, attack 190, the best she can get now. With a Balm of Life and an Opal",
+            "kind": "locked"
+          },
+          {
+            "what": "Shield Goggles",
+            "where": "South side, narrow end in the far east",
+            "note": "Accessory, less chance to get Dizzy",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Disposal Line, at the entrance"
       },
       {
         "title": "Fifteen robots",
         "do": [
-          "Behind the yellow press five yellow robots attack, three times in a row.",
-          "They are weak to Ice and Psy."
+          "Heal before you run through the yellow press and go up to the group of robots.",
+          "Afterwards leave by the west door and take the lift."
+        ],
+        "fights": [
+          {
+            "enemy": "Corporobo MDL-CH x 15",
+            "tip": "Five yellow robots, three times in a row. Weak to Ice and Psy. Hit all of them at once and finish with an All-Out Attack. They lower your stats: Dekunda removes that."
+          }
         ]
       },
       {
-        "title": "Central Factory and Transfer Line, first part",
+        "title": "Central Factory",
         "do": [
-          "Open the chest room and save.",
-          "In the airlock maze every lever switches one pair of airlocks on and the other off.",
-          "See Puzzles for the way."
+          "Open the west room for the chest and save in the south.",
+          "Take the western airlock to the north side and use the lift switch there."
+        ],
+        "loot": [
+          {
+            "what": "Parapsy Ring",
+            "where": "West room",
+            "note": "Accessory, less Psy damage",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Central Factory, south side"
+      },
+      {
+        "title": "Transfer Line, first part",
+        "do": [
+          "Only airlocks with a bright symbol work. The map shows which ones are open right now.",
+          "Each lever switches all airlocks of its colour between alpha and omega.",
+          "The aim is the lever with the gold frame. It opens the way north to the lift."
+        ],
+        "puzzles": [
+          {
+            "where": "Airlocks, first part",
+            "answer": [
+              "From the lift: blue alpha north, then blue alpha east.",
+              "Pull the lever here to omega. Take the blue omega in this room south.",
+              "Walk to the far east end of the long hall. Pull the lever to alpha.",
+              "Take the alpha in the west half of the hall. Pull the lever with the gold frame to alpha and go back.",
+              "Pull the lever at the east end to omega. Walk to the far west end and take the omega there.",
+              "Pull the lever to alpha. Take alpha west, then the gold alpha north to the lift."
+            ]
+          }
         ]
       },
       {
         "title": "Transfer Line, second part",
         "do": [
-          "Save by the lift.",
-          "The airlocks with green rings close behind you and open another one, so follow the list under Puzzles."
-        ]
+          "Save first. The safe room is just east of the lift.",
+          "Airlocks with green rings switch by themselves: every time you fly through one, green alpha and green omega swap.",
+          "You need only two levers. Leave all others alone."
+        ],
+        "puzzles": [
+          {
+            "where": "Airlocks, second part",
+            "answer": [
+              "Blue alpha north, then blue alpha east.",
+              "Follow the winding hall to its south-east end: green alpha east.",
+              "Green omega north, then green alpha east. You are in a hall with three airlocks.",
+              "Take the blue alpha on the far right, then green omega west, then green alpha west.",
+              "Pull the lever here to omega. Take the omega in this room south, back to the hall.",
+              "Take the omega in the middle, then green omega east, then green alpha north.",
+              "Take the gold omega north. Pull the gold lever to alpha.",
+              "Take the green omega south, then walk west and take the blue omega south to the chest.",
+              "Take the gold alpha west, the blue omega south and the gold alpha west to the lift."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead",
+            "where": "Big room before the last gold airlock, south-east corner",
+            "note": "Full HP for one ally",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Transfer Line, second part, east of the lift"
       },
       {
         "title": "Weapon Production",
         "do": [
-          "Open the locked chest south of the entrance, save and look at the Treasure to the north to secure the route."
-        ]
+          "Go east and follow the wall round to the south for the locked chest.",
+          "The safe room is on the east side. Then walk north to the Treasure to secure the route and leave."
+        ],
+        "loot": [
+          {
+            "what": "Hero Eyepatch",
+            "where": "Behind the wall south-east of the lift",
+            "note": "Accessory, often evades physical attacks. With a Physical Ointment and a Magic Ointment",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Weapon Production, east side"
       },
       {
-        "title": "After the calling card",
+        "title": "Weapon Maintenance, calling card day",
         "do": [
-          "A 10-minute countdown runs until you reach the boss, also during fights, so slip past the Shadows in Weapon Maintenance.",
-          "A chest stands right before the last lift."
+          "Set party, equipment and Personas in the safe room. Then walk north to the Treasure.",
+          "A 10-minute countdown starts and also runs during fights. Slip past the two Shadows or escape from them.",
+          "Leave the Treasure room on the east side and follow the catwalks up to the door.",
+          "Behind it go east and north, then take the lift up. A chest is in that room. The lift switch next to it starts the fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Okumura",
+            "tip": "Limit 30 minutes. Robots come in this order: small blue (Fire, Wind), yellow (Ice, Psy), red (Elec, Nuclear), blue (Wind, Bless), green (Psy, Curse), then the black Execurobo without weakness. Lower its attack and defense. Guard after Big Bang Order, but leave Hunger uncured then: it turns the blast into healing. From the blue robots on he can order one to blow itself up."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Brigandine",
+            "where": "Room after the last lift, right before the boss",
+            "note": "Unisex armor, defense 124",
+            "kind": "chest"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Export Line, behind the second broken arm",
-        "what": "Fury Blade",
-        "note": "Locked. Yusuke melee weapon, attack 170, with a Bead and an Emerald",
-        "kind": "locked"
-      },
-      {
-        "where": "Disposal Line, over the gap near the blue press",
-        "what": "No Mercy",
-        "note": "Locked. Ann gun, attack 190, the best one she can get at this point, with a Balm of Life and an Opal",
-        "kind": "locked"
-      },
-      {
-        "where": "Weapon Production, south of the entrance",
-        "what": "Hero Eyepatch",
-        "note": "Locked, with a Physical Ointment and a Magic Ointment",
-        "kind": "locked"
-      },
-      {
-        "where": "Barracks, first room behind the first ID door",
-        "what": "Model Gun",
-        "note": "Base item for itemizing Personas into guns",
-        "kind": "item"
-      },
-      {
-        "where": "Export Line, up the ramp at the start and over the pipes",
-        "what": "Black Kogatana",
-        "note": "Base item for itemizing Personas into melee weapons",
-        "kind": "item"
-      },
-      {
-        "where": "Facility Surroundings, before the path turns north",
-        "what": "Spyware-laden Gear",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Production Line, behind the far blue press",
-        "what": "Fragmented Armor",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Disposal Line, east end past the blue arm",
-        "what": "Shield Goggles",
-        "kind": "item"
-      },
-      {
-        "where": "Central Factory, west room",
-        "what": "Parapsy Ring",
-        "kind": "item"
-      },
-      {
-        "where": "Weapon Maintenance, before the boss lift",
-        "what": "Brigandine",
-        "note": "Unisex armor, defense 124",
-        "kind": "item"
       }
     ],
     "tips": [
       "The calling card has to go out by 10/9 and the fight is on 10/10 at the latest.",
-      "You need 3 lockpicks for all the locked chests.",
-      "The boss fight has a 30-minute limit and sends waves of the same robots: Fire for the small blue ones, Ice for yellow, Elec for red, Bless for blue, Psy for green.",
+      "Do not buy No Mercy for Ann. It is in the locked chest of the Disposal Line.",
+      "The boss waves do not start again when you are slow, but the 30 minutes also run while enemies talk. All-Out Attacks do not work in that fight.",
       "Bosses can cause Hunger, and few items cure it. Teammates with a high Confidant rank can shake it off for you.",
-      "Girimehkala and Arahabaki reflect physical attacks."
+      "Shadows in Weapon Maintenance can drain SP (Lilim). Avoid them right before the boss.",
+      "Girimehkala and Arahabaki reflect physical attacks. Use Bless on the first and Psy or Nuclear on the second."
     ]
   },
   {
@@ -1256,180 +2327,424 @@
       "Niijima's Palace"
     ],
     "summary": "A casino where you need coins to go up. The game sends you home once in the middle, and after that you must wait for a story event, so you need at least two visits. The boss day is fixed on 11/19.",
+    "plan": "After the story visit on 10/29 you need two more days. The first ends when you buy the High Limit Card. The story sends you back in on the next day, and then you can finish the route. The boss day is fixed on 11/19.",
+    "bring": [
+      "3 lockpicks for the three locked chests",
+      "Relax Gel against Rage and Brainwash",
+      "SP items such as SP Adhesive 3",
+      "HP and SP items for Joker, he fights three times alone in the arena"
+    ],
     "steps": [
       {
-        "title": "Roof and Main Floor",
+        "title": "Roof and Main Floor, first visit",
         "do": [
-          "Take the stairs on the right, jump over the roof and crawl in.",
-          "The safe room is on the south side, across from the lift.",
-          "On the 10/29 story visit you can already take the chest in the south-east corner."
+          "Go up the stairs on the right side of the entrance. Jump across to the casino roof and go in through the door there.",
+          "You are on the beams under the ceiling. Jump from platform to platform to the south-east corner and crawl through the vent.",
+          "After the scene go down the stairs. The safe room is on the south side, across from the lift.",
+          "A chest is up the south-east stairs, at the east end of the gallery. Take it before you touch the lift.",
+          "Check the lift. After the fight this visit (10/29) ends."
+        ],
+        "fights": [
+          {
+            "enemy": "Ose",
+            "tip": "It resists everything except Bless, so Joker and Akechi attack with Bless. Critical hits also work. It enrages the party: Relax Gel. The other two heal and guard."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Feng Shui Charm",
+            "where": "Main Floor, gallery above the south-east stairs, east end",
+            "note": "Accessory, Lu+3",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Main Floor, south side"
+      },
+      {
+        "title": "Staff Passageway, guard on the stairs",
+        "do": [
+          "From the safe room go up the south-west stairs. The door at the west end of the gallery leads to the Staff Passageway.",
+          "Follow the corridor west and then north. At its north end go east past the obstacles for the first chest.",
+          "Go back west through the next two rooms to the long hall. The safe room is at its north end.",
+          "At the south end of the hall a door leads to a small room with a chest. The barred door near it only hides breakable objects.",
+          "Do not walk up to the guard in the west. Climb the containers close to the safe room and crawl through the vent.",
+          "Open the door behind the guard and attack from behind for an ambush. You get the Security Keycard."
+        ],
+        "fights": [
+          {
+            "enemy": "Midnight Queen",
+            "tip": "Two of them. Use Wind on all, then an All-out Attack. They use strong Fire and Elec, so leave Morgana and Yusuke out if their Personas are weak to it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Heaven Ring",
+            "where": "North-east room at the end of the side corridor",
+            "note": "Accessory, less Bless damage",
+            "kind": "chest"
+          },
+          {
+            "what": "Seedy Gear",
+            "where": "Small room at the south end of the long hall",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          },
+          {
+            "what": "Security Keycard",
+            "where": "Dropped by the guards on the stairs",
+            "note": "Opens all card readers in the staff area",
+            "kind": "key"
+          }
+        ],
+        "rest": "Staff Passageway, north end of the long hall"
+      },
+      {
+        "title": "Staff Passageway, control room",
+        "do": [
+          "Go up the guard's stairs and north. Two Shadows stand in front of a door. You do not have to fight them.",
+          "Open the door before them with the keycard and crawl through the vent in that room.",
+          "Beat the guard in the control room for the Member's Card and the casino map.",
+          "Leave by the other vent or unlock a door. The two Shadows outside are gone.",
+          "Follow the hallway to the north-east. The locked door at its end leads to the beams above the Main Floor.",
+          "Cross to the east and drop down in the south-east. Save, then take the lift up."
+        ],
+        "fights": [
+          {
+            "enemy": "Auspicious Pachyderm",
+            "tip": "It only uses physical attacks. A Persona that blocks or reflects them makes Joker safe. Use Psy, never Wind."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Member's Card",
+            "where": "Dropped by the guard in the control room",
+            "note": "Works in the lift on the Main Floor",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Members Floor and Dice Game back rooms",
+        "do": [
+          "The safe room is on the west side. Talk to the counter in the south for 1,000 coins and the map.",
+          "Take the south-east door to the Dice Game. Do not play yet, the dice are rigged against you.",
+          "Go left to the north end of the hall and crawl through the vent.",
+          "Go north through the storage room, then west and south along the corridor. The yellow door in the middle of the area hides a chest.",
+          "Take the stairs at the north end, follow the upper hallway and go down the stairs at its end.",
+          "On the lower floor stay south to reach the safe room. The stairs in the north only lead to breakable objects.",
+          "Go through the door at the end of the hallway. The barred room further on has no card reader: use the vent on its north side for a chest.",
+          "The door at the end leads to the control room of the Dice Game."
+        ],
+        "loot": [
+          {
+            "what": "Black Robe",
+            "where": "Dice Game back rooms, room with the yellow door in the middle",
+            "note": "Base item for itemizing Personas into armor",
+            "kind": "chest"
+          },
+          {
+            "what": "Parrying Dagger",
+            "where": "Barred room at the south end, through the vent on its north side",
+            "note": "Joker melee weapon, attack 184, Ag+2",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Members Floor, west side; Dice Game back rooms, south side of the lower floor"
+      },
+      {
+        "title": "Dice Game control room",
+        "do": [
+          "Go straight into the control room. The fight starts there.",
+          "Go back to the entrance hall. Three rooms lie along it. Go into the middle one, marked with an exclamation mark.",
+          "Play there. You win every time, whatever you bet.",
+          "Walk back to the entrance. A scene gives you a lot of extra coins."
+        ],
+        "fights": [
+          {
+            "enemy": "Nebiros",
+            "tip": "Use Wind or Bless, it reflects Curse. It Brainwashes most of the party. Cure that first, always. It also hits everyone with Fire and Psy."
+          }
         ],
         "puzzles": [
           {
             "where": "Dice Game",
             "answer": [
-              "Beat the enemy in the control room, then play in the marked room.",
+              "Beat the enemy in the control room first.",
+              "Then play in the room marked with an exclamation mark.",
               "Every bet wins there."
-            ]
-          },
-          {
-            "where": "Slot Room terminals",
-            "answer": [
-              "Red is by the entrance of the Slot Room on the south wall.",
-              "Green is behind the crates in the side hall, next to a chest."
-            ]
-          },
-          {
-            "where": "Boss, roulette",
-            "answer": [
-              "Do not attack during the roulette.",
-              "After the first round answer I most certainly have, then There's a glass lid, and send someone to deal with it."
             ]
           }
         ]
       },
       {
-        "title": "Staff Passageway",
+        "title": "Slot Room, side halls",
         "do": [
-          "Enter by the door on the west side.",
-          "A strong guard stands on the stairs: climb the machines by the safe room, use the vent and attack him from behind (weak to Wind).",
-          "He drops the Security Keycard.",
-          "Use it on the next door and take the vent to the control room, where Ganesha (weak to Psy) drops the Member's Card."
+          "Save first: the fight starts as soon as you enter the south-west door of the Members Floor.",
+          "Go west. The red terminal is on the left, on the south wall right behind the entrance. Look at it to mark it.",
+          "The door ahead is sealed. The north door leads by a long hallway to a caged room with another terminal. You can skip it.",
+          "Take the stairs next to the sealed door. Follow the upper hall around and go down at its end.",
+          "Go south and then east through the door. Climb over the large crates: chest and green terminal.",
+          "Go back north and then east to unlock the sealed door as a shortcut."
+        ],
+        "fights": [
+          {
+            "enemy": "Life-Draining Spirit",
+            "tip": "Two guards that are not like the normal ones: use Nuclear, never Fire or Curse. They enrage the party with Wage War and then hit hard. Cure Rage at once with Relax Gel."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Smokestained Armor",
+            "where": "South side hall, behind the large crates",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Members Floor, Dice Game",
+        "title": "Slot Room, the big machine",
         "do": [
-          "Get 1,000 coins and the map at the counter.",
-          "The normal dice rooms cheat.",
-          "Use the vent north of the entrance, follow the back rooms to the control room and beat Nebiros (weak to Wind and Bless).",
-          "After that the marked dice room always wins."
-        ]
-      },
-      {
-        "title": "Slot Room",
-        "do": [
-          "Kumbhanda waits at the door (weak to Nuclear).",
-          "Go through the side halls and unlock the sealed door.",
-          "The main terminal is up a wall on the north side; it needs the red and the green terminal first.",
-          "Then play the huge slot machine."
+          "Take the west door to the main hall and look at the giant slot machine at the west end.",
+          "Go upstairs behind it. A chest is on top of the machines on the south side. The main terminal is on the north side: check it.",
+          "Go back to the green terminal behind the crates and use it.",
+          "Go through the unlocked door to the red terminal at the entrance and use it.",
+          "Now play the giant machine. The jackpot covers the High Limit Card."
+        ],
+        "puzzles": [
+          {
+            "where": "Slot Room terminals",
+            "answer": [
+              "Check the main terminal first: upstairs behind the giant machine, north side.",
+              "Green terminal: south side hall, behind the crates, next to a chest.",
+              "Red terminal: south wall at the entrance of the Slot Room.",
+              "Then play the giant slot machine."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Ghillie Vest",
+            "where": "Upstairs behind the giant machine, on top of the machines on the south side",
+            "note": "Unisex armor, defense 149, sometimes evades physical attacks",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "High Limit Card",
         "do": [
-          "Buy the card for 50,000 coins, save, and beat Norn at the lift.",
-          "It has no weakness, resists Ice and absorbs Wind.",
-          "On the High Limit Floor you are sent home until a story event in the real world is done."
+          "Buy the High Limit Card for 50,000 coins at the counter on the Members Floor. Spend the rest there, for example on the Soma.",
+          "Save and go to the lift. A guard waits in front of it.",
+          "On the next floor a scene ends this visit. Leave the Palace. The story brings you back on the next day, so prepare before you leave."
+        ],
+        "fights": [
+          {
+            "enemy": "Norn",
+            "tip": "Never use Wind. Ice does little. Raise attack and try for critical hits. When it raises its defense use Dekaja. It can heal itself fully, so finish it quickly."
+          }
+        ],
+        "loot": [
+          {
+            "what": "High Limit Card",
+            "where": "Members Floor counter, 50,000 coins",
+            "kind": "key"
+          },
+          {
+            "what": "Soma",
+            "where": "Members Floor counter",
+            "note": "Only one, 350 coins. Full HP and SP for everyone",
+            "kind": "item"
+          },
+          {
+            "what": "Bead Chain",
+            "where": "Members Floor counter",
+            "note": "Only one, 120 coins. Full HP for the whole party",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "High Limit Floor",
         "do": [
-          "After the event you are sent straight back in.",
-          "Get 1,000 coins at the counter, open the locked chest behind the door near the scale bridge and save.",
-          "The bridge needs 100,000 coins."
-        ]
+          "The safe room is on the north side of the lobby. Talk to the counter in the south for 1,000 coins and the map.",
+          "Go through the door south of the counter. A locked chest is on the left (east) side.",
+          "Check the bridge device behind it. You need 100,000 coins to cross.",
+          "The House of Darkness is in the west, the Battle Arena in the east. The arena costs 10,000 coins, so do the west first."
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "Room before the bridge, east side",
+            "note": "Full HP for the whole party. Comes with a Sapphire to sell",
+            "kind": "locked"
+          }
+        ],
+        "rest": "High Limit Floor, north side"
       },
       {
-        "title": "House of Darkness",
+        "title": "House of Darkness, first half",
         "do": [
-          "A pitch-black maze for 1,000 coins, without a map.",
-          "Keep Third Eye on.",
-          "When a door is locked, look for the vent next to it.",
-          "A Shadow puts up a wall of cards near the end: go round by the vent and the upper hallway, then use the keypad.",
-          "Raja Naga (no weakness, blocks Elec) guards the prize of 10,000 coins."
-        ]
+          "Take the west door of the lobby and pay 1,000 coins. The safe room is just inside on the south side.",
+          "The maze is black and has no map. Keep Third Eye on and leave breakable objects and chests as landmarks until you are done.",
+          "There is only one way at first. It ends at a locked door. Crawl into the vent right beside it and drop down.",
+          "The door south of this spot leads to a long hallway with two Shadows. A chest is at its end.",
+          "Go back and follow the other hall to the fork. The left room has a chest, the right path is the way on.",
+          "You reach a room with a barred door and a lit fixture. Climb the fixture and crawl through the vent."
+        ],
+        "puzzles": [
+          {
+            "where": "Dark maze",
+            "answer": [
+              "Every time a door is locked, look for a vent right next to it.",
+              "First locked door: vent beside it, then drop down.",
+              "At the fork go right. Left is only a chest.",
+              "Barred door: climb the lit fixture next to it and take the vent.",
+              "From the other side you can open both doors as shortcuts."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Fortress Belt",
+            "where": "End of the long hallway south of the first vent",
+            "note": "Accessory, En+3",
+            "kind": "chest"
+          },
+          {
+            "what": "Balm of Life",
+            "where": "Left room at the fork",
+            "note": "Revives one ally with full HP",
+            "kind": "chest"
+          }
+        ],
+        "rest": "House of Darkness, at the entrance"
+      },
+      {
+        "title": "House of Darkness, second half",
+        "do": [
+          "The north door of the next room leads to a hallway. Left is a side room with a chest, right is the first locked door.",
+          "The west door leads into a big lit hall. A locked chest is at its east wall. The south-east door is a shortcut into the maze.",
+          "Take the west exit. A Shadow blocks the long hallway with a wall of cards.",
+          "The door on the south side is barred. Use the vent a bit further along the same wall.",
+          "Follow the hallway behind it and jump up and down the ledges. A locked chest is at the north-west end.",
+          "Leave by the exit door and use the keypad on the opposite wall. The cards are gone.",
+          "Go west. The safe room is on the south side. Save, then face the enemy at the end. You win 10,000 coins."
+        ],
+        "fights": [
+          {
+            "enemy": "Raja Naga",
+            "tip": "It switches between Concentrate and strong Elec on everyone. Everyone guards in the turn after Concentrate. Leave out Morgana. Raise attack, lower its defense, and let one ally only heal."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Wall of cards",
+            "answer": [
+              "Go back a little and find the vent in the south wall, past the barred door.",
+              "Follow the hallway over the ledges to its exit door.",
+              "Use the keypad on the opposite wall to remove the cards."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Model Gun",
+            "where": "Side room of the hallway north of the second vent, left",
+            "note": "Base item for itemizing Personas into guns",
+            "kind": "chest"
+          },
+          {
+            "what": "Morose Collar",
+            "where": "Big lit hall, east wall",
+            "note": "Cat armor, defense 180, the best the shop has at this point. Comes with a Topaz and a Magic Ointment",
+            "kind": "locked"
+          },
+          {
+            "what": "Soma",
+            "where": "Hallway behind the wall of cards, north-west end",
+            "note": "Full HP and SP for everyone. Comes with a Sapphire to sell",
+            "kind": "locked"
+          }
+        ],
+        "rest": "House of Darkness, before the last room, south side"
       },
       {
         "title": "Battle Arena",
         "do": [
-          "Costs 10,000 coins and Joker fights alone, three fights in a row: two Ganesha (Psy), three Rangda (Elec or Bless; they reflect physical and gun), then Thor (blocks Elec; uses Charge, waits a turn, then a big physical hit, then the same with Elec magic).",
-          "Save first."
-        ]
+          "Take the east door of the lobby. The safe room is on the north side. Save here.",
+          "Talk to the counter and pay 10,000 coins. Then go through the gate to the ring.",
+          "Joker fights alone, three fights in a row without a break. You win 100,000 coins."
+        ],
+        "fights": [
+          {
+            "enemy": "Battle Arena ( Ganesha x2, Rangda x3, Thor x1)",
+            "tip": "First fight: Psy. Second: group Elec or Bless, never physical, gun, Fire or Curse. Third: Thor charges, waits one turn, then hits hard with physical, then does the same with Elec. Switch to a Persona that blocks it. One that reflects physical (Girimehkala, Rangda) turns his big hit back on him, but Rangda is weak to Elec."
+          }
+        ],
+        "rest": "Battle Arena, north side"
       },
       {
         "title": "Bridge to the Treasure",
         "do": [
-          "Lower the scales and walk to the Treasure.",
-          "Spend leftover coins at both counters before the calling card day."
+          "Go back to the bridge device south of the lobby and use it two times. The bridge comes down.",
+          "Cross it and look at the Treasure. The route is secured.",
+          "Spend your coins at both counters now. Then leave."
+        ],
+        "loot": [
+          {
+            "what": "Tyche Charm",
+            "where": "High Limit counter",
+            "note": "Only one, 400 coins. Accessory, Lu+10",
+            "kind": "item"
+          },
+          {
+            "what": "Golden Beam",
+            "where": "High Limit counter",
+            "note": "Only one, 1,200 coins. Gun for Akechi, attack 266",
+            "kind": "item"
+          },
+          {
+            "what": "Despair Charm",
+            "where": "High Limit counter",
+            "note": "Only one, 400 coins. Accessory that blocks Despair",
+            "kind": "item"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "High Limit Lobby, by the scale bridge",
-        "what": "Bead Chain",
-        "note": "Locked. Full HP heal for the whole party, with a Sapphire",
-        "kind": "locked"
       },
       {
-        "where": "House of Darkness, lit area",
-        "what": "Morose Collar",
-        "note": "Locked. Cat armor, defense 180, the best the shop has at this point, with a Topaz and a Magic Ointment",
-        "kind": "locked"
-      },
-      {
-        "where": "House of Darkness, hallway behind the vent",
-        "what": "Soma",
-        "note": "Locked. Full HP and SP for everyone, with a Sapphire",
-        "kind": "locked"
-      },
-      {
-        "where": "Staff passageway behind the Dice Game",
-        "what": "Parrying Dagger",
-        "note": "Joker melee weapon, attack 184, Ag+2",
-        "kind": "item"
-      },
-      {
-        "where": "Slot Room, on top of the machines on the south side",
-        "what": "Ghillie Vest",
-        "note": "Unisex armor, defense 149, sometimes evades physical attacks",
-        "kind": "item"
-      },
-      {
-        "where": "Staff passageway behind the Dice Game",
-        "what": "Black Robe",
-        "note": "Base item for itemizing Personas into armor",
-        "kind": "item"
-      },
-      {
-        "where": "House of Darkness, side path",
-        "what": "Model Gun",
-        "note": "Base item for itemizing Personas into guns",
-        "kind": "item"
-      },
-      {
-        "where": "Slot Room, behind the crates by the green terminal",
-        "what": "Smokestained Armor",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Members Floor counter",
-        "what": "Soma",
-        "note": "350 coins",
-        "kind": "item"
-      },
-      {
-        "where": "High Limit counter",
-        "what": "Tyche Charm",
-        "note": "400 coins, Lu+10",
-        "kind": "item"
-      },
-      {
-        "where": "High Limit counter",
-        "what": "Golden Beam",
-        "note": "1,200 coins. Gun for Akechi, attack 266",
-        "kind": "item"
+        "title": "Manager's area, 11/19",
+        "do": [
+          "Start at the safe room of the High Limit Floor. Set party, equipment and Personas there.",
+          "Cross the bridge, go up the stairs behind the Treasure and use the lift.",
+          "After the boss there is no way back. Joker still has a short fight alone, so keep healing items and a Persona with Ice.",
+          "You can save after the escape. Do it, because your next answers can lead to a bad ending."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Sae Niijima",
+            "tip": "First part: you cannot win it, only guard, heal and boost. Second part: remove her Heat Riser with Dekaja. When she starts a roulette again take the safe bet and leave her alone until it stops. When she uses Desperation everyone guards: Berserker Dance comes next."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Boss, roulette",
+            "answer": [
+              "Do not attack her during the roulette, and use no skills on her at all. The penalty is 1 HP.",
+              "First round: take the safe bet.",
+              "Then answer I most certainly have, then There's a glass lid.",
+              "Send one ally to deal with it and take the risky bet: you win."
+            ]
+          }
+        ],
+        "rest": "High Limit Floor, north side"
       }
     ],
     "tips": [
       "Secure the route by 11/17. The card goes out on 11/18 whatever you do, and the fight is on 11/19.",
       "Finish the first half early (11/16 at the latest), because you only get back in after the story event on the next day.",
-      "You need 3 lockpicks for all the locked chests.",
       "The big slot machine can still fail in rare cases, so save before you play it.",
-      "For the arena bring one Persona that blocks physical damage and one with Psy and Bless or Elec."
+      "For the arena bring one Persona that blocks physical damage and one with Psy and Bless or Elec.",
+      "Do not buy armor for Morgana before this Palace. The best one is in a locked chest in the House of Darkness."
     ]
   },
   {

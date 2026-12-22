@@ -65,10 +65,6 @@
       },
       {
         "title": "Old Document 01: 4/30 to 5/7",
-        "floors": [
-          5,
-          30
-        ],
         "do": [
           "It is Request 2, open from 4/30, and the last day to hand it in is 5/7.",
           "If you already have it on 4/30, you can finish the request at once."
@@ -156,10 +152,6 @@
       },
       {
         "title": "Old Document 02: 5/10 to 6/6",
-        "floors": [
-          6,
-          10
-        ],
         "do": [
           "It lies on 40F.",
           "Hand it in by 6/6 for Request 5.",
@@ -196,10 +188,6 @@
       },
       {
         "title": "Old Document 03: 6/13 to 7/5",
-        "floors": [
-          7,
-          13
-        ],
         "do": [
           "It lies on 64F.",
           "Hand it in by 7/5 for Request 11."
@@ -303,10 +291,6 @@
       },
       {
         "title": "Old Document 04: 7/8 to 8/4",
-        "floors": [
-          8,
-          8
-        ],
         "do": [
           "It lies on 89F.",
           "Hand it in by 8/4 for Request 20.",
@@ -315,10 +299,6 @@
       },
       {
         "title": "Missing people: 8/3 to 8/5",
-        "floors": [
-          3,
-          8
-        ],
         "do": [
           "Two people are on 69F and 83F.",
           "You only have three nights."
@@ -354,10 +334,6 @@
       },
       {
         "title": "Old Document 05: 8/7 to 9/3",
-        "floors": [
-          7,
-          9
-        ],
         "do": [
           "It lies on 114F.",
           "Hand it in by 9/3 for Request 26."
@@ -460,10 +436,6 @@
       },
       {
         "title": "Old Document 06: 9/6 to 10/2",
-        "floors": [
-          6,
-          10
-        ],
         "do": [
           "It lies on 139F.",
           "Hand it in by 10/2 for Request 35."
@@ -471,10 +443,6 @@
       },
       {
         "title": "Missing people: 9/12 to 10/3",
-        "floors": [
-          10,
-          12
-        ],
         "do": [
           "Bunkichi from the Hierophant link is on 120F (from 9/12).",
           "Two more people are on 131F and 137F (from 9/22).",
@@ -511,10 +479,6 @@
       },
       {
         "title": "Old Document 07: 10/5 to 11/1",
-        "floors": [
-          5,
-          11
-        ],
         "do": [
           "It lies on 164F.",
           "Hand it in by 11/1 for Request 41."
@@ -522,10 +486,6 @@
       },
       {
         "title": "Missing people: 10/21 to 11/2",
-        "floors": [
-          11,
-          21
-        ],
         "do": [
           "Maiko from the Hanged Man link is on 149F and another person is on 152F (both from 10/21).",
           "The third is on 158F (from 10/30).",
@@ -631,10 +591,6 @@
       },
       {
         "title": "Missing people: 11/27 or 11/28 to 12/1",
-        "floors": [
-          12,
-          28
-        ],
         "do": [
           "Three people are on 168F, 175F and 185F.",
           "Go on 11/28, 11/29 or 11/30."
@@ -648,10 +604,6 @@
       },
       {
         "title": "Missing person: 12/22 to 12/30",
-        "floors": [
-          12,
-          22
-        ],
         "do": [
           "One person is on 203F.",
           "The reward is 8 Diamonds.",
@@ -660,10 +612,6 @@
       },
       {
         "title": "Old Document 08: 11/5 to 12/29",
-        "floors": [
-          5,
-          12
-        ],
         "do": [
           "Hand it in by 12/29 for Request 46.",
           "The reward is ¥650,000.",
@@ -774,10 +722,6 @@
       },
       {
         "title": "Missing people: 1/15 to 1/30",
-        "floors": [
-          1,
-          15
-        ],
         "do": [
           "Two people are on 224F and 250F.",
           "Rewards: a Soma and a Salvation Skill Card."

@@ -89,7 +89,24 @@ const DungeonGuide = (() => {
         ...(dungeon.loot || []).map(x => ({ ...x, step: '' }))
     ];
 
-    return { foes, bestElements, bestText, status, weakText, attackElements, fight, planDay, middleLevel, slug, stepKey, stepShadows, allLoot };
+    /* The dungeon to go on with on a day: open and not finished, the nearest deadline first, else the newest. */
+    function current(gameId, dungeons, today, ticks) {
+        const at = DayPlanner.ordinal(today);
+        if (at === null) return null;
+        const list = [];
+        for (const d of dungeons) {
+            const opens = DayPlanner.ordinal(d.opens), ends = DayPlanner.ordinal(d.deadline);
+            if (d.aigis || d.answer || opens === null || at < opens || (ends !== null && at > ends)) continue;
+            const left = d.steps.filter(s => !ticks.has(stepKey(gameId, d, s)));
+            if (left.length) list.push({ dungeon: d, opens, ends, total: d.steps.length, done: d.steps.length - left.length, next: left[0].title });
+        }
+        list.sort((a, b) => (a.ends === null) - (b.ends === null) || (a.ends ?? 0) - (b.ends ?? 0) || b.opens - a.opens);
+        if (!list.length) return null;
+        const { dungeon, ends, total, done, next } = list[0];
+        return { dungeon, total, done, next, daysLeft: ends === null ? null : ends - at };
+    }
+
+    return { foes, bestElements, bestText, status, weakText, attackElements, fight, planDay, middleLevel, slug, stepKey, stepShadows, allLoot, current };
 })();
 
 /* open: the areas shown open, by position. team: whether "Who to bring" is open. */
@@ -106,15 +123,20 @@ function dungeonFacts(d) {
     ].filter(Boolean).join(', ');
 }
 
+async function loadDungeons(gameId) {
+    S.guidesData.dungeons = S.guidesData.dungeons || {};
+    if (!S.guidesData.dungeons[gameId]) {
+        const r = await fetch(`./data/dungeons/${gameId}.json`);
+        if (!r.ok) throw new Error(r.statusText);
+        S.guidesData.dungeons[gameId] = await r.json();
+    }
+    return S.guidesData.dungeons[gameId];
+}
+
 async function renderDungeonGuides(container, color) {
     const gameId = S.game;
-    S.guidesData.dungeons = S.guidesData.dungeons || {};
     try {
-        if (!S.guidesData.dungeons[gameId]) {
-            const r = await fetch(`./data/dungeons/${gameId}.json`);
-            if (!r.ok) throw new Error(r.statusText);
-            S.guidesData.dungeons[gameId] = await r.json();
-        }
+        await loadDungeons(gameId);
         await Promise.all([ensureGameEnemiesLoaded(gameId), bossSkillElements(gameId)]);
     } catch (e) {
         container.innerHTML = `<div class="empty-state">Failed to load the dungeon guides: ${escHtml(e.message)}</div>`;

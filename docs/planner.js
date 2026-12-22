@@ -549,14 +549,15 @@ async function loadPlan() {
     const game = S.game;
     const protagonist = S.settings.p3pProtagonist;
     if (S.plan.data && S.plan.game === game && S.plan.protagonist === protagonist) return S.plan.data;
-    const [guides, classroom, crosswords, links, requests, deadlines, tvQuizzes] = await Promise.all([
+    const [guides, classroom, crosswords, links, requests, deadlines, tvQuizzes, dungeons] = await Promise.all([
         S.guidesData.day || plannerFetch('./data/guides/day_guides.json'),
         S.rawData[`classroom_${game}`] || plannerFetch(CLASSROOM_PATHS[game]),
         loadCrosswords(),
         plannerFetch(linkPath()),
         plannerFetch(REQUEST_PATHS[game]),
         plannerFetch('./data/guides/link_deadlines.json').catch(() => ({})),
-        loadTvQuizzes().catch(() => [])
+        loadTvQuizzes().catch(() => []),
+        loadDungeons(game).catch(() => [])
     ]);
     S.guidesData.day = guides;
     const expanded = game === 'p5r' || game === 'p4g';
@@ -570,7 +571,8 @@ async function loadPlan() {
             // Akechi can only be met in Royal; in the original his ranks come from the story
             .map(([arcana, d]) => game === 'p5' && d['P5R Reworked'] ? [arcana, { ...d, Details: undefined }] : [arcana, d]),
         requests: requestsForGame(normalizeListData(requests, 'requests'), game),
-        rules: deadlines[game] || null
+        rules: deadlines[game] || null,
+        dungeons
     };
     if (S.game !== game) return data;
     const sameGame = S.plan.game === game;
@@ -689,6 +691,14 @@ function renderTodayCard(data, day, index) {
         sections.push(plannerSection('TV quiz tonight', day.tvQuizzes.map(t => answer(
             t.question || "Leblanc TV quiz show. Watch it at night; it doesn't use your time slot.",
             `${t.choice ? t.choice + ': ' : ''}${t.answer} (${t.reward || 'Knowledge +1'})`)).join(''), go('tvquiz', 'All quizzes')));
+    }
+
+    const place = DungeonGuide.current(S.game, data.dungeons.filter(d => !hidesDungeon(S.game, d)), day.date, S.dungeonSteps);
+    if (place) {
+        const left = place.daysLeft === null ? '' : place.daysLeft === 0 ? 'Last day' : `${place.daysLeft} ${place.daysLeft === 1 ? 'day' : 'days'} left`;
+        sections.push(plannerSection('Dungeon', `<ul class="event-list"><li><div><strong>${escHtml(place.dungeon.name)}</strong><span>${place.done ? `${place.done} of ${place.total} areas done. Next: ${escHtml(place.next)}` : `${place.total} areas`}</span></div>
+            <b class="${place.daysLeft !== null && place.daysLeft <= 3 ? 'soon' : ''}">${left}</b></li></ul>`,
+            `<button type="button" class="link-btn" data-plan="dungeon" data-v="${escHtml(place.dungeon.name)}" data-k="dungeon">${place.done ? 'Go on' : 'Open guide'}</button>`));
     }
 
     sections.push(renderRouteToday(data, day));
@@ -930,6 +940,7 @@ document.addEventListener('click', event => {
         case 'classroom': S.listMode = 'classroom'; S.classroomFilter = 'all'; navigate('list'); break;
         case 'crosswords': S.listMode = 'classroom'; S.classroomFilter = 'crosswords'; navigate('list'); break;
         case 'tvquiz': S.listMode = 'classroom'; S.classroomFilter = 'tvquiz'; navigate('list'); break;
+        case 'dungeon': S.guideTab = 'dungeon'; navigate('guides'); openDungeon(value); break;
         case 'requests': S.listMode = 'requests'; navigate('requests'); break;
     }
 });

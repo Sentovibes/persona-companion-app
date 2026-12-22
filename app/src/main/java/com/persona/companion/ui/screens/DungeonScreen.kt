@@ -65,7 +65,10 @@ private class DungeonContent(
 /** A walkthrough to tick off for each dungeon. docs/dungeons.js has the web version. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DungeonScreen(seriesId: String, gameId: String, onEnemyClick: (Enemy) -> Unit, onPersonaClick: (String) -> Unit, onBack: () -> Unit) {
+fun DungeonScreen(
+    seriesId: String, gameId: String, initialDungeon: String? = null,
+    onEnemyClick: (Enemy) -> Unit, onPersonaClick: (String) -> Unit, onBack: () -> Unit
+) {
     val context = LocalContext.current
     val game = remember(gameId) { SeriesData.findGame(seriesId, gameId) }
     val accent = SeriesData.findSeries(seriesId)?.color ?: Persona3Blue
@@ -86,10 +89,12 @@ fun DungeonScreen(seriesId: String, gameId: String, onEnemyClick: (Enemy) -> Uni
     }
     val prefs = rememberUserPrefs()
     val ticks by prefs.dungeonStepsFlow.collectAsState(initial = prefs.getDungeonSteps())
-    var openName by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
+    var openName by rememberSaveable(gameId) { mutableStateOf(initialDungeon) }
+    // A guide opened from another screen goes back there, not to the list
+    val close = { if (openName == initialDungeon) onBack() else openName = null }
     val dungeons = content?.dungeons.orEmpty()
     val open = dungeons.find { it.name == openName && !guard.hidesDungeon(gameId, it) }
-    BackHandler(enabled = open != null) { openName = null }
+    BackHandler(enabled = open != null && openName != initialDungeon) { openName = null }
 
     Scaffold(
         containerColor = Background,
@@ -102,7 +107,7 @@ fun DungeonScreen(seriesId: String, gameId: String, onEnemyClick: (Enemy) -> Uni
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = { if (open != null) openName = null else onBack() }) {
+                    IconButton(onClick = { if (open != null) close() else onBack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
                     }
                 },

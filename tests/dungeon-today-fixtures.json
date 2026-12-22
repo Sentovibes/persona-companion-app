@@ -1,0 +1,1122 @@
+[
+ {
+  "game": "p3fes",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3fes",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3fes",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Thebel Block",
+  "done": 0,
+  "total": 11,
+  "next": "Before the first climb",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3fes",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3fes",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Arqa Block",
+  "done": 0,
+  "total": 14,
+  "next": "17F to 24F",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3fes",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Arqa Block",
+  "done": 1,
+  "total": 14,
+  "next": "25F: first guardians",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3fes",
+  "day": "7/10",
+  "ticked": false,
+  "name": "Yabbashah Block",
+  "done": 0,
+  "total": 14,
+  "next": "65F to 71F",
+  "daysLeft": 57
+ },
+ {
+  "game": "p3fes",
+  "day": "7/10",
+  "ticked": true,
+  "name": "Yabbashah Block",
+  "done": 1,
+  "total": 14,
+  "next": "72F: first guardians",
+  "daysLeft": 57
+ },
+ {
+  "game": "p3fes",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 13,
+  "next": "115F to 121F",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3fes",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 13,
+  "next": "122F: first guardians",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3fes",
+  "day": "10/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 13,
+  "next": "115F to 121F",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3fes",
+  "day": "10/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 13,
+  "next": "122F: first guardians",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3fes",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Harabah Block",
+  "done": 0,
+  "total": 13,
+  "next": "165F to 170F",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3fes",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Harabah Block",
+  "done": 1,
+  "total": 13,
+  "next": "171F: first guardians",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3fes",
+  "day": "1/20",
+  "ticked": false,
+  "name": "Adamah Block",
+  "done": 0,
+  "total": 21,
+  "next": "Before it opens",
+  "daysLeft": 11
+ },
+ {
+  "game": "p3fes",
+  "day": "1/20",
+  "ticked": true,
+  "name": "Adamah Block",
+  "done": 1,
+  "total": 21,
+  "next": "215F to 219F",
+  "daysLeft": 11
+ },
+ {
+  "game": "p3p",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3p",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3p",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Thebel Block",
+  "done": 0,
+  "total": 7,
+  "next": "Opening",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3p",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3p",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Arqa Block",
+  "done": 0,
+  "total": 9,
+  "next": "First half: 17F to 40F (from 5/10)",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3p",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Arqa Block",
+  "done": 1,
+  "total": 9,
+  "next": "25F and 36F",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3p",
+  "day": "7/10",
+  "ticked": false,
+  "name": "Yabbashah Block",
+  "done": 0,
+  "total": 10,
+  "next": "First half: 65F to 89F",
+  "daysLeft": 57
+ },
+ {
+  "game": "p3p",
+  "day": "7/10",
+  "ticked": true,
+  "name": "Yabbashah Block",
+  "done": 1,
+  "total": 10,
+  "next": "72F and 85F",
+  "daysLeft": 57
+ },
+ {
+  "game": "p3p",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 10,
+  "next": "First half: 115F to 139F (from 9/10)",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3p",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 10,
+  "next": "122F and 135F",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3p",
+  "day": "10/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 10,
+  "next": "First half: 115F to 139F (from 9/10)",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3p",
+  "day": "10/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 10,
+  "next": "122F and 135F",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3p",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Harabah Block",
+  "done": 0,
+  "total": 7,
+  "next": "165F to 180F",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3p",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Harabah Block",
+  "done": 1,
+  "total": 7,
+  "next": "181F to 201F",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3p",
+  "day": "1/20",
+  "ticked": false,
+  "name": "Adamah Block",
+  "done": 0,
+  "total": 8,
+  "next": "Before it opens",
+  "daysLeft": 11
+ },
+ {
+  "game": "p3p",
+  "day": "1/20",
+  "ticked": true,
+  "name": "Adamah Block",
+  "done": 1,
+  "total": 8,
+  "next": "215F to 228F",
+  "daysLeft": 11
+ },
+ {
+  "game": "p3r",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3r",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3r",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Thebel Block",
+  "done": 0,
+  "total": 11,
+  "next": "Before the first climb: 4/20 and 4/21",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3r",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3r",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Arqa Block",
+  "done": 0,
+  "total": 18,
+  "next": "Before you go: 5/10",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3r",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Arqa Block",
+  "done": 1,
+  "total": 18,
+  "next": "23F to 27F",
+  "daysLeft": 36
+ },
+ {
+  "game": "p3r",
+  "day": "7/10",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3r",
+  "day": "7/10",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p3r",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 19,
+  "next": "Before you go: 9/10",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3r",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 19,
+  "next": "119F to 124F: missing person on 120F",
+  "daysLeft": 44
+ },
+ {
+  "game": "p3r",
+  "day": "10/20",
+  "ticked": false,
+  "name": "Tziah Block",
+  "done": 0,
+  "total": 19,
+  "next": "Before you go: 9/10",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3r",
+  "day": "10/20",
+  "ticked": true,
+  "name": "Tziah Block",
+  "done": 1,
+  "total": 19,
+  "next": "119F to 124F: missing person on 120F",
+  "daysLeft": 14
+ },
+ {
+  "game": "p3r",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Harabah Block",
+  "done": 0,
+  "total": 20,
+  "next": "Before you go: 11/6",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3r",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Harabah Block",
+  "done": 1,
+  "total": 20,
+  "next": "173F to 178F: missing person on 177F",
+  "daysLeft": 7
+ },
+ {
+  "game": "p3r",
+  "day": "1/20",
+  "ticked": false,
+  "name": "Adamah Block",
+  "done": 0,
+  "total": 19,
+  "next": "Before you go: January",
+  "daysLeft": 11
+ },
+ {
+  "game": "p3r",
+  "day": "1/20",
+  "ticked": true,
+  "name": "Adamah Block",
+  "done": 1,
+  "total": 19,
+  "next": "227F to 229F",
+  "daysLeft": 11
+ },
+ {
+  "game": "p4",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Yukiko's Castle",
+  "done": 0,
+  "total": 8,
+  "next": "Before you enter (4/17)",
+  "daysLeft": 4
+ },
+ {
+  "game": "p4",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Steamy Bathhouse",
+  "done": 0,
+  "total": 8,
+  "next": "In town (5/18 and 5/19)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p4",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Steamy Bathhouse",
+  "done": 1,
+  "total": 8,
+  "next": "Entrance: the fox",
+  "daysLeft": 3
+ },
+ {
+  "game": "p4",
+  "day": "7/10",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "7/10",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Secret Laboratory",
+  "done": 0,
+  "total": 9,
+  "next": "In town (9/16 and 9/17)",
+  "daysLeft": 15
+ },
+ {
+  "game": "p4",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Secret Laboratory",
+  "done": 1,
+  "total": 9,
+  "next": "B1F and B2F",
+  "daysLeft": 15
+ },
+ {
+  "game": "p4",
+  "day": "10/20",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "10/20",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Magatsu Inaba",
+  "done": 0,
+  "total": 4,
+  "next": "Before you enter",
+  "daysLeft": 0
+ },
+ {
+  "game": "p4",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Magatsu Inaba",
+  "done": 1,
+  "total": 4,
+  "next": "Magatsu Mandala, World 3: mini-boss",
+  "daysLeft": 0
+ },
+ {
+  "game": "p4",
+  "day": "1/20",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4",
+  "day": "1/20",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Yukiko's Castle",
+  "done": 0,
+  "total": 9,
+  "next": "Before you enter (4/17)",
+  "daysLeft": 4
+ },
+ {
+  "game": "p4g",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Steamy Bathhouse",
+  "done": 0,
+  "total": 8,
+  "next": "In town (5/18 and 5/19)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p4g",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Steamy Bathhouse",
+  "done": 1,
+  "total": 8,
+  "next": "Baths 1 and 2",
+  "daysLeft": 3
+ },
+ {
+  "game": "p4g",
+  "day": "7/10",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "7/10",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Secret Laboratory",
+  "done": 0,
+  "total": 10,
+  "next": "In town (9/16 and 9/17)",
+  "daysLeft": 15
+ },
+ {
+  "game": "p4g",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Secret Laboratory",
+  "done": 1,
+  "total": 10,
+  "next": "B1F and B2F",
+  "daysLeft": 15
+ },
+ {
+  "game": "p4g",
+  "day": "10/20",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "10/20",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Magatsu Inaba",
+  "done": 0,
+  "total": 10,
+  "next": "Before you enter",
+  "daysLeft": 0
+ },
+ {
+  "game": "p4g",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Magatsu Inaba",
+  "done": 1,
+  "total": 10,
+  "next": "Magatsu Inaba 1",
+  "daysLeft": 0
+ },
+ {
+  "game": "p4g",
+  "day": "1/20",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p4g",
+  "day": "1/20",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Kamoshida's Palace",
+  "done": 0,
+  "total": 20,
+  "next": "Story visits (4/11, 4/12, 4/15)",
+  "daysLeft": 6
+ },
+ {
+  "game": "p5",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Madarame's Palace",
+  "done": 0,
+  "total": 18,
+  "next": "Story visit (5/16)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p5",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Madarame's Palace",
+  "done": 1,
+  "total": 18,
+  "next": "SP Exhibition Room (from 5/18)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p5",
+  "day": "7/10",
+  "ticked": false,
+  "name": "Mementos",
+  "done": 0,
+  "total": 8,
+  "next": "Path of Qimranut",
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "7/10",
+  "ticked": true,
+  "name": "Mementos",
+  "done": 1,
+  "total": 8,
+  "next": "Path of Aiyatsbus",
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Okumura's Palace",
+  "done": 0,
+  "total": 14,
+  "next": "Side entrance and scan door",
+  "daysLeft": 20
+ },
+ {
+  "game": "p5",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Okumura's Palace",
+  "done": 1,
+  "total": 14,
+  "next": "Lower passageway and server room",
+  "daysLeft": 20
+ },
+ {
+  "game": "p5",
+  "day": "10/20",
+  "ticked": false,
+  "name": "Mementos",
+  "done": 0,
+  "total": 8,
+  "next": "Path of Qimranut",
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "10/20",
+  "ticked": true,
+  "name": "Mementos",
+  "done": 1,
+  "total": 8,
+  "next": "Path of Aiyatsbus",
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Depths of Mementos",
+  "done": 0,
+  "total": 10,
+  "next": "Before you go in",
+  "daysLeft": 0
+ },
+ {
+  "game": "p5",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Depths of Mementos",
+  "done": 1,
+  "total": 10,
+  "next": "Prison entrance",
+  "daysLeft": 0
+ },
+ {
+  "game": "p5",
+  "day": "1/20",
+  "ticked": false,
+  "name": "Mementos",
+  "done": 0,
+  "total": 8,
+  "next": "Path of Qimranut",
+  "daysLeft": null
+ },
+ {
+  "game": "p5",
+  "day": "1/20",
+  "ticked": true,
+  "name": "Mementos",
+  "done": 1,
+  "total": 8,
+  "next": "Path of Aiyatsbus",
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "4/2",
+  "ticked": false,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "4/2",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "4/25",
+  "ticked": false,
+  "name": "Kamoshida's Palace",
+  "done": 0,
+  "total": 21,
+  "next": "Story visits (4/11, 4/12, 4/15)",
+  "daysLeft": 6
+ },
+ {
+  "game": "p5r",
+  "day": "4/25",
+  "ticked": true,
+  "name": null,
+  "done": 0,
+  "total": 0,
+  "next": null,
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "6/1",
+  "ticked": false,
+  "name": "Madarame's Palace",
+  "done": 0,
+  "total": 20,
+  "next": "Story visit (5/16)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p5r",
+  "day": "6/1",
+  "ticked": true,
+  "name": "Madarame's Palace",
+  "done": 1,
+  "total": 20,
+  "next": "SP Exhibition Room (from 5/18)",
+  "daysLeft": 3
+ },
+ {
+  "game": "p5r",
+  "day": "7/10",
+  "ticked": false,
+  "name": "Mementos",
+  "done": 0,
+  "total": 12,
+  "next": "How to do one visit",
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "7/10",
+  "ticked": true,
+  "name": "Mementos",
+  "done": 1,
+  "total": 12,
+  "next": "Jose: flowers, shop and stamps",
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "9/20",
+  "ticked": false,
+  "name": "Okumura's Palace",
+  "done": 0,
+  "total": 15,
+  "next": "Side entrance and scan door",
+  "daysLeft": 20
+ },
+ {
+  "game": "p5r",
+  "day": "9/20",
+  "ticked": true,
+  "name": "Okumura's Palace",
+  "done": 1,
+  "total": 15,
+  "next": "Lower passageway and server room",
+  "daysLeft": 20
+ },
+ {
+  "game": "p5r",
+  "day": "10/20",
+  "ticked": false,
+  "name": "Mementos",
+  "done": 0,
+  "total": 12,
+  "next": "How to do one visit",
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "10/20",
+  "ticked": true,
+  "name": "Mementos",
+  "done": 1,
+  "total": 12,
+  "next": "Jose: flowers, shop and stamps",
+  "daysLeft": null
+ },
+ {
+  "game": "p5r",
+  "day": "12/24",
+  "ticked": false,
+  "name": "Depths of Mementos",
+  "done": 0,
+  "total": 10,
+  "next": "Before 12/24",
+  "daysLeft": 0
+ },
+ {
+  "game": "p5r",
+  "day": "12/24",
+  "ticked": true,
+  "name": "Depths of Mementos",
+  "done": 1,
+  "total": 10,
+  "next": "Prison entrance",
+  "daysLeft": 0
+ },
+ {
+  "game": "p5r",
+  "day": "1/20",
+  "ticked": false,
+  "name": "Maruki's Palace",
+  "done": 0,
+  "total": 20,
+  "next": "Story visit in October",
+  "daysLeft": 14
+ },
+ {
+  "game": "p5r",
+  "day": "1/20",
+  "ticked": true,
+  "name": "Maruki's Palace",
+  "done": 1,
+  "total": 20,
+  "next": "Story visit 1/2, Entrance Hall",
+  "daysLeft": 14
+ }
+]

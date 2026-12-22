@@ -37,6 +37,7 @@ import com.persona.companion.utils.LinkForecastItem
 import com.persona.companion.utils.LinkGroup
 import com.persona.companion.utils.LinkOption
 import com.persona.companion.utils.PlannedDay
+import com.persona.companion.utils.DungeonGuide
 import com.persona.companion.utils.RouteVisit
 import java.time.DayOfWeek
 
@@ -54,6 +55,8 @@ fun TodayCard(
     irregularLinks: Int,
     route: List<RouteVisit>,
     dungeonDay: Boolean,
+    dungeon: DungeonGuide.Place?,
+    onOpenDungeon: (String) -> Unit,
     routeName: (String) -> String?,
     onOpenRoute: () -> Unit,
     linkWord: String,
@@ -132,6 +135,8 @@ fun TodayCard(
                     irregularLinks = if (shownDate == day.date) irregularLinks else 0,
                     route = if (shownDate == day.date) route else emptyList(),
                     dungeonDay = dungeonDay && shownDate == day.date,
+                    dungeon = dungeon.takeIf { shownDate == day.date },
+                    onOpenDungeon = onOpenDungeon,
                     routeName = routeName,
                     onOpenRoute = onOpenRoute,
                     linkWord = linkWord,
@@ -199,6 +204,8 @@ private fun DayContent(
     irregularLinks: Int,
     route: List<RouteVisit>,
     dungeonDay: Boolean,
+    dungeon: DungeonGuide.Place?,
+    onOpenDungeon: (String) -> Unit,
     routeName: (String) -> String?,
     onOpenRoute: () -> Unit,
     linkWord: String,
@@ -265,6 +272,22 @@ private fun DayContent(
                         listOfNotNull(quiz.choice, quiz.answer).joinToString(": ") + "  (${quiz.reward})"
                     )
                 }
+            }
+        }
+
+        dungeon?.let { place ->
+            Section("Dungeon", if (place.done > 0) "Go on" else "Open guide", { onOpenDungeon(place.dungeon.name) }) {
+                LabeledRow(
+                    label = place.dungeon.name,
+                    detail = if (place.done > 0) "${place.done} of ${place.total} areas done. Next: ${place.next}" else "${place.total} areas",
+                    value = when (place.daysLeft) {
+                        null -> ""
+                        0 -> "Last day"
+                        1 -> "1 day left"
+                        else -> "${place.daysLeft} days left"
+                    },
+                    valueColor = if ((place.daysLeft ?: 99) <= 3) AccentRed else TextPrimary
+                )
             }
         }
 

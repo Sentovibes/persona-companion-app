@@ -143,8 +143,10 @@ sealed class Screen(val route: String) {
         fun createRoute(seriesId: String, gameId: String) = "boss_guide/$seriesId/$gameId"
     }
 
-    object Dungeons : Screen("dungeons/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "dungeons/$seriesId/$gameId"
+    object Dungeons : Screen("dungeons/{seriesId}/{gameId}?dungeon={dungeon}") {
+        /** [dungeon] opens that guide straight away. */
+        fun createRoute(seriesId: String, gameId: String, dungeon: String? = null) =
+            "dungeons/$seriesId/$gameId" + dungeon?.let { "?dungeon=${android.net.Uri.encode(it)}" }.orEmpty()
     }
 
     object BossDetail : Screen("boss_detail/{seriesId}/{gameId}/{bossName}") {
@@ -629,6 +631,7 @@ fun NavGraph(navController: NavHostController) {
                         navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
                     },
                     onOpenRoute = { navController.navigate(Screen.RoutePlanner.createRoute(seriesId, gameId)) },
+                    onOpenDungeon = { navController.navigate(Screen.Dungeons.createRoute(seriesId, gameId, it)) },
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -681,7 +684,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.Dungeons.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                navArgument("dungeon")  { type = NavType.StringType; nullable = true; defaultValue = null }
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -690,6 +694,7 @@ fun NavGraph(navController: NavHostController) {
                 DungeonScreen(
                     seriesId = seriesId,
                     gameId = gameId,
+                    initialDungeon = back.arguments?.getString("dungeon"),
                     onEnemyClick = { navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, it.name, it.area)) },
                     onPersonaClick = { navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, it)) },
                     onBack = { navController.popBackStack() }

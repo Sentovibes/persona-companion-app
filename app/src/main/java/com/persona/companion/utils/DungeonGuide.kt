@@ -107,6 +107,22 @@ object DungeonGuide {
     fun allLoot(dungeon: Dungeon): List<Pair<DungeonLoot, String?>> =
         dungeon.steps.orEmpty().flatMap { s -> s.loot.orEmpty().map { it to s.title } } + dungeon.loot.orEmpty().map { it to null }
 
+    /** Where the player is in a dungeon. [daysLeft] is null without a deadline. */
+    data class Place(val dungeon: Dungeon, val done: Int, val total: Int, val next: String, val daysLeft: Int?)
+
+    /** The dungeon to go on with on a day: open and not finished, the nearest deadline first, else the newest. */
+    fun current(gameId: String, dungeons: List<Dungeon>, today: String, ticks: Set<String>): Place? {
+        val at = DayPlanner.ordinal(today) ?: return null
+        return dungeons.mapNotNull { d ->
+            val opens = DayPlanner.ordinal(d.opens.orEmpty()) ?: return@mapNotNull null
+            val ends = DayPlanner.ordinal(d.deadline.orEmpty())
+            if (d.aigis == true || d.answer == true || at < opens || (ends != null && at > ends)) return@mapNotNull null
+            val steps = d.steps.orEmpty()
+            val left = steps.filter { stepKey(gameId, d, it) !in ticks }
+            if (left.isEmpty()) null else opens to Place(d, steps.size - left.size, steps.size, left[0].title, ends?.minus(at))
+        }.sortedWith(compareBy<Pair<Int, Place>>({ it.second.daysLeft ?: Int.MAX_VALUE }, { -it.first })).firstOrNull()?.second
+    }
+
     fun facts(d: Dungeon): String = listOfNotNull(
         d.opens?.let { if (d.deadline == it) "$it only" else if (d.deadline != null) "$it to ${d.deadline}" else "From $it" },
         d.levelMin?.let { "Level $it to ${d.levelMax}" }

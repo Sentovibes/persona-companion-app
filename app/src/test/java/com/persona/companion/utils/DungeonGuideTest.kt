@@ -20,6 +20,25 @@ class DungeonGuideTest {
     private fun asset(path: String) = File(root, "app/src/main/assets/data/$path").readText().removePrefix("\uFEFF")
 
     @Test
+    fun todayMatchesWeb() {
+        val rows = JsonParser.parseString(File(root, "tests/dungeon-today-fixtures.json").readText()).asJsonArray.map { it.asJsonObject }
+        assertTrue(rows.isNotEmpty())
+        for ((game, wanted) in rows.groupBy { it.get("game").asString }) {
+            val dungeons = gson.fromJson(asset("dungeons/$game.json"), Array<Dungeon>::class.java).toList()
+            val ticks = dungeons.flatMapIndexed { i, d -> d.steps!!.filterIndexed { n, _ -> i == 0 || n == 0 }.map { DungeonGuide.stepKey(game, d, it) } }.toSet()
+            for (want in wanted) {
+                val day = want.get("day").asString
+                val at = DungeonGuide.current(game, dungeons, day, if (want.get("ticked").asBoolean) ticks else emptySet())
+                fun text(key: String) = want.get(key).takeIf { !it.isJsonNull }?.asString
+                assertEquals("$game $day", text("name"), at?.dungeon?.name)
+                assertEquals("$game $day", text("next"), at?.next)
+                assertEquals("$game $day", text("daysLeft"), at?.daysLeft?.toString())
+                assertEquals("$game $day", want.get("done").asInt to want.get("total").asInt, (at?.done ?: 0) to (at?.total ?: 0))
+            }
+        }
+    }
+
+    @Test
     fun matchesWeb() {
         val rows = JsonParser.parseString(File(root, "tests/dungeon-fixtures.json").readText()).asJsonArray.map { it.asJsonObject }
         assertTrue(rows.isNotEmpty())
