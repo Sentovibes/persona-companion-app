@@ -27,6 +27,12 @@ object SpoilerUtils {
     private val SPOILER_BOSS_REGEX =
         Regex("\\b(?:${SPOILER_BOSS_NAMES.joinToString("|") { Regex.escape(it) }})\\b", RegexOption.IGNORE_CASE)
 
+    // Late fights against your own party in The Answer and Episode Aigis. Exact names, as other texts mention them too
+    private val PARTY_BOSS_REGEX = Regex(
+        "\\?\\?\\?.*|(?:akihiko|ken|junpei|koromaru|yukari|mitsuru)(?: (?:sanada|amada|iori|takeba|kirijo))?|.*colosseo.*",
+        RegexOption.IGNORE_CASE
+    )
+
     // Personas tied to endgame/plot-twist revelations
     private val SPOILER_PERSONA_NAMES = setOf(
         "satanael", "izanagi-no-okami", "izanagi-no-okami picaro",
@@ -47,7 +53,7 @@ object SpoilerUtils {
     )
 
     fun isSpoilerBoss(name: String): Boolean {
-        return SPOILER_BOSS_REGEX.containsMatchIn(name)
+        return SPOILER_BOSS_REGEX.containsMatchIn(name) || PARTY_BOSS_REGEX.matches(name.trim())
     }
 
     fun isSpoilerPersona(name: String): Boolean {

@@ -68,6 +68,9 @@ object ImageUtils {
             cleanName = name.substring(0, name.length - 2).trim()
         }
         
+        // Rematches use the picture of the story boss
+        if (isEnemy) cleanName = cleanName.removeSuffix(" (Vision Quest)")
+
         // Special handling for compound boss names (use first part only)
         if (isEnemy && cleanName.contains(" & ")) {
             cleanName = cleanName.split(" & ")[0]

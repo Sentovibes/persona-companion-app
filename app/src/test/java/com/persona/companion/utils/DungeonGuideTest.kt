@@ -31,6 +31,7 @@ class DungeonGuideTest {
                 assertEquals(names("bosses"), foes.bosses.map { it.name })
                 assertEquals(names("minis"), foes.minis.map { it.name })
                 assertEquals(names("shadows"), foes.shadows.map { it.name })
+                assertEquals("$game ${d.name}", names("weak"), (foes.bosses + foes.minis).map { DungeonGuide.weakText(game, it) })
                 val best = DungeonGuide.bestElements(game, foes.shadows)
                 assertEquals("$game ${d.name}", want.get("best").asString, if (best.isEmpty()) "" else DungeonGuide.bestText(best, foes.shadows.size))
                 for ((day, text) in want.getAsJsonObject("status").entrySet()) {

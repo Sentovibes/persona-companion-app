@@ -632,67 +632,140 @@
     "levelMin": 60,
     "levelMax": 99,
     "floors": "One hall with doors, no floors to explore",
+    "areaMatch": [
+      "Vision Quest"
+    ],
     "summary": "A set of optional boss doors that only exists in Portable: stronger versions of the full moon bosses, five trials with a fixed party, and one last optional boss.",
     "steps": [
       {
         "title": "Where it is",
-        "text": "Take the Paradigm Door on the left side of the Tartarus entrance. It is there from 1/1 if you chose the path to the full ending on 12/31."
+        "text": "Take the Paradigm Door on the left side of the Tartarus entrance. It is there from 1/1 if you chose the path to the full ending on 12/31. Only the Priestess door is open at first. Beat it to open the others."
       },
       {
         "title": "Rematch doors, easy half",
-        "text": "Priestess (about level 60), Empress and Emperor (65), Hierophant (70) and Lovers (75). You must bring the party from the first fight against them. For Hierophant and Lovers that includes Yukari, so cover her weakness to electricity."
+        "text": "Priestess (level 60) with Yukari and Junpei, Empress and Emperor (65) with Junpei and Akihiko. For Hierophant (70) and Lovers (75) you take Yukari and any two of Junpei, Akihiko and Mitsuru. Cover her weakness to electricity against Hierophant, and cure Fear at once there."
       },
       {
         "title": "Rematch doors, hard half",
-        "text": "Chariot and Justice (80), Hermit (85), Fortune and Strength (90) and Hanged Man (95). Block electricity and darkness against the Hermit. Beat Chariot and Justice in the same turn, or one brings the other back."
+        "text": "Chariot and Justice (80), Hermit (85), Fortune and Strength (90) and Hanged Man (95). You pick most of the party yourself. Beat Chariot and Justice in the same turn, or one brings the other back. Strength has to go before Fortune can be hit."
+      },
+      {
+        "title": "Hermit door",
+        "text": "Protect yourself against electricity and darkness, and guard when it charges up: Giga Spark comes one turn later. If someone in the party blocks electricity, you can get 10 Thunder Call instead of the Skill Card."
+      },
+      {
+        "title": "Armageddon from the Hanged Man door",
+        "text": "Let a Devious Maya that was called into the fight blow itself up, and then win. You get 10 Armageddon, which are worth a lot against the Reaper. One guide says you also have to use a support skill once."
       },
       {
         "title": "Trial doors",
         "text": "Five puzzle fights with a fixed party, fixed Personas and fixed items. Your own level does not matter. Each one has a trick, see the answers below. Losing here is not a game over."
       },
       {
-        "title": "Rewards",
-        "text": "The first win at each door gives a rare Skill Card, for example Absorb Slash, Absorb Fire or Victory Cry at the rematches and Power Charge, Mind Charge or Enduring Soul at the trials."
-      },
-      {
-        "title": "Armageddon from the Hanged Man door",
-        "text": "Use a support skill, let a Devious Maya that was called into the fight blow itself up, and then win. You get Armageddon items, which are worth a lot against the Reaper."
-      },
-      {
         "title": "The last door: Margaret",
-        "text": "It appears once all other doors are done, and you can win only once per playthrough. She has 30,000 HP and the fight has five phases of 10 turns. Deal at least 5,000 damage in each phase."
+        "text": "It appears once all other doors are done, and you can win only once per playthrough. She has 30,000 HP, and she changes her style every 10 turns: physical skills, ailments, magic of one element, charged attacks, then a mix. Aim for 5,000 damage in every 10 turns. Too little ends the fight, and so does turn 50."
       },
       {
         "title": "Rules against Margaret",
-        "text": "No Omnipotent Orb, no Infinity item, and no Personas that block, reflect or absorb her attacks. Use Armageddon only when she has less than 10,000 HP. Breaking a rule means instant defeat. Level 99 for the whole party is recommended."
+        "text": "No Omnipotent Orb and no Infinity. Use Armageddon only if it finishes her, so at 10,000 HP or less. Breaking a rule means instant defeat. Blocking or absorbing her attacks is fine, but do not reflect them: that heals her."
+      },
+      {
+        "title": "Beating Margaret",
+        "text": "Go in at level 99. Light and Dark never work. Turns 11 to 20 are the best time for big damage, because nothing else is blocked then. Finish her before turn 41, because she can heal herself completely after that."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Priestess door",
+        "what": "Absorb Slash",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Empress and Emperor door",
+        "what": "Absorb Strike",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Hierophant door",
+        "what": "Absorb Pierce",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Lovers door",
+        "what": "Absorb Fire",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Chariot and Justice door",
+        "what": "Absorb Ice",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Hermit door",
+        "what": "Absorb Elec",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Fortune and Strength door",
+        "what": "Absorb Wind",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Hanged Man door",
+        "what": "Victory Cry",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Power door",
+        "what": "Power Charge",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Magic door",
+        "what": "Mind Charge",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Resistance door",
+        "what": "Enduring Soul",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Speed door",
+        "what": "Spell Master",
+        "note": "Skill Card for your first win."
+      },
+      {
+        "where": "Luck door",
+        "what": "Arms Master",
+        "note": "Skill Card for your first win."
       }
     ],
     "puzzles": [
       {
         "where": "Power door (Shinjiro, Yukari, Mitsuru)",
-        "answer": "The three guardians block all magic and change their reaction to Slash, Strike and Pierce after they are hit. Test with a normal attack and avoid what is absorbed. When they are weak to Strike, knock all three down and use an All-Out Attack."
+        "answer": "The three guardians block all magic, and after each hit they change how they react to Slash, Strike and Pierce. Test one with a normal Slash attack. If it absorbs that, it is weak to Strike now: knock all three down with Shinjiro or Akasha Arts and use an All-Out Attack."
       },
       {
         "where": "Magic door (Yukari, Junpei, Mitsuru)",
-        "answer": "Switch to Raphael, who reflects light, and use Makarakarn every turn. The guardians kill themselves with their own Hamaon. Finish before turn 11."
+        "answer": "Switch to Raphael, who reflects light, and use Makarakarn every turn while the others guard. The guardians kill themselves with their own Hamaon. Finish before turn 10."
       },
       {
         "where": "Resistance door (Akihiko, Yukari, Mitsuru)",
-        "answer": "Knock down the red guardian with wind each turn and never defend. The other two miss and fall over, which opens an All-Out Attack. Do not remove buffs or debuffs."
+        "answer": "Keep the red guardian down with wind. Do not guard on turns 4 and 10: the other two miss and fall over, which opens an All-Out Attack, and two of those usually win. Do not remove buffs or debuffs and do not cure poison, or an attack for 9,999 follows."
       },
       {
         "where": "Speed door (alone)",
-        "answer": "The first move tells you which fixed order the guardian follows. Switch Personas to hit its new weakness every turn and win within 10 turns."
+        "answer": "Its first move shows which fixed order of weaknesses follows. Life Drain: Slash, Strike, Pierce, fire, ice, electricity, wind; Mind Charge: fire, ice, electricity, wind, Slash, Strike, Pierce; Power Charge: Pierce, Strike, Slash, wind, electricity, ice, fire; Spirit Drain: wind, electricity, ice, fire, Pierce, Strike, Slash. Hit the weakness each turn, and end the turn on a Persona that is safe against its next move. Being knocked down loses the fight, and so does turn 10."
       },
       {
         "where": "Luck door (alone)",
-        "answer": "Defend until the guardian counts. If it says 1, use darkness (Mudo). If it says 2, use light (Hama). The right one wins at once."
+        "answer": "Guard until the guardian counts. If it says 1, use darkness (Mudoon). If it says 2, use light (Hamaon). The right one wins at once. Its own attack can hit you first; then just try again."
       }
     ],
     "tips": [
       "Save before every door.",
       "In New Game Plus the hall is open early, but the party starts at low level again and the rematches stay just as strong."
-    ],
-    "areaMatch": []
+    ]
   }
 ]

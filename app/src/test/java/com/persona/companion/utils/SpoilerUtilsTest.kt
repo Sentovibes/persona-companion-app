@@ -64,6 +64,16 @@ class SpoilerUtilsTest {
     }
 
     @Test
+    fun lateFightsAgainstYourOwnPartyStayHidden() {
+        val fes = guard("p3fes", "1/5")
+        listOf("???", "Akihiko Sanada", "Ken Amada", "Koromaru", "Mitsuru Kirijo").forEach { assertTrue(it, fes.hidesBoss("p3fes", it)) }
+        assertFalse(fes.hidesBoss("p3fes", "Tenjin Musha"))
+        val reload = guard("p3r", "1/5")
+        listOf("???", "Akihiko", "Yukari").forEach { assertTrue(it, reload.hidesBoss("p3r", it)) }
+        assertFalse(reload.hidesBossGuide("p3r", "Yukari's Archery Trial"))
+    }
+
+    @Test
     fun bossGuidesFindTheDateOfTheBossTheyCover() {
         fun at(game: String, title: String) = SpoilerUtils.guideSpoilerDate(title, dates.getValue(game).bosses)
         assertEquals("4/15", at("p4", "Yosuke's Shadow"))

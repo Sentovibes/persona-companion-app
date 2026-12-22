@@ -118,3 +118,14 @@ test('the web scripts share no top-level names with spoilers.js', () => {
     const taken = new Set([...names(app), ...names(planner)]);
     assert.deepEqual(names(text('docs/spoilers.js')).filter(n => taken.has(n)), []);
 });
+
+test('late fights against your own party stay hidden', () => {
+    for (const day of [undefined, '1/5']) {
+        on('p3fes', day);
+        for (const name of ['???', 'Akihiko Sanada', 'Ken Amada', 'Koromaru', 'Mitsuru Kirijo']) assert.equal(w.hidesBoss('p3fes', name), true, name);
+        assert.equal(w.hidesBoss('p3fes', 'Tenjin Musha'), false);
+        on('p3r', day);
+        for (const name of ['???', 'Akihiko', 'Yukari']) assert.equal(w.hidesBoss('p3r', name), true, name);
+        assert.equal(w.hidesBossGuide('p3r', "Yukari's Archery Trial"), false, 'only the exact name');
+    }
+});

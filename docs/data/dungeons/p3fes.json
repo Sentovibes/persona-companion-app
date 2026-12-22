@@ -1074,7 +1074,7 @@
       },
       {
         "title": "Boss on 27F",
-        "text": "The boss switches between different Personas and changes weakness each time. Watch which one it uses and attack with the matching element."
+        "text": "Level 76 with 7,000 HP. It starts as Pallas Athena, which blocks Pierce, and changes its Persona every 3 turns. It copies the Personas of the members you bring, so leave Ken and Koromaru at home and it never gets Hamaon and Mamudoon. Scan it after every change: each form blocks a different element. Light and Dark never work."
       }
     ],
     "treasure": [
@@ -1115,21 +1115,30 @@
     "levelMax": 80,
     "floors": "No floors to explore, only boss fights",
     "areaMatch": [
+      "The Answer - Colosseo Purgatorio",
       "Abyss of Time - Core"
     ],
     "summary": "Opens after Empyrean. A row of story fights without a dungeon in between, then the last boss.",
     "steps": [
       {
         "title": "Preparation",
-        "text": "Reach level 75 or higher with both Aigis and Metis. For the first three fights you can only use these two."
+        "text": "Reach level 75 or higher with both Aigis and Metis. For the first three fights you can only use these two. You come back to the dorm after each fight, so save and shop every time."
       },
       {
-        "title": "Three fights in a row",
-        "text": "Each one is against a pair of strong opponents. You can save between the fights, so do it every time."
+        "title": "All three fights",
+        "text": "Each one is a pair at level 77 with 2,000 HP per person. Nobody has a weakness, and Light and Dark never work. Do not rely on mirrors or on blocking all their magic: they then switch to Megidolaon."
       },
       {
-        "title": "Equipment",
-        "text": "Give Metis an accessory that covers her weakness and use a Persona for Aigis that blocks the physical attacks of the pair. Take out the more dangerous of the two first and ignore the healing one only if you can finish quickly."
+        "title": "First fight: Akihiko and Ken",
+        "text": "Beat Ken first, because he can heal fully. Keep Akihiko above half HP until then. Akihiko blocks Electricity, and he charges up before Gigantic Fist, so reflect it or use a Persona that blocks Strike."
+      },
+      {
+        "title": "Second fight: Junpei and Koromaru",
+        "text": "Both block Fire. Beat Koromaru first, Ice works well on him. Protect yourself against Fear and carry a Homunculus: Evil Smile followed by Ghastly Wail kills at once. Finish Junpei with magic, because he often counters physical attacks."
+      },
+      {
+        "title": "Third fight: Yukari and Mitsuru",
+        "text": "Yukari blocks Wind, Mitsuru blocks Ice. Guides disagree on who to beat first. Give Metis protection against Charm, because Mitsuru uses Sexy Dance, and let Aigis block Ice."
       },
       {
         "title": "The last boss",

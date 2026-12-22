@@ -38,7 +38,14 @@ const DungeonGuide = (() => {
         return best.map((b, i) => i ? `${b.element} ${b.weak}` : `${b.element} hits ${b.weak} of ${total} enemies`).join(', ');
     }
 
-    return { foes, bestElements, bestText, status };
+    /* A fight with several parts or forms often has its weaknesses there and none of its own. */
+    function weakText(enemy, weaknessesOf) {
+        const weak = weaknessesOf(enemy);
+        if (weak.length) return `Weak to ${weak.join(', ')}`;
+        return [...(enemy.phases || []), ...(enemy.parts || [])].some(x => weaknessesOf(x).length) ? 'Weakness varies' : 'No weakness';
+    }
+
+    return { foes, bestElements, bestText, status, weakText };
 })();
 
 const dungeonView = { game: '', name: '' };
@@ -101,8 +108,7 @@ function dungeonHtml(d, gameId, color) {
         if ((e.isBoss || e.isMiniBoss) && hidesBoss(gameId, e.name) && !isRevealed(gameId, 'boss|' + e.name)) {
             return `<button type="button" class="dungeon-foe" onclick="revealDungeonBoss('${esc(e.name)}')"><strong>Hidden boss</strong><span>Tap to reveal</span></button>`;
         }
-        const w = weak(e);
-        return `<button type="button" class="dungeon-foe" onclick="openDungeonFoe('${esc(e.name)}', '${esc(e.area || '')}')"><strong>${escHtml(e.name)}</strong><span>Lv ${escHtml(e.level || '?')}. ${w.length ? `Weak to ${escHtml(w.join(', '))}` : 'No weakness'}</span></button>`;
+        return `<button type="button" class="dungeon-foe" onclick="openDungeonFoe('${esc(e.name)}', '${esc(e.area || '')}')"><strong>${escHtml(e.name)}</strong><span>Lv ${escHtml(e.level || '?')}. ${escHtml(DungeonGuide.weakText(e, weak))}</span></button>`;
     };
     const foesHtml = list => list.length ? `<div class="dungeon-foes">${list.map(foe).join('')}</div>` : '';
     return `<div class="dungeon">

@@ -3446,11 +3446,11 @@
       {
         "name": "Margaret (Vision Quest Ultimate Battle)",
         "level": 99,
-        "location": "Paradigm Door (left side of the Tartarus lobby, from 1/1): Pandora's Door after clearing Doors 1-12",
+        "location": "Paradigm Door (left side of the Tartarus lobby, from 1/1): Pandora's Door after clearing all other doors",
         "party": "Protagonist, Yukari, Akihiko, Aigis",
         "weaknesses": "None",
-        "resistances": "30,000 HP, 5 phases of 10 turns each (50-turn limit, death on turn 51). Instant death if you equip the Omnipotent Orb, bring a Persona that nulls/repels/absorbs her attacks, use Infinity, or use Armageddon above 10,000 HP.",
-        "strategy": "Deal at least 5,000 damage per 10-turn phase (overflow carries over). Phase 1: physical only. Phase 2: status ailments. Phase 3: elements only. Phase 4: Power/Mind Charge, then big skills. Phase 5: anything. PowerPyx loop: the protagonist alternates Mind Charge and Morning Star (Helel), Akihiko heals, and you finish with Armageddon once she is below 10,000 HP.",
+        "resistances": "30,000 HP, 5 phases of 10 turns each (50-turn limit, death on turn 51). Instant death if you equip the Omnipotent Orb, use Infinity, or use Armageddon above 10,000 HP. Light and Dark never work.",
+        "strategy": "Deal at least 5,000 damage per 10-turn phase (overflow carries over). Blocking or absorbing her attacks is fine, but reflected hits heal her. Phase 1: physical only. Phase 2: status ailments. Phase 3: elements only. Phase 4: Power/Mind Charge, then big skills. Phase 5: a mix, and she can heal fully with Diarahan, so finish her before turn 41. PowerPyx loop: the protagonist alternates Mind Charge and Morning Star (Helel), Akihiko heals, and you finish with Armageddon once she is below 10,000 HP.",
         "buildPrep": "Lv99 party, Helel (Mind Charge, Morning Star), Armageddon Fusion Spell, Divine Pillar, Lucifer's Blade/Vel Vel Muruga, Armor/Shoes of Light, 10+ Homunculi, 15+ HP and SP items.",
         "prep": {
           "recommendedLevel": 99,
@@ -3466,7 +3466,7 @@
           ],
           "skills": [
             "Helel with Mind Charge and Morning Star (Lv99)",
-            "No Persona that nulls/repels/drains her attacks"
+            "No Persona that repels her attacks: that heals her"
           ],
           "personas": [
             "Helel (Satan + Vishnu, Star S-Link maxed)",

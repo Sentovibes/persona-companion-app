@@ -23,6 +23,14 @@ object DungeonGuide {
     fun weaknesses(gameId: String, enemy: Enemy): List<String> =
         ResistanceUtils.getWeaknesses((enemy.resists as String?).orEmpty(), gameId).filter { it != "Almighty" }
 
+    /** A fight with several parts or forms often has its weaknesses there and none of its own. */
+    fun weakText(gameId: String, enemy: Enemy): String {
+        val weak = weaknesses(gameId, enemy)
+        if (weak.isNotEmpty()) return "Weak to ${weak.joinToString(", ")}"
+        val forms = enemy.phases.orEmpty().map { it.resists as String? } + enemy.parts.orEmpty().map { it.resists as String? }
+        return if (forms.any { r -> ResistanceUtils.getWeaknesses(r.orEmpty(), gameId).any { it != "Almighty" } }) "Weakness varies" else "No weakness"
+    }
+
     /** Elements that hit the most ordinary enemies here, with how many are weak to each. */
     fun bestElements(gameId: String, shadows: List<Enemy>): List<Pair<String, Int>> =
         shadows.flatMap { weaknesses(gameId, it) }.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }.take(4)

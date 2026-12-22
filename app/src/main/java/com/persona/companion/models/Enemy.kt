@@ -41,6 +41,10 @@ data class Enemy(
             return "??"
         }
 
+    /** False for bosses whose resistances are only listed on their phases or parts. */
+    val hasOwnResists: Boolean
+        get() = (phases.isNullOrEmpty() && parts.isNullOrEmpty()) || resists.any { it != '-' }
+
     fun getWeaknesses(gameId: String = ""): List<String> =
         com.persona.companion.utils.ResistanceUtils.getWeaknesses(resists, gameId)
 }

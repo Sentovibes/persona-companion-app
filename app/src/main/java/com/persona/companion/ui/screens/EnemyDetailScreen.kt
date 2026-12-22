@@ -342,18 +342,19 @@ private fun EnemyStatsContent(
     }
     
     // Resistances
-    SectionCard(title = "Affinities & Resistances", textScale = textScale) {
-        val grouped = remember(enemy.resists, gameId) {
-            ResistanceUtils.formatResistancesGrouped(enemy.resists, gameId)
+    if (enemy.hasOwnResists) {
+        SectionCard(title = "Affinities & Resistances", textScale = textScale) {
+            val grouped = remember(enemy.resists, gameId) {
+                ResistanceUtils.formatResistancesGrouped(enemy.resists, gameId)
+            }
+            AffinityGroupedSection(
+                grouped = grouped,
+                gameId = gameId,
+                emptyText = "No special resistances"
+            )
         }
-        AffinityGroupedSection(
-            grouped = grouped,
-            gameId = gameId,
-            emptyText = "No special resistances"
-        )
+        Spacer(modifier = Modifier.height(16.dp))
     }
-    
-    Spacer(modifier = Modifier.height(16.dp))
     
     // Skills
     if (enemy.skills.isNotEmpty()) {
@@ -374,8 +375,9 @@ private fun EnemyStatsContent(
     if (!enemy.phases.isNullOrEmpty()) {
         enemy.phases.forEach { phase ->
             SectionCard(title = "Phase: ${phase.name}", textScale = textScale) {
-                InfoRow("HP", phase.hp.toString(), textScale)
-                InfoRow("SP", phase.sp.toString(), textScale)
+                // Forms that share one HP bar carry no numbers of their own
+                if (phase.hp > 0) InfoRow("HP", phase.hp.toString(), textScale)
+                if (phase.sp > 0) InfoRow("SP", phase.sp.toString(), textScale)
                 
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(

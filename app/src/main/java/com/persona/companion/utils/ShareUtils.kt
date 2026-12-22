@@ -139,8 +139,8 @@ object ShareUtils {
                 enemy.phases.forEach { phase ->
                     appendLine()
                     appendLine("Phase: ${phase.name}")
-                    appendLine("  HP: ${phase.hp}")
-                    appendLine("  SP: ${phase.sp}")
+                    if (phase.hp > 0) appendLine("  HP: ${phase.hp}")
+                    if (phase.sp > 0) appendLine("  SP: ${phase.sp}")
                     
                     val phaseResists = ResistanceUtils.formatResistancesWithIcons(phase.resists, gameId ?: "")
                     if (phaseResists.isNotEmpty()) {

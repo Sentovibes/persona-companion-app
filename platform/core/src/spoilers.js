@@ -9,6 +9,15 @@ const EXTRA_SPOILER_LINK_DATES = {
 };
 
 const EXTRA_SPOILER_BOSS_DATES = {
+  p3fes: {
+    '???': '3/31',
+    'Akihiko Sanada': '3/31',
+    'Ken Amada': '3/31',
+    'Junpei Iori': '3/31',
+    Koromaru: '3/31',
+    'Yukari Takeba': '3/31',
+    'Mitsuru Kirijo': '3/31'
+  },
   p3r: {
     '???': '3/31',
     Akihiko: '3/31',

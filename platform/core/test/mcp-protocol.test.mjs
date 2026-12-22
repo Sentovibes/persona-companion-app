@@ -121,3 +121,15 @@ test('vanilla P5 Twins requests differ from Royal at ranks 2-5', async () => {
   assert.match(p5r, /Phoenix with Counter/);
   assert.doesNotMatch(p5r, /P5 Task|P5 Guide|Shiisaa/);
 });
+
+test('bosses with several parts list each part with its own HP and affinities', async () => {
+  const boss = (await toolkit.callTool('get_enemy_or_boss', { game: 'p3p', name: 'Emperor & Empress (Vision Quest)' })).enemy;
+  assert.equal(boss.hp, 13000);
+  assert.deepEqual(boss.parts.map(p => p.name), ['Empress', 'Emperor']);
+  assert.equal(boss.parts[0].affinities.Slash, 'Wk');
+  assert.ok(!('resists' in boss.parts[0]));
+  const story = (await toolkit.callTool('get_enemy_or_boss', { game: 'p3p', name: 'Priestess' })).enemy;
+  assert.equal(story.level, 10, 'the plain name is still the story boss');
+  const rematch = await toolkit.callTool('get_enemy_or_boss', { game: 'p3p', name: 'Priestess (Vision Quest)' });
+  assert.match(rematch.image.url, /enemies\/priestess\.webp$/);
+});

@@ -18,6 +18,11 @@
    "Trance Twins",
    "Grave Beetle"
   ],
+  "weak": [
+   "Weak to Pierce",
+   "Weak to Strike",
+   "No weakness"
+  ],
   "best": "Wind hits 4 of 8 enemies, Ice 4, Fire 3, Elec 2",
   "status": {
    "4/10": "Opens in 11 days",
@@ -69,6 +74,12 @@
    "Dark Eagle",
    "Enslaved Beast"
   ],
+  "weak": [
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness"
+  ],
   "best": "Elec hits 8 of 26 enemies, Ice 7, Wind 5, Fire 5",
   "status": {
    "4/10": "Opens in 30 days",
@@ -117,6 +128,15 @@
    "Furious Gigas",
    "Phantom Lord",
    "Minotaur IV"
+  ],
+  "weak": [
+   "Weak to Dark",
+   "Weak to Wind",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness"
   ],
   "best": "Fire hits 4 of 21 enemies, Ice 4, Wind 4, Elec 3",
   "status": {
@@ -169,6 +189,18 @@
    "Regal Mother",
    "Minotaur III"
   ],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Ice",
+   "Weak to Light",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Strike",
+   "No weakness",
+   "No weakness",
+   "Weak to Light, Dark",
+   "Weak to Fire"
+  ],
   "best": "Wind hits 5 of 20 enemies, Dark 5, Ice 5, Elec 4",
   "status": {
    "4/10": "Opens in 153 days",
@@ -220,6 +252,17 @@
    "Perpetual Sand",
    "Prime Magus",
    "Stasis Giant"
+  ],
+  "weak": [
+   "No weakness",
+   "Weak to Light",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Dark",
+   "Weak to Light"
   ],
   "best": "Ice hits 4 of 22 enemies, Fire 4, Light 4, Wind 4",
   "status": {
@@ -279,6 +322,21 @@
    "Noble Seeker",
    "Harmony Giant"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Slash, Strike, Pierce",
+   "No weakness"
+  ],
   "best": "Fire hits 5 of 23 enemies, Ice 5, Dark 5, Elec 4",
   "status": {
    "4/10": "Opens in 266 days",
@@ -314,6 +372,10 @@
    "Chaos Cyclops",
    "Void Giant"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Elec"
+  ],
   "best": "Fire hits 2 of 11 enemies, Ice 2, Dark 2, Light 1",
   "status": {
    "4/10": "Opens in 266 days",
@@ -346,6 +408,10 @@
    "Sky Balance",
    "Stoic Snake",
    "Creation Relic"
+  ],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Wind"
   ],
   "best": "Light hits 3 of 10 enemies, Ice 3, Fire 3, Dark 2",
   "status": {
@@ -385,6 +451,10 @@
    "Heat Balance",
    "Dogmatic Tower",
    "Blue Sigil"
+  ],
+  "weak": [
+   "Weak to Ice",
+   "No weakness"
   ],
   "best": "Wind hits 4 of 16 enemies, Ice 3, Fire 3, Dark 3",
   "status": {
@@ -429,6 +499,14 @@
    "Burning Beetle",
    "Grave Beetle",
    "Ruinous Idol"
+  ],
+  "weak": [
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Ice",
+   "Weak to Wind",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Wind hits 6 of 17 enemies, Ice 4, Fire 2, Light 2",
   "status": {
@@ -480,6 +558,17 @@
    "Regal Mother",
    "Stasis Giant"
   ],
+  "weak": [
+   "Weak to Ice",
+   "Weak to Wind",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Elec, Light",
+   "Weak to Elec",
+   "Weak to Ice",
+   "Weak to Fire",
+   "Weak to Elec"
+  ],
   "best": "Ice hits 7 of 20 enemies, Fire 5, Elec 2, Wind 2",
   "status": {
    "4/10": "",
@@ -526,6 +615,14 @@
    "Vehement Idol",
    "Bestial Wheel",
    "Minotaur III"
+  ],
+  "weak": [
+   "Weak to Slash, Strike, Pierce",
+   "Weak to Fire",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness"
   ],
   "best": "Elec hits 5 of 20 enemies, Ice 3, Dark 3, Fire 3",
   "status": {
@@ -576,6 +673,13 @@
    "Mythical Gigas",
    "Loss Giant"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Ice",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Wind hits 5 of 23 enemies, Ice 5, Light 5, Dark 3",
   "status": {
    "4/10": "",
@@ -592,7 +696,9 @@
  {
   "game": "p3fes",
   "name": "The Answer: Empyrean",
-  "bosses": [],
+  "bosses": [
+   "???"
+  ],
   "minis": [
    "Change Relic",
    "Hallowed Turret",
@@ -634,6 +740,17 @@
    "Rampage Drive",
    "Indolent Maya A"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Fire, Elec",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Dark hits 6 of 29 enemies, Fire 5, Elec 3, Strike 3",
   "status": {
    "4/10": "",
@@ -651,10 +768,25 @@
   "game": "p3fes",
   "name": "The Answer: Colosseo Purgatorio and the final fight",
   "bosses": [
+   "Akihiko Sanada",
+   "Junpei Iori",
+   "Ken Amada",
+   "Koromaru",
+   "Mitsuru Kirijo",
+   "Yukari Takeba",
    "Erebus"
   ],
   "minis": [],
   "shadows": [],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "",
   "status": {
    "4/10": "",
@@ -686,6 +818,11 @@
    "Obsessed Cupid",
    "Trance Twins",
    "Grave Beetle"
+  ],
+  "weak": [
+   "Weak to Pierce",
+   "Weak to Strike",
+   "No weakness"
   ],
   "best": "Wind hits 4 of 8 enemies, Ice 4, Fire 3, Elec 2",
   "status": {
@@ -738,6 +875,12 @@
    "Dark Eagle",
    "Enslaved Beast"
   ],
+  "weak": [
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness"
+  ],
   "best": "Elec hits 8 of 26 enemies, Ice 7, Wind 5, Fire 5",
   "status": {
    "4/10": "Opens in 30 days",
@@ -786,6 +929,15 @@
    "Furious Gigas",
    "Phantom Lord",
    "Minotaur IV"
+  ],
+  "weak": [
+   "Weak to Dark",
+   "Weak to Wind",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness"
   ],
   "best": "Fire hits 4 of 21 enemies, Ice 4, Wind 4, Elec 3",
   "status": {
@@ -838,6 +990,18 @@
    "Regal Mother",
    "Minotaur III"
   ],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Ice",
+   "Weak to Light",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Strike",
+   "No weakness",
+   "No weakness",
+   "Weak to Light, Dark",
+   "Weak to Fire"
+  ],
   "best": "Wind hits 5 of 20 enemies, Dark 5, Ice 5, Elec 4",
   "status": {
    "4/10": "Opens in 153 days",
@@ -889,6 +1053,17 @@
    "Perpetual Sand",
    "Prime Magus",
    "Stasis Giant"
+  ],
+  "weak": [
+   "No weakness",
+   "Weak to Light",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Dark",
+   "Weak to Light"
   ],
   "best": "Ice hits 4 of 22 enemies, Fire 4, Light 4, Wind 4",
   "status": {
@@ -948,6 +1123,21 @@
    "Noble Seeker",
    "Harmony Giant"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Slash, Strike, Pierce",
+   "No weakness"
+  ],
   "best": "Fire hits 5 of 23 enemies, Ice 5, Dark 5, Elec 4",
   "status": {
    "4/10": "Opens in 266 days",
@@ -982,6 +1172,9 @@
    "Chaos Cyclops",
    "Void Giant"
   ],
+  "weak": [
+   "No weakness"
+  ],
   "best": "Fire hits 2 of 12 enemies, Ice 2, Dark 2, Elec 2",
   "status": {
    "4/10": "Opens in 266 days",
@@ -998,9 +1191,40 @@
  {
   "game": "p3p",
   "name": "Vision Quest",
-  "bosses": [],
+  "bosses": [
+   "Priestess (Vision Quest)",
+   "Emperor & Empress (Vision Quest)",
+   "Hierophant (Vision Quest)",
+   "Luck Guardian (Vision Quest)",
+   "Magic Guardians (Vision Quest)",
+   "Power Guardians (Vision Quest)",
+   "Resistance Guardians (Vision Quest)",
+   "Speed Guardian (Vision Quest)",
+   "Lovers (Vision Quest)",
+   "Chariot & Justice (Vision Quest)",
+   "Hermit (Vision Quest)",
+   "Fortune & Strength (Vision Quest)",
+   "Hanged Man (Vision Quest)",
+   "Margaret (Vision Quest)"
+  ],
   "minis": [],
   "shadows": [],
+  "weak": [
+   "Weakness varies",
+   "Weakness varies",
+   "No weakness",
+   "Weakness varies",
+   "Weakness varies",
+   "Weakness varies",
+   "Weakness varies",
+   "Weakness varies",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "",
   "status": {
    "4/10": "Opens in 266 days",
@@ -1033,6 +1257,12 @@
    "Trance Twins",
    "Grave Beetle",
    "Wealth Hand"
+  ],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Fire",
+   "Weak to Wind",
+   "Weak to Elec"
   ],
   "best": "Fire hits 2 of 8 enemies, Ice 2, Wind 2, Slash 1",
   "status": {
@@ -1100,6 +1330,21 @@
    "Enslaved Beast",
    "Lustful Snake B"
   ],
+  "weak": [
+   "Weak to Fire, Ice, Elec, Wind",
+   "Weak to Pierce, Wind",
+   "Weak to Ice",
+   "Weak to Ice",
+   "Weak to Elec, Light",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Dark",
+   "Weak to Wind",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Ice hits 7 of 31 enemies, Wind 6, Fire 6, Elec 6",
   "status": {
    "4/10": "Opens in 30 days",
@@ -1162,6 +1407,21 @@
    "Phantom Lord",
    "Jotun of Power",
    "Elegant Mother B"
+  ],
+  "weak": [
+   "Weak to Elec, Wind",
+   "Weak to Ice",
+   "Weak to Fire, Ice",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness",
+   "Weak to Pierce",
+   "Weak to Dark",
+   "Weak to Elec",
+   "Weak to Fire",
+   "Weak to Pierce",
+   "No weakness"
   ],
   "best": "Dark hits 6 of 29 enemies, Pierce 5, Fire 5, Elec 5",
   "status": {
@@ -1231,6 +1491,23 @@
    "Reticent Checkmate",
    "Scarlet Turret B",
    "Ruinous Idol B"
+  ],
+  "weak": [
+   "Weak to Strike",
+   "Weak to Elec",
+   "Weak to Elec",
+   "Weak to Wind",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Dark",
+   "Weak to Strike",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Ice",
+   "Weak to Light",
+   "No weakness"
   ],
   "best": "Elec hits 8 of 33 enemies, Strike 7, Ice 5, Wind 4",
   "status": {
@@ -1302,6 +1579,21 @@
    "Daring Gigas B",
    "Jotun of Evil B"
   ],
+  "weak": [
+   "Weak to Dark",
+   "Weak to Fire",
+   "Weak to Slash",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Ice",
+   "Weak to Wind",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Wind hits 7 of 36 enemies, Pierce 5, Elec 5, Fire 5",
   "status": {
    "4/10": "Opens in 210 days",
@@ -1365,6 +1657,22 @@
    "Harmony Giant",
    "Tenjin Musha C"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Pierce",
+   "No weakness",
+   "No weakness",
+   "Weak to Strike",
+   "No weakness",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Wind",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Pierce hits 6 of 27 enemies, Strike 5, Dark 4, Elec 4",
   "status": {
    "4/10": "Opens in 266 days",
@@ -1406,6 +1714,29 @@
    "Intrepid Knight"
   ],
   "shadows": [],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Wind",
+   "Weak to Ice",
+   "Weak to Wind",
+   "Weak to Pierce",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Fire",
+   "Weak to Strike",
+   "Weak to Slash",
+   "Weak to Fire",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Slash, Strike",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Ice",
+   "Weak to Fire",
+   "Weak to Pierce",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "",
   "status": {
    "4/10": "Opens in 99 days",
@@ -1467,6 +1798,48 @@
    "Shadow of the Void"
   ],
   "shadows": [],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Strike",
+   "No weakness",
+   "No weakness",
+   "Weak to Dark",
+   "Weak to Dark",
+   "Weak to Wind",
+   "Weak to Wind",
+   "Weak to Elec",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Ice",
+   "Weak to Elec",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Light",
+   "No weakness",
+   "No weakness",
+   "Weak to Dark",
+   "No weakness",
+   "Weak to Elec, Wind",
+   "Weak to Fire, Ice",
+   "No weakness",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Pierce",
+   "Weak to Ice",
+   "Weak to Elec",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Ice",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "",
   "status": {
    "4/10": "Opens in 99 days",
@@ -1500,6 +1873,10 @@
    "Sky Balance",
    "Stoic Snake",
    "Creation Relic"
+  ],
+  "weak": [
+   "Weak to Ice",
+   "Weak to Fire"
   ],
   "best": "Ice hits 3 of 11 enemies, Fire 3, Pierce 2, Light 2",
   "status": {
@@ -1545,6 +1922,14 @@
    "Heat Balance",
    "Dogmatic Tower",
    "Blue Sigil"
+  ],
+  "weak": [
+   "Weak to Fire",
+   "Weak to Elec",
+   "Weak to Ice",
+   "Weak to Wind",
+   "Weak to Fire",
+   "Weak to Ice"
   ],
   "best": "Wind hits 5 of 18 enemies, Elec 4, Light 4, Slash 3",
   "status": {
@@ -1594,6 +1979,15 @@
    "Burning Beetle",
    "Grave Beetle",
    "Ruinous Idol"
+  ],
+  "weak": [
+   "Weak to Ice",
+   "Weak to Wind",
+   "Weak to Pierce",
+   "No weakness",
+   "No weakness",
+   "Weak to Wind",
+   "No weakness"
   ],
   "best": "Ice hits 6 of 21 enemies, Wind 5, Dark 3, Fire 2",
   "status": {
@@ -1647,6 +2041,14 @@
    "Stasis Giant",
    "Berserk Turret"
   ],
+  "weak": [
+   "Weak to Wind",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Strike",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Light hits 5 of 25 enemies, Wind 5, Elec 5, Fire 4",
   "status": {
    "4/10": "",
@@ -1699,6 +2101,16 @@
    "Vehement Idol",
    "Principled Checkmate",
    "Minotaur III"
+  ],
+  "weak": [
+   "Weak to Slash",
+   "Weak to Fire",
+   "Weak to Elec",
+   "Weak to Ice",
+   "Weak to Ice",
+   "No weakness",
+   "Weak to Slash",
+   "Weak to Strike, Fire, Elec"
   ],
   "best": "Ice hits 4 of 24 enemies, Elec 4, Fire 4, Pierce 3",
   "status": {
@@ -1754,6 +2166,16 @@
    "Power Castle",
    "Loss Giant",
    "Mythical Gigas"
+  ],
+  "weak": [
+   "Weak to Slash",
+   "Weak to Ice",
+   "Weak to Fire",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Ice",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Ice hits 5 of 26 enemies, Wind 4, Slash 3, Pierce 3",
   "status": {
@@ -1821,6 +2243,18 @@
    "Rampage Drive",
    "Indolent Maya B"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Pierce",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Ice hits 4 of 34 enemies, Elec 4, Fire 4, Pierce 4",
   "status": {
    "4/10": "",
@@ -1848,6 +2282,15 @@
   ],
   "minis": [],
   "shadows": [],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "",
   "status": {
    "4/10": "",
@@ -1879,6 +2322,18 @@
    "Change Relic"
   ],
   "shadows": [],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Elec, Wind",
+   "No weakness",
+   "Weak to Fire, Ice",
+   "Weak to Wind",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec"
+  ],
   "best": "",
   "status": {
    "4/10": "",
@@ -1918,6 +2373,12 @@
    "Magical Magus",
    "Avenger Knight",
    "Heat Balance"
+  ],
+  "weak": [
+   "Weak to Wind",
+   "Weakness varies",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Elec hits 4 of 14 enemies, Ice 3, Wind 3, Fire 3",
   "status": {
@@ -1964,6 +2425,11 @@
    "Killer Twins",
    "Wondrous Magus",
    "Grave Beetle"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Elec"
   ],
   "best": "Wind hits 5 of 21 enemies, Ice 5, Elec 5, Dark 3",
   "status": {
@@ -2015,6 +2481,12 @@
    "Rain Leg Musha",
    "Arcane Turret",
    "Mighty Cyclops"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Ice"
   ],
   "best": "Elec hits 5 of 25 enemies, Fire 5, Ice 4, Wind 2",
   "status": {
@@ -2069,6 +2541,11 @@
    "Steel Machine",
    "Protective Lexy",
    "Scarlet Turret"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Ice hits 6 of 29 enemies, Fire 5, Elec 5, Wind 5",
   "status": {
@@ -2129,6 +2606,11 @@
    "Hell Knight",
    "Dominating Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Wind"
+  ],
   "best": "Elec hits 7 of 34 enemies, Light 6, Ice 6, Fire 5",
   "status": {
    "4/10": "Opens in 160 days",
@@ -2188,6 +2670,12 @@
    "Rain Wind Musha",
    "Hallowed Turret",
    "Minotaur IV"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Wind hits 7 of 34 enemies, Light 6, Ice 5, Dark 4",
   "status": {
@@ -2254,6 +2742,12 @@
    "Minotaur I",
    "Solemn Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Elec hits 8 of 39 enemies, Dark 8, Fire 7, Light 5",
   "status": {
    "4/10": "Opens in 242 days",
@@ -2310,6 +2804,11 @@
    "Void Giant",
    "Heartless Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Elec hits 7 of 31 enemies, Ice 7, Fire 6, Wind 5",
   "status": {
    "4/10": "Opens in 344 days",
@@ -2350,6 +2849,12 @@
    "Magical Magus",
    "Avenger Knight",
    "Heat Balance"
+  ],
+  "weak": [
+   "Weak to Wind",
+   "Weakness varies",
+   "Weak to Fire",
+   "No weakness"
   ],
   "best": "Elec hits 5 of 15 enemies, Ice 4, Light 4, Wind 3",
   "status": {
@@ -2396,6 +2901,11 @@
    "Killer Twins",
    "Wondrous Magus",
    "Grave Beetle"
+  ],
+  "weak": [
+   "Weakness varies",
+   "No weakness",
+   "Weak to Elec"
   ],
   "best": "Ice hits 5 of 21 enemies, Light 5, Fire 4, Dark 4",
   "status": {
@@ -2446,6 +2956,12 @@
    "Rain Leg Musha",
    "Arcane Turret",
    "Mighty Cyclops"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Ice"
   ],
   "best": "Elec hits 6 of 24 enemies, Light 3, Ice 3, Fire 2",
   "status": {
@@ -2500,6 +3016,11 @@
    "Steel Machine",
    "Protective Lexy",
    "Scarlet Turret"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Ice hits 9 of 29 enemies, Elec 6, Fire 5, Dark 3",
   "status": {
@@ -2560,6 +3081,11 @@
    "Hell Knight",
    "Dominating Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Wind"
+  ],
   "best": "Fire hits 7 of 34 enemies, Elec 6, Ice 6, Light 6",
   "status": {
    "4/10": "Opens in 160 days",
@@ -2619,6 +3145,12 @@
    "Rain Wind Musha",
    "Hallowed Turret",
    "Minotaur IV"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Dark hits 7 of 34 enemies, Elec 6, Ice 6, Light 6",
   "status": {
@@ -2685,6 +3217,12 @@
    "Minotaur I",
    "Solemn Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Dark hits 8 of 39 enemies, Fire 7, Ice 7, Elec 6",
   "status": {
    "4/10": "Opens in 242 days",
@@ -2730,6 +3268,12 @@
    "Harmonious Giant",
    "Indignant Machine",
    "Isolated Hand"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Phys",
+   "No weakness"
   ],
   "best": "Wind hits 10 of 20 enemies, Elec 9, Fire 7, Ice 7",
   "status": {
@@ -2787,6 +3331,11 @@
    "Void Giant",
    "Heartless Machine"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Fire hits 7 of 31 enemies, Ice 6, Dark 6, Elec 6",
   "status": {
    "4/10": "Opens in 344 days",
@@ -2827,6 +3376,13 @@
    "Heavenly Punisher",
    "War-Hungry Horseman"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Gun hits 5 of 13 enemies, Elec 5, Ice 3, Fire 3",
   "status": {
    "4/10": "Opens in 8 days",
@@ -2865,6 +3421,12 @@
    "Hunting Wolf Spirit",
    "Night Chimera",
    "Bringer of Misfortune"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Nuke"
   ],
   "best": "Ice hits 3 of 13 enemies, Fire 3, Gun 2, Wind 2",
   "status": {
@@ -2908,6 +3470,14 @@
    "Demonic Warrior",
    "Defeated Avenger"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Nuke",
+   "Weak to Nuke",
+   "Weak to Elec",
+   "Weak to Elec",
+   "Weak to Psy"
+  ],
   "best": "Nuke hits 3 of 14 enemies, Gun 2, Elec 2, Bless 2",
   "status": {
    "4/10": "Opens in 72 days",
@@ -2940,6 +3510,11 @@
    "Slithering Snakewoman",
    "Chanting Baboon",
    "Bearer of the Scales"
+  ],
+  "weak": [
+   "No weakness",
+   "Weak to Gun",
+   "Weak to Wind"
   ],
   "best": "Psy hits 2 of 8 enemies, Curse 1, Wind 1, Elec 1",
   "status": {
@@ -2979,6 +3554,14 @@
    "Dark Sun",
    "Rebellious Elephant",
    "The Shadowed One"
+  ],
+  "weak": [
+   "Weakness varies",
+   "Weak to Psy",
+   "Weak to Elec, Nuke",
+   "Weak to Ice, Psy",
+   "Weak to Wind, Bless",
+   "Weak to Psy, Curse"
   ],
   "best": "Psy hits 3 of 11 enemies, Bless 3, Gun 2, Nuke 2",
   "status": {
@@ -3020,6 +3603,14 @@
    "Final Assessor",
    "Auspicious Pachyderm",
    "Quaking Lady of Shadow"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Psy",
+   "No weakness",
+   "Weak to Wind, Bless",
+   "No weakness"
   ],
   "best": "Curse hits 2 of 13 enemies, Bless 2, Fire 1, Gun 1",
   "status": {
@@ -3066,6 +3657,16 @@
    "Nimble Monkey King",
    "Unfaithful Dream-King"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Psy",
+   "Weak to Elec",
+   "Weak to Bless",
+   "Weak to Ice",
+   "Weak to Nuke",
+   "No weakness"
+  ],
   "best": "Ice hits 3 of 15 enemies, Nuke 2, Curse 2, Fire 1",
   "status": {
    "4/10": "Opens in 229 days",
@@ -3103,6 +3704,12 @@
    "Throbbing King of Desires",
    "Reviled Dictator"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Wind",
+   "No weakness",
+   "Weak to Psy, Nuke"
+  ],
   "best": "Fire hits 2 of 11 enemies, Bless 2, Wind 1, Ice 1",
   "status": {
    "4/10": "Opens in 258 days",
@@ -3136,6 +3743,14 @@
    "Throbbing King of Desires",
    "Abyssal King of Avarice",
    "The Blackened Fury"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Ice hits 1 of 6 enemies, Elec 1, Bless 1, Gun 1",
   "status": {
@@ -3285,6 +3900,38 @@
    "Nimble Monkey King",
    "Unfaithful Dream-King"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Bless",
+   "Weak to Curse",
+   "Weak to Fire, Bless",
+   "No weakness",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Fire",
+   "Weak to Psy",
+   "No weakness",
+   "Weak to Psy",
+   "No weakness",
+   "Weak to Fire, Bless",
+   "Weak to Elec",
+   "Weak to Bless",
+   "Weak to Elec",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Ice, Bless",
+   "Weak to Ice",
+   "Weak to Fire",
+   "Weak to Bless",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Nuke"
+  ],
   "best": "Bless hits 15 of 96 enemies, Gun 14, Elec 14, Ice 13",
   "status": {
    "4/10": "Opens in 27 days",
@@ -3325,6 +3972,13 @@
    "Zealous Messenger",
    "Heavenly Punisher",
    "War-Hungry Horseman"
+  ],
+  "weak": [
+   "Weakness varies",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Elec hits 5 of 14 enemies, Wind 4, Ice 3, Curse 3",
   "status": {
@@ -3367,6 +4021,13 @@
    "Bringer of Misfortune",
    "Night Chimera"
   ],
+  "weak": [
+   "Weakness varies",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Wind, Nuke"
+  ],
   "best": "Fire hits 4 of 14 enemies, Ice 3, Wind 2, Nuke 2",
   "status": {
    "4/10": "Opens in 38 days",
@@ -3407,6 +4068,15 @@
    "Battle Fiend",
    "Defeated Avenger"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Nuke",
+   "Weak to Nuke",
+   "Weak to Ice",
+   "Weak to Elec",
+   "Weak to Elec",
+   "Weak to Bless"
+  ],
   "best": "Psy hits 3 of 11 enemies, Nuke 2, Elec 2, Ice 2",
   "status": {
    "4/10": "Opens in 72 days",
@@ -3441,6 +4111,12 @@
    "Menacing Owlman",
    "Bearer of the Scales",
    "Chanting Baboon"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Wind"
   ],
   "best": "Fire hits 3 of 9 enemies, Nuke 2, Psy 2, Elec 1",
   "status": {
@@ -3481,6 +4157,15 @@
    "Dark Sun",
    "Life-Draining Spirit",
    "Rebellious Elephant"
+  ],
+  "weak": [
+   "Weakness varies",
+   "Weak to Psy",
+   "Weak to Wind",
+   "Weak to Elec, Nuke",
+   "Weak to Ice, Psy",
+   "Weak to Wind, Bless",
+   "Weak to Psy, Curse"
   ],
   "best": "Psy hits 4 of 11 enemies, Gun 2, Bless 2, Nuke 2",
   "status": {
@@ -3524,6 +4209,16 @@
    "Final Assessor",
    "Auspicious Pachyderm",
    "Quaking Lady of Shadow"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Nuke",
+   "Weak to Nuke",
+   "Weak to Psy",
+   "Weak to Wind, Bless",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Curse hits 3 of 13 enemies, Fire 2, Bless 2, Nuke 2",
   "status": {
@@ -3572,6 +4267,17 @@
    "Infuriated Wisdom King",
    "Unfaithful Dream-King"
   ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Psy",
+   "Weak to Elec",
+   "Weak to Bless",
+   "Weak to Ice",
+   "Weak to Nuke",
+   "No weakness",
+   "No weakness"
+  ],
   "best": "Elec hits 2 of 16 enemies, Nuke 2, Curse 2, Ice 2",
   "status": {
    "4/10": "Opens in 229 days",
@@ -3606,6 +4312,12 @@
    "Thunder Emperor",
    "Abyssal King of Avarice"
   ],
+  "weak": [
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Elec, Curse",
+   "Weak to Nuke"
+  ],
   "best": "Ice hits 2 of 8 enemies, Fire 2, Wind 1, Bless 1",
   "status": {
    "4/10": "Opens in 258 days",
@@ -3639,6 +4351,14 @@
    "Coffin-Borne God",
    "Fire Assassin",
    "Throbbing King of Desire"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Wind hits 2 of 6 enemies, Elec 2, Ice 1, Psy 1",
   "status": {
@@ -3688,6 +4408,20 @@
    "Reviled Dictator",
    "Warped Abyss",
    "Evil Voracious Dragon"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "Weak to Ice, Bless",
+   "Weak to Psy, Bless",
+   "No weakness",
+   "Weak to Bless",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness"
   ],
   "best": "Bless hits 4 of 15 enemies, Fire 2, Nuke 2, Curse 2",
   "status": {
@@ -3761,6 +4495,47 @@
    "Gathering Devil",
    "Monk of the Valley",
    "Fused Ghost"
+  ],
+  "weak": [
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Elec",
+   "Weak to Wind",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Bless",
+   "Weak to Curse",
+   "Weak to Fire, Bless",
+   "No weakness",
+   "No weakness",
+   "Weak to Wind",
+   "Weak to Fire",
+   "Weak to Psy",
+   "No weakness",
+   "Weak to Psy",
+   "No weakness",
+   "Weak to Fire, Bless",
+   "No weakness",
+   "Weak to Bless",
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "Weak to Ice, Bless",
+   "Weak to Ice",
+   "Weak to Fire",
+   "Weak to Bless",
+   "No weakness",
+   "No weakness",
+   "No weakness",
+   "Weak to Fire",
+   "No weakness",
+   "Weak to Curse",
+   "Weak to Bless",
+   "Weak to Bless",
+   "No weakness",
+   "Weak to Nuke"
   ],
   "best": "Fire hits 3 of 12 enemies, Bless 3, Elec 2, Ice 2",
   "status": {

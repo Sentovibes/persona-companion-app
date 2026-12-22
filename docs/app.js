@@ -523,6 +523,7 @@ function getEnemyImageFilename(name, gameId) {
     if (!name) return '';
     let clean = name;
     if (clean.match(/\s[A-Z]$/)) clean = clean.substring(0, clean.length - 2).trim();
+    clean = clean.replace(' (Vision Quest)', '');
     if (clean.includes(' & ')) clean = clean.split(' & ')[0];
     if (gameId === 'p3r') {
         const bossMap = { 'chidori yoshino':'chidori', 'jin shirato':'jin', 'takaya sakaki':'takaya' };
@@ -918,7 +919,7 @@ const DLC_NAMES_BY_GAME = {
                   'Tsukiyomi','Tsukiyomi Picaro','Messiah','Messiah Picaro',
                   'Izanagi-no-Okami','Izanagi-no-Okami Picaro'])
 };
-const SPOILER_BOSS_REGEX = /adachi|sagiri|marie|kusumi|izanami|akechi|shido|yaldabaoth|maruki|azathoth|kadmon|lavenza|nyx|erebus|ryoji|chidori|\bjin\b|takaya|shadow rise|rise's shadow|mitsuo|magatsu-izanagi|\bcrow\b|\bloki\b|robin hood|samael|human sacrifice|holy grail|god of control|yoshizawa|cendrillon|caroline & justine/i;
+const SPOILER_BOSS_REGEX = /adachi|sagiri|marie|kusumi|izanami|akechi|shido|yaldabaoth|maruki|azathoth|kadmon|lavenza|nyx|erebus|ryoji|chidori|\bjin\b|takaya|shadow rise|rise's shadow|mitsuo|magatsu-izanagi|\bcrow\b|\bloki\b|robin hood|samael|human sacrifice|holy grail|god of control|yoshizawa|cendrillon|caroline & justine|colosseo|^\?\?\?|^(?:akihiko|ken|junpei|koromaru|yukari|mitsuru)(?: (?:sanada|amada|iori|takeba|kirijo))?$/i;
 
 function isDlcPersona(gameId, name, p) {
     return Boolean((p && p.isDlc) || (DLC_NAMES_BY_GAME[gameId] && DLC_NAMES_BY_GAME[gameId].has(name)));
@@ -2201,7 +2202,8 @@ function renderEnemyDetail(name, e, color, containerId) {
     }
 
     // Resistances (In-Game Elemental Affinity Matrix)
-    if (e.resists) {
+    // Left out when only the phases or parts below have any
+    if (e.resists && (/[^-]/.test(e.resists) || !(e.phases || e.parts || []).length)) {
         html += `<div class="section-card"><div class="section-title">Elemental Affinities</div>${renderResistStringMatrixHtml(e.resists, elems)}</div>`;
     }
 
@@ -2225,7 +2227,7 @@ function renderEnemyDetail(name, e, color, containerId) {
     if (phases.length) {
         phases.forEach(ph => {
             html += `<div class="section-card">
-                <div class="section-title" style="color:${color}">Phase: ${ph.name}</div>
+                <div class="section-title" style="color:${color}">${e.phases ? 'Phase: ' : ''}${ph.name}</div>
                 ${ph.hp ? `<div class="info-row"><div class="info-label">HP</div><div class="info-val">${ph.hp}</div></div>` : ''}
                 ${ph.sp ? `<div class="info-row"><div class="info-label">SP</div><div class="info-val">${ph.sp}</div></div>` : ''}
                 ${ph.resists ? `<div style="margin-top:10px"><div class="section-title" style="font-size:.875rem;opacity:.8">Elemental Affinities</div>${renderResistStringMatrixHtml(ph.resists, elems)}</div>` : ''}

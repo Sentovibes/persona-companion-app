@@ -28,6 +28,7 @@ function enemyCandidates(names, gameId) {
   for (const raw of names.filter(Boolean)) {
     let clean = String(raw).trim();
     if (/\s[A-Z]$/.test(clean)) clean = clean.slice(0, -2).trim();   // "Shadow A" style variants
+    clean = clean.replace(' (Vision Quest)', '');   // rematches look like the story boss
     if (clean.includes(' & ')) clean = clean.split(' & ')[0];
     const lc = clean.toLowerCase();
     if (gameId === 'p3r' && P3R_BOSS_FILES[lc]) out.push(P3R_BOSS_FILES[lc]);

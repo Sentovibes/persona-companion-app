@@ -6933,6 +6933,350 @@
     "isMiniBoss": true
   },
   {
+    "name": "???",
+    "arcana": "Unknown",
+    "level": 76,
+    "hp": 7000,
+    "sp": 10000,
+    "stats": {
+      "strength": 75,
+      "magic": 80,
+      "endurance": 70,
+      "agility": 85,
+      "luck": 72
+    },
+    "resists": "-------nn-",
+    "skills": [
+      "Slash Attack",
+      "Fire Amp",
+      "Ice Amp",
+      "Elec Amp",
+      "Wind Amp",
+      "Apt Pupil",
+      "Ailment Boost",
+      "Divine Grace"
+    ],
+    "area": "The Answer - Empyrean 27",
+    "exp": 8178,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "phases": [
+      {
+        "name": "Pallas Athena",
+        "hp": 0,
+        "sp": 0,
+        "resists": "rrn----nn-",
+        "skills": [
+          "God's Hand",
+          "Akasha Arts",
+          "Brave Blade",
+          "Vile Assault",
+          "Tarukaja",
+          "Garudyne",
+          "Marakunda"
+        ]
+      },
+      {
+        "name": "Trismegistus",
+        "hp": 0,
+        "sp": 0,
+        "resists": "---n---nn-",
+        "skills": [
+          "Vorpal Blade",
+          "Deathbound",
+          "Brave Blade",
+          "Agidyne"
+        ]
+      },
+      {
+        "name": "Artemisia",
+        "hp": 0,
+        "sp": 0,
+        "resists": "----n--nn-",
+        "skills": [
+          "Bufudyne",
+          "Mabufudyne",
+          "Niflheim",
+          "Mind Charge",
+          "Marin Karin"
+        ]
+      },
+      {
+        "name": "Caesar",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-----n-nn-",
+        "skills": [
+          "Ziodyne",
+          "Maziodyne",
+          "Thunder Reign"
+        ]
+      },
+      {
+        "name": "Isis",
+        "hp": 0,
+        "sp": 0,
+        "resists": "------nnn-",
+        "skills": [
+          "Garudyne",
+          "Magarudyne",
+          "Panta Rhei",
+          "Diarama"
+        ]
+      },
+      {
+        "name": "Kala-Nemi",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Vile Assault",
+          "Maziodyne",
+          "Hamaon"
+        ]
+      },
+      {
+        "name": "Cerberus",
+        "hp": 0,
+        "sp": 0,
+        "resists": "---n---nn-",
+        "skills": [
+          "Agidyne",
+          "Maragidyne",
+          "Ragnarok",
+          "Mamudoon"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Akihiko Sanada",
+    "arcana": "Emperor",
+    "level": 77,
+    "hp": 2000,
+    "sp": 145,
+    "stats": {
+      "strength": 90,
+      "magic": 78,
+      "endurance": 34,
+      "agility": 45,
+      "luck": 44
+    },
+    "resists": "-----n-nn-",
+    "skills": [
+      "Strike Attack",
+      "Power Charge",
+      "Mind Charge",
+      "Megidolaon",
+      "Gigantic Fist",
+      "Masukunda",
+      "Ziodyne",
+      "Counterstrike",
+      "Apt Pupil",
+      "Sharp Student"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Ken Amada",
+    "arcana": "Justice",
+    "level": 77,
+    "hp": 2000,
+    "sp": 132,
+    "stats": {
+      "strength": 75,
+      "magic": 86,
+      "endurance": 43,
+      "agility": 42,
+      "luck": 51
+    },
+    "resists": "-------nn-",
+    "skills": [
+      "Pierce Attack",
+      "Elec Break",
+      "Ziodyne",
+      "Hamaon",
+      "Vile Assault",
+      "Rebellion",
+      "Makarakarn",
+      "Premonition",
+      "Sharp Student",
+      "Revolution",
+      "Diarahan"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Junpei Iori",
+    "arcana": "Magician",
+    "level": 77,
+    "hp": 2000,
+    "sp": 100,
+    "stats": {
+      "strength": 70,
+      "magic": 82,
+      "endurance": 60,
+      "agility": 41,
+      "luck": 32
+    },
+    "resists": "---n---nn-",
+    "skills": [
+      "Slash Attack",
+      "Power Charge",
+      "Vorpal Blade",
+      "Agidyne",
+      "Maragidyne",
+      "Rakukaja",
+      "Tentarafoo",
+      "Fire Break",
+      "Tempest Slash",
+      "Evade Slash",
+      "High Counter",
+      "Panic Boost",
+      "Sharp Student"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Koromaru",
+    "arcana": "Strength",
+    "level": 77,
+    "hp": 2000,
+    "sp": 100,
+    "stats": {
+      "strength": 45,
+      "magic": 82,
+      "endurance": 52,
+      "agility": 85,
+      "luck": 48
+    },
+    "resists": "---n---nn-",
+    "skills": [
+      "Slash Attack",
+      "Agidyne",
+      "Maragidyne",
+      "Mudoon",
+      "Mamudoon",
+      "Evil Smile",
+      "Ghastly Wail",
+      "Brave Blade",
+      "Stagnant Air",
+      "Life Drain",
+      "High Counter",
+      "Sharp Student"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Yukari Takeba",
+    "arcana": "Lovers",
+    "level": 77,
+    "hp": 2000,
+    "sp": 202,
+    "stats": {
+      "strength": 91,
+      "magic": 70,
+      "endurance": 42,
+      "agility": 44,
+      "luck": 41
+    },
+    "resists": "------nnn-",
+    "skills": [
+      "Pierce Attack",
+      "Megidolaon",
+      "Myriad Arrows",
+      "Magarudyne",
+      "Primal Force",
+      "Marakunda",
+      "Ice Break",
+      "Tarukaja",
+      "Angelic Grace",
+      "Sharp Student"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Mitsuru Kirijo",
+    "arcana": "Empress",
+    "level": 77,
+    "hp": 2000,
+    "sp": 192,
+    "stats": {
+      "strength": 74,
+      "magic": 88,
+      "endurance": 45,
+      "agility": 41,
+      "luck": 42
+    },
+    "resists": "----n--nn-",
+    "skills": [
+      "Slash Attack",
+      "Megidolaon",
+      "Mind Charge",
+      "Mabufudyne",
+      "Sexy Dance",
+      "Tentarafoo",
+      "Vorpal Blade",
+      "Ice Amp",
+      "Angelic Grace",
+      "Sharp Student"
+    ],
+    "area": "The Answer - Colosseo Purgatorio",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "FES Exclusive (The Answer)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
     "name": "Erebus",
     "arcana": "Death",
     "level": 80,

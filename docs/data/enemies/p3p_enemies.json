@@ -5876,5 +5876,888 @@
     },
     "isBoss": false,
     "isMiniBoss": false
+  },
+  {
+    "name": "Priestess (Vision Quest)",
+    "arcana": "Priestess",
+    "level": 60,
+    "hp": 5000,
+    "sp": 10000,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Priestess door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Priestess",
+        "hp": 5000,
+        "sp": 10000,
+        "resists": "----p--nn-",
+        "skills": [
+          "Pierce Attack",
+          "Bufudyne",
+          "Mabufudyne",
+          "Summon"
+        ]
+      },
+      {
+        "name": "Muttering Tiara (attacker)",
+        "hp": 1200,
+        "sp": 10000,
+        "resists": "---nw--nn-",
+        "skills": [
+          "Slash Attack",
+          "Agidyne",
+          "Tentarafoo"
+        ]
+      },
+      {
+        "name": "Muttering Tiara (healer)",
+        "hp": 800,
+        "sp": 10000,
+        "resists": "---nw--nn-",
+        "skills": [
+          "Slash Attack",
+          "Diarahan"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Emperor & Empress (Vision Quest)",
+    "arcana": "Emperor",
+    "level": 65,
+    "hp": 0,
+    "sp": 0,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Empress & Emperor door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Empress",
+        "hp": 6500,
+        "sp": 20000,
+        "resists": "wwwnnnnnn-",
+        "skills": [
+          "Magarudyne",
+          "Megidolaon",
+          "Evil Smile",
+          "Eerie Sound",
+          "Sexy Dance",
+          "Paradigm Shift"
+        ]
+      },
+      {
+        "name": "Emperor",
+        "hp": 6500,
+        "sp": 20000,
+        "resists": "nnnwwwwnn-",
+        "skills": [
+          "Slash Attack",
+          "Vorpal Blade",
+          "God's Hand",
+          "Power Charge",
+          "Paradigm Shift"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hierophant (Vision Quest)",
+    "arcana": "Hierophant",
+    "level": 70,
+    "hp": 8000,
+    "sp": 20000,
+    "stats": {
+      "strength": 40,
+      "magic": 95,
+      "endurance": 99,
+      "agility": 43,
+      "luck": 43
+    },
+    "resists": "-----p-nn-",
+    "skills": [
+      "Maziodyne",
+      "Megidolaon",
+      "Dekaja",
+      "Mamudoon",
+      "Ghastly Wail",
+      "Prophecy of Ruin"
+    ],
+    "area": "Vision Quest (Hierophant door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Lovers (Vision Quest)",
+    "arcana": "Lovers",
+    "level": 75,
+    "hp": 9000,
+    "sp": 20000,
+    "stats": {
+      "strength": 40,
+      "magic": 99,
+      "endurance": 50,
+      "agility": 50,
+      "luck": 50
+    },
+    "resists": "-------nn-",
+    "skills": [
+      "Strike Attack",
+      "Holy Arrow",
+      "Maragidyne",
+      "Marin Karin",
+      "Pulinpa",
+      "Life Drain",
+      "Spirit Drain",
+      "Heartbreaker"
+    ],
+    "area": "Vision Quest (Lovers door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Chariot & Justice (Vision Quest)",
+    "arcana": "Chariot",
+    "level": 80,
+    "hp": 14000,
+    "sp": 0,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Chariot & Justice door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Tank-Form Shadow",
+        "hp": 7000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Arrow Rain",
+          "Myriad Arrows",
+          "Akasha Arts",
+          "Tentarafoo",
+          "Poison Mist",
+          "Separate"
+        ]
+      },
+      {
+        "name": "Chariot",
+        "hp": 7000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Strike Attack",
+          "Primal Force",
+          "Vorpal Blade",
+          "Power Charge",
+          "Evil Smile",
+          "Samarecarm"
+        ]
+      },
+      {
+        "name": "Justice",
+        "hp": 7000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Pierce Attack",
+          "Myriad Arrows",
+          "Primal Force",
+          "Mahamaon",
+          "Samarecarm",
+          "Unite"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hermit (Vision Quest)",
+    "arcana": "Hermit",
+    "level": 85,
+    "hp": 16000,
+    "sp": 20000,
+    "stats": {
+      "strength": 60,
+      "magic": 99,
+      "endurance": 70,
+      "agility": 55,
+      "luck": 55
+    },
+    "resists": "-----d-nn-",
+    "skills": [
+      "Maziodyne",
+      "Megidolaon",
+      "Mind Charge",
+      "Spirit Drain",
+      "Mamudoon",
+      "Charge",
+      "Giga Spark"
+    ],
+    "area": "Vision Quest (Hermit door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false
+  },
+  {
+    "name": "Fortune & Strength (Vision Quest)",
+    "arcana": "Fortune",
+    "level": 90,
+    "hp": 0,
+    "sp": 0,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Fortune & Strength door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Strength",
+        "hp": 7000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Pierce Attack",
+          "Brave Blade",
+          "God's Hand",
+          "Vile Assault",
+          "Akasha Arts",
+          "Eerie Sound",
+          "Sexy Dance"
+        ]
+      },
+      {
+        "name": "Fortune",
+        "hp": 7000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Strike Attack",
+          "Myriad Arrows",
+          "Akasha Arts",
+          "Magarudyne",
+          "Wheel of Fortune"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hanged Man (Vision Quest)",
+    "arcana": "Hanged Man",
+    "level": 95,
+    "hp": 18000,
+    "sp": 20000,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Hanged Man door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Hanged Man",
+        "hp": 18000,
+        "sp": 20000,
+        "resists": "-------nn-",
+        "skills": [
+          "Strike Attack",
+          "God's Hand",
+          "Akasha Arts",
+          "Summon",
+          "Armed & Ready"
+        ]
+      },
+      {
+        "name": "Left Statue",
+        "hp": 1000,
+        "sp": 10000,
+        "resists": "---n---nnr",
+        "skills": [
+          "Slash Attack",
+          "Agidyne"
+        ]
+      },
+      {
+        "name": "Middle Statue",
+        "hp": 1000,
+        "sp": 10000,
+        "resists": "----n--nnr",
+        "skills": [
+          "Slash Attack",
+          "Bufudyne"
+        ]
+      },
+      {
+        "name": "Right Statue",
+        "hp": 1000,
+        "sp": 10000,
+        "resists": "-----n-nnr",
+        "skills": [
+          "Slash Attack",
+          "Ziodyne"
+        ]
+      },
+      {
+        "name": "Devious Maya",
+        "hp": 1110,
+        "sp": 10000,
+        "resists": "----n-----",
+        "skills": [
+          "Slash Attack",
+          "Sacrifice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Power Guardians (Vision Quest)",
+    "arcana": "Strength",
+    "level": 70,
+    "hp": 4000,
+    "sp": 9999,
+    "stats": {
+      "strength": 43,
+      "magic": 43,
+      "endurance": 43,
+      "agility": 43,
+      "luck": 43
+    },
+    "resists": "---nnnnnn-",
+    "skills": [
+      "Strike Attack",
+      "Akasha Arts",
+      "Vorpal Blade",
+      "God's Hand",
+      "Primal Force",
+      "Power Charge"
+    ],
+    "area": "Vision Quest (Power door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "phases": [
+      {
+        "name": "Each of the three at the start",
+        "hp": 0,
+        "sp": 0,
+        "resists": "---nnnnnn-",
+        "skills": []
+      },
+      {
+        "name": "After a hit: weak to Strike",
+        "hp": 0,
+        "sp": 0,
+        "resists": "dwnnnnnnn-",
+        "skills": []
+      },
+      {
+        "name": "After a hit: weak to nothing, absorbs Strike",
+        "hp": 0,
+        "sp": 0,
+        "resists": "nd-nnnnnn-",
+        "skills": []
+      },
+      {
+        "name": "After a hit: weak to nothing, absorbs Pierce",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-ndnnnnnn-",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "name": "Magic Guardians (Vision Quest)",
+    "arcana": "Hermit",
+    "level": 70,
+    "hp": 0,
+    "sp": 0,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Magic door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "White guardian",
+        "hp": 4000,
+        "sp": 100,
+        "resists": "nnnd---w--",
+        "skills": [
+          "Slash Attack",
+          "Agidyne",
+          "Bufudyne",
+          "Ziodyne",
+          "Garudyne",
+          "Maragidyne",
+          "Mabufudyne",
+          "Maziodyne",
+          "Magarudyne",
+          "Hamaon",
+          "Megidolaon"
+        ]
+      },
+      {
+        "name": "Black guardian",
+        "hp": 4000,
+        "sp": 100,
+        "resists": "nnn-d--w--",
+        "skills": [
+          "Slash Attack",
+          "Agidyne",
+          "Bufudyne",
+          "Ziodyne",
+          "Garudyne",
+          "Maragidyne",
+          "Mabufudyne",
+          "Maziodyne",
+          "Magarudyne",
+          "Hamaon",
+          "Megidolaon"
+        ]
+      },
+      {
+        "name": "Green guardian",
+        "hp": 4000,
+        "sp": 100,
+        "resists": "nnn--d-w--",
+        "skills": [
+          "Slash Attack",
+          "Agidyne",
+          "Bufudyne",
+          "Ziodyne",
+          "Garudyne",
+          "Maragidyne",
+          "Mabufudyne",
+          "Maziodyne",
+          "Magarudyne",
+          "Hamaon",
+          "Megidolaon"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Resistance Guardians (Vision Quest)",
+    "arcana": "Strength",
+    "level": 70,
+    "hp": 0,
+    "sp": 0,
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (Resistance door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "parts": [
+      {
+        "name": "Red guardian",
+        "hp": 10000,
+        "sp": 9999,
+        "resists": "------w---",
+        "skills": [
+          "Slash Attack",
+          "Power Charge",
+          "Matarukaja",
+          "Matarunda"
+        ]
+      },
+      {
+        "name": "White guardian",
+        "hp": 10000,
+        "sp": 9999,
+        "resists": "----------",
+        "skills": [
+          "Slash Attack",
+          "Tetrakarn"
+        ]
+      },
+      {
+        "name": "Black guardian",
+        "hp": 10000,
+        "sp": 9999,
+        "resists": "----------",
+        "skills": [
+          "Slash Attack",
+          "Poisma",
+          "Makarakarn"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Speed Guardian (Vision Quest)",
+    "arcana": "Hermit",
+    "level": 70,
+    "hp": 2400,
+    "sp": 100,
+    "stats": {
+      "strength": 43,
+      "magic": 43,
+      "endurance": 43,
+      "agility": 43,
+      "luck": 43
+    },
+    "resists": "----------",
+    "skills": [
+      "Slash Attack",
+      "Life Drain",
+      "Spirit Drain",
+      "Mind Charge",
+      "Power Charge",
+      "Primal Force",
+      "Brave Blade",
+      "God's Hand",
+      "Agidyne",
+      "Bufudyne",
+      "Ziodyne",
+      "Garudyne",
+      "Megidolaon"
+    ],
+    "area": "Vision Quest (Speed door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "phases": [
+      {
+        "name": "After Bufudyne",
+        "hp": 0,
+        "sp": 0,
+        "resists": "---w------",
+        "skills": []
+      },
+      {
+        "name": "After Agidyne",
+        "hp": 0,
+        "sp": 0,
+        "resists": "----w-----",
+        "skills": []
+      },
+      {
+        "name": "After Garudyne",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-----w----",
+        "skills": []
+      },
+      {
+        "name": "After Ziodyne",
+        "hp": 0,
+        "sp": 0,
+        "resists": "------w---",
+        "skills": []
+      },
+      {
+        "name": "After God's Hand",
+        "hp": 0,
+        "sp": 0,
+        "resists": "--w-------",
+        "skills": []
+      },
+      {
+        "name": "After Primal Force",
+        "hp": 0,
+        "sp": 0,
+        "resists": "w---------",
+        "skills": []
+      },
+      {
+        "name": "After Brave Blade",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-w--------",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "name": "Luck Guardian (Vision Quest)",
+    "arcana": "Unknown",
+    "level": 70,
+    "hp": 9999,
+    "sp": 100,
+    "stats": {
+      "strength": 43,
+      "magic": 43,
+      "endurance": 43,
+      "agility": 43,
+      "luck": 43
+    },
+    "resists": "----------",
+    "skills": [
+      "Slash Attack",
+      "Mahamaon",
+      "Mamudoon"
+    ],
+    "area": "Vision Quest (Luck door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "phases": [
+      {
+        "name": "Before it counts",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": []
+      },
+      {
+        "name": "After it says 1",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------pw-",
+        "skills": []
+      },
+      {
+        "name": "After it says 2",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------wp-",
+        "skills": []
+      }
+    ]
+  },
+  {
+    "name": "Margaret (Vision Quest)",
+    "arcana": "Unknown",
+    "level": 99,
+    "hp": 30000,
+    "sp": 100,
+    "stats": {
+      "strength": 99,
+      "magic": 99,
+      "endurance": 99,
+      "agility": 99,
+      "luck": 99
+    },
+    "resists": "----------",
+    "skills": [],
+    "area": "Vision Quest (last door)",
+    "exp": 0,
+    "drops": {
+      "gem": "-",
+      "item": "-"
+    },
+    "version": "Portable Exclusive (Vision Quest)",
+    "isBoss": true,
+    "isMiniBoss": false,
+    "phases": [
+      {
+        "name": "Turns 1-10: Jikokuten",
+        "hp": 0,
+        "sp": 0,
+        "resists": "d--nnnnnn-",
+        "skills": [
+          "Vorpal Blade",
+          "Brave Blade",
+          "Power Charge"
+        ]
+      },
+      {
+        "name": "Turns 1-10: Zouchouten",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-d-nnnnnn-",
+        "skills": [
+          "God's Hand",
+          "Akasha Arts",
+          "Power Charge"
+        ]
+      },
+      {
+        "name": "Turns 1-10: Koumokuten",
+        "hp": 0,
+        "sp": 0,
+        "resists": "--dnnnnnn-",
+        "skills": [
+          "Myriad Arrows",
+          "Primal Force",
+          "Power Charge"
+        ]
+      },
+      {
+        "name": "Turns 11-20: Mokoi",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Stagnant Air",
+          "Poison Mist",
+          "Sexy Dance",
+          "Infuriate"
+        ]
+      },
+      {
+        "name": "Turns 11-20: Neko Shogun",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Maragidyne",
+          "Mabufudyne",
+          "Maziodyne",
+          "Magarudyne",
+          "Hamaon",
+          "Mudoon",
+          "Primal Force",
+          "Brave Blade",
+          "God's Hand"
+        ]
+      },
+      {
+        "name": "Turns 21-30: Ara Mitama",
+        "hp": 0,
+        "sp": 0,
+        "resists": "nnnd-nnnn-",
+        "skills": [
+          "Agidyne",
+          "Maragidyne"
+        ]
+      },
+      {
+        "name": "Turns 21-30: Nigi Mitama",
+        "hp": 0,
+        "sp": 0,
+        "resists": "nnn-dnnnn-",
+        "skills": [
+          "Bufudyne",
+          "Mabufudyne"
+        ]
+      },
+      {
+        "name": "Turns 21-30: Saki Mitama",
+        "hp": 0,
+        "sp": 0,
+        "resists": "nnnnnd-nn-",
+        "skills": [
+          "Ziodyne",
+          "Maziodyne"
+        ]
+      },
+      {
+        "name": "Turns 21-30: Kusi Mitama",
+        "hp": 0,
+        "sp": 0,
+        "resists": "nnnnn-dnn-",
+        "skills": [
+          "Garudyne",
+          "Magarudyne"
+        ]
+      },
+      {
+        "name": "Turns 31-40: Clotho",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Power Charge",
+          "Mind Charge"
+        ]
+      },
+      {
+        "name": "Turns 31-40: Lachesis",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Marakunda",
+          "Evil Smile",
+          "Ghastly Wail",
+          "Tetrakarn",
+          "Makarakarn",
+          "Life Drain",
+          "Spirit Drain"
+        ]
+      },
+      {
+        "name": "Turns 31-40: Atropos",
+        "hp": 0,
+        "sp": 0,
+        "resists": "-------nn-",
+        "skills": [
+          "Megidolaon",
+          "Vorpal Blade",
+          "Akasha Arts",
+          "Myriad Arrows",
+          "Primal Force"
+        ]
+      }
+    ]
   }
 ]

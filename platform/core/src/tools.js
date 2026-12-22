@@ -688,6 +688,21 @@ for (const tool of TOOL_DEFINITIONS) {
   };
 }
 
+/** Bosses with several phases or parts: each with its own HP, readable affinities and skills. */
+function enemyForms(game, enemy) {
+  const read = list => list.map(({ resists, parts, ...x }) => ({
+    ...x,
+    affinities: decodeEnemyResists(game, resists),
+    ...(parts?.length ? { parts: read(parts) } : {})
+  }));
+  const out = {};
+  for (const key of ['phases', 'parts']) if (Array.isArray(enemy[key]) && enemy[key].length) out[key] = read(enemy[key]);
+  // The boss itself carries no HP when its parts do
+  const total = [...(enemy.phases || []), ...(enemy.parts || [])].reduce((sum, x) => sum + (x.hp || 0), 0);
+  if (!enemy.hp && total) out.hp = total;
+  return out;
+}
+
 export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVaultId = null }) {
   const fusionCache = new Map();
 
@@ -1253,7 +1268,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           area: enemy.area || enemy.location || '',
           affinities: decodeEnemyResists(game, enemy.resists),
           skills: enemy.skills || [],
-          ...(Array.isArray(enemy.phases) && enemy.phases.length ? { phases: enemy.phases } : {}),
+          ...enemyForms(game, enemy),
           drops: enemy.drops || enemy.drop || null
         } : null,
         bossGuide: guide && !guideHidden ? {

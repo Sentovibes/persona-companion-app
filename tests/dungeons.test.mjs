@@ -31,7 +31,7 @@ for (const game of GAMES) test(`${game}: dungeon guides are complete and match t
     for (const d of list) {
         const at = `${game} ${d.name}`;
         assert.ok(d.steps?.length && d.summary, at);
-        assert.ok((d.areaMatch.length || d.name === 'Vision Quest') && d.areaMatch.every(a => enemies.some(e => (e.area || '').split(' / ').some(x => x.startsWith(a)))), at);
+        assert.ok(d.areaMatch.length && d.areaMatch.every(a => enemies.some(e => (e.area || '').split(' / ').some(x => x.startsWith(a)))), at);
         for (const k of ['opens', 'deadline']) if (d[k]) assert.ok(/^\d{1,2}\/\d{1,2}$/.test(d[k]) && DayPlanner.ordinal(d[k]) !== null, `${at} ${k}`);
         if (d.opens && d.deadline) assert.ok(DayPlanner.ordinal(d.opens) <= DayPlanner.ordinal(d.deadline), at);
         if (d.levelMin) assert.ok(d.levelMin <= d.levelMax, at);
@@ -51,6 +51,7 @@ function compute() {
             const f = DungeonGuide.foes(d, enemies), best = DungeonGuide.bestElements(f.shadows, e => weak(game, e));
             return {
                 game, name: d.name, bosses: f.bosses.map(e => e.name), minis: f.minis.map(e => e.name), shadows: f.shadows.map(e => e.name),
+                weak: [...f.bosses, ...f.minis].map(e => DungeonGuide.weakText(e, x => weak(game, x))),
                 best: best.length ? DungeonGuide.bestText(best, f.shadows.length) : '',
                 status: Object.fromEntries(days.map(t => [t || 'none', DungeonGuide.status(d, t)]))
             };

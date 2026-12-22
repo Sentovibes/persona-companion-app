@@ -127,14 +127,13 @@ private fun DungeonDetail(
     var showShadows by rememberSaveable(d.name) { mutableStateOf(false) }
     val foeRow: @Composable (Enemy) -> Unit = { e ->
         val hidden = (e.isBoss || e.isMiniBoss) && guard.hidesBoss(gameId, e.name)
-        val weak = DungeonGuide.weaknesses(gameId, e)
         Column(
             Modifier.fillMaxWidth().clickable(role = Role.Button) {
                 if (hidden) reveal(SpoilerGuard.bossKey(gameId, e.name)) else onEnemyClick(e)
             }.padding(vertical = 8.dp)
         ) {
             Text(if (hidden) "Hidden boss" else e.name, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Small(if (hidden) "Tap to reveal" else "Lv ${e.level}. " + if (weak.isEmpty()) "No weakness" else "Weak to ${weak.joinToString(", ")}")
+            Small(if (hidden) "Tap to reveal" else "Lv ${e.level}. ${DungeonGuide.weakText(gameId, e)}")
         }
     }
     LazyColumn(
