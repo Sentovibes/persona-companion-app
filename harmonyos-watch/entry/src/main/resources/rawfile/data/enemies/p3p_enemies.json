@@ -1456,14 +1456,14 @@
       "Counterstrike",
       "Sharp Student"
     ],
-    "area": "Arqua II 59",
+    "area": "Arqa II 59",
     "exp": 1696,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Killer Twins",
@@ -2021,7 +2021,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Wild Drive",
@@ -2406,7 +2406,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Arcane Turret",
@@ -2974,7 +2974,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Sleeping Table",
@@ -3005,7 +3005,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Conviction Sword",
@@ -3498,7 +3498,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Gracious Cupid",
@@ -3906,7 +3906,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Noble Seeker",
@@ -4729,7 +4729,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Wrathful Book",

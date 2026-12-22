@@ -118,6 +118,14 @@ object JsonLoader {
         }
     }
 
+    fun loadDungeons(context: Context, gameId: String): List<com.persona.companion.models.Dungeon> = try {
+        context.assets.open("data/dungeons/$gameId.json").bufferedReader()
+            .use { gson.fromJson(it, Array<com.persona.companion.models.Dungeon>::class.java) }.toList()
+    } catch (e: Exception) {
+        Log.e(TAG, "Error loading dungeons for '$gameId': ${e.message}", e)
+        emptyList()
+    }
+
     fun loadBossGuides(context: Context, path: String): List<BossGuideGame> {
         return try {
             context.assets.open(path).bufferedReader().use { reader ->

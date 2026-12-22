@@ -1456,14 +1456,14 @@
       "Counterstrike",
       "Sharp Student"
     ],
-    "area": "Arqua II 59",
+    "area": "Arqa II 59",
     "exp": 1696,
     "drops": {
       "gem": "-",
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Killer Twins",
@@ -2239,7 +2239,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Wild Drive",
@@ -2813,7 +2813,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Conviction Sword",
@@ -3191,7 +3191,7 @@
       "Charm Boost",
       "Sharp Student"
     ],
-    "area": "The Answer - Caina 7",
+    "area": "The Answer - Caina 14",
     "exp": 0,
     "drops": {
       "gem": "Ebon Heart",
@@ -3824,7 +3824,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Sleeping Table",
@@ -3855,7 +3855,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Jotun of Evil",
@@ -4789,7 +4789,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Fierce Cyclops",
@@ -5241,7 +5241,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Amenti Raven",
@@ -8482,7 +8482,7 @@
       "item": "-"
     },
     "isBoss": false,
-    "isMiniBoss": false
+    "isMiniBoss": true
   },
   {
     "name": "Emperor Beetle",

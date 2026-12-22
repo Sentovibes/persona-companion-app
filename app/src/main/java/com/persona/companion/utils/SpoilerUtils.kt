@@ -110,7 +110,7 @@ object SpoilerUtils {
 class SpoilerGuard(
     val enabled: Boolean,
     private val dates: Map<String, SpoilerDates>,
-    private val currentDays: Map<String, String>,
+    val currentDays: Map<String, String>,
     private val revealed: Set<String> = emptySet()
 ) {
     companion object {
@@ -118,6 +118,7 @@ class SpoilerGuard(
         fun bossKey(gameId: String, name: String) = "boss|$gameId|${name.trim().lowercase()}"
         fun guideKey(gameId: String, title: String) = "guide|$gameId|${title.trim().lowercase()}"
         fun linkKey(gameId: String, arcana: String) = "link|$gameId|${arcana.trim().lowercase()}"
+        fun dungeonKey(gameId: String, name: String) = "dungeon|$gameId|${name.trim().lowercase()}"
         fun itemKey(gameId: String, title: String) = "item|$gameId|${title.trim().lowercase()}"
         fun answersKey(gameId: String, arcana: String, rank: String) =
             "answers|$gameId|${arcana.trim().lowercase()}|${rank.trim().lowercase()}"
@@ -143,6 +144,11 @@ class SpoilerGuard(
     /** Party members who join later in the story, until your saved day reaches their join date. */
     fun hidesTeammate(gameId: String, teammate: com.persona.companion.models.Teammate): Boolean =
         SpoilerUtils.isSpoilerNow(enabled, teammate.spoiler == true, teammate.joins, currentDays[gameId])
+
+    /** Late dungeons, until your saved day reaches the day they open. */
+    fun hidesDungeon(gameId: String, dungeon: com.persona.companion.models.Dungeon): Boolean =
+        dungeonKey(gameId, dungeon.name) !in revealed &&
+            SpoilerUtils.isSpoilerNow(enabled, dungeon.spoiler == true, dungeon.opens, currentDays[gameId])
 
     /** Only links the name lists match are ever hidden. */
     fun hidesLink(gameId: String, arcana: String, characterName: String? = null): Boolean =

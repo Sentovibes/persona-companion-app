@@ -25,6 +25,14 @@ private data class ChangeGroup(val heading: String, val changes: List<Change>)
 // Written for people who play the games: say what changed and where to find it.
 private val changes = listOf(
     ChangeGroup(
+        "New",
+        listOf(
+            Change("Dungeon guides: the route, puzzle answers, safe rooms, treasure and enemies for every Palace, TV dungeon and Tartarus block. Open a game, Battle, then Dungeons in the bottom bar."),
+            Change("Daily fusion puzzle: fuse the target Persona in as few steps as you can. There is a new one for each game every day, on the home screen."),
+            Change("Recap card: a picture of your playthrough to share. Open a game, Playthroughs, then Recap card.")
+        )
+    ),
+    ChangeGroup(
         "New planners",
         listOf(
             Change("Calendar: every month of the game on one screen, with filters for deadlines, exams, unlocks and story days, and how many free days you have left. Open a game, Today & Links, then Calendar in the bottom bar."),

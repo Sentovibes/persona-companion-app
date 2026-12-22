@@ -43,7 +43,12 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
 - **Route Planner**: Suggests who to see on every remaining day, day and evening, from your own ranks, with a relaxed or full pace, dungeon days, and links you want to skip. It knows start dates, deadlines, holidays and ranks that wait for the story, and says which links won't fit. Names only, no answers or story.
 
+**New things to do**
+- **Daily fusion puzzle**: A new puzzle every day for each game. You get a few Personas and a target to fuse in as few steps as you can, with stars, a streak and a result to share. The same puzzle for everyone, on Android and the website.
+- **Recap card**: Turn any playthrough into a picture to share, with Personas registered, links maxed, requests, days and your strongest Persona. Open a game, Playthroughs, then Recap card.
+
 **Guides**
+- **Dungeon guides**: Every Palace, Mementos, TV dungeon and Tartarus block, with the route, puzzle answers, safe rooms, treasure and Will Seeds, plus the bosses and enemies there and which elements hit most of them. Late dungeons stay hidden in No Spoilers Mode until they open.
 - **Day-by-day guide rewritten**: Almost every day in all seven games now has its own advice (class answers, who to see, weather and rainy-day options, deadlines) instead of a generic line. Links you can't start yet no longer show on Today.
 - **Daytime and evening kept apart**: A story scene by day no longer hides everyone you could see that evening, and the other way round. Today says which half is free, and the Calendar's free days count both.
 - **Boss guides rechecked**: Over 300 corrections, 87 missing fights added (Black Mask Akechi, Chidori, the missing P3 guardians, P4G Hollow Forest and more), fake fights removed, and every guide has a prep checklist.
@@ -226,6 +231,7 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 
 **Coming in v9.5.0**
 - [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner**.
+- [x] **Dungeon guides**, a **daily fusion puzzle** and a **playthrough recap card**.
 - [x] **Cloud Sync on Android**, with delete-anytime cloud data.
 - [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
 - [x] **Mayoido Antiques for Episode Aigis** (partial list).

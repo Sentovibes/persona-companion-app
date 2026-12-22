@@ -1,0 +1,963 @@
+[
+  {
+    "name": "Thebel Block",
+    "opens": "4/21",
+    "levelMin": 1,
+    "levelMax": 11,
+    "floors": "2F to 22F, one part",
+    "areaMatch": [
+      "Thebel "
+    ],
+    "summary": "The first block of Tartarus and the only one that opens all at once. Two or three visits are enough.",
+    "steps": [
+      {
+        "title": "Opening",
+        "text": "A fixed story visit comes first on 4/20. From 4/21 you choose the nights yourself. The block ends at 22F, where a barrier stops you until after the 5/9 full moon."
+      },
+      {
+        "title": "2F to 5F",
+        "text": "Climb to 5F for the first gatekeeper, the Ruthless Ice Ravens. Switch on the teleporter on that floor before you start the fight, then you can come back here from the entrance."
+      },
+      {
+        "title": "6F to 11F",
+        "text": "The second gatekeeper, Barbaric Beast Wheel with two Magic Hands, waits on 11F. Yukari's wind knocks down the wheel and Junpei's fire knocks down the hands."
+      },
+      {
+        "title": "12F to 17F",
+        "text": "The third gatekeeper, Swift Axle, is on 17F. It uses wind, which hurts Junpei, and electricity knocks it down."
+      },
+      {
+        "title": "18F to 22F",
+        "text": "No more bosses. Use the teleporter on 22F and open the rare chest there for Old Document 01."
+      },
+      {
+        "title": "Before the full moon on 5/9",
+        "text": "Reach 22F and switch on its teleporter so the next block starts right there. Being around level 11 is comfortable. Nothing is lost if you stop earlier: Thebel stays open for the whole game."
+      }
+    ],
+    "safeRooms": [
+      "5F teleporter",
+      "11F teleporter",
+      "17F teleporter",
+      "22F teleporter"
+    ],
+    "treasure": [
+      {
+        "where": "22F",
+        "what": "Old Document 01",
+        "note": "For Request 2, which Elizabeth gives from 5/10. No deadline."
+      }
+    ],
+    "tips": [
+      "Gatekeepers do not come back once beaten, and their floors always look the same. All other floors change on every visit.",
+      "Teleporters on ordinary floors only take you back to the entrance. Only the ones on gatekeeper and barrier floors work in both directions.",
+      "There is no tiredness in Reload. You can stay in Tartarus as long as your HP, SP and items last.",
+      "Blue glowing objects hold Twilight Fragments. Seven fragments at the clock on 1F heal the whole party.",
+      "Finish a fight with an All-Out Attack and Shuffle Time is guaranteed.",
+      "Locked chests cost one to three Twilight Fragments. The ones on gatekeeper floors hold weapons or armour and are the best use for fragments."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Arqa Block",
+    "opens": "5/10",
+    "deadline": "7/7",
+    "levelMin": 11,
+    "levelMax": 25,
+    "floors": "23F to 69F in two parts: 23F-43F and 44F-69F",
+    "areaMatch": [
+      "Arqa ",
+      "Tartarus - Arqa Entrance"
+    ],
+    "summary": "First block with two halves. Plan one or two visits in May and one late in June, when the first missing people can be saved.",
+    "steps": [
+      {
+        "title": "First half: 23F to 43F (from 5/10)",
+        "text": "Gatekeepers wait on 28F, 35F, 36F and 42F. The barrier on 43F stops you until after the 6/8 full moon."
+      },
+      {
+        "title": "35F and 36F",
+        "text": "Two gatekeepers in a row with no chance to save in between. Heal up before you walk onto 35F."
+      },
+      {
+        "title": "43F",
+        "text": "Open the rare chest for Old Document 02 and switch on the teleporter."
+      },
+      {
+        "title": "Before the full moon on 6/8",
+        "text": "Finish the first half and aim for about level 15 or higher."
+      },
+      {
+        "title": "Second half: 44F to 69F (from 6/13)",
+        "text": "Gatekeepers wait on 47F, 54F and 60F. On 54F the Lascivious Lady blocks all magic and uses charm: knock down her two helpers with wind and hit her with physical attacks. The barrier is on 69F, together with Old Document 03."
+      },
+      {
+        "title": "Missing people: 6/18 to 7/6",
+        "text": "Ayako Yoshimoto is on 50F (from 6/18), two more people are on 56F and 64F (from 6/26). One visit between 6/26 and 7/6 saves all three. Rewards: a Recarm Skill Card, ¥40,000 with a Letter of Thanks, and two Black Quartz."
+      },
+      {
+        "title": "Before the full moon on 7/7",
+        "text": "7/6 is the last night for the three rescues. After that they are lost, and the person from 50F also matters for a Christmas request in December."
+      }
+    ],
+    "safeRooms": [
+      "28F teleporter",
+      "43F teleporter",
+      "47F teleporter",
+      "54F teleporter",
+      "60F teleporter",
+      "69F teleporter"
+    ],
+    "treasure": [
+      {
+        "where": "36F",
+        "what": "Juzumaru",
+        "note": "Locked chest after the gatekeeper. For Request 7."
+      },
+      {
+        "where": "43F",
+        "what": "Old Document 02",
+        "note": "For Request 14. No deadline."
+      },
+      {
+        "where": "54F",
+        "what": "Onimaru Kunitsuna",
+        "note": "Locked chest after the gatekeeper, 3 Twilight Fragments. For Request 26."
+      },
+      {
+        "where": "60F",
+        "what": "Black Quartz",
+        "note": "Dropped by the gatekeeper. It makes the glasses for Request 29 much cheaper."
+      },
+      {
+        "where": "69F",
+        "what": "Old Document 03",
+        "note": "For Request 21. No deadline."
+      }
+    ],
+    "tips": [
+      "Collect the reward for a rescue from Officer Kurosawa at the police station in Paulownia Mall.",
+      "Fuuka tells you when a missing person is close, and Elizabeth gives you a rough floor range.",
+      "Do not stay too long on one floor. The Reaper appears, and he is far too strong at this point.",
+      "From June on you will also find lost cats on floors you already know. Each one gives a few Twilight Fragments."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Yabbashah Block",
+    "opens": "7/18",
+    "deadline": "9/5",
+    "levelMin": 26,
+    "levelMax": 40,
+    "floors": "70F to 118F in two parts: 70F-92F and 93F-118F",
+    "areaMatch": [
+      "Yabbashah I 7",
+      "Yabbashah I 8",
+      "Yabbashah II ",
+      "Yabbashah 77F",
+      "Yabbashah 82F",
+      "Yabbashah 90F",
+      "Yabbashah 91F",
+      "Yabbashah 99F",
+      "Yabbashah 105F",
+      "Yabbashah 112F"
+    ],
+    "summary": "Two halves, and the first Monad Doors and Great Clocks appear here. Plan one visit early in August and one on 9/3 or 9/4.",
+    "steps": [
+      {
+        "title": "First half: 70F to 92F",
+        "text": "Gatekeepers wait on 77F, 82F, 90F and 91F. The barrier on 92F stops you until after the 8/6 full moon."
+      },
+      {
+        "title": "77F",
+        "text": "The three Ochlocratic Sands resist almost all magic except ice, so bring Mitsuru."
+      },
+      {
+        "title": "90F and 91F",
+        "text": "Two gatekeepers directly after each other. Heal on the way. A Monad Passage also starts on 91F, see the Monad entry."
+      },
+      {
+        "title": "Missing people: 8/3 to 8/5",
+        "text": "Two people are on 79F and 84F, and you only have three nights. Rewards: four Emeralds and a Shift Boost Skill Card. Keep a night free on 8/3 or 8/4."
+      },
+      {
+        "title": "Second half: 93F to 118F (from 8/8)",
+        "text": "Gatekeepers wait on 99F, 105F and 112F. The barrier is on 118F, with Old Document 05."
+      },
+      {
+        "title": "Missing people: 8/19 to 9/4",
+        "text": "People are on 101F (from 8/19), 109F (from 8/29) and 114F (from 9/3). One visit on 9/3 or 9/4 saves all three. Rewards: Divine Grace and Mediarama Skill Cards and 20 Malachite."
+      },
+      {
+        "title": "Before the full moons on 8/6 and 9/5",
+        "text": "Be around level 31 when you reach 92F and around 39 for the gatekeeper on 112F. Finish the rescues the night before at the latest."
+      }
+    ],
+    "safeRooms": [
+      "77F teleporter",
+      "82F teleporter",
+      "92F teleporter",
+      "99F teleporter",
+      "105F teleporter",
+      "112F teleporter",
+      "118F teleporter"
+    ],
+    "treasure": [
+      {
+        "where": "Near 92F",
+        "what": "Old Document 04",
+        "note": "Rare chest at the top of the first half. For Request 30. No deadline."
+      },
+      {
+        "where": "118F",
+        "what": "Old Document 05",
+        "note": "For Request 45. No deadline."
+      }
+    ],
+    "tips": [
+      "Request 36 needs a Rustic Coin from a rare Shadow in this block.",
+      "Great Clocks can appear next to the stairs after you open a locked chest on an ordinary floor. They lift two weaker party members to the leader's level, but they are gone when you change floors.",
+      "You need to spend about 19 Twilight Fragments in one visit before a Great Clock can appear. Chests on gatekeeper floors never trigger it."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Tziah Block",
+    "opens": "9/10",
+    "deadline": "11/3",
+    "levelMin": 41,
+    "levelMax": 55,
+    "floors": "119F to 172F in two parts: 119F-144F and 145F-172F",
+    "areaMatch": [
+      "Tziah I ",
+      "Tziah II 1",
+      "Tziah 125F",
+      "Tziah 126F",
+      "Tziah 132F",
+      "Tziah 136F",
+      "Tziah 143F",
+      "Tziah 151F",
+      "Tziah 155F",
+      "Tziah 161F",
+      "Tziah 170F",
+      "Tziah 171F"
+    ],
+    "summary": "Two halves, one for September and one for October. Two of the missing people here belong to Social Links, so do not skip the rescues.",
+    "steps": [
+      {
+        "title": "First half: 119F to 144F",
+        "text": "Gatekeepers wait on 125F, 126F, 132F, 136F and 143F. The barrier on 144F stops you until after the 10/4 full moon."
+      },
+      {
+        "title": "125F and 126F",
+        "text": "Two gatekeepers directly after each other. Fill up HP and SP before 125F."
+      },
+      {
+        "title": "Missing people: 9/12 to 10/3",
+        "text": "Bunkichi from the Hierophant link is on 120F (from 9/12). Two more people are on 135F and 140F (from 9/22). One visit between 9/22 and 10/3 saves all three."
+      },
+      {
+        "title": "Hierophant link",
+        "text": "If you do not bring Bunkichi back, the Hierophant link ends for this playthrough."
+      },
+      {
+        "title": "Second half: 145F to 172F (from 10/6)",
+        "text": "Gatekeepers wait on 151F, 155F, 161F, 170F and 171F. The last two follow each other. The barrier is on 172F."
+      },
+      {
+        "title": "Missing people: 10/21 to 11/2",
+        "text": "Maiko from the Hanged Man link is on 146F and another person is on 159F (both from 10/21). The third is on 165F (from 10/30). One visit between 10/30 and 11/2 saves all three."
+      },
+      {
+        "title": "Hanged Man link",
+        "text": "If you do not bring Maiko back, the Hanged Man link ends for this playthrough."
+      },
+      {
+        "title": "Before the full moons on 10/4 and 11/3",
+        "text": "Be around level 43 to 46 for the first half and around 54 for 171F. The last nights for the rescues are 10/3 and 11/2."
+      }
+    ],
+    "safeRooms": [
+      "132F teleporter",
+      "136F teleporter",
+      "144F teleporter",
+      "151F teleporter",
+      "155F teleporter",
+      "161F teleporter",
+      "172F teleporter"
+    ],
+    "treasure": [
+      {
+        "where": "143F",
+        "what": "Ote-gine",
+        "note": "Chest after the gatekeeper. For Request 65."
+      },
+      {
+        "where": "144F",
+        "what": "Old Document 06",
+        "note": "For Request 59. No deadline."
+      },
+      {
+        "where": "172F",
+        "what": "Old Document 07",
+        "note": "For Request 70. No deadline."
+      }
+    ],
+    "tips": [
+      "Rewards for the rescues: 120F Homunculus x4, 135F Magic Talisman, 140F ¥100,000, 146F Felt Doll, 159F Berserker's Seal, 165F Avaricious Ring.",
+      "Dark Zones are floors with almost no light. Enemies do not notice you there and every breakable object gives a Twilight Fragment, but the Reaper comes sooner.",
+      "Request 64 needs a Sumptuous Coin from a rare Shadow in this block."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Harabah Block",
+    "opens": "11/6",
+    "deadline": "12/31",
+    "levelMin": 56,
+    "levelMax": 71,
+    "floors": "173F to 226F in two parts: 173F-198F and 199F-226F",
+    "areaMatch": [
+      "Harabah I ",
+      "Harabah II ",
+      "Harabah 179F",
+      "Harabah 184F",
+      "Harabah 188F",
+      "Harabah 193F",
+      "Harabah 203F",
+      "Harabah 212F",
+      "Harabah 218F",
+      "Harabah 225F"
+    ],
+    "summary": "Two halves again: one for November, one for December. One visit per half is enough if you go after the rescue calls.",
+    "steps": [
+      {
+        "title": "First half: 173F to 198F",
+        "text": "Gatekeepers wait on 179F, 184F, 188F and 193F. The barrier on 198F stops you until the second week of December."
+      },
+      {
+        "title": "Missing people: 11/27 to 12/1",
+        "text": "One person is on 177F (from 11/27) and one on 196F (from 11/28). Go between 11/28 and 12/1. Rewards: Omega Drive and three Diamonds."
+      },
+      {
+        "title": "198F",
+        "text": "Take Old Document 08 and switch on the teleporter."
+      },
+      {
+        "title": "Second half: 199F to 226F (from 12/10)",
+        "text": "Gatekeepers wait on 203F, 212F, 218F and 225F. The three siblings on 212F each have different strong and weak elements, so bring a party with many elements."
+      },
+      {
+        "title": "218F",
+        "text": "The Scornful Dice absorbs physical damage and makes your party angry so that they attack normally. Use magic and cure Rage quickly."
+      },
+      {
+        "title": "Missing people: 12/22 to 12/30",
+        "text": "Two people are on 209F and 221F. Rewards: two Scintillating Coins and three Rubies."
+      },
+      {
+        "title": "226F",
+        "text": "The chest at the top holds the Progress Report for Request 83."
+      },
+      {
+        "title": "Before 12/2 and 12/31",
+        "text": "12/1 and 12/30 are the last nights for the rescues. Around level 62 for 179F and around 71 for 225F is comfortable."
+      }
+    ],
+    "safeRooms": [
+      "179F teleporter",
+      "184F teleporter",
+      "188F teleporter",
+      "193F teleporter",
+      "198F teleporter",
+      "203F teleporter",
+      "212F teleporter",
+      "218F teleporter",
+      "226F teleporter"
+    ],
+    "treasure": [
+      {
+        "where": "184F",
+        "what": "Rai Kunimitsu",
+        "note": "Locked chest after the gatekeeper, 3 Twilight Fragments. For Request 89."
+      },
+      {
+        "where": "198F",
+        "what": "Old Document 08",
+        "note": "For Request 82. No deadline."
+      },
+      {
+        "where": "212F",
+        "what": "Dojigiri Yasutsuna",
+        "note": "Locked chest after the gatekeeper, 3 Twilight Fragments. For Request 90."
+      },
+      {
+        "where": "226F",
+        "what": "Progress Report",
+        "note": "For Request 83."
+      }
+    ],
+    "tips": [
+      "Request 88 wants a Greedy Shadow from this block. In the chase you choose left or right three times in a row; Fuuka's Tartarus Search picks the right way for you."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Adamah Block",
+    "opens": "1/1",
+    "deadline": "1/31",
+    "levelMin": 69,
+    "levelMax": 81,
+    "floors": "227F to 256F in January, 257F to the top only on 1/31",
+    "areaMatch": [
+      "Adamah I ",
+      "Adamah II ",
+      "Adamah 230F",
+      "Adamah 236F",
+      "Adamah 241F",
+      "Adamah 246F",
+      "Adamah 247F",
+      "Adamah 253F",
+      "Adamah 254F",
+      "Adamah 255F",
+      "Tartarus - Adamah",
+      "Tartarus - Top of Tartarus"
+    ],
+    "summary": "The last block. Climb to 256F during January; the rest opens on the final night.",
+    "steps": [
+      {
+        "title": "227F to 247F",
+        "text": "Gatekeepers wait on 230F, 236F, 241F, 246F and 247F. The last two follow each other."
+      },
+      {
+        "title": "253F to 255F",
+        "text": "Three gatekeepers on three floors in a row: 253F, 254F and 255F. Go in with full HP and SP and plenty of items."
+      },
+      {
+        "title": "256F",
+        "text": "A barrier stops you here until 1/31. Switch on the teleporter."
+      },
+      {
+        "title": "Judgement link",
+        "text": "This link rises by itself as you climb. It goes up when you reach 227F, 230F, 236F, 241F, 246F, 247F, 253F, 254F and 255F, so the climb before 1/31 also finishes the link."
+      },
+      {
+        "title": "Missing people: 1/15 to 1/30",
+        "text": "The last two people are on 232F and 250F. Rewards: a Soma and a Salvation Skill Card."
+      },
+      {
+        "title": "Before 1/31",
+        "text": "Reach 256F, finish the requests and spend your money. On 1/31 you go in once and there is no way back to normal days. Keep a separate save."
+      },
+      {
+        "title": "1/31: 257F to the top",
+        "text": "There are fixed boss fights on 259F and 263F and the final boss at the very top. If you skipped the climb before, you have to do the whole block in this one visit."
+      }
+    ],
+    "safeRooms": [
+      "230F teleporter",
+      "236F teleporter",
+      "241F teleporter",
+      "256F teleporter"
+    ],
+    "tips": [
+      "Request 100 wants the Bloody Button from the Reaper. It is given from 1/1 and leads to the last request."
+    ],
+    "areaExcept": [
+      "(Monad Passage"
+    ]
+  },
+  {
+    "name": "Monad Doors",
+    "opens": "7/18",
+    "deadline": "1/31",
+    "levelMin": 30,
+    "levelMax": 75,
+    "floors": "Random floors from 70F up",
+    "areaMatch": [
+      "Yabbashah 70-89F (Monad Door)",
+      "Yabbashah 93-117F (Monad Door)",
+      "Tziah 119-142F (Monad Door)",
+      "Tziah 145-168F (Monad Door)",
+      "Harabah 173-197F (Monad Door)",
+      "Harabah 199-224F (Monad Door)",
+      "Adamah 227-251F (Monad Door)"
+    ],
+    "summary": "Optional doors that show up by chance on ordinary floors from Yabbashah on. Each holds one strong fight and treasure.",
+    "steps": [
+      {
+        "title": "How a door works",
+        "text": "Behind the door is a single strong group of Shadows guarding treasure. Win and the chests are yours, and the map of the floor you came from is shown."
+      },
+      {
+        "title": "The first door",
+        "text": "You meet the first one in Yabbashah. Clearing the one on 80F gives you Request 37 for the Monad Passage on 91F."
+      },
+      {
+        "title": "Do not leave the floor first",
+        "text": "A Monad Door is gone as soon as you change floors. Heal, then go in at once if you want the fight."
+      },
+      {
+        "title": "Rewards",
+        "text": "After the fight you get better chances for Major Arcana cards in Shuffle Time, and the chests hold materials for weapons and armour."
+      }
+    ],
+    "tips": [
+      "Going through a Monad Door does not make a Great Clock on the same floor disappear."
+    ]
+  },
+  {
+    "name": "Monad Passages and Monad Depths",
+    "opens": "7/18",
+    "deadline": "1/31",
+    "levelMin": 33,
+    "levelMax": 99,
+    "floors": "Seven fixed passages on 91F, 117F, 143F, 171F, 197F, 225F and 255F",
+    "areaMatch": [
+      "Yabbashah 91F (Monad Passage",
+      "Yabbashah 117F (Monad Passage",
+      "Tziah 143F (Monad Passage",
+      "Tziah 171F (Monad Passage",
+      "Harabah 197F (Monad Passage",
+      "Harabah 225F (Monad Passage",
+      "Adamah 255F (Monad Passage",
+      "Tartarus - Monad Depths"
+    ],
+    "summary": "Optional boss gauntlets, one just below each barrier. Each passage gives a Major Arcana card you need for the next one, so do them in order.",
+    "steps": [
+      {
+        "title": "91F (Yabbashah)",
+        "text": "Two fights around level 33 to 34. The chest gives the Temperance card. This also completes Request 37 (reward: Black Sword)."
+      },
+      {
+        "title": "117F (Yabbashah)",
+        "text": "Three fights around level 40. The chest gives the Devil card."
+      },
+      {
+        "title": "143F (Tziah)",
+        "text": "Three fights around level 47 to 48. The chest gives the Tower card."
+      },
+      {
+        "title": "171F (Tziah)",
+        "text": "Three fights. The chest gives the Star card."
+      },
+      {
+        "title": "197F (Harabah)",
+        "text": "Two fights. The chest gives the Moon card."
+      },
+      {
+        "title": "225F (Harabah)",
+        "text": "Two fights. The chest gives the Sun and Judgement cards."
+      },
+      {
+        "title": "255F (Adamah)",
+        "text": "Three fights. The third, Shadow of the Void, is the target of Request 99. It heals itself, so bring strong burst damage."
+      },
+      {
+        "title": "Deepest room on 255F",
+        "text": "After Request 100 (the Reaper) you get Request 101: a level 99 fight that the protagonist must do alone. The guides do it on 1/31, before climbing to the top."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "91F",
+        "what": "Temperance card",
+        "note": "Opens the way to the next passage"
+      },
+      {
+        "where": "117F",
+        "what": "Devil card"
+      },
+      {
+        "where": "143F",
+        "what": "Tower card"
+      },
+      {
+        "where": "171F",
+        "what": "Star card"
+      },
+      {
+        "where": "197F",
+        "what": "Moon card"
+      },
+      {
+        "where": "225F",
+        "what": "Sun and Judgement cards"
+      }
+    ],
+    "tips": [
+      "From then on the cards you win here can also appear in Shuffle Time.",
+      "You can leave between two fights to heal and come back."
+    ]
+  },
+  {
+    "name": "Malebolge",
+    "levelMin": 25,
+    "levelMax": 31,
+    "floors": "B1 to about B15, boss on B8",
+    "areaMatch": [
+      "Abyss of Time - Malebolge"
+    ],
+    "summary": "Door 1 of the Abyss of Time in Episode Aigis. Two parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "Before you go in",
+        "text": "The first fight of the episode takes place in the dormitory. After it the Desert of Doors is your base between the doors."
+      },
+      {
+        "title": "B1 to B7",
+        "text": "Ordinary floors with Shadows around level 25 to 28. They change on every visit, just like in Tartarus."
+      },
+      {
+        "title": "B8",
+        "text": "First fixed boss floor: Wrathful Book with Shouting Tiaras, around level 30."
+      },
+      {
+        "title": "B9 to the last floor",
+        "text": "Slightly stronger Shadows, up to level 31, and no second boss. Walk to the end to finish the door."
+      }
+    ],
+    "tips": [
+      "There is no calendar in Episode Aigis, so no floor and no request can be missed because of a date.",
+      "Twilight Fragments from the main game do not carry over.",
+      "The clock in the Desert of Doors heals the whole party for Twilight Fragments."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Cocytus",
+    "levelMin": 31,
+    "levelMax": 38,
+    "floors": "B1 to B15, boss on B9",
+    "areaMatch": [
+      "Abyss of Time - Cocytus"
+    ],
+    "summary": "Door 2 of the Abyss of Time in Episode Aigis. Two parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B8",
+        "text": "Shadows around level 31 to 35."
+      },
+      {
+        "title": "B9",
+        "text": "Boss floor: Wondrous Magus, Crying Table and Cowardly Maya, all level 37. Open the locked chest there for the Meteor Knuckles."
+      },
+      {
+        "title": "B10 to B15",
+        "text": "Shadows up to level 38, no further boss."
+      },
+      {
+        "title": "Monad Doors",
+        "text": "From this door on, Monad Doors can appear. They come in groups of three: the further right, the harder the fight and the better the reward. You can only pick one per floor."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "B9",
+        "what": "Meteor Knuckles",
+        "note": "Locked chest, 2 Twilight Fragments. For Request 4."
+      }
+    ],
+    "tips": [
+      "The Lady's Stool for Request 30 comes from Elegant Mother behind a Monad Door here."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Caina",
+    "levelMin": 36,
+    "levelMax": 47,
+    "floors": "B1 to B20, bosses on B7 and B14",
+    "areaMatch": [
+      "Abyss of Time - Caina"
+    ],
+    "summary": "Door 3 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B6",
+        "text": "Shadows around level 36 to 40."
+      },
+      {
+        "title": "B7",
+        "text": "First boss floor: Harem Dancer and Natural Dancer, level 43 to 44."
+      },
+      {
+        "title": "B8 to B13",
+        "text": "Second part."
+      },
+      {
+        "title": "B14",
+        "text": "Second boss floor: Harmony Giant and Judgment Sword, level 46 to 47."
+      },
+      {
+        "title": "B15 to B20",
+        "text": "Last part, no further boss."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Locked chest",
+        "what": "Flash Grenade",
+        "note": "For Request 5."
+      }
+    ],
+    "tips": [
+      "The Divine Fur for Request 31 comes from Nemean Beast behind a Monad Door here."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Antenora",
+    "levelMin": 43,
+    "levelMax": 55,
+    "floors": "B1 to B25, bosses on B10 and B20",
+    "areaMatch": [
+      "Abyss of Time - Antenora"
+    ],
+    "summary": "Door 4 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B9",
+        "text": "Shadows around level 43 to 48."
+      },
+      {
+        "title": "B10",
+        "text": "First boss floor: Frivolous Maya, level 52."
+      },
+      {
+        "title": "B11 to B19",
+        "text": "Second part."
+      },
+      {
+        "title": "B20",
+        "text": "Second boss floor: Death Castle and Avenger Knight, level 54 to 55."
+      },
+      {
+        "title": "B21 to B25",
+        "text": "Last part, no further boss."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Locked chest",
+        "what": "Gaea's Grace",
+        "note": "For Request 7."
+      }
+    ],
+    "tips": [
+      "Requests 32 and 37 need drops from Minotaur III and Grand Magus behind Monad Doors here."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Ptolomea",
+    "levelMin": 51,
+    "levelMax": 63,
+    "floors": "B1 to B25, bosses on B8 and B17",
+    "areaMatch": [
+      "Abyss of Time - Ptolomea"
+    ],
+    "summary": "Door 5 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B7",
+        "text": "Shadows from level 51 up."
+      },
+      {
+        "title": "B8",
+        "text": "First boss floor: Spastic Turret and Slaughter Drive, level 58 to 60."
+      },
+      {
+        "title": "B9 to B16",
+        "text": "Second part."
+      },
+      {
+        "title": "B17",
+        "text": "Second boss floor: Acheron Seeker and Ice Raven, level 61 to 63."
+      },
+      {
+        "title": "B18 to B25",
+        "text": "Last part, no further boss."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Locked chest",
+        "what": "Aristocracy",
+        "note": "For Request 9."
+      }
+    ],
+    "tips": [
+      "Requests 33, 34, 38 and 39 need drops from World Balance, Death Castle, Crazy Twins and Emperor Beetle behind Monad Doors here."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Judecca",
+    "levelMin": 58,
+    "levelMax": 71,
+    "floors": "B1 to B25, bosses on B8 and B17",
+    "areaMatch": [
+      "Abyss of Time - Judecca"
+    ],
+    "summary": "Door 6 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B7",
+        "text": "Shadows from level 58 up."
+      },
+      {
+        "title": "B8",
+        "text": "First boss floor: Killer Twins and Red Sigil, level 65 to 67."
+      },
+      {
+        "title": "B9 to B16",
+        "text": "Second part."
+      },
+      {
+        "title": "B17",
+        "text": "Second boss floor: Reckoning Dice and Eternal Sand, level 70 to 71."
+      },
+      {
+        "title": "B18 to B25",
+        "text": "Last part, no further boss."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Locked chest",
+        "what": "Circe's Bow",
+        "note": "For Request 10."
+      }
+    ],
+    "tips": [
+      "Requests 35 and 36 need drops from Eternal Sand and Vehement Idol behind Monad Doors here."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Empyrean",
+    "levelMin": 67,
+    "levelMax": 80,
+    "floors": "B1 to about B27, bosses on B9, B19 and B26",
+    "areaMatch": [
+      "Abyss of Time - Empyrean"
+    ],
+    "summary": "Door 7 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "steps": [
+      {
+        "title": "B1 to B8",
+        "text": "Shadows from level 67 up."
+      },
+      {
+        "title": "B9",
+        "text": "First boss floor: three Musha warriors, level 73."
+      },
+      {
+        "title": "B10 to B18",
+        "text": "Second part."
+      },
+      {
+        "title": "B19",
+        "text": "Second boss floor: Neo Minotaur and Rebellious Cyclops, level 75."
+      },
+      {
+        "title": "B20 to B25",
+        "text": "Last ordinary floors, Shadows up to level 80."
+      },
+      {
+        "title": "B26",
+        "text": "A much stronger boss, around level 90. Heal and save first."
+      }
+    ],
+    "tips": [
+      "The Divine Candlestick for Request 42 comes from Phantom King behind a Monad Door here.",
+      "After this door the ordinary floors are over. Finish open requests and level up before you go on."
+    ],
+    "aigis": true
+  },
+  {
+    "name": "Colosseo Purgatorio and the final door",
+    "levelMin": 80,
+    "levelMax": 95,
+    "floors": "Boss fights only, no ordinary floors",
+    "areaMatch": [
+      "Abyss of Time - Colosseo Purgatorio",
+      "Abyss of Time - Sea of Souls"
+    ],
+    "summary": "The end of Episode Aigis: several boss fights without a maze. Prepare completely before you go in.",
+    "steps": [
+      {
+        "title": "Before you enter",
+        "text": "Use the Desert of Doors one last time: finish requests, buy healing and SP items, fuse, and make a separate save."
+      },
+      {
+        "title": "Colosseo Purgatorio",
+        "text": "Three fights, each against a pair of opponents who block their own element."
+      },
+      {
+        "title": "Behind the last door",
+        "text": "The final boss of the episode. It has no weakness, so buffs, debuffs and healing matter more than hitting weak points."
+      }
+    ],
+    "tips": [
+      "Who you fight is a story spoiler; the boss list shows the details."
+    ],
+    "aigis": true,
+    "spoiler": true
+  },
+  {
+    "name": "Monad Chambers",
+    "levelMin": 90,
+    "levelMax": 99,
+    "floors": "Five rooms with one fight each",
+    "areaMatch": [
+      "Abyss of Time - Monad Chambers",
+      "Monad Chambers"
+    ],
+    "summary": "Optional boss gauntlet late in Episode Aigis with the hardest fight of the expansion at the end.",
+    "steps": [
+      {
+        "title": "How to open it",
+        "text": "Beat the Reaper in the Abyss of Time and give the Bloody Button to Elizabeth for Request 59. A new door then appears in the Desert of Doors."
+      },
+      {
+        "title": "Room 1",
+        "text": "Visceral Maya with two Immortal Gigas, level 90. The Maya is weak to fire."
+      },
+      {
+        "title": "Room 2",
+        "text": "Primitive Idol with Heat Balance and Sky Balance, level 91. Heat Balance is weak to electricity and wind, Sky Balance to fire and ice."
+      },
+      {
+        "title": "Room 3",
+        "text": "El Dorado Beast and Amorous Snake, level 93. The snake is weak to ice."
+      },
+      {
+        "title": "Room 4",
+        "text": "Brilliant Cyclops and Change Relic, level 95. The relic is weak to electricity."
+      },
+      {
+        "title": "Room 5",
+        "text": "The secret boss, level 99. The fight starts at once when you enter, so go back and prepare first. Your party may come along."
+      }
+    ],
+    "tips": [
+      "Every room has a chest with a strong accessory.",
+      "You can walk back out after each fight to heal.",
+      "Do not sell the Bloody Button before you hand it in."
+    ],
+    "aigis": true,
+    "spoiler": true
+  }
+]

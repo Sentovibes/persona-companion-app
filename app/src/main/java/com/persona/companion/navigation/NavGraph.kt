@@ -38,6 +38,7 @@ import com.persona.companion.ui.screens.NewsUpdatesScreen
 import com.persona.companion.ui.screens.NegotiationGuideScreen
 import com.persona.companion.ui.screens.GlobalSearchScreen
 import com.persona.companion.ui.screens.PuzzleScreen
+import com.persona.companion.ui.screens.DungeonScreen
 
 // ---------------------------------------------------------------------------
 // Route definitions
@@ -140,6 +141,10 @@ sealed class Screen(val route: String) {
 
     object BossGuide : Screen("boss_guide/{seriesId}/{gameId}") {
         fun createRoute(seriesId: String, gameId: String) = "boss_guide/$seriesId/$gameId"
+    }
+
+    object Dungeons : Screen("dungeons/{seriesId}/{gameId}") {
+        fun createRoute(seriesId: String, gameId: String) = "dungeons/$seriesId/$gameId"
     }
 
     object BossDetail : Screen("boss_detail/{seriesId}/{gameId}/{bossName}") {
@@ -668,6 +673,25 @@ fun NavGraph(navController: NavHostController) {
                     onBossClick = { bossName ->
                         navController.navigate(Screen.BossDetail.createRoute(seriesId, gameId, bossName))
                     }
+                )
+            }
+        }
+
+        composable(
+            route = Screen.Dungeons.route,
+            arguments = listOf(
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("gameId")   { type = NavType.StringType }
+            )
+        ) { back ->
+            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
+            val gameId   = back.arguments?.getString("gameId")    ?: return@composable
+            SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.DUNGEONS) {
+                DungeonScreen(
+                    seriesId = seriesId,
+                    gameId = gameId,
+                    onEnemyClick = { navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, it.name, it.area)) },
+                    onBack = { navController.popBackStack() }
                 )
             }
         }

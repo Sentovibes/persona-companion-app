@@ -101,7 +101,7 @@ async function loadSpoilerDates() {
     else if (S.screen === 'search') renderGlobalSearchResults();
     else if (S.screen === 'saved') buildSavedScreen();
     else if (S.screen === 'guides' && S.guideTab === 'day') repaintPlanner();
-    else if (S.screen === 'guides' && S.guideTab === 'boss') buildGuidesScreen();
+    else if (S.screen === 'guides' && (S.guideTab === 'boss' || S.guideTab === 'dungeon')) buildGuidesScreen();
 }
 
 document.addEventListener('DOMContentLoaded', loadSpoilerDates);

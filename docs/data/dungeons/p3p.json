@@ -1,0 +1,698 @@
+[
+  {
+    "name": "Thebel Block",
+    "opens": "4/22",
+    "deadline": "5/9",
+    "levelMin": 2,
+    "levelMax": 8,
+    "floors": "2F to 16F, one part",
+    "areaMatch": [
+      "Thebel "
+    ],
+    "summary": "The first block of Tartarus, open all at once. One or two visits in April are enough, and Old Document 01 has to be handed in by 5/7.",
+    "steps": [
+      {
+        "title": "Opening",
+        "text": "A fixed story visit with the tutorial comes first on 4/21. From 4/22 you choose the nights yourself."
+      },
+      {
+        "title": "2F to 5F",
+        "text": "Climb to 5F for the first guardians, three Venus Eagles. They are weak to Pierce, so Yukari's bow knocks them down. Switch on the transporter on this floor first."
+      },
+      {
+        "title": "6F to 10F",
+        "text": "Three Dancing Hands wait on 10F. They resist all four elements and only Strike knocks them down, so bring a Persona with a Strike skill."
+      },
+      {
+        "title": "11F to 14F",
+        "text": "Rampage Drive is alone on 14F. Physical attacks are blocked, reflected or weak, so use magic, but not fire."
+      },
+      {
+        "title": "15F and 16F",
+        "text": "16F is the barrier floor. Take Old Document 01 from the case there and use the transporter to go back."
+      },
+      {
+        "title": "Old Document 01: 4/30 to 5/7",
+        "text": "It is Request 2, open from 4/30, and the last day to hand it in is 5/7. If you already have it on 4/30, you can finish the request at once."
+      },
+      {
+        "title": "Before the full moon on 5/9",
+        "text": "Go as far as 16F and aim for about level 10. Sleep early the night before so nobody starts the operation Tired."
+      }
+    ],
+    "safeRooms": [
+      "5F transporter",
+      "10F transporter",
+      "14F transporter",
+      "16F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "5F",
+        "what": "Bead Chain",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "10F",
+        "what": "Chewing Soul x2",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "14F",
+        "what": "Soma and Balm of Life",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "16F",
+        "what": "Old Document 01",
+        "note": "For Request 2, due 5/7."
+      }
+    ],
+    "tips": [
+      "Guardian and barrier floors always look the same. All other floors change on every visit.",
+      "Transporters on guardian and barrier floors work in both directions. Ones on other floors only take you down to the entrance.",
+      "Going back to 1F refills HP and SP, and you can save there.",
+      "Conditions: characters are Great, Good, Tired or Sick. Too many fights make them Tired, and a knocked-out member gets Tired sooner.",
+      "A Tired member hits less, takes more damage and leaves the party when you return to 1F. Party members only recover with time, up to a week when they are Sick.",
+      "The hero gets better by going to bed early or with a Yawn-B-Gone from the vendor in the school lobby. While Tired or Sick, the medicine in the nurse's office gives 2 Courage points and costs no time.",
+      "Everyone is Tired after a full moon operation, so plan no visit for the night after it.",
+      "Shuffle Time comes when the hero lands the last hit or the fight ends with an All-Out Attack. Sword cards give weapons, Coins give money, Cups heal and Wands give more EXP. A card with a skull brings the Reaper sooner.",
+      "The Reaper comes if you stay too long on one floor. Leave as soon as you are warned about him."
+    ]
+  },
+  {
+    "name": "Arqa Block",
+    "opens": "5/10",
+    "deadline": "7/7",
+    "levelMin": 9,
+    "levelMax": 26,
+    "floors": "17F to 64F in two parts: 17F-40F and 41F-64F",
+    "areaMatch": [
+      "Arqa "
+    ],
+    "summary": "First block with two halves. Go once in May and once between 6/26 and 7/5, so you also save the first three missing people.",
+    "steps": [
+      {
+        "title": "First half: 17F to 40F (from 5/10)",
+        "text": "Guardians wait on 25F and 36F. The barrier on 40F stops you until after the 6/8 full moon."
+      },
+      {
+        "title": "25F and 36F",
+        "text": "The three Crying Tables on 25F are knocked down by ice, healed by fire, and Strike does nothing. Change Relic on 36F is alone, has no weakness and blocks wind."
+      },
+      {
+        "title": "Old Document 02: 5/10 to 6/6",
+        "text": "It lies on 40F. Hand it in by 6/6 for Request 5. The reward is a Recarm Skill Card."
+      },
+      {
+        "title": "Before the full moon on 6/8",
+        "text": "Finish the first half and aim for about level 16."
+      },
+      {
+        "title": "Second half: 41F to 64F (from 6/13)",
+        "text": "Guardians wait on 47F and 59F. The barrier is on 64F."
+      },
+      {
+        "title": "47F and 59F",
+        "text": "The three Golden Beetles on 47F are knocked down by electricity, and ice does nothing. Intrepid Knight on 59F is alone, has no weakness, is healed by wind and is much stronger than the floors around it."
+      },
+      {
+        "title": "Old Document 03: 6/13 to 7/5",
+        "text": "It lies on 64F. Hand it in by 7/5 for Request 11."
+      },
+      {
+        "title": "Missing people: until 7/6",
+        "text": "Three people are on 45F (from 6/18), 51F and 61F (both from 6/26). One visit between 6/26 and 7/5 saves all three and also covers the Old Document."
+      },
+      {
+        "title": "Before the full moon on 7/7",
+        "text": "Aim for about level 24. Whoever is not rescued by then is lost."
+      }
+    ],
+    "safeRooms": [
+      "25F transporter",
+      "36F transporter",
+      "40F transporter",
+      "47F transporter",
+      "59F transporter",
+      "64F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "25F",
+        "what": "Bead Chain",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "36F",
+        "what": "Soma and Traesto Gem x2",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "40F",
+        "what": "Old Document 02",
+        "note": "For Request 5, due 6/6."
+      },
+      {
+        "where": "47F",
+        "what": "Chewing Soul x2",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "59F",
+        "what": "Soma and Megido Gem x2",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "64F",
+        "what": "Old Document 03",
+        "note": "For Request 11, due 7/5."
+      }
+    ],
+    "tips": [
+      "Rewards for the rescues: 45F Recarm Skill Card, 51F ¥40,000, 61F Shirt of Chivalry. Collect them from Officer Kurosawa at the police station in Paulownia Mall.",
+      "Fuuka tells you when a missing person is on the floor.",
+      "Exam days run from 5/18 to 5/23 and there is no free evening on 5/18 to 5/22.",
+      "Request 4 (Old Lanterns, 17F to 24F) ends on 6/6. Request 9 (Bronze Figurines, 41F to 46F) and Request 10 end on 7/5.",
+      "Request 14 needs a Steel Medal from the rare Treasure Hand in this block. No deadline."
+    ]
+  },
+  {
+    "name": "Yabbashah Block",
+    "opens": "7/9",
+    "deadline": "9/5",
+    "levelMin": 26,
+    "levelMax": 40,
+    "floors": "65F to 114F in two parts: 65F-89F and 90F-114F",
+    "areaMatch": [
+      "Yabbashah "
+    ],
+    "summary": "Two halves. The best nights are 8/3 or 8/4 for the first half and 9/3 for the second, because the rescues and the Old Documents then fit into one visit each.",
+    "steps": [
+      {
+        "title": "First half: 65F to 89F",
+        "text": "Guardians wait on 72F and 85F. The barrier on 89F stops you until after the 8/6 full moon. Exams start on 7/14, so the first relaxed evening is 7/18."
+      },
+      {
+        "title": "72F and 85F",
+        "text": "The three Furious Gigas on 72F are knocked down by wind, and fire does nothing. Fanatic Tower on 85F reflects fire, ice and electricity and has no weakness."
+      },
+      {
+        "title": "Old Document 04: 7/8 to 8/4",
+        "text": "It lies on 89F. Hand it in by 8/4 for Request 20. The reward is a Fast Retreat Skill Card."
+      },
+      {
+        "title": "Missing people: 8/3 to 8/5",
+        "text": "Two people are on 69F and 83F. You only have three nights."
+      },
+      {
+        "title": "Before the full moon on 8/6",
+        "text": "Aim for about level 31."
+      },
+      {
+        "title": "Second half: 90F to 114F (from 8/8)",
+        "text": "Guardians wait on 98F and 110F. The barrier is on 114F."
+      },
+      {
+        "title": "98F and 110F",
+        "text": "The three Magical Magus on 98F are knocked down by fire and healed by ice. Natural Dancer on 110F has no weakness and blocks wind."
+      },
+      {
+        "title": "Old Document 05: 8/7 to 9/3",
+        "text": "It lies on 114F. Hand it in by 9/3 for Request 26."
+      },
+      {
+        "title": "Missing people: until 9/4",
+        "text": "People are on 95F (from 8/19), 101F (from 8/29) and 108F (from 9/3). Only 9/3 and 9/4 have all three."
+      },
+      {
+        "title": "Before the full moon on 9/5",
+        "text": "Aim for about level 39. If you go on 9/3, hand in Old Document 05 the same night at the Velvet Room door on 1F, because 9/3 is its last day."
+      }
+    ],
+    "safeRooms": [
+      "72F transporter",
+      "85F transporter",
+      "89F transporter",
+      "98F transporter",
+      "110F transporter",
+      "114F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "72F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "85F",
+        "what": "Homunculus x2 and Soma",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "89F",
+        "what": "Old Document 04",
+        "note": "For Request 20, due 8/4."
+      },
+      {
+        "where": "98F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "110F",
+        "what": "Soma and Bead Chain x2",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "114F",
+        "what": "Old Document 05",
+        "note": "For Request 26, due 9/3."
+      }
+    ],
+    "tips": [
+      "Rewards for the rescues: 69F Emerald x6, 83F Divine Grace Skill Card, 95F Matarukaja Skill Card, 101F Malachite x20, 108F Mediarama Skill Card.",
+      "Finished requests can be handed in on the same night at the Velvet Room door on 1F of Tartarus, before you go home.",
+      "Request 18 (65F to 77F) and 19 end on 8/4. Request 24 (102F to 113F) and 25 end on 9/3.",
+      "Request 21 needs a Bronze Medal from the rare Supreme Hand in this block. No deadline."
+    ]
+  },
+  {
+    "name": "Tziah Block",
+    "opens": "9/10",
+    "deadline": "11/3",
+    "levelMin": 39,
+    "levelMax": 56,
+    "floors": "115F to 164F in two parts: 115F-139F and 140F-164F",
+    "areaMatch": [
+      "Tziah "
+    ],
+    "summary": "Two halves with a clear jump in difficulty. Two missing people here belong to Social Links, so do not skip the rescues.",
+    "steps": [
+      {
+        "title": "First half: 115F to 139F (from 9/10)",
+        "text": "Guardians wait on 122F and 135F. The barrier on 139F stops you until after the 10/4 full moon."
+      },
+      {
+        "title": "122F and 135F",
+        "text": "The three Arcane Turrets on 122F are knocked down by ice, and fire and electricity do little or nothing. Sleeping Table on 135F is about level 50, much higher than the floors around it. It has no weakness, and Strike does nothing."
+      },
+      {
+        "title": "Old Document 06: 9/6 to 10/2",
+        "text": "It lies on 139F. Hand it in by 10/2 for Request 35."
+      },
+      {
+        "title": "Missing people: 9/12 to 10/3",
+        "text": "Bunkichi from the Hierophant link is on 120F (from 9/12). Two more people are on 131F and 137F (from 9/22). One visit between 9/22 and 10/2 covers everything."
+      },
+      {
+        "title": "Before the full moon on 10/4",
+        "text": "Aim for about level 46."
+      },
+      {
+        "title": "Second half: 140F to 164F (from 10/6)",
+        "text": "Guardians wait on 146F and 160F. The barrier is on 164F."
+      },
+      {
+        "title": "146F and 160F",
+        "text": "The three Hell Knights on 146F are healed by electricity. Mythical Gigas on 160F reflects Strike, blocks Pierce and is healed by fire, so use the other elements."
+      },
+      {
+        "title": "Old Document 07: 10/5 to 11/1",
+        "text": "It lies on 164F. Hand it in by 11/1 for Request 41."
+      },
+      {
+        "title": "Missing people: 10/21 to 11/2",
+        "text": "Maiko from the Hanged Man link is on 149F and another person is on 152F (both from 10/21). The third is on 158F (from 10/30). Go on 10/30 or 10/31 and the Old Document is covered too."
+      },
+      {
+        "title": "Before the full moon on 11/3",
+        "text": "Aim for about level 54."
+      }
+    ],
+    "safeRooms": [
+      "122F transporter",
+      "135F transporter",
+      "139F transporter",
+      "146F transporter",
+      "160F transporter",
+      "164F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "122F",
+        "what": "Balm of Life x2",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "135F",
+        "what": "Balm of Life x2 and Soma",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "139F",
+        "what": "Old Document 06",
+        "note": "For Request 35, due 10/2."
+      },
+      {
+        "where": "146F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "160F",
+        "what": "Magic Mirror x2 and Soma",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "164F",
+        "what": "Old Document 07",
+        "note": "For Request 41, due 11/1."
+      }
+    ],
+    "tips": [
+      "If you do not bring Bunkichi or Maiko back, that Social Link is closed for the rest of the playthrough.",
+      "Rewards for the rescues: 120F Homunculus x10, 131F Slash Repeller, 137F ¥100,000, 149F Felt Doll, 152F High Counter Skill Card, 158F Endure Skill Card.",
+      "Exam days run from 10/13 to 10/17 without free evenings.",
+      "Request 32 needs a Silver Medal from the rare Opulent Hand in this block. No deadline."
+    ]
+  },
+  {
+    "name": "Harabah Block",
+    "opens": "11/6",
+    "deadline": "12/31",
+    "levelMin": 54,
+    "levelMax": 66,
+    "floors": "165F to 214F, one part",
+    "areaMatch": [
+      "Harabah "
+    ],
+    "summary": "The whole block opens at once and has five guardian fights. The rescues at the end of November leave only a few nights, and a last one waits in December.",
+    "steps": [
+      {
+        "title": "165F to 180F",
+        "text": "Guardians wait on 171F (three Judgement Swords, healed by electricity) and 180F (Stasis Giant, Slash does nothing)."
+      },
+      {
+        "title": "181F to 201F",
+        "text": "Phantom King waits on 190F and three Royal Dancers on 201F. None of them has a weakness. The Dancers use charm, so protect the party against it."
+      },
+      {
+        "title": "202F to 214F",
+        "text": "Reckoning Dice waits on 211F and blocks all four elements, so use physical attacks. The barrier is on 214F, with Old Document 08."
+      },
+      {
+        "title": "Missing people: 11/27 or 11/28 to 12/1",
+        "text": "Three people are on 168F, 175F and 185F. Go on 11/28, 11/29 or 11/30."
+      },
+      {
+        "title": "Requests by 11/30",
+        "text": "Requests 44 (Pink Feathers, 181F to 190F) and 45 (Moon Tablets) also end on 11/30, so one visit on 11/28 or 11/29 covers everything."
+      },
+      {
+        "title": "Missing person: 12/22 to 12/30",
+        "text": "One person is on 203F. The reward is 8 Diamonds. 12/29 is a good night, because Old Document 08 is due then as well."
+      },
+      {
+        "title": "Old Document 08: 11/5 to 12/29",
+        "text": "Hand it in by 12/29 for Request 46. The reward is ¥650,000. Request 49 (Sand of Time, 202F to 210F) ends on the same day."
+      }
+    ],
+    "safeRooms": [
+      "171F transporter",
+      "180F transporter",
+      "190F transporter",
+      "201F transporter",
+      "211F transporter",
+      "214F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "171F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "180F",
+        "what": "Balm of Life",
+        "note": "Fixed chest after the guardian."
+      },
+      {
+        "where": "190F",
+        "what": "Soma and Precious Egg",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "201F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "211F",
+        "what": "Soma and Attack Mirror x2",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "214F",
+        "what": "Old Document 08",
+        "note": "For Request 46, due 12/29."
+      }
+    ],
+    "tips": [
+      "There is no barrier halfway up in this version. You can climb all 50 floors in November.",
+      "Rewards for the rescues: 168F Phys Boost Skill Card, 175F Tetrakarn Skill Card, 185F Luxury Coin x2.",
+      "Exam days run from 12/14 to 12/19.",
+      "Request 47 needs 2 Gold Medals from the rare Luxury Hand in this block. No deadline."
+    ]
+  },
+  {
+    "name": "Adamah Block",
+    "opens": "1/1",
+    "deadline": "1/31",
+    "levelMin": 63,
+    "levelMax": 78,
+    "floors": "215F to 263F in two parts: 215F-254F and 255F-263F (only on 1/31)",
+    "areaMatch": [
+      "Adamah ",
+      "Tartarus 258F",
+      "Tartarus 262F",
+      "Tartarus Top"
+    ],
+    "summary": "The last block. It opens only if you choose the path to the full ending on 12/31. Reach 254F in January, then the last night takes you to the top.",
+    "steps": [
+      {
+        "title": "Before it opens",
+        "text": "On 12/31 you make a choice in your room. Save before it. One choice ends the game early, the other opens this block on 1/1."
+      },
+      {
+        "title": "215F to 228F",
+        "text": "Guardians wait on 220F (three Noble Seekers, all elements do little) and 228F (three Carnal Snakes, fire, electricity and wind do little)."
+      },
+      {
+        "title": "229F to 244F",
+        "text": "World Balance on 236F resists physical attacks. Fierce Cyclops on 244F blocks electricity and resists Slash and fire."
+      },
+      {
+        "title": "245F to 254F",
+        "text": "Jotun of Grief on 252F is healed by Slash, Strike and all four elements. Only Pierce and almighty attacks hurt it. The barrier is on 254F."
+      },
+      {
+        "title": "Missing people: 1/15 to 1/30",
+        "text": "Two people are on 224F and 250F. Rewards: a Soma and a Salvation Skill Card."
+      },
+      {
+        "title": "Judgement link",
+        "text": "This link grows by climbing from 215F on and is full once you reach 254F. If you go on 1/15, one visit covers the link and both rescues."
+      },
+      {
+        "title": "Before 1/31",
+        "text": "Aim for level 65 or higher, better 70. Stock up on Somas and Precious Eggs and finish all links and requests."
+      },
+      {
+        "title": "1/31: 255F to 263F",
+        "text": "The barrier is gone for one night only. Boss fights wait on 258F and 262F, 263F is empty except for the transporter and the stairs, and the final boss is at the top. You can go back and save after 262F."
+      }
+    ],
+    "safeRooms": [
+      "220F transporter",
+      "228F transporter",
+      "236F transporter",
+      "244F transporter",
+      "252F transporter",
+      "254F transporter",
+      "263F transporter"
+    ],
+    "treasure": [
+      {
+        "where": "220F",
+        "what": "Precious Egg",
+        "note": "Fixed chest after the guardians."
+      },
+      {
+        "where": "236F",
+        "what": "Balm of Life and Precious Egg",
+        "note": "Fixed chests after the guardian."
+      },
+      {
+        "where": "244F",
+        "what": "Soma",
+        "note": "Fixed chest after the guardian."
+      },
+      {
+        "where": "252F",
+        "what": "Soma",
+        "note": "Fixed chest after the guardian."
+      }
+    ],
+    "tips": [
+      "Request 53 (from 1/1) asks you to beat the Reaper. He appears if you wait on a floor for several minutes. Level 65 is the least you should have, and one Armageddon item kills him at once.",
+      "Request 54 needs 3 Platinum Medals from the rare Glorious Hand in this block.",
+      "Handing in Request 53 after reaching 254F opens Monad. The Paradigm Door next to the stairs leads to the Vision Quest."
+    ]
+  },
+  {
+    "name": "Monad",
+    "opens": "1/1",
+    "deadline": "1/31",
+    "levelMin": 88,
+    "levelMax": 99,
+    "floors": "10 floors, reached through the big door on 1F of Tartarus (Heaven's Door)",
+    "areaMatch": [
+      "Monad Depths"
+    ],
+    "summary": "Optional dungeon for the end of the game, with ten large floors, the strongest normal Shadows and the best weapons. Also the fastest way to level 99.",
+    "steps": [
+      {
+        "title": "How to open it",
+        "text": "Reach 254F, beat the Reaper for Request 53 (from 1/1) and hand in the Bloody Button. After that a huge door appears to the right of the stairs on 1F."
+      },
+      {
+        "title": "Preparation",
+        "text": "Come at level 70 or higher, with items that revive and heal the whole party, and a way to flee from bad fights."
+      },
+      {
+        "title": "Floors 1 to 5",
+        "text": "The floors are much larger than in Tartarus. Attack Shadows from behind or leave them alone."
+      },
+      {
+        "title": "Floors 6 to 9",
+        "text": "Enemy groups are mixed from here on, so one element rarely knocks down everybody. This is a good place to gain levels."
+      },
+      {
+        "title": "Floor 10",
+        "text": "A chest with ¥1,000,000 and, in New Game Plus, the boss of Request 55. That fight has to be done alone."
+      },
+      {
+        "title": "Request 72",
+        "text": "It asks for the Myohou Muramasa from the rare chests in here. The reward is 2 Somas."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Floor 10",
+        "what": "¥1,000,000",
+        "note": "Fixed chest."
+      },
+      {
+        "where": "Floor 8",
+        "what": "Myohou Muramasa",
+        "note": "Rare gold chest, random. For Request 72."
+      },
+      {
+        "where": "Floor 8",
+        "what": "Antimatter Cannon",
+        "note": "Rare gold chest, random."
+      },
+      {
+        "where": "Floor 4",
+        "what": "Double Ziggurat",
+        "note": "Rare gold chest, random."
+      },
+      {
+        "where": "Floor 5",
+        "what": "Hallowed Boots",
+        "note": "Rare gold chest, random."
+      },
+      {
+        "where": "Floor 6",
+        "what": "Grand Slasher",
+        "note": "Rare gold chest, random."
+      }
+    ],
+    "tips": [
+      "There are no transporters that bring you back to a floor inside Monad. Every visit starts on the first floor.",
+      "The Reaper can appear here too.",
+      "Go on floors 1 to 9 again and again to reach level 99 before the hardest optional bosses."
+    ]
+  },
+  {
+    "name": "Vision Quest",
+    "opens": "1/1",
+    "deadline": "1/31",
+    "levelMin": 60,
+    "levelMax": 99,
+    "floors": "One hall with doors, no floors to explore",
+    "summary": "A set of optional boss doors that only exists in Portable: stronger versions of the full moon bosses, five trials with a fixed party, and one last optional boss.",
+    "steps": [
+      {
+        "title": "Where it is",
+        "text": "Take the Paradigm Door on the left side of the Tartarus entrance. It is there from 1/1 if you chose the path to the full ending on 12/31."
+      },
+      {
+        "title": "Rematch doors, easy half",
+        "text": "Priestess (about level 60), Empress and Emperor (65), Hierophant (70) and Lovers (75). You must bring the party from the first fight against them. For Hierophant and Lovers that includes Yukari, so cover her weakness to electricity."
+      },
+      {
+        "title": "Rematch doors, hard half",
+        "text": "Chariot and Justice (80), Hermit (85), Fortune and Strength (90) and Hanged Man (95). Block electricity and darkness against the Hermit. Beat Chariot and Justice in the same turn, or one brings the other back."
+      },
+      {
+        "title": "Trial doors",
+        "text": "Five puzzle fights with a fixed party, fixed Personas and fixed items. Your own level does not matter. Each one has a trick, see the answers below. Losing here is not a game over."
+      },
+      {
+        "title": "Rewards",
+        "text": "The first win at each door gives a rare Skill Card, for example Absorb Slash, Absorb Fire or Victory Cry at the rematches and Power Charge, Mind Charge or Enduring Soul at the trials."
+      },
+      {
+        "title": "Armageddon from the Hanged Man door",
+        "text": "Use a support skill, let a Devious Maya that was called into the fight blow itself up, and then win. You get Armageddon items, which are worth a lot against the Reaper."
+      },
+      {
+        "title": "The last door: Margaret",
+        "text": "It appears once all other doors are done, and you can win only once per playthrough. She has 30,000 HP and the fight has five phases of 10 turns. Deal at least 5,000 damage in each phase."
+      },
+      {
+        "title": "Rules against Margaret",
+        "text": "No Omnipotent Orb, no Infinity item, and no Personas that block, reflect or absorb her attacks. Use Armageddon only when she has less than 10,000 HP. Breaking a rule means instant defeat. Level 99 for the whole party is recommended."
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Power door (Shinjiro, Yukari, Mitsuru)",
+        "answer": "The three guardians block all magic and change their reaction to Slash, Strike and Pierce after they are hit. Test with a normal attack and avoid what is absorbed. When they are weak to Strike, knock all three down and use an All-Out Attack."
+      },
+      {
+        "where": "Magic door (Yukari, Junpei, Mitsuru)",
+        "answer": "Switch to Raphael, who reflects light, and use Makarakarn every turn. The guardians kill themselves with their own Hamaon. Finish before turn 11."
+      },
+      {
+        "where": "Resistance door (Akihiko, Yukari, Mitsuru)",
+        "answer": "Knock down the red guardian with wind each turn and never defend. The other two miss and fall over, which opens an All-Out Attack. Do not remove buffs or debuffs."
+      },
+      {
+        "where": "Speed door (alone)",
+        "answer": "The first move tells you which fixed order the guardian follows. Switch Personas to hit its new weakness every turn and win within 10 turns."
+      },
+      {
+        "where": "Luck door (alone)",
+        "answer": "Defend until the guardian counts. If it says 1, use darkness (Mudo). If it says 2, use light (Hama). The right one wins at once."
+      }
+    ],
+    "tips": [
+      "Save before every door.",
+      "In New Game Plus the hall is open early, but the party starts at low level again and the rematches stay just as strong."
+    ],
+    "areaMatch": []
+  }
+]

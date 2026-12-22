@@ -2797,3 +2797,23 @@ a.series-game-chip { text-decoration: none; display: inline-flex; align-items: c
 .puzzle-stars span { color: var(--hairline-strong); }
 .recap-img { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: 12px 0; border-radius: var(--r-sm); }
 .puzzle > .planner-months { flex-wrap: wrap; }
+
+/* Dungeon guides */
+.dungeon, .dungeon-list { max-width: 860px; display: flex; flex-direction: column; gap: 12px; }
+.dungeon > *, .dungeon-list > * { margin: 0; }
+.dungeon > .dungeon-back { align-self: flex-start; }
+.dungeon-group { margin: 20px 0 8px; }
+.dungeon-row { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; color: var(--text); }
+.dungeon-row strong { font-size: 1rem; }
+.dungeon-status { font-size: .82rem; color: var(--brass); }
+.dungeon-name { font-size: 1.25rem; font-weight: 700; }
+.dungeon-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+.dungeon-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: .875rem; }
+.dungeon-steps, .dungeon-items { overflow-wrap: anywhere; }
+.dungeon-puzzle summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: .9rem; font-weight: 600; }
+.dungeon-puzzle summary::after { content: '+'; margin-left: auto; padding-left: 12px; color: var(--text2); font-size: 1.2rem; }
+.dungeon-puzzle[open] > summary::after { content: '\2212'; }
+.dungeon-puzzle:not(.section-card) + .dungeon-puzzle { border-top: 1px solid var(--hairline); }
+.dungeon-foes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+.dungeon-foe { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hairline); border-radius: var(--r-sm); background: var(--raised); color: var(--text); text-align: left; }
+.dungeon-foe span { font-size: .8125rem; color: var(--text2); }

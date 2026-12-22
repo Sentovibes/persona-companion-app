@@ -96,7 +96,7 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (totalCount > 0) {
-                item {
+                item(key = "progress") {
                     CampaignProgressCard(
                         completed = completedCount,
                         total = totalCount,
@@ -105,7 +105,8 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
                 }
             }
 
-            item { PlaythroughsCard(gameId, game.title) }
+            // Keyed, so its open dialog survives the progress card appearing above it
+            item(key = "playthroughs") { PlaythroughsCard(gameId, game.title) }
 
             items(sections, key = { it.first.name }) { (section, parts) ->
                 SectionButton(

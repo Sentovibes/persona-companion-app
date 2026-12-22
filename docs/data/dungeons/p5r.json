@@ -1,0 +1,1523 @@
+[
+  {
+    "name": "Kamoshida's Palace",
+    "opens": "4/18",
+    "deadline": "5/1",
+    "levelMin": 5,
+    "levelMax": 12,
+    "floors": "Old Castle (west building, central hall, east building, annex and chapel, roof) and the Central Tower (lower, middle and upper level, throne room)",
+    "areaMatch": [
+      "Kamoshida's Palace",
+      "Castle"
+    ],
+    "summary": "The first full Palace. You are locked to Joker, Morgana, Ryuji and Ann, and SP is very tight, so two infiltration days plus the boss day is comfortable (one day is possible if you save SP). The visits on 4/11, 4/12 and 4/15 are story visits.",
+    "steps": [
+      {
+        "title": "Old Castle 1F to 2F, west building",
+        "text": "Travel to the West Building 1F safe room, go through the kitchen and up the spiral stairs. Use cover to ambush the patrols. In the barred room on 2F solve the lever puzzle and take the Castle Map from the table."
+      },
+      {
+        "title": "Central Hall 2F",
+        "text": "Climb the bookshelf, cross the beams and the chandeliers to the east side (a Shadow can appear on the middle one). Open the window on that side before you drop down: it is a permanent shortcut to the entrance. A locked chest stands next to the safe room door."
+      },
+      {
+        "title": "East building 2F, dining hall",
+        "text": "The gates are worked by goat-head levers; follow the order under Puzzles. Climb the shelves and use the vents where a door is barred, and unlock doors from the far side as shortcuts."
+      },
+      {
+        "title": "East building 3F, library floor",
+        "text": "The stairs are broken: use the new grappling hook to get up. Collect the books from the three side rooms, sort them in the library and take Kamoshida's Medal and the Tower Map from the hidden room. A disaster Shadow attacks before you leave. Use the medal on the locked gate."
+      },
+      {
+        "title": "East Building Annex, chapel",
+        "text": "Save, then fight the Heavenly Punisher (level 9): guard on the turn after it uses Charge. Afterwards cross the beams above the pews to reach the upper balconies and their chests, then take the door into the corridor. The red seed is here."
+      },
+      {
+        "title": "Old castle roof",
+        "text": "Four strong Shadows (Berith, weak to Ice) wait outside. Sneak past or fight, then grapple onto the hut in the middle, again to the tower, and climb in through the window. The green seed is reached from the vent just inside."
+      },
+      {
+        "title": "Central Tower, lower level",
+        "text": "Go round the ring room by room. One small room holds a lift down to the secret passage: it leads to the portrait shortcut into the Central Hall and to the blue seed. Pull the switch in the north-west part and open the Central Tower safe room."
+      },
+      {
+        "title": "Central Tower, middle and upper level",
+        "text": "Swinging blades block the bridge upstairs. Two gold-armoured War-Hungry Horsemen (Eligor, level 16, weak to Electric) carry the statue's eyes: one on the middle level, one on the lower level past the room beside the safe room, where you climb the statue and grapple up. Put both eyes in the statue to stop the blades."
+      },
+      {
+        "title": "Throne room",
+        "text": "Cross the bridge, go upstairs and open the last safe room. The big doors stay shut: climb the statue to their left, go through the gap in the wall and follow the ledge to the Treasure to secure the route."
+      }
+    ],
+    "safeRooms": [
+      "West Building 1F",
+      "Central Hall 2F",
+      "East Building 3F",
+      "East Building Annex",
+      "Central Tower, lower level",
+      "Throne Room"
+    ],
+    "treasure": [
+      {
+        "where": "West Building 1F, room before the safe room",
+        "what": "Silver Dagger",
+        "note": "Joker melee weapon, attack 58"
+      },
+      {
+        "where": "Central Hall 2F, next to the safe room",
+        "what": "Nightwatch Armor",
+        "note": "Locked. Male armor, defense 55, clearly better than the shop armor at this point"
+      },
+      {
+        "where": "East Building 2F, past the vent at the end",
+        "what": "Breeze Ring",
+        "note": "Accessory that gives Garu"
+      },
+      {
+        "where": "East Building 3F, end of the south hallway by the library",
+        "what": "Judge Mace",
+        "note": "Ryuji melee weapon, attack 72"
+      },
+      {
+        "where": "East Building Annex",
+        "what": "Guilty Whip",
+        "note": "Locked. Ann melee weapon, attack 64"
+      },
+      {
+        "where": "Central Tower, lower level",
+        "what": "Bead",
+        "note": "Locked. Full HP heal for one ally"
+      },
+      {
+        "where": "Central Tower, upper level, ledge beside the bridge",
+        "what": "Breath Ring",
+        "note": "Accessory with Life Bonus"
+      },
+      {
+        "where": "East Building 3F, hallway shelf between the safe room and the room with The Queen Book",
+        "what": "Protein",
+        "note": "Put The Beefcake Book on this shelf"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Old Castle 2F, barred room with the map",
+        "answer": "Use Third Eye and follow the footprints: pull only the two glowing goat-head levers, first one and then the one the tracks lead to on the other side. A wrong lever spawns Shadows."
+      },
+      {
+        "where": "East Building 2F, dining hall gates",
+        "answer": "Pull the lever in the south-west corner, go back and pull the one by the locked entrance, enter the dining hall and pull the lever on the east wall, go into the next room and pull the one on its west wall. That opens the north gate. Go through, pull the lever there, take the vent above the shelf, and pull the lever on the east wall of the room behind it."
+      },
+      {
+        "where": "East Building 3F, library",
+        "answer": "The King Book goes on the shelf about Kamoshida (north side), The Queen Book on the shelf about female students (east side), The Slave Book on the shelf about the boys' team (west side). The King Book lies on a desk inside the library, the other two are in the side rooms."
+      },
+      {
+        "where": "Central Tower, statue at the swinging blades",
+        "answer": "Insert the Randy Right Eye (middle level) and the Lustful Left Eye (lower level). Third Eye shows which gold-armoured guard is the right one."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "East Building Annex: from the corridor after the chapel, turn left to the end and grapple across to the goat head.",
+        "color": "Red"
+      },
+      {
+        "where": "Central Tower: climb in through the tower window, crawl through the vent, then grapple up twice to the room at the top.",
+        "color": "Green"
+      },
+      {
+        "where": "Central Tower secret basement: take the lift down, go through the portrait to the Central Hall, turn right and pull the switch in the small hidden room, go back through the portrait and take the second lift down. Guarded by Torn King of Desire (Mara, level 12).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Secure the route by 4/29 and send the calling card by 4/30: 5/1 is the last day for the fight and 5/2 is the bad ending.",
+      "You need 3 lockpicks for all the locked chests.",
+      "Bring a Persona with Bufu. The other three elements are covered by your team, and Berith is weak to Ice.",
+      "All three seeds become the Crystal of Lust (Diarama). Show it to Jose in Mementos after the Palace to turn it into the Ring of Lust.",
+      "Each seed also restores some SP for the team, so pick them up when you are running low.",
+      "The Palace is gone for good after the boss. Missed seeds can still be traded for flowers at Jose's shop."
+    ]
+  },
+  {
+    "name": "Madarame's Palace",
+    "opens": "5/18",
+    "deadline": "6/4",
+    "levelMin": 12,
+    "levelMax": 19,
+    "floors": "Museum 1F and 2F, Central Garden, Treasure Hall (lounge and gallery), a shifting staircase area marked ??? and the Main Treasure Hall",
+    "areaMatch": [
+      "Madarame's Palace",
+      "Museum"
+    ],
+    "summary": "A museum full of laser grids, paintings you can walk through and fake pictures. The game throws you out twice, so plan on three infiltration days before the calling card, plus the boss day. 5/16 is a short story visit.",
+    "steps": [
+      {
+        "title": "Museum entrance and SP Exhibition Room, 1F",
+        "text": "Climb the truck, cross the fountain pedestals to the roof and drop in through the open window. Slide under laser beams, or grapple over them. Open the two chests at the reception before you leave: on the 5/16 story visit nothing guards them, later Shadows do."
+      },
+      {
+        "title": "1st Exhibition Room, 1F",
+        "text": "Safe room at the end of the right-hand passage. One chest here holds the Atom Ring, which you want for the vase fight and the blue seed guardian. A hidden corner before the stairs has a grapple point to a second chest. Unlock the doors as shortcuts."
+      },
+      {
+        "title": "2nd Exhibition Room, 2F, gold vase",
+        "text": "The party is split up. Free Ann with the button behind the cabinet, Ryuji with the buttons by the crates (Shadows appear) and behind a painting, and Morgana from the security office reached through the vent. Then touch the vase and beat Regent (weak to Nuclear, resists physical and guns)."
+      },
+      {
+        "title": "2nd Exhibition Room, trapped gallery",
+        "text": "Electric barriers close behind you. Climb the mesh box to the top of the column, grapple across and flip the switch. The stairs on the east side lead to the red seed. The Central Garden behind the gallery is a dead end for now: save there and leave."
+      },
+      {
+        "title": "Second visit, Joker and Ryuji",
+        "text": "Beat the Nue guard (weak to Fire), then use the computer in the Treasure Hall control room. On the way out you fight Ippon-Datara with four Koppa Tengu (weak to Ice). You are sent home afterwards. Set your party again at the start of the next visit, because it is reset."
+      },
+      {
+        "title": "Treasure Hall Lounge",
+        "text": "Take the map, cross the laser hall to the far side and beat Kurama Tengu with Koppa Tengu in front of the security room (Wind does nothing to him). Read the plate at the Madarame statue near the entrance, enter the code in the security room, then walk into the large painting and keep going right to reach the upper ledge and vent."
+      },
+      {
+        "title": "Treasure Hall Gallery",
+        "text": "Walk through the linked paintings and press two switches outside them (see Puzzles). The storeroom behind has the green seed and a chest on the upper ledge."
+      },
+      {
+        "title": "Area marked ???",
+        "text": "Pick the real Sayuri in each room to turn the blue doors yellow; a wrong one starts a fight. Third Eye shows hidden doors and walls."
+      },
+      {
+        "title": "Main Treasure Hall",
+        "text": "Open the safe room on the left, then use every option on the terminal in the control room behind it (three Makami attack, weak to Electric). The right side opens. The vent in its wall leads to the locked chest and, over the rafters, to the last safe room and the blue seed. Climb above the Treasure, look down, then use the crane lever to finish the route."
+      }
+    ],
+    "safeRooms": [
+      "Museum 1F, 1st Exhibition Room",
+      "Museum 2F, 2nd Exhibition Room",
+      "Central Garden",
+      "Treasure Hall, between the lounge and the gallery",
+      "Main Treasure Hall, left side",
+      "Main Treasure Hall, upper level"
+    ],
+    "treasure": [
+      {
+        "where": "Museum 1F, reception by the SP Exhibition Room",
+        "what": "Lunar Cutlass",
+        "note": "Locked. Morgana melee weapon, attack 90. Easiest on 5/16 before Shadows guard it"
+      },
+      {
+        "where": "Museum 1F, 1st Exhibition Room",
+        "what": "Atom Ring",
+        "note": "Accessory that gives Frei (Nuclear)"
+      },
+      {
+        "where": "Museum 2F, 2nd Exhibition Room",
+        "what": "Chakra Choker",
+        "note": "Accessory with Mana Bonus"
+      },
+      {
+        "where": "Treasure Hall Lounge",
+        "what": "Yuibitachi",
+        "note": "Locked. Yusuke melee weapon, attack 102"
+      },
+      {
+        "where": "Treasure Hall Lounge",
+        "what": "Bead Chain",
+        "note": "Locked. Full HP heal for the whole party"
+      },
+      {
+        "where": "Area marked ???",
+        "what": "Blank Card",
+        "note": "Lets Yusuke copy a skill card later"
+      },
+      {
+        "where": "Area marked ???",
+        "what": "Black Rock"
+      },
+      {
+        "where": "Main Treasure Hall",
+        "what": "Snuff Soul",
+        "note": "Restores 50 SP"
+      },
+      {
+        "where": "Main Treasure Hall, through the vent on the right side",
+        "what": "Zen Outfit",
+        "note": "Locked. Unisex armor, defense 86, Ag+3"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "2nd Exhibition Room, security office computer after the vase trap",
+        "answer": "07734 (the guards outside call it hello upside down)"
+      },
+      {
+        "where": "Treasure Hall security room, code from the plate at the Madarame statue",
+        "answer": "1120"
+      },
+      {
+        "where": "Treasure Hall Gallery, linked paintings",
+        "answer": "Enter the camel painting, go right into the shrine painting and through the red arches to the green cliff painting. Jump out there and press switch 1. Go back in, return to the camels and go right to the boat at sea. Jump out from the boat and press switch 2. Start again from the camels, through the shrine arches and over the green cliff, and jump out of the new painting at the end."
+      },
+      {
+        "where": "Area marked ???, which Sayuri is real",
+        "answer": "Room with two: the red one on the right. Room with three: the one with tree branches in the background. Room with four: none of them. The real one is in a hidden space behind the wall at the back."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "2nd Exhibition Room, 2F: once the barriers are off, take the stairs on the east side, go round to the balcony in the middle, grapple up, cross the scaffold and drop down on the far side.",
+        "color": "Red"
+      },
+      {
+        "where": "Treasure Hall Gallery, storeroom after the paintings: go to the dead end on the right, grapple back up to the closed ledge and press the switch beside the chest. The gate below opens.",
+        "color": "Green"
+      },
+      {
+        "where": "Main Treasure Hall: take the vent in the wall of the right-hand passage, grapple into the rafters, use the second vent and drop down. Guarded by Awakened God (Arahabaki, level 17, weak to Wind and Nuclear).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Last day for the calling card is 6/3 and for the fight 6/4. Because of the forced exits, start several days before that.",
+      "You need 4 lockpicks for all the locked chests. Have one ready for 5/16.",
+      "Ice and Fire hit many Shadows here. A Persona with Mabufu clears the Koppa Tengu groups.",
+      "Makami appears here and knows Frei, handy if you missed the Atom Ring.",
+      "All three seeds become the Crystal of Vanity, which removes the wearer's weaknesses. Jose upgrades it to the Ring of Vanity after the Palace."
+    ]
+  },
+  {
+    "name": "Kaneshiro's Palace",
+    "opens": "6/21",
+    "deadline": "7/8",
+    "levelMin": 19,
+    "levelMax": 26,
+    "floors": "Front Hall 1F and 2F, Banker Passageway (lower, middle, upper level), Laundering Office, Underground Vault with three vault blocks",
+    "areaMatch": [
+      "Kaneshiro's Palace",
+      "Bank"
+    ],
+    "summary": "A bank with security cameras and a rotating vault that asks for four codes. Nothing forces you out, so the route can be done in one long visit; the calling card and the fight need another. 6/20 is a story visit.",
+    "steps": [
+      {
+        "title": "Front Hall 1F and 2F",
+        "text": "Examine the golden pig on the right of the entrance to open the way in. Check the chests on 1F, go upstairs, and hit the switch by the surveillance room to open a shortcut. Climb the locker on its left into the vent: inside you get the Bank Keycard and the map."
+      },
+      {
+        "title": "Elevator control room",
+        "text": "Use the keycard, step onto the lift, and go through the vent to the beams above the Banker Passageway. Drop down and open the safe room on the east side."
+      },
+      {
+        "title": "Banker Passageway",
+        "text": "Cameras raise the security level by 10% each time they see you. Third Eye shows their range; break the power box on the wall to switch each one off. Go down to the big vault door that needs two keys. The hallway to its right leads to the red seed, the one on its left to a shortcut back to the safe room."
+      },
+      {
+        "title": "The two Start Keys",
+        "text": "When you reach the guard room door north of the vault you can jump straight to the fights. Fuu-Ki in the surveillance room is weak to Electric and carries the Right Start Key, Sui-Ki in the guard room is weak to Nuclear and carries the Left Start Key. Use both on the vault door."
+      },
+      {
+        "title": "Laundering Office",
+        "text": "Move from cubicle to cubicle under the cameras. The south room has a vent to the scaffolding above the money, which holds the green seed and the way across. Take the lift down and unlock the safe room on the lower level."
+      },
+      {
+        "title": "Lift to the vault",
+        "text": "Sui-Ki, Fuu-Ki and Kin-Ki attack together. Kin-Ki has no weakness, so take the other two down first or confuse him."
+      },
+      {
+        "title": "Underground Vault, first and second block",
+        "text": "Find the Torn Pages in the huge piggy banks and read the codes. In the second block cut the electric fences at the wall boxes; climbing the shelves is the way round. Enter the code at the terminal and fast travel back each time."
+      },
+      {
+        "title": "Vault switches",
+        "text": "Kumbhanda (weak to Bless) guards the control panel after the third code. Set both switches to the left for the blue seed, then both to the right to open the third block."
+      },
+      {
+        "title": "Underground Vault, third block",
+        "text": "Three power boxes protect the first piggy bank; grapple onto the shelves in the north-west corner to reach them. Ignore the door that asks for 20,000 yen. After the fourth code take the lift to the Treasure."
+      }
+    ],
+    "safeRooms": [
+      "Banker Passageway",
+      "Laundering Office, lower level",
+      "Underground Vault"
+    ],
+    "treasure": [
+      {
+        "where": "Banker Passageway, middle level",
+        "what": "Gang Star",
+        "note": "Locked. Ryuji melee weapon, attack 130, low chance of Fear"
+      },
+      {
+        "where": "Laundering Office",
+        "what": "Knuckle Duster",
+        "note": "Locked. Makoto melee weapon, attack 126"
+      },
+      {
+        "where": "Underground Vault, second block",
+        "what": "Golden Vest",
+        "note": "Locked. Unisex armor, defense 114, En+3"
+      },
+      {
+        "where": "Underground Vault, third block",
+        "what": "Bead Chain",
+        "note": "Locked. Full HP heal for the whole party"
+      },
+      {
+        "where": "Underground Vault, third block",
+        "what": "Incense LU",
+        "note": "Raises a Persona's Luck by 1"
+      },
+      {
+        "where": "Laundering Office",
+        "what": "Black Kogatana",
+        "note": "Base item for itemizing Personas into weapons, weak on its own"
+      },
+      {
+        "where": "Underground Vault, first block",
+        "what": "Model Gun",
+        "note": "Base item for itemizing Personas into guns"
+      },
+      {
+        "where": "Banker Passageway",
+        "what": "Snuff Soul",
+        "note": "Restores 50 SP. A second one lies in the third vault block"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Underground Vault, first terminal (RICH)",
+        "answer": "0102"
+      },
+      {
+        "where": "Underground Vault, first block terminal (REAP)",
+        "answer": "0931"
+      },
+      {
+        "where": "Underground Vault, second block terminal (HUGE)",
+        "answer": "2319"
+      },
+      {
+        "where": "Underground Vault, third block terminal (GOLD)",
+        "answer": "1841"
+      },
+      {
+        "where": "Underground Vault, two wall switches",
+        "answer": "Both left opens the path to the blue seed. Both right opens the third block."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Banker Passageway, lower level: go right from the big vault door to the dead end, turn round and grapple up. The room is at the far end of that upper hallway, past a strong Shadow.",
+        "color": "Red"
+      },
+      {
+        "where": "Laundering Office: crawl through the vent in the south room, drop down two ledges, hop to the platform beside you, climb up and grapple over.",
+        "color": "Green"
+      },
+      {
+        "where": "Underground Vault: after Kumbhanda set both switches to the left and follow the path inwards. Guarded by Guard Dog of Hades (Cerberus, level 25, weak to Ice).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Last day for the calling card is 7/7 and for the fight 7/8.",
+      "You need 4 lockpicks for all the locked chests.",
+      "Bring Electric, Nuclear and Bless: the key guards and Kumbhanda are weak to them. Oni has no weakness, so use ailments and Technical hits.",
+      "SP patches from Takemi's clinic pay for themselves here, because the vault is long.",
+      "All three seeds become the Crystal of Gluttony (Marakukaja). Jose upgrades it to the Ring of Gluttony after the Palace."
+    ]
+  },
+  {
+    "name": "Futaba's Palace",
+    "opens": "7/26",
+    "deadline": "8/20",
+    "levelMin": 28,
+    "levelMax": 36,
+    "floors": "Desert town, underground cavern and passage, the Great Corridor as hub, then the Chambers of Rejection, Guilt, Sanctuary and Emptiness",
+    "areaMatch": [
+      "Futaba's Palace",
+      "Pyramid"
+    ],
+    "summary": "A pyramid built around one central staircase: each side chamber ends in a mural puzzle that opens the next door of the Great Corridor. No forced exits after the 7/25 story visit, so it can be done in one long day. The calling card and the boss fight happen on the same day.",
+    "steps": [
+      {
+        "title": "Pyramid entrance and desert town",
+        "text": "Walk up to the sealed door, turn back and talk to the figure at the entrance. Outside, climb the ledge on the left to look at the town and drive there. Chase the bandit until he runs back into the square, then beat Garuda. It reflects Wind, so leave Wind skills at home. Return with the Stolen Papyrus to get the map."
+      },
+      {
+        "title": "Underground cavern",
+        "text": "You are dropped to the bottom. Work your way up between the middle and lower ledges by climbing sarcophagi and grappling; there are three chests on the way."
+      },
+      {
+        "title": "Underground passage",
+        "text": "Unlock the door to the outside first as a shortcut and save. Then beat Mot in the hallway (weak to Wind). Grapple up beside the giant bow and press the switch to shoot the door open."
+      },
+      {
+        "title": "Great Corridor, lower level",
+        "text": "Take the two jewels from the Anubis statues in the side rooms, one inside and one across the outer ledges, and put them on the two pedestals. A safe room is right of the next staircase."
+      },
+      {
+        "title": "Chamber of Rejection",
+        "text": "In the room with the statue in the middle, press the switch in the room behind it before you take the jewel, or the arrow trap shuts the way. Use the jewel on the statue further in, fire the second bow, and climb the sarcophagi in the broken wall: that room has a chest and the red seed. The first mural is just behind."
+      },
+      {
+        "title": "Chamber of Guilt",
+        "text": "A hall with twelve coffins that light up as 0 and 1. Kick down the bridge, read the slab, set the coffins and press the switch. Then ride over the stone balls to a second slab: solving it opens the red door to the green seed. The second mural follows, this time with pieces to rotate."
+      },
+      {
+        "title": "Chamber of Sanctuary, lower part",
+        "text": "Switch off the spear trap, collect the locked chest, press the second bow switch at the end of the maze and crawl through the hole to a safe room. Third Eye makes two coffins glow blue: press them in order, the first in the far room, then the one near the safe room. Take the jewel, set it in the throne and follow the light path."
+      },
+      {
+        "title": "Chamber of Sanctuary, altar",
+        "text": "Mot, Lamia and Naga attack together. Take the jewel from the statue above the altar, place it across the next light path and fire the last bow. Two giant statues stand in the hall behind: the blue seed and the last locked chest are up there. The third mural is straight ahead."
+      },
+      {
+        "title": "Great Corridor, top, and Chamber of Emptiness",
+        "text": "Drop down, open the last door and save. The lift behind it goes up to the Treasure."
+      }
+    ],
+    "safeRooms": [
+      "Great Corridor, lower level",
+      "Great Corridor, middle level",
+      "Great Corridor, upper level",
+      "Chamber of Sanctuary, west side",
+      "Chamber of Sanctuary, east side before the altar"
+    ],
+    "treasure": [
+      {
+        "where": "Chamber of Rejection",
+        "what": "Mut Cutlass",
+        "note": "Locked. Morgana melee weapon, attack 142, small Curse reduction"
+      },
+      {
+        "where": "Chamber of Sanctuary, lower part",
+        "what": "Robe of Hatred",
+        "note": "Locked. Female armor, defense 129, protects from Curse instant kills"
+      },
+      {
+        "where": "Chamber of Sanctuary, statue hall",
+        "what": "Helper Knife",
+        "note": "Locked. Joker melee weapon, attack 148, Ma+3"
+      },
+      {
+        "where": "Chamber of Guilt",
+        "what": "Bead Chain",
+        "note": "Full HP heal for the whole party"
+      },
+      {
+        "where": "Chamber of Guilt",
+        "what": "Homunculus",
+        "note": "Blocks one instant kill"
+      },
+      {
+        "where": "Chamber of Sanctuary, lower part",
+        "what": "Black Robe",
+        "note": "Base item for itemizing Personas into armor"
+      },
+      {
+        "where": "Chamber of Rejection",
+        "what": "Balm of Life",
+        "note": "Full revive"
+      },
+      {
+        "where": "Chamber of Emptiness",
+        "what": "Snuff Soul",
+        "note": "Restores 50 SP"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Chamber of Rejection, room with the statue in the middle",
+        "answer": "Go through to the far door first and press the wall switch there. Only then take the jewel from the statue."
+      },
+      {
+        "where": "Chamber of Guilt, first slab",
+        "answer": "B01010: 1 means lit, 0 means off, read outwards from the blue orb. Switch off the 1st, 3rd and 5th coffin after the orb, leave the others lit, then press the switch by the stairs."
+      },
+      {
+        "where": "Chamber of Guilt, second slab",
+        "answer": "R01100 and B10011. Red row, from the red orb: switch off the 1st, 4th and 5th. Blue row, from the blue orb: switch off the 2nd and 3rd. Press the switch again; this opens the red door to the green seed."
+      },
+      {
+        "where": "The three murals in the Great Corridor",
+        "answer": "Look for the two edge pieces first and build inwards. The first mural only needs swapping. From the second one on, pieces must also be rotated."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Chamber of Rejection: after the second giant bow breaks the wall, go left into the chest room and climb the sarcophagi beside the chest. It is just before the first mural.",
+        "color": "Red"
+      },
+      {
+        "where": "Chamber of Guilt: solve the second slab (R01100 and B10011). The red door on the east side opens; follow the hallway round to its north-east corner.",
+        "color": "Green"
+      },
+      {
+        "where": "Chamber of Sanctuary, hall with the two giant statues: climb onto a statue's head and grapple up to the platform above. Guarded by Decadent False God (Alilat, level 33, weak to Fire).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Last possible day is 8/20. Here you can send the calling card and fight on the same day, but do not count on the final day.",
+      "You need 3 lockpicks for all the locked chests.",
+      "A party of Ann, Yusuke and Morgana plus a Psy or Nuclear Persona on Joker covers nearly every weakness in here.",
+      "For the boss, a Persona that blocks or reflects physical damage (Shiki-Ouji, Arahabaki) helps a lot, and bring Relax Gel for Despair.",
+      "All three seeds become the Crystal of Wrath (Speed Master). Jose upgrades it to the Ring of Wrath after the Palace."
+    ]
+  },
+  {
+    "name": "Okumura's Palace",
+    "opens": "9/19",
+    "deadline": "10/10",
+    "levelMin": 36,
+    "levelMax": 44,
+    "floors": "Facility Passageway, Barracks, Facility Surroundings, Export Line, Production Line, Disposal Line, Central Factory, Transfer Line (two airlock mazes), Weapon Production, Weapon Maintenance",
+    "areaMatch": [
+      "Okumura's Palace",
+      "Spaceport"
+    ],
+    "summary": "A space station full of robots: find the right boss for his ID card, break robot arms to make bridges, stop presses with lunch breaks and fly through airlocks. Two short story visits come first (9/15 and 9/17). After that one long visit for the route and one for the calling card is enough.",
+    "steps": [
+      {
+        "title": "Facility Passageway",
+        "text": "Beat the two guards at the scan door (Psy for the tall one, Fire or Wind for the small blue robot). Take the lift down, save, climb the ledge at the locked door and crawl through the vent to the round server room. Use the terminal for the map and get the red seed at the top before you leave by the other vent."
+      },
+      {
+        "title": "Barracks, three ID cards",
+        "text": "Listen to the workers, then find the real boss in each part. Chief Clerk (red robot): weak to Elec and Nuclear. Section Chief (blue robot): weak to Wind and Bless. Chief Director (green robot): weak to Psy and Curse. The small blue helpers are weak to Fire and Wind. Go back down with the Chief Director ID."
+      },
+      {
+        "title": "Facility Surroundings",
+        "text": "Save, then hop and grapple from platform to platform. Go around the side platforms too: there are two chests here."
+      },
+      {
+        "title": "Export Line",
+        "text": "Walk north until an arm blocks the road, then set the console with the blue light in the south-west to a higher speed: the arm breaks and becomes a bridge. Do the same at the purple and yellow consoles. The rack just behind the first bridge switches off the lasers in front of the green seed."
+      },
+      {
+        "title": "Production Line",
+        "text": "Clear all Shadows first. Choose Lunch at the console to stop the blue presses for 30 seconds and run across. A chest is behind the far press. At the console behind the lasers switch off the security, choose Lunch again and cross the last press."
+      },
+      {
+        "title": "Disposal Line",
+        "text": "Save. Break the purple arm, start Lunch at the west end and run back to the blue press by the entrance. Break the blue arm, open the chests, start Lunch at the yellow console and run to the yellow press."
+      },
+      {
+        "title": "Fifteen robots",
+        "text": "Behind the yellow press five yellow robots attack, three times in a row. They are weak to Psy and Ice. Hit all of them at once and finish with an All-Out Attack, otherwise they call helpers."
+      },
+      {
+        "title": "Central Factory and Transfer Line, first part",
+        "text": "Open the chest room and save. In the airlock maze get the blue seed before you pull the lever with the gold frame. See the puzzle list for the way."
+      },
+      {
+        "title": "Transfer Line, second part",
+        "text": "Airlocks with green rings close behind you and open another one. Go step by step with the map open; the dotted lines show which airlocks are active."
+      },
+      {
+        "title": "Weapon Production",
+        "text": "Open the locked chest by the wall south of the entrance, save and look at the Treasure to the north to secure the route."
+      },
+      {
+        "title": "After the calling card",
+        "text": "A 10-minute countdown runs until you reach the boss, also during fights, so slip past the Shadows. There are two chests in Weapon Maintenance on the way up."
+      }
+    ],
+    "safeRooms": [
+      "Facility Passageway, west of the first lift",
+      "Barracks",
+      "Facility Surroundings, at the start",
+      "Export Line",
+      "Disposal Line, at the start",
+      "Central Factory",
+      "Transfer Line, start of the second part",
+      "Weapon Production, before the Treasure"
+    ],
+    "treasure": [
+      {
+        "where": "Export Line, behind the second broken arm",
+        "what": "Big Bang Axe",
+        "note": "Locked. Haru melee weapon, attack 183"
+      },
+      {
+        "where": "Disposal Line",
+        "what": "Armageddon Rod",
+        "note": "Locked. Ryuji melee weapon, attack 182, St+5"
+      },
+      {
+        "where": "Weapon Production",
+        "what": "Space Suit",
+        "note": "Locked. Unisex armor, defense 172"
+      },
+      {
+        "where": "Facility Surroundings",
+        "what": "Black Rock",
+        "note": "Base item for itemizing Personas into accessories"
+      },
+      {
+        "where": "Export Line",
+        "what": "Model Gun",
+        "note": "Base item for itemizing Personas into guns"
+      },
+      {
+        "where": "Disposal Line",
+        "what": "Musk ST-LU",
+        "note": "Raises a Persona's St and Lu by 1"
+      },
+      {
+        "where": "Production Line, behind the far blue press",
+        "what": "Snuff Soul",
+        "note": "Restores 50 SP"
+      },
+      {
+        "where": "Transfer Line, second part",
+        "what": "Balm of Life",
+        "note": "Full revive"
+      },
+      {
+        "where": "Weapon Maintenance, on the way to the boss",
+        "what": "Bead Chain",
+        "note": "Full HP heal for the whole party"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Barracks, first area: Chief Clerk",
+        "answer": "The robot in the east room. Say We're salesmen, then We have sweets."
+      },
+      {
+        "where": "Barracks, second area: Section Chief",
+        "answer": "The room just south of the workers' room. Say Sorry, then The chief director."
+      },
+      {
+        "where": "Barracks, third area: Chief Director",
+        "answer": "The room in the south-west. Say Let's talk for a bit, then Let's discuss the past."
+      },
+      {
+        "where": "Production Line and Disposal Line consoles",
+        "answer": "Always choose Lunch. It is the only break that is long enough (30 seconds)."
+      },
+      {
+        "where": "Transfer Line, first part",
+        "answer": "Blue alpha north, alpha east, lever to omega, omega beside it, omega at the end of the hall, lever to alpha, alpha beside it. With the gold lever still on omega, take the gold omega airlock to the blue seed. Then pull the gold lever to alpha, go back, set the last lever to omega, take the omega airlock at the far west end, set that lever to alpha and leave by the gold alpha airlock."
+      },
+      {
+        "where": "Transfer Line, second part, the end",
+        "answer": "In the last room with a blue lever, set it to alpha and take the gold omega airlock. Pull the gold lever to alpha, go back by the green airlock, take blue alpha to the blue lever again, set it to omega, then green alpha, blue omega, blue omega and gold alpha to the lift."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Facility Passageway, round server room: from the terminal climb the canisters, turn around and grapple up twice. The seed room is at the very top.",
+        "color": "Red"
+      },
+      {
+        "where": "Export Line: cross the first broken arm, go left down the short stairs and use the server rack to switch off the lasers. Grapple up right there, run over the pipes and crawl through the vent at the end of the ledge.",
+        "color": "Green"
+      },
+      {
+        "where": "Transfer Line, first airlock maze: go through the gold omega airlock before you change the gold lever. Guarded by Pagan Savior (Melchizedek, level 42, weak to Wind).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Last possible day is 10/10, and the calling card has to go out by 10/9.",
+      "You need 3 lockpicks for all the locked chests.",
+      "The boss fight has a 30-minute limit and sends waves of the same robots. Weaknesses are the same as in the Barracks, so pack Fire, Ice, Elec, Wind, Psy, Nuclear, Bless and Curse between Joker's Personas and the party.",
+      "All robots of a wave should fall in the same turn or they are replaced. Group skills and Baton Pass matter more than single-target damage.",
+      "Girimehkala and Arahabaki reflect physical attacks. Use Bless on the first and Psy or Nuclear on the second.",
+      "All three seeds become the Crystal of Greed (Attack Master). Jose upgrades it to the Ring of Greed after the Palace."
+    ]
+  },
+  {
+    "name": "Niijima's Palace",
+    "opens": "10/30",
+    "deadline": "11/19",
+    "levelMin": 45,
+    "levelMax": 55,
+    "floors": "Main Floor, Staff Passageway, Members Floor with Dice Game and Slot Room, High Limit Floor with House of Darkness and Battle Arena, Manager's area",
+    "areaMatch": [
+      "Niijima's Palace",
+      "Casino"
+    ],
+    "summary": "A casino where every game is rigged, so you break into the back rooms and rig it your way until you have enough coins. After the 10/29 story visit you need at least two more visits: buying the High Limit Card sends you out, and a story event on another day comes first. The calling card is always sent on 11/18.",
+    "steps": [
+      {
+        "title": "Roof and Main Floor",
+        "text": "Take the stairs on the right, jump over at the broken railing and crawl in from the roof. Drop to the Main Floor and save. The stairs above the safe room lead to the staff area."
+      },
+      {
+        "title": "Staff-Only Area",
+        "text": "Beat the guard on the stairs (Queen Mab, weak to Wind) for the Security Keycard and open the gates with it; the red seed is near here. Behind the next locked door a vent leads to the monitoring room. Ganesha (weak to Psy) drops the Member's Card."
+      },
+      {
+        "title": "Members Floor, Dice Game",
+        "text": "Get 1,000 coins at the counter. Play a few rounds, then look for the vent on the left with Third Eye. Follow the back rooms to the control room and beat Nebiros (weak to Wind and Bless). After that the marked dice room always wins. Leave the area for a bonus."
+      },
+      {
+        "title": "Slot Room",
+        "text": "A Jatayu waits at the door (weak to Nuclear, reflects Wind). Go through the back rooms to the huge slot machine and check the panel on its back. Then use the red and the green terminal and play the machine."
+      },
+      {
+        "title": "High Limit Card",
+        "text": "Buy the card for 50,000 coins, save, and beat Norn at the lift. It has no weakness, reflects Elec and drains Wind. The first part ends here and you leave the Palace."
+      },
+      {
+        "title": "High Limit Floor",
+        "text": "On your return take the blue seed first: it is right above the safe room. Then check the bridge device at the back; you need 100,000 coins to cross."
+      },
+      {
+        "title": "House of Darkness",
+        "text": "A pitch-black maze for 1,000 coins. Keep Third Eye on, walk along the walls and crawl through the vent in the middle. When the last door is locked, use the vent beside it. Raja Naga (no weakness) guards the exit."
+      },
+      {
+        "title": "Battle Arena",
+        "text": "Costs 10,000 coins and Joker fights alone, three fights in a row: two Ganesha (Psy), three Rangda (Elec or Bless, reflect physical and gun), then Thor (no weakness, drains Elec). Save first and bring Personas for these."
+      },
+      {
+        "title": "Bridge to the manager's area",
+        "text": "Use the bridge device to lower the scales and walk to the Treasure. Spend leftover coins at the counters before the calling card day."
+      }
+    ],
+    "safeRooms": [
+      "Main Floor, opposite the lift",
+      "Staff Passageway, by the stairs",
+      "Members Floor Lobby",
+      "Staff Passageway behind the Dice Game",
+      "High Limit Lobby",
+      "House of Darkness, by the entrance",
+      "Battle Arena"
+    ],
+    "treasure": [
+      {
+        "where": "Dice Game, staff passageway",
+        "what": "Baccarat Knuckle",
+        "note": "Locked. Makoto melee weapon, attack 210"
+      },
+      {
+        "where": "High Limit Lobby",
+        "what": "Royal Dagger",
+        "note": "Locked. Joker melee weapon, attack 210, Lu+5"
+      },
+      {
+        "where": "House of Darkness",
+        "what": "Gambler's Shirt",
+        "note": "Locked. Male armor, defense 206, Lu+5"
+      },
+      {
+        "where": "House of Darkness, end",
+        "what": "Soul Food",
+        "note": "Locked. Fully restores one ally's SP"
+      },
+      {
+        "where": "Slot Room",
+        "what": "Musk MA-LU",
+        "note": "Raises a Persona's Ma and Lu by 1"
+      },
+      {
+        "where": "House of Darkness",
+        "what": "Black Kogatana",
+        "note": "Base item for itemizing Personas into weapons"
+      },
+      {
+        "where": "House of Darkness",
+        "what": "Debilitator Ofuda",
+        "note": "Lowers all stats of one enemy"
+      },
+      {
+        "where": "Staff-Only Area",
+        "what": "Snuff Soul",
+        "note": "Restores 50 SP"
+      },
+      {
+        "where": "Members Floor counter",
+        "what": "Soma",
+        "note": "Only one, 350 coins. Full HP and SP for everyone"
+      },
+      {
+        "where": "High Limit counter",
+        "what": "Victory Beam",
+        "note": "Only one, 1,200 coins. Gun for Akechi, attack 210, Lu+10"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Dice Game",
+        "answer": "Beat the enemy in the control room, then play in the room marked with an exclamation mark. Every bet wins there."
+      },
+      {
+        "where": "Slot Room terminals",
+        "answer": "Red and green. Red is by the entrance of the Slot Room, green is in the staff passageway in the room full of crates."
+      },
+      {
+        "where": "House of Darkness",
+        "answer": "Vent in the middle of the first room, then follow the lights in Third Eye. At the locked door take the vent beside it and open the door from the other side."
+      },
+      {
+        "where": "Boss, roulette",
+        "answer": "Do not attack during the roulette. After the first round answer I most certainly have, then There's a glass lid, and send someone to deal with it."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Staff-Only Area: with the Security Keycard open the gate left of the safe room, climb over the machines, turn left at the big window and then right. The seed is behind a barred door with a card reader.",
+        "color": "Red"
+      },
+      {
+        "where": "Slot Room, staff passageway: up the stairs, along the upper hall and drop down at its end. Climb the crates beside the green terminal and grapple up; the seed room is to the left.",
+        "color": "Green"
+      },
+      {
+        "where": "High Limit Lobby: climb the ledges beside the safe room, grapple onto the lift, drop onto the safe room roof and climb to the far end of the walkway with the vent. Guarded by Reviled Dictator (Baal, level 52, weak to Nuclear, drains Wind).",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Secure the route by 11/17. The card goes out on 11/18 whatever you do, and the fight is on 11/19.",
+      "Do the first half early. After the High Limit Card you need one free day for the story event, and then you are sent straight back in, so prepare the day before.",
+      "Bring 4 lockpicks.",
+      "Many Shadows here are weak to Bless or Curse, and many block one of the two. Have both ready plus an Almighty skill.",
+      "Physical and gun attacks are risky: Rangda reflects both.",
+      "All three seeds become the Crystal of Envy (Masukukaja). Jose upgrades it to the Ring of Envy after the Palace."
+    ]
+  },
+  {
+    "name": "Shido's Palace",
+    "opens": "11/25",
+    "deadline": "12/17",
+    "levelMin": 56,
+    "levelMax": 65,
+    "floors": "Entrance Hall, Central Passage and Hall, Mid Starboard Hallway, Pool Deck, Upper Starboard Hallway, Back Deck, Entertainment Hall, Lower Port Hallway, Side Deck, Mid Port Hallway, Engine Room",
+    "areaMatch": [
+      "Shido's Palace",
+      "Cruiser"
+    ],
+    "summary": "A cruise ship where you collect five letters of introduction, each from a mini-boss. Statues turn the party into mice: you then fit through small holes but cannot open doors or fight. The longest Palace so far; one very long day is possible, two are more comfortable. The calling card and the boss fight are on the same day.",
+    "steps": [
+      {
+        "title": "Central Hall and restaurant, first letter",
+        "text": "From the safe room go down the stairs in the Central Hall to the door with the green sign. You need a member's card: listen to the masked woman on the upper floor, follow her footprints with Third Eye to the bar and ask for the card. Ooe turns into a big dragon that drains Ice. The lift behind the restaurant leads on."
+      },
+      {
+        "title": "Mid Starboard Hallway",
+        "text": "First mouse area. Use the hole in the first room, cross the big room to the hole on the far side and follow the hall to the switch that turns the statues off. Unlock the doors on the way back, get the red seed, then take the lift in the south."
+      },
+      {
+        "title": "Pool Deck, second letter",
+        "text": "A locked chest is right at the entrance. Talk to the noble in the south-west, then the masked woman across the pool, then the barkeeper. Break the vent by the stairs to reach the changing rooms and return to him. He is weak to Elec and drains Ice."
+      },
+      {
+        "title": "Upper Starboard Hallway",
+        "text": "The long mouse maze. Work around the one room with the switch: crawl through a hole as mice, unlock the door from the other side, switch back to human and go one room further. Leave by the big room in the north."
+      },
+      {
+        "title": "Back Deck and Entertainment Hall, third letter",
+        "text": "Save under the stairs. Two goat shadows (Baphomet, weak to Bless) block the door. Go down to the slot machines for the TV president, who is weak to Ice and drains Fire. The way on is the door by the safe room."
+      },
+      {
+        "title": "Lower Port Hallway",
+        "text": "Second long mouse maze with two switches, one downstairs and one upstairs in the north room. The upper switch is also needed for the green seed. The last hole is beside the exit to the Side Deck."
+      },
+      {
+        "title": "Side Deck and Mid Port Hallway",
+        "text": "Three goats attack as soon as you go west. Behind them a short mouse area leads back to the Central Hall. Ask the restaurant waiter about the IT president."
+      },
+      {
+        "title": "Climbing the ship, fourth letter",
+        "text": "Back on the Side Deck climb the outer wall at the dead end. Go right first for the blue seed, then left into the suite for the IT president (weak to Nuclear). Take out his partner only when he is nearly down, since he calls new ones."
+      },
+      {
+        "title": "Engine Room, fifth letter",
+        "text": "Use the vent by the lifeboat on the Side Deck. Four goats wait right behind it, then climb the crates into the vent for the Cleaner. He has no weakness, acts twice a turn and uses Curse."
+      },
+      {
+        "title": "Before you leave the Engine Room",
+        "text": "Heal fully and save first at the Side Deck: three hard fights in a row start as soon as you go back up the stairs. After them the route is secured."
+      }
+    ],
+    "safeRooms": [
+      "Central Passage, vacant guest room",
+      "Mid Starboard Hallway",
+      "Pool Deck",
+      "Upper Starboard Hallway",
+      "Back Deck, bottom of the stairs",
+      "Entertainment Hall",
+      "Side Deck"
+    ],
+    "treasure": [
+      {
+        "where": "Upper Starboard Hallway",
+        "what": "Kaito Ranma",
+        "note": "Locked. Yusuke melee weapon, attack 252, Ag+3"
+      },
+      {
+        "where": "Entertainment Hall, end of the first hallway",
+        "what": "Disciplinary Whip",
+        "note": "Locked. Ann melee weapon, attack 242"
+      },
+      {
+        "where": "Pool Deck, by the entrance",
+        "what": "Immovable Shirt",
+        "note": "Locked. Unisex armor, defense 240, small chance to reflect physical attacks"
+      },
+      {
+        "where": "Side Deck",
+        "what": "Soma",
+        "note": "Locked. Full HP and SP for everyone"
+      },
+      {
+        "where": "Central Passage",
+        "what": "Nirvana ST",
+        "note": "Raises a Persona's St by 3"
+      },
+      {
+        "where": "Lower Port Hallway",
+        "what": "Musk ST-EN",
+        "note": "Raises a Persona's St and En by 1"
+      },
+      {
+        "where": "Lower Port Hallway",
+        "what": "Musk MA-EN",
+        "note": "Raises a Persona's Ma and En by 1"
+      },
+      {
+        "where": "Mid Port Hallway",
+        "what": "Soul Food",
+        "note": "Fully restores one ally's SP"
+      },
+      {
+        "where": "Mid Port Hallway",
+        "what": "Bead Chain",
+        "note": "Full HP heal for the whole party"
+      },
+      {
+        "where": "Back Deck, under the stairs",
+        "what": "Chewing Soul",
+        "note": "Restores 100 SP"
+      },
+      {
+        "where": "Side Deck",
+        "what": "Balm of Life",
+        "note": "Full revive"
+      },
+      {
+        "where": "Entrance Hall",
+        "what": "Black Kogatana",
+        "note": "Base item for itemizing Personas into weapons"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Restaurant, member's card",
+        "answer": "Ask at the bar: Nothing delivered? and then name the Membership Card."
+      },
+      {
+        "where": "Mouse areas in general",
+        "answer": "Holes only work as mice, doors only as humans. Always unlock the door next to a hole you came out of; it is the way back to the switch."
+      },
+      {
+        "where": "Upper Starboard Hallway",
+        "answer": "Do not touch the switch at first. Hole, unlock the door, second hole back to the switch room, mice off, go further and unlock the next door to the switch room. Mice on, next hole, unlock, mice off, then walk through to the big room."
+      },
+      {
+        "where": "Lower Port Hallway",
+        "answer": "Mice on at the first switch, hole in the side hallway, unlock the door, mice off, go through and upstairs. Mice on at the upper switch, hole next to it to the seed, unlock the door, then the hole in the switch room leads back to the big room."
+      },
+      {
+        "where": "Side Deck, climbing",
+        "answer": "Focus with Third Eye at the lifeboat to see the jump points on the wall."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Mid Starboard Hallway: with the mouse statues off, go through the door in the south-east of the big room and up the stairs. Grapple onto the platform by the chandelier and crawl through the vent.",
+        "color": "Red"
+      },
+      {
+        "where": "Lower Port Hallway, upper floor: switch the statues on in the north room, walk to the room with the caged doors and use the small hole in the wall next to them. The seed is right behind it.",
+        "color": "Green"
+      },
+      {
+        "where": "Side Deck: climb the ship's wall by the lifeboat, keep right, grapple across and go to the end of the guest suite hallway. Guarded by Blackened Fury (Kali and two Dakini, level 63). Kali reflects Gun and Psy and blocks Fire.",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Secure the route by 12/16 and send the calling card right away. Election day is 12/18.",
+      "You need 4 lockpicks for all the locked chests.",
+      "Shadows that look like soldiers or have a red glow are far stronger than the rest. Avoid them or fight them one at a time.",
+      "Bring plenty of SP items or a Physical Ointment stock: there is no natural break between the seven mini-bosses.",
+      "The boss has five forms and the last one is Joker alone. Bring strong magic for the first form, which reflects physical and gun attacks, and physical or gun damage for the second.",
+      "All three seeds become the Crystal of Pride (Defense Master). Jose upgrades it to the Ring of Pride after the Palace."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Depths of Mementos",
+    "opens": "12/24",
+    "deadline": "12/24",
+    "levelMin": 68,
+    "levelMax": 75,
+    "floors": "Prison entrance, Prison Passageways 1 to 7 with inner walls between them, Path to the Shrine",
+    "areaMatch": [
+      "Depths"
+    ],
+    "summary": "A fixed prison dungeon at the bottom of Mementos, played on 12/24 only and in one go. Glowing floor puzzles block the way; every square has to be blue before you touch the panel again. There are no locked chests and no seeds, and the last dungeon of December follows without a shopping break.",
+    "steps": [
+      {
+        "title": "Prison entrance",
+        "text": "Caroline outside the Velvet Room heals HP and SP for free, as often as you like. Every safe room lets you travel back to her, so save SP items for the bosses."
+      },
+      {
+        "title": "Passageway 1",
+        "text": "Two Melchizedek block the round hall (weak to Wind). Solve the first floor puzzle. After it, follow the path east and then south to a grapple point for a chest."
+      },
+      {
+        "title": "Passageway 2",
+        "text": "Two floor puzzles with a safe room between them to the north-west."
+      },
+      {
+        "title": "Passageway 3",
+        "text": "Up to three groups of guards rush you after a scene. Further north a side path to the east leads to a grapple point and a chest."
+      },
+      {
+        "title": "Passageway 4",
+        "text": "Save, then go south-west and beat the Thrones (weak to Nuclear). Take the Vermilion Disk behind them and put it into the pillar in the middle of the next floor puzzle; that opens the missing squares."
+      },
+      {
+        "title": "Passageway 5",
+        "text": "Three Dominion ambush you (weak to Elec and Curse; Ryuji is at risk because they use Wind). Save, get the chest in the far south-west, then solve the puzzle. From here each square only lasts a few steps."
+      },
+      {
+        "title": "Passageway 6",
+        "text": "Skip the puzzle at the entrance and solve the northern one first. It gives you the second disk, which you need for the one at the entrance."
+      },
+      {
+        "title": "Passageway 7",
+        "text": "Three puzzles in a row, in any order. A chest is in the west by a grapple point. Do your shopping and the last Velvet Room requests with the twins before you go on: behind the safe room there is no way back."
+      },
+      {
+        "title": "Path to the Shrine",
+        "text": "Grapple over the gap. The first fight cannot be won: deal damage and stay alive until the scene. Do not spend items here."
+      }
+    ],
+    "safeRooms": [
+      "Passageway 2, north-west",
+      "Passageway 4, near the entrance",
+      "Passageway 5, before the floor puzzle",
+      "Passageway 7, before the shrine"
+    ],
+    "treasure": [
+      {
+        "where": "Passageway 1, grapple point after the first puzzle",
+        "what": "Dark Cutlass",
+        "note": "Morgana melee weapon, attack 282"
+      },
+      {
+        "where": "Passageway 3, side path to the east",
+        "what": "Holy Shroud",
+        "note": "Chance to defeat all enemies with Bless"
+      },
+      {
+        "where": "Passageway 5, south-west",
+        "what": "Black Rock",
+        "note": "Base item for itemizing Personas into accessories"
+      },
+      {
+        "where": "Passageway 7, west",
+        "what": "Sleep Vial L",
+        "note": "Three of them. Can put all enemies to sleep"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "How it works",
+        "answer": "N, E, S, W follow the minimap. Touch the panel, walk the route, touch the panel again. Touch it twice to reset."
+      },
+      {
+        "where": "Passageway 1",
+        "answer": "E E S W S W N N"
+      },
+      {
+        "where": "Passageway 2, first",
+        "answer": "E N S E E W W E W W"
+      },
+      {
+        "where": "Passageway 2, second",
+        "answer": "S S E S N W N E W N"
+      },
+      {
+        "where": "Passageway 4, after placing the disk",
+        "answer": "S W S S E E N W E N S N W E W N"
+      },
+      {
+        "where": "Passageway 5",
+        "answer": "W W S S E E N N. The gap west of the panel can be crossed although the map does not show it."
+      },
+      {
+        "where": "Passageway 6, north (gives the second disk)",
+        "answer": "E S E W W E W W N E"
+      },
+      {
+        "where": "Passageway 6, at the entrance, after placing the disk",
+        "answer": "S E E N W W N E E S W W"
+      },
+      {
+        "where": "Passageway 7, east",
+        "answer": "S N N E W S N S"
+      },
+      {
+        "where": "Passageway 7, west",
+        "answer": "S S E E N N W W"
+      },
+      {
+        "where": "Passageway 7, north",
+        "answer": "W W S S S E N N N S N E"
+      }
+    ],
+    "tips": [
+      "Stock up before 12/24: full armor for everyone, SP items, and cures for ailments.",
+      "Red elite enemies here absorb or block physical and Curse. Almighty and Technical damage always work.",
+      "Good chance to pick up Personas without a weakness, such as Yamata no Orochi and Thor.",
+      "Answer no when you are offered a deal at the end, otherwise you get a bad ending."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Qliphoth World",
+    "opens": "12/24",
+    "deadline": "12/24",
+    "levelMin": 72,
+    "levelMax": 76,
+    "floors": "Shibuya Station Square, Path to the Holy Grail 1 to 4, Shrine",
+    "areaMatch": [
+      "Qliphoth"
+    ],
+    "summary": "Starts right after the Depths of Mementos on the same day. Four short climbs without puzzles, each with an archangel at the top, then two boss fights back to back. No locked chests and no seeds.",
+    "steps": [
+      {
+        "title": "Shibuya Station Square",
+        "text": "Lavenza next to the Velvet Room heals HP and SP for free, as often as you like. Go back to her after every boss."
+      },
+      {
+        "title": "Path 1",
+        "text": "Two chests: one in the east near the start, one in the west across the gap. Uriel waits at the top and calls angels that heal him by giving up their own HP. They are weak to Curse, so use a Curse skill on all enemies."
+      },
+      {
+        "title": "Path 2",
+        "text": "Shadows walk around here; this is the best place to gain levels. A grapple point at the dead end in the lower north-west leads to a chest. Raphael boosts himself and then hits one person very hard, so guard after his Charge."
+      },
+      {
+        "title": "Path 3",
+        "text": "Left path, then grapple east for a chest. Gabriel halves HP on her first turn and uses Elec and Ice on the next. Leave out anyone weak to those, or guard."
+      },
+      {
+        "title": "Path 4",
+        "text": "Two chests in the corners of the middle platform. Michael mixes all of the earlier patterns and calls angels. He also uses Curse-weak helpers, so keep the Curse skill ready."
+      },
+      {
+        "title": "Before the end",
+        "text": "The platform where Michael stood becomes a travel point. Go back once more to heal, fuse and equip."
+      },
+      {
+        "title": "Holy Grail and the last boss",
+        "text": "In the first fight send someone to cut the supply lines on the first turn and guard when it gathers light. In the second fight take the arms out quickly; each one reflects other elements."
+      }
+    ],
+    "safeRooms": [
+      "Shibuya Station Square (free healing by Lavenza)",
+      "Path 4, platform after Michael"
+    ],
+    "treasure": [
+      {
+        "where": "Path 1, east",
+        "what": "Vest of Life",
+        "note": "Unisex armor, defense 280, +50 HP"
+      },
+      {
+        "where": "Path 1, west across the gap",
+        "what": "Death Axe",
+        "note": "Haru melee weapon, attack 293"
+      },
+      {
+        "where": "Path 2, grapple point in the lower north-west",
+        "what": "Bead Chain",
+        "note": "Full HP heal for the whole party"
+      },
+      {
+        "where": "Path 3, grapple point in the east",
+        "what": "Soul Food",
+        "note": "Fully restores one ally's SP"
+      },
+      {
+        "where": "Path 4, south-east",
+        "what": "Scarf of Mercy",
+        "note": "Morgana armor, defense 268, regenerates HP"
+      },
+      {
+        "where": "Path 4, north-west",
+        "what": "Soma",
+        "note": "Full HP and SP for everyone"
+      }
+    ],
+    "tips": [
+      "A good level for the end is about 75.",
+      "All four archangels have no weakness and take no or hardly any Bless damage. Critical hits and Technicals can still knock them down.",
+      "What the arms reflect: the gun arm Wind, the bell arm Fire and Psy, the sword arm physical, Gun and Elec, the book arm Ice and Nuclear. Bless, Curse and Almighty always work.",
+      "The third semester only opens afterwards if you met its conditions earlier in the year."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Maruki's Palace",
+    "opens": "1/13",
+    "deadline": "2/3",
+    "levelMin": 75,
+    "levelMax": 88,
+    "floors": "Laboratory Entrance Hall, Corridor, Auditorium, Warehouse, Monitoring Room, Research Ward, Exam Room, Treatment Room, Twilight Corridor, top floor",
+    "areaMatch": [
+      "Maruki's Palace",
+      "Laboratory",
+      "Final",
+      "Glimpse of ???"
+    ],
+    "summary": "The third-semester Palace, a research lab with password doors, exam rooms and a big color-bridge puzzle. Story visits come on 1/2, 1/9 and 1/12. After that you must first climb the new Mementos path before the Monitoring Room lets you through, then one long visit is enough. The calling card is always 2/2 and the fight 2/3.",
+    "steps": [
+      {
+        "title": "Story visits (1/2, 1/9, 1/12)",
+        "text": "1/2 is played with two fixed party members only: beat two Macabre (weak to Bless), then stronger Shadows that block or resist Curse. On 1/9 Joker fights alone at first, so equip a Persona that reflects or blocks physical attacks. On 1/12 you get the staff ID, cross the warehouse by grapple and reach the Monitoring Room. All seeds lie behind it."
+      },
+      {
+        "title": "Mementos first",
+        "text": "Growths block the hallway behind the Monitoring Room. Climb the Path of Da'at in Mementos to its end to clear them. Do this early in January, because the rest of the Palace is long."
+      },
+      {
+        "title": "Monitoring Room",
+        "text": "Go left first for the red seed: stairs, small room with notes, vent, then over the machines. The password door is on the right. Find the TV room in the west (use the vent in the room before it), watch the video and answer the door."
+      },
+      {
+        "title": "Research Ward",
+        "text": "Save, go around to the spiral stairs and up to the second password door. The TV room is one floor below it. On the way back take the other spiral stairs for the green seed, which leaves you right by the door."
+      },
+      {
+        "title": "Exam Room",
+        "text": "Talk to every patient first, think about it in the side room and take the right lift. With the talks done you get an item each time, and full HP and SP after the third. A wrong lift only means a fight."
+      },
+      {
+        "title": "Treatment Room",
+        "text": "The tape is in one of five small rooms, with a red-glowing Fafnir inside. Search the other four rooms first: he walks out, and you can slip in through the vent of the room next to it. Watch the tape, then beat Surt. He drains Fire and blocks Elec, but sleep and Rage work on him."
+      },
+      {
+        "title": "Twilight Corridor",
+        "text": "Panels switch red, green and blue light. A lit color builds bridges of that color and also closes plant walls of that color. Get to the safe room first and do the blue seed from there."
+      },
+      {
+        "title": "Last password door",
+        "text": "Watch the video in the small room to the right of the safe room. Siegfried guards the door: he blocks physical attacks and hits harder below half HP. The Treasure is behind it."
+      },
+      {
+        "title": "2/2 and 2/3",
+        "text": "The calling card happens by itself on 2/2. On 2/3 you go straight to the top; once you grapple onto the big tree there is no way back, so heal and equip before."
+      }
+    ],
+    "safeRooms": [
+      "Entrance Hall",
+      "Corridor",
+      "Monitoring Room",
+      "Research Ward",
+      "Exam Room",
+      "Treatment Room, east side",
+      "Twilight Corridor, after the color bridges"
+    ],
+    "treasure": [
+      {
+        "where": "Laboratory Auditorium",
+        "what": "Decisive Rapier",
+        "note": "Locked. Sumire melee weapon, attack 344, En+5"
+      },
+      {
+        "where": "Laboratory Monitoring Room",
+        "what": "Infini-saber",
+        "note": "Locked. Akechi melee weapon, attack 348"
+      },
+      {
+        "where": "Research Ward",
+        "what": "Golden Dress",
+        "note": "Locked. Female armor, defense 306, Ag+5"
+      },
+      {
+        "where": "Treatment Room area",
+        "what": "Starry Wisdom Vest",
+        "note": "Locked. Male armor, defense 338, Ma+5"
+      },
+      {
+        "where": "Twilight Corridor",
+        "what": "Soma",
+        "note": "Locked. Full HP and SP for everyone"
+      },
+      {
+        "where": "Laboratory Monitoring Room",
+        "what": "Soul Food",
+        "note": "Locked. Two of them, each fully restores one ally's SP"
+      },
+      {
+        "where": "Entrance Hall",
+        "what": "Heal Charm",
+        "note": "Accessory that gives Diarahan"
+      },
+      {
+        "where": "Entrance Hall",
+        "what": "Nirvana LU",
+        "note": "Raises a Persona's Lu by 3"
+      },
+      {
+        "where": "Corridor",
+        "what": "Black Rock",
+        "note": "Base item for itemizing Personas into accessories"
+      },
+      {
+        "where": "Treatment Room area",
+        "what": "Chewing Soul",
+        "note": "Restores 100 SP"
+      },
+      {
+        "where": "Laboratory Monitoring Room",
+        "what": "Bead Chain",
+        "note": "Full HP heal for the whole party"
+      },
+      {
+        "where": "Twilight Corridor",
+        "what": "Balm of Life",
+        "note": "Full revive"
+      }
+    ],
+    "puzzles": [
+      {
+        "where": "Monitoring Room, password door",
+        "answer": "The answer about his lover."
+      },
+      {
+        "where": "Research Ward, password door",
+        "answer": "The answer that the research lacked proof."
+      },
+      {
+        "where": "Treatment Room, password door",
+        "answer": "The answer that he wanted to be that person."
+      },
+      {
+        "where": "Twilight Corridor, password door",
+        "answer": "The complete awakening of a Persona."
+      },
+      {
+        "where": "Exam Room, first question",
+        "answer": "Lift B (ask others for help)"
+      },
+      {
+        "where": "Exam Room, second question",
+        "answer": "Lift C (give up and look for another dream)"
+      },
+      {
+        "where": "Exam Room, third question",
+        "answer": "Lift D (steal evil hearts for the good of society)"
+      },
+      {
+        "where": "Twilight Corridor, second half to the exit",
+        "answer": "Start at the panel after the white stairs. Green on, two blue bridges, blue off. Down red, up red, down green, then red off and blue on. Down green, two blue bridges, cyan bridge, red on: the white bridge leads to the safe room."
+      },
+      {
+        "where": "Twilight Corridor, from the safe room to the blue seed",
+        "answer": "Go down the long stairs. Red off, cross cyan, blue, blue, then green. Red on and blue off, cross green, then red, then red to the panel in the west. Blue on and green off, go back over one red bridge, jump south across the gaps, cross blue. Green on and blue off, cross green. Green off, cross red. Red off: the seed door is open."
+      }
+    ],
+    "seeds": [
+      {
+        "where": "Monitoring Room, past the growths: in the big room take the left door and the stairs, crawl through the vent in the notes room and hop over the machines to the far end.",
+        "color": "Red"
+      },
+      {
+        "where": "Research Ward: from the second TV room take the other spiral stairs up, grapple to the beam, crawl through the vent, kick out the cracked window and drop down.",
+        "color": "Green"
+      },
+      {
+        "where": "Twilight Corridor, middle of the south side: all three plant walls must be gone, see the puzzle list. Guarded by Evil Voracious Dragon (Fafnir, level 85). It reflects physical and Gun, drains Fire and Nuclear and resists Elec; use Ice, Wind, Psy, Bless or Curse.",
+        "color": "Blue"
+      }
+    ],
+    "tips": [
+      "Secure the route by 2/2, better a lot earlier: the Mementos path has to be done before as well.",
+      "You need 7 lockpicks for all the locked chests.",
+      "Many Shadows here have no weakness. Technical damage (sleep, freeze, shock) is the best way to knock them down.",
+      "Red-glowing Shadows are always Fafnir. Put him to sleep or stay out of his way.",
+      "All three seeds become the Crystal of Sorrow (Life Aid). The upgrade by Jose only works after the Palace, so in practice in New Game Plus."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Mementos",
+    "opens": "5/7",
+    "levelMin": 10,
+    "levelMax": 80,
+    "floors": "9 paths with 2 to 15 areas each; the floors are random",
+    "areaMatch": [
+      "Mementos",
+      "Qimranut",
+      "Aiyatsbus",
+      "Chemdah",
+      "Kaitul",
+      "Akzeriyyuth",
+      "Adyeshach"
+    ],
+    "summary": "The endless subway dungeon for requests, money, levels and Personas. The floors change every visit, so there is no map to learn. New paths open on fixed days once you have reached the end of the one before.",
+    "steps": [
+      {
+        "title": "Path of Qimranut",
+        "text": "Open from 5/7. 2 areas, no rest area."
+      },
+      {
+        "title": "Path of Aiyatsbus",
+        "text": "Open from 5/9. 7 areas, rest area on 4."
+      },
+      {
+        "title": "Path of Chemdah",
+        "text": "Open from 6/6. 8 areas, rest area on 5."
+      },
+      {
+        "title": "Path of Kaitul",
+        "text": "Open from 7/11. 10 areas, rest area on 6."
+      },
+      {
+        "title": "Path of Akzeriyyuth",
+        "text": "Open from 8/30. 12 areas, rest areas on 4 and 8."
+      },
+      {
+        "title": "Path of Adyeshach",
+        "text": "Open from 10/30. 13 areas, rest areas on 5 and 9."
+      },
+      {
+        "title": "Path of Sheriruth",
+        "text": "Open from 11/25. 14 areas, rest areas on 6 and 10. Reach its end before 12/24; the December finale starts behind the last door."
+      },
+      {
+        "title": "Path of Iweleth",
+        "text": "Only on 12/24. One area, the way into the Depths of Mementos."
+      },
+      {
+        "title": "Path of Da'at",
+        "text": "Third semester only, from 1/13. 15 areas and a control room at the end, rest areas on 5 and 11. It goes up instead of down, and you must finish it before the last Palace lets you through."
+      }
+    ],
+    "safeRooms": [
+      "Every rest area works like a safe room: save, change the party and jump to any path you have already reached"
+    ],
+    "tips": [
+      "Flowers lie in corners and at dead ends. Trade them at Jose's shop in the same visit, because they are gone when you leave.",
+      "Star stamps: one stands by the exit of every area, a few more are hidden in rooms. The path menu shows how many you still miss.",
+      "Jose turns stamps into permanent bonuses for EXP, money and item drops in Mementos. EXP is the best first choice when you want levels.",
+      "Jose shows up on random floors from 5/7 on and is marked on the map. He also upgrades the crystals from the Will Seeds once that Palace is gone, and sells seeds you missed for flowers.",
+      "A visit takes up the whole daytime, so wait until several requests are open and do them together. The last requests of the year must be done by 12/23.",
+      "Rainy days bring more treasure demons and chests. In flu season and heat waves Shadows start fights already weakened.",
+      "Do not stay too long on one floor: after a while the Reaper appears. Take the next exit until you are about level 70. The first path is safe from him.",
+      "Futaba's rank 2 skill can reveal the whole map of a floor. Ryuji's rank 7 skill removes weak Shadows when you run into them, and you still get EXP and money.",
+      "The dirty armor from chests changes with the path. Wash it at the laundry for good gear."
+    ]
+  }
+]

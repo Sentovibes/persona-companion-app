@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.School
@@ -46,6 +47,7 @@ object GameSections {
     const val REQUEST_LIST = "requests"
     const val ENEMIES = "enemies"
     const val BOSSES = "bosses"
+    const val DUNGEONS = "dungeons"
     const val NEGOTIATION = "negotiation"
     const val ITEMS = "items"
     fun questKey(giver: String) = "quest:$giver"
@@ -84,6 +86,7 @@ object GameSections {
             GameSection.BATTLE -> listOfNotNull(
                 game.enemyPath?.let { SectionPart(ENEMIES, "Enemies", Icons.Default.Shield, Screen.EnemyList.createRoute(seriesId, gameId)) },
                 SectionPart(BOSSES, "Bosses", Icons.Default.EmojiEvents, Screen.BossGuide.createRoute(seriesId, gameId)),
+                SectionPart(DUNGEONS, "Dungeons", Icons.Default.Map, Screen.Dungeons.createRoute(seriesId, gameId)),
                 SectionPart(
                     NEGOTIATION, if (seriesId == "p5") "Negotiation" else "Shuffle Time",
                     if (seriesId == "p5") Icons.Default.Forum else Icons.Default.AutoAwesome,

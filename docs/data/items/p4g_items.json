@@ -3384,7 +3384,7 @@
       "effect": "A key to open locked treasure chests.",
       "price": "¥19,800 / ¥6,800 / ¥200",
       "sellPrice": "¥100",
-      "location": "Tanaka's Amazing Commodities - 2/5 (x5)\nTanaka's Amazing Commodities - 9/4 (x2)\nCapsule Machine outside Shiroku Store (rainy days only; need to call Old Lady Shiroku for assistance)\nComplete Quest 1: Acquire an Angel Statue, Quest 21: Acquire a Charmed Veil, Quest 23: Who's the Riddle Master!?\nTalk to Teddie / Yukiko / Chie in a Midnight Channel dungeon and encourage them\nShuffle Time (Temperance)",
+      "location": "Tanaka's Amazing Commodities - 2/5 (x5)\nTanaka's Amazing Commodities - 9/4 (x2)\nCapsule Machine outside Shiroku Store (rainy days only; need to call Old Lady Shiroku for assistance)\nComplete Quest 1: Who's the Riddle Master!?, Quest 4: Acquire an Angel Statue, Quest 27: Acquire a Charmed Veil\nTalk to Teddie / Yukiko / Chie in a Midnight Channel dungeon and encourage them\nShuffle Time (Temperance)",
       "attack": null,
       "accuracy": null
     },
@@ -4605,7 +4605,7 @@
       "effect": "Restores 50SP to an ally.",
       "price": "",
       "sellPrice": "¥500",
-      "location": "Complete Quest 38: Desk Refurbishing, Part 2 (x2)\nComplete Quest 42: Riddle Senpai Returns!\nTrade in 3 Prize Stickers - Rare Combo\nPat the fox's head\nChest - Yukiko's Castle (1F, 3F-7F), Steamy Bathhouse (1F-2F, 4F-7F, 9F-10F), Marukyu Striptease (1F-7F, 9F-10F), Void Quest (2F-5F, 8F-9F), Secret Laboratory (B1F-B8F), Heaven (4F, 6F)",
+      "location": "Complete Quest 28: Desk Refurbishing, Part 2 (x2)\nComplete Quest 42: Riddle Senpai Returns!\nTrade in 3 Prize Stickers - Rare Combo\nPat the fox's head\nChest - Yukiko's Castle (1F, 3F-7F), Steamy Bathhouse (1F-2F, 4F-7F, 9F-10F), Marukyu Striptease (1F-7F, 9F-10F), Void Quest (2F-5F, 8F-9F), Secret Laboratory (B1F-B8F), Heaven (4F, 6F)",
       "attack": null,
       "accuracy": null
     },
@@ -5562,7 +5562,7 @@
       "effect": "A cute little doll that sometimes moves by itself.",
       "price": "",
       "sellPrice": "",
-      "location": "Complete Quest 43: The Girl on the Rooftop, Part 2\nCan be displayed on the shelf in the protagonist's room",
+      "location": "Complete Quest 56: The Girl on the Rooftop, Part 2\nCan be displayed on the shelf in the protagonist's room",
       "attack": null,
       "accuracy": null
     },
@@ -5749,7 +5749,7 @@
       "effect": "A round wallet you found. It's very dirty.",
       "price": "",
       "sellPrice": "",
-      "location": "Samegawa Flood Plain\n(only during Quest 42: I Wish My Wallet Would Return)\nNeeded to progress the fox's Social Link",
+      "location": "Samegawa Flood Plain\n(only during Quest 14: I Wish My Wallet Would Return)\nNeeded to progress the fox's Social Link",
       "attack": null,
       "accuracy": null
     },
@@ -5837,7 +5837,7 @@
       "effect": "A square wallet you found. It's very dirty.",
       "price": "",
       "sellPrice": "",
-      "location": "Samegawa Flood Plain\n(only during Quest 42: I Wish My Wallet Would Return)\nNeeded to progress the fox's Social Link",
+      "location": "Samegawa Flood Plain\n(only during Quest 14: I Wish My Wallet Would Return)\nNeeded to progress the fox's Social Link",
       "attack": null,
       "accuracy": null
     },
@@ -5892,7 +5892,7 @@
       "effect": "An unfinished green model given to you by the model shop owner.",
       "price": "",
       "sellPrice": "",
-      "location": "Received from the model shop owner in the Central Shopping District, North\n(after completing Quest 30: I Wish My Life Had Meaning Again)\nCan build in the protagonist's room and display on the shelf\nBuild at night in the protagonist's room",
+      "location": "Received from the model shop owner in the Central Shopping District, North\n(after completing Quest 11: I Wish My Life Had Meaning Again)\nCan build in the protagonist's room and display on the shelf\nBuild at night in the protagonist's room",
       "attack": null,
       "accuracy": null
     },

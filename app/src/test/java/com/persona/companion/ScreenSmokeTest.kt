@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -229,16 +230,28 @@ class ScreenSmokeTest {
         start()
         open(Screen.Category.createRoute("p5", "p5r"))
         waitForText("Playthroughs")
-        // The Today card loads above it and can move the button under a tap, so tap until the dialog is there
-        compose.waitUntil(timeoutMillis = 60_000) {
-            if (compose.onAllNodesWithText("Recap card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return@waitUntil true
-            compose.onNodeWithText("Playthroughs", useUnmergedTree = true).performScrollTo().performClick()
-            compose.waitForIdle()
-            false
-        }
+        // Pressed through its click action: the progress card can appear above it and move it away from a tap.
+        // The dialog has to stay open when that happens
+        compose.onNode(androidx.compose.ui.test.hasText("Playthroughs", substring = true) and androidx.compose.ui.test.hasClickAction())
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitForText("Recap card")
         compose.onNodeWithText("Recap card", useUnmergedTree = true).performScrollTo().performClick()
         compose.waitUntil(timeoutMillis = 60_000) {
             compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Personas registered", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test
+    fun dungeonGuidesOpen() {
+        start()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        for ((series, game) in listOf("p5" to "p5r", "p3" to "p3r", "p4" to "p4g")) {
+            open(Screen.Dungeons.createRoute(series, game))
+            val first = JsonLoader.loadDungeons(context, game).first()
+            waitForText(first.name)
+            compose.onNodeWithText(first.name, useUnmergedTree = true).performScrollTo().performClick()
+            waitForText("Route")
+            waitForText(first.steps!!.first().title)
         }
     }
 }

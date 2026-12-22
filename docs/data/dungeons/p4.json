@@ -1,0 +1,385 @@
+[
+  {
+    "name": "Yukiko's Castle",
+    "opens": "4/18",
+    "deadline": "4/29",
+    "levelMin": 6,
+    "levelMax": 17,
+    "floors": "8 floors",
+    "areaMatch": [
+      "Yukiko's Castle"
+    ],
+    "summary": "The first full dungeon. A short story visit on 4/17 ends on 2F; after that you climb freely, and one or two visits are enough.",
+    "steps": [
+      {
+        "title": "First visit, 1F and 2F",
+        "text": "On 4/17 you go in with Yosuke only. The boss on 2F is weak to Wind until it puts up a green wall. The visit ends after that fight."
+      },
+      {
+        "title": "3F and 4F",
+        "text": "From the second visit Chie comes along. Random floors: open doors until you find the stairs."
+      },
+      {
+        "title": "5F: warp doors and the Glass Key",
+        "text": "A simple floor, but walking up to some doors warps you away. Let it warp you, turn round and open the door from the other side. The mini-boss Avenger Knight (level 11) has no weakness and resists physical attacks. It drops the Glass Key for the locked door on this floor."
+      },
+      {
+        "title": "6F and 7F",
+        "text": "Random floors. Heal up before you go to 8F."
+      },
+      {
+        "title": "8F: boss",
+        "text": "Shadow Yukiko absorbs Fire. She can call the Charming Prince, who heals her and is weak to Ice."
+      },
+      {
+        "title": "Come back: optional boss on 8F",
+        "text": "From 5/1 you can return for Contrarian King (level 17). You have to climb from 1F again. Your reward is the Suzaku Feather."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "8F",
+        "what": "Suzaku Feather",
+        "note": "Yukiko's weapon, +50 SP. Only after you beat Contrarian King."
+      }
+    ],
+    "tips": [
+      "Missing 4/29 ends the game, so finish a few days earlier.",
+      "Different from Golden: Avenger Knight is not weak to Fire here, and Ice does not knock down Shadow Yukiko."
+    ]
+  },
+  {
+    "name": "Steamy Bathhouse",
+    "opens": "5/19",
+    "deadline": "6/4",
+    "levelMin": 24,
+    "levelMax": 30,
+    "floors": "11 floors",
+    "areaMatch": [
+      "Steamy Bathhouse"
+    ],
+    "summary": "A plain climb, but you have to ask around in town first. One long visit or two shorter ones are enough.",
+    "steps": [
+      {
+        "title": "In town, 5/18",
+        "text": "Talk to the woman of the textile shop in the Shopping District, North."
+      },
+      {
+        "title": "In town, 5/19",
+        "text": "Talk to the small boy with the cap at Junes. The dungeon opens after that."
+      },
+      {
+        "title": "1F to 6F",
+        "text": "Random floors. Find the stairs."
+      },
+      {
+        "title": "7F: mini-boss",
+        "text": "Daring Gigas (level 24) uses physical attacks and makes itself stronger. A Persona that resists physical attacks helps a lot."
+      },
+      {
+        "title": "8F to 10F",
+        "text": "Random floors. Heal up before 11F."
+      },
+      {
+        "title": "11F: boss",
+        "text": "Shadow Kanji (level 25) has two helpers. Take out Nice Guy first; Tough Guy is much less dangerous. The boss uses Electricity, so keep Yosuke safe."
+      },
+      {
+        "title": "Come back: optional boss on 11F",
+        "text": "Once Kanji is safe, Intolerant Officer (level 27) appears on 11F. It is weak to Electricity. Your reward is the Iron Plate."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "11F",
+        "what": "Iron Plate",
+        "note": "Kanji's weapon, +2 Magic. Only after you beat Intolerant Officer."
+      }
+    ],
+    "tips": [
+      "Missing 6/4 ends the game.",
+      "Talk to the two people in town in this order. If you start on 5/18, you lose no day."
+    ]
+  },
+  {
+    "name": "Marukyu Striptease",
+    "opens": "6/25",
+    "deadline": "7/9",
+    "levelMin": 32,
+    "levelMax": 40,
+    "floors": "11 floors",
+    "areaMatch": [
+      "Marukyu Striptease"
+    ],
+    "summary": "A straight climb that ends with two bosses in a row. Ask around in town first; one or two visits are enough.",
+    "steps": [
+      {
+        "title": "In town, 6/24",
+        "text": "Talk to the student on the 2nd floor of the Practice Building, to the grandmother at Marukyu Tofu and to the man on the Samegawa riverbank."
+      },
+      {
+        "title": "In town, 6/25",
+        "text": "Talk to the photographer on the Samegawa riverbank and swap information with him. The dungeon opens the same day."
+      },
+      {
+        "title": "1F to 6F",
+        "text": "Random floors. Find the stairs."
+      },
+      {
+        "title": "7F: mini-boss in the dark",
+        "text": "The lights go out here. Amorous Snake (level 33) is weak to Fire and poisons the party."
+      },
+      {
+        "title": "8F to 10F",
+        "text": "Random floors. Heal up before 11F: two boss fights follow without a break."
+      },
+      {
+        "title": "11F: first boss",
+        "text": "Shadow Rise (level 35) has no weakness. Near the end nothing hits her any more: guard for three turns and the fight is over."
+      },
+      {
+        "title": "11F: second boss",
+        "text": "Shadow Teddie (level 35) follows at once, but your HP is refilled first. He uses Ice and physical attacks. Guard before his big attack."
+      },
+      {
+        "title": "Come back: optional boss on 11F",
+        "text": "After the rescue, Momentary Child (level 37) appears on 11F. It is weak to Ice. Your reward is the Bear Claw."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "11F",
+        "what": "Bear Claw",
+        "note": "Teddie's weapon. Only after you beat Momentary Child."
+      }
+    ],
+    "tips": [
+      "Missing 7/9 ends the game.",
+      "Bring healing items for poison and silence."
+    ]
+  },
+  {
+    "name": "Void Quest",
+    "opens": "7/29",
+    "deadline": "8/12",
+    "levelMin": 42,
+    "levelMax": 50,
+    "floors": "10 chapters",
+    "areaMatch": [
+      "Void Quest"
+    ],
+    "summary": "Looks like an old computer game. Getting the information in town takes three days; the dungeon itself takes one or two visits.",
+    "steps": [
+      {
+        "title": "In town, 7/27",
+        "text": "Talk to Kanji at the Samegawa riverbank and to Dojima in the Shopping District."
+      },
+      {
+        "title": "In town, 7/28",
+        "text": "Talk to Adachi at Junes and say that you will tell Dojima. Then go to Souzai Daigaku in the Shopping District, North."
+      },
+      {
+        "title": "In town, 7/29",
+        "text": "Talk to the person in front of the tofu shop in the Shopping District, South. The dungeon opens after that."
+      },
+      {
+        "title": "Chapters 1 to 6",
+        "text": "Find the stairs on each floor."
+      },
+      {
+        "title": "Chapter 7: mini-boss",
+        "text": "Killing Hand (level 42) calls a helper in the first turn. Neither is very strong. Open the chest on this floor: the Orb of Darkness opens the door in the last chapter."
+      },
+      {
+        "title": "Chapters 8 and 9",
+        "text": "Random floors. Heal up before the last chapter."
+      },
+      {
+        "title": "Last chapter: boss",
+        "text": "The boss (level 45) is protected by a shell that you have to break first, and it can build the shell again."
+      },
+      {
+        "title": "Come back: optional boss in the last chapter",
+        "text": "After you clear the dungeon, Escapist Soldier (level 47) appears here. It resists physical attacks, so use magic. Your reward is the Gaia Sword."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Chapter 7, chest",
+        "what": "Orb of Darkness",
+        "note": "Opens the door in the last chapter."
+      },
+      {
+        "where": "Last chapter",
+        "what": "Gaia Sword",
+        "note": "Sword for the protagonist. Only after you beat Escapist Soldier."
+      }
+    ],
+    "tips": [
+      "Missing 8/12 ends the game.",
+      "The colour of the wall the boss puts up shows which element it uses next."
+    ]
+  },
+  {
+    "name": "Secret Laboratory",
+    "opens": "9/17",
+    "deadline": "10/5",
+    "levelMin": 52,
+    "levelMax": 60,
+    "floors": "9 floors, going down (B1F to B9F)",
+    "areaMatch": [
+      "Secret Lab"
+    ],
+    "summary": "You go down instead of up. Ask around in town first; one or two visits are enough.",
+    "steps": [
+      {
+        "title": "In town, 9/16",
+        "text": "Talk to the girls at class 1 on the 1st floor, then to the girl in the Practice Building. Go to the policeman in the Shopping District, North, then to Chie at the Samegawa riverbank, and back to the same policeman."
+      },
+      {
+        "title": "In town, 9/17",
+        "text": "Talk to the policeman in the Shopping District, South. Choose the answer about an obsession, then the one about being treated like a child. The dungeon opens after that."
+      },
+      {
+        "title": "First boss on the way down",
+        "text": "Dominating Machine (level 53) only uses physical attacks and charges up first. When it stands by, it blows itself up next, so beat it before that."
+      },
+      {
+        "title": "B9F: boss",
+        "text": "Shadow Naoto (level 55) uses all elements and goes for weaknesses. Bring a Persona without any."
+      },
+      {
+        "title": "Come back: optional boss",
+        "text": "After the rescue, Extreme Vessel (level 57) appears on the lowest floor. It is weak to Wind. Your reward is Algernon."
+      }
+    ],
+    "treasure": [
+      {
+        "where": "Lowest floor",
+        "what": "Algernon",
+        "note": "Naoto's weapon, +5 to all stats. Only after you beat Extreme Vessel."
+      }
+    ],
+    "tips": [
+      "Missing 10/5 ends the game."
+    ]
+  },
+  {
+    "name": "Heaven",
+    "opens": "11/6",
+    "deadline": "11/20",
+    "levelMin": 60,
+    "levelMax": 70,
+    "floors": "10 floors",
+    "areaMatch": [
+      "Heaven"
+    ],
+    "summary": "Opens by itself, but the enemies are a clear step up. One or two visits.",
+    "steps": [
+      {
+        "title": "Before you enter",
+        "text": "The dungeon opens on 11/6. No information is needed."
+      },
+      {
+        "title": "1F to 6F",
+        "text": "Random floors. Find the way up."
+      },
+      {
+        "title": "7F: mini-boss",
+        "text": "World Balance (level 63) has no weakness. It powers up first and then uses strong magic of one element."
+      },
+      {
+        "title": "8F and 9F",
+        "text": "Random floors. Heal up before 10F."
+      },
+      {
+        "title": "10F: boss",
+        "text": "Kunino-sagiri (level 65) strengthens itself in one element and gets weaker in another. Below half HP it takes control of your party: guard for three turns until they are back."
+      }
+    ],
+    "tips": [
+      "Missing 11/20 ends the game.",
+      "Do not take party members who are weak to each other: under control of the boss they hit each other.",
+      "Do not raise the attack of your whole party in the second half of the last fight. The boss keeps the bonus when it takes them over."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Magatsu Inaba",
+    "opens": "12/8",
+    "deadline": "12/24",
+    "levelMin": 70,
+    "levelMax": 75,
+    "floors": "Magatsu Inaba plus the six worlds of Magatsu Mandala",
+    "areaMatch": [
+      "Magatsu Inaba",
+      "Magatsu Mandala"
+    ],
+    "summary": "A long dungeon in two parts with four bosses. Go in late, but clear it by 12/22 if you want the Christmas date.",
+    "steps": [
+      {
+        "title": "Before you enter",
+        "text": "Finish everything you still want to do in December. Clearing this dungeon jumps to 12/24."
+      },
+      {
+        "title": "First mini-boss",
+        "text": "Chaos Fuzz (level 70) keeps calling helpers. Beat it and its helper in the same turn."
+      },
+      {
+        "title": "Second mini-boss",
+        "text": "Envious Giant (level 75) uses strong Almighty magic, so keep your HP high. It resists magic: use physical attacks."
+      },
+      {
+        "title": "Last floor: two bosses",
+        "text": "Two fights follow each other (levels 73 and 75). For the first one a Persona that blocks physical attacks helps. In the second one, guard when it charges up near the end."
+      }
+    ],
+    "tips": [
+      "Clear it by 12/22 to keep the Christmas date. Missing 12/24 ends the game."
+    ],
+    "spoiler": true
+  },
+  {
+    "name": "Yomotsu Hirasaka",
+    "opens": "3/20",
+    "deadline": "3/20",
+    "levelMin": 78,
+    "levelMax": 85,
+    "floors": "9 floors",
+    "areaMatch": [
+      "Yomotsu Hirasaka"
+    ],
+    "summary": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day.",
+    "steps": [
+      {
+        "title": "Say goodbye",
+        "text": "On 3/20 visit everyone whose link you have finished."
+      },
+      {
+        "title": "Do not go home",
+        "text": "When the game asks if you want to go home, say no. Go to the food court at Junes, say no when you can leave, and look at the lift."
+      },
+      {
+        "title": "Look for the answer",
+        "text": "Talk to Dojima at the Samegawa riverbank, then go to the Velvet Room."
+      },
+      {
+        "title": "Shopping District, South",
+        "text": "Talk to the attendant at the gas station and keep asking until you get the truth. You cannot spoil it with a wrong answer. The dungeon opens after that."
+      },
+      {
+        "title": "The climb",
+        "text": "Two mini-bosses stand on the way: Neo Minotaur (level 78) and Sleeping Table (level 82). Neither has a weakness."
+      },
+      {
+        "title": "Last floor",
+        "text": "Two fights in a row, both level 90. Be around level 85. When the last boss seems to beat you, the story goes on: use the only skill you have left."
+      }
+    ],
+    "tips": [
+      "Make a separate save before 3/20. If you go home, the game ends there.",
+      "Once inside you can only go back for the weapon shop and the item shop, not for anything else."
+    ],
+    "spoiler": true
+  }
+]

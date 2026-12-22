@@ -375,7 +375,7 @@
       "Ghastly Wail",
       "Foolish Whisper"
     ],
-    "area": "Magatsu Inaba (Floor 3)",
+    "area": "Magatsu Mandala (World 3)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
@@ -423,7 +423,7 @@
       "Bewildering Fog",
       "Galgalim Eyes"
     ],
-    "area": "Magatsu Inaba (Floor 3)",
+    "area": "Magatsu Mandala (World 3)",
     "exp": 0,
     "version": "Vanilla & Golden",
     "isBoss": true,
@@ -3730,7 +3730,7 @@
       "Power Charge",
       "Last Resort"
     ],
-    "area": "Secret Laboratory (Floor B6)",
+    "area": "Secret Laboratory (Floor B4)",
     "exp": 12400,
     "drops": {
       "gem": "-",
@@ -5338,7 +5338,7 @@
     "skills": [
       "Summon"
     ],
-    "area": "Magatsu Inaba (Floor 3)",
+    "area": "Magatsu Mandala (World 3)",
     "exp": 1820,
     "drops": {
       "gem": "-",
@@ -5929,7 +5929,7 @@
       "Tentarafoo",
       "High Counter"
     ],
-    "area": "Magatsu Inaba (Floor 6)",
+    "area": "Magatsu Mandala (World 6)",
     "exp": 52370,
     "drops": {
       "gem": "-",
