@@ -660,13 +660,17 @@ function paintPlanner(container, data, color) {
     const day = timeline[index];
     const month = months.find(m => m.month === (S.plan.month || day.month)) || months[0];
     const ink = S.series === 'p4' ? '#0D0D12' : '#FFFFFF';
+    const whole = !!(S.plan.year || S.plan.route);
     container.innerHTML = `
         <div class="planner" style="--game:${color};--game-ink:${ink}">
             <div class="planner-months" role="group" aria-label="Month">
-                <button type="button" class="month-btn" data-plan="year" data-k="year" aria-pressed="${!!S.plan.year}">Whole game</button>
-                <button type="button" class="month-btn" data-plan="route" data-k="route" aria-pressed="${!!S.plan.route}">Route</button>
-                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${!S.plan.year && !S.plan.route && m === month}">${escHtml(m.month)}</button>`).join('')}
+                <button type="button" class="month-btn" data-plan="year" data-k="year" aria-pressed="${whole}">Whole game</button>
+                ${months.map(m => `<button type="button" class="month-btn" data-plan="month" data-v="${escHtml(m.month)}" data-k="m-${escHtml(m.month)}" aria-pressed="${!whole && m === month}">${escHtml(m.month)}</button>`).join('')}
             </div>
+            ${whole ? `<div class="planner-months" role="group" aria-label="Whole game">
+                <button type="button" class="month-btn" data-plan="calendar" data-k="calendar" aria-pressed="${!S.plan.route}">Calendar</button>
+                <button type="button" class="month-btn" data-plan="route" data-k="route" aria-pressed="${!!S.plan.route}">Route</button>
+            </div>` : ''}
             ${S.plan.route ? renderRoutePlan(data) : S.plan.year ? renderYearCalendar(data) : `<div class="planner-grid">
                 ${renderTodayCard(data, day, index)}
                 ${renderMonthPanel(data, month, day)}
@@ -927,7 +931,8 @@ document.addEventListener('click', event => {
     switch (el.dataset.plan) {
         case 'month': S.plan.month = value; S.plan.year = S.plan.route = false; repaintPlanner(); break;
         case 'layout': S.plan.list = !S.plan.list; repaintPlanner(); break;
-        case 'route': S.plan.route = !S.plan.route; S.plan.year = false; repaintPlanner(); break;
+        case 'route': S.plan.route = true; S.plan.year = false; repaintPlanner(); break;
+        case 'calendar': S.plan.year = true; S.plan.route = false; repaintPlanner(); break;
         case 'route-all': S.plan.routeAll = !S.plan.routeAll; repaintPlanner(); break;
         case 'route-pace': saveRoutePrefs({ pace: value }); repaintPlanner(); break;
         case 'route-dungeon': saveRoutePrefs({ dungeonDays: Number(value) }); repaintPlanner(); break;
@@ -937,7 +942,7 @@ document.addEventListener('click', event => {
             repaintPlanner();
             break;
         }
-        case 'year': S.plan.year = !S.plan.year; S.plan.route = false; repaintPlanner(); break;
+        case 'year': S.plan.year = !(S.plan.year || S.plan.route); S.plan.route = false; repaintPlanner(); break;
         case 'filter': S.plan.filter = value; repaintPlanner(); break;
         case 'forecast': S.plan.forecast = !S.plan.forecast; repaintPlanner(); break;
         case 'others': S.plan.others = !S.plan.others; repaintPlanner(); break;

@@ -174,12 +174,10 @@ sealed class Screen(val route: String) {
         fun createRoute(seriesId: String, gameId: String) = "party/$seriesId/$gameId"
     }
 
-    object GameCalendar : Screen("calendar/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "calendar/$seriesId/$gameId"
-    }
-
-    object RoutePlanner : Screen("route_planner/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "route_planner/$seriesId/$gameId"
+    object GameCalendar : Screen("calendar/{seriesId}/{gameId}?route={route}") {
+        /** [route] opens the Route tab instead of the months. */
+        fun createRoute(seriesId: String, gameId: String, route: Boolean = false) =
+            "calendar/$seriesId/$gameId" + if (route) "?route=true" else ""
     }
 
     object NewsUpdates : Screen("news_updates/{seriesId}/{gameId}") {
@@ -605,7 +603,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.GameCalendar.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                navArgument("route")    { type = NavType.BoolType; defaultValue = false }
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -614,25 +613,7 @@ fun NavGraph(navController: NavHostController) {
                 GameCalendarScreen(
                     seriesId = seriesId,
                     gameId = gameId,
-                    onOpenDay = { date -> navController.navigate(Screen.DayGuide.createRoute(seriesId, gameId, date)) },
-                    onBack = { navController.popBackStack() }
-                )
-            }
-        }
-
-        composable(
-            route = Screen.RoutePlanner.route,
-            arguments = listOf(
-                navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
-            )
-        ) { back ->
-            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
-            val gameId   = back.arguments?.getString("gameId")    ?: return@composable
-            SectionScaffold(navController, seriesId, gameId, GameSection.TODAY, GameSections.ROUTE) {
-                com.persona.companion.ui.screens.RouteScreen(
-                    seriesId = seriesId,
-                    gameId = gameId,
+                    startOnRoute = back.arguments?.getBoolean("route") ?: false,
                     onOpenDay = { date -> navController.navigate(Screen.DayGuide.createRoute(seriesId, gameId, date)) },
                     onOpenLink = { arcana -> navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana)) },
                     onBack = { navController.popBackStack() }
@@ -665,7 +646,7 @@ fun NavGraph(navController: NavHostController) {
                     onOpenLink = { arcana ->
                         navController.navigate(Screen.SocialLinkDetail.createRoute(seriesId, gameId, arcana))
                     },
-                    onOpenRoute = { navController.navigate(Screen.RoutePlanner.createRoute(seriesId, gameId)) },
+                    onOpenRoute = { navController.navigate(Screen.GameCalendar.createRoute(seriesId, gameId, route = true)) },
                     onOpenDungeon = { navController.navigate(Screen.Dungeons.createRoute(seriesId, gameId, it)) },
                     onBack = { navController.popBackStack() }
                 )

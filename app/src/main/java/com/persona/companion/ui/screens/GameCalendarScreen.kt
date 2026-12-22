@@ -39,6 +39,7 @@ private class CalendarContent(val months: List<String>, val timeline: List<Plann
 /**
  * The whole game on one screen: every month's calendar, filters for deadlines, exams and
  * the rest, and what is left from your current day. Tapping a day opens it in Today.
+ * The Route tab plans the links for the days ahead; [startOnRoute] opens it first.
  * docs/planner.js has the web version.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,7 +47,9 @@ private class CalendarContent(val months: List<String>, val timeline: List<Plann
 fun GameCalendarScreen(
     seriesId: String,
     gameId: String,
+    startOnRoute: Boolean,
     onOpenDay: (String) -> Unit,
+    onOpenLink: (String) -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -57,6 +60,8 @@ fun GameCalendarScreen(
     val noSpoilers by userPrefs.noSpoilersModeFlow.collectAsState(initial = userPrefs.isNoSpoilersMode())
     val savedDate = currentDays[gameId]
     var filter by rememberSaveable(gameId) { mutableStateOf("all") }
+    val hasRoute = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId)?.socialLinkPath != null }
+    var tab by rememberSaveable(gameId) { mutableIntStateOf(if (startOnRoute && hasRoute) 1 else 0) }
 
     val content by produceState<CalendarContent?>(null, gameId) {
         value = withContext(Dispatchers.IO) {
@@ -75,17 +80,28 @@ fun GameCalendarScreen(
     Scaffold(
         containerColor = Background,
         topBar = {
-            TopAppBar(
-                title = { Text("Calendar", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+            Column {
+                TopAppBar(
+                    title = { Text("Calendar", color = TextPrimary, modifier = Modifier.asHeading()) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                )
+                if (hasRoute) TabRow(selectedTabIndex = tab, containerColor = Surface, contentColor = accent.readable()) {
+                    listOf("Months", "Route").forEachIndexed { i, label ->
+                        Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label, fontWeight = FontWeight.SemiBold) })
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
-            )
+                }
+            }
         }
     ) { padding ->
+        if (tab == 1) {
+            RouteTab(seriesId, gameId, Modifier.padding(padding), onOpenDay, onOpenLink)
+            return@Scaffold
+        }
         val c = content
         if (c == null) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {

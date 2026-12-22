@@ -6,8 +6,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,17 +72,16 @@ fun rememberRoutePlan(
 }
 
 /**
- * Who to see each day and evening so as many links as possible finish in time.
+ * The Route tab of the calendar: who to see each day and evening so as many links as possible finish in time.
  * docs/route-planner.js has the web version.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RouteScreen(
+fun RouteTab(
     seriesId: String,
     gameId: String,
+    modifier: Modifier,
     onOpenDay: (String) -> Unit,
-    onOpenLink: (String) -> Unit,
-    onBack: () -> Unit
+    onOpenLink: (String) -> Unit
 ) {
     val context = LocalContext.current
     val accent = SeriesData.findSeries(seriesId)?.color ?: Persona3Blue
@@ -127,147 +124,132 @@ fun RouteScreen(
         return listOfNotNull(arcana, who?.takeIf { it != arcana }).joinToString(", ")
     }
 
-    Scaffold(
-        containerColor = Background,
-        topBar = {
-            TopAppBar(
-                title = { Text("Route", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
-            )
+    val c = content
+    val p = plan
+    if (c != null && c.timeline.isEmpty()) {
+        Box(modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            Text("No route can be planned for this game yet.", color = TextSecondary)
         }
-    ) { padding ->
-        val c = content
-        val p = plan
-        if (c != null && c.timeline.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(padding).padding(24.dp), contentAlignment = Alignment.Center) {
-                Text("No route can be planned for this game yet.", color = TextSecondary)
-            }
-            return@Scaffold
+        return
+    }
+    if (c == null || p == null || from == null) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = accent)
         }
-        if (c == null || p == null || from == null) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = accent)
-            }
-            return@Scaffold
-        }
+        return
+    }
 
-        val start = DayPlanner.ordinal(from) ?: 0
-        val visitsByDate = remember(p) { p.visits.groupBy { it.date } }
-        val openByDate = remember(p) { p.open.groupBy { it.date } }
-        val shownDays = remember(p, everyDay, start) {
-            c.timeline.filter { d ->
-                val at = DayPlanner.ordinal(d.date) ?: return@filter false
-                d.guide != null && at >= start && (everyDay || at < start + DAYS_AHEAD) &&
-                    (d.date in visitsByDate || d.date in p.dungeon || d.date in openByDate)
-            }
+    val start = DayPlanner.ordinal(from) ?: 0
+    val visitsByDate = remember(p) { p.visits.groupBy { it.date } }
+    val openByDate = remember(p) { p.open.groupBy { it.date } }
+    val shownDays = remember(p, everyDay, start) {
+        c.timeline.filter { d ->
+            val at = DayPlanner.ordinal(d.date) ?: return@filter false
+            d.guide != null && at >= start && (everyDay || at < start + DAYS_AHEAD) &&
+                (d.date in visitsByDate || d.date in p.dungeon || d.date in openByDate)
         }
-        val finishes = remember(p) { p.links.sortedBy { l -> l.finish?.let { DayPlanner.ordinal(it) } ?: -1 } }
+    }
+    val finishes = remember(p) { p.links.sortedBy { l -> l.finish?.let { DayPlanner.ordinal(it) } ?: -1 } }
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item(key = "summary") {
-                val done = p.links.count { it.finish != null }
-                Card(
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                    border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item(key = "summary") {
+            val done = p.links.count { it.finish != null }
+            Card(
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        if (savedDate != null) "Route from your day, $savedDate" else "Route for the whole game",
+                        color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()
+                    )
+                    Text(
+                        when {
+                            p.links.isEmpty() -> "Nothing left to plan. Every $word you kept is finished."
+                            done == p.links.size -> "All $done ${word}s left can finish in time."
+                            else -> "$done of ${p.links.size} ${word}s can finish in time."
+                        },
+                        color = TextPrimary, fontSize = 13.sp
+                    )
+                    Text(
+                        "${p.openDaytimes} daytimes and ${p.openEvenings} evenings stay free for stats, jobs, requests and dungeons.",
+                        color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
+                    )
+                    if (savedDate == null) {
                         Text(
-                            if (savedDate != null) "Route from your day, $savedDate" else "Route for the whole game",
-                            color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()
-                        )
-                        Text(
-                            when {
-                                p.links.isEmpty() -> "Nothing left to plan. Every $word you kept is finished."
-                                done == p.links.size -> "All $done ${word}s left can finish in time."
-                                else -> "$done of ${p.links.size} ${word}s can finish in time."
-                            },
-                            color = TextPrimary, fontSize = 13.sp
-                        )
-                        Text(
-                            "${p.openDaytimes} daytimes and ${p.openEvenings} evenings stay free for stats, jobs, requests and dungeons.",
-                            color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
-                        )
-                        if (savedDate == null) {
-                            Text(
-                                "Set your current day in Today, and your ranks in the links, to plan from where you are.",
-                                color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp
-                            )
-                        }
-                        Choices("Ranks", listOf("best" to "Every visit", "casual" to "Some take two"), prefs.pace, accent) { update(prefs.copy(pace = it)) }
-                        Choices("Dungeon days a month", RoutePlanner.DUNGEON_DAYS.map { it to "$it" }, prefs.dungeonDays, accent) { update(prefs.copy(dungeonDays = it)) }
-                        Text(
-                            "A suggestion from schedules and deadlines. It can't see the weather or your social stats, so check anything a rank asks for.",
+                            "Set your current day in Today, and your ranks in the links, to plan from where you are.",
                             color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp
                         )
                     }
+                    Choices("Ranks", listOf("best" to "Every visit", "casual" to "Some take two"), prefs.pace, accent) { update(prefs.copy(pace = it)) }
+                    Choices("Dungeon days a month", RoutePlanner.DUNGEON_DAYS.map { it to "$it" }, prefs.dungeonDays, accent) { update(prefs.copy(dungeonDays = it)) }
+                    Text(
+                        "A suggestion from schedules and deadlines. It can't see the weather or your social stats, so check anything a rank asks for.",
+                        color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp
+                    )
                 }
             }
+        }
 
-            item(key = "days") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (everyDay) "Every day" else "Next two weeks", color = TextPrimary, fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).asHeading())
-                    TextButton(onClick = { everyDay = !everyDay }) { Text(if (everyDay) "Two weeks" else "Every day", color = accent.readable()) }
-                }
+        item(key = "days") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(if (everyDay) "Every day" else "Next two weeks", color = TextPrimary, fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).asHeading())
+                TextButton(onClick = { everyDay = !everyDay }) { Text(if (everyDay) "Two weeks" else "Every day", color = accent.readable()) }
             }
-            if (shownDays.isEmpty()) {
-                item(key = "none") { Text("No free time in this stretch.", color = TextSecondary, fontSize = 13.sp) }
-            }
-            items(shownDays, key = { "day-${it.date}" }) { day ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(
-                        onClick = { onOpenDay(day.date) },
-                        contentPadding = PaddingValues(4.dp),
-                        modifier = Modifier.width(56.dp).semantics { contentDescription = "Open ${day.date}" }
-                    ) {
-                        Column {
-                            Text(day.date, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            DayPlanner.weekday(gameId, day.date)?.let {
-                                Text(it.name.take(3).lowercase().replaceFirstChar(Char::uppercase), color = TextSecondary, fontSize = 12.sp)
-                            }
+        }
+        if (shownDays.isEmpty()) {
+            item(key = "none") { Text("No free time in this stretch.", color = TextSecondary, fontSize = 13.sp) }
+        }
+        items(shownDays, key = { "day-${it.date}" }) { day ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(
+                    onClick = { onOpenDay(day.date) },
+                    contentPadding = PaddingValues(4.dp),
+                    modifier = Modifier.width(56.dp).semantics { contentDescription = "Open ${day.date}" }
+                ) {
+                    Column {
+                        Text(day.date, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        DayPlanner.weekday(gameId, day.date)?.let {
+                            Text(it.name.take(3).lowercase().replaceFirstChar(Char::uppercase), color = TextSecondary, fontSize = 12.sp)
                         }
                     }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        visitsByDate[day.date].orEmpty().forEach { RouteVisitRow(it, nameOf(it.arcana), showNote = !noSpoilers, onOpenLink) }
-                        if (day.date in p.dungeon) Hint(if (seriesId == "p3") "Evening kept for Tartarus" else "Kept for the dungeon")
-                        openByDate[day.date]?.let { open ->
-                            val time = if (open.size == 2) "Free all day" else if (open[0].evening) "Evening free" else "Daytime free"
-                            Hint("$time for stats, jobs or requests")
-                        }
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    visitsByDate[day.date].orEmpty().forEach { RouteVisitRow(it, nameOf(it.arcana), showNote = !noSpoilers, onOpenLink) }
+                    if (day.date in p.dungeon) Hint(if (seriesId == "p3") "Evening kept for Tartarus" else "Kept for the dungeon")
+                    openByDate[day.date]?.let { open ->
+                        val time = if (open.size == 2) "Free all day" else if (open[0].evening) "Evening free" else "Daytime free"
+                        Hint("$time for stats, jobs or requests")
                     }
                 }
             }
+        }
 
-            item(key = "finish") {
-                Text("When each one finishes", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 8.dp).asHeading())
+        item(key = "finish") {
+            Text("When each one finishes", color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(top = 8.dp).asHeading())
+        }
+        items(finishes, key = { "link-${it.arcana}" }) { link ->
+            val name = nameOf(link.arcana)
+            FinishRow(name ?: "Hidden link", finishText(link), late = link.finish == null, action = "Leave out".takeIf { name != null }) {
+                update(prefs.copy(skip = (prefs.skip + link.arcana).distinct()))
             }
-            items(finishes, key = { "link-${it.arcana}" }) { link ->
-                val name = nameOf(link.arcana)
-                FinishRow(name ?: "Hidden link", finishText(link), late = link.finish == null, action = "Leave out".takeIf { name != null }) {
-                    update(prefs.copy(skip = (prefs.skip + link.arcana).distinct()))
-                }
+        }
+        items(prefs.skip.distinct().filter { it in linkByArcana }, key = { "skip-$it" }) { arcana ->
+            FinishRow(nameOf(arcana) ?: "Hidden link", "Left out", late = false, action = "Put back") {
+                update(prefs.copy(skip = prefs.skip.filter { it != arcana }))
             }
-            items(prefs.skip.distinct().filter { it in linkByArcana }, key = { "skip-$it" }) { arcana ->
-                FinishRow(nameOf(arcana) ?: "Hidden link", "Left out", late = false, action = "Put back") {
-                    update(prefs.copy(skip = prefs.skip.filter { it != arcana }))
-                }
-            }
-            val story = p.noTime.mapNotNull { nameOf(it) }
-            if (story.isNotEmpty()) {
-                item(key = "story") { Hint("Not planned, because they follow the story or their own quest: ${story.joinToString("; ")}.") }
-            }
+        }
+        val story = p.noTime.mapNotNull { nameOf(it) }
+        if (story.isNotEmpty()) {
+            item(key = "story") { Hint("Not planned, because they follow the story or their own quest: ${story.joinToString("; ")}.") }
         }
     }
 }

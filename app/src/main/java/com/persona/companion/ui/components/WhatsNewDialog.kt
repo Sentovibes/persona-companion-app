@@ -36,7 +36,7 @@ private val changes = listOf(
         "New planners",
         listOf(
             Change("Calendar: every month of the game on one screen, with filters for deadlines, exams, unlocks and story days, and how many free days you have left. Open a game, Today & Links, then Calendar in the bottom bar."),
-            Change("Route planner: who to see on each day you have left, worked out from your own ranks. Open a game, Today & Links, then Route in the bottom bar."),
+            Change("Route planner: who to see on each day you have left, worked out from your own ranks. Open Calendar, then the Route tab."),
             Change("Build planner: plan a Persona's 8 skills for damage, healing or support at your level, and see where each skill comes from. Open any Persona and tap Plan a build."),
             Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
             Change("Boss team plan: for any boss, your best Personas for the fight and what to fuse next. Open a boss in Battle, Bosses."),

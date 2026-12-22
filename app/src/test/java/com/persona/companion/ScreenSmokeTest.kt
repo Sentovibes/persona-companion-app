@@ -181,7 +181,7 @@ class ScreenSmokeTest {
         prefs.setCurrentDay("p4g", "5/4")
         start()
         for ((series, game, day) in listOf(Triple("p5", "p5r", "7/13"), Triple("p4", "p4g", "5/4"))) {
-            open(Screen.RoutePlanner.createRoute(series, game))
+            open(Screen.GameCalendar.createRoute(series, game, route = true))
             compose.waitUntil(timeoutMillis = 60_000) {
                 compose.onAllNodesWithText("Route from your day, $day").fetchSemanticsNodes().isNotEmpty()
             }
@@ -195,6 +195,22 @@ class ScreenSmokeTest {
         }
     }
 
+    @Test
+    fun calendarHoldsTheRoute() {
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        prefs.setCurrentDay("p5r", "7/13")
+        org.junit.Assert.assertEquals(listOf("today", "calendar", "classroom", "links"),
+            GameSections.parts(com.persona.companion.navigation.GameSection.TODAY, "p5", "p5r").map { it.key })
+        start()
+        open(Screen.GameCalendar.createRoute("p5", "p5r"))
+        waitForText("July") // It opens on the month of your day
+        compose.onNodeWithText("Route").performClick()
+        waitForText("Route from your day, 7/13")
+        compose.onNodeWithText("Months").performClick()
+        waitForText("July")
+        compose.onNodeWithText("Route from your day", substring = true).assertDoesNotExist()
+    }
+
     /** A link saved as left out twice used to crash the Route screen every time its last rows were drawn. */
     @Test
     fun aLinkLeftOutTwiceShowsOnce() {
@@ -202,7 +218,7 @@ class ScreenSmokeTest {
         prefs.setCurrentDay("p5r", "7/13")
         prefs.setRoutePrefs("p5r", com.persona.companion.data.UserPreferences.RoutePrefs(skip = listOf("Moon", "Moon")))
         start()
-        open(Screen.RoutePlanner.createRoute("p5", "p5r"))
+        open(Screen.GameCalendar.createRoute("p5", "p5r", route = true))
         waitForText("Route from your day, 7/13")
         compose.onNode(androidx.compose.ui.test.hasScrollToNodeAction())
             .performScrollToNode(androidx.compose.ui.test.hasText("Put back", substring = true))
