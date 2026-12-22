@@ -25,20 +25,25 @@ class SkillViewModel(application: Application) : AndroidViewModel(application) {
     private val _cardSources = MutableStateFlow<Map<String, List<String>>>(emptyMap())
     val cardSources: StateFlow<Map<String, List<String>>> = _cardSources
 
-    private val _isLoading = MutableStateFlow(false)
+    // Loading from the start, so no screen says "nothing found" before it has looked
+    private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
     fun loadSkills(skillPath: String?, itemPath: String? = null) {
         if (skillPath == null) {
             _skills.value = emptyList()
+            _isLoading.value = false
             return
         }
 
         viewModelScope.launch {
             _isLoading.value = true
-            _skills.value = repository.getSkills(skillPath)
-            _cardSources.value = itemPath?.let { loadCardSources(it) }.orEmpty()
-            _isLoading.value = false
+            try {
+                _skills.value = repository.getSkills(skillPath)
+                _cardSources.value = itemPath?.let { loadCardSources(it) }.orEmpty()
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 

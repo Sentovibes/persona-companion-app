@@ -45,7 +45,7 @@ fun RecentlyViewedScreen(navController: NavController) {
     val tabs = listOf("Personas", "Enemies")
     
     // Load recent personas async
-    var recentPersonas by remember { mutableStateOf<List<Triple<String, String, Persona>>>(emptyList()) }
+    var recentPersonas by remember { mutableStateOf<List<Triple<String, String, Persona>>?>(null) }
     LaunchedEffect(Unit) {
         val items = userPrefs.getRecentPersonas()
         recentPersonas = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -61,7 +61,7 @@ fun RecentlyViewedScreen(navController: NavController) {
     }
 
     // Load recent enemies async
-    var recentEnemies by remember { mutableStateOf<List<Triple<String, String, Enemy>>>(emptyList()) }
+    var recentEnemies by remember { mutableStateOf<List<Triple<String, String, Enemy>>?>(null) }
     LaunchedEffect(Unit) {
         val items = userPrefs.getRecentEnemies()
         recentEnemies = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -108,7 +108,10 @@ fun RecentlyViewedScreen(navController: NavController) {
             
             when (selectedTab) {
                 0 -> {
-                    if (recentPersonas.isEmpty()) {
+                    val shown = recentPersonas
+                    if (shown == null) {
+                        // Still loading, and too quick for a spinner
+                    } else if (shown.isEmpty()) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
@@ -125,7 +128,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            items(recentPersonas) { (seriesId, gameId, persona) ->
+                            items(shown) { (seriesId, gameId, persona) ->
                                 val series = SeriesData.findSeries(seriesId)
                                 if (series != null) {
                                     PersonaRow(
@@ -143,7 +146,10 @@ fun RecentlyViewedScreen(navController: NavController) {
                     }
                 }
                 1 -> {
-                    if (recentEnemies.isEmpty()) {
+                    val shown = recentEnemies
+                    if (shown == null) {
+                        // Still loading, and too quick for a spinner
+                    } else if (shown.isEmpty()) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
@@ -160,7 +166,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            items(recentEnemies) { (seriesId, gameId, enemy) ->
+                            items(shown) { (seriesId, gameId, enemy) ->
                                 val revealKey = "${gameId}_${enemy.name}"
                                 val concealed = revealed[revealKey] != true && spoilerGuard.hidesBoss(gameId, enemy.name)
                                 EnemyRow(

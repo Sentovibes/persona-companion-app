@@ -43,7 +43,7 @@ fun FavoritesScreen(navController: NavController) {
     val tabs = listOf("Personas", "Enemies")
     
     // Load favorite personas async
-    var favoritePersonas by remember { mutableStateOf<List<Triple<String, String, Persona>>>(emptyList()) }
+    var favoritePersonas by remember { mutableStateOf<List<Triple<String, String, Persona>>?>(null) }
     LaunchedEffect(Unit) {
         val ids = userPrefs.getFavoritePersonas()
         favoritePersonas = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -63,7 +63,7 @@ fun FavoritesScreen(navController: NavController) {
     }
 
     // Load favorite enemies async
-    var favoriteEnemies by remember { mutableStateOf<List<Triple<String, String, Enemy>>>(emptyList()) }
+    var favoriteEnemies by remember { mutableStateOf<List<Triple<String, String, Enemy>>?>(null) }
     LaunchedEffect(Unit) {
         val ids = userPrefs.getFavoriteEnemies()
         favoriteEnemies = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -114,7 +114,10 @@ fun FavoritesScreen(navController: NavController) {
             
             when (selectedTab) {
                 0 -> {
-                    if (favoritePersonas.isEmpty()) {
+                    val shown = favoritePersonas
+                    if (shown == null) {
+                        // Still loading, and too quick for a spinner
+                    } else if (shown.isEmpty()) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
@@ -131,7 +134,7 @@ fun FavoritesScreen(navController: NavController) {
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            items(favoritePersonas) { (seriesId, gameId, persona) ->
+                            items(shown) { (seriesId, gameId, persona) ->
                                 val series = SeriesData.findSeries(seriesId)
                                 if (series != null) {
                                     PersonaRow(
@@ -149,7 +152,10 @@ fun FavoritesScreen(navController: NavController) {
                     }
                 }
                 1 -> {
-                    if (favoriteEnemies.isEmpty()) {
+                    val shown = favoriteEnemies
+                    if (shown == null) {
+                        // Still loading, and too quick for a spinner
+                    } else if (shown.isEmpty()) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
@@ -166,7 +172,7 @@ fun FavoritesScreen(navController: NavController) {
                             contentPadding = PaddingValues(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            items(favoriteEnemies) { (seriesId, gameId, enemy) ->
+                            items(shown) { (seriesId, gameId, enemy) ->
                                 val revealKey = "${gameId}_${enemy.name}"
                                 val concealed = revealed[revealKey] != true && spoilerGuard.hidesBoss(gameId, enemy.name)
                                 EnemyRow(

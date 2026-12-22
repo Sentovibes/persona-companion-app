@@ -53,6 +53,7 @@ class CloudSyncManager(context: Context) {
         val res = request("POST", "/api/v1/vault", body = """{"backup":$backup}""")
         val key = res.str("syncKey") ?: throw IOException("The server did not return a Sync Key.")
         saveLink(key, res.int("version"))
+        rememberSettings(JsonParser.parseString(backup).asJsonObject)
         Outcome.Success("Cloud vault created. Your Sync Key works in the web app and AI assistants too.")
     }
 
@@ -62,7 +63,7 @@ class CloudSyncManager(context: Context) {
         if (!SYNC_KEY.matches(key)) return@guarded Outcome.Failure("A Sync Key starts with pc_ followed by 36 letters and digits.")
         // Read first, so a mistyped key is never saved
         val existing = request("GET", "/api/v1/vault/backup", key = key)
-        prefs.edit().putString(KEY_SYNC, key).apply()
+        prefs.edit().putString(KEY_SYNC, key).remove(KEY_SETTINGS).apply()
         // Take the vault's settings before sending this device's, which may still be the defaults
         existing.get("backup")?.takeIf { it.isJsonObject }?.let { UserDataBackupManager.importFromJson(appContext, it.asJsonObject).getOrThrow() }
         syncLocked()
@@ -97,18 +98,21 @@ class CloudSyncManager(context: Context) {
 
     /** Forgets the key on this device. The vault and this device's progress are both kept. */
     fun disconnect() {
-        prefs.edit().remove(KEY_SYNC).remove(KEY_LAST_SYNC).remove(KEY_VERSION).apply()
+        prefs.edit().remove(KEY_SYNC).remove(KEY_LAST_SYNC).remove(KEY_VERSION).remove(KEY_SETTINGS).apply()
     }
 
     private fun syncKey(): String? = prefs.getString(KEY_SYNC, null)
 
     private suspend fun syncLocked(): Outcome {
         val key = syncKey() ?: return Outcome.Failure("Link a cloud vault first.")
-        val pushed = request("POST", "/api/v1/vault/backup", key = key, body = """{"backup":${backupJson()}}""")
+        val mine = JsonParser.parseString(backupJson()).asJsonObject
+        val last = prefs.getString(KEY_SETTINGS, null)?.let { runCatching { JsonParser.parseString(it).asJsonObject }.getOrNull() }
+        val pushed = request("POST", "/api/v1/vault/backup", key = key, body = """{"backup":${withoutUnchangedSettings(mine, last)}}""")
         val pulled = request("GET", "/api/v1/vault/backup", key = key)
         val backup = pulled.getAsJsonObject("backup") ?: throw IOException("The vault returned no backup.")
         val summary = UserDataBackupManager.importFromJson(appContext, backup).getOrThrow()
         saveLink(key, pulled.int("version"))
+        rememberSettings(JsonParser.parseString(backupJson()).asJsonObject)
         val skipped = if (summary.skippedPlaythroughs.isEmpty()) "" else
             " Some playthroughs did not fit on this device: ${summary.skippedPlaythroughs.joinToString(", ")}."
         val leftOut = pushed.get("skippedPlaythroughs")?.takeIf { it.isJsonArray }?.asJsonArray?.toList().orEmpty()
@@ -116,6 +120,9 @@ class CloudSyncManager(context: Context) {
         val notStored = if (leftOut.isEmpty()) "" else " The cloud is full for some games, so these playthroughs were not stored: ${leftOut.joinToString(", ")}."
         return Outcome.Success("Synced with your cloud vault.$skipped$notStored")
     }
+
+    private fun rememberSettings(backup: JsonObject) =
+        prefs.edit().putString(KEY_SETTINGS, settingsOf(backup).toString()).apply()
 
     private suspend fun backupJson(): String = UserDataBackupManager.exportToJson(appContext)
 
@@ -192,6 +199,27 @@ class CloudSyncManager(context: Context) {
         private const val KEY_LAST_SYNC = "last_synced_at"
         private const val KEY_VERSION = "vault_version"
         private const val KEY_AUTO = "auto_sync"
+        private const val KEY_SETTINGS = "synced_settings"
+        private val SETTINGS = listOf("preferences", "personaBuilds", "plannerLevels")
+
+        private fun settingsOf(backup: JsonObject) = JsonObject().apply {
+            SETTINGS.forEach { group -> backup.get(group)?.takeIf { it.isJsonObject }?.let { add(group, it) } }
+        }
+
+        /**
+         * The backup without settings that are the same as at the [last] sync, so a device that was away for a while
+         * does not undo what was changed on another one. The vault keeps its own value for anything left out. The P3P
+         * protagonist always goes along, because it tells the vault whose Social Links these are.
+         */
+        internal fun withoutUnchangedSettings(backup: JsonObject, last: JsonObject?): JsonObject {
+            val out = backup.deepCopy()
+            SETTINGS.forEach { group ->
+                val now = out.get(group)?.takeIf { it.isJsonObject }?.asJsonObject ?: return@forEach
+                val before = last?.get(group)?.takeIf { it.isJsonObject }?.asJsonObject ?: return@forEach
+                now.keySet().toList().forEach { if (it != "p3p_protagonist" && now.get(it) == before.get(it)) now.remove(it) }
+            }
+            return out
+        }
         private const val AUTO_INTERVAL_MS = 6 * 60 * 60 * 1000L
         private val SYNC_KEY = Regex("^pc_[a-f0-9]{36}$")
 

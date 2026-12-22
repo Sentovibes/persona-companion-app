@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 data class EnemyListState(
     val enemies: List<Enemy> = emptyList(),
     val filtered: List<Enemy> = emptyList(),
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val errorMessage: String? = null,
     val filters: EnemyFilters = EnemyFilters(),
     val favorites: Set<String> = emptySet(),

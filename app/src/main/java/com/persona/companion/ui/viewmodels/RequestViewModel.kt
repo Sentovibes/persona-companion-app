@@ -48,17 +48,24 @@ class RequestViewModel(application: Application) : AndroidViewModel(application)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _isLoading = MutableStateFlow(false)
+    // Loading from the start, so no screen says "nothing found" before it has looked
+    private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
     fun loadRequests(gameId: String, requestPath: String?, aigisRequestPath: String? = null) {
         _currentGameId.value = gameId
-        if (requestPath == null) return
+        if (requestPath == null) {
+            _isLoading.value = false
+            return
+        }
 
         viewModelScope.launch {
             _isLoading.value = true
-            repository.syncRequestsIfNeeded(gameId, requestPath, aigisRequestPath)
-            _isLoading.value = false
+            try {
+                repository.syncRequestsIfNeeded(gameId, requestPath, aigisRequestPath)
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 

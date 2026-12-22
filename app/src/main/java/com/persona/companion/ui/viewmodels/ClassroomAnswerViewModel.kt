@@ -16,7 +16,8 @@ class ClassroomAnswerViewModel(application: Application) : AndroidViewModel(appl
     private val _classroomData = MutableStateFlow<ClassroomData?>(null)
     val classroomData: StateFlow<ClassroomData?> = _classroomData.asStateFlow()
     
-    private val _isLoading = MutableStateFlow(false)
+    // Loading from the start, so no screen says "nothing found" before it has looked
+    private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
     
     private val _error = MutableStateFlow<String?>(null)

@@ -3088,6 +3088,34 @@ function openCloudSyncDialog() {
     if (typeof A11y !== 'undefined') A11y.openDialog(dialog);
 }
 
+const SYNCED_SETTINGS = ['preferences', 'personaBuilds', 'plannerLevels'];
+
+/**
+ * The backup without settings that are the same as at the last push or pull with this key, so a browser that was
+ * away for a while does not undo what was changed on another device. The vault keeps its own value for anything
+ * left out. The P3P protagonist always goes along, because it tells the vault whose Social Links these are.
+ */
+function withoutUnchangedSettings(backup, last) {
+    const out = { ...backup };
+    for (const group of SYNCED_SETTINGS) {
+        if (!out[group] || !last?.[group]) continue;
+        out[group] = Object.fromEntries(Object.entries(out[group])
+            .filter(([k, v]) => k === 'p3p_protagonist' || JSON.stringify(v) !== JSON.stringify(last[group][k])));
+    }
+    return out;
+}
+
+function rememberSyncedSettings(key, backup) {
+    saveLocal('cloud_sync_settings', JSON.stringify({ key, ...Object.fromEntries(SYNCED_SETTINGS.map(g => [g, backup[g] || {}])) }));
+}
+
+function lastSyncedSettings(key) {
+    try {
+        const last = JSON.parse(localStorage.getItem('cloud_sync_settings') || 'null');
+        return last && last.key === key ? last : null;
+    } catch { return null; }
+}
+
 async function cloudSyncAction(mode) {
     const urlInput = document.getElementById('cloudSyncUrl');
     const keyInput = document.getElementById('cloudSyncKey');
@@ -3114,6 +3142,7 @@ async function cloudSyncAction(mode) {
             key = data.syncKey;
             if (keyInput) keyInput.value = key;
             saveLocal('cloud_sync_key', key);
+            rememberSyncedSettings(key, backup);
             setStatus(`Created Vault! Save your key: ${key}`);
         } else if (mode === 'push') {
             if (!key) { setStatus('Paste your pc_... Sync Key or click "New Key & Push".'); return; }
@@ -3122,10 +3151,11 @@ async function cloudSyncAction(mode) {
             const res = await fetch(`${base}/api/v1/vault/backup`, {
                 method: 'POST',
                 headers: { 'content-type': 'application/json', 'x-vault-key': key },
-                body: JSON.stringify({ backup })
+                body: JSON.stringify({ backup: withoutUnchangedSettings(backup, lastSyncedSettings(key)) })
             });
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+            rememberSyncedSettings(key, backup);
             const leftOut = (data.skippedPlaythroughs || []).map(s => s.name).join(', ');
             setStatus(`Synced to Cloud Vault (v${data.version || 1}).${leftOut ? ` The cloud is full for some games, so these playthroughs were not stored: ${leftOut}.` : ''}`);
         } else if (mode === 'delete') {
@@ -3136,6 +3166,7 @@ async function cloudSyncAction(mode) {
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
             localStorage.removeItem('cloud_sync_key');
+            localStorage.removeItem('cloud_sync_settings');
             if (keyInput) keyInput.value = '';
             setStatus('Cloud vault deleted. Progress in this browser is unchanged.');
         } else if (mode === 'pull') {
@@ -3148,6 +3179,7 @@ async function cloudSyncAction(mode) {
             const data = await res.json();
             if (!res.ok || !data.backup) throw new Error(data.error || `HTTP ${res.status}`);
             const count = await applyWebBackupData(data.backup);
+            rememberSyncedSettings(key, await buildWebBackupData());
             setStatus(`Pulled & merged ${count} records from Cloud Vault (v${data.version || 1}).`);
         }
     } catch (err) {

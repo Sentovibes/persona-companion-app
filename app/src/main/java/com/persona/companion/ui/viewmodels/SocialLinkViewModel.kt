@@ -17,7 +17,8 @@ class SocialLinkViewModel(application: Application) : AndroidViewModel(applicati
     private val _socialLinksData = MutableStateFlow<SocialLinksData?>(null)
     val socialLinksData: StateFlow<SocialLinksData?> = _socialLinksData.asStateFlow()
     
-    private val _isLoading = MutableStateFlow(false)
+    // Loading from the start, so no screen says "nothing found" before it has looked
+    private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
     
     private val _error = MutableStateFlow<String?>(null)

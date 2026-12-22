@@ -33,19 +33,24 @@ class ItemViewModel(application: Application) : AndroidViewModel(application) {
         items.filter { settings.showEpisodeAigis || it.episodeAigis != true }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _isLoading = MutableStateFlow(false)
+    // Loading from the start, so no screen says "nothing found" before it has looked
+    private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
     fun loadItems(gameId: String, itemPath: String?, aigisItemPath: String? = null) {
         if (itemPath == null) {
             _items.value = emptyList()
+            _isLoading.value = false
             return
         }
 
         viewModelScope.launch {
             _isLoading.value = true
-            _items.value = repository.getItems(gameId, itemPath, aigisItemPath)
-            _isLoading.value = false
+            try {
+                _items.value = repository.getItems(gameId, itemPath, aigisItemPath)
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 
