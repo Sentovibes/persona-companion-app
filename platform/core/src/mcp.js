@@ -187,6 +187,9 @@ function buildPromptMessages(name, args = {}) {
   return null;
 }
 
+/** Most JSON-RPC messages accepted in one batch. */
+export const MAX_BATCH_REQUESTS = 20;
+
 /**
  * Stateless MCP JSON-RPC 2.0 handler (Streamable HTTP & stdio compatible).
  * Supports Tools (with MCP annotations), Resources, and Prompts with zero in-memory session state
@@ -198,9 +201,20 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
   }
 
   if (Array.isArray(msg)) {
+    // One request may not stand in for an unlimited number of tool calls
+    if (msg.length > MAX_BATCH_REQUESTS) {
+      return {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: `Batch too large: ${msg.length} messages, at most ${MAX_BATCH_REQUESTS} are accepted in one request.` }
+      };
+    }
     const replies = [];
     for (const item of msg) {
-      const r = await handleMcpMessage(toolkit, item, ctx);
+      // A batch inside a batch is not a JSON-RPC message
+      const r = Array.isArray(item)
+        ? { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } }
+        : await handleMcpMessage(toolkit, item, ctx);
       if (r !== null) replies.push(r);
     }
     return replies.length ? replies : null;
@@ -256,7 +270,7 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
 
     if (method === 'tools/call') {
       const toolName = params?.name;
-      const toolArgs = params?.arguments || {};
+      const toolArgs = params?.arguments && typeof params.arguments === 'object' && !Array.isArray(params.arguments) ? params.arguments : {};
       if (!toolkit.definitions.some(t => t.name === toolName)) {
         return { jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown tool: ${toolName}` } };
       }
@@ -264,8 +278,9 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
       try {
         data = await toolkit.callTool(toolName, toolArgs, ctx);
       } catch (err) {
-        // Tool failures are results the model can read and recover from, not protocol errors
-        data = { error: err?.message || 'Tool failed.' };
+        // Tool failures are results the model can read and recover from, not protocol errors.
+        // Only messages written for the caller are passed on; anything else may describe the server's insides.
+        data = { error: err?.status ? err.message : 'Tool failed.' };
       }
       const isError = Boolean(data && typeof data === 'object' && data.error);
       return {
@@ -377,7 +392,7 @@ export async function handleMcpMessage(toolkit, msg, ctx = {}) {
     return {
       jsonrpc: '2.0',
       id,
-      error: { code: -32603, message: err?.message || 'Internal error' }
+      error: { code: -32603, message: err?.status ? err.message : 'Internal error' }
     };
   }
 }

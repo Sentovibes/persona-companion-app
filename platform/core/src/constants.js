@@ -152,6 +152,16 @@ export function seriesOf(gameId) {
   return null;
 }
 
+/**
+ * An error whose message is written for the caller, with the HTTP status to answer with.
+ * Errors thrown without a status are bugs or outages: the servers log them and answer with a generic message.
+ */
+export function clientError(message, status = 400) {
+  const err = new Error(message);
+  err.status = status;
+  return err;
+}
+
 // Enemy files use a different code set from Persona files: r = Resist, p = Repel
 // (Persona files: s = Resist, r = Repel).
 export const ENEMY_RESIST_LABELS = { w: 'Wk', s: 'Rs', r: 'Rs', n: 'Nu', p: 'Rp', d: 'Dr', '-': '-' };

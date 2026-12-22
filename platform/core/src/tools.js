@@ -1,4 +1,4 @@
-import { ELEMENTS, GAME_LABELS, SPOILER_BOSS_REGEX, VALID_GAMES, decodeEnemyResists, decodeResists, normalizeGameId, seriesOf } from './constants.js';
+import { ELEMENTS, GAME_LABELS, SPOILER_BOSS_REGEX, VALID_GAMES, clientError, decodeEnemyResists, decodeResists, normalizeGameId, seriesOf } from './constants.js';
 import { filterCompendiumMap, isDlcPersona, resolveIncludeDlc } from './dlc.js';
 import {
   buildFusionTree,
@@ -25,6 +25,8 @@ import { buildTrace } from './provenance.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
+// A list argument sent as one name, or as something that is not a list at all
+const asList = v => (Array.isArray(v) ? v : (typeof v === 'string' && v.trim() ? [v] : []));
 const stripDiacritics = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const normText = s => stripDiacritics(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').trim().toLowerCase();
 const looseNorm = s => normText(s).replace(/[^a-z0-9]/g, '');
@@ -47,51 +49,9 @@ const PERSONA_ALIASES = {
   'ino picaro': 'izanagi-no-okami picaro'
 };
 
-const LINK_ALIASES = {
-  akechi: 'justice',
-  goro: 'justice',
-  ryuji: 'chariot',
-  ann: 'lovers',
-  yusuke: 'emperor',
-  makoto: 'priestess',
-  futaba: 'hermit',
-  haru: 'empress',
-  sojiro: 'hierophant',
-  takemi: 'death',
-  kawakami: 'temperance',
-  hifumi: 'star',
-  mishima: 'moon',
-  yoshida: 'sun',
-  shinya: 'tower',
-  iwai: 'hanged man',
-  chihaya: 'fortune',
-  ohya: 'devil',
-  maruki: 'councillor',
-  sumire: 'faith',
-  kasumi: 'faith',
-  yukari: 'lovers',
-  mitsuru: 'empress',
-  aigis: 'aeon',
-  fuuka: 'priestess',
-  akihiko: 'star',
-  junpei: 'magician',
-  adachi: 'jester',
-  naoto: 'fortune',
-  yosuke: 'magician',
-  chie: 'chariot',
-  yukiko: 'priestess',
-  kanji: 'emperor',
-  rise: 'lovers',
-  dojima: 'hierophant',
-  nanako: 'justice',
-  marie: 'aeon'
-};
-
-export function resolveQueryAlias(query, kind = 'persona') {
+export function resolveQueryAlias(query) {
   const q = normText(query);
   const lq = looseNorm(query);
-  if (kind === 'link') return LINK_ALIASES[q] || LINK_ALIASES[lq] || query;
-  if (kind === 'any') return PERSONA_ALIASES[q] || PERSONA_ALIASES[lq] || LINK_ALIASES[q] || LINK_ALIASES[lq] || query;
   return PERSONA_ALIASES[q] || PERSONA_ALIASES[lq] || query;
 }
 
@@ -137,34 +97,115 @@ const P3P_LINK_CHARACTERS = {
   }
 };
 
-function findP3pCharacterArcana(query, routeKey) {
-  const q = normText(query);
-  if (!q || q.length < 2) return null;
-  const map = P3P_LINK_CHARACTERS[routeKey] || {};
-  for (const [arcana, charName] of Object.entries(map)) {
-    const cn = normText(charName);
-    if (cn === q) return { arcana, character: charName };
-    const tokens = cn.split(/[^a-z0-9]+/).filter(Boolean);
-    if (tokens.includes(q)) return { arcana, character: charName };
-  }
-  return null;
+// Names players use for a character that are not part of the name the game lists, per series
+const LINK_NICKNAMES = {
+  p5: { sumire: 'Faith', twins: 'Strength', wardens: 'Strength' }
+};
+
+/** The Social Link characters of one game, by Arcana. Persona 3 Portable has a set for each protagonist. */
+function linkCharactersFor(game, femc = false) {
+  return game === 'p3p' ? P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'] : (LINK_CHARACTERS[game] || {});
 }
 
-function findByName(mapOrList, query, nameOf = x => x.name, aliasKind = 'persona') {
-  const resolved = resolveQueryAlias(query, aliasKind);
-  const q = normText(resolved);
-  const lq = looseNorm(resolved);
-  if (!q) return null;
-  if (!Array.isArray(mapOrList)) {
-    const entries = Object.entries(mapOrList);
-    const exact = entries.find(([k]) => normText(k) === q || (lq.length > 0 && looseNorm(k) === lq));
-    if (exact) return { name: exact[0], ...exact[1] };
-    const partial = entries.find(([k]) => normText(k).includes(q) || (lq.length >= 2 && looseNorm(k).includes(lq)));
-    return partial ? { name: partial[0], ...partial[1] } : null;
+const nameWords = text => normText(text).split(/[^a-z0-9]+/).filter(Boolean);
+
+/**
+ * Characters of one game that a query names: the full name, a nickname, or some of the words of the name
+ * ("Akechi", "Goro Akechi", "Dojima" for both Dojimas). Never a character of another game.
+ */
+function matchLinkCharacters(table, query, nicknames = {}) {
+  const q = normText(query), lq = looseNorm(query);
+  if (lq.length < 2) return [];
+  const rows = Object.entries(table).map(([arcana, character]) => ({ arcana, character }));
+  const full = rows.filter(r => normText(r.character) === q || looseNorm(r.character) === lq);
+  if (full.length) return full;
+  const nick = nicknames[q] || nicknames[lq];
+  if (nick && table[nick]) return [{ arcana: nick, character: table[nick] }];
+  const words = nameWords(query);
+  return rows.filter(r => {
+    const inName = nameWords(r.character);
+    return words.every(w => inName.includes(w));
+  });
+}
+
+/**
+ * Finds the Social Link / Confidant a player means, among the links one game really has (`arcanaKeys`).
+ * Answers { arcana, character, others } where `others` are further links the same words fit,
+ * { error } when the link belongs to the other P3P route or to the Golden / Royal version, or null.
+ */
+function resolveLinkQuery(game, femc, query, arcanaKeys) {
+  const rawQ = normText(query);
+  const normQ = normArcana(query);
+  if (!rawQ) return null;
+  const table = linkCharactersFor(game, femc);
+  const keyOf = arcana => arcanaKeys.find(k => k === arcana) || arcanaKeys.find(k => normArcana(k) === normArcana(arcana));
+  const withCharacter = key => ({ arcana: key, character: Object.entries(table).find(([a]) => keyOf(a) === key)?.[1] });
+  const pick = keys => ({ ...withCharacter(keys[0]), others: keys.slice(1).map(withCharacter) });
+
+  const exact = arcanaKeys.find(k => normText(k) === rawQ || (normQ && normArcana(k) === normQ));
+  if (exact) return pick([exact]);
+
+  const nicknames = LINK_NICKNAMES[seriesOf(game)] || {};
+  const named = matchLinkCharacters(table, query, nicknames);
+  const namedHere = [...new Set(named.map(m => keyOf(m.arcana)).filter(Boolean))];
+  if (namedHere.length) return pick(namedHere);
+
+  if (game === 'p3p') {
+    const other = matchLinkCharacters(linkCharactersFor(game, !femc), query)[0];
+    if (other && table[other.arcana] !== other.character) {
+      return { error: `"${other.character}" (${other.arcana}) is exclusive to the Persona 3 Portable ${femc ? 'Male' : 'Female (FeMC)'} Protagonist route. Pass femc: ${!femc} to view.` };
+    }
   }
-  return mapOrList.find(x => normText(nameOf(x)) === q || (lq.length > 0 && looseNorm(nameOf(x)) === lq))
-    || mapOrList.find(x => normText(nameOf(x)).includes(q) || (lq.length >= 2 && looseNorm(nameOf(x)).includes(lq)))
-    || null;
+  // Links that only the Golden / Royal version has, asked for by Arcana or by character
+  if (game === 'p4' && (/^(aeon|jester|hunger)$/.test(normQ) || named.length)) {
+    return { error: `"${query}" is exclusive to Persona 4 Golden. Use game: "p4g" to view.` };
+  }
+  if (game === 'p5' && (/^(faith|councillor)$/.test(normQ) || named.length)) {
+    return { error: `"${query}" is exclusive to Persona 5 Royal. Use game: "p5r" to view.` };
+  }
+
+  // Part of an Arcana name: "Strength" for P4's "Strength (Basketball)" and "Strength (Soccer)", "Hanged" for "Hanged Man"
+  const words = nameWords(query);
+  const partial = words.length ? arcanaKeys.filter(k => {
+    const inKey = nameWords(k);
+    return words.every(w => inKey.includes(w));
+  }) : [];
+  return partial.length ? pick(partial) : null;
+}
+
+/**
+ * Looks a name up in a list or a name-keyed map. The same name always wins over a name that only
+ * contains the words, and the name as typed is tried before a nickname for it.
+ * Answers { hit, exact }: `exact` is false when the hit is only the first name containing the query.
+ */
+function findNamed(mapOrList, query, nameOf = x => x.name) {
+  const rows = Array.isArray(mapOrList)
+    ? mapOrList.map(x => ({ name: nameOf(x), value: x }))
+    : Object.entries(mapOrList).map(([k, v]) => ({ name: k, value: { name: k, ...v } }));
+  const tries = [...new Set([String(query ?? ''), String(resolveQueryAlias(query) ?? '')])]
+    .map(text => ({ q: normText(text), lq: looseNorm(text) }))
+    .filter(t => t.q);
+  for (const { q, lq } of tries) {
+    const same = rows.find(r => normText(r.name) === q || (lq.length > 0 && looseNorm(r.name) === lq));
+    if (same) return { hit: same.value, exact: true };
+  }
+  // A nickname stands for one name, so only what it stands for is searched for inside other names
+  const { q, lq } = tries[tries.length - 1] || {};
+  const partial = q && rows.find(r => normText(r.name).includes(q) || (lq.length >= 2 && looseNorm(r.name).includes(lq)));
+  return partial ? { hit: partial.value, exact: false } : { hit: null, exact: false };
+}
+
+function findByName(mapOrList, query, nameOf = x => x.name) {
+  return findNamed(mapOrList, query, nameOf).hit;
+}
+
+/** What a tool adds to its answer when the name it found is not the name that was asked for. */
+function partialMatchFields(found, query, what, gameId) {
+  if (!found.hit || found.exact) return {};
+  return {
+    matchedBy: 'partial',
+    note: `No ${what} is called "${String(query).slice(0, 80)}" in ${GAME_LABELS[gameId]}. This is the closest name: "${found.hit.name}".`
+  };
 }
 
 /** Handles P4/P4G "Shadow Yukiko" <-> "Yukiko's Shadow" naming differences across enemies & boss_guides. */
@@ -178,12 +219,151 @@ function bossQueryVariants(query) {
   return [...new Set(variants.filter(Boolean))];
 }
 
-function findBossEntry(list, query) {
-  for (const variant of bossQueryVariants(query)) {
-    const found = findByName(list, variant);
-    if (found) return found;
+/**
+ * The names in an enemy name or a boss guide title, each as a list of words.
+ * "Shadow Kanji, Nice Guy & Tough Guy" has three; "Black Mask (Goro Akechi)" has one main name and one
+ * in brackets. "Yukiko's Shadow" reads as "Shadow Yukiko", and a count such as "x3" is dropped.
+ */
+function fightNames(title) {
+  const text = normText(title).replace(/\s+x\d+\b/g, '');
+  const words = part => (part.trim().replace(/^(.+?)'s\s+shadow$/, 'shadow $1').match(/[a-z0-9]+/g) || []).join(' ');
+  const split = part => part.split(/\s*(?:&|\/|,|\band\b)\s*/).map(words).filter(Boolean);
+  return {
+    main: split(text.replace(/\([^)]*\)/g, ' ')),
+    inBrackets: [...text.matchAll(/\(([^)]*)\)/g)].flatMap(m => split(m[1]))
+  };
+}
+
+const isWordRun = (short, long) => ` ${long} `.includes(` ${short} `);
+
+/**
+ * How surely an enemy entry and a boss guide are the same fight, going by their names:
+ * 3 the same name, 2 the enemy's name is the guide's name in brackets, 1 one name is whole words of
+ * the other ("Jin" and "Jin Shirato"), 0 no relation ("Ose" and "Jose").
+ */
+function fightLink(enemy, guide) {
+  const e = fightNames(enemy.name).main, g = fightNames(guide.name);
+  if (e.some(n => g.main.includes(n))) return 3;
+  if (e.some(n => g.inBrackets.includes(n))) return 2;
+  if (e.some(n => g.main.some(m => isWordRun(n, m) || isWordRun(m, n)))) return 1;
+  // A boss the guide names in passing, at the guide's own level: "Marie" and "Kusumi-no-Okami (Marie's Hollow Forest Boss)"
+  if (isBossEntry(enemy) && levelGap(enemy, guide) === 0 && e.some(n => g.inBrackets.some(m => isWordRun(n, m)))) return 1;
+  return 0;
+}
+
+const levelGap = (a, b) => (Number.isFinite(Number(a?.level)) && Number.isFinite(Number(b?.level)) ? Math.abs(Number(a.level) - Number(b.level)) : 999);
+const isBossEntry = e => Boolean(e?.isBoss || e?.isMiniBoss);
+
+/**
+ * Whether a guide is about this enemy entry. The guide belongs to the entry that fits it best,
+ * so a roaming Shadow that shares a boss's name gets none, and a boss fought twice is told apart by level.
+ */
+function guideFitsEnemy(enemy, guide, enemies) {
+  const link = fightLink(enemy, guide);
+  if (!link) return false;
+  return !enemies.some(other => {
+    if (other === enemy || !sameFightName(other, enemy, guide)) return false;
+    const otherLink = fightLink(other, guide);
+    if (otherLink !== link) return otherLink > link;
+    if (isBossEntry(other) !== isBossEntry(enemy)) return isBossEntry(other);
+    return levelGap(other, guide) < levelGap(enemy, guide);
+  });
+}
+
+/** The guide written for this enemy's fight, or null. */
+function guideForEnemy(enemy, enemies, guides) {
+  return guides
+    .map(guide => ({ guide, link: fightLink(enemy, guide) }))
+    .filter(x => x.link > 0)
+    .sort((a, b) => b.link - a.link || levelGap(enemy, a.guide) - levelGap(enemy, b.guide))
+    .find(x => guideFitsEnemy(enemy, x.guide, enemies))?.guide || null;
+}
+
+/** Whether two enemies stand for the same name of a guide (two members of one fight are not rivals). */
+function sameFightName(a, b, guide) {
+  const g = fightNames(guide.name), all = [...g.main, ...g.inBrackets];
+  const fits = (enemy, name) => fightNames(enemy.name).main.some(n => n === name || isWordRun(n, name) || isWordRun(name, n));
+  return all.some(name => fits(a, name) && fits(b, name));
+}
+
+/** The enemy entry a guide is about, or null when the enemy list has none that another guide does not cover better. */
+function enemyForGuide(guide, enemies, guides) {
+  // Two guides for one entry ("Elizabeth" and "Theodore" for "Elizabeth / Theodore") both keep it
+  const isOwnGuide = (enemy, link) => {
+    const best = guideForEnemy(enemy, enemies, guides);
+    return best === guide || (fightLink(enemy, best) === link && levelGap(enemy, best) === levelGap(enemy, guide));
+  };
+  return enemies
+    .map(enemy => ({ enemy, link: fightLink(enemy, guide) }))
+    .filter(x => x.link > 0)
+    .sort((a, b) => b.link - a.link || Number(isBossEntry(b.enemy)) - Number(isBossEntry(a.enemy)) || levelGap(a.enemy, guide) - levelGap(b.enemy, guide))
+    .find(x => guideFitsEnemy(x.enemy, guide, enemies) && isOwnGuide(x.enemy, x.link))?.enemy || null;
+}
+
+const areaOf = enemy => enemy?.area || enemy?.location || '';
+
+/**
+ * Finds the enemy entry and the boss guide a player means.
+ * The same name beats a name that only contains the words. When several enemies share the name the first
+ * is taken, unless `area` picks another, and the rest are listed in `others`. The enemy and the guide are
+ * only returned together when they are the same fight.
+ * `exact` is false when nothing has the name asked for and the closest one is answered instead.
+ */
+function findFight(enemies, guides, query, { area = '' } = {}) {
+  const variants = bossQueryVariants(query).map(v => ({ q: normText(v), lq: looseNorm(v) })).filter(v => v.q);
+  const first = pickRows => {
+    for (const v of variants) {
+      const rows = pickRows(v);
+      if (rows.length) return rows;
+    }
+    return [];
+  };
+  const isName = (name, v) => normText(name) === v.q || (v.lq.length > 0 && looseNorm(name) === v.lq);
+  const hasWords = (name, v) => normText(name).includes(v.q) || (v.lq.length >= 2 && looseNorm(name).includes(v.lq));
+
+  let sameName = first(v => enemies.filter(e => isName(e.name, v)));
+  const closeEnemy = sameName.length ? null : first(v => enemies.filter(e => hasWords(e.name, v)).slice(0, 1))[0] || null;
+  const titled = first(v => guides.filter(g => isName(g.name, v)))[0]
+    || first(v => guides.filter(g => {
+      const names = fightNames(g.name), asked = fightNames(v.q).main;
+      return asked.length > 0 && asked.every(n => names.main.includes(n) || names.inBrackets.includes(n));
+    }))[0] || null;
+  const closeGuide = titled ? null : first(v => guides.filter(g => hasWords(g.name, v)).slice(0, 1))[0] || null;
+
+  let areaMissed = false;
+  const wantArea = normText(area);
+  if (wantArea && sameName.length > 1) {
+    const inArea = sameName.filter(e => normText(areaOf(e)) === wantArea);
+    const nearArea = inArea.length ? inArea : sameName.filter(e => normText(areaOf(e)).includes(wantArea));
+    if (nearArea.length) sameName = [...nearArea, ...sameName.filter(e => !nearArea.includes(e))];
+    else areaMissed = true;
   }
-  return null;
+
+  const others = sameName.slice(1);
+  if (sameName.length) {
+    return { enemy: sameName[0], guide: guideForEnemy(sameName[0], enemies, guides), exact: true, others, areaMissed };
+  }
+  if (titled) return { enemy: enemyForGuide(titled, enemies, guides), guide: titled, exact: true, others, areaMissed };
+  if (closeEnemy) return { enemy: closeEnemy, guide: guideForEnemy(closeEnemy, enemies, guides), exact: false, others, areaMissed };
+  if (closeGuide) return { enemy: enemyForGuide(closeGuide, enemies, guides), guide: closeGuide, exact: false, others, areaMissed };
+  return { enemy: null, guide: null, exact: false, others, areaMissed };
+}
+
+/** What the lookup tools add to an answer about how the name was matched. */
+function fightMatchFields(found, query, gameId) {
+  const notes = [];
+  const out = {};
+  if (!found.exact && (found.enemy || found.guide)) {
+    out.matchedBy = 'partial';
+    notes.push(`No enemy or boss is called "${String(query).slice(0, 80)}" in ${GAME_LABELS[gameId]}. This is the closest name: "${found.enemy?.name || found.guide?.name}".`);
+  }
+  if (found.others.length) {
+    out.otherMatches = found.others.slice(0, 12).map(e => ({ name: e.name, area: areaOf(e), level: e.level }));
+    notes.push(`${found.others.length + 1} enemies are called "${found.enemy.name}". This is the one in ${areaOf(found.enemy) || 'an unlisted area'}; pass area to see another.`);
+  }
+  if (found.areaMissed) notes.push('None of them is in the area that was asked for.');
+  if (notes.length) out.note = notes.join(' ');
+  return out;
 }
 
 function formatAffinitiesSummary(aff) {
@@ -303,7 +483,7 @@ const AIGIS_METIS_RECIPES = [
 const ELEMENT_ALIASES = {
   p3: { physical: ['Slash', 'Strike', 'Pierce'], phys: ['Slash', 'Strike', 'Pierce'], electric: ['Elec'], bless: ['Light'], curse: ['Dark'] },
   p4: { physical: ['Phys'], slash: ['Phys'], strike: ['Phys'], pierce: ['Phys'], electric: ['Elec'], bless: ['Light'], curse: ['Dark'] },
-  p5: { physical: ['Phys'], slash: ['Phys'], strike: ['Phys'], electric: ['Elec'], light: ['Bless'], dark: ['Curse'] }
+  p5: { physical: ['Phys'], slash: ['Phys'], strike: ['Phys'], electric: ['Elec'], light: ['Bless'], dark: ['Curse'], nuclear: ['Nuke'], psychic: ['Psy'] }
 };
 
 export function elementsInText(gameId, text) {
@@ -419,6 +599,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         name: { type: 'string', description: 'Enemy or boss name' },
+        area: { type: 'string', description: 'Optional area, to pick one of several enemies with the same name (the answer lists them in otherMatches)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis (Abyss of Time) enemy table' },
         revealSpoilers: { type: 'boolean', description: 'Explicitly reveal late-game boss spoilers' },
         syncKey: { type: 'string', description: 'Optional Vault Sync Key for date-based spoiler filtering' }
@@ -602,6 +783,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         counterEnemy: { type: 'string', description: 'Optional Enemy or Boss name to automatically build counter recommendations for' },
+        counterEnemyArea: { type: 'string', description: 'Optional area, to pick one of several enemies with the counterEnemy name' },
         nullOrBetter: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must Null, Repel, or Drain (e.g. ["Phys", "Curse"])' },
         resists: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must at least Resist (Rs/Nu/Rp/Dr)' },
         notWeakTo: { type: 'array', items: { type: 'string' }, description: 'Elements the Persona must NOT be Weak to' },
@@ -627,6 +809,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         boss: { type: 'string', description: 'Boss or enemy name (e.g. "Shadow Kamoshida", "Yosuke\'s Shadow", "Priestess")' },
+        area: { type: 'string', description: 'Optional area, to pick one of several enemies with the same name' },
         playerLevel: { type: 'integer', description: 'Protagonist level. Caps Persona suggestions; defaults to the boss level when omitted' },
         includeDlc: { type: 'boolean', description: 'Include DLC Personas (falls back to Vault preference, default true)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis compendium' },
@@ -762,7 +945,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
   function requireGame(raw) {
     const id = normalizeGameId(raw);
-    if (!id) throw new Error(`Invalid game "${raw}". Supported: ${VALID_GAMES.join(', ')}`);
+    if (!id) throw clientError(`Invalid game "${String(raw).slice(0, 40)}". Supported: ${VALID_GAMES.join(', ')}`);
     return id;
   }
 
@@ -884,7 +1067,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const aigis = game === 'p3r' && Boolean(args.aigis);
       const aigisWarn = aigisWarningsFor(game, args.aigis);
       const personas = await dataLoader.getPersonas(game, { aigis });
-      const found = findByName(personas, args.name);
+      const lookup = findNamed(personas, args.name);
+      const found = lookup.hit;
       if (!found) return { error: `Persona "${args.name}" not found in ${GAME_LABELS[game]}.` };
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game, aigis).has(found.name);
@@ -896,6 +1080,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         game,
         name: found.name,
+        ...partialMatchFields(lookup, args.name, 'Persona', game),
         arcana: fusionArcana(found),
         level: fusionLevel(found),
         owned,
@@ -927,7 +1112,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const vault = await loadVaultContext(args, ctx);
       const owned = ownedSetFor(vault?.payload, game, aigis);
       const effectiveIncludeDlc = resolveIncludeDlc({ includeDlc: args.includeDlc, vault });
-      const pinned = [args.target, args.from, ...(args.ingredients || [])].filter(Boolean);
+      const pinned = [args.target, args.from, ...asList(args.ingredients)].filter(Boolean);
       const fullIdx = await getFusionIndex(game, { aigis, includeDlc: true });
       const resolvedPinned = pinned.map(n => findByName(fullIdx.personaMap, n)?.name || n);
       const idx = effectiveIncludeDlc
@@ -1222,12 +1407,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         dataLoader.getSpoilerDates()
       ]);
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
-      const enemy = findBossEntry(enemies, args.name);
-      const guide = findBossEntry(bossGuides, args.name);
+      const fight = findFight(enemies, bossGuides, args.name, { area: args.area });
+      const { enemy, guide } = fight;
       if (!enemy && !guide) {
         if (game === 'p3r' && !aigis) {
           const aigisEnemies = await dataLoader.getEnemies('p3r', { aigis: true });
-          const aigisMatch = findBossEntry(aigisEnemies, args.name);
+          const aigisMatch = findFight(aigisEnemies, [], args.name).enemy;
           if (aigisMatch) {
             if (hidesBoss({ enabled: sp.enabled, gameId: game, name: aigisMatch.name, currentDate: sp.currentDate, spoilerDates })) {
               return {
@@ -1282,6 +1467,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           buildPrep: guide.buildPrep || null,
           ...(guide.prep ? { prepChecklist: guide.prep } : {})
         } : null,
+        ...fightMatchFields(fight, args.name, game),
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         ...buildTrace({
           game,
@@ -1306,44 +1492,24 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         : false;
       const links = await dataLoader.getSocialLinks(game, { femc });
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
-      const entries = Object.entries(links || {});
-      const rawQ = normText(args.arcanaOrName);
-      const normQ = normArcana(args.arcanaOrName);
-
-      let match = entries.find(([arcana]) => normText(arcana) === rawQ || (normQ && normArcana(arcana) === normQ));
-      if (!match && game === 'p3p') {
-        const routeKey = femc ? 'femc' : 'male';
-        const otherKey = femc ? 'male' : 'femc';
-        const activeChar = findP3pCharacterArcana(args.arcanaOrName, routeKey);
-        if (activeChar) {
-          match = entries.find(([arcana]) => arcana === activeChar.arcana);
-        } else {
-          const otherChar = findP3pCharacterArcana(args.arcanaOrName, otherKey);
-          if (otherChar && P3P_LINK_CHARACTERS[routeKey][otherChar.arcana] !== otherChar.character) {
-            return {
-              game,
-              route: femc ? 'FeMC' : 'Male',
-              error: `"${otherChar.character}" (${otherChar.arcana}) is exclusive to the Persona 3 Portable ${femc ? 'Male' : 'Female (FeMC)'} Protagonist route. Pass femc: ${!femc} to view.`
-            };
-          }
-        }
-      }
-      if (!match) {
-        if (game === 'p4' && /^(aeon|jester|hunger|marie|adachi)$/i.test(rawQ)) {
-          return { game, error: `"${args.arcanaOrName}" is exclusive to Persona 4 Golden. Use game: "p4g" to view.` };
-        }
-        if (game === 'p5' && /^(faith|councillor|counselor|sumire|kasumi|maruki)$/i.test(rawQ)) {
-          return { game, error: `"${args.arcanaOrName}" is exclusive to Persona 5 Royal. Use game: "p5r" to view.` };
-        }
-        const q = normText(resolveQueryAlias(args.arcanaOrName, 'link'));
-        const qArc = normArcana(q);
-        match = entries.find(([arcana]) => normText(arcana) === q || (qArc && normArcana(arcana) === qArc))
-          || entries.find(([arcana, data]) => normText(arcana).includes(q) || JSON.stringify(data).toLowerCase().includes(q));
-      }
-      if (!match) return { error: `Social Link / Confidant "${args.arcanaOrName}" not found in ${GAME_LABELS[game]}.` };
+      const asked = typeof args.arcanaOrName === 'string' ? args.arcanaOrName.trim() : '';
+      if (!asked) return { game, error: 'Pass arcanaOrName: an Arcana such as "Chariot", or a character name.' };
+      // "EXTRA:" entries in the data are side activities, not Social Links
+      const entries = Object.entries(links || {}).filter(([arcana]) => !/^EXTRA:/i.test(arcana));
+      const found = resolveLinkQuery(game, femc, asked, entries.map(([arcana]) => arcana));
+      if (found?.error) return { game, ...(game === 'p3p' ? { route: femc ? 'FeMC' : 'Male' } : {}), error: found.error };
+      const match = found && entries.find(([arcana]) => arcana === found.arcana);
+      if (!match) return { error: `Social Link / Confidant "${asked.slice(0, 80)}" not found in ${GAME_LABELS[game]}.` };
 
       const [arcana, data] = match;
       const character = game === 'p3p' ? (P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][arcana] || undefined) : undefined;
+      // The words fitted more than one link: the first is answered, the rest are named so the player can ask again
+      const otherMatches = found.others
+        .filter(o => !hidesLink({ enabled: sp.enabled, gameId: game, arcana: o.arcana, characterName: game === 'p3p' ? o.character || '' : '', currentDate: sp.currentDate, spoilerDates, femc }))
+        .map(o => ({ arcana: o.arcana, ...(o.character ? { character: o.character } : {}) }));
+      const ambiguity = otherMatches.length
+        ? { otherMatches, note: `"${asked.slice(0, 80)}" also fits ${otherMatches.map(o => o.arcana).join(', ')}. Ask by the full Arcana name to see another one.` }
+        : {};
       if (hidesLink({ enabled: sp.enabled, gameId: game, arcana, characterName: character || '', currentDate: sp.currentDate, spoilerDates, femc })) {
         return {
           game,
@@ -1376,7 +1542,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         return copy;
       };
 
-      const p3pMeta = game === 'p3p' ? { route: femc ? 'FeMC' : 'Male', ...(character ? { character } : {}) } : {};
+      const p3pMeta = game === 'p3p'
+        ? { route: femc ? 'FeMC' : 'Male', ...(character ? { character } : {}) }
+        : (found.character ? { character: found.character } : {});
 
       if (args.rank !== undefined && args.rank !== null && args.rank !== '' && data && typeof data === 'object') {
         const reqRank = Number(args.rank);
@@ -1427,6 +1595,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           savedRank,
           requestedRank: reqRank,
           details,
+          ...ambiguity,
           ...(femcWarn.length ? { warnings: femcWarn } : {})
         };
       }
@@ -1437,6 +1606,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ...p3pMeta,
         arcana,
         savedRank,
+        ...ambiguity,
         ...(rankCutoff ? { spoilerNote: `Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate}. Pass revealSpoilers: true to view.` } : {}),
         ...(femcWarn.length ? { warnings: femcWarn } : {}),
         ranks: Object.keys(safeData?.['Rank Up Progression'] || safeData || {}),
@@ -1724,16 +1894,21 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           dataLoader.getSocialLinks(targetGame),
           targetGame === 'p3p' ? dataLoader.getSocialLinks(targetGame, { femc: true }) : Promise.resolve({})
         ]);
-        const validKeys = [...new Set([...Object.keys(maleLinks || {}), ...Object.keys(femcLinks || {})])];
-        const validByNorm = new Map(validKeys.map(k => [looseNorm(k), k]));
+        // "EXTRA:" entries in the data are side activities without ranks
+        const validKeys = [...new Set([...Object.keys(maleLinks || {}), ...Object.keys(femcLinks || {})])].filter(k => !/^EXTRA:/i.test(k));
+        const femc = targetGame === 'p3p' && (patchObj.p3pProtagonist || vault.payload?.preferences?.p3p_protagonist) === 'FEMC';
         const cleaned = {};
         for (const [rawKey, rawRank] of Object.entries(patchObj.setLinkRanks)) {
           const stripped = String(rawKey || '').replace(new RegExp(`^${targetGame}_`, 'i'), '').trim();
-          const aliased = resolveQueryAlias(stripped, 'link');
-          const canonical = validByNorm.get(looseNorm(stripped)) || validByNorm.get(looseNorm(aliased));
+          const found = resolveLinkQuery(targetGame, femc, stripped, validKeys);
           const rankNum = Number(rawRank);
+          if (found?.others?.length) {
+            warnings.push(`Ignored "${rawKey}": it fits more than one link in ${GAME_LABELS[targetGame]} (${[found.arcana, ...found.others.map(o => o.arcana)].join(', ')}). Name one of them.`);
+            continue;
+          }
+          const canonical = found?.arcana;
           if (!canonical) {
-            warnings.push(`Ignored unknown Arcana "${rawKey}" for ${GAME_LABELS[targetGame]}. Valid: ${validKeys.join(', ')}.`);
+            warnings.push(`Ignored unknown Arcana "${rawKey}" for ${GAME_LABELS[targetGame]}${found?.error ? ` (${found.error})` : ''}. Valid: ${validKeys.join(', ')}.`);
             continue;
           }
           if (!Number.isInteger(rankNum) || rankNum < 1 || rankNum > 10) {
@@ -1750,6 +1925,11 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         if (!patchObj || typeof patchObj !== 'object') return patchObj;
         const episode = targetGame === 'p3r' && Boolean(patchObj.episodeAigis);
         const out = { ...patchObj };
+        if (patchObj.episodeAigis && targetGame !== 'p3r') {
+          // Saved as main-game progress, and the player is told
+          out.episodeAigis = false;
+          warnings.push(`episodeAigis: true only applies to Persona 3 Reload (p3r); ignored for ${GAME_LABELS[targetGame]}, so this was saved as main-game progress.`);
+        }
         const keepKnown = (names, known, what) => names.flatMap(raw => {
           const hit = known.get(looseNorm(cleanWikiText(raw) || ''));
           if (!hit) warnings.push(`Not saved: no ${what} called "${raw}" in ${GAME_LABELS[targetGame]}${episode ? ' (Episode Aigis)' : ''}.`);
@@ -1940,7 +2120,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         loadVaultContext(args, ctx),
         dataLoader.getSpoilerDates()
       ]);
-      const sk = findByName(skills, args.name);
+      const skillLookup = findNamed(skills, args.name);
+      const sk = skillLookup.hit;
       if (!sk) return { error: `Skill "${args.name}" not found in ${GAME_LABELS[game]}.` };
 
       const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
@@ -1981,6 +2162,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       return {
         game,
         name: sk.name,
+        ...partialMatchFields(skillLookup, args.name, 'skill', game),
         element: sk.element || sk.type || '',
         cost: sk.cost ? `${sk.cost}${sk.costType ? ` ${sk.costType}` : ''}` : '',
         power: sk.power || null,
@@ -2157,10 +2339,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const rawData = await dataLoader.getNegotiationData(series);
       if (!rawData) return { error: `No negotiation / shuffle data found for ${GAME_LABELS[game]}.` };
 
-      const { mechanics_p5: p5Mechanics, ...baseData } = rawData;
-      const data = (game === 'p5' && Array.isArray(p5Mechanics))
-        ? { ...baseData, mechanics: p5Mechanics }
-        : baseData;
+      // The original Persona 5 has its own mechanics text and its own list of Shadows (other names, areas
+      // and personalities than Royal). Both are served under the usual keys; the "_p5" keys never leave here.
+      const { mechanics_p5: p5Mechanics, shadows_p5: p5Shadows, ...baseData } = rawData;
+      const data = { ...baseData };
+      if (game === 'p5' && Array.isArray(p5Mechanics)) data.mechanics = p5Mechanics;
+      if (game === 'p5' && Array.isArray(p5Shadows)) data.shadows = p5Shadows;
 
       let cleanShadows = null;
       if (Array.isArray(data.shadows) && (game === 'p5' || game === 'p5r')) {
@@ -2256,7 +2440,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const limit = clampLimit(args.limit, 3, 6);
       const shared = { game, aigis, includeDlc: args.includeDlc, revealSpoilers: args.revealSpoilers, syncKey: args.syncKey };
 
-      const info = await handlers.get_enemy_or_boss({ ...shared, name: args.boss }, ctx);
+      const info = await handlers.get_enemy_or_boss({ ...shared, name: args.boss, area: args.area }, ctx);
       if (info.error || info.spoilerHidden) return info;
       const guide = info.bossGuide;
       const enemy = info.enemy;
@@ -2264,7 +2448,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const playerLevel = Number(args.playerLevel) || null;
       const levelCap = playerLevel || bossLevel || 99;
 
-      const rec = await handlers.recommend_personas({ ...shared, counterEnemy: args.boss, maxLevel: levelCap, limit: 20 }, ctx);
+      const rec = await handlers.recommend_personas({ ...shared, counterEnemy: args.boss, counterEnemyArea: args.area, maxLevel: levelCap, limit: 20 }, ctx);
       if (rec.error || rec.spoilerHidden) return rec;
       const all = rec.recommendations || [];
       const [art, idx] = await Promise.all([
@@ -2338,6 +2522,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           prep: guide?.buildPrep || null,
           ...(guide?.prep ? { prepChecklist: guide.prep } : {})
         },
+        ...(info.matchedBy ? { matchedBy: info.matchedBy } : {}),
+        ...(info.otherMatches ? { otherMatches: info.otherMatches } : {}),
+        ...(info.note ? { note: info.note } : {}),
         levelCap: { value: levelCap, basis: playerLevel ? 'your level' : (bossLevel ? 'boss level (pass playerLevel for your own)' : 'none') },
         yourPersonas,
         fuseNext,
@@ -2437,18 +2624,18 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       }
 
       let targetWeaknesses = [];
-      let avoidWeaknesses = new Set((args.notWeakTo || []).map(e => resolveElementInput(e)));
+      let avoidWeaknesses = new Set(asList(args.notWeakTo).map(e => resolveElementInput(e)));
       let enemySummary = null;
       let enemyAffLower = {};
       let hasBlockedElems = false;
 
       if (args.counterEnemy) {
-        const enemy = findBossEntry(enemies, args.counterEnemy);
-        const guide = findBossEntry(bossGuides, args.counterEnemy);
+        const fight = findFight(enemies, bossGuides, args.counterEnemy, { area: args.counterEnemyArea });
+        const { enemy, guide } = fight;
         if (!enemy && !guide) {
           if (game === 'p3r' && !aigis) {
             const aigisEnemies = await dataLoader.getEnemies('p3r', { aigis: true });
-            const aigisMatch = findBossEntry(aigisEnemies, args.counterEnemy);
+            const aigisMatch = findFight(aigisEnemies, [], args.counterEnemy).enemy;
             if (aigisMatch) {
               if (hidesBoss({ enabled: sp.enabled, gameId: game, name: aigisMatch.name, currentDate: sp.currentDate, spoilerDates })) {
                 return { game, spoilerHidden: true, message: `This boss is concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.` };
@@ -2505,7 +2692,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           level: guide?.level ?? enemy?.level,
           weaknesses: targetWeaknesses,
           ...(resistancesText ? { resistances: resistancesText } : {}),
-          attackElements: [...avoidWeaknesses]
+          attackElements: [...avoidWeaknesses],
+          ...fightMatchFields(fight, args.counterEnemy, game)
         };
       }
 
@@ -2513,8 +2701,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const RESIST = new Set(['Rs', 'Nu', 'Rp', 'Dr']);
       const isElizabeth = (game === 'p3r' || game === 'p3fes' || game === 'p3p')
         && /\belizabeth\b/i.test(enemySummary?.name || args.counterEnemy || '');
-      const needNull = (args.nullOrBetter || []).map(e => resolveElementInput(e));
-      const needRes = (args.resists || []).map(e => resolveElementInput(e));
+      const needNull = asList(args.nullOrBetter).map(e => resolveElementInput(e));
+      const needRes = asList(args.resists).map(e => resolveElementInput(e));
       const wantElem = args.hasElement ? resolveElementInput(args.hasElement, { allowSkillCat: true }) : '';
       const wantSkill = normText(args.hasSkill);
       const wantArcana = args.arcana ? normArcana(args.arcana) : '';
@@ -2550,7 +2738,8 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
         const hitsWeakness = [];
         for (const w of targetWeaknesses) {
-          const hit = pSkills.find(s => normText(skillElemMap.get(s)) === normText(w));
+          // Skill files say "Nuclear" and "Psychic" where affinity charts say "Nuke" and "Psy"
+          const hit = pSkills.find(s => normSkillElem(skillElemMap.get(s)) === normSkillElem(w));
           if (hit) { score += 12; hitsWeakness.push(`${hit} (${w})`); }
         }
         for (const atkEl of avoidWeaknesses) {
@@ -2564,7 +2753,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           let resistOff = 0;
           let usableOff = 0;
           for (const skName of pSkills) {
-            const el = normText(skillElemMap.get(skName));
+            const el = normSkillElem(skillElemMap.get(skName));
             if (!el || NON_OFFENSIVE.test(el)) continue;
             const affVal = enemyAffLower[el];
             if (affVal === 'Rp' || affVal === 'Dr') repelDrainOff++;
@@ -2620,7 +2809,13 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       if (args.action === 'import') {
         if (!args.backup || typeof args.backup !== 'object') return { error: 'Provide a valid backup JSON object.' };
         const updated = await vaultService.importBackup(vault.vaultId, args.backup);
-        return { ok: true, version: updated.version, message: 'Backup merged cleanly using monotonic rules.' };
+        return {
+          ok: true,
+          version: updated.version,
+          message: 'Backup merged cleanly using monotonic rules.',
+          // Playthrough slots of this backup that were left out because the game already has the most a vault keeps
+          skippedPlaythroughs: updated.skippedPlaythroughs || []
+        };
       }
       return { error: 'action must be "export" or "import".' };
     }
@@ -2628,7 +2823,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
   async function callTool(name, args = {}, ctx = {}) {
     const fn = handlers[name];
-    if (!fn) throw new Error(`Unknown tool: ${name}`);
+    if (!fn) throw clientError(`Unknown tool: ${name}`, 404);
     return fn(args || {}, ctx);
   }
 

@@ -171,7 +171,7 @@ test('D1VaultStore enforces optimistic version check in compareAndSwap', async (
   assert.equal(await store.compareAndSwap({ vaultId: 'v1', expectedVersion: 1, payload: { a: 3 }, updatedAt: 300 }), false, 'Stale version must fail CAS');
 });
 
-test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate limit, and 256 KB cap', async () => {
+test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate limit, and 1 MB cap', async () => {
   const assets = createMockAssetsBinding();
   const store = createMemoryVaultStore();
   const handler = createWorkerHandler({ storeOverride: store, mintLimitPerMinute: 2 });
@@ -220,7 +220,7 @@ test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate
   const oldKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
     headers: { 'x-vault-key': syncKey }
   }), { ASSETS: assets });
-  assert.equal(oldKeyRes.status, 400);
+  assert.equal(oldKeyRes.status, 401);
   const newKeyRes = await handler(new Request('https://example.workers.dev/api/v1/vault/progress?game=p5r', {
     headers: { 'x-vault-key': newKey }
   }), { ASSETS: assets });
@@ -228,8 +228,8 @@ test('Worker REST Vault lifecycle: mint, patch, rotate-key, CORS allowlist, rate
   assert.equal(prog.currentDay, '4/13');
   assert.equal(prog.socialLinkRanks.Chariot, 7);
 
-  // 4. 256 KB payload cap returns 413
-  const hugeBody = JSON.stringify({ backup: { pad: 'x'.repeat(270 * 1024) } });
+  // 4. 1 MB payload cap returns 413
+  const hugeBody = JSON.stringify({ backup: { pad: 'x'.repeat(1100 * 1024) } });
   const tooBig = await handler(new Request('https://example.workers.dev/api/v1/vault/backup', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-vault-key': newKey },

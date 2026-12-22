@@ -104,14 +104,17 @@ class CloudSyncManager(context: Context) {
 
     private suspend fun syncLocked(): Outcome {
         val key = syncKey() ?: return Outcome.Failure("Link a cloud vault first.")
-        request("POST", "/api/v1/vault/backup", key = key, body = """{"backup":${backupJson()}}""")
+        val pushed = request("POST", "/api/v1/vault/backup", key = key, body = """{"backup":${backupJson()}}""")
         val pulled = request("GET", "/api/v1/vault/backup", key = key)
         val backup = pulled.getAsJsonObject("backup") ?: throw IOException("The vault returned no backup.")
         val summary = UserDataBackupManager.importFromJson(appContext, backup).getOrThrow()
         saveLink(key, pulled.int("version"))
         val skipped = if (summary.skippedPlaythroughs.isEmpty()) "" else
             " Some playthroughs did not fit on this device: ${summary.skippedPlaythroughs.joinToString(", ")}."
-        return Outcome.Success("Synced with your cloud vault.$skipped")
+        val leftOut = pushed.get("skippedPlaythroughs")?.takeIf { it.isJsonArray }?.asJsonArray?.toList().orEmpty()
+            .mapNotNull { slot -> slot.takeIf { it.isJsonObject }?.asJsonObject?.str("name") }
+        val notStored = if (leftOut.isEmpty()) "" else " The cloud is full for some games, so these playthroughs were not stored: ${leftOut.joinToString(", ")}."
+        return Outcome.Success("Synced with your cloud vault.$skipped$notStored")
     }
 
     private suspend fun backupJson(): String = UserDataBackupManager.exportToJson(appContext)
@@ -164,7 +167,7 @@ class CloudSyncManager(context: Context) {
                     when {
                         code == 401 || serverError?.contains("sync key", ignoreCase = true) == true ->
                             "That Sync Key was not recognised. It may have been rotated."
-                        code == 413 -> "Your backup is larger than the cloud vault allows (256 KB)."
+                        code == 413 -> serverError ?: "Your backup is larger than the cloud vault allows."
                         code == 429 -> "Too many new vaults from this network. Try again in a minute."
                         else -> serverError ?: "The cloud vault answered with HTTP $code."
                     }

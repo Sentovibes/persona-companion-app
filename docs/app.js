@@ -3127,7 +3127,8 @@ async function cloudSyncAction(mode) {
             });
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
-            setStatus(`Synced to Cloud Vault (v${data.version || 1}).`);
+            const leftOut = (data.skippedPlaythroughs || []).map(s => s.name).join(', ');
+            setStatus(`Synced to Cloud Vault (v${data.version || 1}).${leftOut ? ` The cloud is full for some games, so these playthroughs were not stored: ${leftOut}.` : ''}`);
         } else if (mode === 'delete') {
             if (!key) { setStatus('Paste the pc_... Sync Key of the vault to delete.'); return; }
             if (!confirm('Erase this cloud vault for good? The key stops working everywhere. Progress saved in this browser is not touched.')) return;

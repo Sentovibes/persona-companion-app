@@ -1,4 +1,4 @@
-import { VALID_GAMES } from './constants.js';
+import { VALID_GAMES, seriesOf } from './constants.js';
 import { DayPlanner } from './planner.js';
 
 const MAX_SLOTS = 5;
@@ -9,6 +9,10 @@ const SLOT_ID = /^[a-z0-9]{1,24}$/;
 const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
 const MAX_RUN = 9999;
 const MAX_BUILDS = 400;
+// Both apps keep the 50 newest recently viewed entries
+const MAX_RECENTS = 50;
+// All seven games together have about 1,600 Personas and 2,100 enemies to favourite
+const MAX_FAVORITES = 3000;
 const BUILD_ROLES = ['damage', 'healer', 'support', 'balanced'];
 const LISTS = ['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'];
 const VALID_LINK_ARCANAS = new Set([
@@ -45,7 +49,7 @@ export function isValidLinkKey(key) {
 
 /** Older vaults saved P3P links without a route. They belong to the protagonist the vault is set to. */
 const routed = (key, femc) => (key.startsWith('p3p_') && !P3P_ROUTE.test(key) ? linkKey('p3p', key.slice(4), femc) : key);
-const isFemc = payload => obj(obj(payload).preferences).p3p_protagonist === 'FEMC';
+const isFemc = payload => cleanPreferences(obj(payload).preferences).p3p_protagonist === 'FEMC';
 
 const gameOfPersona = key => gameOfKey(String(key || '').replace(SERIES_PREFIX, ''));
 const OWNER = {
@@ -149,12 +153,9 @@ export function emptyBackupPayload() {
     playthroughs: {},
     personaBuilds: {},
     plannerLevels: {},
-    preferences: {
-      no_spoilers_mode: 'true',
-      p3p_protagonist: 'MALE',
-      show_dlc: 'true',
-      show_episode_aigis: 'false'
-    }
+    // Empty until a player sets one. The tools fill in defaults when they read, so a vault never
+    // hands a device settings its player did not choose.
+    preferences: {}
   };
 }
 
@@ -241,6 +242,65 @@ function mergeBuilds(a, b) {
   return out;
 }
 
+const PREF_SWITCHES = { no_spoilers_mode: 'noSpoilersMode', show_dlc: 'showDlc', show_episode_aigis: 'showEpisodeAigis' };
+
+/**
+ * The settings the Android and web apps back up, in the spelling they restore: 'true'/'false' switches,
+ * the P3P protagonist, and a default game per series. Older backups spelled the keys in camelCase.
+ * Anything else is dropped.
+ */
+export function cleanPreferences(raw) {
+  const src = obj(raw), out = {};
+  const read = (key, legacy) => (src[key] !== undefined ? src[key] : src[legacy]);
+  const route = String(read('p3p_protagonist', 'p3pProtagonist') ?? '').toUpperCase();
+  if (route === 'MALE' || route === 'FEMC') out.p3p_protagonist = route;
+  for (const [key, legacy] of Object.entries(PREF_SWITCHES)) {
+    const v = read(key, legacy);
+    const text = typeof v === 'boolean' ? String(v) : typeof v === 'string' ? v.trim().toLowerCase() : '';
+    if (text === 'true' || text === 'false') out[key] = text;
+  }
+  for (const series of ['p3', 'p4', 'p5']) {
+    const v = read(`default_game_${series}`, `defaultGame_${series}`);
+    if (v === 'none' || (VALID_GAMES.includes(v) && seriesOf(v) === series)) out[`default_game_${series}`] = v;
+  }
+  return out;
+}
+
+/** Recently viewed entries: a known game, a plain name and the time it was opened, newest 50. */
+function cleanRecents(list) {
+  const out = [];
+  for (const it of arr(list)) {
+    const item = obj(it);
+    const game = VALID_GAMES.includes(item.gameId) || item.gameId === 'p3r_aigis' ? item.gameId : null;
+    const at = typeof item.timestamp === 'number' || (typeof item.timestamp === 'string' && item.timestamp.trim())
+      ? Math.floor(Number(item.timestamp)) : NaN;
+    if (!game || !isPlainText(item.name) || !Number.isSafeInteger(at) || at <= 0) continue;
+    out.push({ seriesId: seriesOf(game), gameId: game, name: item.name, timestamp: at });
+    if (out.length >= MAX_RECENTS) break;
+  }
+  return out;
+}
+
+const mergeFavorites = (a, b) => uniq([...arr(a), ...arr(b)].filter(v => isPlainText(v))).slice(0, MAX_FAVORITES);
+
+/**
+ * Playthrough slots of an incoming backup that the merged vault does not hold, because a game keeps
+ * at most MAX_SLOTS of them.
+ */
+export function skippedSlots(merged, incoming) {
+  const out = [];
+  for (const game of VALID_GAMES) {
+    const kept = new Set(arr(obj(obj(obj(merged).playthroughs)[game]).slots).map(s => s.id));
+    const seen = new Set();
+    for (const s of arr(obj(obj(obj(incoming).playthroughs)[game]).slots)) {
+      if (!s || !SLOT_ID.test(s.id || '') || kept.has(s.id) || seen.has(s.id)) continue;
+      seen.add(s.id);
+      out.push({ game, id: s.id, name: String(s.name || MAIN_NAME).slice(0, MAX_NAME) });
+    }
+  }
+  return out;
+}
+
 function mergeLevels(a, b) {
   return Object.fromEntries(Object.entries({ ...obj(a), ...obj(b) })
     .filter(([k, v]) => (VALID_GAMES.includes(k) || k === 'p3r_aigis') && Number.isInteger(v) && v >= 1 && v <= 99));
@@ -255,14 +315,17 @@ export function mergeBackups(base, incoming) {
   const a = obj(base), b = obj(incoming);
   const out = emptyBackupPayload();
   out.exportTimestamp = Math.max(Number(a.exportTimestamp) || 0, Number(b.exportTimestamp) || 0, Date.now());
-  out.favoritePersonas = uniq([...arr(a.favoritePersonas), ...arr(b.favoritePersonas)].filter(v => isPlainText(v)));
-  out.favoriteEnemies = uniq([...arr(a.favoriteEnemies), ...arr(b.favoriteEnemies)].filter(v => isPlainText(v)));
-  out.recentPersonas = arr(b.recentPersonas).length ? arr(b.recentPersonas) : arr(a.recentPersonas);
-  out.recentEnemies = arr(b.recentEnemies).length ? arr(b.recentEnemies) : arr(a.recentEnemies);
+  out.favoritePersonas = mergeFavorites(a.favoritePersonas, b.favoritePersonas);
+  out.favoriteEnemies = mergeFavorites(a.favoriteEnemies, b.favoriteEnemies);
+  // The incoming list replaces the stored one, unless it has nothing usable
+  for (const f of ['recentPersonas', 'recentEnemies']) {
+    const incomingRecents = cleanRecents(b[f]);
+    out[f] = incomingRecents.length ? incomingRecents : cleanRecents(a[f]);
+  }
   out.personaBuilds = mergeBuilds(a.personaBuilds, b.personaBuilds);
   out.plannerLevels = mergeLevels(a.plannerLevels, b.plannerLevels);
   // Only what a side really says. Defaults filled in for a side that says nothing would undo the player's choices.
-  out.preferences = { ...out.preferences, ...obj(a.preferences), ...obj(b.preferences) };
+  out.preferences = { ...cleanPreferences(a.preferences), ...cleanPreferences(b.preferences) };
 
   for (const g of VALID_GAMES) {
     const record = mergeGame(a, b, g);
@@ -288,5 +351,7 @@ export const Playthroughs = {
   mergeSlot,
   emptyBackupPayload,
   extractGameProgress,
-  mergeBackups
+  mergeBackups,
+  cleanPreferences,
+  skippedSlots
 };

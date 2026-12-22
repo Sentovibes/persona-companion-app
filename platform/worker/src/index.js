@@ -1,4 +1,5 @@
 import {
+  clientError,
   createFetchDataLoader,
   createMemoryVaultStore,
   createPersonaToolkit,
@@ -8,7 +9,9 @@ import {
 import { createD1VaultStore } from './d1-store.js';
 import { buildOpenApiSpec } from './openapi.js';
 
-const MAX_BODY_BYTES = 256 * 1024; // 256 KB cap on vault & MCP write payloads
+// 1 MB cap on vault & MCP write payloads: a complete backup of all seven games with New Game+ copies fits.
+// The vault itself may hold more (MAX_VAULT_BYTES in core/src/vault.js), so a full backup can still be merged in.
+const MAX_BODY_BYTES = 1024 * 1024;
 const DEFAULT_ALLOWED_ORIGINS = ['https://sentovibes.github.io'];
 
 const CACHE_PUBLIC = 'public, max-age=86400, s-maxage=86400';
@@ -55,22 +58,43 @@ function getSyncKey(request) {
   return m ? m[1].trim() : null;
 }
 
+/**
+ * Reads a JSON body of at most maxBytes. A body sent without a content-length is read piece by piece
+ * and dropped as soon as it passes the cap, so an endless upload is never held in memory.
+ */
 async function readJsonWithCap(request, maxBytes = MAX_BODY_BYTES) {
+  const tooLarge = () => clientError(`Payload exceeds ${Math.floor(maxBytes / 1024)} KB limit.`, 413);
   const declared = Number(request.headers.get('content-length') || 0);
-  if (declared > maxBytes) {
-    const err = new Error(`Payload exceeds ${Math.floor(maxBytes / 1024)} KB limit.`);
-    err.status = 413;
-    throw err;
+  if (declared > maxBytes) throw tooLarge();
+
+  const chunks = [];
+  let total = 0;
+  if (request.body) {
+    const reader = request.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw tooLarge();
+      }
+      chunks.push(value);
+    }
   }
-  const text = await request.text();
-  const actualBytes = new TextEncoder().encode(text).byteLength;
-  if (actualBytes > maxBytes) {
-    const err = new Error(`Payload exceeds ${Math.floor(maxBytes / 1024)} KB limit.`);
-    err.status = 413;
-    throw err;
+  const bytes = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.byteLength;
   }
+  const text = new TextDecoder().decode(bytes);
   if (!text.trim()) return {};
-  return JSON.parse(text);
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw clientError('Request body is not valid JSON.', 400);
+  }
 }
 
 /**
@@ -104,7 +128,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
     return true;
   }
 
-  function getToolkit(env) {
+  function getToolkit(request, env) {
     // Inject env.ASSETS.fetch directly so reads stay internal to the edge runtime (no self-fetch loop!)
     if (!cachedDataLoader || cachedAssetsBinding !== env?.ASSETS) {
       cachedAssetsBinding = env?.ASSETS || null;
@@ -112,7 +136,9 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
       cachedDataLoader = createFetchDataLoader({ fetcher, baseUrl: 'https://assets.local' });
     }
     const store = storeOverride || (env?.VAULT_DB ? createD1VaultStore(env.VAULT_DB) : createMemoryVaultStore());
-    const vaultService = createVaultService(store);
+    // Every new vault counts against the caller's limit, whether it comes from the REST route,
+    // from a progress update that starts a save, or from an AI tool call over /mcp.
+    const vaultService = createVaultService(store, { canCreate: () => checkMintRateLimit(request, env) });
     return createPersonaToolkit({ dataLoader: cachedDataLoader, vaultService });
   }
 
@@ -166,7 +192,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         return Response.redirect('https://sentovibes.github.io/persona-companion-app/icon.webp', 302);
       }
 
-      const toolkit = getToolkit(env);
+      const toolkit = getToolkit(request, env);
 
       // Stateless Streamable HTTP MCP endpoint (Tools, Resources & Prompts; sessionIdGenerator: undefined semantics)
       if (pathname === '/mcp') {
@@ -178,7 +204,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           try {
             body = await readJsonWithCap(request);
           } catch (err) {
-            if (err.status) throw err;
+            if (err.status !== 400) throw err;
             return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400, { ...cors, 'cache-control': CACHE_PRIVATE });
           }
           const reply = await handleMcpMessage(toolkit, body, { syncKey });
@@ -187,28 +213,17 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         }
       }
 
-      // Cloud Progress Vault REST endpoints (explicit CORS allowlist + 256 KB cap + mint rate limit)
+      // Cloud Progress Vault REST endpoints (explicit CORS allowlist + 1 MB cap + mint rate limit).
+      // A wrong or missing Sync Key is a 401 on every one of them.
       if (pathname === '/api/v1/vault' && request.method === 'POST') {
-        const allowed = await checkMintRateLimit(request, env);
-        if (!allowed) {
-          return json({ error: 'Rate limit exceeded for new vault creation. Try again in a minute.' }, 429, {
-            ...cors,
-            'cache-control': CACHE_PRIVATE,
-            'retry-after': '60'
-          });
-        }
         const body = await readJsonWithCap(request);
         const created = await toolkit.vaultService.createVault(body?.backup || null);
         return json({ vaultId: created.vaultId, syncKey: created.syncKey, version: created.version }, 201, { ...cors, 'cache-control': CACHE_PRIVATE });
       }
 
       if (pathname === '/api/v1/vault' && request.method === 'DELETE') {
-        try {
-          const data = await toolkit.vaultService.deleteVault(syncKey);
-          return json(data, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
-        } catch (err) {
-          return json({ error: err.message }, 401, { ...cors, 'cache-control': CACHE_PRIVATE });
-        }
+        const data = await toolkit.vaultService.deleteVault(syncKey);
+        return json(data, 200, { ...cors, 'cache-control': CACHE_PRIVATE });
       }
 
       if (pathname === '/api/v1/vault/rotate-key' && request.method === 'POST') {
@@ -224,7 +239,8 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
         if (request.method === 'PATCH' || request.method === 'POST') {
           const body = await readJsonWithCap(request);
           const data = await toolkit.callTool('update_progress', body, { syncKey });
-          return json(data, data.error ? 400 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+          const hasKey = Boolean(syncKey || body?.syncKey);
+          return json(data, data.error ? (hasKey ? 400 : 401) : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
         }
       }
 
@@ -237,7 +253,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           const body = await readJsonWithCap(request);
           const backup = body?.backup || body;
           const data = await toolkit.callTool('sync_backup', { action: 'import', backup }, { syncKey });
-          return json(data, data.error ? 400 : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
+          return json(data, data.error ? (syncKey ? 400 : 401) : 200, { ...cors, 'cache-control': CACHE_PRIVATE });
         }
       }
 
@@ -246,7 +262,14 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
       if (m && request.method === 'GET') {
         const game = m[1];
         const resource = m[2];
-        const param = m[3] ? decodeURIComponent(m[3]) : null;
+        let param = null;
+        if (m[3]) {
+          try {
+            param = decodeURIComponent(m[3]);
+          } catch {
+            throw clientError('The name in the address is not valid URL encoding.', 400);
+          }
+        }
         const cacheHeader = syncKey ? CACHE_PRIVATE : CACHE_PUBLIC;
         const bool = k => searchParams.get(k) === 'true' || searchParams.get(k) === '1';
         const optBool = k => (searchParams.has(k) ? bool(k) : undefined);
@@ -311,6 +334,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           data = await toolkit.callTool('recommend_personas', {
             game,
             counterEnemy: searchParams.get('counterEnemy') || undefined,
+            counterEnemyArea: searchParams.get('area') || undefined,
             nullOrBetter: csv('nullOrBetter'),
             resists: csv('resists'),
             notWeakTo: csv('notWeakTo'),
@@ -326,7 +350,7 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
           }, { syncKey });
         } else if (resource === 'boss-prep' && param) {
           data = await toolkit.callTool('prepare_for_boss', {
-            game, boss: param,
+            game, boss: param, area: searchParams.get('area') || undefined,
             playerLevel: searchParams.get('playerLevel') ? Number(searchParams.get('playerLevel')) : undefined,
             includeDlc: optBool('includeDlc'), aigis: bool('aigis'), revealSpoilers: bool('revealSpoilers'),
             limit: searchParams.get('limit')
@@ -336,7 +360,9 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
             query: searchParams.get('q') || undefined, aigis: bool('aigis'), limit: searchParams.get('limit')
           }, { syncKey });
         } else if (resource === 'enemies' && param) {
-          data = await toolkit.callTool('get_enemy_or_boss', { game, name: param, aigis: bool('aigis'), revealSpoilers: bool('revealSpoilers') }, { syncKey });
+          data = await toolkit.callTool('get_enemy_or_boss', {
+            game, name: param, area: searchParams.get('area') || undefined, aigis: bool('aigis'), revealSpoilers: bool('revealSpoilers')
+          }, { syncKey });
         } else if (resource === 'links' && param) {
           data = await toolkit.callTool('get_social_link', {
             game, arcanaOrName: param, rank: searchParams.get('rank') ? Number(searchParams.get('rank')) : undefined,
@@ -364,8 +390,14 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
 
       return json({ error: 'Not found. See /openapi.json or /llms.txt.' }, 404, cors);
     } catch (err) {
-      const status = err?.status || 400;
-      return json({ error: err?.message || 'Internal server error' }, status, { ...cors, 'cache-control': CACHE_PRIVATE });
+      // Errors raised with a status were written for the caller. Anything else is a fault on this side,
+      // and its text (table names, stack details) stays in the log.
+      if (!err?.status) {
+        console.error('Unhandled error:', err);
+        return json({ error: 'Internal server error' }, 500, { ...cors, 'cache-control': CACHE_PRIVATE });
+      }
+      const retry = err.status === 429 ? { 'retry-after': '60' } : {};
+      return json({ error: err.message }, err.status, { ...cors, 'cache-control': CACHE_PRIVATE, ...retry });
     }
   };
 }

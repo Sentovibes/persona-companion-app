@@ -89,6 +89,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
           parameters: [
             gameParam,
             { name: 'name', in: 'path', required: true, schema: { type: 'string' } },
+            { name: 'area', in: 'query', schema: { type: 'string' }, description: 'Picks one of several enemies with the same name (the answer lists them in otherMatches)' },
             { name: 'aigis', in: 'query', schema: { type: 'boolean' }, description: 'Use P3R Episode Aigis enemy table' },
             { name: 'revealSpoilers', in: 'query', schema: { type: 'boolean' } }
           ],
@@ -253,6 +254,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
           parameters: [
             gameParam,
             { name: 'counterEnemy', in: 'query', schema: { type: 'string' } },
+            { name: 'area', in: 'query', schema: { type: 'string' }, description: 'Picks one of several enemies with the counterEnemy name' },
             { name: 'nullOrBetter', in: 'query', schema: { type: 'string' }, description: 'Comma-separated elements to Null/Repel/Drain' },
             { name: 'resists', in: 'query', schema: { type: 'string' } },
             { name: 'notWeakTo', in: 'query', schema: { type: 'string' } },
@@ -271,6 +273,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
           parameters: [
             gameParam,
             { name: 'name', in: 'path', required: true, schema: { type: 'string' }, description: 'Boss name' },
+            { name: 'area', in: 'query', schema: { type: 'string' }, description: 'Picks one of several enemies with the same name' },
             { name: 'playerLevel', in: 'query', schema: { type: 'integer' } },
             { name: 'includeDlc', in: 'query', schema: { type: 'boolean' } },
             { name: 'revealSpoilers', in: 'query', schema: { type: 'boolean' } }

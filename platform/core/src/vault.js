@@ -1,6 +1,18 @@
-import { VALID_GAMES } from './constants.js';
+import { VALID_GAMES, clientError } from './constants.js';
 import { DayPlanner } from './planner.js';
-import { emptyBackupPayload, extractGameProgress, linkKey, mergeBackups } from './playthroughs.js';
+import { emptyBackupPayload, extractGameProgress, linkKey, mergeBackups, skippedSlots } from './playthroughs.js';
+
+/**
+ * Largest vault document that is saved, in bytes of JSON. D1 refuses a row above 2,000,000 bytes,
+ * and a complete backup of all seven games with New Game+ copies is about 1 MB.
+ */
+export const MAX_VAULT_BYTES = 1_500_000;
+
+const jsonBytes = value => new TextEncoder().encode(JSON.stringify(value)).length;
+
+function tooLarge(bytes) {
+  return clientError(`This vault would hold ${Math.ceil(bytes / 1024)} KB, above the ${Math.floor(MAX_VAULT_BYTES / 1024)} KB a vault can store. Nothing was saved.`, 413);
+}
 
 function randomHex(bytes = 18) {
   const buf = new Uint8Array(bytes);
@@ -68,13 +80,21 @@ export function createMemoryVaultStore() {
  * Uses optimistic concurrency (`version` column + retry-on-conflict merge) so parallel AI
  * tool calls (e.g., ranking up a Confidant and registering a Persona in the same turn)
  * never overwrite each other.
+ *
+ * `canCreate` is asked before every new vault, whichever route or tool asked for it, and answers false
+ * when the caller has made too many. Without it (the local servers) there is no limit.
  */
-export function createVaultService(store) {
+export function createVaultService(store, { canCreate = null } = {}) {
   async function createVault(initialBackup = null) {
+    if (canCreate && !(await canCreate())) {
+      throw clientError('Rate limit exceeded for new vault creation. Try again in a minute.', 429);
+    }
     const vaultId = `v_${randomHex(10)}`;
     const syncKey = `pc_${randomHex(18)}`;
     const tokenHash = await sha256Hex(syncKey);
     const payload = initialBackup ? mergeBackups(emptyBackupPayload(), initialBackup) : emptyBackupPayload();
+    const bytes = jsonBytes(payload);
+    if (bytes > MAX_VAULT_BYTES) throw tooLarge(bytes);
     const row = await store.create({ vaultId, tokenHash, payload, updatedAt: Date.now() });
     return { vaultId: row.vaultId, syncKey, version: row.version, payload: row.payload };
   }
@@ -86,7 +106,7 @@ export function createVaultService(store) {
   async function rotateKey(vaultId, maxRetries = 3) {
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       const current = await store.getById(vaultId);
-      if (!current) throw new Error('Vault not found.');
+      if (!current) throw clientError('Vault not found.', 404);
       const newSyncKey = `pc_${randomHex(18)}`;
       const newTokenHash = await sha256Hex(newSyncKey);
       const ok = await store.rotateTokenHash({
@@ -97,14 +117,16 @@ export function createVaultService(store) {
       });
       if (ok) return { vaultId, syncKey: newSyncKey, version: current.version + 1 };
     }
-    throw new Error('Concurrent vault update conflict during key rotation; please retry.');
+    throw clientError('Concurrent vault update conflict during key rotation; please retry.', 409);
   }
 
   async function resolveVault({ syncKey, vaultId, platform, platformUserId, autoCreate = false } = {}) {
     if (syncKey) {
+      // A key that is not text cannot be a real one
+      if (typeof syncKey !== 'string') throw clientError('Invalid vault sync key.', 401);
       const hash = await sha256Hex(syncKey.trim());
       const row = await store.getByTokenHash(hash);
-      if (!row) throw new Error('Invalid vault sync key.');
+      if (!row) throw clientError('Invalid vault sync key.', 401);
       return row;
     }
     if (vaultId) {
@@ -128,7 +150,7 @@ export function createVaultService(store) {
 
   /** Permanently erases the vault the key opens, and any bot links to it. */
   async function deleteVault(syncKey) {
-    if (!syncKey) throw new Error('A Sync Key is required to delete a vault.');
+    if (!syncKey) throw clientError('A Sync Key is required to delete a vault.', 401);
     const row = await resolveVault({ syncKey });
     await store.deleteVault(row.vaultId);
     return { deleted: true, vaultId: row.vaultId };
@@ -147,9 +169,12 @@ export function createVaultService(store) {
   async function mutateVault(vaultId, mutator, maxRetries = 3) {
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       const current = await store.getById(vaultId);
-      if (!current) throw new Error('Vault not found.');
+      if (!current) throw clientError('Vault not found.', 404);
       const nextPayload = mutator(structuredClone(current.payload));
       nextPayload.exportTimestamp = Date.now();
+      // A vault that is already over the ceiling may still be saved when the change does not make it larger
+      const bytes = jsonBytes(nextPayload);
+      if (bytes > MAX_VAULT_BYTES && bytes > jsonBytes(current.payload)) throw tooLarge(bytes);
       const ok = await store.compareAndSwap({
         vaultId,
         expectedVersion: current.version,
@@ -158,11 +183,11 @@ export function createVaultService(store) {
       });
       if (ok) return { vaultId, version: current.version + 1, payload: nextPayload };
     }
-    throw new Error('Concurrent vault update conflict; please retry.');
+    throw clientError('Concurrent vault update conflict; please retry.', 409);
   }
 
   function applySinglePatch(payload, gameId, patch = {}) {
-    if (!VALID_GAMES.includes(gameId)) throw new Error(`Unsupported gameId: ${gameId}`);
+    if (!VALID_GAMES.includes(gameId)) throw clientError(`Unsupported gameId: ${gameId}`);
     // Preferences stay empty unless the patch names one, or the defaults would replace the player's own
     const delta = { ...emptyBackupPayload(), preferences: {} };
     const femc = (patch.p3pProtagonist || payload.preferences?.p3p_protagonist) === 'FEMC';
@@ -173,7 +198,7 @@ export function createVaultService(store) {
 
     if (patch.currentDay) {
       const normalized = DayPlanner.normalize(patch.currentDay);
-      if (!normalized) throw new Error(`Invalid in-game date "${patch.currentDay}". Use M/D format like "6/14".`);
+      if (!normalized) throw clientError(`Invalid in-game date "${patch.currentDay}". Use M/D format like "6/14".`);
       if (patch.allowBacktrackDate) {
         payload.currentDays = { ...(payload.currentDays || {}), [gameId]: normalized };
         const record = payload.playthroughs?.[gameId];
@@ -231,7 +256,8 @@ export function createVaultService(store) {
             gameId,
             name: reqName.trim(),
             isCompleted: true,
-            episodeAigis: Boolean(patch.episodeAigis)
+            // Only Persona 3 Reload has Episode Aigis
+            episodeAigis: gameId === 'p3r' && Boolean(patch.episodeAigis)
           });
         }
       }
@@ -251,7 +277,7 @@ export function createVaultService(store) {
   }
 
   async function applyProgressPatch(vaultId, gameId, patch = {}) {
-    if (!VALID_GAMES.includes(gameId)) throw new Error(`Unsupported gameId: ${gameId}`);
+    if (!VALID_GAMES.includes(gameId)) throw clientError(`Unsupported gameId: ${gameId}`);
     return mutateVault(vaultId, payload => {
       let next = applySinglePatch(payload, gameId, patch);
       if (Array.isArray(patch.batch)) {
@@ -265,8 +291,18 @@ export function createVaultService(store) {
     });
   }
 
+  /**
+   * Merges a client's backup into the vault. `skippedPlaythroughs` names the playthrough slots of the
+   * backup that were not stored because the game already has the most slots a vault keeps.
+   */
   async function importBackup(vaultId, incomingBackup) {
-    return mutateVault(vaultId, payload => mergeBackups(payload, incomingBackup));
+    let skippedPlaythroughs = [];
+    const saved = await mutateVault(vaultId, payload => {
+      const merged = mergeBackups(payload, incomingBackup);
+      skippedPlaythroughs = skippedSlots(merged, incomingBackup);
+      return merged;
+    });
+    return { ...saved, skippedPlaythroughs };
   }
 
   function summarizeGame(payload, gameId) {
