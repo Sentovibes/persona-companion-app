@@ -2623,6 +2623,25 @@ button.category-row { width: 100%; }
 .fusion-tree li { margin-top: 8px; }
 .tree-node { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--card); border: 1px solid var(--hairline); }
 .tree-node.is-owned { border-color: rgba(129,199,132,.45); }
+/* Shopping list */
+.fusion-list { display: flex; flex-direction: column; gap: 12px; }
+.fusion-list .tree-head { margin-bottom: 0; }
+.fusion-list li { margin-top: 0; }
+.list-targets { display: flex; flex-wrap: wrap; gap: 8px; }
+.list-targets li { display: flex; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); background: var(--raised); }
+.list-targets button { min-height: 40px; padding: 4px 4px 4px 12px; font-size: .875rem; font-weight: 600; color: var(--text); }
+.list-targets button + button { min-width: 40px; padding: 4px 8px; color: var(--text2); }
+.list-steps { list-style: none; display: flex; flex-direction: column; }
+.list-step { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-top: 1px solid var(--hairline); }
+.list-step > div { flex: 1; min-width: 0; padding-top: 6px; }
+.list-step .tree-name { font-size: .95rem; }
+.list-step .tree-name strong { display: inline; }
+.list-step .dungeon-check[aria-checked="true"] { background: var(--brass); border-color: var(--brass); }
+.list-step.done .tree-name strong { color: var(--text2); font-weight: 500; }
+.fusion-list .list-parts { margin: 4px 0 0; padding: 0; border: 0; font-size: .875rem; line-height: 1.6; color: var(--text2); }
+.list-parts strong { color: var(--text); font-weight: 600; }
+.list-note { margin-top: 4px; font-size: .8125rem; font-weight: 600; color: #FFB74D; }
+.list-stale { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); background: var(--card); font-size: .875rem; }
 .tree-name { flex: 1 1 140px; min-width: 0; }
 .tree-name strong { display: block; font-size: .875rem; color: var(--text); }
 .tree-name span { font-size: .8125rem; color: var(--text2); font-variant-numeric: tabular-nums; }

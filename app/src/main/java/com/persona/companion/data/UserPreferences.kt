@@ -231,6 +231,20 @@ class UserPreferences(context: Context) {
 
     fun setPuzzleSave(save: com.persona.companion.models.PuzzleSave) = prefs.edit().putString("fusion_puzzle", gson.toJson(save)).apply()
 
+    // Fusion shopping lists, one per game and playthrough. They stay on this device.
+    private fun getFusionLists(): Map<String, com.persona.companion.models.FusionListSave> {
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, com.persona.companion.models.FusionListSave::class.java).type
+        return runCatching { gson.fromJson<Map<String, com.persona.companion.models.FusionListSave>>(prefs.getString("fusion_lists", "{}"), type) }.getOrNull().orEmpty()
+    }
+
+    fun getFusionList(key: String): com.persona.companion.models.FusionListSave = getFusionLists()[key] ?: com.persona.companion.models.FusionListSave()
+
+    fun setFusionList(key: String, list: com.persona.companion.models.FusionListSave) {
+        val all = getFusionLists().toMutableMap()
+        if (list.targets.isNullOrEmpty()) all.remove(key) else all[key] = list
+        prefs.edit().putString("fusion_lists", gson.toJson(all)).apply()
+    }
+
     fun getRoutePrefs(gameId: String): RoutePrefs = getAllRoutePrefs()[getSocialLinkKey(gameId, "route")] ?: RoutePrefs()
 
     fun setRoutePrefs(gameId: String, value: RoutePrefs) {

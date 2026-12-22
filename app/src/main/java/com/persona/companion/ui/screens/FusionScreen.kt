@@ -132,7 +132,7 @@ fun FusionScreen(
                     Tab(
                         selected = state.calculatorMode == CalculatorMode.FUSION_TREE,
                         onClick = { viewModel.setCalculatorMode(CalculatorMode.FUSION_TREE) },
-                        text = { Text("Tree", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = { Text("List", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                 }
                 if (isLargeText()) {
@@ -1376,6 +1376,7 @@ fun IngredientSlotCard(
 @Composable
 fun PersonaSelectionView(
     personas: List<Persona>,
+    hint: String? = null,
     onPersonaSelected: (Persona) -> Unit
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -1400,6 +1401,9 @@ fun PersonaSelectionView(
             .fillMaxSize()
             .padding(16.dp)
     ) {
+        if (hint != null) {
+            Text(hint, color = TextSecondary, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(bottom = 12.dp))
+        }
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
@@ -1920,12 +1924,16 @@ fun FusionTreeView(
     }
 
     val target = state.treeTarget
+    val list = rememberShoppingList(gameId)
     if (target == null) {
-        PersonaSelectionView(
-            personas = state.personas,
-            onPersonaSelected = { selected ->
-                viewModel.selectTreeTarget(selected, ownedPersonaIds, seriesId, gameId)
-            }
+        FusionListView(
+            state = state,
+            viewModel = viewModel,
+            list = list,
+            seriesId = seriesId,
+            gameId = gameId,
+            onTree = { viewModel.selectTreeTarget(it, ownedPersonaIds, seriesId, gameId) },
+            onPersonaDetailClick = onPersonaDetailClick
         )
         return
     }
@@ -1970,8 +1978,12 @@ fun FusionTreeView(
                             modifier = Modifier.announceChanges()
                         )
                     }
-                    TextButton(onClick = { viewModel.clearTreeTarget() }) {
-                        Text("Change")
+                    val listed = target.name in list.targets
+                    TextButton(onClick = {
+                        if (!listed) list.addNext = target.name
+                        viewModel.clearTreeTarget()
+                    }) {
+                        Text(if (listed) "To the list" else "Add to list")
                     }
                 }
             }

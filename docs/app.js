@@ -3329,7 +3329,7 @@ function renderFusionPersonaList(color) {
 
     if (!items.length) { el.innerHTML = `<div class="empty-state">No personas found</div>`; return; }
 
-    el.innerHTML = `<div class="fusion-hint">${S.fusion.mode === 'tree' ? 'Select a persona to build its fusion tree' : 'Select a persona to see fusion recipes'}</div>` +
+    el.innerHTML = `<div class="fusion-hint">${S.fusion.mode === 'tree' ? 'Tap the Personas you want. You get one list of what to buy and fuse, in order.' : 'Select a persona to see fusion recipes'}</div>` +
         items.map(name => {
             const p = S.fusion.personaMap[name];
             const level = p.level??p.lvl??'?';
@@ -3360,7 +3360,7 @@ const TRIANGLE_GAMES = new Set(['p3fes','p3p','p4','p4g']);
 function selectFusionPersona(name) {
     const p = S.fusion.personaMap?.[name];
     if (!p) return;
-    if (S.fusion.mode === 'tree') { selectTreeTarget(name); return; }
+    if (S.fusion.mode === 'tree') { S.fusion.tree = null; addToFusionList(name); return; }
     S.fusion.selected = { name, data: p };
     S.fusion.recipes  = calcFusionRecipes(name);
     S.fusion.isTriangle = false;
@@ -3538,7 +3538,7 @@ function clearFusionSelection() {
     const series = SERIES.find(s=>s.id===S.series);
     const color = series?.color||'#2196F3';
     if (S.fusion.mode === 'tree') {
-        clearTreeTarget();
+        if (S.fusion.tree?.target) clearTreeTarget(); else clearFusionList();
         return;
     }
     if (S.fusion.mode === 'forward') {
@@ -3574,7 +3574,7 @@ function onFusionSearch(val) {
     // Typing goes back to the list to search it
     if (S.fusion.mode !== 'tree' && S.fusion.selected && !isTablet()) { S.fusion.selected = null; S.fusion.recipes = null; }
     const series = SERIES.find(s=>s.id===S.series);
-    debounceSearch(()=>renderFusionPersonaList(series?.color||'#2196F3'));
+    debounceSearch(() => S.fusion.mode === 'tree' && !val ? renderFusionTree() : renderFusionPersonaList(series?.color||'#2196F3'));
 }
 function clearFusionSearch() { document.getElementById('fusionSearch').value=''; onFusionSearch(''); }
 
@@ -7052,7 +7052,7 @@ async function openGlobalSearchResult(idx) {
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
 const APP_VERSION = '9.5.0';
-const APP_BUILD_VERSION = '695';
+const APP_BUILD_VERSION = '696';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -7201,7 +7201,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./puzzle.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./puzzle.js?v=${APP_BUILD_VERSION}`, `./fusion-list.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

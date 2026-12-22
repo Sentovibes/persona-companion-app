@@ -1,0 +1,688 @@
+[
+ {
+  "game": "p5r",
+  "targets": [
+   "Alice",
+   "Yoshitsune",
+   "Trumpeter"
+  ],
+  "owned": {
+   "upTo": 40,
+   "skip": 3
+  },
+  "level": 79,
+  "totals": {
+   "yen": 414389,
+   "buys": 19,
+   "gets": 2,
+   "fusions": 13,
+   "room": 7,
+   "level": 87
+  },
+  "steps": [
+   "fuse Red Rider < buy Belphegor + buy Stone of Scone",
+   "fuse Black Rider < have Red Rider + buy Stone of Scone",
+   "fuse Pale Rider < buy Pisaca + buy Regent",
+   "fuse Trumpeter < have Black Rider + have Pale Rider + buy Red Rider + buy White Rider *",
+   "get Belial",
+   "get Nebiros",
+   "fuse Alice < have Belial + have Nebiros *",
+   "fuse Arahabaki < buy Naga + buy Regent",
+   "fuse Queen Mab < buy Choronzon + buy Regent",
+   "fuse Forneus < have Queen Mab + buy Stone of Scone",
+   "fuse Futsunushi < have Forneus + buy Stone of Scone",
+   "fuse Okuninushi < buy Stone of Scone + buy Unicorn",
+   "fuse Ananta < buy Decarabia + buy Regent",
+   "fuse Yatagarasu < have Ananta + buy Regent",
+   "fuse Yoshitsune < have Arahabaki + have Futsunushi + have Okuninushi + buy Shiki-Ouji + have Yatagarasu *"
+  ],
+  "places": [
+   [
+    "Missionary of Depravity, Laboratory",
+    "1/13"
+   ],
+   [
+    "Wandering Reviver, Laboratory",
+    "1/13"
+   ]
+  ]
+ },
+ {
+  "game": "p5r",
+  "targets": [
+   "Jack Frost",
+   "Pyro Jack",
+   "King Frost",
+   "Black Frost",
+   "Titania"
+  ],
+  "owned": {
+   "upTo": 20,
+   "skip": 9
+  },
+  "level": 45,
+  "totals": {
+   "yen": 147941,
+   "buys": 7,
+   "gets": 1,
+   "fusions": 3,
+   "room": 6,
+   "level": 67
+  },
+  "steps": [
+   "buy Jack Frost *",
+   "get Titania *",
+   "fuse Thoth < buy Eligor + buy Regent",
+   "fuse King Frost < buy Regent + have Thoth *",
+   "fuse Black Frost < buy Jack Frost + buy Jack-o'-Lantern + buy King Frost *"
+  ],
+  "places": [
+   [
+    "Scandalous Queen, Cruiser",
+    "11/25"
+   ]
+  ]
+ },
+ {
+  "game": "p5r",
+  "targets": [
+   "Alice",
+   "Yoshitsune",
+   "Trumpeter",
+   "Satanael",
+   "Lucifer",
+   "Metatron",
+   "Vishnu",
+   "Michael"
+  ],
+  "owned": {
+   "upTo": 70,
+   "skip": 3
+  },
+  "level": 99,
+  "totals": {
+   "yen": 3467693,
+   "buys": 46,
+   "gets": 3,
+   "fusions": 23,
+   "room": 13,
+   "level": 95
+  },
+  "steps": [
+   "fuse Pale Rider < buy Pisaca + buy Regent",
+   "fuse Red Rider < buy Belphegor + buy Stone of Scone",
+   "fuse Trumpeter < buy Black Rider + have Pale Rider + have Red Rider + buy White Rider *",
+   "fuse Gabriel < buy Orlov + buy Raja Naga",
+   "fuse Raphael < buy Koh-i-Noor + buy Parvati",
+   "fuse Uriel < buy Dominion + buy Koh-i-Noor",
+   "fuse Michael < have Gabriel + have Raphael + have Uriel *",
+   "fuse Vishnu < buy Koh-i-Noor + buy Ose *",
+   "get Belial",
+   "get Emperor's Amulet",
+   "fuse Nebiros < have Emperor's Amulet + buy Pazuzu",
+   "fuse Alice < have Belial + have Nebiros *",
+   "fuse Arahabaki < buy Naga + buy Regent",
+   "fuse Forneus < buy Queen Mab + buy Stone of Scone",
+   "fuse Futsunushi < have Forneus + buy Stone of Scone",
+   "fuse Okuninushi < buy Stone of Scone + buy Unicorn",
+   "fuse Yoshitsune < have Arahabaki + have Futsunushi + have Okuninushi + buy Shiki-Ouji + buy Yatagarasu *",
+   "fuse Power < buy Archangel + buy Koh-i-Noor",
+   "get Queen's Necklace",
+   "fuse Sandalphon < buy Lilith + have Queen's Necklace",
+   "fuse Metatron < buy Dominion + buy Melchizedek + buy Michael + have Power + buy Principality + have Sandalphon *",
+   "fuse Satan < buy Michael + buy Stone of Scone",
+   "fuse Lucifer < buy Ananta + buy Anubis + buy Metatron + buy Michael + have Satan + buy Trumpeter *",
+   "fuse Anzu < buy Flauros + buy Nekomata",
+   "fuse Ishtar < buy Queen's Necklace + buy Raphael",
+   "fuse Satanael < have Anzu + buy Arsene + have Ishtar + buy Lucifer + buy Michael + buy Satan *"
+  ],
+  "places": [
+   [
+    "Missionary of Depravity, Laboratory",
+    "1/13"
+   ],
+   [
+    "Emperor's Amulet D, Cruiser",
+    "11/25"
+   ],
+   [
+    "Queen's Necklace D, Bank",
+    ""
+   ]
+  ]
+ },
+ {
+  "game": "p5",
+  "targets": [
+   "Satanael",
+   "Yoshitsune"
+  ],
+  "owned": {
+   "upTo": 60,
+   "skip": 4
+  },
+  "level": 0,
+  "totals": {
+   "yen": 2026792,
+   "buys": 29,
+   "gets": 4,
+   "fusions": 15,
+   "room": 11,
+   "level": 95
+  },
+  "steps": [
+   "fuse Futsunushi < buy Rangda + buy Stone of Scone",
+   "fuse Okuninushi < buy Stone of Scone + buy Thoth",
+   "get Shiki-Ouji",
+   "fuse Yoshitsune < buy Arahabaki + have Futsunushi + have Okuninushi + have Shiki-Ouji + buy Yatagarasu *",
+   "get Anzu",
+   "fuse Raphael < buy Parvati + buy Queen's Necklace",
+   "fuse Ishtar < buy Queen's Necklace + have Raphael",
+   "fuse Ananta < buy Kaiwan + buy Stone of Scone",
+   "fuse Dominion < buy Koh-i-Noor + buy Power",
+   "fuse Gabriel < buy Crystal Skull + buy Raja Naga",
+   "fuse Uriel < buy Koh-i-Noor + buy Melchizedek",
+   "fuse Michael < have Gabriel + buy Raphael + have Uriel",
+   "get Girimehkala",
+   "fuse Sandalphon < have Girimehkala + buy Queen's Necklace",
+   "fuse Metatron < have Dominion + buy Melchizedek + have Michael + buy Power + buy Principality + have Sandalphon",
+   "get Abaddon",
+   "fuse Satan < have Abaddon + buy Stone of Scone",
+   "fuse Lucifer < have Ananta + buy Anubis + have Metatron + buy Michael + have Satan + buy Trumpeter",
+   "fuse Satanael < have Anzu + buy Arsene + have Ishtar + have Lucifer + buy Michael + buy Satan *"
+  ],
+  "places": [
+   [
+    "Bringer of Misfortune, Madarame's Palace / Path of Chemdah 6,7",
+    ""
+   ],
+   [
+    "Thief of Tablets, Futaba's Palace / Path of Akzeriyyuth 1-3,5-7,9-11",
+    ""
+   ],
+   [
+    "Rebellious Elephant, Okumura's Palace / Path of Adyeshach 4,6-8,10",
+    ""
+   ],
+   [
+    "Abyssal King of Avarice, Qliphoth World",
+    "12/24"
+   ]
+  ]
+ },
+ {
+  "game": "p5",
+  "targets": [
+   "Queen Mab"
+  ],
+  "owned": {
+   "upTo": 0,
+   "skip": 1
+  },
+  "level": 45,
+  "totals": {
+   "yen": 0,
+   "buys": 0,
+   "gets": 1,
+   "fusions": 0,
+   "room": 1,
+   "level": 43
+  },
+  "steps": [
+   "get Queen Mab *"
+  ],
+  "places": [
+   [
+    "Midnight Queen, Niijima's Palace / Path of Sheriruth I 5,7-9 / Path of Sheriruth II 3,4",
+    ""
+   ]
+  ]
+ },
+ {
+  "game": "p4g",
+  "targets": [
+   "Yoshitsune",
+   "Trumpeter"
+  ],
+  "owned": {
+   "upTo": 50,
+   "skip": 2
+  },
+  "level": 80,
+  "totals": {
+   "yen": 1168534,
+   "buys": 29,
+   "gets": 2,
+   "fusions": 15,
+   "room": 7,
+   "level": 75
+  },
+  "steps": [
+   "get Garuda",
+   "fuse Daisoujou < have Garuda + buy Seiryu",
+   "fuse Pabilsag < buy Baphomet + buy Throne",
+   "fuse Taowu < buy Kushinada-Hime + buy Samael",
+   "fuse White Rider < buy Clotho + buy Yatsufusa",
+   "fuse Trumpeter < have Daisoujou + buy Matador + have Pabilsag + buy Taotie + have Taowu + have White Rider *",
+   "get Saturnus",
+   "fuse Hachiman < have Saturnus + buy Seiryu",
+   "fuse Cu Chulainn < buy Incubus + buy Mothman + buy Pyro Jack",
+   "fuse Abaddon < buy Angel + buy Baphomet + have Cu Chulainn",
+   "fuse Anubis < buy Angel + buy Izanagi + buy Slime",
+   "fuse Mara < have Abaddon + have Anubis + buy Phoenix",
+   "fuse Masakado < buy Gdon + have Mara + buy Trumpeter",
+   "fuse Okuninushi < buy Pyro Jack + buy Samael",
+   "fuse Decarabia < buy Narcissus + buy Oni + buy Power",
+   "fuse Shiki-Ouji < buy Black Frost + have Decarabia + buy Izanagi",
+   "fuse Yoshitsune < have Hachiman + buy Hitokoto-Nushi + have Masakado + have Okuninushi + have Shiki-Ouji *"
+  ],
+  "places": [
+   [
+    "Heaven 1F - 4F",
+    "11/6"
+   ],
+   [
+    "Yomotsu Hirasaka 1F - 9F",
+    "3/20"
+   ]
+  ]
+ },
+ {
+  "game": "p4g",
+  "targets": [
+   "Loki",
+   "Kaguya"
+  ],
+  "owned": {
+   "upTo": 0,
+   "skip": 1
+  },
+  "level": 0,
+  "totals": {
+   "yen": 406655,
+   "buys": 19,
+   "gets": 14,
+   "fusions": 19,
+   "room": 15,
+   "level": 74
+  },
+  "steps": [
+   "get Senri",
+   "get Yomotsu-Shikome",
+   "fuse Anubis < buy Izanagi + have Senri + have Yomotsu-Shikome",
+   "get Angel",
+   "get Ghoul",
+   "fuse Obariyon < have Angel + have Ghoul + buy Izanagi",
+   "get Mokoi",
+   "fuse Legion < buy Angel + have Mokoi + buy Senri",
+   "fuse Ose < buy Izanagi + have Legion + buy Yomotsu-Shikome",
+   "fuse Decarabia < have Obariyon + have Ose + buy Yomotsu-Shikome",
+   "fuse Shiki-Ouji < have Decarabia + buy Izanagi + buy Ose",
+   "get Jack Frost",
+   "fuse Sylph < buy Izanagi + have Jack Frost",
+   "fuse Loki < have Anubis + have Shiki-Ouji + have Sylph *",
+   "get Garuda",
+   "get Archangel",
+   "fuse Lamia < buy Legion + buy Mokoi",
+   "get Parvati",
+   "get Sarasvati",
+   "fuse Samael < buy Ose + have Sarasvati",
+   "fuse Kushinada-Hime < have Lamia + have Parvati + have Samael",
+   "get Throne",
+   "fuse Quetzalcoatl < have Archangel + have Kushinada-Hime + have Throne",
+   "fuse Titan < buy Angel + buy Mokoi",
+   "fuse Kingu < have Garuda + have Quetzalcoatl + have Titan",
+   "get Power",
+   "get Uriel",
+   "fuse Lakshmi < have Kingu + have Power + have Uriel",
+   "fuse Hokuto Seikun < buy Loki + buy Sylph",
+   "fuse Thor < have Hokuto Seikun + buy Loki",
+   "get Shiisaa",
+   "fuse Triglav < buy Ose + have Shiisaa",
+   "fuse Kaguya < have Lakshmi + have Thor + have Triglav *"
+  ],
+  "places": [
+   [
+    "Yukiko's Castle 6F - 8F",
+    ""
+   ],
+   [
+    "Yukiko's Castle 4F - 8F",
+    ""
+   ],
+   [
+    "Yukiko's Castle 2F - 5F",
+    ""
+   ],
+   [
+    "Yukiko's Castle 6F - 8F",
+    ""
+   ],
+   [
+    "Steamy Bathhouse 1F - 4F",
+    ""
+   ],
+   [
+    "Steamy Bathhouse 2F - 6F",
+    ""
+   ],
+   [
+    "Heaven 1F - 4F",
+    "11/6"
+   ],
+   [
+    "Steamy Bathhouse 5F - 9F",
+    ""
+   ],
+   [
+    "Void Quest 4F - 8F",
+    ""
+   ],
+   [
+    "Steamy Bathhouse 4F - 8F",
+    ""
+   ],
+   [
+    "Secret Laboratory B7 - B9",
+    ""
+   ],
+   [
+    "Void Quest 1F - 4F",
+    ""
+   ],
+   [
+    "Magatsu Inaba & Mandala 1F - 3F",
+    "12/8"
+   ],
+   [
+    "Steamy Bathhouse 7F - 11F",
+    ""
+   ]
+  ]
+ },
+ {
+  "game": "p4",
+  "targets": [
+   "Black Frost",
+   "Loki",
+   "Beelzebub"
+  ],
+  "owned": {
+   "upTo": 30,
+   "skip": 4
+  },
+  "level": 60,
+  "totals": {
+   "yen": 1611801,
+   "buys": 36,
+   "gets": 0,
+   "fusions": 22,
+   "room": 9,
+   "level": 81
+  },
+  "steps": [
+   "fuse Ghoul < buy Izanagi + buy Saki Mitama",
+   "fuse Pyro Jack < buy Legion + buy Oni",
+   "fuse Black Frost < have Ghoul + buy Jack Frost + buy King Frost + buy Pixie + have Pyro Jack *",
+   "fuse Anubis < buy Angel + buy Pixie + buy Ukobach",
+   "fuse Decarabia < buy Kaiwan + buy Makami + buy Oni",
+   "fuse Shiki-Ouji < buy Black Frost + have Decarabia + buy Izanagi",
+   "fuse Loki < have Anubis + have Shiki-Ouji + buy Sylph *",
+   "fuse Hell Biker < buy Anubis + buy Shiki-Ouji",
+   "fuse Fuu-Ki < buy Andras + buy Pyro Jack",
+   "fuse Mother Harlot < have Fuu-Ki + buy Loki",
+   "fuse Tzitzimitl < buy Anubis + have Mother Harlot",
+   "fuse Baal Zebul < have Hell Biker + have Tzitzimitl",
+   "fuse Triglav < buy Kaiwan + buy Titania",
+   "fuse Jatayu < buy Shiki-Ouji + have Triglav",
+   "fuse Belial < have Jatayu + buy Loki",
+   "fuse Narasimha < buy Ares + buy Shiki-Ouji",
+   "fuse Belphegor < buy Loki + have Narasimha",
+   "fuse Mot < buy Sarasvati + buy Shiki-Ouji",
+   "fuse Pazuzu < buy Black Frost + buy Phoenix",
+   "fuse Skadi < buy Kaiwan + buy Loki",
+   "fuse Seth < buy Loki + have Skadi",
+   "fuse Beelzebub < have Baal Zebul + have Belial + have Belphegor + have Mot + have Pazuzu + have Seth *"
+  ],
+  "places": []
+ },
+ {
+  "game": "p3r",
+  "targets": [
+   "Thanatos",
+   "Jack Frost",
+   "Alice"
+  ],
+  "owned": {
+   "upTo": 0,
+   "skip": 1
+  },
+  "level": 0,
+  "totals": {
+   "yen": 322712,
+   "buys": 10,
+   "gets": 10,
+   "fusions": 10,
+   "room": 10,
+   "level": 78
+  },
+  "steps": [
+   "get Jack Frost *",
+   "get Lilim",
+   "get Narcissus",
+   "get Pixie",
+   "get Titania",
+   "fuse Alice < have Lilim + have Narcissus + have Pixie + have Titania *",
+   "fuse Nigi Mitama < buy Jack Frost + buy Lilim",
+   "fuse Loa < buy Narcissus + have Nigi Mitama",
+   "get Seiryu",
+   "fuse Mot < have Seiryu + buy Titania",
+   "get Berith",
+   "get Gurulu",
+   "get Yamata-no-Orochi",
+   "fuse Matador < buy Jack Frost + have Yamata-no-Orochi",
+   "fuse Pale Rider < have Berith + have Gurulu + have Matador",
+   "get Valkyrie",
+   "fuse Pisaca < buy Orpheus + have Valkyrie",
+   "fuse Neko Shogun < buy Lilim + buy Pixie",
+   "fuse Samael < have Neko Shogun + buy Titania",
+   "fuse Thanatos < buy Alice + have Loa + have Mot + have Pale Rider + have Pisaca + have Samael *"
+  ],
+  "places": [
+   [
+    "Block 2: Arqa (23F - 69F)",
+    ""
+   ],
+   [
+    "Block 2: Arqa (23F - 69F)",
+    ""
+   ],
+   [
+    "Block 3: Yabbashah (70F - 118F)",
+    ""
+   ],
+   [
+    "Block 1: Thebel (2F - 22F)",
+    ""
+   ],
+   [
+    "Block 4: Tziah (119F - 172F)",
+    ""
+   ],
+   [
+    "Block 4: Tziah (119F - 172F)",
+    ""
+   ],
+   [
+    "Block 2: Arqa (23F - 69F)",
+    ""
+   ],
+   [
+    "Block 2: Arqa (23F - 69F)",
+    ""
+   ],
+   [
+    "Block 3: Yabbashah (70F - 118F)",
+    ""
+   ],
+   [
+    "Block 2: Arqa (23F - 69F)",
+    ""
+   ]
+  ]
+ },
+ {
+  "game": "p3r",
+  "targets": [
+   "Messiah",
+   "Cybele",
+   "Siegfried",
+   "Norn"
+  ],
+  "owned": {
+   "upTo": 65,
+   "skip": 5
+  },
+  "level": 80,
+  "totals": {
+   "yen": 759453,
+   "buys": 18,
+   "gets": 0,
+   "fusions": 7,
+   "room": 9,
+   "level": 91
+  },
+  "steps": [
+   "buy Siegfried *",
+   "buy Norn *",
+   "fuse Cybele < buy Daisoujou + buy Kikuri-Hime *",
+   "fuse Lilim < buy Ara Mitama + buy Forneus",
+   "fuse Alice < have Lilim + buy Narcissus + buy Pixie + buy Titania",
+   "fuse Gurulu < buy Apsaras + buy Valkyrie",
+   "fuse Pale Rider < buy Berith + have Gurulu + buy Matador",
+   "fuse Thanatos < have Alice + buy Loa + buy Mot + have Pale Rider + buy Pisaca + buy Samael",
+   "fuse Messiah < buy Orpheus + have Thanatos *"
+  ],
+  "places": []
+ },
+ {
+  "game": "p3fes",
+  "targets": [
+   "Surt",
+   "Black Frost"
+  ],
+  "owned": {
+   "upTo": 0,
+   "skip": 1
+  },
+  "level": 0,
+  "totals": {
+   "yen": 129308,
+   "buys": 7,
+   "gets": 6,
+   "fusions": 8,
+   "room": 6,
+   "level": 52
+  },
+  "steps": [
+   "get Jack Frost",
+   "get Apsaras",
+   "get Nigi Mitama",
+   "fuse Leanan Sidhe < have Apsaras + have Nigi Mitama",
+   "get Principality",
+   "fuse King Frost < have Leanan Sidhe + have Principality",
+   "get Pyro Jack",
+   "get Queen Mab",
+   "fuse Black Frost < have Jack Frost + have King Frost + have Pyro Jack + have Queen Mab *",
+   "fuse Vetala < buy King Frost + buy Principality",
+   "fuse Ose < buy Principality + buy Pyro Jack + have Vetala",
+   "fuse Genbu < buy King Frost + buy Pyro Jack",
+   "fuse Vasuki < have Genbu + buy King Frost",
+   "fuse Surt < have Ose + have Vasuki *"
+  ],
+  "places": [
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "game": "p3fes",
+  "targets": [
+   "Chi You",
+   "Orpheus Telos"
+  ],
+  "owned": {
+   "upTo": 75,
+   "skip": 4
+  },
+  "level": 90,
+  "totals": {
+   "yen": 499830,
+   "buys": 6,
+   "gets": 0,
+   "fusions": 2,
+   "room": 4,
+   "level": 90
+  },
+  "steps": [
+   "fuse Chi You < buy Leanan Sidhe + buy Michael + buy Seiten Taisei *",
+   "fuse Orpheus Telos < buy Decarabia + buy Loki + buy Slime *"
+  ],
+  "places": []
+ },
+ {
+  "game": "p3p",
+  "targets": [
+   "Jack Frost",
+   "King Frost",
+   "Chi You"
+  ],
+  "owned": {
+   "upTo": 30,
+   "skip": 6
+  },
+  "level": 86,
+  "totals": {
+   "yen": 353066,
+   "buys": 16,
+   "gets": 0,
+   "fusions": 7,
+   "room": 7,
+   "level": 86
+  },
+  "steps": [
+   "buy Jack Frost *",
+   "buy King Frost *",
+   "fuse Cu Chulainn < buy Empusa + buy King Frost + buy Setanta",
+   "fuse Ose < buy Legion + buy Orpheus + buy Slime",
+   "fuse Dominion < buy High Pixie + have Ose",
+   "fuse Bishamonten < have Cu Chulainn + have Dominion + buy Orpheus",
+   "fuse Eligor < buy Lilim + buy Orpheus + buy Pixie",
+   "fuse Seiten Taisei < buy Bishamonten + buy Cu Chulainn + buy Eligor",
+   "fuse Chi You < have Bishamonten + have Eligor + have Seiten Taisei *"
+  ],
+  "places": []
+ }
+]

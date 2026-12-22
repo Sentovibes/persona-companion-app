@@ -7,6 +7,7 @@ import com.persona.companion.data.AppPreferences
 import com.persona.companion.data.SeriesData
 import com.persona.companion.fusion.FusionCalculator
 import com.persona.companion.fusion.FusionData
+import com.persona.companion.fusion.FusionList
 import com.persona.companion.fusion.FusionRecipe
 import com.persona.companion.fusion.FusionTreeNode
 import com.persona.companion.fusion.SkillInfo
@@ -374,6 +375,38 @@ class FusionViewModel : ViewModel() {
             }
             if (_state.value.treeTarget == target) _state.value = _state.value.copy(fusionTreeRoot = root)
         }
+    }
+
+    /** What the shopping list works on, for the loaded compendium. */
+    class ShoppingData(val byName: Map<String, Persona>, val data: FusionList.Data, val places: Map<String, String>, val starter: String?, internal val key: Any)
+
+    private var shopping: ShoppingData? = null
+
+    /** [locked] are the Personas behind a link that is not maxed or a story event. Null when the compendium is not ready. */
+    suspend fun shoppingData(context: Context, seriesId: String, gameId: String, aigis: Boolean, locked: Set<String>): ShoppingData? {
+        val calculator = fusionCalculator ?: return null
+        val personas = _state.value.personas
+        val key = listOf(calculator, personas, locked)
+        shopping?.takeIf { it.key == key }?.let { return it }
+        return withContext(Dispatchers.Default) {
+            val threeWay = if (calculator.supportsTriangle) FusionData.loadThreeWay(context)[gameId].orEmpty() else emptyMap()
+            val recipes = personas.associate { p ->
+                p.name to calculator.calculateFusionsFor(p).map { r -> r.personas.map { it.name } } + threeWay[p.name].orEmpty()
+            }
+            // Episode Aigis has its own dungeons and starts you off with other Personas
+            val places = if (aigis) emptyMap() else FusionList.places(
+                gameId,
+                if (gameId.startsWith("p5")) SeriesData.findGame(seriesId, gameId)?.enemyPath?.let { JsonLoader.loadEnemies(context, it) }.orEmpty() else emptyList(),
+                runCatching {
+                    context.assets.open("data/negotiation/negotiation_data.json").bufferedReader().use { com.google.gson.JsonParser.parseReader(it).asJsonObject }
+                }.getOrNull()
+            )
+            val items = personas.map { FusionList.Item(it.name, it.level ?: 0, calculator.isSpecialFusion(it.name), it.name in locked) }
+            ShoppingData(
+                personas.associateBy { it.name }, FusionList.prepare(items, recipes, places, !aigis && gameId in FusionList.COMPLETE), places,
+                if (aigis) null else FusionList.STARTERS[gameId.take(2)], key
+            )
+        }.also { shopping = it }
     }
 
     fun clearTreeTarget() {

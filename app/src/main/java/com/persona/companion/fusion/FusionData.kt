@@ -57,6 +57,16 @@ object FusionData {
         return Gson().fromJson(json, TypeToken.getParameterized(Map::class.java, String::class.java, outerList).type) ?: emptyMap()
     }
 
+    /** Three-way recipes for Personas that few two-way fusions make: game, Persona, recipes. tools/build-three-way.mjs writes it. */
+    const val THREE_WAY = "data/fusion-charts/three-way.json"
+    fun parseThreeWay(json: String): Map<String, Map<String, List<List<String>>>> {
+        val recipes = TypeToken.getParameterized(List::class.java, TypeToken.getParameterized(List::class.java, String::class.java).type).type
+        val game = TypeToken.getParameterized(Map::class.java, String::class.java, recipes).type
+        return Gson().fromJson(json, TypeToken.getParameterized(Map::class.java, String::class.java, game).type) ?: emptyMap()
+    }
+
+    fun loadThreeWay(context: Context): Map<String, Map<String, List<List<String>>>> = read(context, THREE_WAY, ::parseThreeWay).orEmpty()
+
     private fun <T> read(context: Context, path: String, parse: (String) -> T): T? =
         runCatching { parse(context.assets.open(path).bufferedReader().use { it.readText() }) }.getOrNull()
 

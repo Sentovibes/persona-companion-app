@@ -36,6 +36,9 @@ class PlaythroughStore(context: Context) {
     private val requestDao by lazy { AppDatabase.getDatabase(app).requestDao() }
     private val gson = Gson()
 
+    /** The slot being played, without waiting for a switch that was cut short. */
+    fun activeSlot(gameId: String): String = stored(gameId).active
+
     suspend fun overview(gameId: String): PlaythroughOverview = change {
         PlaythroughOverview(ready(gameId), liveProgress(gameId))
     }

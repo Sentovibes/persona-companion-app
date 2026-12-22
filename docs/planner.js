@@ -1090,17 +1090,13 @@ function renderFusionTree() {
     const placeholder = document.getElementById('fusionDetailPlaceholder');
     const pane = document.getElementById('fusionDetailContent');
     const target = S.fusion.tree?.target;
-    if (!target || !S.fusion.personaMap[target]) {
-        if (placeholder) placeholder.style.display = '';
-        if (pane) pane.style.display = 'none';
-        renderFusionPersonaList(color);
-        return;
-    }
+    if (!target || !S.fusion.personaMap[target]) return renderFusionList();
     const root = buildTreeNode(target, 0, new Set());
     const html = `<div class="fusion-tree">
         <div class="tree-head"><div><h2>${escHtml(target)}</h2>
             <p>${root.owned ? 'You already own this persona' : root.children.length ? `About ¥${root.cost.toLocaleString()} to summon the rest. Estimated from level.` : 'No recipe found. It may need a special or conditional fusion.'}</p></div>
-            <button type="button" class="btn-quiet" onclick="clearTreeTarget()">Change</button></div>
+            ${readFusionList().targets.includes(target) ? '<button type="button" class="btn-quiet" onclick="clearTreeTarget()">To the list</button>'
+                : `<button type="button" class="btn-quiet" onclick="S.fusion.tree = null; addToFusionList('${esc(target)}')">Add to list</button>`}</div>
         <ul class="tree-root">${renderTreeNode(root)}</ul>
         <p class="hint">Branches stop at personas you own, at repeats, and after ${TREE_DEPTH} levels.</p>
     </div>`;

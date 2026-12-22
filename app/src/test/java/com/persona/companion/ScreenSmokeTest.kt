@@ -242,6 +242,28 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun shoppingListFromPickToTick() {
+        start()
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        fun wait(text: String) = compose.waitUntil(60_000) { compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
+        for ((series, game) in games) {
+            compose.runOnUiThread { nav.navigate(Screen.Fusion.createRoute(series, game)) }
+            wait("List")
+            compose.onNodeWithText("List").performClick()
+            wait("Tap the Personas you want")
+            compose.onNodeWithText("Search").performTextInput("King Frost")
+            compose.waitForIdle()
+            compose.onNodeWithText("Lv.", substring = true).performClick()
+            wait("Shopping list")
+            wait("Room for")
+            compose.onAllNodes(androidx.compose.ui.test.isToggleable())[0].performClick()
+            compose.waitUntil(60_000) { prefs.getFusionList("$game/main").done == listOf(0) }
+            val first = prefs.getFusionList("$game/main").steps!!.first()
+            org.junit.Assert.assertEquals("$game ${first.name}", first.kind != "buy", prefs.isPersonaOwned("${series}_${game}_${first.name}"))
+        }
+    }
+
+    @Test
     fun dungeonGuidesOpen() {
         start()
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()

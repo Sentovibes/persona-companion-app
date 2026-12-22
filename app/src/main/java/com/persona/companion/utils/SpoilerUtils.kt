@@ -156,6 +156,11 @@ class SpoilerGuard(
         dungeonKey(gameId, dungeon.name) !in revealed &&
             SpoilerUtils.isSpoilerNow(enabled, dungeon.spoiler == true, dungeon.opens, currentDays[gameId])
 
+    /** A late dungeon named as the place to get a Persona, until your saved day reaches the day it opens. */
+    fun hidesPlace(gameId: String, place: String): Boolean =
+        com.persona.companion.fusion.FusionList.lateDay(gameId, place)
+            ?.let { SpoilerUtils.isSpoilerNow(enabled, true, it, currentDays[gameId]) } == true
+
     /** Only links the name lists match are ever hidden. */
     fun hidesLink(gameId: String, arcana: String, characterName: String? = null): Boolean =
         linkKey(gameId, arcana) !in revealed &&
