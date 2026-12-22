@@ -7102,7 +7102,7 @@
       "effect": "Deals 50 Fire damage to one foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Chest - Mementos: Qimranut\nChest - Mementos: Aiyatsbus\nChest - Mementos: Adyeshach",
+      "location": "Chest - Madarame's Palace: Storage room beside the safe room (x3)\nChest - Mementos: Qimranut\nChest - Mementos: Aiyatsbus\nChest - Mementos: Adyeshach",
       "attack": null,
       "accuracy": null
     },
@@ -7355,7 +7355,7 @@
       "effect": "Deals 150 Fire damage to one foe.",
       "price": "¥6,000 / ¥16,800",
       "sellPrice": "",
-      "location": "Tanaka's Shady Commodities\nTV Shopping - 12/11 (x3)\nChest - Madarame's Palace: Museum 1F, 1st Exhibition Room\nChest - Shido's Palace: Mid-Starboard Hallway (x3)\nNegotiation",
+      "location": "Tanaka's Shady Commodities\nTV Shopping - 12/11 (x3)\nChest - Shido's Palace: Mid-Starboard Hallway (x3)\nNegotiation",
       "attack": null,
       "accuracy": null
     },
@@ -8422,7 +8422,7 @@
       "effect": "Deals 50 Psy damage to one foe.",
       "price": "",
       "sellPrice": "",
-      "location": "Chest - Mementos (Path of Akzeriyyuth)\nChest - Mementos (Path of Da'at)",
+      "location": "Chest - Kaneshiro's Palace: Upper hallway above the lockers (x3)\nChest - Mementos (Path of Akzeriyyuth)\nChest - Mementos (Path of Da'at)",
       "attack": null,
       "accuracy": null
     },

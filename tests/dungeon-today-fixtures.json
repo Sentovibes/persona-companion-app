@@ -605,8 +605,8 @@
   "ticked": false,
   "name": "Magatsu Inaba",
   "done": 0,
-  "total": 4,
-  "next": "Before you enter",
+  "total": 7,
+  "next": "Before you enter (from 12/8)",
   "daysLeft": 0
  },
  {
@@ -615,8 +615,8 @@
   "ticked": true,
   "name": "Magatsu Inaba",
   "done": 1,
-  "total": 4,
-  "next": "Magatsu Mandala, World 3: mini-boss",
+  "total": 7,
+  "next": "Magatsu Inaba 1 and 2",
   "daysLeft": 0
  },
  {
@@ -765,8 +765,8 @@
   "ticked": false,
   "name": "Magatsu Inaba",
   "done": 0,
-  "total": 10,
-  "next": "Before you enter",
+  "total": 9,
+  "next": "Before you enter (from 12/8)",
   "daysLeft": 0
  },
  {
@@ -775,7 +775,7 @@
   "ticked": true,
   "name": "Magatsu Inaba",
   "done": 1,
-  "total": 10,
+  "total": 9,
   "next": "Magatsu Inaba 1",
   "daysLeft": 0
  },
@@ -926,7 +926,7 @@
   "name": "Depths of Mementos",
   "done": 0,
   "total": 10,
-  "next": "Before you go in",
+  "next": "Before 12/24",
   "daysLeft": 0
  },
  {
@@ -985,7 +985,7 @@
   "ticked": false,
   "name": "Kamoshida's Palace",
   "done": 0,
-  "total": 21,
+  "total": 20,
   "next": "Story visits (4/11, 4/12, 4/15)",
   "daysLeft": 6
  },

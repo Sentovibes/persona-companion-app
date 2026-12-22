@@ -1870,34 +1870,66 @@
     ],
     "spoiler": true,
     "summary": "Two areas in one: the way on is hidden halfway, and one floor sends you back if a Shadow touches you. Plan one long visit, on 12/22 at the latest if you want the Christmas date.",
+    "plan": "Two areas in one. The way on is hidden in a hole, and one floor sends you back if a Shadow touches you. Plan one long visit, on 12/22 at the latest if you want the Christmas date.",
+    "bring": [
+      "Amrita Soda and Sedatives against confusion and Fear, and Mouthwash against silence",
+      "Several Goho-M. You need one after World 6",
+      "Soma, Macca Leaves and Revival Beads for two bosses in a row",
+      "Attacks that hit all enemies, and one very strong physical skill"
+    ],
     "steps": [
       {
-        "title": "Before you enter",
+        "title": "Before you enter (from 12/8)",
         "do": [
-          "Finish everything you still want to do in December.",
-          "Clearing this dungeon skips the rest of the month up to 12/23."
-        ],
-        "puzzles": [
-          {
-            "where": "Magatsu Inaba 2",
-            "answer": [
-              "Jump into the hole in the middle of the floor, clear all six worlds of Magatsu Mandala, leave with a Goho-M and come back: the closed way is open."
-            ]
-          }
+          "Finish everything you still want to do in December. Clearing this dungeon skips the rest of the month up to 12/23.",
+          "Finish Marie's link first. Otherwise you lose the extra dungeon in February.",
+          "12/22 is the last good day if you want the Christmas date. 12/24 is the very last day."
         ]
       },
       {
         "title": "Magatsu Inaba 1",
         "do": [
-          "Walk through to the next floor."
+          "Walk through to the next floor. Easy to knock down: Agitating Hablerie (Fire), Jupiter Eagle (Electricity), Infinite Sand (Wind), Great King (Light).",
+          "Vehement Idol throws Ice and Light back. Use Dark: the fight ends at once.",
+          "Do not hit Agitating Hablerie with Electricity or Jupiter Eagle with Wind. It heals them."
+        ],
+        "fights": [
+          {
+            "enemy": "Great King",
+            "tip": "Megidola hits everyone and cannot be blocked, and he calls more Shadows. Hama removes him in one hit. Dark comes back from him."
+          },
+          {
+            "enemy": "Vehement Idol",
+            "tip": "Mind Charge and then Mabufula hits everyone. Beat it with Mudo before that."
+          },
+          {
+            "enemy": "Fickle Papillon",
+            "tip": "It resists all elements and uses many ailments. Use weapons or Light and Dark."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Nubatama Suit",
+            "where": "Locked chests in Magatsu Inaba 1 and 2 and in Worlds 3, 4 and 6",
+            "note": "Armour for the boys.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Magatsu Inaba 2: the hole",
         "do": [
           "The way north-west is closed.",
-          "Look at the hole in the middle of the floor and jump in.",
-          "It leads to Magatsu Mandala."
+          "Look at the hole in the middle of the floor and jump in. It leads to Magatsu Mandala."
+        ],
+        "puzzles": [
+          {
+            "where": "Closed way to the north-west",
+            "answer": [
+              "It stays closed until you beat the mini-boss in World 6 of the Mandala.",
+              "Jump into the hole in the middle of this floor to get there."
+            ]
+          }
         ]
       },
       {
@@ -1907,22 +1939,72 @@
           2
         ],
         "do": [
-          "Random floors."
+          "Random floors. Easy: King Castle (Fire), Fanatic Tower (Ice), Amorous Snake (Ice or Dark), Nemean Beast (Dark), Sleeping Table (Fire or Dark).",
+          "Open every chest here, because in World 3 you should leave them closed.",
+          "Use up your Chest Keys in World 2. It has the best accessory.",
+          "Heal in the menu before the stairs to World 3. You should not fight there."
+        ],
+        "fights": [
+          {
+            "enemy": "Yearning Pot",
+            "tip": "Evil Smile frightens the team and Ghastly Wail then kills. Weapons heal it. Use Fire or Hama at once."
+          },
+          {
+            "enemy": "Minotaur III",
+            "tip": "680 HP and Rampage on everyone. Fire knocks it down. Electricity heals it and Ice comes back. It gives 7,250 experience."
+          },
+          {
+            "enemy": "Pistil Mother",
+            "tip": "No weakness. Magarudyne and Mabufudyne hit everyone. Beat her first with strong physical skills."
+          },
+          {
+            "enemy": "Glorious Hand",
+            "tip": "The rare golden hand, 40,000 experience. All four elements come back at you. Use weapons, physical skills and Almighty only."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Rudra Ring",
+            "where": "Locked chests in World 2",
+            "note": "Halves the HP cost of physical skills.",
+            "kind": "locked"
+          },
+          {
+            "what": "Magatsu Kiba",
+            "where": "Locked chests in Worlds 1, 3 and 4",
+            "note": "Naoto's weapon.",
+            "kind": "locked"
+          },
+          {
+            "what": "Angel Skirt",
+            "where": "Locked chests in Worlds 2, 3, 5 and 6",
+            "note": "Armour for the girls, less physical damage.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Mandala, World 3: do not touch anything",
         "do": [
-          "If you touch a Shadow or fight one, you are sent back to World 1.",
-          "Wait until the path is free.",
-          "Shadows can also jump out of normal chests, so leave those closed."
-        ]
-      },
-      {
-        "title": "End of World 3: mini-boss",
-        "do": [
-          "Chaos Fuzz (level 70) has little HP but keeps calling copies.",
-          "Beat them quickly with attacks that hit all enemies."
+          "If you touch a Shadow or fight one, you are sent back. Wait until the path is free.",
+          "Shadows can also jump out of normal chests, so leave those closed.",
+          "This floor always looks the same, so you can follow the route below."
+        ],
+        "fights": [
+          {
+            "enemy": "Chaos Fuzz",
+            "tip": "The way at the end is closed and this mini-boss attacks. It has little HP but always calls copies until there are three. Hurt all of them evenly with attacks on everyone, and kill them in the same turn. If you leave one alive, it calls more."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Route without a fight, map with north at the top",
+            "answer": [
+              "Go north to the first crossing, east to the next one, then north past two crossings.",
+              "Go west to the middle column, south one crossing, west to the left column, then north to its end.",
+              "The fight there is a trap and has to happen. It does not send you back."
+            ]
+          }
         ]
       },
       {
@@ -1932,68 +2014,102 @@
           5
         ],
         "do": [
-          "Random floors."
+          "Random floors. Easy: Brilliant Cyclops and Conceited Panzer (Ice), Slaughter Drive (Electricity or Wind), Reformed Okina (Fire), Harmony Giant (weapons).",
+          "Death Dice has only 44 HP and gives 4,440 experience. One hit is enough.",
+          "Mahamudoon and Mahamaon from Naoto clear many groups at once."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur I",
+            "tip": "Mahamaon and Mamudoon can kill several of you, and the game ends when you fall. Use only Electricity on it. Wind, Light and Dark come back. It gives 9,230 experience."
+          },
+          {
+            "enemy": "Minotaur II",
+            "tip": "Mind Charge and then a very strong spell on one ally. Use only Ice. Fire comes back. It gives 8,410 experience."
+          },
+          {
+            "enemy": "Death Dice",
+            "tip": "Mind Charge and then Megidola hits everyone. Kill it in the first turn."
+          },
+          {
+            "enemy": "Noble Seeker",
+            "tip": "Weapons come back. Galgalim Eyes leaves an ally with 1 HP. Heal at once."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Barbaric Bracers",
+            "where": "Locked chests in World 5",
+            "note": "Makes enemies miss much more often.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Mandala, World 6: mini-boss",
         "do": [
-          "Envious Giant (level 75) is in the middle of the spiral.",
-          "It resists magic and takes heavy damage from physical attacks, but it can throw them back at you."
+          "A spiral path leads to the mini-boss in the middle.",
+          "First collect 1 Orichalcum and 3 Golden Chains. Two January requests need them. Otherwise you lose a day in January.",
+          "Solemn Machine has 5,486 HP, but one Orichalcum is enough."
+        ],
+        "fights": [
+          {
+            "enemy": "Envious Giant",
+            "tip": "It uses Megidolaon almost every turn, so heal the whole team each round. Tentarafoo confuses everyone: Tranquil Buddha protects, Amrita Soda heals. It takes heavy damage from physical skills. High Counter can throw them back, so attack with someone whose Persona blocks physical attacks. Electricity heals it."
+          },
+          {
+            "enemy": "Solemn Machine",
+            "tip": "Heat Riser and Power Charge, then Heaven's Blade can kill in one hit. Guard that turn and remove the buffs with Dekaja."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Orichalcum",
+            "where": "Dropped by Solemn Machine, World 6",
+            "note": "Keep 1 for Extracurricular Activities, Part 3, from 1/10. Reward: Silver Tray for Yukiko.",
+            "kind": "item"
+          },
+          {
+            "what": "Golden Chains",
+            "where": "Dropped by Minotaur II, Worlds 2 to 6",
+            "note": "Keep 3 for the request Acquire Golden Chains, from 1/10. Reward: 65,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Back to Magatsu Inaba 2",
         "do": [
           "Leave with a Goho-M, save, and go back in at Magatsu Inaba 2.",
-          "The way north-west is open now and leads to the last floor."
-        ]
+          "The way north-west is open now and leads to the last floor.",
+          "Go in with full HP and SP. You cannot save between the two bosses."
+        ],
+        "rest": "Entrance square in the TV world, after the Goho-M"
       },
       {
         "title": "Last floor: two bosses",
         "do": [
-          "Two fights follow without a break (levels 73 and 75).",
-          "The first boss resists physical attacks.",
-          "Go in with full HP and SP."
+          "Two fights follow without a break and without healing in between. Save your best items for the second one.",
+          "Use a Persona that resists or blocks physical attacks in the first fight.",
+          "Bring Naoto or Teddie for Dekaja and healing."
+        ],
+        "fights": [
+          {
+            "enemy": "Tohru Adachi",
+            "tip": "He starts with Heat Riser: remove it with Dekaja. After Power Charge he hits everyone, so all guard. Evil Smile frightens and Ghastly Wail kills frightened allies next turn: cure Fear at once. Later Magarudyne comes often."
+          },
+          {
+            "enemy": "Ameno-sagiri",
+            "tip": "It acts twice per turn. At half and at a quarter of its HP it hides in fog and nothing hits it: use these turns to heal and buff, then guard, because a very strong attack on everyone follows. Foolish Whisper takes away spells: use Mouthwash. Lower its attack with Tarunda."
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Locked chest, World 2",
-        "what": "Rudra Ring",
-        "note": "Halves the HP cost of physical skills. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chest, World 5",
-        "what": "Barbaric Bracers",
-        "note": "Makes enemies miss much more often. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, Magatsu Mandala",
-        "what": "Angel Skirt",
-        "note": "Armour for the girls, less physical damage. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, Magatsu Mandala",
-        "what": "Magatsu Kiba",
-        "note": "Naoto's weapon. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, Magatsu Inaba and Mandala",
-        "what": "Nubatama Suit",
-        "note": "Armour for the boys. Needs a Chest Key.",
-        "kind": "locked"
       }
     ],
     "tips": [
       "Clear it by 12/22 to keep the Christmas date. 12/24 is the very last day.",
       "Finish Marie's link first: once you clear this dungeon the free days in December are gone, and with them the Hollow Forest.",
-      "Keep 1 Orichalcum and 3 Golden Chains from the Shadows in Magatsu Mandala for two later requests."
+      "Keep 1 Orichalcum and 3 Golden Chains from the Shadows in Magatsu Mandala for two later requests.",
+      "Level 75 is comfortable. Minotaurs and the golden hand in the Mandala are the fastest way to get there."
     ]
   },
   {
@@ -2008,6 +2124,13 @@
     ],
     "spoiler": true,
     "summary": "Only in Golden, open for one single day and gone after you clear it. You go in without your own gear and items, and every fight costs half your SP.",
+    "plan": "Only in Golden, open for one single day and gone after you clear it. You go in without your own gear and items, and every fight costs half of your SP. Fight little, collect Breaker items, and save them for the bosses.",
+    "bring": [
+      "Nothing from your bag comes with you. Only levels, Personas and skills count",
+      "Yukiko and Naoto are the best team here: Fire, Light and Dark work on many Shadows",
+      "A Persona with Almighty magic, one that blocks physical attacks, and a skill that cures ailments of the whole team",
+      "Victory Cry or a similar skill, if you have it. It refills SP after a fight"
+    ],
     "steps": [
       {
         "title": "Unlock it in December",
@@ -2020,25 +2143,18 @@
         "title": "Unlock it on 1/2",
         "do": [
           "In the Velvet Room, talk to Margaret about Marie and say that you want to go even if it is dangerous.",
-          "The forest opens by itself on 2/13."
-        ]
-      },
-      {
-        "title": "The rules",
-        "do": [
-          "Your equipment and items are swapped for special ones that only work here.",
-          "After every fight your SP is halved.",
-          "Your starting accessories give some SP back each turn.",
-          "Nothing you find can be taken out."
+          "The forest opens by itself on 2/13. Level up and fuse before that day."
         ]
       },
       {
         "title": "Entrance",
         "do": [
-          "Here you can save, use the Velvet Room, get healed by the Fox and change your party.",
-          "You can only do that here.",
-          "Goho-M and Traesto do not work inside: use a Sacred Branch to come back."
-        ]
+          "Here you can save, use the Velvet Room, get healed by the fox and change your party. You can only do that here.",
+          "Your equipment and items are swapped for special ones that only work here. Your own things come back when you leave.",
+          "Goho-M and Traesto do not work inside. Use a Sacred Branch to come back to the entrance.",
+          "Put your three fighters in the party now. Check that no two of them have the same weakness."
+        ],
+        "rest": "Entrance: save point, Velvet Room and fox"
       },
       {
         "title": "Floors 1 to 3",
@@ -2047,8 +2163,44 @@
           3
         ],
         "do": [
-          "Random floors.",
-          "Run past Shadows where you can to save SP."
+          "Random floors. Run past Shadows where you can to save SP. On floor 1 you see no Shadows, but cutting a rope can start a fight.",
+          "Most Shadows here fall to Light or Dark. Mahamaon or Mahamudoon ends a fight in one turn.",
+          "After every fight your SP is halved. Your stones give some SP back each turn, so a last guard turn before the win refills a little.",
+          "Open normal chests. Keep every Sacred Branch and every Breaker you find."
+        ],
+        "fights": [
+          {
+            "enemy": "Calm Machine",
+            "tip": "1,000 HP. Power Charge and then Herculean Strike hits everyone, and Megidola cannot be blocked. All four elements knock it down. Better run if you can."
+          },
+          {
+            "enemy": "Reverent Table",
+            "tip": "Tetrakarn throws weapons back. Use any element."
+          },
+          {
+            "enemy": "Isolated Hand",
+            "tip": "The golden hand of this dungeon jumps out of chests. It gives 10,000 experience and some money, but the money is gone when you leave. All four elements heal it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Fire Joue, Ice Joue, Lightning Joue, Wind Joue",
+            "where": "Normal chests from floor 2 to floor 7",
+            "note": "Robes that resist one element. Use them to cover a weakness.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sorrow Stone",
+            "where": "Locked chests on floor 2",
+            "note": "Gives 14 SP on every turn of the wearer.",
+            "kind": "locked"
+          },
+          {
+            "what": "Love Stone",
+            "where": "Locked chests on floors 3 and 4",
+            "note": "Gives 16 SP on every turn of the wearer.",
+            "kind": "locked"
+          }
         ]
       },
       {
@@ -2058,11 +2210,16 @@
           4
         ],
         "do": [
-          "This floor always looks the same.",
-          "You see no Shadows, but cutting the ropes across the path can start a fight.",
-          "Head for the far north-east.",
-          "The rope in front of the stairs brings Gorgeous King (level 77), weak to physical attacks.",
-          "The stairs are just north of him."
+          "This floor always looks the same. You see no Shadows, but cutting the ropes across the path can start a fight.",
+          "Head for the far north-east. Go up the long west side, then east along the upper corridor.",
+          "Heal before you cut the rope in front of the stairs. It brings the mini-boss. The stairs are just north of him.",
+          "One chest stands in the room just south of the stairs, another in the middle of the map."
+        ],
+        "fights": [
+          {
+            "enemy": "Gorgeous King",
+            "tip": "He calls helpers and uses one ailment after the other. Kill the helpers with Light or Dark. When he is alone, a physical hit knocks him down, but he dodges often. If you miss too much, use one Breaker and that element. After Mind Charge comes Megidolaon: everyone guards."
+          }
         ]
       },
       {
@@ -2072,8 +2229,35 @@
           6
         ],
         "do": [
-          "Random floors.",
-          "From here you start to find better robes."
+          "Random floors. From here you start to find better robes in locked chests.",
+          "Opening these chests starts a fight, so do it with full HP.",
+          "Give the robe that throws back an element to the ally who is weak to it."
+        ],
+        "fights": [
+          {
+            "enemy": "Superstitious Okina",
+            "tip": "Heat Riser and then Maragidyne hits everyone. Use Wind or Ice early, he dodges them well."
+          },
+          {
+            "enemy": "Gauntlet Hand",
+            "tip": "600 HP and High Counter, so weapons can come back. Use Electricity."
+          },
+          {
+            "enemy": "Stone Panzer",
+            "tip": "Hamaon and Mudoon can kill you, and the game ends when you fall. Fire comes back. Use Wind at once."
+          },
+          {
+            "enemy": "Lawless Fuzz",
+            "tip": "Ice comes back and weapons can come back too. Use Fire."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Fire Repel Joue, Ice Repel Joue, Elec Repel Joue, Wind Repel Joue",
+            "where": "Locked chests from floor 5 on",
+            "note": "Robes that throw back one element. A fight starts when you open the chest.",
+            "kind": "locked"
+          }
         ]
       },
       {
@@ -2083,9 +2267,16 @@
           7
         ],
         "do": [
-          "Also always the same, with ropes.",
-          "Go south and west.",
-          "The rope near the stairs brings Heaven's Giant (level 77), which blocks nearly everything: use a Breaker item on one element and attack with that."
+          "Also always the same, with ropes and no visible Shadows.",
+          "Go south and west. The rope near the stairs brings the mini-boss. The stairs are just east of him.",
+          "The chests on the right side of the map are off the path. Take them before the last rope if your HP is good.",
+          "You need at least two or three Breakers of the same element for this fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Heaven's Giant",
+            "tip": "He blocks nearly everything. Use a Breaker on one element and then only attack with that one, best Fire with Yukiko and Naoto. He makes ailments likely first, then exhausts or enervates everyone: cure at once. Your own Persona should block physical attacks. Remove Heat Riser with Dekaja and guard after Power Charge."
+          }
         ]
       },
       {
@@ -2095,8 +2286,43 @@
           9
         ],
         "do": [
-          "Collect Breaker items here and in fights.",
-          "Before floor 10, use a Sacred Branch to go back and save."
+          "Collect Breaker items here in chests and in fights. Try to have five or more for one element.",
+          "Emaciated Garcy (3,000 experience) falls to any element. Harmonious Giant and Stupendous Relic fall to weapons.",
+          "Before floor 10, use a Sacred Branch to go back, heal and save."
+        ],
+        "fights": [
+          {
+            "enemy": "Execution Sword",
+            "tip": "Weapons come back. It frightens and then Ghastly Wail kills. Hama ends the fight at once."
+          },
+          {
+            "enemy": "Clear Sky Musha",
+            "tip": "1,000 HP and very strong weapon skills on everyone. Run, or use a Persona that blocks physical attacks."
+          },
+          {
+            "enemy": "Indignant Machine",
+            "tip": "It resists everything and its Break skills open your weak points. Run if you can."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Fire Breaker, Ice Breaker, Lightning Breaker, Wind Breaker",
+            "where": "Chests on floors 8 and 9, and dropped by Shadows",
+            "note": "Remove one resistance from an enemy. Save them for floor 10.",
+            "kind": "chest"
+          },
+          {
+            "what": "Loneliness Stone and Invitation Stone",
+            "where": "Chests on floors 8 and 9",
+            "note": "The best accessories here: 22 and 24 SP on every turn of the wearer.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sentou Fruit",
+            "where": "Dropped by Shadows and in chests",
+            "note": "Fills all HP and SP of one ally. Save them for the second boss.",
+            "kind": "item"
+          }
         ]
       },
       {
@@ -2106,35 +2332,26 @@
           10
         ],
         "do": [
-          "Two fights in a row, both level 77.",
-          "When the first one closes itself off, stop attacking and guard.",
-          "The second one reflects everything except Almighty: use Breaker items or Almighty magic."
+          "Two fights in a row. HP and SP are not refilled, and your SP is halved between them.",
+          "Do not use all SP in the first fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Marie",
+            "tip": "Use elements, not weapons. Her attacks are Almighty and hit everyone, so keep HP full. When she loses about a quarter to a third of her HP she closes herself off: stop attacking and guard two or three turns until the fight ends."
+          },
+          {
+            "enemy": "Kusumi-no-Okami",
+            "tip": "It throws back everything except Almighty. Use a Breaker, then hit with that one element for three turns, then use the next Breaker. Almighty magic always works. Below half HP it drains 50 SP from everyone each turn, so use Sentou items and finish fast."
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Normal chests, middle floors",
-        "what": "Fire Joue, Ice Joue, Lightning Joue, Wind Joue",
-        "note": "Robes that resist one element. Use them to cover a weakness.",
-        "kind": "chest"
-      },
-      {
-        "where": "Locked chests, later floors",
-        "what": "Fire Repel Joue, Ice Repel Joue, Elec Repel Joue, Wind Repel Joue",
-        "note": "Robes that reflect one element. A fight starts when you open the chest.",
-        "kind": "locked"
-      },
-      {
-        "where": "Chests on floors 8 and 9, and dropped by Shadows",
-        "what": "Fire Breaker, Ice Breaker, Lightning Breaker, Wind Breaker",
-        "note": "Remove one resistance from an enemy. Save them for floor 10.",
-        "kind": "chest"
       }
     ],
     "tips": [
       "Level up and fuse before 2/13. Once you are inside, only levels, Personas and skills count.",
-      "Take all Chest Keys you see in Shuffle Time and use them here. They are gone when you leave."
+      "Take all Chest Keys you see in Shuffle Time and use them here. They are gone when you leave.",
+      "Nothing you find can be taken out, so use every item before the end.",
+      "Do not come here to train. The Shadows give little experience and every fight costs SP."
     ]
   },
   {
@@ -2149,33 +2366,51 @@
     ],
     "spoiler": true,
     "summary": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day.",
+    "plan": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day. Use all your items and Chest Keys here.",
+    "bring": [
+      "Several Soma, Balm of Life and Amrita Soda. There is no later use for them",
+      "Sedatives and a few Homunculus against Fear and death attacks",
+      "All your Chest Keys",
+      "A Persona that blocks physical attacks, and one without any weakness for the last boss"
+    ],
     "steps": [
       {
-        "title": "Say goodbye",
+        "title": "Say goodbye (3/20)",
         "do": [
-          "On 3/20 visit everyone whose link you have finished.",
-          "You need this for the full ending."
+          "Make a separate save before 3/20.",
+          "Visit everyone whose link you have finished. You need this for the full ending."
         ]
       },
       {
         "title": "Do not go home",
         "do": [
-          "When the game asks if you want to go home, choose no.",
+          "When the game asks if you want to go home, choose no. If you go home, the game ends there.",
           "Then go to the food court at Junes, where the team meets."
         ]
       },
       {
         "title": "Look for the answer",
         "do": [
-          "Talk to Dojima and Nanako at the Samegawa riverbank, then go to the Velvet Room, where you get the Orb of Sight."
+          "Talk to Dojima and Nanako at the Samegawa riverbank.",
+          "Then go to the Velvet Room, where you get the Orb of Sight."
+        ],
+        "loot": [
+          {
+            "what": "Orb of Sight",
+            "where": "Velvet Room, 3/20",
+            "note": "You need it at the end of the last fight.",
+            "kind": "key"
+          }
         ]
       },
       {
         "title": "Shopping District, South",
         "do": [
-          "Talk to the attendant at the gas station and keep asking until you get the truth.",
-          "Then go to Junes and enter the TV."
-        ]
+          "Talk to the attendant at the gas station and keep asking until you get the truth. A wrong answer does no harm, you can repeat it.",
+          "Then go to Junes and enter the TV.",
+          "Once inside you can only go back for the weapon shop and the item shop."
+        ],
+        "rest": "Entrance: save point and Velvet Room"
       },
       {
         "title": "Paths 1 and 2",
@@ -2184,15 +2419,69 @@
           2
         ],
         "do": [
-          "Random floors.",
-          "Look for the stairs."
+          "Random floors. Easy to knock down: Crazy Twins (Fire), Divine Mother (Wind), Pure Papillon (Ice or Light), Eternal Sand (Electricity).",
+          "Emperor Beetle, Grand Magus and Primitive Idol are weak to Dark. Mamudoon clears many groups here.",
+          "Weapons, Light and Dark come back from Mistress Pot. It has only 150 HP and falls to any element.",
+          "Use weapons on Wrathful Book, but wait when it puts up Tetrakarn. All elements do nothing."
+        ],
+        "fights": [
+          {
+            "enemy": "Grand Magus",
+            "tip": "Mind Charge and then Megidola hits everyone and cannot be blocked. Kill it first with Dark."
+          },
+          {
+            "enemy": "Divine Mother",
+            "tip": "Maziodyne and Mabufudyne hit everyone, and she calls helpers. Knock her down with Wind."
+          },
+          {
+            "enemy": "Phantom Hero",
+            "tip": "Hamaon and Mudoon can kill you, and the game ends when you fall. Use Fire or Hama at once."
+          },
+          {
+            "enemy": "Silent Nyogo",
+            "tip": "1,500 HP and weapons heal her. Power Charge and then Myriad Arrows is very heavy. Better run, she gives little experience."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Chakra Ring",
+            "where": "Locked chests on Paths 1 and 6",
+            "note": "Halves the SP cost of magic.",
+            "kind": "locked"
+          },
+          {
+            "what": "Rudra Ring",
+            "where": "Locked chests on Paths 2 and 7",
+            "note": "Halves the HP cost of physical skills.",
+            "kind": "locked"
+          },
+          {
+            "what": "Uzume Robe",
+            "where": "Locked chests on Paths 1, 3, 4, 5 and 7",
+            "note": "Armour for the girls, +100 HP.",
+            "kind": "locked"
+          },
+          {
+            "what": "Sonidori Wear",
+            "where": "Locked chests on Paths 2, 4, 6 and 8",
+            "note": "Armour for the boys, +100 SP.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Path 3: mini-boss",
         "do": [
-          "Neo Minotaur (level 78).",
-          "It has no weakness."
+          "This floor always looks the same. Follow the corridor round to the door on the north side. The mini-boss stands in the middle room.",
+          "The stairs are behind it: north corridor, then west and down the left side.",
+          "Look into the rooms at the top left, middle right and bottom right for chests.",
+          "Go back to the entrance to save after the fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Neo Minotaur",
+            "tip": "It only uses physical attacks and starts with Rampage. A Persona that blocks physical attacks makes your own character safe. Its defense is low, so raise your attack and hit as hard as you can."
+          }
         ]
       },
       {
@@ -2202,14 +2491,55 @@
           5
         ],
         "do": [
-          "Random floors."
+          "Random floors. Easy: Eternal Eagle (Dark), Acheron Seeker (Fire or Light), Doom Sword (Ice or Dark), Berserk Turret (Electricity), Jotun of Grief (Wind or Light).",
+          "Heartless Machine from Path 5 on has 100 HP and gives 8,200 experience. Knock it down with Electricity. Best place to level up.",
+          "Do not use Ice, Electricity or Wind on Acheron Seeker, it heals from them."
+        ],
+        "fights": [
+          {
+            "enemy": "Berserk Turret",
+            "tip": "Mind Charge and then Megidolaon can wipe out the team. Everyone guards, or knock it down before."
+          },
+          {
+            "enemy": "Eternal Eagle",
+            "tip": "Evil Smile and then Ghastly Wail kills. It has only 200 HP: Mamudoon ends the fight."
+          },
+          {
+            "enemy": "Acheron Seeker",
+            "tip": "Tentarafoo makes the whole team panic and Galgalim Eyes leaves an ally with 1 HP. Beat it first."
+          },
+          {
+            "enemy": "Moon Okina",
+            "tip": "Mahamaon and Mamudoon can kill several of you at once. Use Fire. Ice and Electricity come back."
+          }
+        ],
+        "loot": [
+          {
+            "what": "God's Love",
+            "where": "Locked chests on Path 4",
+            "note": "+10 to all stats.",
+            "kind": "locked"
+          },
+          {
+            "what": "Barbaric Bracers",
+            "where": "Locked chests on Paths 5 and 8",
+            "note": "Makes enemies miss much more often.",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Path 6: mini-boss",
         "do": [
-          "Sleeping Table (level 82).",
-          "It has no weakness."
+          "This floor always looks the same. Go west and down the left side, then through the door on the east to the mini-boss.",
+          "Leave the room by its east door, go down the right side and west to the stairs.",
+          "Chests are at the top right, in the middle room and at the bottom left end."
+        ],
+        "fights": [
+          {
+            "enemy": "Sleeping Table",
+            "tip": "Evil Smile frightens the team and Ghastly Wail then kills: cure Fear at once. Mahamaon can kill you too, so use a Persona that blocks Light. It has only 2,000 HP, so attack with everything from the start."
+          }
         ]
       },
       {
@@ -2219,65 +2549,53 @@
           8
         ],
         "do": [
-          "Random floors.",
-          "Heal up before Path 9."
+          "Random floors. Easy: Void Giant and Successful Junecy (Wind), El Dorado Beast (Ice), Rebellious Cyclops (Ice or Light), Brilliant King (Electricity).",
+          "Neo Minotaur appears here as a normal Shadow. Fire knocks it down.",
+          "Aim for level 85. Heartless Machine is the best target.",
+          "Use your last Chest Keys now. Then go back to the entrance, heal and save before Path 9."
+        ],
+        "fights": [
+          {
+            "enemy": "Neo Minotaur",
+            "tip": "Mind Charge and Mabufudyne, or Power Charge and Rampage. Everyone guards after a charge. Use Fire."
+          },
+          {
+            "enemy": "Reckoning Dice",
+            "tip": "No weakness, 777 HP, and it can blow itself up with Last Resort. Finish it in one round."
+          },
+          {
+            "enemy": "El Dorado Beast",
+            "tip": "Magarudyne and Deathbound hit everyone. Fire heals it and Light comes back. Use Ice."
+          }
         ]
       },
       {
         "title": "Path 9: last boss",
         "do": [
-          "Two fights in a row, both level 90.",
-          "Be around level 85 and bring healing items."
+          "Be around level 85 and bring healing items. Two fights follow, and what you do in the last turns of the first one counts for the second.",
+          "Do not use Electricity in the second fight. It heals the boss."
+        ],
+        "fights": [
+          {
+            "enemy": "Izanami",
+            "tip": "First fight: she starts with Maziodyne, so Yosuke and Teddie guard. After Mind Charge everyone guards. At zero HP she stays about four more turns: heal, buff and fill SP. Second fight: two actions per turn. Cure ailments at once, because Summons to Yomi kills anyone who has one. Near the end guard after Mind Charge. When Thousand Curses begins, use the only skill you have left."
+          }
         ]
       }
     ],
     "loot": [
       {
-        "where": "Locked chests, Paths 1 and 6",
-        "what": "Chakra Ring",
-        "note": "Halves the SP cost of magic. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, Paths 2 and 7",
-        "what": "Rudra Ring",
-        "note": "Halves the HP cost of physical skills. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, Paths 5 and 8",
-        "what": "Barbaric Bracers",
-        "note": "Makes enemies miss much more often. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, several paths",
         "what": "Tsubaki-Otoshi",
-        "note": "Sword for the protagonist. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, several paths",
-        "what": "God's Love",
-        "note": "+10 to all stats. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, several paths",
-        "what": "Sonidori Wear",
-        "note": "Armour for the boys, +100 SP. Needs a Chest Key.",
-        "kind": "locked"
-      },
-      {
-        "where": "Locked chests, several paths",
-        "what": "Uzume Robe",
-        "note": "Armour for the girls, +100 HP. Needs a Chest Key.",
+        "where": "Locked chests on Paths 5 and 8",
+        "note": "Sword for the protagonist, more critical hits.",
         "kind": "locked"
       }
     ],
     "tips": [
       "Make a separate save before 3/20. If you go home, the game ends there.",
-      "Use all your Chest Keys here: there is no dungeon after this one."
+      "Use all your Chest Keys here: there is no dungeon after this one.",
+      "Sell all drops when you visit the weapon shop. You can still buy better gear before the last boss.",
+      "You can go back to the entrance to heal and save as often as you like, but the day does not end until you win."
     ]
   }
 ]

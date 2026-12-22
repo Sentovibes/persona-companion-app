@@ -1170,7 +1170,7 @@
           "Leave the lift for now. Take the hallway north, past blinking cameras and two patrols.",
           "The chest is at the east end of the next hallway. Run past three pairs of cameras and stop in the gaps.",
           "Go back to the west end and through the north door. Climb the stairs and unlock the shortcut to the start of the office.",
-          "This is the last quick way to the first safe room before the vault guards. Save, then take the lift down."
+          "Go back that way to the first safe room and save, then take the lift down."
         ],
         "loot": [
           {
@@ -1211,16 +1211,26 @@
         "rest": "Laundering Office safe room"
       },
       {
-        "title": "Three guards at the lift",
+        "title": "Vault lift and first panel",
         "do": [
           "Walk south to the lift. Three guards attack together.",
           "Read the notebook they leave behind. It starts the code puzzle.",
-          "Save again in the north if you need to. The stairs are guarded again. Then take the lift down."
+          "Save again in the north if you need to. The stairs are guarded again. Then take the lift down.",
+          "The next safe room is just west of the lift.",
+          "Use the panel at the wall in front of the lift, then go west into the first vault."
         ],
         "fights": [
           {
             "enemy": "Fuu-Ki Sui-Ki Kin-Ki",
             "tip": "Beat Fuu-Ki first, because his Wind knocks Ryuji down. Electric, Nuclear and Psy take down one guard each for an All-out Attack. Do not use physical attacks or guns on Kin-Ki."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Panel at the lift (RICH)",
+            "answer": [
+              "0102"
+            ]
           }
         ],
         "loot": [
@@ -1229,21 +1239,6 @@
             "where": "After the three guards",
             "note": "R = C = 0, I = 1, H = 2",
             "kind": "key"
-          }
-        ]
-      },
-      {
-        "title": "Underground Vault, first door",
-        "do": [
-          "The safe room is just west of the lift.",
-          "Use the panel at the wall in front of the lift, then go west into the first vault."
-        ],
-        "puzzles": [
-          {
-            "where": "Panel at the lift (RICH)",
-            "answer": [
-              "0102"
-            ]
           }
         ],
         "rest": "Underground Vault safe room"
@@ -1467,7 +1462,7 @@
       "Use Electric for Fuu-Ki, Psy for Kin-Ki and Take-Minakata. Makoto covers Nuclear for Sui-Ki.",
       "Bring an Ice Persona for the dogs: they are always at least one Orthrus.",
       "Oni has no weakness. Confuse or stun him, or try Lucky Punch for a critical hit.",
-      "Guards come back when you leave an area. Use the shortcuts to save often.",
+      "Guards often stand in their places again after a scene. Use the shortcuts to save often.",
       "Boss: put healing on two members. Media covers the attacks on everyone, Diarama the big single hits.",
       "Boss: Kaneshiro also uses Curse, so do not equip a Persona weak to it.",
       "The last day for the calling card is 7/7 and for the fight 7/8.",
@@ -2716,8 +2711,8 @@
         "do": [
           "Start at the safe room of the High Limit Floor. Set party, equipment and Personas there.",
           "Cross the bridge, go up the stairs behind the Treasure and use the lift.",
-          "After the boss there is no way back. Joker still has a short fight alone, so keep healing items and a Persona with Ice.",
-          "You can save after the escape. Do it, because your next answers can lead to a bad ending."
+          "After the boss there is no way back. Joker still has a short fight alone, so keep healing items and a strong physical skill.",
+          "Save when the game offers it after the escape, in a new slot. Your answers after that decide how the story goes on."
         ],
         "fights": [
           {
@@ -2759,200 +2754,529 @@
     ],
     "spoiler": true,
     "summary": "A cruise ship where you collect five letters of introduction, each from a mini-boss. Statues turn the party into mice: you then fit through small holes but cannot open doors or fight well. It is very long, so plan two or more visits.",
+    "plan": "The story visit on 11/24 ends at the first safe room. Then plan two visits: stop the first one at the Back Deck or Entertainment Hall safe room, and finish with the Engine Room. Calling card and boss are on one day.",
+    "bring": [
+      "3 lockpicks for the locked chests",
+      "Many SP items: there is no natural break between the mini-bosses",
+      "Cures for brainwash, dizziness and fear",
+      "Physical Ointment or Tetrakarn for the last fights in the Engine Room"
+    ],
     "steps": [
       {
-        "title": "Entrance Hall, story visit on 11/24",
+        "title": "Entrance Hall",
         "do": [
-          "Beat Cerberus on the stairs.",
-          "Chests are on both sides of the second deck; climb the chandeliers from the fourth deck for one more."
+          "This first part is played on 11/24 as part of the story. You can come back freely from 11/25.",
+          "Climb the stairs in the middle. A dog Shadow blocks the way to the second deck.",
+          "Second deck: follow the ring to its north end and to its south end for two chests.",
+          "Take the stairs up to the fourth deck, the top one.",
+          "Jump onto the chandeliers from there and climb to the frame above. The chest is on its east side.",
+          "Drop back down and leave through the door on the east side of the fourth deck."
+        ],
+        "fights": [
+          {
+            "enemy": "Guard Dog of Hades",
+            "tip": "It hits hard with Fire. A Persona that blocks Fire makes this easy. Knock it down with Ice, let the others heal."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Black Kogatana",
+            "where": "Second deck, north end",
+            "note": "Base item for itemizing Personas into melee weapons",
+            "kind": "chest"
+          },
+          {
+            "what": "Corrupt Gear",
+            "where": "Second deck, south end",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          },
+          {
+            "what": "Idaten Ofuda",
+            "where": "Frame above the chandeliers, east side, reached from the fourth deck",
+            "note": "Raises the party's accuracy and evasion",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Central Passage",
+        "do": [
+          "Walk east to the big door of the assembly hall, then talk to every party member in this area.",
+          "Take the ship pamphlet from the hallway: it is the map.",
+          "The safe room is in the north-west. A dead end next to it holds a chest. Take it before you enter the safe room.",
+          "Entering the safe room ends the visit of 11/24. The door of the assembly hall needs five letters of introduction."
+        ],
+        "loot": [
+          {
+            "what": "Cruise Ship Map",
+            "where": "Pamphlet in the hallway of the Central Passage",
+            "kind": "key"
+          },
+          {
+            "what": "Model Gun",
+            "where": "Dead end right beside the safe room, north-west",
+            "note": "Base item for itemizing Personas into guns",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Central Passage safe room"
+      },
+      {
+        "title": "Central Hall, membership card",
+        "do": [
+          "From the safe room take the south hallway and the stairs up. You arrive on the upper floor of the Central Hall.",
+          "Go down the stairs. The restaurant is behind the door in the south-east corner of the lower floor. The waiter wants a card.",
+          "Get the card from the bartender in the north-east of the lower floor and return to the waiter."
         ],
         "puzzles": [
           {
-            "where": "Restaurant, membership card",
+            "where": "How to get the membership card",
             "answer": [
-              "Talk to the bartender on the lower floor in the north-east, ask about a delivery and say it is the membership card."
+              "Listen to the masked guest upstairs.",
+              "Use Third Eye and follow the footprints to the bartender on the lower floor.",
+              "Ask him if something was delivered, then say it is the membership card."
             ]
-          },
+          }
+        ],
+        "loot": [
           {
-            "where": "Mouse areas in general",
-            "answer": [
-              "Holes only work as mice, doors only as humans.",
-              "After crawling through a hole, unlock the door next to it: that is the way back to the switch."
-            ]
-          },
-          {
-            "where": "Upper Starboard Hallway",
-            "answer": [
-              "Leave the switch alone until you have crawled through the holes and unlocked the door on the south side.",
-              "Then, in the switch room: mice off, take the chest to the west, mice on, small hole in the south wall of the western room, unlock the door, mice off, walk round the lower part and unlock the eastern door of the switch room.",
-              "Mice on again, two holes in the south-east for the next chest, back to the switch, mice off, then leave through the big room in the north-east."
-            ]
-          },
-          {
-            "where": "Lower Port Hallway",
-            "answer": [
-              "South switch: mice on, hole beside it to the western room, unlock the door there, mice off, go through and unlock the next door to the east.",
-              "For the chest in the north-west: mice on once more, hole in the south wall of the north-west room.",
-              "Then mice off and go to the north-west switch: mice on, hole just to the east, unlock the door, mice off, go through and unlock the door to the next room.",
-              "Mice on for the last time and take the holes to the south end of the big room."
-            ]
+            "what": "Membership Card",
+            "where": "Bartender in the north-east of the Central Hall, lower floor",
+            "kind": "key"
           }
         ]
       },
       {
         "title": "Restaurant, first letter",
         "do": [
-          "From the Central Passage safe room go up the stairs in the south, cross the big room and try the restaurant desk.",
-          "You need a membership card: listen to the guest upstairs in the north, follow the footprints with Third Eye to a bar and ask the bartender.",
-          "Politician Ooe is weak to Psy and drains Ice."
+          "Go in and choose to enter. The politician Ooe attacks.",
+          "After the fight take the lift at the north end of the restaurant."
+        ],
+        "fights": [
+          {
+            "enemy": "Yamata no Orochi",
+            "tip": "He repeats Concentrate, Tarukaja, Rakunda and then a heavy Ice attack on one member. Use the first three turns to attack. Remove Tarukaja with Dekaja, raise defense, and guard on the Ice turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Letter of introduction 1",
+            "where": "From the politician in the restaurant",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "Mid Starboard Hallway",
+        "title": "Mid Starboard Hallway, to the switch",
         "do": [
-          "First mouse area.",
-          "Use the hole in the south-east corner of the first room, then the one in the north wall of the big room.",
-          "The lamp switch in the north-west turns the statues off.",
-          "Unlock the doors on the way back and take the lift in the south-east."
+          "Statues of Shido turn the party into mice. As mice you fit through vents, but you cannot open doors or fight well.",
+          "First statue room: crawl through the vent in the south-east corner.",
+          "Behind it unlock the door to the south. Then go north through the door and turn west into the big room.",
+          "Shadows patrol the big room and you are mice there. Wait behind the furniture until one turns away.",
+          "Take the vent in the north wall, in its east half. It leads to the northern corridor.",
+          "Follow the corridor west to the room at the end and switch the statues off."
+        ],
+        "puzzles": [
+          {
+            "where": "Rules for all mouse areas",
+            "answer": [
+              "Vents work only as mice. Doors work only as humans.",
+              "After every vent, unlock the nearest door from that side. It is your way back to the switch.",
+              "The map shows the parts where the statues work in gray.",
+              "Stand just outside the statue light to lure a Shadow out. There you are human and can ambush it."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mid Starboard Hallway, chests and lift",
+        "do": [
+          "With the statues off go back east along the northern corridor to the room at its end for a chest.",
+          "Unlock the door to the south and walk down to the east room.",
+          "From there go south. The door on the west side can be unlocked as a shortcut to the start, but passing it brings the Shadows back.",
+          "Follow the east corridor to its south end and go west to the lift.",
+          "Before you ride up, take the chest in the south-west room: go back to the middle corridor, west to its end, then south."
+        ],
+        "loot": [
+          {
+            "what": "Soul Food",
+            "where": "North-east room",
+            "note": "Fully restores one ally's SP",
+            "kind": "chest"
+          },
+          {
+            "what": "Black Robe",
+            "where": "South-west room, west of the lift",
+            "note": "Base item for itemizing Personas into armor",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "Pool Deck, second letter",
         "do": [
-          "A locked chest is right at the entrance.",
-          "Talk to the noble in the south-west, then the woman in the south-east, then the bar.",
-          "The changing room is reached through a vent under the stairs.",
-          "The noble is weak to Elec, drains Ice and can brainwash someone."
+          "A locked chest stands straight ahead when you leave the lift. The safe room is on the south side.",
+          "Take the north path and the stairs down to the pool.",
+          "Talk to the noble in the south-west, then the masked woman in the south-east.",
+          "Talk to the bartender at the west wall.",
+          "Go behind the stairs in the north-west and crawl through the vent to the changing rooms.",
+          "Check the changing room. The fight starts there.",
+          "Leave through the door on the east side, near its north end."
+        ],
+        "fights": [
+          {
+            "enemy": "Forneus",
+            "tip": "He brainwashes one member with Marin Karin and follows with a heavy Psy attack. Cure brainwashing at once, or wear accessories against it. Members with nothing to do should guard."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Life Jacket",
+            "where": "By the entrance, straight ahead",
+            "note": "Unisex armor, defense 179, +20 HP",
+            "kind": "locked"
+          },
+          {
+            "what": "Diamond",
+            "where": "By the entrance, in the chest with the Life Jacket",
+            "kind": "locked"
+          },
+          {
+            "what": "Garnet",
+            "where": "By the entrance, in the chest with the Life Jacket",
+            "kind": "locked"
+          },
+          {
+            "what": "Letter of introduction 2",
+            "where": "From the noble by the pool",
+            "kind": "key"
+          }
+        ],
+        "rest": "Pool Deck safe room"
+      },
+      {
+        "title": "Upper Starboard Hallway, west side",
+        "do": [
+          "Go east and turn north at the first corridor. The statues work in this northern loop.",
+          "Use the two vents there, first the west one and then the east one, or beat the Shadows from behind where you are human.",
+          "You come out in the east part. Go south to the main corridor, turn west and unlock the door. Then go south into the switch room.",
+          "Do not touch the switch yet. The puzzle steps below only work with the statues on."
+        ],
+        "puzzles": [
+          {
+            "where": "West side, order of vents and doors",
+            "answer": [
+              "From the switch room go west to the west room and take the vent in its south-west corner.",
+              "In the lower corridor unlock the door that leads north to the west room.",
+              "Go back to the switch room and switch the statues off.",
+              "West room: open the north door for the chest, then leave by the south door.",
+              "Go east through the south room. Beat all three Shadows in the halls behind it now, you need this way as mice later.",
+              "Go north and west and unlock the door into the east side of the switch room."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Parapsy Ring",
+            "where": "Small room north of the west room",
+            "note": "Accessory for Psy skills",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Upper Starboard Hallway",
+        "title": "Upper Starboard Hallway, east side",
         "do": [
-          "A long mouse maze around one switch: crawl through a hole as mice, unlock the door from the other side, turn the statues off and go one room further.",
-          "Leave by the big room in the north-east."
+          "The second half needs the statues on once more, then off for the way out.",
+          "The exit is the long room in the north. A corridor on its east side leads to the lift."
+        ],
+        "puzzles": [
+          {
+            "where": "East side, order of vents and doors",
+            "answer": [
+              "Switch the statues on in the switch room and leave by the east door you unlocked.",
+              "Go south, then east to the room at the end, and take the vent in its north wall.",
+              "Unlock the door to the west here. It is the short way to the switch.",
+              "Go east to the east room and take the vent in the south-east corner.",
+              "Go to the west end of this corridor for a chest, then unlock the door that leads north.",
+              "Walk back west to the switch and turn the statues off.",
+              "Return to the east room, leave by its north door, follow the corridor west and enter the long room in the north."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Idaten Ofuda",
+            "where": "West end of the corridor behind the last vent",
+            "note": "Raises the party's accuracy and evasion",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Back Deck and Entertainment Hall, third letter",
+        "title": "Back Deck",
         "do": [
-          "Save at the bottom of the stairs.",
-          "Two goat Shadows (weak to Bless) block the door.",
-          "Go down to the lowest floor for the TV president, who is weak to Ice and drains Fire; his two birds are weak to Gun and heal, so beat them first."
+          "Take the stairs down to the lower deck. The safe room is at the bottom in the west.",
+          "Take the chest under the stairs.",
+          "Some Shadows here shoot when they see you. Ambush them from behind cover.",
+          "The door to the Entertainment Hall is in the north part of the west wall. Two goat Shadows guard it."
+        ],
+        "fights": [
+          {
+            "enemy": "Baphomet x2",
+            "tip": "They use heavy Fire, Ice and Elec on one target. Knock both down with Bless on all and finish with an All-out Attack. Never use Curse."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Classified Armor",
+            "where": "Under the stairs on the lower deck",
+            "note": "Dirty armor, wash it",
+            "kind": "chest"
+          }
+        ],
+        "rest": "Back Deck safe room, bottom of the stairs"
+      },
+      {
+        "title": "Entertainment Hall, third letter",
+        "do": [
+          "Go down the stairs. A locked chest is at the north end of the first long hall.",
+          "Take the east door to the oval hall, then the stairs in its south-east.",
+          "The safe room is on the west side of the next floor. The way on is the door north of it.",
+          "First take the stairs in the middle down to the lowest floor and talk to the TV president."
+        ],
+        "fights": [
+          {
+            "enemy": "Hanuman Garuda x2",
+            "tip": "Beat the two birds first, they support him. Use single and all-target attacks in turn so that both fall together. The president dodges Ice very well: use physical skills with high critical rate on him, not only Ice."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gilgamesh Axe",
+            "where": "North end of the first hall",
+            "note": "Haru melee weapon, attack 250",
+            "kind": "locked"
+          },
+          {
+            "what": "Garnet",
+            "where": "North end of the first hall, with the Gilgamesh Axe",
+            "kind": "locked"
+          },
+          {
+            "what": "Magic Ointment",
+            "where": "North end of the first hall, with the Gilgamesh Axe",
+            "note": "Reflects magic once",
+            "kind": "locked"
+          },
+          {
+            "what": "Letter of introduction 3",
+            "where": "From the TV president on the lowest floor",
+            "kind": "key"
+          }
+        ],
+        "rest": "Entertainment Hall safe room, second floor from below"
+      },
+      {
+        "title": "Lower Port Hallway, south switch",
+        "do": [
+          "This is the longest mouse area. It has two switches, one in the south and one in the north-west.",
+          "Cross the big first room to its south-west door and follow the corridor south.",
+          "Take the side corridor to the west. The short dead end on its south side holds switch 1, the door behind it is locked.",
+          "Beat the Shadow at the south end of the main corridor first."
+        ],
+        "puzzles": [
+          {
+            "where": "Switch 1",
+            "answer": [
+              "Statues on. Take the vent at the south end of the corridor to the room in the west.",
+              "Unlock the door in that room to the east, go back and switch the statues off.",
+              "Walk through this door and the room, leave by its north door and unlock the next door to the east. It is beside switch 1.",
+              "Beat the Shadows on the way west: through the next room and up to the room in the far north-west.",
+              "Return to switch 1, statues on. Go west to that far room again as mice.",
+              "Take the vent in its south-west corner for the chest.",
+              "Return to switch 1 and turn the statues off for good."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Spirit Choker",
+            "where": "Behind the vent in the south-west corner of the far west room",
+            "note": "Accessory, +50 SP",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Lower Port Hallway",
+        "title": "Lower Port Hallway, north switch and exit",
         "do": [
-          "Second long mouse maze with two switches, one in the south and one in the north.",
-          "The way out is the hole at the south end of the big room."
+          "From the far west room take its east door and the long corridor, then go north. Unlock every door on the way: they are shortcuts to the big room.",
+          "Pass the room in the north-east and follow the top corridor west to switch 2."
+        ],
+        "puzzles": [
+          {
+            "where": "Switch 2",
+            "answer": [
+              "Statues on. Take the vent in the south wall of the corridor, right after you leave the switch room to the east.",
+              "In the room below unlock the door that leads north-west to switch 2, go there and turn the statues off.",
+              "Go through that door and the room, then to the two rooms further east. Enter the eastern one and unlock the door between them.",
+              "Beat the Shadows here, return to switch 2 and turn the statues on.",
+              "Go back as mice: through the western one of the two rooms and the open door into the eastern one.",
+              "Take the vent in its north wall and go east to the room in the north-east.",
+              "Take the vent in the east wall of that room and follow the corridor south to the big room.",
+              "Go along the west wall of the big room to its south end and take the vent there. The Side Deck is behind it."
+            ]
+          }
         ]
       },
       {
-        "title": "Side Deck and Mid Port Hallway",
+        "title": "Side Deck, safe room and west end",
         "do": [
-          "Three goats attack as soon as you go west.",
-          "Behind them a short mouse area leads back to the Central Passage.",
-          "Ask the waiter in the restaurant about the IT president."
+          "The safe room is in the middle of the deck on the north side. Save before you go west.",
+          "The vent at the east end is still blocked by steam.",
+          "Three goat Shadows attack as soon as you pass the safe room to the west.",
+          "Go through the door at the west end."
+        ],
+        "fights": [
+          {
+            "enemy": "Baphomet x2",
+            "tip": "Three of them this time. Same plan: Bless on all enemies, then an All-out Attack."
+          }
+        ],
+        "rest": "Side Deck safe room"
+      },
+      {
+        "title": "Mid Port Hallway",
+        "do": [
+          "Twelve rooms in a grid, 3 wide and 4 deep. You enter the south-east room, the exit is the north-west room.",
+          "The statues change from room to room, so you are mouse and human in turn. Follow a Shadow into the next room and ambush it when you are human.",
+          "To see all rooms, go from the north-west room down the west column, unlock the door in the south and use the switch in the north-east room.",
+          "This is also the best place in the Palace to gain levels."
+        ],
+        "puzzles": [
+          {
+            "where": "Shortest way through the grid",
+            "answer": [
+              "Start in the south-east room.",
+              "North, west, west: you are in the west room of the second row.",
+              "North, east: you are in the middle room of the third row.",
+              "North, west: the north-west room. Its door leads to the lift to the Central Hall."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Central Hall, ask about the IT president",
+        "do": [
+          "Go down to the restaurant and talk to the waiter in the south-east. Without this talk the IT president does not appear.",
+          "Use the Central Passage safe room to save and travel to the Side Deck safe room."
         ]
       },
       {
         "title": "Side Deck, fourth letter",
         "do": [
-          "Climb the outer wall opposite the blocked duct and walk into the open suite.",
-          "The IT president is weak to Nuclear, his queens to Psy.",
-          "He uses his turns to call new queens, so keep knocking them down."
+          "Go to the east end of the Side Deck and climb the ledge at the boat, opposite the vent.",
+          "Follow the ledges up until the way splits.",
+          "East: a long corridor with a chest at its end.",
+          "West: the suites. Enter the one with the open door, the second from the west end, and choose to go in."
+        ],
+        "fights": [
+          {
+            "enemy": "Oberon Titania x2",
+            "tip": "He calls new partners when they fall. Knock them down with Psy, then pass the baton for a strong Nuclear attack on him. He uses Bless instant death and dizziness on all: block it with Tetraja and cure dizziness."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Exorcism Water",
+            "where": "East end of the corridor above the Side Deck",
+            "kind": "chest"
+          },
+          {
+            "what": "Letter of introduction 4",
+            "where": "From the IT president in the suite",
+            "kind": "key"
+          }
         ]
       },
       {
         "title": "Engine Room, fifth letter",
         "do": [
-          "Use the duct on the Side Deck, now open.",
-          "Four goats wait right behind it.",
-          "Take the locked chest, then climb the boxes into the vent for the Cleaner.",
-          "He has no weakness, acts twice a turn and has a Curse instant kill."
+          "Save and heal at the Side Deck safe room first.",
+          "Smash the vent at the far east end of the Side Deck and crawl through.",
+          "Four goat Shadows wait right behind it.",
+          "Go south through the long hall and down the stairs. The locked chest is at the east end of the lower hallway.",
+          "Go west into the small room, climb the boxes and enter the vent to the Cleaner."
+        ],
+        "fights": [
+          {
+            "enemy": "Baphomet x2",
+            "tip": "Four of them. Bless on all enemies, then an All-out Attack."
+          },
+          {
+            "enemy": "Ongyo-Ki",
+            "tip": "Fixed order, two actions a turn: Curse on all and lower defense, then many slashes and Foul Breath, then Curse instant death. The member with lower defense or Foul Breath is the next target: guard with that member. Below half HP it hits everyone, so finish fast."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "East end of the hallway at the bottom of the stairs",
+            "note": "Full HP heal for the whole party",
+            "kind": "locked"
+          },
+          {
+            "what": "Diamond",
+            "where": "East end of the hallway at the bottom of the stairs, with the Bead Chain",
+            "kind": "locked"
+          },
+          {
+            "what": "Letter of introduction 5",
+            "where": "From the Cleaner in the Engine Room",
+            "kind": "key"
+          }
         ]
       },
       {
-        "title": "Before you leave the Engine Room",
+        "title": "Engine Room, way out",
         "do": [
-          "Heal fully first: three hard fights in a row start on the way out.",
-          "After them the route is secured."
+          "Heal HP and SP fully and set up your party before you walk back north. Three fights follow without a break.",
+          "Afterwards leave by the north exit. You arrive at the assembly hall door in the Central Passage.",
+          "Use all five letters and ride the lift. The route is now secured."
+        ],
+        "fights": [
+          {
+            "enemy": "Guard Dog of Hades",
+            "tip": "It comes with a second Shadow. Both open with Desperation, then use only normal attacks. Tetrakarn or a Physical Ointment on everyone wins without damage. No Fire on the dog, no Elec on the other."
+          },
+          {
+            "enemy": "Goro Akechi",
+            "tip": "First form attacks Joker with Bless, Curse and physical in this order. Below half HP: Megidolaon on all, Charge, big hit on Joker. Second form reflects physical first, so use magic. Later it reflects magic, so use physical. When he stares at Joker, guard with Joker next turn."
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Pool Deck, by the entrance",
-        "what": "Life Jacket",
-        "note": "Locked. Unisex armor, defense 179, +20 HP, with a Diamond and a Garnet",
-        "kind": "locked"
       },
       {
-        "where": "Entertainment Hall, north end of the first hall",
-        "what": "Gilgamesh Axe",
-        "note": "Locked. Haru melee weapon, attack 250, her best one, with a Garnet and a Magic Ointment",
-        "kind": "locked"
-      },
-      {
-        "where": "Engine Room, bottom of the stairs",
-        "what": "Bead Chain",
-        "note": "Locked. Full HP heal for the whole party, with a Diamond",
-        "kind": "locked"
-      },
-      {
-        "where": "Mid Starboard Hallway, north-east room",
-        "what": "Soul Food",
-        "note": "Fully restores one ally's SP",
-        "kind": "item"
-      },
-      {
-        "where": "Lower Port Hallway, closed hallway in the north-west",
-        "what": "Spirit Choker",
-        "note": "Accessory, +50 SP",
-        "kind": "item"
-      },
-      {
-        "where": "Entrance Hall, second deck",
-        "what": "Black Kogatana",
-        "note": "Base item for itemizing Personas into melee weapons",
-        "kind": "item"
-      },
-      {
-        "where": "Central Passage, north-west",
-        "what": "Model Gun",
-        "note": "Base item for itemizing Personas into guns",
-        "kind": "item"
-      },
-      {
-        "where": "Mid Starboard Hallway, south-west room",
-        "what": "Black Robe",
-        "note": "Base item for itemizing Personas into armor",
-        "kind": "item"
-      },
-      {
-        "where": "Entrance Hall, second deck",
-        "what": "Corrupt Gear",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Back Deck, under the stairs",
-        "what": "Classified Armor",
-        "note": "Dirty armor, wash it",
-        "kind": "item"
-      },
-      {
-        "where": "Upper Starboard Hallway, room beside the switch",
-        "what": "Parapsy Ring",
-        "kind": "item"
+        "title": "Calling card and boss",
+        "do": [
+          "Send the calling card. The boss fight is on the same day.",
+          "Bring Relax Gel for fear, about 10 pieces.",
+          "Travel to the Central Passage, save and ride the lift to the assembly hall. Five forms follow without a break."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Shido",
+            "tip": "Form 1 reflects physical and Gun: magic only. Form 2 resists all magic: use physical and Gun. After eight single elements it hits all with light: guard. Form 3 charges and fires 2 turns later: guard. Form 4 causes fear, cure it. Form 5 hits with every element in order; full HP before it falls below half and a quarter, a huge attack follows."
+          }
+        ]
       }
     ],
     "tips": [
-      "Secure the route by 12/16 at the latest and send the calling card right away: the boss fight is in the evening of the same day. Election day is 12/18.",
-      "You need 3 lockpicks for all the locked chests.",
-      "Bring many SP items. There is no natural break between the mini-bosses, and the last fights come right after each other.",
-      "From the Entertainment Hall on, some guards shoot when they see you.",
-      "Give Joker a Persona that blocks physical damage for the last fight in the Engine Room."
+      "Secure the route by 12/16 at the latest and send the calling card right away. The last day for the boss is 12/17, election day is 12/18.",
+      "There are no safe rooms in the three starboard and port hallways. Save at the decks and halls between them.",
+      "From the Back Deck on some guards shoot when they see you. Stay behind cover.",
+      "Give Joker a Persona that blocks physical damage for the last fights in the Engine Room."
     ]
   },
   {
@@ -2967,65 +3291,214 @@
     ],
     "spoiler": true,
     "summary": "A fixed prison dungeon at the bottom of Mementos, played on 12/24 only and in one go. Glowing floor puzzles block the way; every square has to be blue before you touch the panel again. There are no locked chests, and the last dungeon of the game follows straight after it.",
+    "plan": "One visit on 12/24, no days to choose. You can return to the entrance for free healing from both safe rooms. Qliphoth World follows at once, so arrive with all items for both.",
+    "bring": [
+      "Full armor and weapons for everyone, bought before you go down",
+      "Accessories against brainwash for Joker and your healer",
+      "Many SP items: you need them for the bosses of Qliphoth World",
+      "Relax Gel and other cures for brainwash and fear"
+    ],
     "steps": [
       {
-        "title": "Before you go in",
+        "title": "Before 12/24",
         "do": [
-          "The big door at the end of the Path of Iweleth is the point of no return.",
-          "At the Mementos entrance you can still shop at the airsoft shop and the clinic."
+          "Reach the last area of the Path of Sheriruth in Mementos before this day.",
+          "On 12/24 the airsoft shop and the clinic are open from the Mementos entrance. Other shops are closed.",
+          "Sell what you do not need. Buy the best weapons and armor for everyone, then SP items and cures.",
+          "Equip Joker and your healer against brainwash.",
+          "Go to the Path of Iweleth and open the big door at its end. This is the point of no return. You fall into the Prison entrance."
+        ]
+      },
+      {
+        "title": "Prison entrance",
+        "do": [
+          "Caroline stands outside the Velvet Room and heals HP and SP for free, as often as you like.",
+          "The safe rooms in Passageways 4 and 7 let you travel back to her. Use SP freely in normal fights.",
+          "Take the platforms down in the south-west. The opening there leads to Passageway 1."
         ],
         "puzzles": [
           {
-            "where": "How it works",
+            "where": "How the glowing floors work",
             "answer": [
-              "N, E, S, W follow the minimap.",
-              "Touch the panel, walk the route, touch the panel again.",
-              "Touch it twice to reset."
+              "Touch the panel. Squares turn blue when you step on them. A second step turns them back.",
+              "When all squares are blue, touch the panel again to open the way.",
+              "Touch the panel twice to reset. The routes use N, E, S, W as on the minimap, one letter for one square."
             ]
-          },
+          }
+        ],
+        "rest": "Prison entrance, Caroline"
+      },
+      {
+        "title": "Prison Passageway 1",
+        "do": [
+          "Walk north to the round hall. Two winged Shadows attack there.",
+          "Go on north through the next room to the first glowing floor. The panel is at its north-west corner.",
+          "Shadows appear right beside you when the way opens. Step back and ambush them.",
+          "Go north to the crossing corridor. The chest is at its west end, the exit is in the east part of the north side."
+        ],
+        "fights": [
+          {
+            "enemy": "Melchizedek x2",
+            "tip": "Two winged Shadows with a Bless instant kill. Knock both down with Wind on all and finish with an All-out Attack."
+          }
+        ],
+        "puzzles": [
           {
             "where": "Passageway 1",
             "answer": [
               "E E S W S W N N"
             ]
-          },
+          }
+        ],
+        "loot": [
           {
-            "where": "Passageway 2, first",
+            "what": "Homunculus",
+            "where": "West end of the corridor behind the first glowing floor",
+            "note": "Saves its owner from one instant kill",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Prison Passageway 2",
+        "do": [
+          "Climb up from the start, go north and then west. The first panel is in the middle of this long corridor.",
+          "Go on west, drop to the lower path and follow it to its west end, then north and back east.",
+          "The path turns north to the second glowing floor. Its panel is at the north end.",
+          "Leave north to the inner wall. Cross it, the way on is in the north-east."
+        ],
+        "puzzles": [
+          {
+            "where": "Passageway 2, first floor",
             "answer": [
               "E N S E E W W E W W"
             ]
           },
           {
-            "where": "Passageway 2, second",
+            "where": "Passageway 2, second floor",
             "answer": [
               "S S E S N W N E W N"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Prison Passageway 3",
+        "do": [
+          "Guards rush at you behind the round hall. Step back at once and attack them from the side, one group after another.",
+          "Go north-east through the big room with cells and leave it in the west to the next corridor.",
+          "Follow this corridor to the east and take the path north on the east side.",
+          "Jump over the small platforms to the north-east corner for the chest.",
+          "Jump west over the platforms, then south. Drop down to the last corridor: the exit is at its west end.",
+          "The platform in the far north-west is a dead end."
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "North-east corner",
+            "note": "Full HP heal for the whole party",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "Prison Passageway 4",
+        "do": [
+          "The safe room is on the west side of the first big room. Save there.",
+          "Go south-west to the large cell. Abaddon blocks the way.",
+          "Take the disk from the glowing pillar on the west wall of the cell.",
+          "Heal in the safe room, then go north to the glowing floor.",
+          "Put the disk into the barred pillar in the middle. This opens the missing square.",
+          "The panel is at the north end. Behind it follows the second inner wall. Leave it in the north-east."
+        ],
+        "fights": [
+          {
+            "enemy": "Abaddon",
+            "tip": "Use Psy and Nuclear and pass the baton after each knock down. Lower its attack and raise your defense, because its physical hits are very strong. Do not use physical, Gun or Curse."
+          }
+        ],
+        "puzzles": [
           {
             "where": "Passageway 4, after placing the disk",
             "answer": [
               "S W S S E E N W E N S N W E W N"
             ]
-          },
+          }
+        ],
+        "loot": [
+          {
+            "what": "Vermilion Disk",
+            "where": "Glowing pillar on the west wall of the large cell",
+            "note": "Opens the pillar in this passageway",
+            "kind": "key"
+          }
+        ],
+        "rest": "Passageway 4 safe room"
+      },
+      {
+        "title": "Prison Passageway 5",
+        "do": [
+          "There is no safe room here. Heal before you enter the round hall: three Shadows attack.",
+          "Go north and east to the big room, leave it in the south-west and follow the path west, then north.",
+          "The glowing floor is there. From here on squares stay blue only for a limited number of steps, so take no extra steps.",
+          "Behind the panel go east. The exit is in the north-east."
+        ],
+        "fights": [
+          {
+            "enemy": "Belial and Nebiros x2",
+            "tip": "Belial's many slashes can kill even a member on guard. Take out both Nebiros first with Bless on all, raise defense, and guard with everyone who has nothing to do. Wear accessories against brainwash."
+          }
+        ],
+        "puzzles": [
           {
             "where": "Passageway 5",
             "answer": [
-              "W W S S E E N N.",
-              "The gap west of the panel can be crossed although the map does not show it."
+              "W W S S E E N N",
+              "The gap west of the panel can be crossed although the map does not show it. It counts as one square."
             ]
-          },
+          }
+        ]
+      },
+      {
+        "title": "Prison Passageway 6",
+        "do": [
+          "You pass a glowing floor with a barred pillar near the start. Leave it for later.",
+          "Follow the corridor north, then west to the second glowing floor and solve that one first.",
+          "Take the second disk from the pillar in the north behind the panel.",
+          "Return south and put the disk into the barred pillar, then solve this floor. Its panel is on the west side.",
+          "Go west, take the stairs down and leave in the west."
+        ],
+        "puzzles": [
           {
-            "where": "Passageway 6, north (gives the second disk)",
+            "where": "Passageway 6, northern floor",
             "answer": [
-              "E S E W W E W W N E"
+              "E S E W W E W W N E",
+              "Two gaps here can be crossed. Each counts as one square."
             ]
           },
           {
-            "where": "Passageway 6, at the entrance, after placing the disk",
+            "where": "Passageway 6, floor at the entrance, after placing the disk",
             "answer": [
               "S E E N W W N E E S W W"
             ]
-          },
+          }
+        ],
+        "loot": [
+          {
+            "what": "Vermilion Disk",
+            "where": "Pillar behind the northern panel in Passageway 6",
+            "note": "The second disk, for the pillar at the entrance",
+            "kind": "key"
+          }
+        ]
+      },
+      {
+        "title": "Prison Passageway 7",
+        "do": [
+          "Three glowing floors follow: one in the east, one in the west, one in the north. Take them in this order as you walk.",
+          "The safe room is on the left behind the northern floor."
+        ],
+        "puzzles": [
           {
             "where": "Passageway 7, east",
             "answer": [
@@ -3044,92 +3517,31 @@
               "W W S S S E N N N S N E"
             ]
           }
-        ]
-      },
-      {
-        "title": "Prison entrance",
-        "do": [
-          "Caroline outside the Velvet Room heals HP and SP for free, as often as you like.",
-          "Travel back to her from a safe room, so you can save your SP items."
-        ]
-      },
-      {
-        "title": "Passageway 1",
-        "do": [
-          "Two Melchizedek block the round hall (weak to Wind).",
-          "Solve the first floor puzzle; guards appear behind you right after it.",
-          "The chest is in the north-west corner behind the wall."
-        ]
-      },
-      {
-        "title": "Passageway 2",
-        "do": [
-          "Two floor puzzles, one after the other."
-        ]
-      },
-      {
-        "title": "Passageway 3",
-        "do": [
-          "After the inner wall, where groups of guards rush you, follow the east side north to the chest.",
-          "The north-west corner is a dead end."
-        ]
-      },
-      {
-        "title": "Passageway 4",
-        "do": [
-          "Save in the small room near the start.",
-          "Go south-west and beat Abaddon (weak to Psy and Nuclear, drains physical, Gun and Curse).",
-          "Take the Vermilion Disk behind him and put it into the gate in the middle of the next floor puzzle."
-        ]
-      },
-      {
-        "title": "Passageway 5",
-        "do": [
-          "Belial and two Nebiros ambush you.",
-          "The Nebiros are weak to Bless; Belial hits very hard, so take the helpers out quickly and guard with the rest.",
-          "From this floor puzzle on, every square only lasts a few steps."
-        ]
-      },
-      {
-        "title": "Passageway 6",
-        "do": [
-          "Skip the puzzle at the entrance and solve the northern one first.",
-          "It gives you the second disk, which you need for the one at the entrance."
-        ]
-      },
-      {
-        "title": "Passageway 7",
-        "do": [
-          "Three puzzles in the east, west and north, in any order.",
-          "Save behind them and heal at the entrance once more."
-        ]
+        ],
+        "rest": "Passageway 7 safe room"
       },
       {
         "title": "Temple",
         "do": [
-          "The first fight here cannot be won: deal damage and stay alive until the scene.",
-          "Do not spend items here."
+          "Finish everything else first. After the temple the shops are closed for the rest of the game.",
+          "Travel to Caroline, heal, fuse, and return to the last safe room.",
+          "Walk north along the long path into the temple and climb to the top.",
+          "Two fights follow, then one more with the twins. All three end by script."
+        ],
+        "fights": [
+          {
+            "enemy": "Holy Grail",
+            "tip": "It cannot be beaten here. Attack without spending items: at a quarter of its HP it heals and the first fight ends. In the second fight it heals three times, then it is over. Its arrow hits one member hard, so keep HP near full."
+          }
         ]
       }
     ],
-    "loot": [
-      {
-        "where": "Passageway 1, north-west corner after the puzzle",
-        "what": "Homunculus",
-        "note": "Blocks one instant kill",
-        "kind": "item"
-      },
-      {
-        "where": "Passageway 3, north-east corner",
-        "what": "Bead Chain",
-        "note": "Full HP heal for the whole party",
-        "kind": "item"
-      }
-    ],
     "tips": [
-      "Recommended level is about 70. Stock up before 12/24: armor for everyone and cures for ailments.",
-      "Equip something against Brainwash on Joker and your healer; Nebiros uses it a lot.",
-      "Say no when you are offered a deal at the end, otherwise you get a bad ending."
+      "Recommended level is about 70.",
+      "There are no locked chests here.",
+      "Shadows here brainwash and frighten a lot. Bring Makoto or another member who can cure the whole party.",
+      "Good place to pick up strong Personas such as Yamata no Orochi and Thor.",
+      "When you are offered a deal at the very end, say no. Yes leads to a bad ending."
     ]
   },
   {

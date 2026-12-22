@@ -5554,7 +5554,7 @@
           "bring": [
             "10+ Medicine from Takemi's clinic in Yongen-Jaya (after starting her Confidant)",
             "A few SP restorers if you have them; this fight runs long",
-            "Element Set from Leblanc tool crafting gives extra elemental damage items"
+            "Molotov Cocktails, Freeze Sprays, Stun Guns and Air Cannons from tool crafting at Leblanc give extra elemental damage"
           ],
           "equip": [
             "Best armour from Untouchable (Iwai's shop in Shibuya) for every member",
@@ -5591,7 +5591,7 @@
           "bring": [
             "10+ Medicine and a couple of revive items from Takemi's clinic",
             "SP restorers (Leblanc coffee/curry or shop SP items): there are many targets",
-            "Element Set (crafted) for spot elemental hits on the Mouth or Ersatz paintings"
+            "Crafted Molotov Cocktails, Freeze Sprays, Stun Guns and Air Cannons for elemental hits on the Mouth or Ersatz paintings"
           ],
           "equip": [
             "Upgrade armour at Untouchable before the palace's final day",
@@ -5735,7 +5735,7 @@
         "prep": {
           "recommendedLevel": 44,
           "bring": [
-            "Element Set and Forces Set (crafted) for single-target weakness hits to start passes",
+            "Crafted elemental items, such as Molotov Cocktails and Psycho Bombs, for single-target weakness hits to start passes",
             "10+ HP items and 3+ revives from Takemi; SP restorers for a 30-minute fight",
             "Hunger cure items or Amrita Drop/Shower access"
           ],
@@ -5809,7 +5809,7 @@
           "bring": [
             "Revival Beads/revive items x3+ and party heals from Takemi's clinic",
             "SP restorers: phase 2 is a long damage race (8,000 HP)",
-            "Element Set/Forces Set to hit the opposite element if no one has it"
+            "Crafted elemental items to hit the opposite element if no one has it"
           ],
           "equip": [
             "Best armour from Untouchable; Berserker Dance and Megidola ignore elements"

@@ -4748,7 +4748,7 @@
         "title": "B20: end of the door",
         "do": [
           "Walk to the end to finish the door. After it Fuuka and Metis get a second Theurgy.",
-          "From now on an attack from behind also causes Distress. Use it in every fight, because critical hits become easier.",
+          "From now on an attack from behind also causes Distress. Try for it in every fight.",
           "Look for a Twilight Fragment in the hallway on the third floor of the dormitory."
         ]
       }
@@ -4922,7 +4922,7 @@
         "title": "B19: rest before the boss",
         "do": [
           "No Shadows here. Heal and refill SP.",
-          "Give Aigis a Persona that blocks dark. If Aigis falls, the fight is over."
+          "Give Aigis a Persona that blocks dark, because the next boss can kill at once with it."
         ],
         "rest": "B19 checkpoint"
       },
@@ -4938,7 +4938,7 @@
           },
           {
             "enemy": "Death Castle",
-            "tip": "Fire and ice heal it. Use electricity, wind, physical attacks and Theurgy. It uses strong ice on everyone and dark instant kills. Never use fire, ice or electricity on both at once."
+            "tip": "Fire and ice heal it. Use electricity, wind, physical attacks and Theurgy. It uses strong ice and dark instant kills. Never use fire, ice or electricity on both at once."
           }
         ],
         "loot": [
@@ -5006,7 +5006,6 @@
       }
     ],
     "tips": [
-      "The Books from Requests 37 to 42 let you take more Major Arcana cards per visit.",
       "If you wait too long on a floor, the Reaper comes. Leave by the stairs as soon as Fuuka warns you."
     ]
   },
@@ -5020,48 +5019,271 @@
     ],
     "aigis": true,
     "summary": "Door 5 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "plan": "Two or three visits: break off at B7 and at B16. Level 57 to 60 is good for B8, level 63 to 65 for B17.",
+    "bring": [
+      "7 Twilight Fragments for the locked chests on B8 and 9 for those on B17",
+      "SP items, the second boss steals SP",
+      "Cures for Confuse, Charm and Fear, or Me Patra",
+      "Megido Gems for the gold hands"
+    ],
     "steps": [
       {
-        "title": "B1 to B7",
+        "title": "Before you go in",
         "do": [
-          "Shadows from level 51 up."
+          "Request 9 needs the Aristocracy, Request 29 a Gold Medal.",
+          "Monad Doors here serve four requests at once: 33, 34, 38 and 39.",
+          "Save fragments. Both boss floors together cost 16."
         ]
       },
       {
-        "title": "B8",
+        "title": "B1 to B6",
         "do": [
-          "First boss floor: Spastic Turret and Slaughter Drive, level 58 to 60."
+          "Shadows from level 51 up. Ice drops Death Twins and Pistil Mother, electricity Devoted Cupid.",
+          "Slash drops Immoral Snake, fire Ardent Dancer.",
+          "Luxury Hand, the gold hand of this door, gives over 14,000 EXP. It has only 290 HP but blocks all elements. Three Megido Gems are almost enough."
+        ],
+        "fights": [
+          {
+            "enemy": "Scarlet Turret",
+            "tip": "A tough one with 1,700 HP, worth over 8,500 EXP. Electricity drops it. Slash comes back at you, Strike does nothing. After Concentrate it burns everyone."
+          },
+          {
+            "enemy": "Jotun of Evil",
+            "tip": "All magic comes back at you. Pierce drops it, so Aigis and Yukari lead. Guard after Concentrate, Megidola follows."
+          },
+          {
+            "enemy": "Immoral Snake",
+            "tip": "It opens everyone to ailments and then charms or confuses. Slash it before its second turn."
+          },
+          {
+            "enemy": "Luxury Hand",
+            "tip": "Almighty attacks only: Megido Gems or a Theurgy. Physical attacks do little."
+          },
+          {
+            "enemy": "Principled Checkmate",
+            "tip": "The Greedy Shadow of this door, worth over 28,000 EXP. Electricity keeps it down. It confuses and uses Megidola on everyone."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gold Medal",
+            "where": "Dropped by the Greedy Shadow",
+            "note": "For Request 29, reward: TE Custom Parts",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "B9 to B16",
+        "title": "B7: rest before the boss",
         "do": [
-          "Second part."
+          "No Shadows here. Heal and fill all Theurgy gauges, they decide the next fight.",
+          "Give Aigis a Persona with ice or electricity."
+        ],
+        "rest": "B7 checkpoint"
+      },
+      {
+        "title": "B8: first boss floor",
+        "do": [
+          "Enemies at level 58 to 60. Avoid attacks on all enemies: ice drops one of them and heals the other.",
+          "The locked chests behind the boss cost 7 fragments together."
+        ],
+        "fights": [
+          {
+            "enemy": "Slaughter Drive",
+            "tip": "Electricity drops it, fire and ice heal it. It keeps putting mirrors against magic on the turret and confuses with Slash attacks. Kill it whenever it is there: calling a new one costs the turret a turn."
+          },
+          {
+            "enemy": "Spastic Turret",
+            "tip": "Ice drops it, but it can dodge ice. Fire heals it. Break the mirror with a weak spell first, then use your strong attacks. Light and dark do nothing."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Aristocracy",
+            "where": "Locked chest on B8",
+            "note": "For Mitsuru, attack 231, +30 SP. For Request 9, reward: Prime Nihil Ore",
+            "kind": "locked"
+          },
+          {
+            "what": "Masters of Strength",
+            "where": "Locked chest on B8",
+            "note": "2 fragments. Strengthens Akihiko for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Dog Toy",
+            "where": "Locked chest on B8",
+            "note": "2 fragments. Strengthens Mitsuru for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Chariot Tarot",
+            "where": "Dropped by the boss",
+            "note": "In Shuffle Time: Aigis gets +10 max HP for good",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "B17",
+        "title": "B9 to B12",
         "do": [
-          "Second boss floor: Acheron Seeker and Ice Raven, level 61 to 63."
+          "Still the Shadows of the first part, plus three new ones.",
+          "Fire drops Apostate Tower, which heals the others. Strike drops Magical Magus."
+        ],
+        "fights": [
+          {
+            "enemy": "Magical Magus",
+            "tip": "It frightens the party or uses Concentrate and then Megidola. Strike it down first."
+          }
         ]
       },
       {
-        "title": "B18 to B25",
+        "title": "B13 to B15",
         "do": [
-          "Last part, no further boss."
+          "New Shadows from here to the end. Any physical attack drops Perpetual Sand, which ignores all elements.",
+          "Electricity drops Iron Dice, wind Indolent Maya, Slash or fire Silent Book, Strike or ice Writhing Tiara.",
+          "Dark drops Almighty Hand. Strike comes back at you there."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur III",
+            "tip": "A tough one with almost 2,300 HP and no weakness, worth over 9,000 EXP. Strike does nothing, light comes back at you. Use elements and lower its attack, it only hits physically."
+          },
+          {
+            "enemy": "Vehement Idol",
+            "tip": "It removes wind resistance and halves everyone's HP. Fire and dark come back at you. Ice drops it."
+          },
+          {
+            "enemy": "Mind Dice",
+            "tip": "It knows almost every ailment. Fire drops it. Take it out before it gets a turn."
+          }
         ]
-      }
-    ],
-    "loot": [
+      },
       {
-        "where": "Locked chest",
-        "what": "Aristocracy",
-        "note": "For Request 9.",
-        "kind": "locked"
+        "title": "B16: rest before the boss",
+        "do": [
+          "No Shadows here. Heal and refill SP items.",
+          "Junpei hits both enemies of the next floor where it hurts. Akihiko suffers from ice there."
+        ],
+        "rest": "B16 checkpoint"
+      },
+      {
+        "title": "B17: second boss floor",
+        "do": [
+          "Enemies at level 61 to 63. Fill the Theurgy gauges first.",
+          "The locked chests behind the boss cost 9 fragments together."
+        ],
+        "fights": [
+          {
+            "enemy": "Acheron Seeker",
+            "tip": "Strike, fire and electricity drop it, but it can dodge fire and electricity. Ice and wind come back at you. It takes up to 100 SP from one member, so keep SP items ready."
+          },
+          {
+            "enemy": "Ice Raven",
+            "tip": "Slash drops it, but it can dodge Slash. Pierce comes back at you, ice heals it. Slash or fire on both together brings the All-Out Attack closer. It can raise a mirror against physical attacks."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Spice Set",
+            "where": "Locked chest on B17",
+            "note": "Strengthens Junpei for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Nonfiction Novel",
+            "where": "Locked chest on B17",
+            "note": "Strengthens Yukari for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Hermit Tarot",
+            "where": "Dropped by the boss",
+            "note": "In Shuffle Time: Aigis gets +7 max SP for good",
+            "kind": "item"
+          },
+          {
+            "what": "Ergotite Chunk",
+            "where": "Dropped by Acheron Seeker",
+            "note": "Base for better fused weapons",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Monad Doors in Ptolomea",
+        "do": [
+          "All four enemies here carry something for a request, so go in whenever you are fit.",
+          "The groups change from now on. Look at the enemies first and choose the door you need."
+        ],
+        "fights": [
+          {
+            "enemy": "World Balance",
+            "tip": "No weakness and no resistance. It uses every element on everyone. It drops the Golden Plates for Request 33, reward: Temperance card."
+          },
+          {
+            "enemy": "Death Castle",
+            "tip": "Ice drops it, dark comes back at you, Pierce does nothing. It drops the Red Wall Fragment for Request 34, reward: Tower card."
+          },
+          {
+            "enemy": "Crazy Twins",
+            "tip": "Slash drops them, fire and wind do nothing. They drop the Shackles of Madness for Request 38, reward: Book of Ayin."
+          },
+          {
+            "enemy": "Emperor Beetle",
+            "tip": "Fire drops it, Slash and Strike do nothing. It drops the Emperor's Horn for Request 39, reward: Book of Pe."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Golden Plates",
+            "where": "Dropped by World Balance behind a Monad Door",
+            "note": "For Request 33, which opens Requests 35 and 36",
+            "kind": "item"
+          },
+          {
+            "what": "Red Wall Fragment",
+            "where": "Dropped by Death Castle behind a Monad Door",
+            "note": "For Request 34",
+            "kind": "item"
+          },
+          {
+            "what": "Shackles of Madness",
+            "where": "Dropped by Crazy Twins behind a Monad Door",
+            "note": "For Request 38",
+            "kind": "item"
+          },
+          {
+            "what": "Emperor's Horn",
+            "where": "Dropped by Emperor Beetle behind a Monad Door",
+            "note": "For Request 39",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "B18 to B24",
+        "do": [
+          "Last part, no further boss. Wind drops Bestial Wheel, Pierce or dark Jupiter Eagle.",
+          "The tough Minotaur and the many Perpetual Sands make these the best training floors of this door."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom Lord",
+            "tip": "It frightens someone and then kills everyone who is afraid. Light drops it. Dark comes back at you."
+          }
+        ]
+      },
+      {
+        "title": "B25: end of the door",
+        "do": [
+          "Walk to the end to finish the door. A new Twilight Fragment lies on the landing of the dormitory stairs and one at Game Parade.",
+          "Trade for the Hazakura and hand in Requests 9 and 29 before the next door."
+        ]
       }
     ],
     "tips": [
-      "Requests 33, 34, 38 and 39 need drops from World Balance, Death Castle, Crazy Twins and Emperor Beetle behind Monad Doors here."
+      "Shuffle Time: Temperance, Devil, Tower, Star, Moon, Sun and Judgement only appear after you hand in the Monad Door requests."
     ]
   },
   {
@@ -5074,48 +5296,274 @@
     ],
     "aigis": true,
     "summary": "Door 6 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "plan": "Two or three visits: break off at B7 and at B16. Level 65 to 70 is good for B8, level 70 for B17.",
+    "bring": [
+      "7 Twilight Fragments for the locked chests on B8",
+      "Cures for Distress, Confuse and Poison, or Me Patra",
+      "Megido Gems for the gold hands",
+      "Homunculus against dark and light instant kills"
+    ],
     "steps": [
       {
-        "title": "B1 to B7",
+        "title": "Before you go in",
         "do": [
-          "Shadows from level 58 up."
+          "Request 10 needs Circe's Bow. Behind Monad Doors you can find what Requests 35, 36, 40 and 41 ask for.",
+          "Physical attackers are worth more here than magic: the second boss blocks all elements."
         ]
       },
       {
-        "title": "B8",
+        "title": "B1 to B6",
         "do": [
-          "First boss floor: Killer Twins and Red Sigil, level 65 to 67."
+          "Shadows from level 58 up. Wind drops Haughty Maya and Daring Gigas, ice Minotaur II and Lustful Snake.",
+          "Fire drops Mighty Beast, electricity Noble Seeker, Pierce Growth Relic, Strike Infinite Sand.",
+          "Miracle Hand, the gold hand of this door, gives over 16,000 EXP. Everything but Almighty heals it. Four Megido Gems are enough."
+        ],
+        "fights": [
+          {
+            "enemy": "World Balance",
+            "tip": "Every element comes back at you. It has only 598 HP, so use physical attacks. Kill it before Concentrate, or everyone takes a full-strength spell."
+          },
+          {
+            "enemy": "Phantom Hero",
+            "tip": "It can kill everyone at once with Mamudoon. Dark comes back, physical attacks do little. No weakness: use strong magic and kill it first."
+          },
+          {
+            "enemy": "Harmony Giant",
+            "tip": "Pierce, electricity and wind come back, Strike does nothing. Use fire, ice and Slash."
+          },
+          {
+            "enemy": "Miracle Hand",
+            "tip": "Almighty attacks only. It has 380 HP."
+          },
+          {
+            "enemy": "Dutiful Checkmate",
+            "tip": "The Greedy Shadow of this door, worth over 32,000 EXP. Wind keeps it down. God's Hand can take out one member, so keep revive items."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gold Medal",
+            "where": "Dropped by the Greedy Shadow",
+            "note": "Also works for Request 29",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "B9 to B16",
+        "title": "B7: rest before the boss",
         "do": [
-          "Second part."
+          "No Shadows here. Heal and fill the Theurgy gauges.",
+          "Protect or replace Mitsuru, the next fight burns the party. Ice from Aigis or Metis is safer."
+        ],
+        "rest": "B7 checkpoint"
+      },
+      {
+        "title": "B8: first boss floor",
+        "do": [
+          "Enemies at level 65 to 67. Light and dark do nothing.",
+          "The locked chests behind the boss cost 7 fragments."
+        ],
+        "fights": [
+          {
+            "enemy": "Red Sigil",
+            "tip": "It does nearly all the damage with fire and electricity, so kill it first. Ice drops it, but it can dodge. Fire and electricity heal it. It raises attack for both: use Dekaja or lower it."
+          },
+          {
+            "enemy": "Killer Twins",
+            "tip": "Fire drops them, but they can dodge fire. Pierce heals them, electricity comes back. They poison, confuse and cause Distress: one member should only cure and heal."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Circe's Bow",
+            "where": "Locked chest on B8",
+            "note": "For Yukari, attack 260, Magic +5. For Request 10, reward: AS Refined Material",
+            "kind": "locked"
+          },
+          {
+            "what": "Effortless Workout DVD",
+            "where": "Locked chest on B8",
+            "note": "Strengthens Fuuka for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Tattered Book",
+            "where": "Locked chest on B8",
+            "note": "Strengthens Ken for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Hierophant Tarot",
+            "where": "Dropped by the boss",
+            "note": "In Shuffle Time: Aigis' current Persona gains one level",
+            "kind": "item"
+          },
+          {
+            "what": "Gold Quartz",
+            "where": "Dropped by Red Sigil",
+            "note": "The best weapons at Mayoido Antiques need five",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "B17",
+        "title": "B9 to B12",
         "do": [
-          "Second boss floor: Reckoning Dice and Eternal Sand, level 70 to 71."
+          "The Shadows of the first part go on. Slash or Pierce drops Fierce Cyclops, which heals from fire and wind."
         ]
       },
       {
-        "title": "B18 to B25",
+        "title": "B13 to B15",
         "do": [
-          "Last part, no further boss."
+          "New Shadows from here to the end. Slash or wind drops Angry Table, Pierce or light Fate Seeker.",
+          "Light or dark drops Silver Dice, dark Golden Beetle, fire Hakurou Musha."
+        ],
+        "fights": [
+          {
+            "enemy": "Loss Giant",
+            "tip": "A tough one with 1,650 HP, worth over 6,000 EXP. Ice drops it. Slash does nothing, Pierce heals it."
+          },
+          {
+            "enemy": "Mythical Gigas",
+            "tip": "No weakness. Strike comes back at you, fire heals it, Pierce does nothing. It uses Heat Riser and Charge. Use Dekaja, guard after Charge."
+          },
+          {
+            "enemy": "Hakurou Musha",
+            "tip": "It frightens the party and hits everyone with Deathbound after Charge. Slash comes back at you. Fire drops it."
+          },
+          {
+            "enemy": "Angry Table",
+            "tip": "It raises mirrors against magic and physical attacks. Test with a weak attack."
+          }
         ]
-      }
-    ],
-    "loot": [
+      },
       {
-        "where": "Locked chest",
-        "what": "Circe's Bow",
-        "note": "For Request 10.",
-        "kind": "locked"
+        "title": "B16: rest before the boss",
+        "do": [
+          "No Shadows here. Heal, and bring your best physical attackers with Theurgy ready.",
+          "Counter skills and Slash, Strike or Pierce boosts help Aigis here."
+        ],
+        "rest": "B16 checkpoint"
+      },
+      {
+        "title": "B17: second boss floor",
+        "do": [
+          "Enemies at level 70 to 71. Neither has a weakness and every element is blocked, reflected or heals.",
+          "Critical hits are the only way to knock them down, so raise the critical chance."
+        ],
+        "fights": [
+          {
+            "enemy": "Reckoning Dice",
+            "tip": "Kill it first. It puts mirrors against physical attacks on the sand and can halve your HP with light. Light comes back at you. Use physical attacks and Theurgy."
+          },
+          {
+            "enemy": "Eternal Sand",
+            "tip": "It drains HP and SP and heals itself with them. Wind heals it too. Hit it with everything as soon as the dice is gone. Check for the mirror first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Premium Dog Food",
+            "where": "Locked chest on B17",
+            "note": "Strengthens Koromaru for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Profile Book",
+            "where": "Locked chest on B17",
+            "note": "Strengthens Metis for good",
+            "kind": "locked"
+          },
+          {
+            "what": "Fortune Tarot",
+            "where": "Dropped by the boss",
+            "note": "This card can now appear in Shuffle Time",
+            "kind": "item"
+          },
+          {
+            "what": "Gold Quartz",
+            "where": "Dropped by Eternal Sand",
+            "note": "For the best weapons at Mayoido Antiques",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Monad Doors in Judecca",
+        "do": [
+          "All four enemies here carry something for a request."
+        ],
+        "fights": [
+          {
+            "enemy": "Eternal Sand",
+            "tip": "Slash drops it, but it can dodge. Ice and electricity come back. It drops the White Sand for Request 35, reward: Sun card."
+          },
+          {
+            "enemy": "Vehement Idol",
+            "tip": "Ice drops it. Pierce, fire and dark come back. It drops the Throne of Mania for Request 36, reward: Star card."
+          },
+          {
+            "enemy": "Void Giant",
+            "tip": "Fire drops it. Wind comes back, Slash does nothing. It drops the Equal Balance for Request 40, reward: Book of Tsadi."
+          },
+          {
+            "enemy": "Rampage Drive",
+            "tip": "No weakness, physical attacks do little. Use magic and Theurgy. It drops the Ruinous Rotary Leg for Request 41, reward: Book of Qof."
+          }
+        ],
+        "loot": [
+          {
+            "what": "White Sand",
+            "where": "Dropped by Eternal Sand behind a Monad Door",
+            "note": "For Request 35",
+            "kind": "item"
+          },
+          {
+            "what": "Throne of Mania",
+            "where": "Dropped by Vehement Idol behind a Monad Door",
+            "note": "For Request 36",
+            "kind": "item"
+          },
+          {
+            "what": "Equal Balance",
+            "where": "Dropped by Void Giant behind a Monad Door",
+            "note": "For Request 40",
+            "kind": "item"
+          },
+          {
+            "what": "Ruinous Rotary Leg",
+            "where": "Dropped by Rampage Drive behind a Monad Door",
+            "note": "For Request 41",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "B18 to B24",
+        "do": [
+          "Last part, no further boss. Strike or ice drops Carnal Snake, light Phantom Mage, electricity or Slash Green Sigil.",
+          "Dark drops Devious Maya, which revives others. Ice drops Power Castle, and wind comes back from it.",
+          "Diamonds drop from Carnal Snake. You need five for the Pandemonium of Request 11."
+        ],
+        "loot": [
+          {
+            "what": "Diamond",
+            "where": "Dropped by Carnal Snake on B18, B20 and B24",
+            "note": "For Request 11 and the best weapons",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "B25: end of the door",
+        "do": [
+          "Walk to the end to finish the door. A new Twilight Fragment lies at the karaoke bar.",
+          "Hand in Request 10, then trade for the Pandemonium. For Request 11 you have to give it away, so consider keeping it for Aigis."
+        ]
       }
     ],
     "tips": [
-      "Requests 35 and 36 need drops from Eternal Sand and Vehement Idol behind Monad Doors here."
+      "From this door on, single strong attacks can take out a member in one hit. Keep two or three revive items."
     ]
   },
   {

@@ -237,7 +237,7 @@
         "fights": [
           {
             "enemy": "Dirty Two-Horned Beast",
-            "tip": "Two of them come with a Disaster Shadow, the dark glowing one. It strikes back when you hit it and survive its turn, but when it dies the blast hurts the others. Kill it first."
+            "tip": "Two of them come with a Disaster Shadow, the dark glowing one. It strikes back when you hit it and survive its turn, but when it dies the blast hurts the others. Kill it first. A second wave of three Bicorns follows, with the same trick."
           }
         ],
         "puzzles": [
@@ -276,17 +276,11 @@
         ]
       },
       {
-        "title": "East Building Annex, before the chapel",
+        "title": "East Building Annex and chapel",
         "do": [
           "Go down the stairs behind the gate. The safe room is on the right at the end.",
           "End the first visit here if your SP is low. A hard fight waits in the chapel, and Morgana asks before it starts.",
-          "At home, craft the lockpicks you still need. Two more locked chests follow."
-        ],
-        "rest": "East Building Annex safe room"
-      },
-      {
-        "title": "Chapel",
-        "do": [
+          "At home, craft the lockpicks you still need. Two more locked chests follow.",
           "Cross the empty square room and enter the chapel. The fight starts at the statue.",
           "Afterwards you are pulled up to the scaffold above the statue. New Shadows appear below.",
           "Drop down only for the chest on the ground at the west wall. Return by the wooden boxes on the east side.",
@@ -317,7 +311,8 @@
             "where": "South-west balcony above the pews",
             "kind": "chest"
           }
-        ]
+        ],
+        "rest": "East Building Annex safe room"
       },
       {
         "title": "Annex corridor and Red Will Seed",
@@ -425,13 +420,13 @@
         "loot": [
           {
             "what": "Magic Ointment",
-            "where": "Central Hall ground floor, one of the two corners beside the stairs",
+            "where": "Central Hall ground floor, west corner beside the stairs",
             "note": "Reflects one magic attack",
             "kind": "chest"
           },
           {
             "what": "Life Stone",
-            "where": "Central Hall ground floor, the other corner beside the stairs",
+            "where": "Central Hall ground floor, east corner beside the stairs",
             "kind": "chest"
           },
           {
@@ -2972,7 +2967,7 @@
         "do": [
           "Start at the safe room of the High Limit Floor. Set party, equipment and Personas there.",
           "Cross the bridge, go up the stairs behind the Treasure and use the lift.",
-          "After the boss there is no way back. Joker still has a short fight alone, so keep healing items and a strong Persona."
+          "After the boss there is no way back. Short fights without the full party follow, so keep healing items and a strong Persona."
         ],
         "fights": [
           {

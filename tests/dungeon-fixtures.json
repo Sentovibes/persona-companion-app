@@ -5546,26 +5546,50 @@
   ],
   "level": 57,
   "day": "9/20",
-  "loot": 1,
+  "loot": 13,
   "steps": [
    {
-    "key": "p3r|ptolomea|b1-to-b7",
+    "key": "p3r|ptolomea|before-you-go-in",
     "shadows": []
    },
    {
-    "key": "p3r|ptolomea|b8",
+    "key": "p3r|ptolomea|b1-to-b6",
     "shadows": []
    },
    {
-    "key": "p3r|ptolomea|b9-to-b16",
+    "key": "p3r|ptolomea|b7-rest-before-the-boss",
     "shadows": []
    },
    {
-    "key": "p3r|ptolomea|b17",
+    "key": "p3r|ptolomea|b8-first-boss-floor",
     "shadows": []
    },
    {
-    "key": "p3r|ptolomea|b18-to-b25",
+    "key": "p3r|ptolomea|b9-to-b12",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b13-to-b15",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b16-rest-before-the-boss",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b17-second-boss-floor",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|monad-doors-in-ptolomea",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b18-to-b24",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b25-end-of-the-door",
     "shadows": []
    }
   ],
@@ -5641,26 +5665,50 @@
   ],
   "level": 65,
   "day": "9/20",
-  "loot": 1,
+  "loot": 15,
   "steps": [
    {
-    "key": "p3r|judecca|b1-to-b7",
+    "key": "p3r|judecca|before-you-go-in",
     "shadows": []
    },
    {
-    "key": "p3r|judecca|b8",
+    "key": "p3r|judecca|b1-to-b6",
     "shadows": []
    },
    {
-    "key": "p3r|judecca|b9-to-b16",
+    "key": "p3r|judecca|b7-rest-before-the-boss",
     "shadows": []
    },
    {
-    "key": "p3r|judecca|b17",
+    "key": "p3r|judecca|b8-first-boss-floor",
     "shadows": []
    },
    {
-    "key": "p3r|judecca|b18-to-b25",
+    "key": "p3r|judecca|b9-to-b12",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b13-to-b15",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b16-rest-before-the-boss",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b17-second-boss-floor",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|monad-doors-in-judecca",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b18-to-b24",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b25-end-of-the-door",
     "shadows": []
    }
   ],
@@ -6790,15 +6838,80 @@
   "loot": 6,
   "steps": [
    {
-    "key": "p4|magatsu-inaba|before-you-enter",
+    "key": "p4|magatsu-inaba|before-you-enter-from-12-8",
     "shadows": []
    },
    {
-    "key": "p4|magatsu-inaba|magatsu-mandala-world-3-mini-boss",
+    "key": "p4|magatsu-inaba|magatsu-inaba-1-and-2",
+    "shadows": [
+     "Agitating Hablerie",
+     "Free Bambino",
+     "Fickle Papillon",
+     "Infinite Sand",
+     "Jupiter Eagle",
+     "Great King",
+     "Vehement Idol",
+     "Amorous Snake",
+     "Fanatic Tower",
+     "King Castle",
+     "Pistil Mother",
+     "Glorious Hand",
+     "Nemean Beast",
+     "Yearning Pot",
+     "Purple Sigil",
+     "Sleeping Table",
+     "Battle Wheel",
+     "Silent Book",
+     "Valuing Nyogo"
+    ]
+   },
+   {
+    "key": "p4|magatsu-inaba|mandala-worlds-1-and-2",
+    "shadows": [
+     "Agitating Hablerie",
+     "Free Bambino",
+     "Fickle Papillon",
+     "Infinite Sand",
+     "Jupiter Eagle",
+     "Great King",
+     "Vehement Idol",
+     "Amorous Snake",
+     "Fanatic Tower",
+     "King Castle",
+     "Pistil Mother",
+     "Glorious Hand",
+     "Nemean Beast",
+     "Yearning Pot",
+     "Purple Sigil",
+     "Sleeping Table",
+     "Battle Wheel",
+     "Silent Book",
+     "Valuing Nyogo"
+    ]
+   },
+   {
+    "key": "p4|magatsu-inaba|mandala-world-3-mini-boss",
     "shadows": []
    },
    {
-    "key": "p4|magatsu-inaba|magatsu-mandala-world-6-mini-boss",
+    "key": "p4|magatsu-inaba|mandala-worlds-4-and-5",
+    "shadows": [
+     "Glorious Hand",
+     "Judgement Sword",
+     "Silent Book",
+     "Valuing Nyogo",
+     "Death Dice",
+     "Happy Gene",
+     "Harem Dancer",
+     "Immortal Gigas",
+     "Jotun of Evil",
+     "Reformed Okina",
+     "Change Relic",
+     "Phantom King"
+    ]
+   },
+   {
+    "key": "p4|magatsu-inaba|mandala-world-6-mini-boss",
     "shadows": []
    },
    {
@@ -6874,10 +6987,10 @@
   ],
   "level": 82,
   "day": "3/20",
-  "loot": 6,
+  "loot": 7,
   "steps": [
    {
-    "key": "p4|yomotsu-hirasaka|say-goodbye",
+    "key": "p4|yomotsu-hirasaka|say-goodbye-3-20",
     "shadows": []
    },
    {
@@ -6893,11 +7006,78 @@
     "shadows": []
    },
    {
-    "key": "p4|yomotsu-hirasaka|the-climb",
-    "shadows": []
+    "key": "p4|yomotsu-hirasaka|1f-and-2f",
+    "shadows": [
+     "Crazy Twins",
+     "Divine Mother",
+     "Pure Papillon",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Eternal Sand",
+     "Primitive Idol",
+     "Silent Nyogo"
+    ]
    },
    {
-    "key": "p4|yomotsu-hirasaka|last-floor",
+    "key": "p4|yomotsu-hirasaka|3f-mini-boss-behind-a-door",
+    "shadows": [
+     "Pure Papillon",
+     "Emperor Beetle",
+     "Primitive Idol",
+     "Silent Nyogo",
+     "Grudge Tower",
+     "Mistress Pot",
+     "Phantom Hero",
+     "Grand Magus"
+    ]
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|4f-and-5f",
+    "shadows": [
+     "Grudge Tower",
+     "Mistress Pot",
+     "Phantom Hero",
+     "Doom Sword",
+     "Eternal Eagle",
+     "Gracious Cupid",
+     "Grand Magus",
+     "Jotun of Grief",
+     "Moon Okina",
+     "Next Gene"
+    ]
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|6f-mini-boss",
+    "shadows": [
+     "Eternal Eagle",
+     "Berserk Turret",
+     "Jotun of Grief",
+     "Moon Okina",
+     "Next Gene",
+     "Ptarmigan Panzer",
+     "Rebellious Cyclops",
+     "Stoic Snake"
+    ]
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|7f-and-8f",
+    "shadows": [
+     "Acheron Seeker",
+     "Brilliant King",
+     "Ptarmigan Panzer",
+     "Rampage Drive",
+     "Rebellious Cyclops",
+     "Stoic Snake",
+     "El Dorado Beast",
+     "Neo Minotaur",
+     "Reckoning Dice",
+     "Successful Junecy",
+     "Void Giant",
+     "Heartless Machine"
+    ]
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|9f-last-boss",
     "shadows": []
    }
   ],
@@ -7897,10 +8077,10 @@
   ],
   "level": 73,
   "day": "12/8",
-  "loot": 5,
+  "loot": 7,
   "steps": [
    {
-    "key": "p4g|magatsu-inaba|before-you-enter",
+    "key": "p4g|magatsu-inaba|before-you-enter-from-12-8",
     "shadows": []
    },
    {
@@ -7942,10 +8122,6 @@
    },
    {
     "key": "p4g|magatsu-inaba|mandala-world-3-do-not-touch-anything",
-    "shadows": []
-   },
-   {
-    "key": "p4g|magatsu-inaba|end-of-world-3-mini-boss",
     "shadows": []
    },
    {
@@ -8042,7 +8218,7 @@
   ],
   "level": 78,
   "day": "2/13",
-  "loot": 3,
+  "loot": 7,
   "steps": [
    {
     "key": "p4g|hollow-forest|unlock-it-in-december",
@@ -8050,10 +8226,6 @@
    },
    {
     "key": "p4g|hollow-forest|unlock-it-on-1-2",
-    "shadows": []
-   },
-   {
-    "key": "p4g|hollow-forest|the-rules",
     "shadows": []
    },
    {
@@ -8200,10 +8372,10 @@
   ],
   "level": 82,
   "day": "3/20",
-  "loot": 7,
+  "loot": 8,
   "steps": [
    {
-    "key": "p4g|yomotsu-hirasaka|say-goodbye",
+    "key": "p4g|yomotsu-hirasaka|say-goodbye-3-20",
     "shadows": []
    },
    {
@@ -8662,11 +8834,7 @@
     "shadows": []
    },
    {
-    "key": "p5|kaneshiro-s-palace|three-guards-at-the-lift",
-    "shadows": []
-   },
-   {
-    "key": "p5|kaneshiro-s-palace|underground-vault-first-door",
+    "key": "p5|kaneshiro-s-palace|vault-lift-and-first-panel",
     "shadows": []
    },
    {
@@ -9112,10 +9280,18 @@
   ],
   "level": 57,
   "day": "11/25",
-  "loot": 11,
+  "loot": 26,
   "steps": [
    {
-    "key": "p5|shido-s-palace|entrance-hall-story-visit-on-11-24",
+    "key": "p5|shido-s-palace|entrance-hall",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|central-passage",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|central-hall-membership-card",
     "shadows": []
    },
    {
@@ -9123,7 +9299,11 @@
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|mid-starboard-hallway",
+    "key": "p5|shido-s-palace|mid-starboard-hallway-to-the-switch",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|mid-starboard-hallway-chests-and-lift",
     "shadows": []
    },
    {
@@ -9131,19 +9311,39 @@
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|upper-starboard-hallway",
+    "key": "p5|shido-s-palace|upper-starboard-hallway-west-side",
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|back-deck-and-entertainment-hall-third-letter",
+    "key": "p5|shido-s-palace|upper-starboard-hallway-east-side",
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|lower-port-hallway",
+    "key": "p5|shido-s-palace|back-deck",
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|side-deck-and-mid-port-hallway",
+    "key": "p5|shido-s-palace|entertainment-hall-third-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|lower-port-hallway-south-switch",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|lower-port-hallway-north-switch-and-exit",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|side-deck-safe-room-and-west-end",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|mid-port-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|central-hall-ask-about-the-it-president",
     "shadows": []
    },
    {
@@ -9155,7 +9355,11 @@
     "shadows": []
    },
    {
-    "key": "p5|shido-s-palace|before-you-leave-the-engine-room",
+    "key": "p5|shido-s-palace|engine-room-way-out",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|calling-card-and-boss",
     "shadows": []
    }
   ],
@@ -9209,10 +9413,10 @@
   ],
   "level": 68,
   "day": "12/24",
-  "loot": 2,
+  "loot": 4,
   "steps": [
    {
-    "key": "p5|depths-of-mementos|before-you-go-in",
+    "key": "p5|depths-of-mementos|before-12-24",
     "shadows": []
    },
    {
@@ -9220,31 +9424,31 @@
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-1",
+    "key": "p5|depths-of-mementos|prison-passageway-1",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-2",
+    "key": "p5|depths-of-mementos|prison-passageway-2",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-3",
+    "key": "p5|depths-of-mementos|prison-passageway-3",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-4",
+    "key": "p5|depths-of-mementos|prison-passageway-4",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-5",
+    "key": "p5|depths-of-mementos|prison-passageway-5",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-6",
+    "key": "p5|depths-of-mementos|prison-passageway-6",
     "shadows": []
    },
    {
-    "key": "p5|depths-of-mementos|passageway-7",
+    "key": "p5|depths-of-mementos|prison-passageway-7",
     "shadows": []
    },
    {
@@ -9648,11 +9852,7 @@
     "shadows": []
    },
    {
-    "key": "p5r|kamoshida-s-palace|east-building-annex-before-the-chapel",
-    "shadows": []
-   },
-   {
-    "key": "p5r|kamoshida-s-palace|chapel",
+    "key": "p5r|kamoshida-s-palace|east-building-annex-and-chapel",
     "shadows": []
    },
    {
