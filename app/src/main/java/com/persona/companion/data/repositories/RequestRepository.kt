@@ -30,9 +30,10 @@ class RequestRepository(
             // Re-sync from JSON when the table is empty or the app was updated,
             // so data fixes shipped in an update reach installs that already synced.
             val syncPrefs = context.getSharedPreferences("data_sync", Context.MODE_PRIVATE)
-            val syncKey = "requests_synced_version_$gameId"
-            val needsSync = requestDao.getRequestCount(gameId) == 0 ||
-                syncPrefs.getInt(syncKey, -1) != com.persona.companion.BuildConfig.VERSION_CODE
+            // The install time also changes between test builds that share a version number
+            val syncKey = "requests_synced_install_$gameId"
+            val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+            val needsSync = requestDao.getRequestCount(gameId) == 0 || syncPrefs.getLong(syncKey, -1) != installed
 
             if (needsSync && requestPath.isNotEmpty()) {
                 Log.d("RequestRepository", "Syncing requests for $gameId from $requestPath")
@@ -55,7 +56,7 @@ class RequestRepository(
                             !req.details.isNullOrBlank() && !req.notes.isNullOrBlank() && req.notes != "-" -> "${req.details}\n\nTip: ${req.notes}"
                             !req.details.isNullOrBlank() -> req.details
                             !req.notes.isNullOrBlank() && req.notes != "-" -> req.notes
-                            else -> null
+                            else -> targetNotes(req)
                         }
                         val targetPerson = req.target_name ?: req.target
                         return RequestEntity(
@@ -90,7 +91,8 @@ class RequestRepository(
                         pendingAigis = syncPrefs.getStringSet(pendingAigisKey, emptySet()).orEmpty()
                     )
                     syncPrefs.edit()
-                        .putInt(syncKey, com.persona.companion.BuildConfig.VERSION_CODE)
+                        .putLong(syncKey, installed)
+                        .remove("requests_synced_version_$gameId")
                         .remove(pendingKey)
                         .remove(pendingAigisKey)
                         .apply()
@@ -108,6 +110,17 @@ class RequestRepository(
     }
 
     companion object {
+        /** What to know before fighting a Mementos target. */
+        internal fun targetNotes(req: com.persona.companion.models.Request): String? = listOfNotNull(
+            req.demon_form?.takeIf { it.isNotBlank() }?.let { "Fights as $it." },
+            req.weakness?.takeIf { it.isNotBlank() }?.let { if (it == "None") "No weakness." else "Weak to $it." },
+            when (req.confusable) {
+                null, "", "No" -> null
+                "Yes" -> "Can be confused, so it drops money."
+                else -> "Can be confused, so it drops money: ${req.confusable.lowercase().replaceFirstChar { it.uppercase() }}."
+            }
+        ).joinToString(" ").ifEmpty { null }
+
         // Restored ticks waiting for a game whose requests have not been loaded yet
         const val PENDING_PREFIX = "pending_completed_requests_"
         const val PENDING_AIGIS_PREFIX = "pending_completed_aigis_requests_"

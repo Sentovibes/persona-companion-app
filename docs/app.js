@@ -5360,7 +5360,7 @@ function openRequest(name) {
             ${req.location ? `<div class="info-row"><div class="info-label">Location</div><div class="info-val">${req.location}</div></div>` : ''}
             ${req.difficulty ? `<div class="info-row"><div class="info-label">Difficulty</div><div class="info-val">${req.difficulty}</div></div>` : ''}
             ${req.weakness ? `<div class="info-row"><div class="info-label">Weakness</div><div class="info-val" style="color:#81C784;font-weight:700">${req.weakness}</div></div>` : ''}
-            ${req.confusable != null ? `<div class="info-row"><div class="info-label">Confusable (Money Farm)</div><div class="info-val" style="color:#FFD700;font-weight:700">${req.confusable ? 'Yes' : 'No'}</div></div>` : ''}
+            ${req.confusable ? `<div class="info-row"><div class="info-label">Confusable (Money Farm)</div><div class="info-val" style="color:#FFD700;font-weight:700">${req.confusable}</div></div>` : ''}
             ${desc ? `<div class="desc-box" style="margin-top:12px;white-space:pre-line">${desc}</div>` : ''}
         </div>
     `;
@@ -5939,25 +5939,29 @@ function setGuideGiverFilter(giver) {
     buildGuidesScreen();
 }
 
-/* Quest numbers repeat between givers (Margaret's 1, the Fox's 1), so a repeated number is ticked with its giver.
+/* These quests are the request checklist told step by step, so a tick in one is a tick in the other. */
+const CHECKLIST_GIVERS = new Set(['Elizabeth', 'Theodore', 'Inaba Residents', 'Mementos Targets']);
+
+/* Other quest numbers repeat between givers (Margaret's 1, the Fox's 1), so a repeated number is ticked with its giver.
    Older ticks have the number alone. They still count for every giver that shares it, until one is changed. */
 const questId = q => q.id || q.number || q.name || q.title;
 function questKeys(giver, id) {
     const old = `${S.game}_quest_${id}`;
     const givers = [...new Set((S.guidesData.quest || []).filter(g => g.gameId === S.game && (g.quests || []).some(q => String(questId(q)) === String(id))).map(g => g.giver))];
-    const keyFor = g => givers.length > 1 ? `${S.game}_quest_${g}:${id}` : old;
-    return { key: keyFor(giver), old, others: givers.filter(g => g !== giver).map(keyFor) };
+    const keyFor = g => CHECKLIST_GIVERS.has(g) ? requestKey(S.game, { id }) : givers.length > 1 ? `${S.game}_quest_${g}:${id}` : old;
+    return { key: keyFor(giver), old, own: `${S.game}_quest_${giver}:${id}`, others: givers.filter(g => g !== giver).map(keyFor) };
 }
 function isQuestDone(q) {
-    const { key, old } = questKeys(q.giverName, questId(q));
-    return S.completedRequests.has(key) || S.completedRequests.has(old);
+    const { key, old, own } = questKeys(q.giverName, questId(q));
+    return [key, old, own].some(k => S.completedRequests.has(k));
 }
 
 function toggleQuestDone(giver, id) {
-    const { key, old, others } = questKeys(giver, id), done = S.completedRequests;
-    if (done.has(key) || done.has(old)) {
+    const { key, old, own, others } = questKeys(giver, id), done = S.completedRequests;
+    if (done.has(key) || done.has(old) || done.has(own)) {
         if (done.delete(old)) others.forEach(k => done.add(k));
         done.delete(key);
+        done.delete(own);
     } else {
         done.add(key);
     }

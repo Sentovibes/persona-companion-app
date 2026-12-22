@@ -395,10 +395,10 @@ test('the offline list names every file the way the browser asks for it', () => 
 test('quests with the same number are ticked for one giver only, and older ticks still count', () => {
     const quests = json('docs/data/guides/quest_guides.json');
     const S = { game: 'p4g', guidesData: { quest: quests }, completedRequests: new Set() };
-    const code = section('const questId = ', 'function toggleQuestDone(') + section('function toggleQuestDone(', '\n    saveLocal(') + '\n}\nthis.done = isQuestDone; this.toggle = toggleQuestDone;';
+    const code = section('function requestKey(', 'function markAigis(') + section('const CHECKLIST_GIVERS', 'function toggleQuestDone(') + section('function toggleQuestDone(', '\n    saveLocal(') + '\n}\nthis.done = isQuestDone; this.toggle = toggleQuestDone;';
     const ctx = vm.createContext({ S });
     vm.runInContext(code, ctx);
-    const givers = quests.filter(g => g.gameId === 'p4g' && g.quests.some(q => String(q.id) === '1'));
+    const givers = quests.filter(g => g.gameId === 'p4g' && g.quests.some(q => String(q.id) === '1') && g.giver !== 'Inaba Residents');
     assert.ok(givers.length > 1);
     const done = () => givers.filter(g => ctx.done({ ...g.quests.find(q => String(q.id) === '1'), giverName: g.giver })).map(g => g.giver);
     ctx.toggle(givers[0].giver, '1');
@@ -408,6 +408,27 @@ test('quests with the same number are ticked for one giver only, and older ticks
     assert.equal(done().length, givers.length);
     ctx.toggle(givers[0].giver, '1');
     assert.deepEqual(done(), givers.slice(1).map(g => g.giver));
+
+    // Inaba's quests are the request checklist, so both show the same tick
+    S.completedRequests = new Set(['p4g_req_2']);
+    const inaba = id => ctx.done({ id, giverName: 'Inaba Residents' });
+    assert.ok(inaba('2') && !inaba('3'));
+    ctx.toggle('Inaba Residents', '3'); ctx.toggle('Inaba Residents', '2');
+    assert.deepEqual([...S.completedRequests], ['p4g_req_3']);
+    S.completedRequests = new Set(['p4g_quest_Inaba Residents:4']);
+    assert.ok(inaba('4'));
+    ctx.toggle('Inaba Residents', '4');
+    assert.equal(S.completedRequests.size, 0);
+});
+
+test('quests that share the request checklist have the same numbers there', () => {
+    const files = { p5: 'p5r' };
+    const shared = json('docs/data/guides/quest_guides.json').filter(g => ['Elizabeth', 'Theodore', 'Inaba Residents', 'Mementos Targets'].includes(g.giver));
+    assert.equal(shared.length, 8);
+    for (const g of shared) {
+        const ids = new Set(json(`docs/data/requests/${files[g.gameId] || g.gameId}_requests.json`).filter(r => g.gameId !== 'p5' || !r.royalOnly).map(r => String(r.id)));
+        assert.deepEqual(g.quests.filter(q => !ids.has(String(q.id))).map(q => q.id), [], `${g.gameId} ${g.giver}`);
+    }
 });
 
 test('every script on the page can load', () => {

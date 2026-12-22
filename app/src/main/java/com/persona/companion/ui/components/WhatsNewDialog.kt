@@ -58,7 +58,7 @@ private val changes = listOf(
         "Getting around",
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
-            Change("Quest guides sit with the request checklist under Requests & Quests."),
+            Change("Quest guides sit with the request checklist under Requests & Quests, and a quest you tick in one is done in the other."),
             Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
             Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again. Dungeon bosses unlock when the dungeon opens.")
         )

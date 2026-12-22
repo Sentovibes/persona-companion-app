@@ -28,6 +28,7 @@ data class Request(
     val location: String? = null,
     val difficulty: String? = null,
     val weakness: String? = null,
+    val confusable: String? = null,
     val sortOrder: Int? = null,
     val episodeAigis: Boolean? = false,
     val royalOnly: Boolean? = false

@@ -18,9 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.QuestGuideItem
 import com.persona.companion.ui.components.asHeading
@@ -28,6 +31,7 @@ import com.persona.companion.ui.components.expandable
 import com.persona.companion.ui.components.ExpandEnter
 import com.persona.companion.ui.components.ExpandExit
 import com.persona.companion.ui.theme.*
+import com.persona.companion.ui.viewmodels.RequestViewModel
 import com.persona.companion.utils.JsonLoader
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -37,7 +41,8 @@ fun QuestGuideScreen(
     gameId: String,
     giver: String,
     initialSearch: String? = null,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    viewModel: RequestViewModel = viewModel()
 ) {
     val context = LocalContext.current
     val series = remember(seriesId) { SeriesData.findSeries(seriesId) }
@@ -49,6 +54,16 @@ fun QuestGuideScreen(
             ?: guides.find { it.giver.equals(giver, ignoreCase = true) }
     }
     val quests = questData?.quests ?: emptyList()
+
+    // These quests are the request checklist told step by step, so a tick here is a tick there
+    val inChecklist = giver in CHECKLIST_GIVERS
+    LaunchedEffect(seriesId, gameId, inChecklist) {
+        val game = SeriesData.findGame(seriesId, gameId)
+        if (inChecklist) viewModel.loadRequests(gameId, game?.requestPath, game?.aigisRequestPath)
+    }
+    val requests by viewModel.requests.collectAsState()
+    val requestOf = remember(requests) { requests.filter { it.episodeAigis != true && it.id != null }.associateBy { it.id } }
+    val done = quests.count { requestOf[it.id]?.isCompleted == true }
 
     val headerTitle = remember(giver) {
         when (giver) {
@@ -77,7 +92,8 @@ fun QuestGuideScreen(
                 title = {
                     Column {
                         Text(headerTitle, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-                        Text(SeriesData.findGame(seriesId, gameId)?.title ?: "", color = TextSecondary, fontSize = 12.sp)
+                        val title = SeriesData.findGame(seriesId, gameId)?.title.orEmpty()
+                        Text(if (requestOf.isEmpty()) title else "$title, $done of ${quests.size} done", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
                 navigationIcon = {
@@ -136,7 +152,8 @@ fun QuestGuideScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(filteredQuests, key = { "${it.id}_${it.title}" }) { quest ->
-                        QuestGuideCard(quest = quest, accentColor = accentColor)
+                        val request = requestOf[quest.id]
+                        QuestGuideCard(quest, accentColor, request?.isCompleted, onDone = { if (request != null) viewModel.toggleRequestCompletion(request, it) })
                     }
                     item {
                         Spacer(modifier = Modifier.height(16.dp))
@@ -147,8 +164,11 @@ fun QuestGuideScreen(
     }
 }
 
+private val CHECKLIST_GIVERS = setOf("Elizabeth", "Theodore", "Inaba Residents", "Mementos Targets")
+
+/** [done] is null for quests that are not in the request checklist. */
 @Composable
-fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
+fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color, done: Boolean? = null, onDone: (Boolean) -> Unit = {}) {
     var expanded by remember { mutableStateOf(false) }
 
     Card(
@@ -189,6 +209,13 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color) {
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f)
+                )
+
+                if (done != null) Checkbox(
+                    checked = done,
+                    onCheckedChange = onDone,
+                    modifier = Modifier.semantics { contentDescription = "${quest.title} done" },
+                    colors = CheckboxDefaults.colors(checkedColor = accentColor, uncheckedColor = TextSecondary, checkmarkColor = accentColor.onColor())
                 )
             }
 

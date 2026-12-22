@@ -2,6 +2,8 @@ package com.persona.companion
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -233,6 +235,27 @@ class ScreenSmokeTest {
         open(Screen.NegotiationGuide.createRoute("p3", "p3fes")); waitForText("Classic Shuffle Time")
         open(Screen.NegotiationGuide.createRoute("p4", "p4")); waitForText("Classic Shuffle Time")
         open(Screen.NegotiationGuide.createRoute("p5", "p5r")); waitForText("Funny / Vague")
+    }
+
+    /** Elizabeth's quests are the request checklist, so a tick in the guide is a tick in the list. */
+    @Test
+    fun questTicksAreRequestTicks() {
+        start()
+        val first = "Bring me a Muscle Drink. done"
+        open(Screen.QuestGuide.createRoute("p3", "p3r", "Elizabeth"))
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription(first).fetchSemanticsNodes().isNotEmpty() }
+        waitForText("0 of 101 done")
+        compose.onNodeWithContentDescription(first).performClick()
+        waitForText("1 of 101 done")
+        open(Screen.RequestList.createRoute("p3", "p3r"))
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription(first).fetchSemanticsNodes().isNotEmpty() }
+        // Episode Aigis has a request with the same name, which stays open
+        compose.onAllNodesWithContentDescription(first)[0].assertIsOn()
+        compose.onAllNodesWithContentDescription(first)[1].assertIsOff()
+        // Margaret's are ranks of her link
+        open(Screen.QuestGuide.createRoute("p4", "p4g", "Margaret"))
+        waitForText("Rank 3: Matador with Mahama")
+        org.junit.Assert.assertTrue(compose.onAllNodesWithContentDescription("Rank 3: Matador with Mahama done").fetchSemanticsNodes().isEmpty())
     }
 
     /** Royal renamed some shadows and added others, so each version lists its own. */
