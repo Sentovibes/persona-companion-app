@@ -3556,89 +3556,176 @@
     ],
     "spoiler": true,
     "summary": "Starts right after the Depths of Mementos on the same day. Four short climbs without puzzles, each with an archangel at the top, then two boss fights back to back. No locked chests.",
+    "plan": "One visit on 12/24, right after the Depths of Mementos. Travel back to Shibuya for free healing after each boss, then level up on Path 2 if you are below about level 75.",
+    "bring": [
+      "Everything must be bought before the Depths of Mementos",
+      "SP items and revives for the last two fights",
+      "Physical Ointment or Tetrakarn for the first two bosses",
+      "Cures for shock, freeze and hunger"
+    ],
     "steps": [
+      {
+        "title": "Prison cells",
+        "do": [
+          "Joker starts alone after the temple. Look at the cells where the party members are and talk to all of them.",
+          "Then walk to Morgana at the end. You reach Shibuya."
+        ]
+      },
       {
         "title": "Shibuya Station Square",
         "do": [
-          "Lavenza next to the Velvet Room heals HP and SP for free, as often as you like.",
-          "Go back to her after every boss."
-        ]
+          "Lavenza next to the Velvet Room heals HP and SP for free, as often as you like. You can fuse here too.",
+          "Set your party and equipment, then leave to the east.",
+          "Come back here after every boss: it costs nothing."
+        ],
+        "rest": "Shibuya Station Square, Lavenza"
       },
       {
-        "title": "Path 1",
+        "title": "Path to the Holy Grail 1",
         "do": [
-          "Two chests: one in the east near the start, one across the gap opposite it.",
-          "Uriel waits at the top and calls angels that heal him.",
-          "They are weak to Curse, so bring a Curse skill that hits all enemies."
+          "Walk north to the crossing below the boss platform. A round side platform in the east has a chest.",
+          "Jump west over the gap to the side path. Its western arm has the second chest.",
+          "Drop back to the main path near the start and walk north to the boss."
+        ],
+        "fights": [
+          {
+            "enemy": "Uriel and Angel x2",
+            "tip": "He calls two angels in the first turn. Use that turn for Charge and Concentrate, then hit all three together. Beat the angels first with Curse on all enemies: they heal and strengthen him. He attacks with physical and Almighty. Tetrakarn helps."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Over Guard",
+            "where": "Round platform in the east, below the boss",
+            "note": "Male armor, defense 284",
+            "kind": "chest"
+          },
+          {
+            "what": "Kongou Ofuda",
+            "where": "Side path in the west, across the gap",
+            "note": "Raises the party's defense",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Path 2",
+        "title": "Path to the Holy Grail 2",
         "do": [
-          "No chests, but Shadows walk around here; this is a good place to gain levels.",
-          "Raphael boosts himself, charges and then hits one person very hard.",
-          "Use a Persona that blocks physical damage, or Dekaja."
+          "There are no chests here, so take the shortest way: north, then jump up from platform to platform on the east side.",
+          "Shadows walk here. This is a good place to gain levels before the end: go back to Lavenza when SP is low.",
+          "Both ends of the last curved path lead to the boss in the north."
+        ],
+        "fights": [
+          {
+            "enemy": "Abyssal King of Avarice",
+            "tip": "Strong Shadow with 3000 HP. It absorbs physical, Gun and Curse. Use Psy and Nuclear and pass the baton."
+          },
+          {
+            "enemy": "Raphael",
+            "tip": "He uses only physical attacks. First Heat Riser and Charge, then Sword Dance on one person. Remove Heat Riser with Dekaja, raise defense, and let everyone guard. A Persona that blocks physical makes Joker safe."
+          }
         ]
       },
       {
-        "title": "Path 3",
+        "title": "Path to the Holy Grail 3",
         "do": [
-          "No chests.",
-          "Gabriel halves HP twice on her first turn and uses Elec and Ice on the next.",
-          "Leave out anyone weak to those, or guard."
+          "No chests here either. Drop to the path ahead, then climb on either side of the arch. Both sides meet in the middle.",
+          "Walk north, jump to the next path and go on to the boss."
+        ],
+        "fights": [
+          {
+            "enemy": "Gabriel",
+            "tip": "Odd turns: two hits that halve HP. Even turns: Elec and Ice on everyone, and a very strong Nuclear hit if someone is shocked. Guard after the halving turn. Attack and heal on the other turn. Leave out members who are weak to Elec or Ice."
+          }
         ]
       },
       {
-        "title": "Path 4",
+        "title": "Path to the Holy Grail 4",
         "do": [
-          "Two chests, each guarded by one Shadow.",
-          "Michael mixes all of the earlier patterns and calls two angels first; get rid of them with Curse."
+          "This path is short. The round middle platform has a wing on each side, each with a chest and one Shadow.",
+          "Heal at Lavenza before you go north. The next boss waits at the end of this path."
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "West wing, north end",
+            "note": "Full HP and SP for everyone",
+            "kind": "chest"
+          },
+          {
+            "what": "Empathy Cape",
+            "where": "East wing, south end",
+            "note": "Unisex armor, defense 246, +50 SP",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Before the end",
+        "title": "In front of the shrine",
         "do": [
-          "The platform where Michael stood becomes a travel point.",
-          "Go back once more to heal, fuse and equip."
-        ]
+          "The boss attacks as soon as you arrive. After the fight this platform works like a safe room.",
+          "Travel back to Lavenza once more. Heal, fuse and equip everyone with the best armor.",
+          "Walk north to start two boss fights in a row. You cannot save, heal or change equipment between them."
+        ],
+        "fights": [
+          {
+            "enemy": "Michael and Angel x2",
+            "tip": "Fixed order: 1. calls two angels. 2. Charge and Sword Dance: guard. 3. halves HP, then Ice, Elec or Nuclear on all. 4. Dekunda or Debilitate, then Megidolaon: guard. Clear the angels with Curse on all enemies and remove his buffs."
+          }
+        ],
+        "rest": "Platform in front of the shrine"
       },
       {
-        "title": "Holy Grail and the last boss",
+        "title": "Holy Grail",
         "do": [
-          "In the first fight send someone other than your healer to cut the lines on the first turn, and guard when it gathers light.",
-          "In the second fight take the arms out quickly; each one reflects other elements."
+          "Spend as little SP as you can here. The second fight is much longer."
+        ],
+        "fights": [
+          {
+            "enemy": "Holy Grail",
+            "tip": "It heals until the supply lines are cut. Send one attacker, not your healer, on the first turn and keep attacking. After the light gathers, a heavy attack on all follows: everybody guards."
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Path 1, east",
-        "what": "Over Guard",
-        "note": "Male armor, defense 284",
-        "kind": "item"
       },
       {
-        "where": "Path 1, across the gap",
-        "what": "Kongou Ofuda",
-        "note": "Raises defense for the whole party",
-        "kind": "item"
-      },
-      {
-        "where": "Path 4",
-        "what": "Soma",
-        "note": "Full HP and SP for everyone",
-        "kind": "item"
-      },
-      {
-        "where": "Path 4",
-        "what": "Empathy Cape",
-        "note": "Unisex armor, defense 246, +50 SP",
-        "kind": "item"
+        "title": "Last boss",
+        "do": [
+          "When the boss loses HP it calls four arms, one after another: gun, bell, sword, book. Each brings its own curse.",
+          "Keep defense up and clear arms with attacks on all enemies. Their HP is low.",
+          "Near the end all four arms come back. Destroy as many as you can before the big attack."
+        ],
+        "fights": [
+          {
+            "enemy": "God of Control, Yaldabaoth",
+            "tip": "At 20 to 30 % HP it calls all arms and uses Divine Apex. Two turns later a huge Almighty attack follows. Each destroyed arm makes it weaker. If you charge before, you can also finish the boss first. Otherwise heal and guard."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "What each arm reflects",
+            "answer": [
+              "Gun arm: Gun and Wind.",
+              "Bell arm: Fire and Psy.",
+              "Sword arm: physical and Elec.",
+              "Book arm: Ice and Nuclear."
+            ]
+          },
+          {
+            "where": "What to do when an arm appears",
+            "answer": [
+              "Gun: one member cannot act for some turns. The second time one member gets hungry, heal it.",
+              "Bell: one member is weak to everything and should guard. The second time everyone guards, do not heal others.",
+              "Sword: all skills cost double. Guard until it ends.",
+              "Book: one member deals and takes more damage, keep HP full. The second time skills cost extra SP damage."
+            ]
+          }
+        ]
       }
     ],
     "tips": [
       "Recommended level is about 75.",
-      "The archangels have no weakness and take no Bless damage. Critical hits can still knock them down."
+      "The four bosses on the paths have no weakness and take no Bless damage. Critical hits can still knock them down.",
+      "There are no locked chests here."
     ]
   },
   {
@@ -3652,62 +3739,444 @@
       "Path of"
     ],
     "summary": "The endless subway dungeon for requests, money, levels and Personas. The floors change every visit, so there is no map to learn. New paths open on fixed days once you have reached the end of the one before. The original game has no Jose, no flowers and no stamps.",
+    "plan": "Go only when a new Path is open and several requests wait. Finish the requests on the way down, reach the end of the Path and leave. This saves free days for Confidants.",
+    "bring": [
+      "Goho-M to leave from any floor",
+      "5 or more lockpicks",
+      "SP items",
+      "Cures for fear, dizziness, brainwash and confusion"
+    ],
     "steps": [
       {
-        "title": "Path of Qimranut",
+        "title": "How to do one visit",
         "do": [
-          "Open from 5/7.",
-          "2 areas, no rest area."
+          "A visit takes the whole daytime. Wait until several requests are open and do them in one visit.",
+          "Six visits are enough for every request: 5/7 (story), end of June, middle of August, 9/4, 10/30 or later, and 12/8 or later.",
+          "Read Mishima's chat on the day it arrives. When the message is gone from the log, that request cannot start any more.",
+          "On each floor look for the request marker first, then for chests and search objects.",
+          "Take the exit when you have what you need. The Reaper comes after 3 to 4 minutes on one floor.",
+          "At rest areas you can save and travel to the entrance or to any area you have already reached.",
+          "At the end of each Path touch the wall. It opens only if the date of the next Path has come."
+        ],
+        "puzzles": [
+          {
+            "where": "Treasure demons: the element that works",
+            "answer": [
+              "Regent (Qimranut to Chemdah): Psy or Nuclear.",
+              "Queen's Necklace (Kaitul): Gun.",
+              "Stone of Scone (Akzeriyyuth): Curse. Everything else is blocked.",
+              "Koh-i-Noor (Adyeshach): no weak point. Only Nuclear does normal damage. Bless and Curse are blocked.",
+              "Orlov (Sheriruth, before Shido's Palace is done): only Elec does normal damage.",
+              "Emperor's Amulet (Sheriruth from Area 7, after Shido's Palace): only Fire does normal damage.",
+              "Hope Diamond (same place): only Wind does normal damage.",
+              "Crystal Skull (same place): only Bless does normal damage."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Path of Qimranut",
+        "zone": "Path of Qimranut",
+        "do": [
+          "Open from 5/7. 2 areas, no rest area. Shadows are level 2 to 10.",
+          "The first visit is part of the story. Finish the request in Area 1 and drive to the end.",
+          "After that there is no reason to stop here."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Nakanohara",
+            "tip": "Area 1. Request: Beware the Clingy Ex-boyfriend, automatic on 5/7. Knock him down with Elec from Joker or Ryuji and use All-out Attacks. Ann lowers his attack, Morgana heals."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Berserk Anklet",
+            "where": "Locked chest, random floor on the Path of Qimranut",
+            "kind": "locked"
+          },
+          {
+            "what": "Willful Belt",
+            "where": "Locked chest, random floor on the Path of Qimranut",
+            "kind": "locked"
+          },
+          {
+            "what": "Flame Cape",
+            "where": "Locked chest, random floor on the Path of Qimranut",
+            "kind": "locked"
+          },
+          {
+            "what": "Hail Cape",
+            "where": "Locked chest, random floor on the Path of Qimranut",
+            "kind": "locked"
+          }
         ]
       },
       {
         "title": "Path of Aiyatsbus",
+        "zone": "Path of Aiyatsbus",
         "do": [
-          "Open from 5/9.",
-          "7 areas, rest area on 4."
-        ]
+          "Open from 5/9. 7 areas, rest area on 4. Shadows are level 2 to 16.",
+          "Wait until about the end of June. Then all requests on this Path are open, if Moon is rank 3.",
+          "The Sakoda request needs one more thing: talk to the two students at the vending machine by the school gate. They are not there on holidays or from 11/18 to 12/21.",
+          "Fill your Persona stock here on the way down."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Takanashi",
+            "tip": "Area 2. Request: The Bark and Bite of a Bully, 5/9. He causes fear: cure it at once. Lower his defense and use your strongest skills. He has no weakness."
+          },
+          {
+            "enemy": "Shadow Sakoda",
+            "tip": "Area 5. Request: One Who Bullies Bullies. It needs Moon rank 3 and the Takanashi request. Knock him down with Bless. He uses Curse instant death on all, so Morgana guards and keeps a revive ready."
+          },
+          {
+            "enemy": "Shadow Makigami",
+            "tip": "Area 6. Request: Phantom Thieves VS Burglary Ring, 6/18. Beat the two helpers first: shoot the bird down, pass the baton and hit all. Stop the other helper with an ailment. Then knock him down with Curse."
+          },
+          {
+            "enemy": "Shadow Shimizu",
+            "tip": "Area 7. Request: Sadism Is Just a Sign of Love, 6/6. Use Fire and Bless with All-out Attacks. When he charges, everybody guards. He causes rage: cure it at once."
+          },
+          {
+            "enemy": "Brutal Cavalryman",
+            "tip": "Strong Shadow in Areas 5 and 6. Hits one member hard with physical. Gun does nothing."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Gale Cape",
+            "where": "Locked chest, random floor on the Path of Aiyatsbus",
+            "kind": "locked"
+          },
+          {
+            "what": "Thunder Cape",
+            "where": "Locked chest, random floor on the Path of Aiyatsbus",
+            "kind": "locked"
+          },
+          {
+            "what": "Rune Amulet",
+            "where": "Locked chest, random floor on the Path of Aiyatsbus",
+            "kind": "locked"
+          },
+          {
+            "what": "Shelter Ring",
+            "where": "Locked chest, random floor on the Path of Aiyatsbus",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Area 4"
       },
       {
         "title": "Path of Chemdah",
+        "zone": "Path of Chemdah",
         "do": [
-          "Open from 6/6.",
-          "8 areas, rest area on 5."
-        ]
+          "Open from 6/6. 8 areas, rest area on 5. Shadows are level 9 to 21.",
+          "Do the Uchimura request at the end of June. It opens the useful Fortune Confidant.",
+          "The other requests fit one visit in the middle of August, when the Confidant ranks are high enough."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Odo",
+            "tip": "Area 1. Request: Part-time Job, Full-time Hell, after Moon rank 4. No weakness. Confuse him and go for critical hits. Remove his accuracy debuff with Dekunda."
+          },
+          {
+            "enemy": "Shadow Oyamada",
+            "tip": "Area 2. Request: Bad Medicine, after Death rank 7. No weakness, blocks Bless and Curse, absorbs Ice. Confuse him and use physical attacks. When he gathers power for magic, everybody guards."
+          },
+          {
+            "enemy": "Shadow Uchimura",
+            "tip": "Area 3. Request: Ending the Boyfriend's Abuse, from the start of the Fortune Confidant. Knock him down with Psy. He absorbs Wind. Confused, he drops a lot of money."
+          },
+          {
+            "enemy": "Shadow Takase F",
+            "tip": "Area 7. Request: A Teacher Maid to Suffer, after Temperance rank 8. Beat her first, with Fire. She fights beside her husband."
+          },
+          {
+            "enemy": "Shadow Takase M",
+            "tip": "Area 7, the husband. Beat him second, with Psy. Morgana should guard while he is alive."
+          },
+          {
+            "enemy": "Shadow Mogami",
+            "tip": "Area 8. Request: The Lovesick Cyberstalking Girl, 7/10. Physical attacks that brainwash. Wear accessories against brainwash and cure it at once. No weakness, so lower defense and go for critical hits."
+          },
+          {
+            "enemy": "Bringer of Misfortune",
+            "tip": "Strong Shadow in Areas 6 and 7. Blocks physical, Gun, Bless and Curse, and makes you angry. Use Nuclear."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Armada Belt",
+            "where": "Locked chest, random floor on the Path of Chemdah",
+            "kind": "locked"
+          },
+          {
+            "what": "Cheetah Socks",
+            "where": "Locked chest, random floor on the Path of Chemdah",
+            "kind": "locked"
+          },
+          {
+            "what": "Papal Robes",
+            "where": "Locked chest, random floor on the Path of Chemdah",
+            "kind": "locked"
+          },
+          {
+            "what": "Blank Card",
+            "where": "Locked chest, random floor on the Path of Chemdah",
+            "kind": "locked"
+          },
+          {
+            "what": "Dia",
+            "where": "Locked chest, random floor on the Path of Chemdah",
+            "note": "Skill card",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Area 5"
       },
       {
         "title": "Path of Kaitul",
+        "zone": "Path of Kaitul",
         "do": [
-          "Open from 7/11.",
-          "10 areas, rest area on 6."
-        ]
+          "Open from 7/11. 10 areas, rest area on 6. Shadows are level 12 to 29.",
+          "Good time: middle of August, and once more on 10/30 for the requests from Confidants.",
+          "Three requests need part-time jobs. Work once in the Shinjuku bar, twice in the flower shop and twice in the convenience store before the message comes.",
+          "After the message work there one more time. That gives you the target's name."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Tsuboi",
+            "tip": "Area 1. Request: Calling for Justice for Cats, from 8/11 with Moon rank 5, convenience store. Use Fire and Bless. Cure dizziness. Reflects Curse."
+          },
+          {
+            "enemy": "Shadow Fukurai",
+            "tip": "Area 3. Request: Debunking the Psychic!, after Fortune rank 7. Use Ice and Bless. Wear accessories against brainwash. Two members only heal."
+          },
+          {
+            "enemy": "Shadow Tsuda",
+            "tip": "Area 4. Request: Shady Deal in the Shadows, after Hanged Man rank 7. He causes fear and kills members with fear. Cure it at once. Absorbs Ice and Curse."
+          },
+          {
+            "enemy": "Shadow Naguri",
+            "tip": "Area 5. Request: Who's Been Assaulting People?, from 8/5, flower shop. 6000 HP, only physical attacks. A Persona that reflects physical makes it safe. Keep the skill card he gives."
+          },
+          {
+            "enemy": "Shadow Kishi",
+            "tip": "Area 8. Request: We Aren't Just Your Slaves, from 8/2, Shinjuku bar. Lower his defense, then Bless and All-out Attacks. Cure brainwash at once."
+          },
+          {
+            "enemy": "Shadow Honjo",
+            "tip": "Area 9. Request: Fighting for Truth in Journalism, after Devil rank 7. Only Wind works well: Psy, Nuclear, Bless and Curse are blocked, Elec is absorbed. Cure dizziness."
+          },
+          {
+            "enemy": "Shadow Jochi",
+            "tip": "Area 10. Request: Who's Muscling in Yongen-Jaya?, from 8/30. Only physical attacks. Use Elec. When he charges, everybody guards."
+          },
+          {
+            "enemy": "Defeated Avenger",
+            "tip": "Strong Shadow in Areas 7 to 9. Strong Elec on all, reflects Elec. Leave Morgana out and use Psy."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Brigandine",
+            "where": "Locked chest, random floor on the Path of Kaitul",
+            "kind": "locked"
+          },
+          {
+            "what": "Gigas Belt",
+            "where": "Locked chest, random floor on the Path of Kaitul",
+            "kind": "locked"
+          },
+          {
+            "what": "Hero Eyepatch",
+            "where": "Locked chest, random floor on the Path of Kaitul",
+            "kind": "locked"
+          },
+          {
+            "what": "Media",
+            "where": "Locked chest, random floor on the Path of Kaitul",
+            "note": "Skill card",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Area 6"
       },
       {
         "title": "Path of Akzeriyyuth",
+        "zone": "Path of Akzeriyyuth",
         "do": [
-          "Open from 8/30.",
-          "12 areas, rest areas on 4 and 8."
-        ]
+          "Open from 8/30. 12 areas, rest areas on 4 and 8. Shadows are level 24 to 37.",
+          "Go once on 9/4 for the first Nejima fight. It opens the Tower Confidant.",
+          "Come back on 10/30 or later for the rest. Most requests here need a Confidant at rank 7 or 8.",
+          "Good place to level in September and October."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Akitsu",
+            "tip": "Area 3. Request: Man of Many Faces and Debts, from 9/19 with Moon rank 8. Use Elec. He causes hunger and Curse instant death. Your buffs make him waste turns, because he removes them."
+          },
+          {
+            "enemy": "Shadow Nejima",
+            "tip": "Area 5. Request: Winners Don't Use Cheats, 9/4. Talk to the angry gamer in the arcade first. The first fight ends after a few turns, you only have to survive. Start the Tower Confidant, learn Down Shot, come back and use it."
+          },
+          {
+            "enemy": "Shadow Togo",
+            "tip": "Area 6. Request: Upstaging the Stage Mother, after Star rank 7. Use Bless. She attacks with every element, so members who are weak to something guard."
+          },
+          {
+            "enemy": "Shadow Kiritani",
+            "tip": "Area 12. Request: The Killer Who Cleans Up Trash, 10/14. Only physical attacks, some with confusion. A Persona that reflects physical wins alone. Remove his buffs with Dekaja."
+          },
+          {
+            "enemy": "Bearer of the Scales",
+            "tip": "Strong Shadow in Areas 10 and 11. Instant death with Bless and Curse. Carry Homunculus. No weakness."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "Locked chest, random floor on the Path of Akzeriyyuth",
+            "kind": "locked"
+          },
+          {
+            "what": "Recarm",
+            "where": "Locked chest, random floor on the Path of Akzeriyyuth",
+            "note": "Skill card",
+            "kind": "locked"
+          },
+          {
+            "what": "Ghillie Vest",
+            "where": "Locked chest, random floor on the Path of Akzeriyyuth",
+            "kind": "locked"
+          },
+          {
+            "what": "Black Kogatana",
+            "where": "Locked chest, random floor on the Path of Akzeriyyuth",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Areas 4 and 8"
       },
       {
         "title": "Path of Adyeshach",
+        "zone": "Path of Adyeshach",
         "do": [
-          "Open from 10/30.",
-          "13 areas, rest areas on 5 and 9."
-        ]
+          "Open from 10/30. 13 areas, rest areas on 5 and 9. Shadows are level 25 to 45.",
+          "One visit from 10/30 on covers this Path except the last request.",
+          "The Isshiki fight is not inside Mementos. Talk to Futaba in front of Leblanc. Do it soon, because her Confidant stops until it is done.",
+          "Start the Magario request before the Isshiki request, so that Futaba's Confidant does not block it."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Isshiki",
+            "tip": "Request: The Money-grubbing Uncle, after Hierophant rank 7. He starts in front of Leblanc. Joker fights alone. Bring a Persona with confusion, Psy and healing. Confuse him, then hit him with Psy."
+          },
+          {
+            "enemy": "Shadow Magario F",
+            "tip": "Area 3. Request: Daughter's Just a Meal Ticket, after Hermit rank 6. Beat her first, with Ice. She absorbs Fire and blocks Curse."
+          },
+          {
+            "enemy": "Shadow Magario M",
+            "tip": "The husband. Beat him second, with Fire. Both put you to sleep: wear accessories against sleep and wake members at once."
+          },
+          {
+            "enemy": "Shadow Oda",
+            "tip": "Area 11. Request: A Mother's Aggression, after Tower rank 7. She uses only physical, Gun and Curse. Joker alone with a Persona that blocks all three takes no damage. Below level 60 take the full party and use Fire."
+          },
+          {
+            "enemy": "Shadow Wakasa",
+            "tip": "Area 13. Request: Swindling Old Folk is Pretty Low, 11/25. Absorbs Curse, no weakness. Confuse him so that he cannot act, and strengthen your attack. Cure your own confusion at once."
+          },
+          {
+            "enemy": "Rebellious Elephant",
+            "tip": "Strong Shadow in Areas 4 to 10. Reflects physical and Gun. No physical attacks and no Rush. Use Bless."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Wizard Amulet",
+            "where": "Locked chest, random floor on the Path of Adyeshach",
+            "kind": "locked"
+          },
+          {
+            "what": "Druj Ring",
+            "where": "Locked chest, random floor on the Path of Adyeshach",
+            "kind": "locked"
+          },
+          {
+            "what": "Life Jacket",
+            "where": "Locked chest, random floor on the Path of Adyeshach",
+            "kind": "locked"
+          },
+          {
+            "what": "Diarama",
+            "where": "Locked chest, random floor on the Path of Adyeshach",
+            "note": "Skill card",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Areas 5 and 9"
       },
       {
         "title": "Path of Sheriruth",
+        "zone": "Path of Sheriruth",
         "do": [
-          "Open from 11/25.",
-          "14 areas, rest areas on 6 and 10.",
-          "Stronger Shadows move in once Shido's Palace is done."
-        ]
+          "Open from 11/25. 14 areas, rest areas on 6 and 10. Shadows are level 39 to 66.",
+          "Wait until Shido's Palace is done. From Area 7 on stronger Shadows and better treasure demons come then.",
+          "Then this is the best place to level and earn money before the end.",
+          "Finish all open requests before 12/24."
+        ],
+        "fights": [
+          {
+            "enemy": "Shadow Asakura",
+            "tip": "Area 14. Request: The Head Honcho in Showbiz, from 12/3 after Shido's Palace. Use Nuclear and pass the baton. He absorbs Fire. Lower his stats and raise your defense."
+          },
+          {
+            "enemy": "Quaking Lady of Shadow",
+            "tip": "Strong Shadow, Areas 12 and 13 before Shido's Palace is done, Area 5 after it. Strong Ice, and fear that can kill. Reflects Ice, blocks Curse."
+          },
+          {
+            "enemy": "Unfaithful Dream-King",
+            "tip": "Strong Shadow in Area 13, after Shido's Palace. Strong Elec on all. Use Nuclear. Psy does nothing."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Silver Vest",
+            "where": "Locked chest, random floor on the Path of Sheriruth",
+            "kind": "locked"
+          },
+          {
+            "what": "Mediarama",
+            "where": "Locked chest, random floor on the Path of Sheriruth",
+            "note": "Skill card",
+            "kind": "locked"
+          }
+        ],
+        "rest": "Areas 6 and 10"
       },
       {
         "title": "Path of Iweleth",
         "do": [
-          "Only on 12/24.",
-          "One area, the way into the Depths of Mementos."
+          "Only on 12/24. One area, the way into the Depths of Mementos.",
+          "No requests. Prepare before that day."
+        ]
+      },
+      {
+        "title": "Optional strong fights",
+        "do": [
+          "All of these are optional. Save at the entrance first."
+        ],
+        "fights": [
+          {
+            "enemy": "The Reaper",
+            "tip": "Comes with the sound of chains after 3 to 4 minutes on one floor. Let him surprise you: then he acts once a turn, not twice. In flu season he can start in despair. Then everybody guards and he falls after 2 turns. If not, run away."
+          },
+          {
+            "enemy": "Caroline & Justine",
+            "tip": "Only in New Game Plus, 5/9 to 12/22, at the entrance. Both must fall in the same turn. Turns 1 to 5: physical. Turns 6 to 10: Fire and Ice, or Elec and Wind. From turn 11: Psy and Nuclear, or Bless and Curse. You lose if your damage is too low on turn 6, 11, 16 and so on. A loss is not a game over."
+          }
         ]
       }
     ],
@@ -3762,12 +4231,15 @@
       }
     ],
     "tips": [
-      "What is in a chest is random, and so is where it stands. Always carry lockpicks.",
+      "The original game has no Jose, no flowers and no stamps. Guides for Royal do not fit here.",
       "Rainy days bring more treasure demons and more locked chests.",
-      "In flu season and heat waves Shadows can start a fight already weakened by an ailment.",
-      "A visit takes up the whole daytime, so wait until several requests are open and do them together.",
-      "Do not stay too long in one area: when you hear chains, the Reaper is close. Take the next exit until you are strong enough.",
-      "The dirty armor from chests changes with the path. Wash it at the laundry for good gear."
+      "In flu season (11/13 to 11/15 and 12/8 to 12/9) and in heat waves Shadows can start a fight already weakened by an ailment.",
+      "When you hear chains, the Reaper is close. Take the next exit until you are strong enough.",
+      "What is in a chest is random, and so is where it stands. Always carry lockpicks.",
+      "The dirty armor from chests changes with the Path. Wash it at the laundry for good gear.",
+      "Confuse a request boss with Pulinpa and he can drop money. This works best early in the game.",
+      "Many request bosses use only physical attacks. A Persona that reflects physical beats them alone.",
+      "Ryuji's rank 7 skill removes weak Shadows, but then you miss the double money for surprise attacks from Star rank 7. Raise him later if you need money."
     ]
   }
 ]

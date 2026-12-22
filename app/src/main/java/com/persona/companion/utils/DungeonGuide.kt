@@ -88,15 +88,16 @@ object DungeonGuide {
     private val ZONES = Regex(",\\s*(?=[A-Z][a-z]{2,})")
     private val FLOORS = Regex("(\\d+)(?:-(\\d+))?")
 
-    /** Which enemies live on the floors of one step. Empty for steps without floors. */
+    /** Which enemies live on the floors of one step. Empty for steps without floors or a [DungeonStep.zone]. */
     fun stepShadows(dungeon: Dungeon, step: DungeonStep, shadows: List<Enemy>): List<Enemy> {
-        val from = step.floors?.firstOrNull() ?: return emptyList()
-        val to = step.floors.last()
+        if (step.floors == null && step.zone == null) return emptyList()
+        val from = step.floors?.firstOrNull() ?: 0
+        val to = step.floors?.lastOrNull() ?: 0
         fun onFloors(part: String) = part.split(ZONES).any { zone ->
-            (step.zone == null || zone.startsWith(step.zone)) && FLOORS.findAll(zone).any { m ->
+            (step.zone == null || zone.startsWith(step.zone)) && (step.floors == null || FLOORS.findAll(zone).any { m ->
                 val first = m.groupValues[1].toInt()
                 first <= to && (m.groupValues[2].toIntOrNull() ?: first) >= from
-            }
+            })
         }
         return shadows.filter { e ->
             (e.area as String?).orEmpty().split(" / ").any { part -> dungeon.areaMatch.orEmpty().any { part.startsWith(it) } && onFloors(part) }

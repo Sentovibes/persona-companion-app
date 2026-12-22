@@ -4740,6 +4740,21 @@
           "Go back to areas with missing stamps this way. The floor changes, and the hidden stamp can appear.",
           "At the end of a Path touch the wall. The next Path opens only on its date.",
           "Spend all flowers before you leave. They do not stay with you."
+        ],
+        "puzzles": [
+          {
+            "where": "Treasure demons: the weak element",
+            "answer": [
+              "Regent (Qimranut to Chemdah, and Da'at): Nuclear.",
+              "Queen's Necklace (Kaitul): Psy.",
+              "Stone of Scone (Akzeriyyuth): Fire.",
+              "Koh-i-Noor (Adyeshach): Gun.",
+              "Orlov (Sheriruth): Curse.",
+              "Emperor's Amulet (Sheriruth from Area 7, after Shido's Palace): Elec.",
+              "Hope Diamond (Da'at): Ice.",
+              "Crystal Skull (Da'at): Wind."
+            ]
+          }
         ]
       },
       {
@@ -4782,6 +4797,7 @@
       },
       {
         "title": "Path of Qimranut",
+        "zone": "Qimranut",
         "do": [
           "Open from 5/7. 2 areas, no rest area. Shadows are level 2 to 10.",
           "The first visit is part of the story. Finish the request in Area 1 and drive to the end.",
@@ -4801,6 +4817,7 @@
       },
       {
         "title": "Path of Aiyatsbus",
+        "zone": "Aiyatsbus",
         "do": [
           "Open from 5/9. 7 areas, rest area on 4. Shadows are level 2 to 14.",
           "One visit in late May and one in mid June cover most requests here. Use them to fill your Persona stock.",
@@ -4850,6 +4867,7 @@
       },
       {
         "title": "Path of Chemdah",
+        "zone": "Chemdah",
         "do": [
           "Open from 6/6. 8 areas, rest area on 5. Shadows are level 9 to 20.",
           "The early requests are from June, the last ones need Confidant ranks. Two visits are normal: one in late June and one in July or August.",
@@ -4911,6 +4929,7 @@
       },
       {
         "title": "Path of Kaitul",
+        "zone": "Kaitul",
         "do": [
           "Open from 7/11. 10 areas, rest area on 6. Shadows are level 16 to 31.",
           "Most requests here come in August and after, so the summer holidays are the best time.",
@@ -4972,6 +4991,7 @@
       },
       {
         "title": "Path of Akzeriyyuth",
+        "zone": "Akzeriyyuth",
         "do": [
           "Open from 8/30. 12 areas, rest areas on 4 and 8. Shadows are level 23 to 36.",
           "Good place to level in September and October before Okumura's and Niijima's Palace.",
@@ -5021,6 +5041,7 @@
       },
       {
         "title": "Path of Adyeshach",
+        "zone": "Adyeshach",
         "do": [
           "Open from 10/30. 13 areas, rest areas on 5 and 9. Shadows are level 32 to 42.",
           "One visit in November is enough for the way down. A second one is for the last request.",

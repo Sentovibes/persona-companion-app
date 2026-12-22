@@ -386,7 +386,7 @@ private fun StepPanel(
                 }
                 if (shadows.isNotEmpty()) {
                     val best = DungeonGuide.bestElements(gameId, shadows).firstOrNull()
-                    val title = "${shadows.size} ${if (shadows.size == 1) "enemy" else "enemies"} on these floors" +
+                    val title = "${shadows.size} ${if (shadows.size == 1) "enemy" else "enemies"} on ${if (step.floors != null) "these floors" else "this path"}" +
                         best?.let { ". ${it.first} hits ${it.second}" }.orEmpty()
                     Fold(title, "${step.title}|foes") { shadows.forEach { foeRow(it, null) } }
                 }

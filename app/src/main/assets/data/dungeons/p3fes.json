@@ -662,7 +662,7 @@
       "Yabbashah "
     ],
     "summary": "Two halves, one for July and early August, one for late August. Each half has an Old Document with a deadline.",
-    "plan": "Go up to the barrier on 89F in July or early August, and from 8/8 on up to 114F. Plan two visits for each half, because 85F and 110F are long fights.",
+    "plan": "Opens on 7/9. Go up to the barrier on 89F in July or early August, and from 8/8 on up to 114F. Plan two visits for each half, because 85F and 110F are long fights.",
     "bring": [
       "Dis-Poison for 85F, something against Charm for 110F: Dis-Charm, or Narcissus Flower from the Persona Narcissus",
       "Me Patra Gems for the whole party, sold at the pharmacy from level 17",
@@ -1068,7 +1068,7 @@
       "Tziah "
     ],
     "summary": "Two halves with a clear jump in difficulty. One visit in September and one in October, each before an Old Document deadline.",
-    "plan": "One visit in September up to 139F, one from 10/6 up to 164F. Be at level 46 or higher before you try the guardian on 135F.",
+    "plan": "Opens on 9/10. One visit in September up to 139F, one from 10/6 up to 164F. Be at level 46 or higher before you try the guardian on 135F.",
     "bring": [
       "Me Patra Gems for everybody. Fear plus Ghastly Wail kills at once",
       "Several Homunculi: Hama, Hamaon and Mudoon are common here",
@@ -1481,7 +1481,7 @@
       "Harabah "
     ],
     "summary": "The whole block opens at once and has five guardian fights. You have until 12/29 to bring back the last Old Document.",
-    "plan": "No barrier halfway up in this version. Climb to about 201F in November for the two requests with a deadline, and to 214F by 12/29.",
+    "plan": "Opens on 11/6, with no barrier halfway up in this version. Climb to about 201F in November for the two requests with a deadline, and to 214F by 12/29.",
     "bring": [
       "Homunculi and a Persona that blocks light and dark for the hero",
       "Me Patra Gems and Dis-Charm for 190F and 201F, Dis-Rage for 211F",
@@ -2571,83 +2571,159 @@
     ],
     "answer": true,
     "summary": "First door of the Abyss of Time. Short, but fights are harder than in the main story from the first floor on.",
+    "plan": "One visit up to the save point on 7F, then the boss on 8F at level 28 to 30. A short second visit takes you to the exit on 15F.",
+    "bring": [
+      "Two Personas for the lead: one with group fire, one with group wind",
+      "A few Medicines and Revival Beads"
+    ],
     "steps": [
       {
-        "title": "Start",
+        "title": "Before you go in",
         "do": [
           "You play Aigis from level 25 with Metis and part of the team.",
-          "There is no calendar here: no school, no links, no deadlines."
-        ]
+          "There is no calendar here: no school, no links, no requests, no deadlines and nobody gets Tired. Take as many trips as you want.",
+          "Only fusions of two or three Personas are possible, and there is no Persona register to buy back from.",
+          "Go back to the dorm for a free refill of HP and SP."
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
         "title": "1F to 7F",
         "floors": [
           1,
-          7
+          1
         ],
         "do": [
-          "Fight everything until about level 28 to 29.",
-          "Shadows are faster and dodge more often than in Tartarus."
-        ]
+          "Shadows are faster than in Tartarus and dodge often. Fight everything until level 28 or 29.",
+          "Wind knocks down Justice Sword, electricity Spurious Book, ice Insidious Maya, fire Wild Beast.",
+          "Insidious Maya reflects fire and Spurious Book is healed by it. Check the group before you use Maragi.",
+          "Corrupt Tower only falls to light, and wind heals it."
+        ],
+        "fights": [
+          {
+            "enemy": "Stoic Snake",
+            "tip": "The red glowing Shadow of these floors. It casts Mabufula and Tentarafoo, reflects electricity and is healed by ice. Avoid it below level 28."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Mechanical Geta",
+            "where": "Rare chest, 5F",
+            "note": "Shoes for everybody, evasion 28.",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead",
+            "where": "Rare chest, 5F",
+            "note": "Heals one member fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "7F save point"
       },
       {
-        "title": "Boss on 8F",
-        "floors": [
-          8,
-          8
-        ],
+        "title": "8F: boss",
         "do": [
-          "Three Visceral Mayas and an Immortal Gigas.",
-          "Fire knocks down the Mayas, wind knocks down the Gigas.",
-          "Take out the Mayas first."
+          "Leave out members with electricity or only physical attacks. Yukari's wind helps more than Ken here."
+        ],
+        "fights": [
+          {
+            "enemy": "Visceral Maya",
+            "tip": "Three of them. Slash and Strike come back, electricity heals them. Hit them with group fire first, and beat all three before you turn to the big one, because they raise its attack and defense."
+          },
+          {
+            "enemy": "Immortal Gigas",
+            "tip": "Second target. Fire comes back and electricity does nothing. Hit it with strong single target wind until it is down. It dodges wind sometimes, so try again. Heal after Fatal End."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life x2",
+            "where": "8F, chests after the boss",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead x3",
+            "where": "8F, chests after the boss",
+            "note": "Heals one member fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Steel Right Arm",
+            "where": "8F, dropped by the boss",
+            "note": "Sell it in the mall. It brings about 50,000 yen.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "9F to 14F",
         "floors": [
-          9,
-          14
+          2,
+          2
         ],
         "do": [
-          "No second boss.",
-          "Look for rare chests on the way."
+          "No second boss, but look for the rare chests on the way.",
+          "Fire knocks down Magic Hand and Sky Balance, ice Vicious Raven and Sky Balance, dark Creation Relic.",
+          "Sky Balance reflects electricity and wind. Creation Relic reflects wind and Strike."
+        ],
+        "loot": [
+          {
+            "what": "Snuff Soul",
+            "where": "Rare chest, 9F",
+            "note": "Refills a little SP of one member.",
+            "kind": "chest"
+          },
+          {
+            "what": "Warrior's Seal",
+            "where": "Rare chest, 12F",
+            "note": "Sometimes answers physical attacks.",
+            "kind": "chest"
+          },
+          {
+            "what": "Omega Spear",
+            "where": "Rare chest, 12F",
+            "note": "Spear, attack 134.",
+            "kind": "chest"
+          },
+          {
+            "what": "Ice Charm",
+            "where": "Rare chest, 14F",
+            "kind": "chest"
+          },
+          {
+            "what": "Flame Charm",
+            "where": "Rare chest, 14F",
+            "kind": "chest"
+          },
+          {
+            "what": "Warrior's Boots",
+            "where": "Rare chest, 14F",
+            "note": "Shoes for men, evasion 40.",
+            "kind": "chest"
+          },
+          {
+            "what": "Max Safety Shoes",
+            "where": "Rare chest, 14F",
+            "note": "Shoes for everybody, evasion 38.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "15F",
-        "floors": [
-          15,
-          15
-        ],
+        "title": "15F: exit",
         "do": [
-          "The door at the end leads to a story scene and finishes this door."
+          "The door at the end starts a scene and finishes this part.",
+          "After that Paulownia Mall is open. Buy new gear and cures there."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "8F",
-        "what": "Balm of Life x2 and Bead x3",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "12F",
-        "what": "Warrior's Seal",
-        "note": "Rare chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "14F",
-        "what": "Ice Charm",
-        "note": "Rare chest, random.",
-        "kind": "chest"
       }
     ],
     "tips": [
-      "Return to the dorm to refill HP and SP. The floors change on every visit and chests you already opened can be found again.",
-      "The Answer is always harder than the main game. Do not skip fights, or the next boss will be too strong.",
-      "Put experience into Metis from the start. Late in the story there are fights with only Aigis and Metis."
+      "Floors change on every visit, and chests you opened can appear again.",
+      "The Answer is harder than the main story from the first floor on. Do not skip fights, or the next boss will be too strong.",
+      "Put experience into Metis from the start. Near the end there are fights with only Aigis and Metis.",
+      "The save point is always on the floor before a boss."
     ]
   },
   {
@@ -2660,65 +2736,156 @@
     ],
     "answer": true,
     "summary": "Second door. One boss fight in the middle, then a short second part.",
+    "plan": "Level up to 33 below the save point on 8F, beat the boss on 9F, then go through to the exit on 15F.",
+    "bring": [
+      "A Persona that blocks ice for the lead",
+      "Dis-Charm and Patra Gems from the pharmacy"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
           "Aim for about level 30.",
-          "The rest of the team joins at this point."
-        ]
+          "The rest of the team joins at this point. Everybody gains levels only when they fight, so change the party often."
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
         "title": "1F to 8F",
         "floors": [
           1,
-          8
+          1
         ],
         "do": [
-          "Level up to about 33 and look for a Persona that blocks ice."
-        ]
+          "Level up to about 33.",
+          "Ice knocks down Muttering Tiara, Obsessed Cupid and Venus Eagle, fire Laughing Table and Trance Twins, wind Curse Dice, electricity Tranquil Idol.",
+          "Laughing Table reflects Slash and ice does nothing to it. Venus Eagle reflects wind. Fire heals Muttering Tiara and Tranquil Idol."
+        ],
+        "fights": [
+          {
+            "enemy": "Elegant Mother",
+            "tip": "About 650 HP. It heals itself and others with Diarama. It gives three times the EXP of the rest, and only dark knocks it down."
+          },
+          {
+            "enemy": "Avenger Knight",
+            "tip": "Red glowing, about 1,100 HP, no weakness. Electricity heals it and Pierce comes back. Good EXP from level 33 on, not before."
+          },
+          {
+            "enemy": "Obsessed Cupid",
+            "tip": "Marin Karin charms one member. Beat it first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Snuff Soul",
+            "where": "Rare chest, 1F",
+            "note": "Refills a little SP of one member.",
+            "kind": "chest"
+          },
+          {
+            "what": "Power Enhancer",
+            "where": "Rare chest, 3F",
+            "kind": "chest"
+          },
+          {
+            "what": "Six-shot",
+            "where": "Rare chest, 3F",
+            "note": "Gun, attack 147.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "8F save point"
       },
       {
-        "title": "Boss on 9F",
-        "floors": [
-          9,
-          9
-        ],
+        "title": "9F: boss",
         "do": [
-          "Brilliant Cyclops and two Soul Dancers.",
-          "The Cyclops absorbs magic, so use physical attacks on it.",
-          "It calls the Dancers again; ice knocks them down and stops them from healing it.",
-          "Akihiko is weak to ice and a poor choice here."
+          "Leave Akihiko out. Everything here is ice and he is weak to it.",
+          "Give the lead the Persona that blocks ice."
+        ],
+        "fights": [
+          {
+            "enemy": "Soul Dancer",
+            "tip": "Two helpers that heal the big one. Knock them down with ice every turn and do not use the All-Out Attack, so they stay down. Fire heals them. The big one calls them back when they are beaten."
+          },
+          {
+            "enemy": "Brilliant Cyclops",
+            "tip": "Ice, electricity and wind heal it. Use physical attacks except Slash, and fire. It casts Bufudyne and Mabufula, so an ice proof lead with a healing skill holds the line."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain x2",
+            "where": "9F, chests after the boss",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Homunculus x2",
+            "where": "9F, chests after the boss",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "10F to 14F",
         "floors": [
-          10,
-          14
+          2,
+          2
         ],
         "do": [
-          "No second boss.",
-          "Rare chests are on 11F, 12F and 14F."
+          "No second boss. Rare chests are on 11F, 12F and 14F.",
+          "Wind knocks down Dogmatic Tower, Steel Gigas and Heat Balance, fire Dancing Hand, dark Maniacal Book, a Strike attack Blue Sigil.",
+          "Fire heals Maniacal Book, Steel Gigas and Heat Balance."
+        ],
+        "fights": [
+          {
+            "enemy": "Blue Sigil",
+            "tip": "About 870 HP. Ice and wind heal it, and Mamudo can kill the party. It gives three times the EXP of the others."
+          },
+          {
+            "enemy": "Imprudent Maya",
+            "tip": "Red glowing, with the strongest single spell of all four elements and no weakness. Beat it in one turn or leave it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Rhongowennan",
+            "where": "Rare chest, 11F",
+            "note": "Spear, attack 167.",
+            "kind": "chest"
+          },
+          {
+            "what": "Omega Spear",
+            "where": "Rare chest, 11F",
+            "note": "Spear, attack 134.",
+            "kind": "chest"
+          },
+          {
+            "what": "Land Badge",
+            "where": "Rare chest, 12F",
+            "note": "Restores a little HP every turn.",
+            "kind": "chest"
+          },
+          {
+            "what": "Hero's Knickers",
+            "where": "Rare chest, 12F",
+            "note": "Armor for men, defense 78.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sigma Drive",
+            "where": "Rare chest, 14F",
+            "note": "Fewer critical hits against its owner.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "15F",
-        "floors": [
-          15,
-          15
-        ],
+        "title": "15F: exit",
         "do": [
-          "The door at the end finishes this door."
+          "The door at the end finishes this part. Go to the dorm and save."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "9F",
-        "what": "Bead Chain x2 and Homunculus x2",
-        "note": "After the boss.",
-        "kind": "item"
       }
     ]
   },
@@ -2732,77 +2899,183 @@
     ],
     "answer": true,
     "summary": "Third door and the first one with two bosses.",
+    "plan": "Two bosses. Go up to the save point on 6F, beat 7F, then level up to 40 before the save point on 13F and the boss on 14F.",
+    "bring": [
+      "Dis-Poison and Dis-Charm for 14F",
+      "A Persona with strong single target wind for 14F, and one that blocks fire"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
           "Aim for about level 35."
-        ]
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
-        "title": "Boss on 7F",
+        "title": "1F to 6F",
         "floors": [
-          7,
-          7
+          1,
+          1
         ],
         "do": [
-          "Death Castle and two El Dorado Beasts.",
-          "The Castle heals the Beasts every turn and is only hurt by electricity among the elements.",
-          "Ice and physical attacks work on the Beasts."
+          "Fire knocks down Bigoted Maya and Constancy Relic, wind Solid Castle, ice Jealous Cupid and Furious Gigas, light Champion Knight.",
+          "Champion Knight reflects wind and Pierce and is healed by electricity. Ice heals Soul Dancer."
+        ],
+        "fights": [
+          {
+            "enemy": "Jotun of Power",
+            "tip": "About 780 HP, no weakness, healed by ice. It gives three times the EXP of the others. Guard after Power Charge."
+          },
+          {
+            "enemy": "Royal Dancer",
+            "tip": "Red glowing. Sexy Dance charms the whole party. Reflects wind."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Slash Ward",
+            "where": "Rare chest, 3F",
+            "kind": "chest"
+          },
+          {
+            "what": "Staff of Guts",
+            "where": "Rare chest, 4F",
+            "note": "Heavy weapon, attack 189.",
+            "kind": "chest"
+          },
+          {
+            "what": "Strike Ward",
+            "where": "Rare chest, 4F or 5F",
+            "kind": "chest"
+          }
+        ],
+        "rest": "6F save point"
+      },
+      {
+        "title": "7F: boss",
+        "do": [
+          "Bring Akihiko for electricity and Mitsuru for ice."
+        ],
+        "fights": [
+          {
+            "enemy": "Death Castle",
+            "tip": "First target. It heals the group for about 180 HP every turn. Fire and ice heal it, wind does nothing. Use electricity and physical attacks. Tentarafoo causes Panic, so keep Patra ready."
+          },
+          {
+            "enemy": "El Dorado Beast",
+            "tip": "Two of them. Ice knocks them down and physical attacks work, fire does nothing. Beat them after the castle, so nobody heals them."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain x2",
+            "where": "7F, chests after the boss",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror x2",
+            "where": "7F, chests after the boss",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "8F to 13F",
         "floors": [
-          8,
-          13
+          2,
+          2
         ],
         "do": [
-          "Level up to about 40 and prepare a Persona with strong wind magic."
+          "Level up to about 40.",
+          "Wind knocks down Ill-fated Maya, Conviction Sword, Ruinous Idol and Mach Wheel, ice Order Giant, fire Bronze Dice, electricity Wild Drive.",
+          "Conviction Sword reflects Slash, Order Giant reflects electricity, and a Strike attack heals Ill-fated Maya."
+        ],
+        "fights": [
+          {
+            "enemy": "Grave Beetle",
+            "tip": "About 1,200 HP. Wind knocks it down again and again, and it gives three times the EXP. The best target here."
+          },
+          {
+            "enemy": "Burning Beetle",
+            "tip": "Red glowing. Mind Charge comes first, then Maragion or Agidyne. Ice knocks it down. Strike and Pierce come back."
+          },
+          {
+            "enemy": "Mach Wheel",
+            "tip": "It can blow itself up with Last Resort when it is almost dead. Finish it in one hit."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Blood Baghnakh",
+            "where": "Rare chest, 11F",
+            "note": "Fist weapon, attack 186.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "13F save point"
+      },
+      {
+        "title": "14F: boss",
+        "do": [
+          "Bring Yukari or a lead with Garudyne. Give the lead a Persona that blocks fire."
+        ],
+        "fights": [
+          {
+            "enemy": "Merciless Maya",
+            "tip": "Two of them, first target. Use single target wind, they dodge group wind too often. Fire heals them. When Makarakarn is up, magic comes back: use physical attacks until it is gone."
+          },
+          {
+            "enemy": "Harem Dancer",
+            "tip": "Ice and wind heal it, Slash comes back and Pierce does nothing. Use electricity, fire or Strike. Marin Karin charms and Poison Mist poisons, cure both at once. Heat Wave and Maragion hit everybody."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "14F, chests after the boss",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror x2",
+            "where": "14F, chests after the boss",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Boss on 14F",
+        "title": "15F to 19F",
         "floors": [
-          14,
-          14
+          3,
+          3
         ],
         "do": [
-          "Harem Dancer and two Merciless Mayas.",
-          "Knock the Mayas down with wind first, because they put up magic shields.",
-          "The Dancer uses charm and poison and absorbs ice."
+          "No more bosses. The same Shadows as on 8F to 13F live here."
+        ],
+        "loot": [
+          {
+            "what": "Rangda Robe",
+            "where": "Rare chest, 16F",
+            "note": "Armor for women, defense 86.",
+            "kind": "chest"
+          },
+          {
+            "what": "Rhongowennan",
+            "where": "Rare chest, 16F",
+            "note": "Spear, attack 167.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "15F to 20F",
-        "floors": [
-          15,
-          20
-        ],
+        "title": "20F: exit",
         "do": [
-          "No more bosses.",
-          "The door on 20F ends this door."
+          "The door on this floor finishes this part."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "7F",
-        "what": "Bead Chain x2 and Magic Mirror x2",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "14F",
-        "what": "Precious Egg and Attack Mirror x2",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "4F",
-        "what": "Staff of Guts",
-        "note": "Rare chest, random.",
-        "kind": "chest"
       }
     ]
   },
@@ -2816,85 +3089,223 @@
     ],
     "answer": true,
     "summary": "Fourth door. Both bosses are groups of three with different weaknesses.",
+    "plan": "Long, with two hard fights. Level up to 47 before 10F and to 50 before 20F, and use the save points on 9F and 19F to go home in between.",
+    "bring": [
+      "Magic Mirrors and Me Patra Gems for 20F",
+      "Dis-Rage for the whole party",
+      "A Persona with a strong group attack that is not elemental, such as Megido"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
           "Aim for about level 40."
-        ]
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
         "title": "1F to 9F",
         "floors": [
           1,
-          9
+          1
         ],
         "do": [
-          "Level up to about 47 before the first boss."
-        ]
+          "Level up to about 47 before the first boss.",
+          "Ice knocks down Liberating Idol, Black Raven and Enslaved Beast, fire Killer Twins and Killing Hand, wind Hell Knight, electricity Light Balance, light Killer Drive.",
+          "Flowing Sand reflects all four elements but falls to any physical attack. Hell Knight reflects electricity. A Strike attack heals Enslaved Beast."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur IV",
+            "tip": "About 1,200 HP and three times the EXP of the others. Fire knocks it down every turn, so it never acts. The best target here."
+          },
+          {
+            "enemy": "Hell Knight",
+            "tip": "Evil Touch causes Fear, and Mamudo can kill the party. Knock it down first."
+          },
+          {
+            "enemy": "Affection Relic",
+            "tip": "Red glowing. It heals itself fully with Diarahan. Beat it in one turn or leave it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Eye of Flame",
+            "where": "Rare chest, 1F",
+            "kind": "chest"
+          },
+          {
+            "what": "Eye of Ice",
+            "where": "Rare chest, 3F",
+            "kind": "chest"
+          },
+          {
+            "what": "Eye of Wind",
+            "where": "Rare chest, 6F",
+            "kind": "chest"
+          },
+          {
+            "what": "Baseball Jersey",
+            "where": "Rare chest, 8F",
+            "kind": "chest"
+          },
+          {
+            "what": "S.Outfit Mitsuru",
+            "where": "Rare chest, 8F",
+            "kind": "chest"
+          }
+        ],
+        "rest": "9F save point"
       },
       {
-        "title": "Boss on 10F",
-        "floors": [
-          10,
-          10
-        ],
+        "title": "10F: boss",
         "do": [
-          "Judgement Sword (weak to wind), Brave Wheel (weak to ice) and Ice Raven (weak to fire).",
-          "They dodge their weak element very often, so one strong attack that hits all three works better."
+          "Three enemies with different weaknesses, and each one dodges its own weak element most of the time.",
+          "One strong attack on all three works better than single spells."
+        ],
+        "fights": [
+          {
+            "enemy": "Judgement Sword",
+            "tip": "Reflects Slash and is healed by electricity. Its Mazionga after Mind Charge is the strongest attack of the fight. Guard on that turn."
+          },
+          {
+            "enemy": "Brave Wheel",
+            "tip": "Fire heals it and Strike comes back. It lowers the attack of the party with Matarunda, so renew Matarukaja."
+          },
+          {
+            "enemy": "Ice Raven",
+            "tip": "Pierce comes back and ice heals it. Tentarafoo causes Panic. Many players beat this one first for that reason."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg x2",
+            "where": "10F, chests after the boss",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead Chain x3",
+            "where": "10F, chests after the boss",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "11F to 19F",
         "floors": [
-          11,
-          19
+          2,
+          2
         ],
         "do": [
-          "Get protection against confusion and rage for the next boss."
+          "Ice knocks down Death Dice, Stasis Giant and Grieving Tiara, fire Desirous Maya and Prime Magus, electricity Dark Eagle and Wicked Turret, wind Phantom Master.",
+          "Ice heals Desirous Maya and Prime Magus. Phantom Master reflects electricity, Wicked Turret every physical attack."
+        ],
+        "fights": [
+          {
+            "enemy": "Red Sigil",
+            "tip": "About 820 HP and three times the EXP. Ice knocks it down. Fire and electricity heal it."
+          },
+          {
+            "enemy": "Death Dice",
+            "tip": "Hamaon and Mudoon kill at once. Beat it first. Reflects wind."
+          },
+          {
+            "enemy": "Death Seeker",
+            "tip": "Mudoon kills at once and Evil Smile causes Fear. Beat it first. Reflects dark."
+          },
+          {
+            "enemy": "Berserk Turret",
+            "tip": "Red glowing. No physical attack works on it, only electricity knocks it down. Agidyne and Heat Wave hit hard."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Outenta Mitsuyo",
+            "where": "Rare chest, 14F",
+            "note": "Two-handed sword, attack 213.",
+            "kind": "chest"
+          },
+          {
+            "what": "Toy Bow",
+            "where": "Rare chest, 15F",
+            "note": "Bow, attack 100. Normal chests on this floor also hold joke weapons with 100 attack.",
+            "kind": "chest"
+          },
+          {
+            "what": "Gamma Storm",
+            "where": "Rare chest, 18F",
+            "note": "Gun, attack 200.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "19F save point"
+      },
+      {
+        "title": "20F: boss",
+        "do": [
+          "Protect the party against Panic and Rage first.",
+          "Put up a Magic Mirror in the first turn: it can send Infuriate back."
+        ],
+        "fights": [
+          {
+            "enemy": "Wrathful Book",
+            "tip": "First target. It weakens the party against ailments, then enrages everybody. Ice comes back and wind heals it. Cure Rage with Dis-Rage at once."
+          },
+          {
+            "enemy": "Primitive Idol",
+            "tip": "Second target. Fire heals it. After Mind Charge it uses Megido or Mabufudyne, so guard. Hamaon can kill one member."
+          },
+          {
+            "enemy": "Shouting Tiara",
+            "tip": "Last target. Fire and electricity heal it. Tetrakarn reflects one physical attack, and Media heals the group."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "20F, chests after the boss",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Traesto Gem x2",
+            "where": "20F, chests after the boss",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Boss on 20F",
+        "title": "21F to 24F",
         "floors": [
-          20,
-          20
+          3,
+          3
         ],
         "do": [
-          "Wrathful Book (weak to fire), Shouting Tiara (weak to ice) and Primitive Idol (weak to electricity).",
-          "Take out the Book first, because it confuses and enrages the party."
+          "No more bosses. The same Shadows as on 11F to 19F live here."
+        ],
+        "loot": [
+          {
+            "what": "Earth Badge",
+            "where": "Rare chest, 23F",
+            "note": "Restores some HP every turn.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sorcerer's Mark",
+            "where": "Rare chest, 24F",
+            "note": "Restores some SP every turn.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "21F to 25F",
-        "floors": [
-          21,
-          25
-        ],
+        "title": "25F: exit",
         "do": [
-          "No more bosses.",
-          "The door on 25F ends this door."
+          "The door on this floor finishes this part."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "10F",
-        "what": "Precious Egg x2 and Bead Chain x3",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "20F",
-        "what": "Soma and Traesto Gem x2",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "15F",
-        "what": "Toy Bow",
-        "note": "Rare chest, random.",
-        "kind": "chest"
       }
     ]
   },
@@ -2908,75 +3319,186 @@
     ],
     "answer": true,
     "summary": "Fifth door. A group of three in the middle and a single heavy hitter later.",
+    "plan": "Two bosses. Save on 7F before 8F, then level up to 58 before the save point on 16F and the long fight on 17F.",
+    "bring": [
+      "A Persona with group fire for 8F, better with protection against fire",
+      "A Persona with Ziodyne and healing for 17F",
+      "Attack Mirrors and wind protection for 17F"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
-          "Aim for about level 45 to 50."
-        ]
+          "Aim for level 45 to 50.",
+          "This is a good time to bring Metis up to the level of the others."
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
-        "title": "Boss on 8F",
+        "title": "1F to 7F",
         "floors": [
-          8,
-          8
+          1,
+          1
         ],
         "do": [
-          "Wondrous Magus and Cowardly Maya (both weak to fire) and Crying Table (weak to ice).",
-          "Electricity and wind work on the Table and the Maya.",
-          "The Magus mostly weakens the party and reflects or absorbs most magic except fire."
+          "Fire knocks down Magical Magus and Apostate Tower, ice Devoted Cupid, a Strike attack Death Twins, dark Ardent Dancer.",
+          "Jotun of Evil reflects all magic but falls to any physical attack. Electricity heals Apostate Tower and Death Twins."
+        ],
+        "fights": [
+          {
+            "enemy": "Adamant Beetle",
+            "tip": "Only about 320 HP but 3,000 EXP. Electricity knocks it down. The best target of the whole door."
+          },
+          {
+            "enemy": "Pistil Mother",
+            "tip": "About 1,300 HP and 3,400 EXP. Ice knocks it down, electricity heals it. Knock it down before Mind Charge ends in Mazionga."
+          },
+          {
+            "enemy": "Ardent Dancer",
+            "tip": "Sexy Dance charms the whole party. Beat it first."
+          },
+          {
+            "enemy": "Scarlet Turret",
+            "tip": "Red glowing, no weakness, reflects Slash. Arrow Rain after Power Charge hits everybody."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Lightning Armlet",
+            "where": "Rare chest, 3F",
+            "kind": "chest"
+          }
+        ],
+        "rest": "7F save point"
+      },
+      {
+        "title": "8F: boss",
+        "do": [
+          "Fire is the key. Two of the three fall to it, but they dodge it often."
+        ],
+        "fights": [
+          {
+            "enemy": "Cowardly Maya",
+            "tip": "First target. Evil Smile and Ghastly Wail together kill everybody who is afraid. Ice heals it, physical attacks do little. Cure Fear before anything else."
+          },
+          {
+            "enemy": "Wondrous Magus",
+            "tip": "Second target. Casts strong group magic of three elements after Mind Charge. Ice comes back, wind heals it."
+          },
+          {
+            "enemy": "Crying Table",
+            "tip": "Last target. Only ice knocks it down. Fire and Strike heal it, electricity comes back. Makarakarn reflects your magic for one attack."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life x2",
+            "where": "8F, chests after the boss",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          },
+          {
+            "what": "Homunculus x2",
+            "where": "8F, chests after the boss",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "9F to 16F",
         "floors": [
-          9,
-          16
+          2,
+          2
         ],
         "do": [
-          "Level up to about 58."
+          "Level up to about 58.",
+          "Electricity knocks down Iron Dice, Jupiter Eagle and Mind Dice, ice Writhing Tiara, fire Silent Book, light Phantom Lord and Vehement Idol, a Pierce attack Indolent Maya.",
+          "Perpetual Sand ignores the four elements: use Slash or Pierce. Ice heals Silent Book and Almighty Hand, wind heals Jupiter Eagle."
+        ],
+        "fights": [
+          {
+            "enemy": "Bestial Wheel",
+            "tip": "About 1,400 HP and 3,400 EXP. Electricity or wind knocks it down every turn, so it never acts."
+          },
+          {
+            "enemy": "Phantom Lord",
+            "tip": "Mudoon kills at once. Beat it first."
+          },
+          {
+            "enemy": "Minotaur III",
+            "tip": "Red glowing, 1,400 HP, no weakness, not worth it: only 1,100 EXP. Leave it alone."
+          }
+        ],
+        "rest": "16F save point"
+      },
+      {
+        "title": "17F: boss",
+        "do": [
+          "One enemy with 2,500 HP. Give the lead wind protection and let somebody heal every turn."
+        ],
+        "fights": [
+          {
+            "enemy": "Neo Minotaur",
+            "tip": "No weakness. Fire and wind heal it, ice does nothing, physical attacks do little. Use electricity: Ziodyne can shock it and costs it a turn. Mind Charge means Magarudyne next, Power Charge means Akasha Arts: guard, or put up an Attack Mirror. Heal everybody who is below 200 HP."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "17F, chests after the boss",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror x2",
+            "where": "17F, chests after the boss",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Boss on 17F",
+        "title": "18F to 24F",
         "floors": [
-          17,
-          17
+          3,
+          3
         ],
         "do": [
-          "Neo Minotaur, alone.",
-          "It uses strong wind on everybody and heavy physical hits near the end.",
-          "Heal every turn while the others attack."
+          "No more bosses. The same Shadows as on 9F to 16F live here."
+        ],
+        "loot": [
+          {
+            "what": "Spirit Bracers",
+            "where": "Rare chest, 19F",
+            "kind": "chest"
+          },
+          {
+            "what": "Axion IG",
+            "where": "Rare chest, 21F",
+            "note": "Gun, attack 250.",
+            "kind": "chest"
+          },
+          {
+            "what": "Snuff Soul",
+            "where": "Rare chest, 22F",
+            "note": "Refills a little SP of one member.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sexy Heels",
+            "where": "Rare chest, 24F",
+            "note": "Shoes for women, evasion 84.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "18F to 25F",
-        "floors": [
-          18,
-          25
-        ],
+        "title": "25F: exit",
         "do": [
-          "No more bosses.",
-          "The door on 25F ends this door."
+          "The door on this floor finishes this part."
         ]
       }
-    ],
-    "loot": [
-      {
-        "where": "8F",
-        "what": "Balm of Life x2 and Homunculus x2",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "17F",
-        "what": "Soma and Magic Mirror x2",
-        "note": "After the boss.",
-        "kind": "item"
-      }
-    ],
-    "tips": [
-      "This is a good time to bring Metis up to the level of the others."
     ]
   },
   {
@@ -2989,75 +3511,170 @@
     ],
     "answer": true,
     "summary": "Sixth door. Both bosses call helpers during the fight.",
+    "plan": "Two bosses that call helpers. Save on 7F before 8F, then level up to 63 before the save point on 16F and the boss on 17F.",
+    "bring": [
+      "A Persona with strong ice for 8F, and one with your best elemental magic and Mind Charge for 17F",
+      "Homunculi: Mudoon and Hamaon are common here"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
           "Aim for about level 55."
-        ]
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
-        "title": "Boss on 8F",
+        "title": "1F to 7F",
         "floors": [
-          8,
-          8
+          1,
+          1
         ],
         "do": [
-          "Spastic Turret (weak to ice) and two Slaughter Drives (weak to electricity).",
-          "The Drives put up shields that reflect magic, so physical attacks are safer."
-        ]
+          "Wind knocks down Daring Gigas, Haughty Maya and Noble Seeker, ice Harmony Giant, Infinite Sand and Lustful Snake, a Strike attack Growth Relic, light Mighty Beast.",
+          "Wind heals Growth Relic and Lustful Snake, and Infinite Sand and Harmony Giant reflect it. Do not use group wind without a scan."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur II",
+            "tip": "About 1,400 HP and 5,400 EXP, the most here. Only dark knocks it down, ice does nothing. Lower its attack before Primal Force."
+          },
+          {
+            "enemy": "World Balance",
+            "tip": "About 1,400 HP and 4,500 EXP. Strong group magic of every element plus instant kills. Only with full SP."
+          },
+          {
+            "enemy": "Noble Seeker",
+            "tip": "Mudoon kills at once. Reflects fire. Beat it first."
+          },
+          {
+            "enemy": "Phantom Hero",
+            "tip": "Red glowing. Mind Charge, then Megidola, and Mamudoon can kill the party. Leave it alone unless you block dark."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Ring of Serenity",
+            "where": "Rare chest, 3F",
+            "kind": "chest"
+          }
+        ],
+        "rest": "7F save point"
       },
       {
-        "title": "Order on 8F",
-        "floors": [
-          8,
-          8
-        ],
+        "title": "8F: boss",
         "do": [
-          "Beat one Drive, then the Turret, then the last Drive.",
-          "The Turret calls a new Drive when none is left."
+          "The order decides this fight: one Slaughter Drive, then the Turret, then the last Drive. When no Drive is left, the Turret calls a new one."
+        ],
+        "fights": [
+          {
+            "enemy": "Slaughter Drive",
+            "tip": "Two of them. Electricity knocks them down, fire and ice heal them. Makarakarn reflects magic, so physical attacks are safer while it is up. They can blow themselves up when they are almost dead."
+          },
+          {
+            "enemy": "Spastic Turret",
+            "tip": "4,000 HP. Ice knocks it down, fire heals it, physical attacks do little. Mind Charge means Maragidyne on everybody next: guard or use fire protection."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Attack Mirror x2",
+            "where": "8F, chests after the boss",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Precious Egg",
+            "where": "8F, chests after the boss",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "9F to 16F",
         "floors": [
-          9,
-          16
+          2,
+          2
         ],
         "do": [
-          "Level up to about 63."
+          "Level up to about 63.",
+          "Fire knocks down Green Sigil, ice Carnal Snake and Power Castle, wind Golden Beetle and Angry Table, electricity Devious Maya, light Phantom Mage, Silver Dice and Hakurou Musha.",
+          "Fate Seeker ignores all four elements: use Pierce or light. Electricity heals Green Sigil, and ice heals Devious Maya."
+        ],
+        "fights": [
+          {
+            "enemy": "Mythical Gigas",
+            "tip": "About 1,400 HP and 5,500 EXP. No weakness. Strike comes back, fire heals it, Pierce does nothing. Use ice, electricity and wind."
+          },
+          {
+            "enemy": "Hakurou Musha",
+            "tip": "Power Charge, then Tempest Slash on one member. Light or dark removes it before that."
+          },
+          {
+            "enemy": "Fate Seeker",
+            "tip": "Mudoon and Panic. Beat it early."
+          },
+          {
+            "enemy": "Loss Giant",
+            "tip": "Red glowing. A Strike attack heals it and Slash does nothing. Use magic, and guard after Power Charge."
+          }
+        ],
+        "rest": "16F save point"
+      },
+      {
+        "title": "17F: boss",
+        "do": [
+          "Go all out in the first turns, while there is only one enemy."
+        ],
+        "fights": [
+          {
+            "enemy": "Conceited Maya",
+            "tip": "It starts alone. Every physical attack heals it, so use your strongest magic with Mind Charge right away. It raises its own attack and lowers yours. Cruel Attack does 300 damage or more to members who are down, so keep everybody standing."
+          },
+          {
+            "enemy": "Jotun of Blood",
+            "tip": "It calls two of these later. No element works on them, only physical and almighty attacks. After Mind Charge comes group magic or Megidola: guard."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "17F, chests after the boss",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Precious Egg",
+            "where": "17F, chests after the boss",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Boss on 17F",
+        "title": "18F to 24F",
         "floors": [
-          17,
-          17
+          3,
+          3
         ],
         "do": [
-          "Conceited Maya starts alone.",
-          "Hurt it with magic as fast as you can.",
-          "Later it calls two Jotuns of Blood; use physical attacks on those."
+          "No more bosses. The same Shadows as on 9F to 16F live here."
+        ],
+        "loot": [
+          {
+            "what": "Brighid's Flame",
+            "where": "Rare chest, 22F",
+            "note": "Gun, attack 315.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "18F to 25F",
-        "floors": [
-          18,
-          25
-        ],
+        "title": "25F: exit",
         "do": [
-          "No more bosses.",
-          "The door on 25F ends this door."
+          "The door on this floor finishes this part."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "17F",
-        "what": "Soma and Precious Egg",
-        "note": "After the boss.",
-        "kind": "item"
       }
     ]
   },
@@ -3071,109 +3688,425 @@
     ],
     "answer": true,
     "summary": "Seventh and last door, with three boss fights and the best equipment of The Answer.",
+    "plan": "Three bosses and the best gear. Save points are on 8F, 18F and 26F. Bring Metis up to the level of everybody else before you go to 27F.",
+    "bring": [
+      "Somas, Beads and mirrors, the last fights are long",
+      "Personas with high evasion or debuffs for 9F and 19F",
+      "Accessories that cover the weakness of each member for 27F"
+    ],
     "steps": [
       {
         "title": "Before you go in",
         "do": [
-          "Aim for about level 65.",
-          "Bring Metis to the same level as everybody else before you finish this door."
+          "Aim for about level 65."
+        ],
+        "rest": "Dorm: save and free healing"
+      },
+      {
+        "title": "1F to 8F",
+        "floors": [
+          1,
+          1
+        ],
+        "do": [
+          "Fire knocks down Grand Magus and White Sigil, electricity Amenti Raven, Hallowed Turret and Intrepid Knight, ice Amorous Snake, wind King Castle, a Strike attack Gracious Cupid.",
+          "Fire heals Amorous Snake, electricity King Castle and wind Intrepid Knight. Physical attacks heal Void Giant and come back from Hallowed Turret."
+        ],
+        "fights": [
+          {
+            "enemy": "Grand Magus",
+            "tip": "Only 360 HP but 6,500 EXP, the best target of the door. Hit it with fire before Megidolaon comes."
+          },
+          {
+            "enemy": "Change Relic",
+            "tip": "About 1,400 HP and 6,500 EXP, no weakness. It heals fully with Diarahan, so finish it in one round when it is low."
+          },
+          {
+            "enemy": "Fanatic Tower",
+            "tip": "About 1,400 HP and 6,500 EXP. Reflects fire, ice and electricity. Evil Smile and Ghastly Wail kill together. Use Strike and wind."
+          },
+          {
+            "enemy": "Grudge Tower",
+            "tip": "Red glowing, no weakness. Mind Charge, then Megidolaon. Leave it alone below level 70."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead",
+            "where": "Rare chest, 5F",
+            "note": "Heals one member fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Narcissus Flower",
+            "where": "Rare chest, 6F or 7F",
+            "note": "Accessory that blocks Charm.",
+            "kind": "chest"
+          },
+          {
+            "what": "Gaea's Grace",
+            "where": "Rare chest, 6F or 7F",
+            "note": "Heavy weapon, attack 319.",
+            "kind": "chest"
+          },
+          {
+            "what": "Apocalypse",
+            "where": "Rare chest, 7F",
+            "note": "Two-handed sword, attack 295.",
+            "kind": "chest"
+          },
+          {
+            "what": "Supreme Gloves",
+            "where": "Rare chest, 8F, 10F or 11F",
+            "note": "Fist weapon, attack 268.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "8F save point"
+      },
+      {
+        "title": "9F: boss",
+        "do": [
+          "Lower the evasion of all three first, they dodge a lot. Heal every turn."
+        ],
+        "fights": [
+          {
+            "enemy": "Acheron Seeker",
+            "tip": "Two of them, first targets. Ice and wind come back. They dodge the two elements that knock them down, so lower their evasion first. They cast Maragidyne and Magarudyne, instant kills and Fear."
+          },
+          {
+            "enemy": "Rebellious Cyclops",
+            "tip": "3,700 HP. Ice and wind heal it. High Counter answers physical attacks, so use fire and electricity. After Power Charge comes Primal Force or God's Hand: guard or use an Attack Mirror."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "9F, chests after the boss",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Precious Egg x2",
+            "where": "9F, chests after the boss",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "Boss on 9F",
+        "title": "10F to 18F",
         "floors": [
-          9,
-          9
+          2,
+          2
         ],
         "do": [
-          "Rebellious Cyclops and two Acheron Seekers.",
-          "The Seekers use wind and fire on the whole party, the Cyclops hits hard and may counter physical attacks.",
-          "Lower their evasion and heal every turn."
-        ]
+          "Fire knocks down Crazy Twins, Minotaur I and Nemean Beast, ice Divine Mother and Doom Sword, electricity Platinum Dice, a Strike attack Emperor Beetle, dark Eternal Eagle.",
+          "Doom Sword and Crazy Twins reflect electricity. Electricity and wind heal Eternal Eagle. Slash or Strike knocks down Eternal Sand."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur I",
+            "tip": "About 1,400 HP and 6,500 EXP. Fire knocks it down every turn, so it never acts."
+          },
+          {
+            "enemy": "Jotun of Grief",
+            "tip": "Only Pierce and almighty attacks work, everything else heals it. 6,500 EXP with Aigis in the party."
+          },
+          {
+            "enemy": "Reckoning Dice",
+            "tip": "No element works, only physical and almighty attacks. Mahamaon and Megidolaon hit everybody."
+          },
+          {
+            "enemy": "Phantom King",
+            "tip": "No weakness. Tentarafoo causes Panic, Mamudoon can kill the party. Reflects light."
+          },
+          {
+            "enemy": "Rampage Drive",
+            "tip": "Slash and Pierce do nothing and Strike comes back. Use magic. Power Charge, then Vorpal Blade."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Powered Suit",
+            "where": "Rare chest, 11F, 14F or 20F",
+            "note": "Armor for men, defense 122.",
+            "kind": "chest"
+          },
+          {
+            "what": "Brighid's Flame",
+            "where": "Rare chest, 13F or 15F",
+            "note": "Gun, attack 315.",
+            "kind": "chest"
+          },
+          {
+            "what": "Poison Glaive",
+            "where": "Rare chest, 15F",
+            "note": "Spear, attack 285.",
+            "kind": "chest"
+          },
+          {
+            "what": "War God's Boots",
+            "where": "Rare chest, 15F, 17F, 20F, 22F or 23F",
+            "note": "Shoes for men, evasion 90.",
+            "kind": "chest"
+          },
+          {
+            "what": "Goddess Boots",
+            "where": "Rare chest, 15F, 17F, 20F, 22F or 24F",
+            "note": "Shoes for women, evasion 92.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "18F save point"
       },
       {
-        "title": "Boss on 19F",
-        "floors": [
-          19,
-          19
-        ],
+        "title": "19F: boss",
         "do": [
-          "Tenjin Musha (reflects and supports), Kaiden Musha (blocks physical attacks) and Onnen Musha (absorbs magic).",
-          "Scan all three and give each one a fitting attacker.",
+          "Scan all three. Give each member one target that the enemy cannot block.",
           "An Attack Mirror sends their big Slash attack back."
+        ],
+        "fights": [
+          {
+            "enemy": "Tenjin Musha",
+            "tip": "First target, because it supports the others: Matarukaja, Mediarama and Makarakarn. Use physical attacks while its shield is up."
+          },
+          {
+            "enemy": "Kaiden Musha",
+            "tip": "Second target. High Counter answers physical attacks, so use magic. Mahamaon can kill the party. Its Vorpal Blade is the strongest hit of the fight."
+          },
+          {
+            "enemy": "Onnen Musha",
+            "tip": "Last target with only 600 HP. All four elements heal it: use physical or almighty attacks. Mamudoon and Poison Arrow are its tricks."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "19F, chests after the boss",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Balm of Life x5",
+            "where": "19F, chests after the boss",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          }
         ]
       },
       {
         "title": "20F to 26F",
         "floors": [
-          20,
-          26
+          3,
+          3
         ],
         "do": [
-          "Collect equipment.",
-          "25F has two rare chests with top weapons and armour."
-        ]
-      },
-      {
-        "title": "Before 27F",
-        "floors": [
-          27,
-          27
+          "Take your time here. Collect equipment for the last fights and level up to 75.",
+          "25F has two rare chests with the top weapons and armor. Enter that floor again until you have what you need.",
+          "Bring Metis up now. After 27F you may need her more than anybody else."
         ],
-        "do": [
-          "Go back to the dorm, heal and save.",
-          "The last floor starts a story scene and a boss fight straight away."
-        ]
-      },
-      {
-        "title": "Boss on 27F",
-        "floors": [
-          27,
-          27
+        "fights": [
+          {
+            "enemy": "Chaos Cyclops",
+            "tip": "Red glowing, 1,500 HP. All four elements heal it. Use physical attacks, and only when the party covers its weaknesses."
+          },
+          {
+            "enemy": "Mighty Cyclops",
+            "tip": "Red glowing, 1,800 HP. Every physical attack heals it. Use magic. Megidolaon hits everybody."
+          }
         ],
+        "loot": [
+          {
+            "what": "Omega Drive",
+            "where": "Rare chest, 20F",
+            "note": "More critical hits.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror",
+            "where": "Rare chest, 21F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Holy Shoes",
+            "where": "Rare chest, 22F",
+            "note": "Shoes for everybody, evasion 96.",
+            "kind": "chest"
+          },
+          {
+            "what": "Dragon Fangs",
+            "where": "Rare chest, 22F or 23F",
+            "note": "Fist weapon, attack 274.",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead Chain",
+            "where": "Rare chest, 23F",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Fermion Cannon",
+            "where": "Rare chest, 23F",
+            "note": "Gun, attack 326.",
+            "kind": "chest"
+          },
+          {
+            "what": "Golden Gloves",
+            "where": "Rare chest, 24F",
+            "note": "Fist weapon, attack 318.",
+            "kind": "chest"
+          },
+          {
+            "what": "Nihon-gou",
+            "where": "Rare chest, 24F",
+            "note": "Spear, attack 330.",
+            "kind": "chest"
+          },
+          {
+            "what": "Hallowed Boots",
+            "where": "Rare chest, 24F",
+            "note": "Shoes for men, evasion 130.",
+            "kind": "chest"
+          },
+          {
+            "what": "Lunar Dog Suit",
+            "where": "Rare chest, 24F",
+            "note": "Armor for Koromaru, defense 130.",
+            "kind": "chest"
+          },
+          {
+            "what": "Papal Robe",
+            "where": "Rare chest, 24F",
+            "note": "Armor for everybody, defense 128.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Ring",
+            "where": "Rare chest, 24F",
+            "kind": "chest"
+          },
+          {
+            "what": "Centurion",
+            "where": "Rare chest, 24F or 25F",
+            "kind": "chest"
+          },
+          {
+            "what": "Double Ziggurat",
+            "where": "Rare chest, 25F",
+            "note": "Fist weapon, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Aigis Armor v.100",
+            "where": "Rare chest, 25F",
+            "note": "Armor for Aigis, defense 165.",
+            "kind": "chest"
+          },
+          {
+            "what": "Meseauzer",
+            "where": "Rare chest, 25F",
+            "kind": "chest"
+          },
+          {
+            "what": "Excalibur",
+            "where": "25F, chest",
+            "note": "One-handed sword, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Antimatter Cannon",
+            "where": "25F, chest",
+            "note": "Gun, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Golden Crusher",
+            "where": "25F, chest",
+            "note": "Heavy weapon, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Grand Slasher",
+            "where": "25F, chest",
+            "note": "Knife, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Mary's Resolve",
+            "where": "25F, chest",
+            "note": "Bow, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Myohou Muramasa",
+            "where": "25F, chest",
+            "note": "Two-handed sword, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Tonbo-kiri",
+            "where": "25F, chest",
+            "note": "Spear, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Hallowed Plate",
+            "where": "25F, chest",
+            "note": "Armor for men, defense 162.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "26F save point"
+      },
+      {
+        "title": "Before the last floor",
         "do": [
-          "Level 76 with 7,000 HP.",
-          "It starts as Pallas Athena, which blocks Pierce, and changes its Persona every 3 turns.",
-          "It copies the Personas of the members you bring, so leave Ken and Koromaru at home and it never gets Hamaon and Mamudoon.",
-          "Scan it after every change: each form blocks a different element.",
-          "Light and Dark never work."
+          "Go back to the dorm, heal and save on another slot. The next floor starts a scene and a boss fight at once.",
+          "Choose the party with care: the boss copies the Personas of the members you bring.",
+          "Metis, Yukari and Mitsuru work well. Leave Ken and Koromaru at home, so it never gets Hamaon and Mamudoon."
+        ],
+        "rest": "Dorm: save and free healing"
+      },
+      {
+        "title": "27F: boss",
+        "do": [
+          "Scan it again after every change. Light and dark never work."
+        ],
+        "fights": [
+          {
+            "enemy": "???",
+            "tip": "It changes its Persona about every 3 turns and never has a weakness that knocks it down. The first form ignores Pierce. Use Tetrakarn or an Attack Mirror while it uses physical attacks. Cover the weak element of each member with accessories."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Which form blocks what",
+            "answer": [
+              "Pallas Athena, always first: Pierce does nothing, electricity does extra damage. It only hits physically.",
+              "Trismegistus, if Junpei is there: no fire, extra damage from wind.",
+              "Artemisia, if Mitsuru is there: no ice, extra damage from fire.",
+              "Caesar, if Akihiko is there: no electricity, extra damage from ice.",
+              "Isis, if Yukari is there: no wind, extra damage from electricity.",
+              "Kala-Nemi, if Ken is there: blocks no element, uses Hamaon.",
+              "Cerberus, if Koromaru is there: no fire, uses Mamudoon."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Key of Time",
+            "where": "27F, after the boss",
+            "note": "Needed for the story.",
+            "kind": "key"
+          }
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "9F",
-        "what": "Soma and Precious Egg x2",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "19F",
-        "what": "Soma and Balm of Life x5",
-        "note": "After the boss.",
-        "kind": "item"
-      },
-      {
-        "where": "20F",
-        "what": "Omega Drive",
-        "note": "Rare chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "24F",
-        "what": "Goddess Boots",
-        "note": "Rare chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "25F",
-        "what": "Double Ziggurat",
-        "note": "Rare chest, random. Other top weapons can be in the same chests.",
-        "kind": "chest"
       }
     ],
     "tips": [
-      "A walkthrough suggests removing the equipment of your party before the last boss, because it makes later fights easier. Only do this if you are strong enough."
+      "A walkthrough suggests taking the equipment off your party before the last boss, because it makes later fights easier. Only do this if you are strong enough."
     ]
   },
   {
@@ -3188,65 +4121,98 @@
     "answer": true,
     "spoiler": true,
     "summary": "Opens after Empyrean. A row of story fights without a dungeon in between, then the last boss.",
+    "plan": "No floors, only fights in a row. You come back to the dorm after each one, so save and shop every time.",
+    "bring": [
+      "Dis-Charm or a Narcissus Flower for Metis, protection against Fear for both",
+      "Homunculi, Somas, Beads and Attack Mirrors",
+      "Personas for Aigis that block light, ice or Strike, one for each fight"
+    ],
     "steps": [
       {
         "title": "Preparation",
         "do": [
-          "Reach level 75 or higher with both Aigis and Metis.",
-          "For the first three fights you can only use these two.",
-          "You come back to the dorm after each fight, so save and shop every time."
-        ]
+          "Reach level 75 or higher with both Aigis and Metis. For the first three fights you can only use these two.",
+          "Losing one of these fights is a game over. Save before each one.",
+          "Each fight is a pair at level 77 with 2,000 HP per person. Nobody has a weakness, and light and dark never work.",
+          "Do not rely on mirrors or on blocking all their magic. They then switch to Megidolaon."
+        ],
+        "rest": "Dorm: save and free healing"
       },
       {
-        "title": "All three fights",
+        "title": "First fight",
         "do": [
-          "Each one is a pair at level 77 with 2,000 HP per person.",
-          "Nobody has a weakness, and Light and Dark never work.",
-          "Do not rely on mirrors or on blocking all their magic: they then switch to Megidolaon."
-        ]
+          "Beat the healer first. Aigis with a Persona that blocks light is safe against Hamaon. Give Metis protection against light."
+        ],
+        "fights": [
+          {
+            "enemy": "Ken Amada",
+            "tip": "First target. He heals both fully with Diarahan. Electricity such as Thunder Reign works on him, and a shock lets Metis follow up. Hamaon kills one member at once."
+          },
+          {
+            "enemy": "Akihiko Sanada",
+            "tip": "Keep him above half HP until his partner is down. Electricity does nothing. After Power Charge comes Gigantic Fist: use Tetrakarn, or a Persona that blocks Strike."
+          }
+        ],
+        "rest": "Dorm after the fight"
       },
       {
-        "title": "First fight: Akihiko and Ken",
+        "title": "Second fight",
         "do": [
-          "Beat Ken first, because he can heal fully.",
-          "Keep Akihiko above half HP until then.",
-          "Akihiko blocks Electricity, and he charges up before Gigantic Fist, so reflect it or use a Persona that blocks Strike."
-        ]
+          "Both ignore fire. Protect yourself against Fear and carry a Homunculus for each of you."
+        ],
+        "fights": [
+          {
+            "enemy": "Koromaru",
+            "tip": "First target. Ice works very well on him. Evil Smile and Ghastly Wail together kill everybody who is afraid, and Mamudoon kills too. Block dark."
+          },
+          {
+            "enemy": "Junpei Iori",
+            "tip": "Finish him with magic, because he often counters physical attacks. Put up Tetrakarn or an Attack Mirror against Tempest Slash and Vorpal Blade. Tentarafoo causes Panic."
+          }
+        ],
+        "rest": "Dorm after the fight"
       },
       {
-        "title": "Second fight: Junpei and Koromaru",
+        "title": "Third fight",
         "do": [
-          "Both block Fire.",
-          "Beat Koromaru first, Ice works well on him.",
-          "Protect yourself against Fear and carry a Homunculus: Evil Smile followed by Ghastly Wail kills at once.",
-          "Finish Junpei with magic, because he often counters physical attacks."
-        ]
-      },
-      {
-        "title": "Third fight: Yukari and Mitsuru",
-        "do": [
-          "Yukari blocks Wind, Mitsuru blocks Ice.",
-          "Guides disagree on who to beat first.",
-          "Give Metis protection against Charm, because Mitsuru uses Sexy Dance, and let Aigis block Ice."
-        ]
+          "Give Metis protection against Charm, and let Aigis block ice.",
+          "Guides disagree on who to beat first. Most take Mitsuru."
+        ],
+        "fights": [
+          {
+            "enemy": "Mitsuru Kirijo",
+            "tip": "Ice does nothing. Sexy Dance charms both of you. Below half HP she uses Mind Charge and then strong ice magic, so guard on that turn."
+          },
+          {
+            "enemy": "Yukari Takeba",
+            "tip": "Wind does nothing. She dodges a lot of magic, so use physical attacks from Metis, fire or electricity. Lower her attack before Primal Force."
+          }
+        ],
+        "loot": [
+          {
+            "what": "True Key",
+            "where": "After the third fight",
+            "note": "Needed for the story.",
+            "kind": "key"
+          }
+        ],
+        "rest": "Dorm after the fight"
       },
       {
         "title": "The last boss",
         "do": [
-          "The full team is back.",
-          "The boss has 12,000 HP and no weakness except that light and darkness do nothing."
-        ]
-      },
-      {
-        "title": "Dark Embrace",
-        "do": [
-          "About halfway through, the boss gathers energy for three turns.",
-          "Attack with everything during these turns, about 1,000 damage, and the big attack fails."
+          "The full team is back. Choose three members with Mind Charge or strong physical attacks and a healer.",
+          "About halfway through, the boss gathers energy for three turns. This is Dark Embrace.",
+          "Attack with everything during these three turns, for about 1,000 damage in total. Then the big attack fails.",
+          "Use Mind Charge or Power Charge on the turn before, and raise magic defense in case you do not make it."
+        ],
+        "fights": [
+          {
+            "enemy": "Erebus",
+            "tip": "12,000 HP, no weakness, light and dark do nothing. It uses all elements after the matching Break skill, so protection does not last. Keep Marakukaja up, heal everybody every second turn, and save Somas for the turns after Dark Embrace."
+          }
         ]
       }
-    ],
-    "tips": [
-      "Raise magic defence before the big attack in case you cannot stop it."
     ]
   }
 ]

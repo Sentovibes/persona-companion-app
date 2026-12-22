@@ -75,10 +75,10 @@ const DungeonGuide = (() => {
 
     /* Which enemies live on the floors of one step. Empty for steps without floors. */
     function stepShadows(dungeon, step, shadows) {
-        if (!step.floors) return [];
-        const [from, to] = step.floors;
+        if (!step.floors && !step.zone) return [];
+        const [from, to] = step.floors || [];
         const onFloors = part => part.split(/,\s*(?=[A-Z][a-z]{2,})/).some(zone => (!step.zone || zone.startsWith(step.zone))
-            && [...zone.matchAll(/(\d+)(?:-(\d+))?/g)].some(m => Number(m[1]) <= to && Number(m[2] || m[1]) >= from));
+            && (!step.floors || [...zone.matchAll(/(\d+)(?:-(\d+))?/g)].some(m => Number(m[1]) <= to && Number(m[2] || m[1]) >= from)));
         return shadows.filter(e => String(e.area || '').split(' / ')
             .some(part => (dungeon.areaMatch || []).some(a => part.startsWith(a)) && onFloors(part)));
     }
@@ -221,7 +221,7 @@ function dungeonStepHtml(d, s, i, all, gameId, color) {
             ${foes.length ? `${label('Fights')}<div class="dungeon-foes">${foes.map(f => dungeonFoeHtml(gameId, f.enemy, f.tip)).join('')}</div>` : ''}
             ${s.loot?.length ? label('Pick up') + dungeonLootHtml(s.loot) : ''}
             ${s.rest ? `${label('Rest point')}<p class="party-text">${escHtml(s.rest)}</p>` : ''}
-            ${here.length ? `<details class="dungeon-puzzle"><summary>${here.length} ${here.length === 1 ? 'enemy' : 'enemies'} on these floors${best.length ? `. ${escHtml(best[0].element)} hits ${best[0].weak}` : ''}</summary><div class="dungeon-foes">${here.map(e => dungeonFoeHtml(gameId, e)).join('')}</div></details>` : ''}
+            ${here.length ? `<details class="dungeon-puzzle"><summary>${here.length} ${here.length === 1 ? 'enemy' : 'enemies'} on ${s.floors ? 'these floors' : 'this path'}${best.length ? `. ${escHtml(best[0].element)} hits ${best[0].weak}` : ''}</summary><div class="dungeon-foes">${here.map(e => dungeonFoeHtml(gameId, e)).join('')}</div></details>` : ''}
             <button type="button" class="btn-quiet dungeon-done" onclick="toggleDungeonStep(${i})">${done ? 'Not done yet' : i + 1 < d.steps.length ? 'Done, next area' : 'Done'}</button>
         </div>` : ''}
     </li>`;

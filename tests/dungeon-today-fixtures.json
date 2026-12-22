@@ -185,8 +185,8 @@
   "ticked": false,
   "name": "Thebel Block",
   "done": 0,
-  "total": 7,
-  "next": "Opening",
+  "total": 11,
+  "next": "Before the first climb",
   "daysLeft": 14
  },
  {
@@ -205,8 +205,8 @@
   "ticked": false,
   "name": "Arqa Block",
   "done": 0,
-  "total": 9,
-  "next": "First half: 17F to 40F (from 5/10)",
+  "total": 17,
+  "next": "17F to 24F",
   "daysLeft": 36
  },
  {
@@ -215,8 +215,8 @@
   "ticked": true,
   "name": "Arqa Block",
   "done": 1,
-  "total": 9,
-  "next": "25F and 36F",
+  "total": 17,
+  "next": "25F: first guardians",
   "daysLeft": 36
  },
  {
@@ -225,8 +225,8 @@
   "ticked": false,
   "name": "Yabbashah Block",
   "done": 0,
-  "total": 10,
-  "next": "First half: 65F to 89F",
+  "total": 19,
+  "next": "65F to 68F",
   "daysLeft": 57
  },
  {
@@ -235,8 +235,8 @@
   "ticked": true,
   "name": "Yabbashah Block",
   "done": 1,
-  "total": 10,
-  "next": "72F and 85F",
+  "total": 19,
+  "next": "69F: missing person",
   "daysLeft": 57
  },
  {
@@ -245,8 +245,8 @@
   "ticked": false,
   "name": "Tziah Block",
   "done": 0,
-  "total": 10,
-  "next": "First half: 115F to 139F (from 9/10)",
+  "total": 18,
+  "next": "115F to 119F",
   "daysLeft": 44
  },
  {
@@ -255,8 +255,8 @@
   "ticked": true,
   "name": "Tziah Block",
   "done": 1,
-  "total": 10,
-  "next": "122F and 135F",
+  "total": 18,
+  "next": "120F: missing person",
   "daysLeft": 44
  },
  {
@@ -265,8 +265,8 @@
   "ticked": false,
   "name": "Tziah Block",
   "done": 0,
-  "total": 10,
-  "next": "First half: 115F to 139F (from 9/10)",
+  "total": 18,
+  "next": "115F to 119F",
   "daysLeft": 14
  },
  {
@@ -275,8 +275,8 @@
   "ticked": true,
   "name": "Tziah Block",
   "done": 1,
-  "total": 10,
-  "next": "122F and 135F",
+  "total": 18,
+  "next": "120F: missing person",
   "daysLeft": 14
  },
  {
@@ -285,8 +285,8 @@
   "ticked": false,
   "name": "Harabah Block",
   "done": 0,
-  "total": 7,
-  "next": "165F to 180F",
+  "total": 17,
+  "next": "165F to 167F",
   "daysLeft": 7
  },
  {
@@ -295,8 +295,8 @@
   "ticked": true,
   "name": "Harabah Block",
   "done": 1,
-  "total": 7,
-  "next": "181F to 201F",
+  "total": 17,
+  "next": "168F: missing person",
   "daysLeft": 7
  },
  {
@@ -305,7 +305,7 @@
   "ticked": false,
   "name": "Adamah Block",
   "done": 0,
-  "total": 8,
+  "total": 22,
   "next": "Before it opens",
   "daysLeft": 11
  },
@@ -315,8 +315,8 @@
   "ticked": true,
   "name": "Adamah Block",
   "done": 1,
-  "total": 8,
-  "next": "215F to 228F",
+  "total": 22,
+  "next": "215F to 219F",
   "daysLeft": 11
  },
  {
@@ -865,8 +865,8 @@
   "ticked": false,
   "name": "Mementos",
   "done": 0,
-  "total": 8,
-  "next": "Path of Qimranut",
+  "total": 10,
+  "next": "How to do one visit",
   "daysLeft": null
  },
  {
@@ -875,8 +875,8 @@
   "ticked": true,
   "name": "Mementos",
   "done": 1,
-  "total": 8,
-  "next": "Path of Aiyatsbus",
+  "total": 10,
+  "next": "Path of Qimranut",
   "daysLeft": null
  },
  {
@@ -905,8 +905,8 @@
   "ticked": false,
   "name": "Mementos",
   "done": 0,
-  "total": 8,
-  "next": "Path of Qimranut",
+  "total": 10,
+  "next": "How to do one visit",
   "daysLeft": null
  },
  {
@@ -915,8 +915,8 @@
   "ticked": true,
   "name": "Mementos",
   "done": 1,
-  "total": 8,
-  "next": "Path of Aiyatsbus",
+  "total": 10,
+  "next": "Path of Qimranut",
   "daysLeft": null
  },
  {
@@ -945,8 +945,8 @@
   "ticked": false,
   "name": "Mementos",
   "done": 0,
-  "total": 8,
-  "next": "Path of Qimranut",
+  "total": 10,
+  "next": "How to do one visit",
   "daysLeft": null
  },
  {
@@ -955,8 +955,8 @@
   "ticked": true,
   "name": "Mementos",
   "done": 1,
-  "total": 8,
-  "next": "Path of Aiyatsbus",
+  "total": 10,
+  "next": "Path of Qimranut",
   "daysLeft": null
  },
  {

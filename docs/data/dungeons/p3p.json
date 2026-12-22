@@ -10,110 +10,273 @@
       "Thebel "
     ],
     "summary": "The first block of Tartarus, open all at once. One or two visits in April are enough, and Old Document 01 has to be handed in by 5/7.",
+    "plan": "One or two visits between 4/22 and 5/7. Bring money: healing on the ground floor costs yen in this version.",
+    "bring": [
+      "Medicine, Patra Gems and Revival Beads from the Aohige Pharmacy, sold from 4/22; Dis-Poison from 4/25",
+      "A Persona with a Strike skill for 10F",
+      "A Life Ring from the police station for Yukari before 14F",
+      "Yawn-B-Gone from the school store. It cures Tired, but only a few are in stock per week"
+    ],
     "steps": [
       {
-        "title": "Opening",
+        "title": "Before the first climb",
         "do": [
-          "A fixed story visit with the tutorial comes first on 4/21.",
-          "From 4/22 you choose the nights yourself."
+          "The story takes you to Tartarus once on 4/21. From 4/22 you choose the nights yourself.",
+          "Do not wait too long. If you have not been there by 4/30, Mitsuru makes the visit for you.",
+          "Coming back to the ground floor does not heal you for free in this version. The clock next to the stairs heals for money.",
+          "The price of healing grows with the date and with what is missing. You can also save there.",
+          "The big stairs let you go on from the highest floor you reached. You need no transporter for that.",
+          "Mitsuru gives you a healing item on the first visit and a small pack of items on the second."
+        ],
+        "loot": [
+          {
+            "what": "Cadenza",
+            "where": "Ground floor, from Mitsuru",
+            "note": "First visit. Heals the party by half and raises evasion, once.",
+            "kind": "item"
+          },
+          {
+            "what": "Traesto Gem x2",
+            "where": "Ground floor, from Mitsuru",
+            "note": "Takes you out of Tartarus. Second visit, with 2 Medical Powders, a Revival Bead, a Snuff Soul and 2 Trafuri Gems.",
+            "kind": "item"
+          }
+        ],
+        "rest": "Ground floor: save, healing for money"
+      },
+      {
+        "title": "2F to 4F",
+        "floors": [
+          2,
+          4
+        ],
+        "do": [
+          "Wind knocks down everything here. Let Yukari use Garu on both kinds of Maya and on Muttering Tiara.",
+          "Without wind, use fire or electricity on Cowardly Maya and ice on the other two.",
+          "You choose every action of your friends yourself if you set them to Direct Commands. Do that at the start.",
+          "Attack Shadows from behind to get a free turn. If they touch you from behind, they get it.",
+          "Knock down all enemies for an All-Out Attack. Hit one that is already down and it becomes Dizzy: it loses its next turn.",
+          "Shuffle Time comes when the hero lands the last hit or the fight ends with an All-Out Attack.",
+          "Sword cards give a weapon, Coins money, Cups heal, Wands more EXP. The card with the skull brings the Reaper sooner."
+        ],
+        "loot": [
+          {
+            "what": "Rugged Geta",
+            "where": "Gold chest, 3F",
+            "note": "Shoes for men, evasion 14.",
+            "kind": "chest"
+          },
+          {
+            "what": "Juzumaru",
+            "where": "Gold chest, 4F or 11F",
+            "note": "Weapon for Junpei, attack 42. Strong for April. Request 68 wants it.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "2F to 5F",
+        "title": "5F: first guardians",
         "floors": [
-          2,
+          5,
           5
         ],
         "do": [
-          "Climb to 5F for the first guardians, three Venus Eagles.",
-          "They are weak to Pierce, so Yukari's bow knocks them down.",
-          "Switch on the transporter on this floor first."
+          "Switch on the transporter here before the fight. It works in both directions.",
+          "Guardians never come back once beaten, and their floors always look the same."
+        ],
+        "fights": [
+          {
+            "enemy": "Venus Eagle",
+            "tip": "Three of them. Yukari's bow knocks them down, one shot each, then use the All-Out Attack. Two or three rounds are enough. Keep fire away from them, it heals them. Their wind knocks Junpei down, so heal him first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "5F, chest behind the guardians",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "5F transporter, both ways"
+      },
+      {
+        "title": "6F to 9F",
+        "floors": [
+          6,
+          9
+        ],
+        "do": [
+          "New here: Magic Hand falls to fire, Obsessed Cupid to ice, Grave Beetle to wind.",
+          "Beat Obsessed Cupid first. It heals the others with Dia, and its wind knocks Junpei down.",
+          "Request 1 wants a Beetle Shell from a Grave Beetle on 6F to 15F, handed in between 4/30 and 5/7. The reward is 12,000 yen.",
+          "Split up lets your friends explore alone. Tell them to explore for chests and stairs, or to fight. Whoever finds the stairs tells you, and you can go up right from that message.",
+          "Money they find is yours. If you leave the floor while one of them is fighting, that one goes back to the ground floor.",
+          "Nobody gets Tired while you climb. It happens to everybody you used after you leave Tartarus, so do as much as you can in one night.",
+          "The exception is a knocked out member. Revive before you take the stairs, or that one is Tired at once.",
+          "The Reaper comes when you stay too long on one floor. Chains rattle after the warning. Take the stairs at once, he cannot follow."
+        ],
+        "fights": [
+          {
+            "enemy": "Grave Beetle",
+            "tip": "Over 160 HP and a hard hit with Bash. Give it a full round of attacks. It is worth three times the EXP of the other Shadows here."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Shirt of Chivalry",
+            "where": "Gold chest, 7F or 13F",
+            "note": "Armor for men, defense 46.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "6F to 10F",
+        "title": "10F: second guardians",
         "floors": [
-          6,
+          10,
           10
         ],
         "do": [
-          "Three Dancing Hands wait on 10F.",
-          "They resist all four elements and only Strike knocks them down, so bring a Persona with a Strike skill."
+          "Heal everybody before you step in front of them."
+        ],
+        "fights": [
+          {
+            "enemy": "Dancing Hand",
+            "tip": "Three of them. Only Strike knocks them down, so use a Strike skill such as Bash. Beat one at a time, because they heal each other. When they are low on HP they switch to spells of every element. Tentarafoo can cause Panic, so keep Patra ready."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Chewing Soul x2",
+            "where": "10F, chest behind the guardians",
+            "note": "Refills part of one member's SP.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "10F transporter, both ways"
+      },
+      {
+        "title": "11F to 13F",
+        "floors": [
+          11,
+          13
+        ],
+        "do": [
+          "Trance Twins are new. Use fire or ice on them before their turn comes.",
+          "These floors are the best place for levels before 14F. Aim for level 8 to 10."
+        ],
+        "fights": [
+          {
+            "enemy": "Trance Twins",
+            "tip": "Mazio hits everybody and knocks Yukari down, which gives them another turn. Beat them first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 12F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Traesto Gem",
+            "where": "Gold chest, 12F",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "11F to 14F",
+        "title": "14F: third guardian",
         "floors": [
-          11,
+          14,
           14
         ],
         "do": [
-          "Rampage Drive is alone on 14F.",
-          "Physical attacks are blocked, reflected or weak, so use magic, but not fire."
+          "Raise the whole party above 110 HP first if you can. The strongest hit takes about that much.",
+          "Give Yukari a Life Ring or armor against electricity."
+        ],
+        "fights": [
+          {
+            "enemy": "Rampage Drive",
+            "tip": "Use magic only, except fire. Physical attacks do nothing or come back. Tarukaja is the warning: guard or heal, because Assault Dive follows. Mazio knocks Yukari down, and a Magic Mirror reflects it. Lower its attack with Tarunda and its defense with Rakunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "14F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Balm of Life",
+            "where": "14F, chest behind the guardian",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "14F transporter, both ways"
+      },
+      {
+        "title": "15F",
+        "floors": [
+          15,
+          15
+        ],
+        "do": [
+          "The last floor with Shadows in this block. Enter it again and again for levels.",
+          "The same Shadows live here as on 11F to 13F."
         ]
       },
       {
-        "title": "15F and 16F",
+        "title": "16F: barrier and Old Document 01",
         "floors": [
-          15,
+          16,
           16
         ],
         "do": [
-          "16F is the barrier floor.",
-          "Take Old Document 01 from the case there and use the transporter to go back."
-        ]
+          "Take the Old Document from the case in front of the barrier. You can do this before the request exists.",
+          "Hand it in between 4/30 and 5/7 for Request 2. The reward is a Bead Chain. The Velvet Room door on the ground floor takes it on the same night.",
+          "The way up is closed until after the full moon."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 01",
+            "where": "16F, in the case at the barrier",
+            "note": "For Request 2, last day 5/7.",
+            "kind": "key"
+          }
+        ],
+        "rest": "16F transporter, both ways"
       },
       {
-        "title": "Old Document 01: 4/30 to 5/7",
+        "title": "Before the full moon",
         "do": [
-          "It is Request 2, open from 4/30, and the last day to hand it in is 5/7.",
-          "If you already have it on 4/30, you can finish the request at once."
+          "Reach about level 10 before 5/9.",
+          "Sleep early on 5/8 so nobody starts the operation Tired.",
+          "Everybody is Tired after a full moon operation. Plan no visit for the night after it."
         ]
       },
       {
-        "title": "Before the full moon on 5/9",
+        "title": "Later: Wealth Hand",
         "do": [
-          "Go as far as 16F and aim for about level 10.",
-          "Sleep early the night before so nobody starts the operation Tired."
+          "Request 7 wants a Lead Medal from the Wealth Hand, from 5/10 and with no deadline. The reward is a Toy Bow.",
+          "The Wealth Hand is a gold Shadow. It runs away and resists almost everything. Sneak up from behind and use physical attacks.",
+          "This request opens the next medal requests: 14 in Arqa, 21 in Yabbashah, 32 in Tziah, 47 in Harabah and 54 in Adamah."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "5F",
-        "what": "Bead Chain",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "10F",
-        "what": "Chewing Soul x2",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "14F",
-        "what": "Soma and Balm of Life",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "16F",
-        "what": "Old Document 01",
-        "note": "For Request 2, due 5/7.",
-        "kind": "item"
       }
     ],
     "tips": [
       "Guardian and barrier floors always look the same. All other floors change on every visit.",
+      "Gold chests are rare and their content is random. The floors in this guide are those where the item can be inside.",
       "Transporters on guardian and barrier floors work in both directions. Ones on other floors only take you down to the entrance.",
-      "Going back to 1F refills HP and SP, and you can save there.",
-      "Conditions: characters are Great, Good, Tired or Sick. Too many fights make them Tired, and a knocked-out member gets Tired sooner.",
-      "A Tired member hits less, takes more damage and leaves the party when you return to 1F. Party members only recover with time, up to a week when they are Sick.",
-      "The hero gets better by going to bed early or with a Yawn-B-Gone from the vendor in the school lobby. While Tired or Sick, the medicine in the nurse's office gives 2 Courage points and costs no time.",
-      "Everyone is Tired after a full moon operation, so plan no visit for the night after it.",
-      "Shuffle Time comes when the hero lands the last hit or the fight ends with an All-Out Attack. Sword cards give weapons, Coins give money, Cups heal and Wands give more EXP. A card with a skull brings the Reaper sooner.",
-      "The Reaper comes if you stay too long on one floor. Leave as soon as you are warned about him."
+      "Conditions are Great, Good, Tired and Sick. A Tired member deals less damage, takes more and will not go in with you on another night. The hero can.",
+      "Friends only recover with time, up to a week when they are Sick. A Yawn-B-Gone cures Tired at once.",
+      "The hero recovers by going to bed early. While Tired or Sick, the medicine in the nurse's office gives 2 Courage points and costs no time.",
+      "A visit in Great condition starts with stronger attacks. Going to bed early the night before is the free way to get it.",
+      "The newer console and PC version has a Quick Save. Loading it builds a new floor and removes the Reaper."
     ]
   },
   {
@@ -127,131 +290,429 @@
       "Arqa "
     ],
     "summary": "First block with two halves. Go once in May and once between 6/26 and 7/5, so you also save the first three missing people.",
+    "plan": "One visit in May or early June up to 40F, one between 6/26 and 7/5 up to 64F. The second one covers the Old Document and all three missing people.",
+    "bring": [
+      "Dis-Poison, Dis-Charm and Dis-Rage from the pharmacy",
+      "A Persona that blocks dark for the hero. Phantom Mages use Mudo from 17F on",
+      "Money for healing between the guardians"
+    ],
     "steps": [
       {
-        "title": "First half: 17F to 40F (from 5/10)",
+        "title": "17F to 24F",
         "floors": [
           17,
-          40
+          24
         ],
         "do": [
-          "Guardians wait on 25F and 36F.",
-          "The barrier on 40F stops you until after the 6/8 full moon."
+          "Two elements cover most fights. Electricity knocks down Black Raven, Heat Balance and Bestial Wheel. Ice knocks down Grieving Tiara and Soul Dancer.",
+          "Frivolous Maya falls to wind. Heat Balance and Bestial Wheel do too. Wild Beast falls to light or dark only.",
+          "Request 4 wants 3 Old Lanterns from Phantom Mages on these floors, from 5/10 to 6/6. The reward is 2 Umugi Waters."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom Mage",
+            "tip": "Mudo kills one member at once. If it hits the hero, the game is over. Beat it first."
+          },
+          {
+            "enemy": "Bestial Wheel",
+            "tip": "About 400 HP. Power Charge makes its next hit much stronger, so knock it down before that. It gives the most EXP up to 39F."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Warrior's Seal",
+            "where": "Gold chest, 17F, 26F, 33F or 42F",
+            "note": "Sometimes answers physical attacks.",
+            "kind": "chest"
+          },
+          {
+            "what": "Battle Panties",
+            "where": "Gold chest, 20F, 28F, 55F or 61F",
+            "note": "Armor for women, defense 52.",
+            "kind": "chest"
+          },
+          {
+            "what": "Traesto Gem",
+            "where": "Gold chest, 23F",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          },
+          {
+            "what": "Night Falcon",
+            "where": "Gold chest, 24F or 30F",
+            "note": "Weapon for Mitsuru, attack 57.",
+            "kind": "chest"
+          },
+          {
+            "what": "Youth Stick",
+            "where": "Gold chest, 24F or 30F",
+            "note": "Weapon for the female hero, attack 57.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "25F and 36F",
+        "title": "25F: first guardians",
         "floors": [
           25,
+          25
+        ],
+        "do": [
+          "Keep Junpei off fire in this fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Crying Table",
+            "tip": "Three of them. Ice knocks them down, three hits lead to an All-Out Attack. Fire heals them and Strike does nothing. They cast Agilao and Maragi, so do not leave the hero on a Persona that is weak to fire."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain",
+            "where": "25F, chest behind the guardians",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "25F transporter, both ways"
+      },
+      {
+        "title": "26F to 35F",
+        "floors": [
+          26,
+          35
+        ],
+        "do": [
+          "Ice knocks down Soul Dancer, Venus Eagle and Vicious Raven. Fire knocks down Laughing Table and Dancing Hand.",
+          "Do not mix the two up. Vicious Raven is healed by fire, and ice does nothing to Laughing Table and Dancing Hand.",
+          "Bestial Wheel and Spurious Book fall to electricity.",
+          "Bestial Wheel stays until 39F and is still the best EXP."
+        ],
+        "fights": [
+          {
+            "enemy": "Soul Dancer",
+            "tip": "Marin Karin charms one member. Beat it before the others."
+          },
+          {
+            "enemy": "Laughing Table",
+            "tip": "Pulinpa causes Panic. Beat it early or keep a Patra Gem ready."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Homunculus",
+            "where": "Gold chest, 27F or 58F",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "36F: second guardian",
+        "floors": [
+          36,
           36
         ],
         "do": [
-          "The three Crying Tables on 25F are knocked down by ice, healed by fire, and Strike does nothing.",
-          "Change Relic on 36F is alone, has no weakness and blocks wind."
-        ]
+          "Heal to full before the fight. It is a long one."
+        ],
+        "fights": [
+          {
+            "enemy": "Change Relic",
+            "tip": "One enemy without a weakness. Use physical attacks, fire, ice or electricity, never wind. Magarula hits everybody and knocks Junpei down. Poison Mist poisons the party, so carry Dis-Poison. It raises its defense with Rakukaja; lower its attack with Tarunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "36F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Traesto Gem x2",
+            "where": "36F, chest behind the guardian",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "36F transporter, both ways"
       },
       {
-        "title": "Old Document 02: 5/10 to 6/6",
-        "do": [
-          "It lies on 40F.",
-          "Hand it in by 6/6 for Request 5.",
-          "The reward is a Recarm Skill Card."
-        ]
-      },
-      {
-        "title": "Before the full moon on 6/8",
-        "do": [
-          "Finish the first half and aim for about level 16."
-        ]
-      },
-      {
-        "title": "Second half: 41F to 64F (from 6/13)",
+        "title": "37F to 39F",
         "floors": [
-          41,
-          64
+          37,
+          39
         ],
         "do": [
-          "Guardians wait on 47F and 59F.",
-          "The barrier is on 64F."
+          "The same Shadows as on 26F to 35F. Go on here until about level 16."
+        ],
+        "loot": [
+          {
+            "what": "Attack Mirror",
+            "where": "Gold chest, 39F, 51F or 58F",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "47F and 59F",
+        "title": "40F: barrier and Old Document 02",
+        "floors": [
+          40,
+          40
+        ],
+        "do": [
+          "Take the Old Document from the case and hand it in by 6/6 for Request 5. The reward is a Recarm Skill Card.",
+          "The way up stays closed until after the full moon on 6/8."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 02",
+            "where": "40F, in the case at the barrier",
+            "note": "For Request 5, from 5/10 to 6/6.",
+            "kind": "key"
+          }
+        ],
+        "rest": "40F transporter, both ways"
+      },
+      {
+        "title": "Between the two visits",
+        "do": [
+          "Exams run from 5/18 to 5/23, without a free evening on 5/18 to 5/22.",
+          "Be at about level 16 before the full moon on 6/8.",
+          "The second half opens on 6/13."
+        ]
+      },
+      {
+        "title": "41F to 44F",
+        "floors": [
+          41,
+          44
+        ],
+        "do": [
+          "Wind knocks down Phantom Master and Haughty Maya, electricity Steel Gigas and Bronze Dice, ice Jealous Cupid.",
+          "Sky Balance reflects electricity and wind. Use fire or ice on it, never Mazio or Magaru on the whole group.",
+          "Request 9 wants 5 Bronze Figurines from Bronze Dice on 41F to 46F, from 6/13 to 7/5. The reward is a Sigma Drive. Electricity knocks them down, Strike does nothing."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom Master",
+            "tip": "Mudo kills one member at once. Beat it first."
+          },
+          {
+            "enemy": "Jealous Cupid",
+            "tip": "Charm and Panic, and it heals the others. Knock it down in the first turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bow of Affection",
+            "where": "Gold chest, 44F or 57F",
+            "note": "Weapon for Yukari, attack 86.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "45F: missing person",
+        "floors": [
+          45,
+          45
+        ],
+        "do": [
+          "The first missing person is here from 6/18 to 7/6. Fuuka tells you when you arrive on the floor.",
+          "Your friends mark missing people on the map when you split up, but you have to talk to them yourself.",
+          "Get the reward from Officer Kurosawa at the police station in Paulownia Mall."
+        ],
+        "loot": [
+          {
+            "what": "Recarm",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 45F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "47F: third guardians",
         "floors": [
           47,
+          47
+        ],
+        "do": [
+          "Attack them from behind for a free first turn, and use it to raise your attack."
+        ],
+        "fights": [
+          {
+            "enemy": "Golden Beetle",
+            "tip": "Three of them. Hit all with electricity, then hit them again while they are down. They become Dizzy and lose a turn, which is safer than the All-Out Attack. Ice does nothing and physical attacks do little. They only use physical skills, so an Attack Mirror saves a round."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Chewing Soul x2",
+            "where": "47F, chest behind the guardians",
+            "note": "Refills part of one member's SP.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "47F transporter, both ways"
+      },
+      {
+        "title": "48F to 50F",
+        "floors": [
+          48,
+          50
+        ],
+        "do": [
+          "Fire knocks down Killing Hand and Enslaved Beast, electricity Dark Eagle and Adamant Beetle, ice Crying Table.",
+          "Maniacal Book is healed by ice and drains SP. Only dark knocks it down, so use physical attacks.",
+          "Request 10 wants 3 Snake Scales from red Lustful Snakes in this block, from 6/13 to 7/5. The reward is 46,000 yen. Ice knocks them down."
+        ],
+        "fights": [
+          {
+            "enemy": "Killing Hand",
+            "tip": "Mudo kills one member at once. Beat it first."
+          },
+          {
+            "enemy": "Adamant Beetle",
+            "tip": "About 550 HP and Power Charge before a heavy hit. It gives twice the EXP of the others, so take the time."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bladefist",
+            "where": "Gold chest, 47F or 51F",
+            "note": "Weapon for Akihiko, attack 80.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 50F or 58F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "51F: missing person",
+        "floors": [
+          51,
+          51
+        ],
+        "do": [
+          "The second missing person is here from 6/26 to 7/6. The reward is 40,000 yen."
+        ],
+        "loot": [
+          {
+            "what": "40,000 yen",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 51F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "52F to 58F",
+        "floors": [
+          52,
+          58
+        ],
+        "do": [
+          "The same Shadows as on 48F to 50F. Adamant Beetle is the best target for EXP."
+        ],
+        "loot": [
+          {
+            "what": "Sigma Drive",
+            "where": "Gold chest, 55F or 61F",
+            "note": "Fewer critical hits against its owner.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "59F: fourth guardian",
+        "floors": [
+          59,
           59
         ],
         "do": [
-          "The three Golden Beetles on 47F are knocked down by electricity, and ice does nothing.",
-          "Intrepid Knight on 59F is alone, has no weakness, is healed by wind and is much stronger than the floors around it."
-        ]
+          "It is several levels above the floors around it. Come at level 21 to 26.",
+          "Leave Junpei out. Everything it does is wind."
+        ],
+        "fights": [
+          {
+            "enemy": "Intrepid Knight",
+            "tip": "No weakness, and wind heals it. Do not reflect its wind either. Garudyne and Magarula hurt a lot after Mind Charge, so guard on that turn. It answers physical attacks with Counterstrike, so use fire, ice and electricity. It can be charmed."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "59F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Megido Gem x2",
+            "where": "59F, chest behind the guardian",
+            "note": "Almighty damage to all enemies.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "59F transporter, both ways"
       },
       {
-        "title": "Old Document 03: 6/13 to 7/5",
+        "title": "61F: missing person",
+        "floors": [
+          61,
+          61
+        ],
         "do": [
-          "It lies on 64F.",
-          "Hand it in by 7/5 for Request 11."
+          "The third missing person is here from 6/26 to 7/6. Whoever is not rescued by then is lost."
+        ],
+        "loot": [
+          {
+            "what": "Shirt of Chivalry",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Armor for men, defense 46. For the rescue on 61F.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "Missing people: until 7/6",
+        "title": "64F: barrier and Old Document 03",
+        "floors": [
+          64,
+          64
+        ],
         "do": [
-          "Three people are on 45F (from 6/18), 51F and 61F (both from 6/26).",
-          "One visit between 6/26 and 7/5 saves all three and also covers the Old Document."
-        ]
+          "Take the Old Document from the case and hand it in by 7/5 for Request 11. The reward is 50,000 yen.",
+          "Be at about level 24 for the full moon on 7/7. The way up opens after it."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 03",
+            "where": "64F, in the case at the barrier",
+            "note": "For Request 11, from 6/13 to 7/5.",
+            "kind": "key"
+          }
+        ],
+        "rest": "64F transporter, both ways"
       },
       {
-        "title": "Before the full moon on 7/7",
+        "title": "Any time: Treasure Hand",
         "do": [
-          "Aim for about level 24.",
-          "Whoever is not rescued by then is lost."
+          "Request 14 wants a Steel Medal from the Treasure Hand, a gold Shadow in this block. Finish Request 7 first. No deadline.",
+          "The reward is a Spiked Bat."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "25F",
-        "what": "Bead Chain",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "36F",
-        "what": "Soma and Traesto Gem x2",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "40F",
-        "what": "Old Document 02",
-        "note": "For Request 5, due 6/6.",
-        "kind": "item"
-      },
-      {
-        "where": "47F",
-        "what": "Chewing Soul x2",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "59F",
-        "what": "Soma and Megido Gem x2",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "64F",
-        "what": "Old Document 03",
-        "note": "For Request 11, due 7/5.",
-        "kind": "item"
       }
     ],
     "tips": [
-      "Rewards for the rescues: 45F Recarm Skill Card, 51F ¥40,000, 61F Shirt of Chivalry. Collect them from Officer Kurosawa at the police station in Paulownia Mall.",
-      "Fuuka tells you when a missing person is on the floor.",
-      "Exam days run from 5/18 to 5/23 and there is no free evening on 5/18 to 5/22.",
-      "Request 4 (Old Lanterns, 17F to 24F) ends on 6/6. Request 9 (Bronze Figurines, 41F to 46F) and Request 10 end on 7/5.",
-      "Request 14 needs a Steel Medal from the rare Treasure Hand in this block. No deadline."
+      "If the hero dies, the game is over. Friends can sometimes take a deadly hit for the hero in this version, but do not count on it.",
+      "The Velvet Room attendant calls you when somebody is missing.",
+      "The full moon on 6/8 is fought at the entrance of Tartarus itself."
     ]
   },
   {
@@ -265,138 +726,508 @@
       "Yabbashah "
     ],
     "summary": "Two halves. The best nights are 8/3 or 8/4 for the first half and 9/3 for the second, because the rescues and the Old Documents then fit into one visit each.",
+    "plan": "Opens on 7/9. The best nights are 8/3 or 8/4 for the first half and 9/3 for the second. The rescues and the Old Documents then fit into one visit each.",
+    "bring": [
+      "Dis-Poison for 85F, Dis-Charm for 110F",
+      "Me Patra Gems for the whole party, sold at the pharmacy from level 12",
+      "A light or dark proof Persona for the hero, or a Homunculus"
+    ],
     "steps": [
       {
-        "title": "First half: 65F to 89F",
+        "title": "65F to 68F",
         "floors": [
           65,
-          89
+          68
         ],
         "do": [
-          "Guardians wait on 72F and 85F.",
-          "The barrier on 89F stops you until after the 8/6 full moon.",
-          "Exams start on 7/14, so the first relaxed evening is 7/18."
+          "Creation Relic reflects wind. Do not use Magaru on groups with it.",
+          "Electricity or wind knocks down Mach Wheel, fire Silent Book, ice Lustful Snake, a Pierce attack Indolent Maya. Dogmatic Tower has no weakness.",
+          "Request 18 wants 5 Relic Fragments from Creation Relics on 65F to 77F, from 7/8 to 8/4. The reward is a Land Badge. Dark knocks them down."
+        ],
+        "fights": [
+          {
+            "enemy": "Silent Book",
+            "tip": "Mamudo can kill the whole party. Beat it before anything else."
+          },
+          {
+            "enemy": "Avenger Knight",
+            "tip": "765 HP, hits hard, and gives double EXP. Slash does nothing. Lower its attack with Tarunda."
+          },
+          {
+            "enemy": "Creation Relic",
+            "tip": "Hama can kill one member. When it is almost dead it may blow itself up, so finish it with one strong hit."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Land Badge",
+            "where": "Gold chest, 67F, 76F, 79F or 87F",
+            "note": "Restores a little HP every turn.",
+            "kind": "chest"
+          },
+          {
+            "what": "Pleiades",
+            "where": "Gold chest, 68F or 84F",
+            "note": "Weapon for Yukari, attack 116.",
+            "kind": "chest"
+          },
+          {
+            "what": "Tigerhide Belt",
+            "where": "Gold chest, 68F or 84F",
+            "note": "Armor for men, defense 60.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "72F and 85F",
+        "title": "69F: missing person",
+        "floors": [
+          69,
+          69
+        ],
+        "do": [
+          "Somebody is here from 8/3 to 8/5 only. The reward is 6 Emeralds.",
+          "Get the reward from Officer Kurosawa at the police station in Paulownia Mall."
+        ],
+        "loot": [
+          {
+            "what": "Onimaru Kunitsuna",
+            "where": "Gold chest, 69F, 74F or 82F",
+            "note": "Weapon for Junpei, attack 121. Request 69 wants it.",
+            "kind": "chest"
+          },
+          {
+            "what": "Emerald x6",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 69F.",
+            "kind": "item"
+          },
+          {
+            "what": "Beast Leggings",
+            "where": "Gold chest, 71F or 81F",
+            "note": "Shoes for women, evasion 32.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "72F: first guardians",
         "floors": [
           72,
+          72
+        ],
+        "do": [
+          "Yukari does most of the work here. Bring her with full SP."
+        ],
+        "fights": [
+          {
+            "enemy": "Furious Gigas",
+            "tip": "Three of them. Hit them with wind, then use the All-Out Attack. Fire does nothing. They answer physical attacks with High Counter and hit hard after Power Charge, so lower their attack with Tarunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "72F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "72F transporter, both ways"
+      },
+      {
+        "title": "73F to 82F",
+        "floors": [
+          73,
+          82
+        ],
+        "do": [
+          "Electricity knocks down Jupiter Eagle and Mach Wheel, wind Golden Beetle and Mach Wheel.",
+          "Jupiter Eagle is healed by wind and Creation Relic reflects it. Check the group before you use Magaru. Devoted Cupid falls to ice.",
+          "Request 19 wants 3 Greasy Gears from red Wild Drives in this block, from 7/8 to 8/4. The reward is 2 King of Wands cards. Electricity knocks them down."
+        ],
+        "fights": [
+          {
+            "enemy": "Killer Twins",
+            "tip": "Mind Charge comes first, then a much stronger Zionga. Knock them down before the second turn."
+          },
+          {
+            "enemy": "Ardent Dancer",
+            "tip": "Sexy Dance charms the whole party. Beat it first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Homunculus",
+            "where": "Gold chest, 78F, 88F, 99F or 112F",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "83F: missing person",
+        "floors": [
+          83,
+          83
+        ],
+        "do": [
+          "Somebody is here from 8/3 to 8/5 only. The reward is a Divine Grace Skill Card."
+        ],
+        "loot": [
+          {
+            "what": "Divine Grace",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 83F.",
+            "kind": "item"
+          },
+          {
+            "what": "Traesto Gem",
+            "where": "Gold chest, 83F, 92F or 100F",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 83F, 88F or 99F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror",
+            "where": "Gold chest, 83F, 88F or 99F",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "85F: second guardian",
+        "floors": [
+          85,
           85
         ],
         "do": [
-          "The three Furious Gigas on 72F are knocked down by wind, and fire does nothing.",
-          "Fanatic Tower on 85F reflects fire, ice and electricity and has no weakness."
-        ]
+          "It is far stronger than the floors around it. Come at about level 31 with full SP.",
+          "Leave Yukari and Aigis out. Both are weak to its electricity."
+        ],
+        "fights": [
+          {
+            "enemy": "Fanatic Tower",
+            "tip": "No weakness. Fire, ice and electricity come back, so use Strike, wind or almighty attacks. Mind Charge means a much stronger Mazionga next turn: guard. A Magic Mirror works well against it. Poison Mist poisons everybody, so keep Dis-Poison ready. It avoids many Strike attacks."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Homunculus x2",
+            "where": "85F, chest behind the guardian",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "85F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror x3",
+            "where": "85F, dropped by the guardian",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "item"
+          }
+        ],
+        "rest": "85F transporter, both ways"
       },
       {
-        "title": "Old Document 04: 7/8 to 8/4",
-        "do": [
-          "It lies on 89F.",
-          "Hand it in by 8/4 for Request 20.",
-          "The reward is a Fast Retreat Skill Card."
-        ]
-      },
-      {
-        "title": "Missing people: 8/3 to 8/5",
-        "do": [
-          "Two people are on 69F and 83F.",
-          "You only have three nights."
-        ]
-      },
-      {
-        "title": "Before the full moon on 8/6",
-        "do": [
-          "Aim for about level 31."
-        ]
-      },
-      {
-        "title": "Second half: 90F to 114F (from 8/8)",
+        "title": "86F to 88F",
         "floors": [
-          90,
-          114
+          86,
+          88
         ],
         "do": [
-          "Guardians wait on 98F and 110F.",
-          "The barrier is on 114F."
+          "The same Shadows as on 73F to 82F. Reach about level 31 here before the full moon on 8/6."
         ]
       },
       {
-        "title": "98F and 110F",
+        "title": "89F: barrier and Old Document 04",
+        "floors": [
+          89,
+          89
+        ],
+        "do": [
+          "Take the Old Document from the case and hand it in by 8/4 for Request 20. The reward is a Fast Retreat Skill Card.",
+          "The way up stays closed until after the full moon on 8/6."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 04",
+            "where": "89F, in the case at the barrier",
+            "note": "For Request 20, from 7/8 to 8/4.",
+            "kind": "key"
+          }
+        ],
+        "rest": "89F transporter, both ways"
+      },
+      {
+        "title": "Between the two visits",
+        "do": [
+          "Exams start on 7/14. The first free evening after them is 7/18.",
+          "The second half opens on 8/8."
+        ]
+      },
+      {
+        "title": "90F to 94F",
+        "floors": [
+          90,
+          94
+        ],
+        "do": [
+          "Fire knocks down Ice Raven, wind Justice Sword, electricity Mind Dice, ice Insidious Maya.",
+          "Request 25 wants 4 Knight's Reins from red Champion Knights in this block, from 8/7 to 9/3. The reward is Greaves of Dawn. Wind knocks them down, electricity heals them."
+        ],
+        "fights": [
+          {
+            "enemy": "Ice Raven",
+            "tip": "Mamudo can kill the whole party. Beat it first."
+          },
+          {
+            "enemy": "Mind Dice",
+            "tip": "Only causes Panic and Charm, no strong attacks. It gives the most EXP on these floors, so look for it."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Hero's Knickers",
+            "where": "Gold chest, 91F or 105F",
+            "note": "Armor for men, defense 78.",
+            "kind": "chest"
+          },
+          {
+            "what": "Aroundight",
+            "where": "Gold chest, 93F or 107F",
+            "note": "Weapon for the male hero, attack 141.",
+            "kind": "chest"
+          },
+          {
+            "what": "Ga Boo",
+            "where": "Gold chest, 93F or 107F",
+            "note": "Weapon for Mitsuru, attack 141.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sukemitsu",
+            "where": "Gold chest, 93F or 107F",
+            "note": "Weapon for the female hero, attack 141.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "95F: missing person",
+        "floors": [
+          95,
+          95
+        ],
+        "do": [
+          "Somebody is here from 8/19 to 9/4. The reward is a Matarukaja Skill Card."
+        ],
+        "loot": [
+          {
+            "what": "Matarukaja",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 95F.",
+            "kind": "item"
+          },
+          {
+            "what": "Six-shot",
+            "where": "Gold chest, 95F, 101F or 111F",
+            "note": "Weapon for Aigis, attack 147.",
+            "kind": "chest"
+          },
+          {
+            "what": "Warrior's Boots",
+            "where": "Gold chest, 96F or 103F",
+            "note": "Shoes for men, evasion 40.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "98F: third guardians",
         "floors": [
           98,
+          98
+        ],
+        "do": [
+          "Bring a Persona or friend with group fire magic."
+        ],
+        "fights": [
+          {
+            "enemy": "Magical Magus",
+            "tip": "Three of them. Fire knocks them down, ice heals them. After Mind Charge comes a strong Mabufula, so guard on that turn. Makarakarn sends magic back: wait it out or use physical attacks. Tentarafoo can make them Panic."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "98F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "98F transporter, both ways"
+      },
+      {
+        "title": "99F to 109F",
+        "floors": [
+          99,
+          109
+        ],
+        "do": [
+          "Two giants give the best EXP so far, about 690 each: Minotaur IV and Jotun of Power.",
+          "Furious Gigas falls to wind or light. Fire does nothing to Phantom Lord, and dark comes back.",
+          "Request 24 wants 5 Tiara's Hairs from Shouting Tiaras on 102F to 113F, from 8/7 to 9/3. The reward is 2 Precious Eggs. Ice or dark knocks them down, fire heals them.",
+          "These floors are the best place to go from level 34 to 39."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur IV",
+            "tip": "About 800 HP. It heals itself and causes Fear. Knock it down every turn and it never acts."
+          },
+          {
+            "enemy": "Jotun of Power",
+            "tip": "About 800 HP and no weakness. Ice heals it, and it answers with Bufudyne. Lower its defense with Rakunda."
+          },
+          {
+            "enemy": "Phantom Lord",
+            "tip": "Mamudo can kill the whole party. Light removes it at once."
+          },
+          {
+            "enemy": "Almighty Hand",
+            "tip": "Mahama can kill the whole party. Beat it in the first turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Mage's Mark",
+            "where": "Gold chest, 101F",
+            "note": "Restores a little SP every turn.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "101F: missing person",
+        "floors": [
+          101,
+          101
+        ],
+        "do": [
+          "Somebody is here from 8/29 to 9/4. The reward is 20 Malachites. Keep them: 99 pay for an Armageddon item at the antiques shop."
+        ],
+        "loot": [
+          {
+            "what": "Malachite x20",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 101F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "108F: missing person",
+        "floors": [
+          108,
+          108
+        ],
+        "do": [
+          "Somebody is here on 9/3 and 9/4 only. The reward is a Mediarama Skill Card.",
+          "These are also the only two nights with all three people of this half."
+        ],
+        "loot": [
+          {
+            "what": "Mediarama",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 108F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "110F: fourth guardian",
+        "floors": [
+          110,
           110
         ],
         "do": [
-          "The three Magical Magus on 98F are knocked down by fire and healed by ice.",
-          "Natural Dancer on 110F has no weakness and blocks wind."
-        ]
+          "Protect at least the healer against Charm. A charmed healer heals the enemy.",
+          "Leave Junpei out. He is weak to its wind."
+        ],
+        "fights": [
+          {
+            "enemy": "Natural Dancer",
+            "tip": "No weakness, and wind does nothing. Sexy Dance charms the whole party: cure it at once. A Magic Mirror sends Magarudyne back. Tetrakarn reflects physical attacks for a while, so check before you hit. Hamaon can kill, so keep a Homunculus on the hero."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bead Chain x2",
+            "where": "110F, chest behind the guardian",
+            "note": "Heals the whole party fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "110F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "110F transporter, both ways"
       },
       {
-        "title": "Old Document 05: 8/7 to 9/3",
+        "title": "111F to 113F",
+        "floors": [
+          111,
+          113
+        ],
         "do": [
-          "It lies on 114F.",
-          "Hand it in by 9/3 for Request 26."
+          "The same Shadows as on 99F to 109F. Good for the last Shouting Tiaras."
         ]
       },
       {
-        "title": "Missing people: until 9/4",
+        "title": "114F: barrier and Old Document 05",
+        "floors": [
+          114,
+          114
+        ],
         "do": [
-          "People are on 95F (from 8/19), 101F (from 8/29) and 108F (from 9/3).",
-          "Only 9/3 and 9/4 have all three."
-        ]
+          "Take the Old Document from the case and hand it in by 9/3 for Request 26. The reward is 120,000 yen.",
+          "If you go on 9/3, hand it in the same night at the Velvet Room door on the ground floor. 9/3 is its last day.",
+          "Be at about level 39 for the full moon on 9/5."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 05",
+            "where": "114F, in the case at the barrier",
+            "note": "For Request 26, from 8/7 to 9/3.",
+            "kind": "key"
+          }
+        ],
+        "rest": "114F transporter, both ways"
       },
       {
-        "title": "Before the full moon on 9/5",
+        "title": "Any time: Supreme Hand",
         "do": [
-          "Aim for about level 39.",
-          "If you go on 9/3, hand in Old Document 05 the same night at the Velvet Room door on 1F, because 9/3 is its last day."
+          "Request 21 wants a Bronze Medal from the Supreme Hand, a gold Shadow in this block. Finish Request 14 first. No deadline.",
+          "The reward is a Steel Pipe for the male hero, a Lacrosse Stick for the female one."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "72F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "85F",
-        "what": "Homunculus x2 and Soma",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "89F",
-        "what": "Old Document 04",
-        "note": "For Request 20, due 8/4.",
-        "kind": "item"
-      },
-      {
-        "where": "98F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "110F",
-        "what": "Soma and Bead Chain x2",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "114F",
-        "what": "Old Document 05",
-        "note": "For Request 26, due 9/3.",
-        "kind": "item"
       }
     ],
     "tips": [
-      "Rewards for the rescues: 69F Emerald x6, 83F Divine Grace Skill Card, 95F Matarukaja Skill Card, 101F Malachite x20, 108F Mediarama Skill Card.",
-      "Finished requests can be handed in on the same night at the Velvet Room door on 1F of Tartarus, before you go home.",
-      "Request 18 (65F to 77F) and 19 end on 8/4. Request 24 (102F to 113F) and 25 end on 9/3.",
-      "Request 21 needs a Bronze Medal from the rare Supreme Hand in this block. No deadline."
+      "Finished requests can be handed in on the same night at the Velvet Room door on the ground floor of Tartarus.",
+      "Silent Book, Ice Raven, Phantom Lord and Almighty Hand kill with light or dark. A Homunculus on the hero saves the game."
     ]
   },
   {
@@ -410,138 +1241,502 @@
       "Tziah "
     ],
     "summary": "Two halves with a clear jump in difficulty. Two missing people here belong to Social Links, so do not skip the rescues.",
+    "plan": "Opens on 9/10. One visit between 9/22 and 10/2 up to 139F, one on 10/30 or 10/31 up to 164F. Each covers the Old Document and all missing people of its half.",
+    "bring": [
+      "Me Patra Gems for everybody. Fear plus Ghastly Wail kills at once",
+      "Several Homunculi: Hama, Hamaon and Mudoon are common here",
+      "Dis-Poison and a Magic Mirror for 146F"
+    ],
     "steps": [
       {
-        "title": "First half: 115F to 139F (from 9/10)",
+        "title": "115F to 119F",
         "floors": [
           115,
-          139
+          119
         ],
         "do": [
-          "Guardians wait on 122F and 135F.",
-          "The barrier on 139F stops you until after the 10/4 full moon."
+          "Wind knocks down Champion Knight and Ill-fated Maya, fire Constancy Relic, dark Blue Sigil and Tranquil Idol.",
+          "Electricity heals Champion Knight and ice heals Blue Sigil. Scan before you cast on a whole group.",
+          "Normal Arcane Turrets already appear here. They give the most EXP, and electricity knocks them down."
+        ],
+        "fights": [
+          {
+            "enemy": "Tranquil Idol",
+            "tip": "Hama and Hamaon kill one member at once. Beat it first."
+          },
+          {
+            "enemy": "Killer Drive",
+            "tip": "Reflects Strike and causes Fear. After Power Charge comes Gigantic Fist, so guard on that turn."
+          },
+          {
+            "enemy": "Constancy Relic",
+            "tip": "Heals the group with Media and raises its defense. Knock it down first so the others do not recover."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Night Stalker",
+            "where": "Gold chest, 116F, 124F or 133F",
+            "note": "Weapon for Shinjiro, attack 190.",
+            "kind": "chest"
+          },
+          {
+            "what": "Vernal Sandals",
+            "where": "Gold chest, 116F, 124F or 133F",
+            "note": "Shoes for everybody, evasion 60.",
+            "kind": "chest"
+          },
+          {
+            "what": "Mikazuki Munechika",
+            "where": "Gold chest, 118F, 128F or 132F",
+            "note": "Weapon for Junpei, attack 182. Request 70 wants it.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 119F, 131F or 157F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror",
+            "where": "Gold chest, 119F, 131F or 157F",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "122F and 135F",
+        "title": "120F: missing person",
+        "floors": [
+          120,
+          120
+        ],
+        "do": [
+          "Bunkichi is here from 9/12 to 10/3. If you do not bring him back, the Hierophant link is closed for the rest of the game.",
+          "Get the reward from Officer Kurosawa at the police station in Paulownia Mall."
+        ],
+        "loot": [
+          {
+            "what": "Homunculus x10",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Saves its owner from one light or dark instant kill. For the rescue on 120F.",
+            "kind": "item"
+          },
+          {
+            "what": "Metal Dog Suit",
+            "where": "Gold chest, 120F, 123F or 137F",
+            "note": "Armor for Koromaru, defense 82.",
+            "kind": "chest"
+          },
+          {
+            "what": "Rhongowennan",
+            "where": "Gold chest, 121F or 130F",
+            "note": "Weapon for Ken, attack 167.",
+            "kind": "chest"
+          },
+          {
+            "what": "Rangda Robe",
+            "where": "Gold chest, 121F or 130F",
+            "note": "Armor for women, defense 86.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "122F: first guardians",
         "floors": [
           122,
+          122
+        ],
+        "do": [
+          "These turrets are not like the normal ones: electricity does nothing to them.",
+          "Hit them again with ice while they are down. They become Dizzy and lose a turn."
+        ],
+        "fights": [
+          {
+            "enemy": "Arcane Turret",
+            "tip": "Three of them. Ice knocks them down, fire and electricity do nothing, physical attacks do little. After Mind Charge their Agidyne or Ziodyne does 350 damage or more, so end the fight quickly or guard. Cure Distress from Eerie Sound with Me Patra."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life x2",
+            "where": "122F, chest behind the guardians",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "122F transporter, both ways"
+      },
+      {
+        "title": "123F to 130F",
+        "floors": [
+          123,
+          130
+        ],
+        "do": [
+          "No element fits everybody. Fire for Magical Magus, ice for Brave Wheel and Writhing Tiara, electricity for Elegant Mother and Arcane Turret, a Strike attack for Death Twins.",
+          "Brave Wheel is healed by fire and Death Twins by electricity. Use single target magic in mixed groups.",
+          "Arcane Turret has about 1,000 HP and hits everybody with Vile Assault, but gives twice the EXP. Killer Drive still reflects Strike.",
+          "Request 33 wants 5 Empress's Mirrors from Elegant Mothers on 126F to 138F, from 9/6 to 10/2. The reward is Quick Pumps. Electricity or dark knocks them down.",
+          "Request 34 wants 3 Gold Handguards from red Hakurou Mushas in this block, from 9/6 to 10/2. Use light or dark. The reward is a Bus Stop Sign."
+        ],
+        "fights": [
+          {
+            "enemy": "Death Twins",
+            "tip": "Mind Charge comes first, then a much stronger Mazionga on everybody. Knock them down before that."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Land Badge",
+            "where": "Gold chest, 123F or 137F",
+            "note": "Restores a little HP every turn.",
+            "kind": "chest"
+          },
+          {
+            "what": "Homunculus",
+            "where": "Gold chest, 125F, 131F or 157F",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          },
+          {
+            "what": "Traesto Gem",
+            "where": "Gold chest, 129F",
+            "note": "Takes you out of Tartarus.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "131F: missing person",
+        "floors": [
+          131,
+          131
+        ],
+        "do": [
+          "Somebody is here from 9/22 to 10/3. The reward is a Slash Repeller."
+        ],
+        "loot": [
+          {
+            "what": "Slash Repeller",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 131F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "135F: second guardian",
+        "floors": [
+          135,
           135
         ],
         "do": [
-          "The three Arcane Turrets on 122F are knocked down by ice, and fire and electricity do little or nothing.",
-          "Sleeping Table on 135F is about level 50, much higher than the floors around it.",
-          "It has no weakness, and Strike does nothing."
-        ]
+          "Its level is about 50, much higher than the floors around it. Leave and come back later when it wins.",
+          "Protect the party against Fear, or give everybody a Me Patra Gem."
+        ],
+        "fights": [
+          {
+            "enemy": "Sleeping Table",
+            "tip": "No weakness and Strike does nothing. Evil Touch and Evil Smile cause Fear, and Ghastly Wail then kills everybody who is afraid. Cure Fear before anything else. Megidola does 300 to 450 damage, so keep HP full. Critical hits knock it down for an All-Out Attack."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life x2",
+            "where": "135F, chest behind the guardian",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "135F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Megido Gem",
+            "where": "135F, dropped by the guardian",
+            "note": "Almighty damage to all enemies.",
+            "kind": "item"
+          }
+        ],
+        "rest": "135F transporter, both ways"
       },
       {
-        "title": "Old Document 06: 9/6 to 10/2",
-        "do": [
-          "It lies on 139F.",
-          "Hand it in by 10/2 for Request 35."
-        ]
-      },
-      {
-        "title": "Missing people: 9/12 to 10/3",
-        "do": [
-          "Bunkichi from the Hierophant link is on 120F (from 9/12).",
-          "Two more people are on 131F and 137F (from 9/22).",
-          "One visit between 9/22 and 10/2 covers everything."
-        ]
-      },
-      {
-        "title": "Before the full moon on 10/4",
-        "do": [
-          "Aim for about level 46."
-        ]
-      },
-      {
-        "title": "Second half: 140F to 164F (from 10/6)",
+        "title": "137F: missing person",
         "floors": [
-          140,
-          164
+          137,
+          137
         ],
         "do": [
-          "Guardians wait on 146F and 160F.",
-          "The barrier is on 164F."
+          "Somebody is here from 9/22 to 10/3. The reward is 100,000 yen."
+        ],
+        "loot": [
+          {
+            "what": "100,000 yen",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 137F.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "146F and 160F",
+        "title": "139F: barrier and Old Document 06",
+        "floors": [
+          139,
+          139
+        ],
+        "do": [
+          "Take the Old Document from the case and hand it in by 10/2 for Request 35. The reward is 5 Beads.",
+          "Be at about level 46 for the full moon on 10/4. The way up opens on 10/6."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 06",
+            "where": "139F, in the case at the barrier",
+            "note": "For Request 35, from 9/6 to 10/2.",
+            "kind": "key"
+          }
+        ],
+        "rest": "139F transporter, both ways"
+      },
+      {
+        "title": "140F to 145F",
+        "floors": [
+          140,
+          145
+        ],
+        "do": [
+          "The Shadows are about ten levels stronger than in the first half.",
+          "Visceral Maya ignores physical attacks but falls to all four elements. Solid Castle falls to wind and gives the most EXP here.",
+          "Order Giant falls to ice and reflects electricity."
+        ],
+        "fights": [
+          {
+            "enemy": "Flowing Sand",
+            "tip": "Reflects all four elements and falls to any physical attack. Tetrakarn turns that around for one hit, so test it with a weak attack."
+          },
+          {
+            "enemy": "Liberating Idol",
+            "tip": "Evil Touch causes Fear, then Ghastly Wail kills everybody who is afraid. Knock it down at once. It reflects wind."
+          },
+          {
+            "enemy": "Death Seeker",
+            "tip": "Mudoon and Mamudo kill at once. Beat it first."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Quick Pumps",
+            "where": "Gold chest, 140F or 148F",
+            "note": "Shoes for women, evasion 68.",
+            "kind": "chest"
+          },
+          {
+            "what": "Outenta Mitsuyo",
+            "where": "Gold chest, 142F, 150F or 156F",
+            "note": "Weapon for Junpei, attack 213. Request 71 wants it.",
+            "kind": "chest"
+          },
+          {
+            "what": "Blood Baghnakh",
+            "where": "Gold chest, 144F or 154F",
+            "note": "Weapon for Akihiko, attack 186.",
+            "kind": "chest"
+          },
+          {
+            "what": "Karasu-maru",
+            "where": "Gold chest, 145F, 153F or 162F",
+            "note": "Weapon for Koromaru, attack 195.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "146F: third guardians",
         "floors": [
           146,
+          146
+        ],
+        "do": [
+          "Leave out anybody who is weak to electricity."
+        ],
+        "fights": [
+          {
+            "enemy": "Hell Knight",
+            "tip": "Three of them without a weakness. Electricity heals them, fire, ice and wind do little. Use physical attacks. Mind Charge before Maziodyne is the dangerous turn: guard or use a Magic Mirror. Tetrakarn reflects physical attacks, so check first. Lower their attack with Matarunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "146F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "146F transporter, both ways"
+      },
+      {
+        "title": "149F: missing person",
+        "floors": [
+          149,
+          149
+        ],
+        "do": [
+          "Maiko is here from 10/21 to 11/2. If you do not bring her back, the Hanged Man link is closed for the rest of the game."
+        ],
+        "loot": [
+          {
+            "what": "Felt Doll",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 149F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "151F to 159F",
+        "floors": [
+          151,
+          159
+        ],
+        "do": [
+          "Fire knocks down Wondrous Magus and Mighty Cyclops, wind Conviction Sword, electricity Regal Mother, a Strike attack Growth Relic.",
+          "Wondrous Magus and Minotaur III reflect ice, and it heals Mighty Cyclops. Do not use ice on groups. Wind heals Regal Mother and Growth Relic.",
+          "Up to 150F you still meet Flowing Sand and Solid Castle.",
+          "Request 39 wants 3 Gold Rings from Wondrous Magi on these floors, from 10/5 to 11/1. The reward is 340,000 yen.",
+          "Request 40 wants 2 Red Armor Plates from red Scarlet Turrets in this block, from 10/5 to 11/1. Electricity knocks them down. The reward is Spirit Bracers."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur III",
+            "tip": "About 1,000 HP, no weakness, heals itself every turn. It gives 1,400 EXP. Fight it only with SP to spare."
+          },
+          {
+            "enemy": "Hakurou Musha",
+            "tip": "Dodges physical attacks and makes its next hit much stronger with Power Charge. Remove it before that."
+          },
+          {
+            "enemy": "Mighty Cyclops",
+            "tip": "Casts strong group magic of all four elements. Somebody in your party is always weak to it, so knock it down first."
+          },
+          {
+            "enemy": "Growth Relic",
+            "tip": "Its Magarula is stronger than usual and it heals its friends. Strike it first."
+          }
+        ]
+      },
+      {
+        "title": "152F: missing person",
+        "floors": [
+          152,
+          152
+        ],
+        "do": [
+          "Somebody is here from 10/21 to 11/2. The reward is a High Counter Skill Card."
+        ],
+        "loot": [
+          {
+            "what": "High Counter",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 152F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "158F: missing person",
+        "floors": [
+          158,
+          158
+        ],
+        "do": [
+          "Somebody is here from 10/30 to 11/2. The reward is an Endure Skill Card, one of the best passive skills."
+        ],
+        "loot": [
+          {
+            "what": "Endure",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 158F. Survives one deadly hit per fight.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "160F: fourth guardian",
+        "floors": [
+          160,
           160
         ],
         "do": [
-          "The three Hell Knights on 146F are healed by electricity.",
-          "Mythical Gigas on 160F reflects Strike, blocks Pierce and is healed by fire, so use the other elements."
-        ]
+          "Give fire protection to anybody who is weak to it."
+        ],
+        "fights": [
+          {
+            "enemy": "Mythical Gigas",
+            "tip": "Only ice, electricity and wind are safe. It reflects Strike, blocks Pierce, is healed by fire and answers Slash with High Counter. After Power Charge comes Vile Assault or Deathbound: guard, or put up an Attack Mirror. Marakunda lowers your defense, so keep its attack down."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Magic Mirror x2",
+            "where": "160F, chest behind the guardian",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "160F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "160F transporter, both ways"
       },
       {
-        "title": "Old Document 07: 10/5 to 11/1",
+        "title": "161F to 163F",
+        "floors": [
+          161,
+          163
+        ],
         "do": [
-          "It lies on 164F.",
-          "Hand it in by 11/1 for Request 41."
+          "The same Shadows as on 151F to 159F. Reach about level 54 before the full moon on 11/3."
         ]
       },
       {
-        "title": "Missing people: 10/21 to 11/2",
+        "title": "164F: barrier and Old Document 07",
+        "floors": [
+          164,
+          164
+        ],
         "do": [
-          "Maiko from the Hanged Man link is on 149F and another person is on 152F (both from 10/21).",
-          "The third is on 158F (from 10/30).",
-          "Go on 10/30 or 10/31 and the Old Document is covered too."
-        ]
+          "Take the Old Document from the case and hand it in by 11/1 for Request 41. The reward is a Megidolaon Gem.",
+          "The way up opens after the full moon on 11/3."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 07",
+            "where": "164F, in the case at the barrier",
+            "note": "For Request 41, from 10/5 to 11/1.",
+            "kind": "key"
+          }
+        ],
+        "rest": "164F transporter, both ways"
       },
       {
-        "title": "Before the full moon on 11/3",
+        "title": "Any time: Opulent Hand",
         "do": [
-          "Aim for about level 54."
+          "Request 32 wants a Silver Medal from the Opulent Hand, a gold Shadow in this block. Finish Request 21 first. No deadline.",
+          "The reward is a Bone, a weapon for Koromaru."
         ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "122F",
-        "what": "Balm of Life x2",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "135F",
-        "what": "Balm of Life x2 and Soma",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "139F",
-        "what": "Old Document 06",
-        "note": "For Request 35, due 10/2.",
-        "kind": "item"
-      },
-      {
-        "where": "146F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "160F",
-        "what": "Magic Mirror x2 and Soma",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "164F",
-        "what": "Old Document 07",
-        "note": "For Request 41, due 11/1.",
-        "kind": "item"
       }
     ],
     "tips": [
-      "If you do not bring Bunkichi or Maiko back, that Social Link is closed for the rest of the playthrough.",
-      "Rewards for the rescues: 120F Homunculus x10, 131F Slash Repeller, 137F ¥100,000, 149F Felt Doll, 152F High Counter Skill Card, 158F Endure Skill Card.",
-      "Exam days run from 10/13 to 10/17 without free evenings.",
-      "Request 32 needs a Silver Medal from the rare Opulent Hand in this block. No deadline."
+      "Exams run from 10/13 to 10/17, without free evenings."
     ]
   },
   {
@@ -555,113 +1750,479 @@
       "Harabah "
     ],
     "summary": "The whole block opens at once and has five guardian fights. The rescues at the end of November leave only a few nights, and a last one waits in December.",
+    "plan": "Opens on 11/6, with no barrier halfway up. Go on 11/28 or 11/29 for three missing people and two requests, and on 12/29 for the last one, 214F and the Old Document.",
+    "bring": [
+      "Homunculi and a Persona that blocks light and dark for the hero",
+      "Me Patra Gems and Dis-Charm for 190F and 201F, Dis-Rage for 211F",
+      "Attack Mirrors for 180F"
+    ],
     "steps": [
       {
-        "title": "165F to 180F",
+        "title": "165F to 167F",
         "floors": [
           165,
+          167
+        ],
+        "do": [
+          "Fire knocks down Apostate Tower and Crazy Twins, electricity Scarlet Turret, ice or electricity Imprudent Maya.",
+          "Electricity heals Apostate Tower and Crazy Twins reflect it. Check the group first."
+        ],
+        "fights": [
+          {
+            "enemy": "Mighty Beast",
+            "tip": "Mudoon kills one member at once. Beat it first."
+          },
+          {
+            "enemy": "Crazy Twins",
+            "tip": "Mahama can kill the whole party, and Mind Charge makes Mazionga much stronger. Knock them down in the first turn."
+          },
+          {
+            "enemy": "Scarlet Turret",
+            "tip": "Reflects Slash. It gives 1,440 EXP, twice as much as the others, so this is the best target for levels in the block's first part."
+          },
+          {
+            "enemy": "Kaiden Musha",
+            "tip": "Dodges physical attacks. After Power Charge comes Blade of Fury, so guard on that turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Pugilist's Fists",
+            "where": "Gold chest, 165F, 178F or 187F",
+            "note": "Weapon for Akihiko, attack 224.",
+            "kind": "chest"
+          },
+          {
+            "what": "Indigo Cape",
+            "where": "Gold chest, 165F, 178F or 187F",
+            "kind": "chest"
+          },
+          {
+            "what": "Battle Leotard",
+            "where": "Gold chest, 167F, 174F or 189F",
+            "note": "Armor for women, defense 106.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sexy Heels",
+            "where": "Gold chest, 167F, 174F, 189F, 193F or 208F",
+            "note": "Shoes for women, evasion 84.",
+            "kind": "chest"
+          },
+          {
+            "what": "Shadow Sensor",
+            "where": "Gold chest, 167F or 189F",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "168F: missing person",
+        "floors": [
+          168,
+          168
+        ],
+        "do": [
+          "Somebody is here from 11/27 to 12/1. The reward is a Skill Card that makes physical weapon attacks much stronger.",
+          "Get the reward from Officer Kurosawa at the police station in Paulownia Mall."
+        ],
+        "loot": [
+          {
+            "what": "Weapons Master",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 168F. Some guides call it Phys Boost.",
+            "kind": "item"
+          },
+          {
+            "what": "Da Xia Long Que",
+            "where": "Gold chest, 169F, 173F or 185F",
+            "note": "Weapon for the male hero, attack 246.",
+            "kind": "chest"
+          },
+          {
+            "what": "Quinlong Yanyue",
+            "where": "Gold chest, 169F, 173F or 185F",
+            "note": "Weapon for the female hero, attack 246.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "171F: first guardians",
+        "floors": [
+          171,
+          171
+        ],
+        "do": [
+          "These three are not the normal Judgement Swords from 202F up. They have 1,300 HP each, and electricity heals them.",
+          "Physical attacks and fire do little. Bring strong ice and wind magic."
+        ],
+        "fights": [
+          {
+            "enemy": "Judgement Sword",
+            "tip": "Three of them. Ice hurts them most, wind is second. Never use electricity on this floor. Tempest Slash does about 450 damage to one member, and Maziodyne hits everybody. When they raise their attack, use Dekaja or lower it with Matarunda. Beat one at a time."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "171F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "171F transporter, both ways"
+      },
+      {
+        "title": "175F: missing person",
+        "floors": [
+          175,
+          175
+        ],
+        "do": [
+          "Somebody is here from 11/28 to 12/1. The reward is a Tetrakarn Skill Card."
+        ],
+        "loot": [
+          {
+            "what": "Tetrakarn",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 175F.",
+            "kind": "item"
+          },
+          {
+            "what": "Homunculus",
+            "where": "Gold chest, 172F, 175F, 184F, 188F, 191F, 194F or 207F",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          },
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 175F, 181F or 188F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror",
+            "where": "Gold chest, 175F, 194F or 209F",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "176F to 179F",
+        "floors": [
+          176,
+          179
+        ],
+        "do": [
+          "The same Shadows as on 165F to 167F. Scarlet Turret is still the best target for EXP.",
+          "Request 45 wants 3 Moon Tablets from red Ruinous Idols on 165F to 189F, from 11/5 to 11/30. The reward is a Space Badge.",
+          "Ruinous Idol kills with Mudoon and Mamudo. Knock it down with ice or light before it acts."
+        ],
+        "loot": [
+          {
+            "what": "Rose Flamberge",
+            "where": "Gold chest, 176F or 182F",
+            "note": "Weapon for Mitsuru, attack 246.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "180F: second guardians",
+        "floors": [
+          180,
           180
         ],
         "do": [
-          "Guardians wait on 171F (three Judgement Swords, healed by electricity) and 180F (Stasis Giant, Slash does nothing)."
+          "Three giants, not one. Come with full SP and use group magic."
+        ],
+        "fights": [
+          {
+            "enemy": "Stasis Giant",
+            "tip": "Slash does nothing, fire, wind and other physical attacks do little. Use ice and electricity. After Power Charge comes Tempest Slash or Deathbound: put up an Attack Mirror on that turn. They heal with Diarama. Tentarafoo can make them Panic."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life",
+            "where": "180F, chest behind the guardians",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror x3",
+            "where": "180F, dropped by the guardian",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "item"
+          }
+        ],
+        "rest": "180F transporter, both ways"
+      },
+      {
+        "title": "181F to 184F",
+        "floors": [
+          181,
+          184
+        ],
+        "do": [
+          "Wind knocks down Hell Knight and Power Castle, ice Red Sigil, a Strike attack Gracious Cupid, a Pierce attack Immoral Snake.",
+          "Hell Knight reflects electricity and fire heals Red Sigil. Battle Wheel has no weakness: hit it with everything or walk around it.",
+          "Request 44 wants 6 Pink Feathers from Gracious Cupids on 181F to 189F, from 11/5 to 11/30. The reward is a Berserker's Seal."
+        ],
+        "fights": [
+          {
+            "enemy": "Hell Knight",
+            "tip": "Power Charge comes first, then Vile Assault. Knock it down before that. Maziodyne hits everybody."
+          },
+          {
+            "enemy": "Red Sigil",
+            "tip": "Hamaon kills one member at once. It sometimes dodges ice, so aim twice."
+          },
+          {
+            "enemy": "Immoral Snake",
+            "tip": "Charm and Panic for the whole party. Beat it before the hard hitters."
+          }
         ]
       },
       {
-        "title": "181F to 201F",
+        "title": "185F: missing person",
         "floors": [
-          181,
+          185,
+          185
+        ],
+        "do": [
+          "Somebody is here from 11/28 to 12/1. The reward is 2 Luxury Coins, which sell well."
+        ],
+        "loot": [
+          {
+            "what": "Luxury Coin x2",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 185F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "190F: third guardian",
+        "floors": [
+          190,
+          190
+        ],
+        "do": [
+          "It is a long fight with instant kills. Save before you go up."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom King",
+            "tip": "No weakness. Slash and almighty attacks work best, light comes back. Mind Charge means Megido next: guard with everybody. Hamaon and Mahamaon kill at once, so use a Persona that blocks light and give the hero a Homunculus. Evil Smile causes Fear. Cure it at once."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "190F, chest behind the guardian",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "190F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Homunculus",
+            "where": "190F, dropped by the guardian",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "item"
+          }
+        ],
+        "rest": "190F transporter, both ways"
+      },
+      {
+        "title": "191F to 200F",
+        "floors": [
+          191,
+          200
+        ],
+        "do": [
+          "Wind knocks down Curse Dice and Angry Table, fire Desirous Maya, electricity Pistil Mother."
+        ],
+        "fights": [
+          {
+            "enemy": "Pistil Mother",
+            "tip": "Heals a friend fully with Diarahan. Kill it first. It reflects ice and wind."
+          },
+          {
+            "enemy": "Fate Seeker",
+            "tip": "Ignores all four elements, and Mamudo can kill the whole party. Use Pierce attacks."
+          },
+          {
+            "enemy": "Jotun of Blood",
+            "tip": "About 900 HP. Deathbound hits everybody. Lower its attack with Tarunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Stealth Shirt",
+            "where": "Gold chest, 193F or 208F",
+            "note": "Armor for men, defense 96.",
+            "kind": "chest"
+          },
+          {
+            "what": "Ote-gine",
+            "where": "Gold chest, 197F, 203F or 210F",
+            "note": "Weapon for Ken, attack 269.",
+            "kind": "chest"
+          },
+          {
+            "what": "Spiked Bra",
+            "where": "Gold chest, 199F, 206F or 212F",
+            "note": "Armor for women, defense 110.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "201F: fourth guardians",
+        "floors": [
+          201,
           201
         ],
         "do": [
-          "Phantom King waits on 190F and three Royal Dancers on 201F.",
-          "None of them has a weakness.",
-          "The Dancers use charm, so protect the party against it."
+          "Protect the healer against Charm first."
+        ],
+        "fights": [
+          {
+            "enemy": "Royal Dancer",
+            "tip": "Three of them. They charm, poison and confuse the party. Cure the healer first, a charmed healer heals them. Primal Force does about 300 damage, Heat Wave about 250. Everything except light and dark works, so use your best group attack. Charm and Panic also work on them."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "201F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "201F transporter, both ways"
+      },
+      {
+        "title": "202F to 210F",
+        "floors": [
+          202,
+          210
+        ],
+        "do": [
+          "Electricity knocks down Iron Dice, ice Stasis Giant, fire Prime Magus, light Mad Cyclops, dark Judgement Sword.",
+          "Request 49 wants 3 Sands of Time from Perpetual Sands on these floors, from 12/4 to 12/29. The reward is Amakuni for the male hero, an Atlus Stick for the female one.",
+          "Request 50 wants 3 Rainbow Hairs from red Daring Gigases on 191F to 213F, from 12/4 to 12/29. Wind knocks them down. The reward is an Omega Drive."
+        ],
+        "fights": [
+          {
+            "enemy": "Perpetual Sand",
+            "tip": "Ignores all four elements and falls to Slash or Pierce. Makarakarn reflects magic, so leave magic out."
+          },
+          {
+            "enemy": "Prime Magus",
+            "tip": "Mind Charge comes first, then a much stronger Megido. Knock it down before that. Ice heals it."
+          },
+          {
+            "enemy": "Mad Cyclops",
+            "tip": "Strong Agidyne and Bufudyne on one member. Keep everybody above half HP."
+          }
         ]
       },
       {
-        "title": "202F to 214F",
+        "title": "203F: missing person",
         "floors": [
-          202,
+          203,
+          203
+        ],
+        "do": [
+          "Somebody is here from 12/22 to 12/30. The reward is 8 Diamonds.",
+          "Exams run from 12/14 to 12/19, so 12/22 to 12/29 are the nights for this visit."
+        ],
+        "loot": [
+          {
+            "what": "Diamond x8",
+            "where": "Police station, Officer Kurosawa",
+            "note": "For the rescue on 203F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "211F: fifth guardian",
+        "floors": [
+          211,
+          211
+        ],
+        "do": [
+          "Set the party to physical attacks before the fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Reckoning Dice",
+            "tip": "All four elements do nothing. Use physical and almighty attacks. Tetrakarn reflects the next physical hit: break it with a normal Pierce attack from Aigis, which costs little HP. Provoke makes friends angry so they hit into the shield. Cure Rage with Dis-Rage. Megidolaon hits everybody, so keep HP full."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Attack Mirror x2",
+            "where": "211F, chest behind the guardian",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Soma",
+            "where": "211F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "211F transporter, both ways"
+      },
+      {
+        "title": "212F to 213F",
+        "floors": [
+          212,
+          213
+        ],
+        "do": [
+          "The same Shadows as on 202F to 210F. Good for levels in December."
+        ]
+      },
+      {
+        "title": "214F: barrier and Old Document 08",
+        "floors": [
+          214,
           214
         ],
         "do": [
-          "Reckoning Dice waits on 211F and blocks all four elements, so use physical attacks.",
-          "The barrier is on 214F, with Old Document 08."
-        ]
+          "Take the last Old Document from the case and hand it in by 12/29 for Request 46. The reward is 650,000 yen.",
+          "On 12/29 hand it in the same night at the Velvet Room door on the ground floor. The next block opens on 1/1."
+        ],
+        "loot": [
+          {
+            "what": "Old Document 08",
+            "where": "214F, in the case at the barrier",
+            "note": "For Request 46, from 11/5 to 12/29.",
+            "kind": "key"
+          }
+        ],
+        "rest": "214F transporter, both ways"
       },
       {
-        "title": "Missing people: 11/27 or 11/28 to 12/1",
+        "title": "Any time: Luxury Hand",
         "do": [
-          "Three people are on 168F, 175F and 185F.",
-          "Go on 11/28, 11/29 or 11/30."
-        ]
-      },
-      {
-        "title": "Requests by 11/30",
-        "do": [
-          "Requests 44 (Pink Feathers, 181F to 190F) and 45 (Moon Tablets) also end on 11/30, so one visit on 11/28 or 11/29 covers everything."
-        ]
-      },
-      {
-        "title": "Missing person: 12/22 to 12/30",
-        "do": [
-          "One person is on 203F.",
-          "The reward is 8 Diamonds.",
-          "12/29 is a good night, because Old Document 08 is due then as well."
-        ]
-      },
-      {
-        "title": "Old Document 08: 11/5 to 12/29",
-        "do": [
-          "Hand it in by 12/29 for Request 46.",
-          "The reward is ¥650,000.",
-          "Request 49 (Sand of Time, 202F to 210F) ends on the same day."
+          "Request 47 wants 2 Gold Medals from Luxury Hands, gold Shadows in this block. Finish Request 32 first. No deadline.",
+          "The reward is a Rocket Punch, a gun."
         ]
       }
-    ],
-    "loot": [
-      {
-        "where": "171F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "180F",
-        "what": "Balm of Life",
-        "note": "Fixed chest after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "190F",
-        "what": "Soma and Precious Egg",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "201F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "211F",
-        "what": "Soma and Attack Mirror x2",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "214F",
-        "what": "Old Document 08",
-        "note": "For Request 46, due 12/29.",
-        "kind": "item"
-      }
-    ],
-    "tips": [
-      "There is no barrier halfway up in this version. You can climb all 50 floors in November.",
-      "Rewards for the rescues: 168F Phys Boost Skill Card, 175F Tetrakarn Skill Card, 185F Luxury Coin x2.",
-      "Exam days run from 12/14 to 12/19.",
-      "Request 47 needs 2 Gold Medals from the rare Luxury Hand in this block. No deadline."
     ]
   },
   {
@@ -678,112 +2239,527 @@
       "Tartarus Top"
     ],
     "summary": "The last block. It opens only if you choose the path to the full ending on 12/31. Reach 254F in January, then the last night takes you to the top.",
+    "plan": "Go up to 254F on one of the nights from 1/15 to 1/30, which also covers both missing people. The last floors are open on 1/31 only.",
+    "bring": [
+      "Somas, Precious Eggs and Balms of Life, enough for two long nights",
+      "Attack Mirrors and Magic Mirrors from the antiques shop",
+      "Protection against Charm for the last night",
+      "15 or more HP items and Homunculi for 1/31"
+    ],
     "steps": [
       {
         "title": "Before it opens",
         "do": [
-          "On 12/31 you make a choice in your room.",
-          "Save before it.",
-          "One choice ends the game early, the other opens this block on 1/1."
+          "On 12/31 you make a choice in your room. Save before it.",
+          "One choice ends the game early. The other opens this block on 1/1."
         ]
       },
       {
-        "title": "215F to 228F",
+        "title": "215F to 219F",
         "floors": [
           215,
+          219
+        ],
+        "do": [
+          "Fire knocks down Bigoted Maya, Green Sigil and Onnen Musha, electricity Amenti Raven and Slaughter Drive, ice Death Dice, wind Death Castle.",
+          "Watch the mirrors: Amenti Raven reflects fire, Death Dice reflects wind, and electricity heals Green Sigil and Death Castle.",
+          "The Judgement link grows while you climb from 215F on. It is full once you reach 254F."
+        ],
+        "fights": [
+          {
+            "enemy": "Death Dice",
+            "tip": "Mahamaon and Mamudoon can kill the whole party. Give the hero a Persona that blocks light and dark, and beat it first."
+          },
+          {
+            "enemy": "Death Castle",
+            "tip": "About 1,200 HP, Mamudoon and strong Maziodyne. It gives double EXP. Knock it down every turn."
+          },
+          {
+            "enemy": "Slaughter Drive",
+            "tip": "Power Charge, then Deathbound on everybody. Tetrakarn reflects physical attacks, so use magic."
+          },
+          {
+            "enemy": "Onnen Musha",
+            "tip": "Dodges physical attacks. After Power Charge comes Tempest Slash, one of the hardest hits here."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Goddess Boots",
+            "where": "Gold chest, 215F or 227F",
+            "note": "Shoes for women, evasion 92.",
+            "kind": "chest"
+          },
+          {
+            "what": "Poison Glaive",
+            "where": "Gold chest, 215F, 227F or 235F",
+            "note": "Weapon for Ken, attack 285.",
+            "kind": "chest"
+          },
+          {
+            "what": "Brighid's Flame",
+            "where": "Gold chest, 216F, 221F or 234F",
+            "note": "Weapon for Aigis, attack 315.",
+            "kind": "chest"
+          },
+          {
+            "what": "Apocalypse",
+            "where": "Gold chest, 218F, 223F or 233F",
+            "note": "Weapon for Junpei, attack 295.",
+            "kind": "chest"
+          },
+          {
+            "what": "Powered Suit",
+            "where": "Gold chest, 219F, 225F or 230F",
+            "note": "Armor for men, defense 122.",
+            "kind": "chest"
+          },
+          {
+            "what": "Dragon Fangs",
+            "where": "Gold chest, 219F, 225F or 230F",
+            "note": "Weapon for Akihiko, attack 274.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "220F: first guardians",
+        "floors": [
+          220,
+          220
+        ],
+        "do": [
+          "Set the party to physical attacks for this fight. All four elements do little."
+        ],
+        "fights": [
+          {
+            "enemy": "Noble Seeker",
+            "tip": "Three of them without a weakness. They use the strongest single spell of all four elements, and Vorpal Blade on members who are down. Keep everybody standing and above 400 HP. Lower their attack with Matarunda and use All-Out Attacks after critical hits."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg",
+            "where": "220F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Bead x15",
+            "where": "220F, dropped by the guardian",
+            "note": "Heals one member fully.",
+            "kind": "item"
+          }
+        ],
+        "rest": "220F transporter, both ways"
+      },
+      {
+        "title": "221F to 223F",
+        "floors": [
+          221,
+          223
+        ],
+        "do": [
+          "The same Shadows as on 215F to 219F. Death Castle gives twice the EXP of the others, and wind knocks it down."
+        ],
+        "loot": [
+          {
+            "what": "Magic Mirror",
+            "where": "Gold chest, 222F or 249F",
+            "note": "Reflects one magic attack for the whole party.",
+            "kind": "chest"
+          },
+          {
+            "what": "Attack Mirror",
+            "where": "Gold chest, 222F or 249F",
+            "note": "Reflects one physical attack for the whole party.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "224F: missing person",
+        "floors": [
+          224,
+          224
+        ],
+        "do": [
+          "Somebody is here from 1/15 to 1/30. The reward is a Soma.",
+          "Get the reward from Officer Kurosawa at the police station in Paulownia Mall."
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Refills HP and SP of the whole party. For the rescue on 224F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "228F: second guardians",
+        "floors": [
+          228,
           228
         ],
         "do": [
-          "Guardians wait on 220F (three Noble Seekers, all elements do little) and 228F (three Carnal Snakes, fire, electricity and wind do little)."
+          "Fire, electricity and wind do little here. Bring ice and strong physical skills."
+        ],
+        "fights": [
+          {
+            "enemy": "Carnal Snake",
+            "tip": "Three of them. Maragidyne hits everybody after Fire Break, so Personas with fire protection lose it for a while. Mamudoon can kill the party: block dark on the hero. Tetrakarn reflects physical attacks for one hit. Spirit Drain steals SP. Use group ice and beat one at a time."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Precious Egg x2",
+            "where": "228F, chest behind the guardians",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "228F transporter, both ways"
+      },
+      {
+        "title": "229F to 235F",
+        "floors": [
+          229,
+          235
+        ],
+        "do": [
+          "Ice knocks down Doom Sword and Infinite Sand, wind Daring Gigas, electricity Light Balance, light or dark Silver Dice.",
+          "Royal Dancer and Infinite Sand reflect wind, Doom Sword reflects electricity. Silver Dice ignores all physical attacks."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur II",
+            "tip": "1,200 HP and double EXP. Physical attacks do little and ice nothing. Fight it with SP to spare."
+          },
+          {
+            "enemy": "Royal Dancer",
+            "tip": "Charm and Panic for the whole party. Beat it first or keep cures ready."
+          },
+          {
+            "enemy": "Infinite Sand",
+            "tip": "Maragidyne and Megido hit everybody. Knock it down in the first turn."
+          }
         ]
       },
       {
-        "title": "229F to 244F",
+        "title": "236F: third guardian",
         "floors": [
-          229,
+          236,
+          236
+        ],
+        "do": [
+          "Switch back to magic. Physical attacks do little."
+        ],
+        "fights": [
+          {
+            "enemy": "World Balance",
+            "tip": "No weakness, every element works. It uses all four elements itself, and Megidola or Megidolaon for about 350 damage to everybody. Heal every second turn. Mamudoon can kill the party, Spirit Drain steals SP. Lower its attack with Tarunda and its defense with Rakunda."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Balm of Life x2",
+            "where": "236F, chest behind the guardian",
+            "note": "Revives one member with full HP.",
+            "kind": "chest"
+          },
+          {
+            "what": "Precious Egg",
+            "where": "236F, chest behind the guardian",
+            "note": "Refills one member's SP fully.",
+            "kind": "chest"
+          },
+          {
+            "what": "Megidolaon Gem",
+            "where": "236F, dropped by the guardian",
+            "kind": "item"
+          }
+        ],
+        "rest": "236F transporter, both ways"
+      },
+      {
+        "title": "237F to 243F",
+        "floors": [
+          237,
+          243
+        ],
+        "do": [
+          "Electricity knocks down Devious Maya, Platinum Dice and Wicked Turret. Ice knocks down Carnal Snake and Harmony Giant. Fire knocks down Wrathful Book and Nemean Beast.",
+          "Wrathful Book reflects ice, Harmony Giant electricity and wind. Eternal Eagle is healed by electricity and wind.",
+          "Slash and fire heal Fierce Cyclops. Use Strike or ice on it."
+        ],
+        "fights": [
+          {
+            "enemy": "Jotun of Evil",
+            "tip": "Reflects all magic and falls to any physical attack. About 1,300 HP and double EXP, the best target here. Mabufudyne and Hamaon are its strong attacks."
+          },
+          {
+            "enemy": "Wicked Turret",
+            "tip": "Reflects every physical attack. Only magic works."
+          },
+          {
+            "enemy": "Nemean Beast",
+            "tip": "Power Charge comes first, then God's Hand. Knock it down before the second turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Lunar Dog Suit",
+            "where": "Gold chest, 237F, 245F or 253F",
+            "note": "Armor for Koromaru, defense 130.",
+            "kind": "chest"
+          },
+          {
+            "what": "Nihon-gou",
+            "where": "Gold chest, 238F, 250F or 256F",
+            "note": "Weapon for Ken, attack 330.",
+            "kind": "chest"
+          },
+          {
+            "what": "Homunculus",
+            "where": "Gold chest, 239F or 249F",
+            "note": "Saves its owner from one light or dark instant kill.",
+            "kind": "chest"
+          },
+          {
+            "what": "Golden Gloves",
+            "where": "Gold chest, 242F, 248F or 260F",
+            "note": "Weapon for Akihiko, attack 318.",
+            "kind": "chest"
+          }
+        ]
+      },
+      {
+        "title": "244F: fourth guardians",
+        "floors": [
+          244,
           244
         ],
         "do": [
-          "World Balance on 236F resists physical attacks.",
-          "Fierce Cyclops on 244F blocks electricity and resists Slash and fire."
+          "Use Pierce attacks, ice and wind. Electricity does nothing here."
+        ],
+        "fights": [
+          {
+            "enemy": "Fierce Cyclops",
+            "tip": "Slash, Strike and fire do little. Primal Force is the strongest hit, an Attack Mirror sends it back. When one is almost beaten it can blow itself up with Last Resort, so finish it with a strong hit and keep the party above half HP."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma",
+            "where": "244F, chest behind the guardians",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "244F transporter, both ways"
+      },
+      {
+        "title": "245F to 249F",
+        "floors": [
+          245,
+          249
+        ],
+        "do": [
+          "Noble Seeker reflects fire and casts Mudoon. Wind knocks it down.",
+          "Carnal Snake causes Fear, Rage and Distress. Ice knocks it down."
+        ],
+        "fights": [
+          {
+            "enemy": "Minotaur I",
+            "tip": "1,230 HP and double EXP. Primal Force is its hardest hit. Knock it down every turn."
+          },
+          {
+            "enemy": "Jotun of Evil",
+            "tip": "Reflects all magic. Use physical attacks only."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Sorcerer's Mark",
+            "where": "Gold chest, 245F",
+            "note": "Restores some SP every turn.",
+            "kind": "chest"
+          },
+          {
+            "what": "Earth Badge",
+            "where": "Gold chest, 250F or 256F",
+            "note": "Restores some HP every turn.",
+            "kind": "chest"
+          }
         ]
       },
       {
-        "title": "245F to 254F",
+        "title": "250F: missing person",
         "floors": [
-          245,
+          250,
+          250
+        ],
+        "do": [
+          "Somebody is here from 1/15 to 1/30. The reward is a Salvation Skill Card: full healing for everybody plus a cure for ailments."
+        ],
+        "loot": [
+          {
+            "what": "Salvation",
+            "where": "Police station, Officer Kurosawa",
+            "note": "Skill Card for the rescue on 250F.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "252F: fifth guardian",
+        "floors": [
+          252,
+          252
+        ],
+        "do": [
+          "Give everybody Pierce or almighty attacks. Aigis is the best member here.",
+          "Tell the others to guard or to use items. Everything except Pierce and almighty heals the enemy."
+        ],
+        "fights": [
+          {
+            "enemy": "Jotun of Grief",
+            "tip": "Only Pierce and almighty attacks hurt it. Stagnant Air makes ailments easier, and Infuriate causes Rage: an angry friend hits with the wrong attack and heals it. Cure Rage at once. Primal Force does 350 to 500 damage, Megidolaon hits everybody. Stay above 500 HP."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Soma x2",
+            "where": "252F, chest behind the guardian",
+            "note": "Refills HP and SP of the whole party.",
+            "kind": "chest"
+          }
+        ],
+        "rest": "252F transporter, both ways"
+      },
+      {
+        "title": "254F: barrier",
+        "floors": [
+          254,
           254
         ],
         "do": [
-          "Jotun of Grief on 252F is healed by Slash, Strike and all four elements.",
-          "Only Pierce and almighty attacks hurt it.",
-          "The barrier is on 254F."
-        ]
+          "This is as far as you can go before 1/31. The Judgement link is full here."
+        ],
+        "rest": "254F transporter, both ways"
       },
       {
-        "title": "Missing people: 1/15 to 1/30",
+        "title": "Before the last night",
         "do": [
-          "Two people are on 224F and 250F.",
-          "Rewards: a Soma and a Salvation Skill Card."
+          "Reach level 65 or higher, better 70. Monad is the fastest place for that.",
+          "Finish all links and requests. After 1/30 there is no free time.",
+          "Stock up on Somas, Precious Eggs, mirrors and cures. You go up from 254F on 1/31."
         ]
       },
       {
-        "title": "Judgement link",
-        "do": [
-          "This link grows by climbing from 215F on and is full once you reach 254F.",
-          "If you go on 1/15, one visit covers the link and both rescues."
-        ]
-      },
-      {
-        "title": "Before 1/31",
-        "do": [
-          "Aim for level 65 or higher, better 70.",
-          "Stock up on Somas and Precious Eggs and finish all links and requests."
-        ]
-      },
-      {
-        "title": "1/31: 255F to 263F",
+        "title": "255F to 257F",
         "floors": [
           255,
+          257
+        ],
+        "do": [
+          "The barrier is gone for this night only. The same Shadows as on 245F to 249F live here, so save your SP."
+        ]
+      },
+      {
+        "title": "258F: first fight of the last night",
+        "floors": [
+          258,
+          258
+        ],
+        "do": [
+          "Heal to full first."
+        ],
+        "fights": [
+          {
+            "enemy": "Jin Shirato",
+            "tip": "No weakness. Fire and dark come back, light does nothing. Use physical attacks, ice, electricity or wind. He uses every element, instant kills and ailments, so keep cures and a Homunculus ready. Heal the party every second turn and lower his defense with Rakunda."
+          }
+        ]
+      },
+      {
+        "title": "259F to 261F",
+        "floors": [
+          259,
+          261
+        ],
+        "do": [
+          "Three more random floors. Leave fights alone unless you need EXP."
+        ]
+      },
+      {
+        "title": "262F: second fight",
+        "floors": [
+          262,
+          262
+        ],
+        "do": [
+          "Take a Persona without a weakness to fire, ice, electricity and wind.",
+          "After this fight you can go back and save once more. Do it."
+        ],
+        "fights": [
+          {
+            "enemy": "Takaya Sakaki",
+            "tip": "No weakness. Light comes back and dark does nothing. Mind Charge is the warning for a very strong spell or Megidola on everybody: guard with the whole party. Keep Tarunda on him and Marakukaja on your side. Strong physical and almighty attacks work best."
+          }
+        ]
+      },
+      {
+        "title": "263F: last stop",
+        "floors": [
+          263,
           263
         ],
         "do": [
-          "The barrier is gone for one night only.",
-          "Boss fights wait on 258F and 262F, 263F is empty except for the transporter and the stairs, and the final boss is at the top.",
-          "You can go back and save after 262F."
+          "No Shadows and no chests, only the transporter and the stairs.",
+          "Set your equipment and Persona order now. After the stairs there is only the last fight."
+        ],
+        "rest": "263F transporter"
+      },
+      {
+        "title": "The top",
+        "do": [
+          "The boss has 14 forms with about 1,500 HP each, and 6,000 HP in the last one. Save SP in the first half.",
+          "Change to a Persona that fits the form, and choose attacks for your friends that the form does not block."
+        ],
+        "fights": [
+          {
+            "enemy": "Nyx Avatar",
+            "tip": "No weakness in any form. Do not waste strong buffs early, there are 14 forms. In the last form, Moonless Gown reflects everything for a few turns: only heal and guard. Night Queen hits everybody and causes ailments, Charm is the worst. Protect the healer against Charm."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "What each form of the last boss blocks",
+            "answer": [
+              "The forms come one after another, each named after an Arcana. Every form blocks light and dark.",
+              "Magician: fire heals it. Priestess: ice heals it.",
+              "Empress, Lovers and Hermit: no wind. Emperor: no electricity.",
+              "Hierophant: no Strike attacks.",
+              "Chariot and Strength: no physical attacks at all. Use magic.",
+              "Justice: no fire or ice, and perhaps no other element either. Use physical attacks.",
+              "Fortune: no fire, ice, electricity or wind. Use physical attacks.",
+              "Fool, Hanged Man and the last form block only light and dark."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Any time: requests",
+        "do": [
+          "Request 53 wants a Bloody Button from the Reaper, from 1/1. Wait on any random floor for several minutes until he comes.",
+          "Level 65 is the least you should have. One Armageddon item kills him at once. It costs 99 Malachites and 10 Rubies at the antiques shop.",
+          "Without it, use Thunder Reign to shock him, and do not use mirrors, Tetrakarn or Makarakarn. He answers them with Megidolaon.",
+          "Handing it in after you reached 254F opens Monad. The Paradigm Door on the same floor leads to the Vision Quest.",
+          "Request 54 wants 3 Platinum Medals from Glorious Hands, gold Shadows on 215F to 254F. Finish Request 47 first. The reward is a Berserker's Seal."
         ]
       }
-    ],
-    "loot": [
-      {
-        "where": "220F",
-        "what": "Precious Egg",
-        "note": "Fixed chest after the guardians.",
-        "kind": "chest"
-      },
-      {
-        "where": "236F",
-        "what": "Balm of Life and Precious Egg",
-        "note": "Fixed chests after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "244F",
-        "what": "Soma",
-        "note": "Fixed chest after the guardian.",
-        "kind": "chest"
-      },
-      {
-        "where": "252F",
-        "what": "Soma",
-        "note": "Fixed chest after the guardian.",
-        "kind": "chest"
-      }
-    ],
-    "tips": [
-      "Request 53 (from 1/1) asks you to beat the Reaper. He appears if you wait on a floor for several minutes. Level 65 is the least you should have, and one Armageddon item kills him at once.",
-      "Request 54 needs 3 Platinum Medals from the rare Glorious Hand in this block.",
-      "Handing in Request 53 after reaching 254F opens Monad. The Paradigm Door next to the stairs leads to the Vision Quest."
     ]
   },
   {
@@ -797,18 +2773,19 @@
       "Monad Depths"
     ],
     "summary": "Optional dungeon for the end of the game, with ten large floors, the strongest normal Shadows and the best weapons. Also the fastest way to level 99.",
+    "plan": "No way back to a floor inside, so every visit starts on floor 1. Two or three visits for levels and weapons, the last one down to floor 10.",
+    "bring": [
+      "Items that revive and heal the whole party: Balms of Life, Bead Chains, Somas",
+      "A Persona with Trafuri, or Trafuri Gems, to leave bad fights",
+      "Homunculi, and an Endure Skill Card on the hero's Persona"
+    ],
     "steps": [
       {
         "title": "How to open it",
         "do": [
-          "Reach 254F, beat the Reaper for Request 53 (from 1/1) and hand in the Bloody Button.",
-          "After that a huge door appears to the right of the stairs on 1F."
-        ]
-      },
-      {
-        "title": "Preparation",
-        "do": [
-          "Come at level 70 or higher, with items that revive and heal the whole party, and a way to flee from bad fights."
+          "Reach 254F, beat the Reaper for Request 53, from 1/1, and hand in the Bloody Button.",
+          "A huge door then appears to the right of the stairs on the ground floor.",
+          "In New Game Plus the door is there from 4/22."
         ]
       },
       {
@@ -818,8 +2795,115 @@
           5
         ],
         "do": [
-          "The floors are much larger than in Tartarus.",
-          "Attack Shadows from behind or leave them alone."
+          "Come at level 70 or higher. The normal Shadows here are level 88 and up.",
+          "The floors are much larger than in the rest of Tartarus. Attack Shadows from behind or leave them alone.",
+          "Fire knocks down Grand Magus and White Sigil, electricity Hallowed Turret and Tenjin Musha, wind King Castle, ice Divine Mother and Amorous Snake.",
+          "Dark also knocks down Divine Mother and Amorous Snake, light Vehement Idol. Slash or Strike knocks down Eternal Sand.",
+          "Request 72 wants the Myohou Muramasa from the gold chests. The reward is 2 Somas."
+        ],
+        "fights": [
+          {
+            "enemy": "Acheron Seeker",
+            "tip": "No weakness, and all four elements heal it. Tetrakarn reflects your physical attacks for one hit. It gives 2,900 EXP, but skip it with low SP."
+          },
+          {
+            "enemy": "Void Giant",
+            "tip": "No weakness, and physical attacks heal it. Use magic, not light or dark. Mahamaon and Mamudoon can kill the party."
+          },
+          {
+            "enemy": "Vehement Idol",
+            "tip": "Mamudoon and Mudoon kill at once. It also uses strong ice magic. Pierce and fire come back to you."
+          },
+          {
+            "enemy": "White Sigil",
+            "tip": "Mind Charge, then Megidolaon. Knock it down before that. Slash comes back."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Hallowed Plate",
+            "where": "Gold chest, floor 2 or 9",
+            "note": "Armor for men, defense 162.",
+            "kind": "chest"
+          },
+          {
+            "what": "Tonbo-kiri",
+            "where": "Gold chest, floor 2 or 9",
+            "note": "Weapon for Ken, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Maki's Resolve",
+            "where": "Gold chest, floor 2 or 9",
+            "note": "Weapon for Yukari, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Myohou Muramasa",
+            "where": "Gold chest, floor 3 or 8",
+            "note": "Weapon for Junpei, attack 400. Request 72 wants it.",
+            "kind": "chest"
+          },
+          {
+            "what": "Antimatter Cannon",
+            "where": "Gold chest, floor 3 or 8",
+            "note": "Weapon for Aigis, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Eternal Shoes",
+            "where": "Gold chest, floor 3 or 8",
+            "note": "Shoes for women, evasion 130.",
+            "kind": "chest"
+          },
+          {
+            "what": "Double Ziggurat",
+            "where": "Gold chest, floor 4 or 7",
+            "note": "Weapon for Akihiko, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Golden Crusher",
+            "where": "Gold chest, floor 4 or 7",
+            "note": "Weapon for Shinjiro, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Eternal Plate",
+            "where": "Gold chest, floor 4 or 7",
+            "note": "Armor for women, defense 156.",
+            "kind": "chest"
+          },
+          {
+            "what": "Longinus",
+            "where": "Gold chest, floor 4",
+            "note": "Weapon for Mitsuru, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Excalibur",
+            "where": "Gold chest, floor 5 or 6",
+            "note": "Weapon for the male hero, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Grand Slasher",
+            "where": "Gold chest, floor 5 or 6",
+            "note": "Weapon for Koromaru, attack 400.",
+            "kind": "chest"
+          },
+          {
+            "what": "Hallowed Boots",
+            "where": "Gold chest, floor 5 or 6",
+            "note": "Shoes for men, evasion 130.",
+            "kind": "chest"
+          },
+          {
+            "what": "Iwaotoshi",
+            "where": "Gold chest, floor 5 or 6",
+            "note": "Weapon for the female hero, attack 400.",
+            "kind": "chest"
+          }
         ]
       },
       {
@@ -829,8 +2913,15 @@
           9
         ],
         "do": [
-          "Enemy groups are mixed from here on, so one element rarely knocks down everybody.",
-          "This is a good place to gain levels."
+          "Groups are mixed from here on, so one element rarely knocks down everybody. Hit the most dangerous one first.",
+          "Go through floors 1 to 9 again and again to reach level 99 before the hardest optional bosses.",
+          "The gold chests repeat in reverse: floor 6 like 5, 7 like 4, 8 like 3 and 9 like 2."
+        ],
+        "fights": [
+          {
+            "enemy": "Chaos Cyclops",
+            "tip": "Only on these floors. No weakness, ice heals it. It gives 3,500 EXP, the most here, but heals itself fully with Diarahan. Use your strongest almighty and physical attacks in one turn."
+          }
         ]
       },
       {
@@ -840,60 +2931,45 @@
           10
         ],
         "do": [
-          "A chest with ¥1,000,000 and, in New Game Plus, the boss of Request 55.",
-          "That fight has to be done alone."
+          "One chest with 1,000,000 yen.",
+          "In New Game Plus the boss of Request 55 waits here. You fight alone.",
+          "Do not equip the Omnipotent Orb. Do not block, reflect or drain the element that comes next, and use no mirrors.",
+          "Finish within 100 turns. Breaking a rule ends in a Megidolaon for 9,999 damage.",
+          "Bring 10 Infinity items and 1 Armageddon item. Infinity costs 4 Malachites and 4 Pearls at the antiques shop, Armageddon 99 Malachites and 10 Rubies."
+        ],
+        "fights": [
+          {
+            "enemy": "Elizabeth / Theodore",
+            "tip": "The attacks repeat every eight turns. On turn eight comes damage nobody survives, so use Infinity right after the ailment turn. The first time the boss falls below 10,000 HP it heals fully. After that, go just below 10,000 again and end it with Armageddon at once."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Order of the eight turns",
+            "answer": [
+              "1. Surt or Uriel: fire.",
+              "2. Jack Frost or Gabriel: ice.",
+              "3. Thor or Michael: electricity.",
+              "4. Cu Chulainn or Raphael: wind.",
+              "5. Metatron or Sandalphon: light.",
+              "6. Alice or Lilith: dark.",
+              "7. Nebiros or Abaddon: ailments. Use Infinity right after this one.",
+              "8. Masakado or Beelzebub: Megidolaon twice, 9,999 damage."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "1,000,000 yen",
+            "where": "Floor 10, the only chest",
+            "kind": "chest"
+          }
         ]
-      },
-      {
-        "title": "Request 72",
-        "do": [
-          "It asks for the Myohou Muramasa from the rare chests in here.",
-          "The reward is 2 Somas."
-        ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Floor 10",
-        "what": "¥1,000,000",
-        "note": "Fixed chest.",
-        "kind": "chest"
-      },
-      {
-        "where": "Floor 8",
-        "what": "Myohou Muramasa",
-        "note": "Rare gold chest, random. For Request 72.",
-        "kind": "chest"
-      },
-      {
-        "where": "Floor 8",
-        "what": "Antimatter Cannon",
-        "note": "Rare gold chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "Floor 4",
-        "what": "Double Ziggurat",
-        "note": "Rare gold chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "Floor 5",
-        "what": "Hallowed Boots",
-        "note": "Rare gold chest, random.",
-        "kind": "chest"
-      },
-      {
-        "where": "Floor 6",
-        "what": "Grand Slasher",
-        "note": "Rare gold chest, random.",
-        "kind": "chest"
       }
     ],
     "tips": [
-      "There are no transporters that bring you back to a floor inside Monad. Every visit starts on the first floor.",
-      "The Reaper can appear here too.",
-      "Go on floors 1 to 9 again and again to reach level 99 before the hardest optional bosses."
+      "There are no transporters that bring you back to a floor inside Monad.",
+      "The Reaper can appear here too."
     ]
   },
   {
@@ -907,213 +2983,407 @@
       "Vision Quest"
     ],
     "summary": "A set of optional boss doors that only exists in Portable: stronger versions of the full moon bosses, five trials with a fixed party, and one last optional boss.",
+    "plan": "Priestess first, at level 60. Then the five trial doors at any level, the other rematches at level 65 to 95, and the last door at level 99.",
+    "bring": [
+      "Accessories against electricity, dark and Charm for the rematch doors",
+      "Me Patra Gems, Dis-Charm and Dis-Poison for the whole party",
+      "Attack Mirrors and Magic Mirrors, Somas and Precious Eggs",
+      "One Armageddon item for the last door: 99 Malachites and 10 Rubies at the antiques shop"
+    ],
     "steps": [
       {
-        "title": "Where it is",
+        "title": "Paradigm Door",
         "do": [
-          "Take the Paradigm Door on the left side of the Tartarus entrance.",
-          "It is there from 1/1 if you chose the path to the full ending on 12/31.",
-          "Only the Priestess door is open at first.",
-          "Beat it to open the others."
+          "Go through the door on the left side of the Tartarus entrance. It is there from 1/1 if you chose the path to the full ending on 12/31.",
+          "Only the Priestess door is open at first. Beat it to open the others.",
+          "The first win at each door gives a rare Skill Card. Later wins give gems, handy for Armageddon.",
+          "In New Game Plus the hall is open from 4/22, but the party starts at low level again and the rematches stay just as strong.",
+          "You get 10 strong one-use spells instead of the normal reward if something special happens in a rematch. The conditions are known for two doors only: Hermit and Hanged Man."
         ],
-        "puzzles": [
+        "rest": "Clock on the ground floor: save"
+      },
+      {
+        "title": "Priestess door",
+        "do": [
+          "Level 60. Your party is fixed: Yukari and Junpei.",
+          "There is no time limit, unlike the first time.",
+          "Give everybody protection against ice if you can."
+        ],
+        "fights": [
           {
-            "where": "Power door (Shinjiro, Yukari, Mitsuru)",
-            "answer": [
-              "The three guardians block all magic, and after each hit they change how they react to Slash, Strike and Pierce.",
-              "Test one with a normal Slash attack.",
-              "If it absorbs that, it is weak to Strike now: knock all three down with Shinjiro or Akasha Arts and use an All-Out Attack."
-            ]
-          },
+            "enemy": "Priestess (Vision Quest)",
+            "tip": "Everything except ice, light and dark works. She calls helpers called Muttering Tiara. Kill them at once with ice, because one of them can heal her fully. Tentarafoo causes Panic. Guard or heal after her Mabufudyne."
+          }
+        ],
+        "loot": [
           {
-            "where": "Magic door (Yukari, Junpei, Mitsuru)",
-            "answer": [
-              "Switch to Raphael, who reflects light, and use Makarakarn every turn while the others guard.",
-              "The guardians kill themselves with their own Hamaon.",
-              "Finish before turn 10."
-            ]
-          },
-          {
-            "where": "Resistance door (Akihiko, Yukari, Mitsuru)",
-            "answer": [
-              "Keep the red guardian down with wind.",
-              "Do not guard on turns 4 and 10: the other two miss and fall over, which opens an All-Out Attack, and two of those usually win.",
-              "Do not remove buffs or debuffs and do not cure poison, or an attack for 9,999 follows."
-            ]
-          },
-          {
-            "where": "Speed door (alone)",
-            "answer": [
-              "Its first move shows which fixed order of weaknesses follows.",
-              "Life Drain: Slash, Strike, Pierce, fire, ice, electricity, wind; Mind Charge: fire, ice, electricity, wind, Slash, Strike, Pierce; Power Charge: Pierce, Strike, Slash, wind, electricity, ice, fire; Spirit Drain: wind, electricity, ice, fire, Pierce, Strike, Slash.",
-              "Hit the weakness each turn, and end the turn on a Persona that is safe against its next move.",
-              "Being knocked down loses the fight, and so does turn 10."
-            ]
-          },
-          {
-            "where": "Luck door (alone)",
-            "answer": [
-              "Guard until the guardian counts.",
-              "If it says 1, use darkness (Mudoon).",
-              "If it says 2, use light (Hamaon).",
-              "The right one wins at once.",
-              "Its own attack can hit you first; then just try again."
-            ]
+            "what": "Absorb Slash",
+            "where": "Priestess door",
+            "note": "Skill Card for your first win. Second win: Opal x20, later wins Opal x5.",
+            "kind": "item"
           }
         ]
       },
       {
-        "title": "Rematch doors, easy half",
+        "title": "Empress and Emperor door",
         "do": [
-          "Priestess (level 60) with Yukari and Junpei, Empress and Emperor (65) with Junpei and Akihiko.",
-          "For Hierophant (70) and Lovers (75) you take Yukari and any two of Junpei, Akihiko and Mitsuru.",
-          "Cover her weakness to electricity against Hierophant, and cure Fear at once there."
+          "Level 65. Your party is fixed: Junpei and Akihiko.",
+          "Let Fuuka scan both again after every change."
+        ],
+        "fights": [
+          {
+            "enemy": "Emperor & Empress (Vision Quest)",
+            "tip": "At the start use physical attacks on the Empress and fire, ice, electricity or wind on the Emperor. Knock both down and use All-Out Attacks as often as you can. After Paradigm Shift each has one random weak element and ignores the rest: scan again or use almighty attacks. Cure Charm, Fear and Distress."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Strike",
+            "where": "Empress and Emperor door",
+            "note": "Skill Card for your first win. Second win: Garnet x20, later wins Garnet x5.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "Rematch doors, hard half",
+        "title": "Hierophant door",
         "do": [
-          "Chariot and Justice (80), Hermit (85), Fortune and Strength (90) and Hanged Man (95).",
-          "You pick most of the party yourself.",
-          "Beat Chariot and Justice in the same turn, or one brings the other back.",
-          "Strength has to go before Fortune can be hit."
+          "Level 70. Take Yukari and two of Junpei, Akihiko and Mitsuru.",
+          "Give Yukari an accessory against electricity. She is the weak point."
+        ],
+        "fights": [
+          {
+            "enemy": "Hierophant (Vision Quest)",
+            "tip": "He reflects electricity. Prophecy of Ruin causes Fear, and Ghastly Wail then kills everybody who is afraid. Cure Fear with Me Patra before anything else. Mamudoon can kill the party, so block dark on the hero. Dekaja removes your buffs."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Pierce",
+            "where": "Hierophant door",
+            "note": "Skill Card for your first win. Second win: Sapphire x20, later wins Sapphire x5.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Lovers door",
+        "do": [
+          "Level 75. Take Yukari and two of Junpei, Akihiko and Mitsuru.",
+          "One of the easiest doors. End it quickly."
+        ],
+        "fights": [
+          {
+            "enemy": "Lovers (Vision Quest)",
+            "tip": "Everything except light and dark works. Use your strongest physical attacks. Protect against Charm or cure it at once, because a charmed member heals the boss with Diarahan. Its magic is Maragidyne, so leave out anybody who is weak to fire."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Fire",
+            "where": "Lovers door",
+            "note": "Skill Card for your first win. Second win: Diamond x20, later wins Diamond x5.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Chariot and Justice door",
+        "do": [
+          "Level 80. Take any three except Shinjiro, Ken and Koromaru.",
+          "The two are joined as a tank at the start. They split and join again about every three turns."
+        ],
+        "fights": [
+          {
+            "enemy": "Chariot & Justice (Vision Quest)",
+            "tip": "Damage to the joined form counts for both halves. When they are split, keep both at about the same HP and finish them in the same turn with group attacks. A survivor revives the other with Samarecarm. Guard after Power Charge. Mahamaon can kill the party."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Ice",
+            "where": "Chariot and Justice door",
+            "note": "Skill Card for your first win. Second win: Turquoise x20, later wins Turquoise x5.",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Hermit door",
         "do": [
-          "Protect yourself against electricity and darkness, and guard when it charges up: Giga Spark comes one turn later.",
-          "If someone in the party blocks electricity, you can get 10 Thunder Call instead of the Skill Card."
+          "Level 85. Take any three except Junpei. Shinjiro can come along here.",
+          "Leave Yukari and Aigis out, both are weak to electricity. Protect everybody against electricity and dark.",
+          "If a friend who blocks electricity is in the party, you get 10 Thunder Call instead of the Skill Card."
+        ],
+        "fights": [
+          {
+            "enemy": "Hermit (Vision Quest)",
+            "tip": "16,000 HP, a long fight. Electricity heals it. When it uses Charge, Giga Spark follows one turn later: guard with everybody. After Mind Charge comes Maziodyne or Megidolaon. Mamudoon can kill the party. Keep its attack down and heal every second turn."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Elec",
+            "where": "Hermit door",
+            "note": "Skill Card for your first win. Second win: Topaz x20, later wins Topaz x5.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "Armageddon from the Hanged Man door",
+        "title": "Fortune and Strength door",
         "do": [
-          "Let a Devious Maya that was called into the fight blow itself up, and then win.",
-          "You get 10 Armageddon, which are worth a lot against the Reaper.",
-          "One guide says you also have to use a support skill once."
+          "Level 90. Take any three except Ken and Shinjiro."
+        ],
+        "fights": [
+          {
+            "enemy": "Fortune & Strength (Vision Quest)",
+            "tip": "Beat Strength first. Fortune cannot be hit before that. Keep everybody standing, because Strength uses Vile Assault on members who are down. When the wheel turns, stop it on a field that is bad for the enemy. Protect against Charm and Distress."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Absorb Wind",
+            "where": "Fortune and Strength door",
+            "note": "Skill Card for your first win. Second win: Pearl x20, later wins Pearl x5.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "Trial doors",
+        "title": "Hanged Man door",
         "do": [
-          "Five puzzle fights with a fixed party, fixed Personas and fixed items.",
-          "Your own level does not matter.",
-          "Each one has a trick, see the answers below.",
-          "Losing here is not a game over."
+          "Level 95. Take any three except Shinjiro.",
+          "Let a Devious Maya that was called into the fight blow itself up, and then win. You get 10 Armageddon, worth a lot against the Reaper and the last door.",
+          "One guide says you also have to use a support skill once in this fight."
+        ],
+        "fights": [
+          {
+            "enemy": "Hanged Man (Vision Quest)",
+            "tip": "18,000 HP. It floats and cannot be hit until all three statues are gone. The left one ignores fire, the middle one ice, the right one electricity, and almighty does little to them. Then hit the boss hard while it is on the ground. Keep an Attack Mirror up against Akasha Arts and God's Hand."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Victory Cry",
+            "where": "Hanged Man door",
+            "note": "Skill Card for your first win. Second win: Ruby x20, later wins Ruby x5.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "The last door: Margaret",
+        "title": "Power door",
         "do": [
-          "It appears once all other doors are done, and you can win only once per playthrough.",
-          "She has 30,000 HP, and she changes her style every 10 turns: physical skills, ailments, magic of one element, charged attacks, then a mix.",
-          "Aim for 5,000 damage in every 10 turns.",
-          "Too little ends the fight, and so does turn 50."
+          "Your level, Personas and items are fixed here, so you can do this door at any level. Losing is not a game over.",
+          "Your party is fixed: Shinjiro, Yukari and Mitsuru. The guardians only wait until you hit them."
+        ],
+        "fights": [
+          {
+            "enemy": "Power Guardians (Vision Quest)",
+            "tip": "Three of them with 4,000 HP each. They ignore all magic. Each hit changes how they react to Slash, Strike and Pierce, so test before the big attack. One All-Out Attack on all three usually ends the fight."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "What the guardians are weak to",
+            "answer": [
+              "Hit one with a normal Slash attack.",
+              "If it absorbs Slash: it is weak to Strike now. Knock it down with Shinjiro or with Akasha Arts from Abaddon.",
+              "If Slash does nothing: Strike heals it, Pierce does normal damage. Hit again to change it.",
+              "If Slash does normal damage: Strike does nothing and Pierce heals it. Hit again to change it."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Power Charge",
+            "where": "Power door",
+            "note": "Skill Card for your first win. Second win: King of Swords x10, third: Queen of Swords x10, then Snuff Soul.",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "Rules against Margaret",
+        "title": "Magic door",
         "do": [
-          "No Omnipotent Orb and no Infinity.",
+          "Your level, Personas and items are fixed here, so you can do this door at any level. Losing is not a game over.",
+          "Your party is fixed: Yukari, Junpei and Mitsuru."
+        ],
+        "fights": [
+          {
+            "enemy": "Magic Guardians (Vision Quest)",
+            "tip": "Three of them. Physical attacks do nothing. Do not attack them, let them kill themselves with their own reflected light spells. Around turn 10 comes an attack for 9,999 damage, so do not lose a turn."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "How to win",
+            "answer": [
+              "Switch to Raphael, who reflects light.",
+              "Use Makarakarn every turn while the others guard.",
+              "Go on until all three have fallen to their own Hamaon."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Mind Charge",
+            "where": "Magic door",
+            "note": "Skill Card for your first win. Second win: King of Wands x10, third: Queen of Wands x10, then Snuff Soul.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Resistance door",
+        "do": [
+          "Your level, Personas and items are fixed here, so you can do this door at any level. Losing is not a game over.",
+          "Your party is fixed: Akihiko, Yukari and Mitsuru."
+        ],
+        "fights": [
+          {
+            "enemy": "Resistance Guardians (Vision Quest)",
+            "tip": "Three of them with 10,000 HP each, so normal attacks take too long. Only the red one has a weakness. Two All-Out Attacks at the right time win the fight. On turn 11 comes an attack for 9,999 damage."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "The two turns that count",
+            "answer": [
+              "Keep the red guardian down with wind.",
+              "Do not guard on turn 4 and turn 10. The other two then miss and fall over. Use the All-Out Attack each time.",
+              "Do not remove buffs or debuffs, so no Dekaja and no Dekunda.",
+              "Do not cure poison. Both mistakes bring an attack for 9,999 damage."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Enduring Soul",
+            "where": "Resistance door",
+            "note": "Skill Card for your first win. Second win: King of Cups x10, third: Queen of Cups x10, then Snuff Soul.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Speed door",
+        "do": [
+          "Your level, Personas and items are fixed here, so you can do this door at any level. Losing is not a game over.",
+          "You fight alone. Being knocked down loses the fight, and so does turn 10."
+        ],
+        "fights": [
+          {
+            "enemy": "Speed Guardian (Vision Quest)",
+            "tip": "About 2,400 HP. Its first move shows which of four fixed orders follows. Hit the weak spot of the turn, and end the turn on a Persona that is safe against its next move."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Order of its weak spots after the first move",
+            "answer": [
+              "Life Drain: Slash, Strike, Pierce, fire, ice, electricity, wind.",
+              "Mind Charge: fire, ice, electricity, wind, Slash, Strike, Pierce.",
+              "Power Charge: Pierce, Strike, Slash, wind, electricity, ice, fire.",
+              "Spirit Drain: wind, electricity, ice, fire, Pierce, Strike, Slash."
+            ]
+          },
+          {
+            "where": "What it is weak to after each of its attacks",
+            "answer": [
+              "After ice: fire. After fire: ice. After wind: electricity. After electricity: wind.",
+              "After Primal Force: Slash. After Brave Blade: Strike. After God's Hand: Pierce."
+            ]
+          },
+          {
+            "where": "Which Persona has which attack",
+            "answer": [
+              "Narcissus: Slash. Saki Mitama: Strike. Mothman: Pierce.",
+              "Pyro Jack: fire. Jack Frost: ice. High Pixie: electricity. Sarasvati: wind."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Spell Master",
+            "where": "Speed door",
+            "note": "Skill Card for your first win. Second win: King of Coins x10, third: Queen of Coins x10, then Snuff Soul.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Luck door",
+        "do": [
+          "Your level, Personas and items are fixed here, so you can do this door at any level. Losing is not a game over.",
+          "You fight alone. It can hit you first with an instant kill. Then try again."
+        ],
+        "fights": [
+          {
+            "enemy": "Luck Guardian (Vision Quest)",
+            "tip": "Nothing works until it counts. Guard until then. The right spell wins at once."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "What the number means",
+            "answer": [
+              "It says 1: use Mudoon with Pyro Jack.",
+              "It says 2: use Hamaon with Jack Frost."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Arms Master",
+            "where": "Luck door",
+            "note": "Skill Card for your first win. Second win: Homunculus x20, third: Homunculus x5, then Snuff Soul.",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Pandora's Door",
+        "do": [
+          "This door appears once all other doors are done. You can win only once per playthrough. Go in at level 99 with any three friends.",
+          "Do not equip the Omnipotent Orb on anybody and do not use Infinity. Both mean instant defeat.",
           "Use Armageddon only if it finishes her, so at 10,000 HP or less.",
-          "Breaking a rule means instant defeat.",
-          "Blocking or absorbing her attacks is fine, but do not reflect them: that heals her."
+          "Aim for 5,000 damage in every 10 turns. Too little ends the fight, and so does turn 50.",
+          "Blocking or absorbing her attacks is fine. Do not reflect them, because that heals her.",
+          "Finish her before turn 41. After that she can heal herself completely."
+        ],
+        "fights": [
+          {
+            "enemy": "Margaret (Vision Quest)",
+            "tip": "30,000 HP and two actions per turn. Light and dark never work. Before her first move nothing else is blocked, so hit hard right away. Turns 11 to 20 are the best time for big damage. Scan her after every Persona change and save the Armageddon item for the end."
+          }
+        ],
+        "puzzles": [
+          {
+            "where": "Her style changes every 10 turns",
+            "answer": [
+              "Turns 1 to 10: physical skills. The four elements do nothing, and the type she used last heals her. Use one of the other two physical types.",
+              "Turns 11 to 20: ailments. Everything except light and dark works.",
+              "Turns 21 to 30: one element. Only one element works: fire after ice, ice after fire, electricity after wind, wind after electricity.",
+              "Turns 31 to 40: charged attacks. Guard after Power Charge and Mind Charge, and cure Fear at once.",
+              "Turns 41 to 50: a mix, with full healing."
+            ]
+          }
+        ],
+        "loot": [
+          {
+            "what": "Jade Bookmark",
+            "where": "Pandora's Door",
+            "note": "For winning. It has no use.",
+            "kind": "item"
+          }
         ]
-      },
-      {
-        "title": "Beating Margaret",
-        "do": [
-          "Go in at level 99.",
-          "Light and Dark never work.",
-          "Turns 11 to 20 are the best time for big damage, because nothing else is blocked then.",
-          "Finish her before turn 41, because she can heal herself completely after that."
-        ]
-      }
-    ],
-    "loot": [
-      {
-        "where": "Priestess door",
-        "what": "Absorb Slash",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Empress and Emperor door",
-        "what": "Absorb Strike",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Hierophant door",
-        "what": "Absorb Pierce",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Lovers door",
-        "what": "Absorb Fire",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Chariot and Justice door",
-        "what": "Absorb Ice",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Hermit door",
-        "what": "Absorb Elec",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Fortune and Strength door",
-        "what": "Absorb Wind",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Hanged Man door",
-        "what": "Victory Cry",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Power door",
-        "what": "Power Charge",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Magic door",
-        "what": "Mind Charge",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Resistance door",
-        "what": "Enduring Soul",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Speed door",
-        "what": "Spell Master",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
-      },
-      {
-        "where": "Luck door",
-        "what": "Arms Master",
-        "note": "Skill Card for your first win.",
-        "kind": "item"
       }
     ],
     "tips": [
-      "Save before every door.",
-      "In New Game Plus the hall is open early, but the party starts at low level again and the rematches stay just as strong."
+      "After the Priestess you can do the doors in any order. Save before each one.",
+      "On Beginner or Easy, playing a trial door can switch the difficulty to Normal once you save. Check it afterwards."
     ]
   }
 ]

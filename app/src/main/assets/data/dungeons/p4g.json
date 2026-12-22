@@ -460,6 +460,10 @@
       },
       {
         "title": "Bath 3: event floor",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "This floor always looks the same. An event starts in the first room, close to where you arrive.",
           "Go round the west side and through the door on the east to reach the stairs. Pick up the fixed chests on the way.",
@@ -538,6 +542,10 @@
       },
       {
         "title": "Bath 7: mini-boss",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "This floor always looks the same. Go round the ring to its south door. The mini-boss stands in the middle.",
           "The stairs are at the bottom right behind it.",
@@ -629,6 +637,10 @@
       },
       {
         "title": "Bath 11: boss",
+        "floors": [
+          11,
+          11
+        ],
         "do": [
           "Bring Chie for Ice and Yukiko for Fire. The two helpers are weak to one element each.",
           "Do not use Electricity on the boss, it heals him.",
@@ -643,6 +655,10 @@
       },
       {
         "title": "Come back: optional boss on Bath 11 (from 6/7)",
+        "floors": [
+          11,
+          11
+        ],
         "do": [
           "You have to climb all floors again.",
           "Accept the requests from 6/5 to 6/9 first. All of their items drop on the way up.",
@@ -1055,6 +1071,10 @@
       },
       {
         "title": "Chapter 3: broken corridors",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "This floor always looks the same. The corridors seem to stop, but the dead ends move you.",
           "Work your way up piece by piece to the stairs in the top left corner of the map.",
@@ -1106,7 +1126,7 @@
           {
             "what": "Leaf Pochette",
             "where": "Dropped by Blind Cupid, Chapters 2 to 4",
-            "note": "Request Carbon Copy, Part 2, from 8/22. Reward: 3 Macca Leaves.",
+            "note": "Request Carbon Copy, Part 2, from 8/22. Reward: 3 Macca Leaf.",
             "kind": "item"
           },
           {
@@ -1119,6 +1139,10 @@
       },
       {
         "title": "Chapter 7: turning crossroads",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "This floor always looks the same: a grid of crossroads. The middle of each crossing turns your view.",
           "Keep left and go up to the top left corner, then east along the top corridor. The mini-boss door is on its north side.",
@@ -1191,6 +1215,10 @@
       },
       {
         "title": "Chapter 10: boss",
+        "floors": [
+          10,
+          10
+        ],
         "do": [
           "The door only opens with the Orb of Darkness from Chapter 7.",
           "Bring the Royal Jelly and Sedatives. Give the Bravery Vessel to your healer.",
@@ -1213,6 +1241,10 @@
       },
       {
         "title": "Come back: optional boss in Chapter 10 (from 8/13)",
+        "floors": [
+          10,
+          10
+        ],
         "do": [
           "Climb all chapters again. The trick floors work as before.",
           "Accept the requests from 8/22 and 9/20 first, so that you make this trip only once.",
@@ -1272,6 +1304,10 @@
       },
       {
         "title": "B1F and B2F",
+        "floors": [
+          1,
+          2
+        ],
         "do": [
           "Random floors. Easy to knock down: Source Basalt and Inviting Nyogo (Fire), Flattering Hablerie and Mighty Beast (Ice), Insolent Basalt (Wind).",
           "Many Shadows throw one element back: Source Basalt Ice, Inviting Nyogo Wind, Flattering Hablerie Fire, Insolent Basalt Electricity. Check with the analysis first.",
@@ -1349,6 +1385,10 @@
       },
       {
         "title": "B3F",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "Random floor. Easy: Flowing Sand and Red Sigil (Ice), Shallow Okina (Electricity), Dogmatic Tower (Wind).",
           "Weapons and Electricity come back from Power Castle. Use Wind.",
@@ -1389,6 +1429,10 @@
       },
       {
         "title": "B4F: locked door",
+        "floors": [
+          4,
+          4
+        ],
         "do": [
           "This floor always looks the same. You arrive on the left side.",
           "The locked door in the main corridor needs a card that you do not have yet.",
@@ -1398,6 +1442,10 @@
       },
       {
         "title": "B5F",
+        "floors": [
+          5,
+          5
+        ],
         "do": [
           "Random floor. Easy: Wild Drive (Electricity), Chaos Fuzz (Fire), Fierce Cyclops (weapons), Mind Dice and World Balance (Light or Dark).",
           "All elements heal Fierce Cyclops. Weapons knock it down.",
@@ -1420,6 +1468,10 @@
       },
       {
         "title": "B6F: Research Card",
+        "floors": [
+          6,
+          6
+        ],
         "do": [
           "This floor always looks the same. You arrive at the top.",
           "Go down the right side, then west along the bottom corridor to the chest in the far bottom left corner.",
@@ -1462,6 +1514,10 @@
       },
       {
         "title": "Back up to B4F: mini-boss",
+        "floors": [
+          4,
+          4
+        ],
         "do": [
           "Open the locked door with the Research Card. The mini-boss waits in the room at the lower right.",
           "Take the Leader Card from the chest behind it.",
@@ -1484,6 +1540,10 @@
       },
       {
         "title": "B6F again, B7F and B8F",
+        "floors": [
+          6,
+          8
+        ],
         "do": [
           "Open the door on B6F with the Leader Card. One chest stands in the room beside the stairs.",
           "B7F and B8F are random. Hell Knight, Wicked Turret and Mind Dice give the best experience.",
@@ -1521,6 +1581,10 @@
       },
       {
         "title": "B9F: boss",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "Your own Persona should have no weakness. The boss uses all elements and goes for weak points.",
           "Do not rely on Fire, the boss resists it.",
@@ -1535,6 +1599,10 @@
       },
       {
         "title": "Come back: optional boss on B9F (from 10/6)",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "It appears after the rescue. You have to go down from B1F again.",
           "Some guides give 10/12 as the first day. If it is not there yet, wait a few days.",
@@ -1582,7 +1650,7 @@
       "Physical and elemental skills for everyone. No single element works on every floor",
       "Magic Mirrors, or Makarakarn on your Persona, for the bosses on 7F and 10F",
       "Coloured Paprika from the garden. Each one makes the whole team resist one element for three turns",
-      "Macca Leaves, Revival Beads and SP items"
+      "Macca Leaf, Revival Beads and SP items"
     ],
     "steps": [
       {
@@ -1874,7 +1942,7 @@
     "bring": [
       "Amrita Soda and Sedatives against confusion and Fear, and Mouthwash against silence",
       "Several Goho-M. You need one after World 6",
-      "Soma, Macca Leaves and Revival Beads for two bosses in a row",
+      "Soma, Macca Leaf and Revival Beads for two bosses in a row",
       "Attacks that hit all enemies, and one very strong physical skill"
     ],
     "steps": [
@@ -1888,6 +1956,11 @@
       },
       {
         "title": "Magatsu Inaba 1",
+        "floors": [
+          1,
+          1
+        ],
+        "zone": "Magatsu Inaba",
         "do": [
           "Walk through to the next floor. Easy to knock down: Agitating Hablerie (Fire), Jupiter Eagle (Electricity), Infinite Sand (Wind), Great King (Light).",
           "Vehement Idol throws Ice and Light back. Use Dark: the fight ends at once.",
@@ -1918,6 +1991,11 @@
       },
       {
         "title": "Magatsu Inaba 2: the hole",
+        "floors": [
+          2,
+          2
+        ],
+        "zone": "Magatsu Inaba",
         "do": [
           "The way north-west is closed.",
           "Look at the hole in the middle of the floor and jump in. It leads to Magatsu Mandala."
@@ -1938,6 +2016,7 @@
           1,
           2
         ],
+        "zone": "Magatsu Mandala",
         "do": [
           "Random floors. Easy: King Castle (Fire), Fanatic Tower (Ice), Amorous Snake (Ice or Dark), Nemean Beast (Dark), Sleeping Table (Fire or Dark).",
           "Open every chest here, because in World 3 you should leave them closed.",
@@ -1985,6 +2064,11 @@
       },
       {
         "title": "Mandala, World 3: do not touch anything",
+        "floors": [
+          3,
+          3
+        ],
+        "zone": "Magatsu Mandala",
         "do": [
           "If you touch a Shadow or fight one, you are sent back. Wait until the path is free.",
           "Shadows can also jump out of normal chests, so leave those closed.",
@@ -2013,6 +2097,7 @@
           4,
           5
         ],
+        "zone": "Magatsu Mandala",
         "do": [
           "Random floors. Easy: Brilliant Cyclops and Conceited Panzer (Ice), Slaughter Drive (Electricity or Wind), Reformed Okina (Fire), Harmony Giant (weapons).",
           "Death Dice has only 44 HP and gives 4,440 experience. One hit is enough.",
@@ -2047,6 +2132,11 @@
       },
       {
         "title": "Mandala, World 6: mini-boss",
+        "floors": [
+          6,
+          6
+        ],
+        "zone": "Magatsu Mandala",
         "do": [
           "A spiral path leads to the mini-boss in the middle.",
           "First collect 1 Orichalcum and 3 Golden Chains. Two January requests need them. Otherwise you lose a day in January.",
@@ -2079,6 +2169,11 @@
       },
       {
         "title": "Back to Magatsu Inaba 2",
+        "floors": [
+          2,
+          2
+        ],
+        "zone": "Magatsu Inaba",
         "do": [
           "Leave with a Goho-M, save, and go back in at Magatsu Inaba 2.",
           "The way north-west is open now and leads to the last floor.",
@@ -2129,7 +2224,7 @@
       "Nothing from your bag comes with you. Only levels, Personas and skills count",
       "Yukiko and Naoto are the best team here: Fire, Light and Dark work on many Shadows",
       "A Persona with Almighty magic, one that blocks physical attacks, and a skill that cures ailments of the whole team",
-      "Victory Cry or a similar skill, if you have it. It refills SP after a fight"
+      "A skill that restores SP, if you have a Persona with one"
     ],
     "steps": [
       {
@@ -2152,7 +2247,7 @@
           "Here you can save, use the Velvet Room, get healed by the fox and change your party. You can only do that here.",
           "Your equipment and items are swapped for special ones that only work here. Your own things come back when you leave.",
           "Goho-M and Traesto do not work inside. Use a Sacred Branch to come back to the entrance.",
-          "Put your three fighters in the party now. Check that no two of them have the same weakness."
+          "Put your three fighters in the party now. You cannot change them on the floors."
         ],
         "rest": "Entrance: save point, Velvet Room and fox"
       },
@@ -2190,16 +2285,22 @@
             "kind": "chest"
           },
           {
-            "what": "Sorrow Stone",
-            "where": "Locked chests on floor 2",
-            "note": "Gives 14 SP on every turn of the wearer.",
-            "kind": "locked"
+            "what": "Suffering Stone",
+            "where": "Chests from floor 2 to floor 9",
+            "note": "Accessory that gives 18 SP on every turn of the wearer. The one you start with gives only 8.",
+            "kind": "chest"
           },
           {
-            "what": "Love Stone",
-            "where": "Locked chests on floors 3 and 4",
-            "note": "Gives 16 SP on every turn of the wearer.",
-            "kind": "locked"
+            "what": "Sentou Petal",
+            "where": "Chests from floor 1 to floor 4",
+            "note": "Gives 50 SP to every ally. Save some for the last boss.",
+            "kind": "chest"
+          },
+          {
+            "what": "Sacred Branch",
+            "where": "Chests from floor 1 to floor 7",
+            "note": "The only way back to the entrance.",
+            "kind": "key"
           }
         ]
       },
@@ -2270,7 +2371,7 @@
           "Also always the same, with ropes and no visible Shadows.",
           "Go south and west. The rope near the stairs brings the mini-boss. The stairs are just east of him.",
           "The chests on the right side of the map are off the path. Take them before the last rope if your HP is good.",
-          "You need at least two or three Breakers of the same element for this fight."
+          "You need Breaker items or a Break skill such as Fire Break here. Shadows on the floors before drop Breakers."
         ],
         "fights": [
           {
@@ -2319,7 +2420,7 @@
           },
           {
             "what": "Sentou Fruit",
-            "where": "Dropped by Shadows and in chests",
+            "where": "Found in this dungeon only",
             "note": "Fills all HP and SP of one ally. Save them for the second boss.",
             "kind": "item"
           }
@@ -2351,7 +2452,7 @@
       "Level up and fuse before 2/13. Once you are inside, only levels, Personas and skills count.",
       "Take all Chest Keys you see in Shuffle Time and use them here. They are gone when you leave.",
       "Nothing you find can be taken out, so use every item before the end.",
-      "Do not come here to train. The Shadows give little experience and every fight costs SP."
+      "Do not stay here to train. Every fight costs half of your SP, and that costs more than the experience is worth."
     ]
   },
   {
@@ -2398,7 +2499,7 @@
           {
             "what": "Orb of Sight",
             "where": "Velvet Room, 3/20",
-            "note": "You need it at the end of the last fight.",
+            "note": "You cannot reach the dungeon without this visit.",
             "kind": "key"
           }
         ]
@@ -2471,6 +2572,10 @@
       },
       {
         "title": "Path 3: mini-boss",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "This floor always looks the same. Follow the corridor round to the door on the north side. The mini-boss stands in the middle room.",
           "The stairs are behind it: north corridor, then west and down the left side.",
@@ -2530,6 +2635,10 @@
       },
       {
         "title": "Path 6: mini-boss",
+        "floors": [
+          6,
+          6
+        ],
         "do": [
           "This floor always looks the same. Go west and down the left side, then through the door on the east to the mini-boss.",
           "Leave the room by its east door, go down the right side and west to the stairs.",
@@ -2571,6 +2680,10 @@
       },
       {
         "title": "Path 9: last boss",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "Be around level 85 and bring healing items. Two fights follow, and what you do in the last turns of the first one counts for the second.",
           "Do not use Electricity in the second fight. It heals the boss."

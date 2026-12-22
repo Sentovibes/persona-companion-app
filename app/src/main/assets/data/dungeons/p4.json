@@ -914,6 +914,10 @@
       },
       {
         "title": "Chapter 3: moving spots",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "At first there seems to be no way on. Certain spots on the floor move you to another place.",
           "Some spots bring you forward and some bring you back. Watch the map after each one.",
@@ -976,13 +980,17 @@
           {
             "what": "Leaf Pochette",
             "where": "Dropped by Blind Cupid, Chapters 3 and 4",
-            "note": "Request Carbon Copy, Part 2, from 8/22. Reward: 3 Macca Leaves.",
+            "note": "Request Carbon Copy, Part 2, from 8/22. Reward: 3 Macca Leaf.",
             "kind": "item"
           }
         ]
       },
       {
         "title": "Chapter 7: turning crossroads",
+        "floors": [
+          7,
+          7
+        ],
         "do": [
           "The crossroads can turn you round. Do not run through the middle of a crossing, and check your direction after each one.",
           "The mini-boss waits deep at the back behind an ornate door.",
@@ -1099,7 +1107,7 @@
       "Missing 8/12 ends the game.",
       "The colour of the wall the boss puts up shows which element it uses next.",
       "On rainy days other Shadows appear that heal from or throw back almost everything. Each has one weak element: Ice for Rainy Castle and Rainy Brother 2, Electricity for Rainy Sister 2, Fire for Rainy Pot.",
-      "The fox at the entrance restores SP for money, and Teddie takes you to the highest chapter you have reached."
+      "The fox at the entrance restores SP for money, and Rise takes you to the highest chapter you have reached."
     ]
   },
   {
@@ -1132,6 +1140,10 @@
       },
       {
         "title": "B1F and B2F",
+        "floors": [
+          1,
+          2
+        ],
         "do": [
           "Random floors. Easy to knock down: Constancy Relic and Inviting Nyogo (Fire), Flattering Hablerie (Ice), Insolent Basalt (Electricity).",
           "Source Basalt falls to Hama.",
@@ -1166,6 +1178,10 @@
       },
       {
         "title": "B3F",
+        "floors": [
+          3,
+          3
+        ],
         "do": [
           "Random floor. Easy: Red Sigil (Ice), Shallow Okina and Dismayed Panzer (Electricity).",
           "Never use elements on Flowing Sand. All four come back. Use weapons, it gives 2,110 experience.",
@@ -1196,12 +1212,20 @@
       },
       {
         "title": "B4F: locked door",
+        "floors": [
+          4,
+          4
+        ],
         "do": [
           "You cannot open this door yet. Take the stairs and go on down to B6F."
         ]
       },
       {
         "title": "B5F and B6F: Research Card",
+        "floors": [
+          5,
+          6
+        ],
         "do": [
           "Easy on these floors: Wild Drive and Mach Wheel (Electricity), Mighty Beast and Fail Gene (Ice), World Balance (Light or Dark).",
           "Hit Chaos Fuzz with weapons only. Every spell comes back.",
@@ -1252,6 +1276,10 @@
       },
       {
         "title": "Back up to B4F: mini-boss",
+        "floors": [
+          4,
+          4
+        ],
         "do": [
           "The Research Card opens the locked door.",
           "The chest behind the mini-boss holds the Leader Card for the door on B6F."
@@ -1273,6 +1301,10 @@
       },
       {
         "title": "B6F again, B7F and B8F",
+        "floors": [
+          6,
+          8
+        ],
         "do": [
           "The Leader Card opens the door on B6F. Go on down.",
           "Random floors with the best experience: Order Giant (4,120), Hell Knight (3,510) and Wicked Turret (3,480).",
@@ -1321,6 +1353,10 @@
       },
       {
         "title": "B9F: boss",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "Bring a Persona without any weakness. The boss uses all elements and goes for weak points.",
           "Do not rely on Fire, the boss resists it."
@@ -1334,6 +1370,10 @@
       },
       {
         "title": "Come back: optional boss on B9F (from 10/6)",
+        "floors": [
+          9,
+          9
+        ],
         "do": [
           "It appears after the rescue, on the lowest floor. You have to go down from B1F again.",
           "Accept the requests from 9/29 to 10/9 first. Their items drop on the way down.",
@@ -1383,7 +1423,7 @@
     ],
     "tips": [
       "Missing 10/5 ends the game.",
-      "The fox at the entrance restores SP for money, and Teddie takes you to the lowest floor you have reached.",
+      "The fox at the entrance restores SP for money, and Rise takes you to the lowest floor you have reached.",
       "On rainy days other Shadows appear. Rainy Brother 1 falls to Electricity only, Rainy Sister 1 and Raindrop Musha to Fire, Rainbow Twins to Ice.",
       "Hama and Mudo skills save many turns here. A lot of Shadows are weak to Light or Dark."
     ]
@@ -1404,7 +1444,7 @@
     "bring": [
       "Skills of every element. No single one works on every floor",
       "Magic Mirrors, or Makarakarn on your Persona, for the bosses on 7F and 10F",
-      "Macca Leaves, Revival Beads and SP items, or money for the fox"
+      "Macca Leaf, Revival Beads and SP items, or money for the fox"
     ],
     "steps": [
       {
@@ -1644,7 +1684,7 @@
     ],
     "tips": [
       "Missing 11/20 ends the game.",
-      "The fox at the entrance restores SP for money, and Teddie takes you to the highest floor you have reached.",
+      "The fox at the entrance restores SP for money, and Rise takes you to the highest floor you have reached.",
       "On rainy days Raindrop Castle and Rain Wind Musha appear. Use only Wind on the Castle. Fire and Electricity come back from the Musha.",
       "A Persona that blocks Light and one that blocks Dark keep you alive here. Several Shadows can kill you with one spell."
     ]
@@ -1666,7 +1706,7 @@
     "bring": [
       "Amrita Soda and Sedatives against confusion and Fear, and Mouthwash against silence",
       "A Goho-M, so that you can go out and heal before the last floor",
-      "Macca Leaves, Revival Beads and SP items for two bosses in a row",
+      "Macca Leaf, Revival Beads and SP items for two bosses in a row",
       "Attacks that hit all enemies, and one very strong physical skill"
     ],
     "steps": [
@@ -1683,6 +1723,7 @@
           1,
           2
         ],
+        "zone": "Magatsu Inaba",
         "do": [
           "Easy to knock down: Agitating Hablerie (Fire), Infinite Sand and Jupiter Eagle (Electricity), Fickle Papillon (Wind), Vehement Idol (Fire).",
           "Do not use Wind on Jupiter Eagle. It heals from it.",
@@ -1718,6 +1759,7 @@
           1,
           2
         ],
+        "zone": "Magatsu Mandala",
         "do": [
           "Easy: King Castle (Light or Dark), Great King (Wind), Pistil Mother and Fanatic Tower (Electricity), Amorous Snake (Ice), Yearning Pot (Light).",
           "Light and Dark come back from Great King. Weapons do nothing to King Castle.",
@@ -1744,6 +1786,11 @@
       },
       {
         "title": "Mandala, World 3: mini-boss",
+        "floors": [
+          3,
+          3
+        ],
+        "zone": "Magatsu Mandala",
         "do": [
           "Reach the end without letting the Shadows catch you. A fight can send you back to the entrance.",
           "The sealed way at the end is a trap, and the mini-boss attacks."
@@ -1761,6 +1808,7 @@
           4,
           5
         ],
+        "zone": "Magatsu Mandala",
         "do": [
           "Easy: Judgement Sword, Reformed Okina and Silent Book (Fire), Valuing Nyogo (Ice), Happy Gene (Light or Dark), Phantom King (Light).",
           "Reformed Okina throws Ice and Wind back. Jotun of Evil throws Ice and Electricity back.",
@@ -1787,6 +1835,11 @@
       },
       {
         "title": "Mandala, World 6: mini-boss",
+        "floors": [
+          6,
+          6
+        ],
+        "zone": "Magatsu Mandala",
         "do": [
           "A spiral path leads to the mini-boss in the middle. It holds the closed way on the floor above.",
           "Best experience: Solemn Machine (13,290) and Brilliant Cyclops (6,740). Only fight the Machine with a full team.",
@@ -1884,8 +1937,8 @@
     "summary": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day.",
     "plan": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day. Use all your items and Chest Keys here.",
     "bring": [
-      "Soma, Balm of Life, Macca Leaves and Amrita Soda. There is no later use for them",
-      "Sedatives and a few Homunculus against Fear and death attacks",
+      "Soma, Balm of Life, Macca Leaf and Amrita Soda. There is no later use for them",
+      "Sedatives against Fear, and a Homunculus against death attacks if you still have one",
       "All your Chest Keys, and money for the fox",
       "A Persona that blocks physical attacks, and one without any weakness for the last boss"
     ],
@@ -1913,7 +1966,7 @@
           {
             "what": "Orb of Sight",
             "where": "Velvet Room, 3/20",
-            "note": "You need it at the end of the last fight.",
+            "note": "You cannot reach the dungeon without this visit.",
             "kind": "key"
           }
         ]
@@ -2114,7 +2167,7 @@
       "Make a separate save before 3/20. If you go home, the game ends there.",
       "Once inside you can only go back for the weapon shop and the item shop, not for anything else.",
       "Use all your Chest Keys here: there is no dungeon after this one.",
-      "Teddie takes you to the highest floor you have reached, so you can go out, save and come back."
+      "At the entrance you can pay the fox for SP. Rise takes you to the highest floor you have reached."
     ]
   }
 ]

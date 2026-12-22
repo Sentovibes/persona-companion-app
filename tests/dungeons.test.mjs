@@ -126,5 +126,6 @@ test('areas know which enemies live on their floors', () => {
     assert.deepEqual(at([5, 6], 'Magatsu Mandala'), [1, 2]);
     assert.deepEqual(at([1, 2], 'Magatsu Inaba'), [0, 2]);
     assert.deepEqual(at([3, 4]), [1, 2, 3]);
+    assert.deepEqual(at(undefined, 'Magatsu Mandala'), [1, 2, 3]);
     assert.deepEqual(plain(DungeonGuide.stepShadows(d, {}, shadows)), []);
 });

@@ -159,7 +159,7 @@
           },
           {
             "enemy": "Magic Hand",
-            "tip": "Two of them stand next to the wheel. Junpei's fire drops both, and then everything is down for an All-Out Attack."
+            "tip": "Two of them stand next to the wheel. Junpei's fire knocks both down, and then everything is down for an All-Out Attack."
           }
         ],
         "loot": [
@@ -332,7 +332,7 @@
         ],
         "do": [
           "Treasure Hand, a gold hand, appears from 23F to 41F. It gives over 800 EXP and drops an Odd Coin that sells for ¥2,500. Light knocks it down.",
-          "Heat Balance uses fire and ice. Electricity or wind drops it.",
+          "Heat Balance uses fire and ice. Electricity or wind knocks it down.",
           "Major Arcana cards can now appear in Shuffle Time. Their bonus lasts until you leave Tartarus.",
           "Take Major Arcana cards when you see them. Once the limit for the night is full, an Arcana Burst lifts all other cards by one rank."
         ],
@@ -386,7 +386,7 @@
           },
           {
             "enemy": "Lightning Eagle",
-            "tip": "Yukari can drop both eagles with Garu or her bow. They answer with electricity, so watch her HP and heal early."
+            "tip": "Yukari can knock down both eagles with Garu or her bow. They answer with electricity, so watch her HP and heal early."
           }
         ],
         "loot": [
@@ -452,7 +452,7 @@
         "fights": [
           {
             "enemy": "Heretic Magus",
-            "tip": "Akihiko drops it with Zio. It uses electricity and wind on the whole party, so do not bring a Persona that fears either. Keep your own wind for other fights."
+            "tip": "Akihiko knocks it down with Zio. It uses electricity and wind on the whole party, so do not bring a Persona that fears either. Keep your own wind for other fights."
           },
           {
             "enemy": "Grievous Table",
@@ -464,7 +464,7 @@
           },
           {
             "enemy": "Slaughter Twins",
-            "tip": "Akihiko's Mazio or a light spell drops both at once. They use dark magic on everyone."
+            "tip": "Akihiko's Mazio or a light spell knocks both down at once. They use dark magic on everyone."
           }
         ],
         "loot": [
@@ -499,7 +499,7 @@
           "Phantom Mage can kill at once with Mudo. Drop it with light before its turn, or keep a Persona that blocks dark.",
           "If the protagonist falls, the game is over. A Homunculus takes one such hit for you.",
           "Dancing Hand freezes with ice and falls to fire. Soul Dancer drains HP and falls to wind.",
-          "Venus Eagle gives the most EXP of the normal Shadows here. Pierce or ice drops it.",
+          "Venus Eagle gives the most EXP of the normal Shadows here. Pierce or ice knocks it down.",
           "A tougher Enslaved Beast with 940 HP can be in one group. It uses strong electricity and falls to fire."
         ],
         "fights": [
@@ -665,7 +665,7 @@
         "fights": [
           {
             "enemy": "Servant Tower",
-            "tip": "Never aim electricity at it, the tower throws it back. That includes Mazio. Fire and light do nothing. Your dark Persona drops it once the cupids are gone."
+            "tip": "Never aim electricity at it, the tower throws it back. That includes Mazio. Fire and light do nothing. Your dark Persona knocks it down once the cupids are gone."
           },
           {
             "enemy": "Enslaved Cupid",
@@ -698,7 +698,7 @@
           "Someone waits on 50F from 6/18 to 7/6. Fuuka tells you when you are close. Explore the whole floor until you find the person.",
           "Precious Hand, the gold hand from 44F to 68F, gives over 2,000 EXP. It has no weakness, so use your best single attacks.",
           "Maniacal Book buffs the group. Burn it first, light does nothing to it.",
-          "Crying Table from 52F poisons and charms. Ice drops it."
+          "Crying Table from 52F poisons and charms. Ice knocks it down."
         ],
         "loot": [
           {
@@ -750,7 +750,7 @@
           },
           {
             "enemy": "Profligate Gigas",
-            "tip": "Yukari's wind drops both helpers. Do that first every round so that the All-Out Attack also hurts the Lady. Left alone they buff each other and hit hard."
+            "tip": "Yukari's wind knocks down both helpers. Do that first every round so that the All-Out Attack also hurts the Lady. Left alone they buff each other and hit hard."
           }
         ],
         "loot": [
@@ -790,7 +790,7 @@
         "fights": [
           {
             "enemy": "Lustful Snake B",
-            "tip": "It charms the party and lowers defense before it uses fire on everyone. Freeze and drop it with ice, never use fire. Carry two or three cures for Charm."
+            "tip": "It charms the party and lowers defense before it uses fire on everyone. Freeze it and knock it down with ice, never use fire. Carry two or three cures for Charm."
           }
         ],
         "loot": [
@@ -1000,7 +1000,7 @@
         "fights": [
           {
             "enemy": "Wild Drive B",
-            "tip": "Electricity drops it every turn. Its Mabufula hits everybody and hurts Akihiko most, so heal him first."
+            "tip": "Electricity knocks it down every turn. Its Mabufula hits everybody and hurts Akihiko most, so heal him first."
           }
         ],
         "loot": [
@@ -1061,7 +1061,7 @@
         "fights": [
           {
             "enemy": "Ochlocratic Sand",
-            "tip": "Three of them. Fire comes back at you, electricity and wind do nothing. Mitsuru and an ice Persona drop all three, then use the All-Out Attack. They confuse the party and use Slash and fire on everyone, so give Mitsuru some fire protection."
+            "tip": "Three of them. Fire comes back at you, electricity and wind do nothing. Mitsuru and an ice Persona knock down all three, then use the All-Out Attack. They confuse the party and use Slash and fire on everyone, so give Mitsuru some fire protection."
           }
         ],
         "loot": [
@@ -1090,7 +1090,7 @@
           "The first person waits on 79F from 8/3 to 8/5.",
           "A Monad Door waits on 80F. Clear it once to get Request 37, see the Monad Doors guide.",
           "Lustful Snake charms and drinks up wind. Mach Wheel ignores Strike and falls to electricity.",
-          "Devoted Cupid heals the group and confuses you. Fire or ice drops it."
+          "Devoted Cupid heals the group and confuses you. Fire or ice knocks it down."
         ],
         "loot": [
           {
@@ -1124,11 +1124,11 @@
           },
           {
             "enemy": "Heat Overseer",
-            "tip": "Akihiko or Yukari drops it. Fire and ice heal it, so do not use an ice attack that hits all enemies."
+            "tip": "Akihiko or Yukari knocks it down. Fire and ice heal it, so do not use an ice attack that hits all enemies."
           },
           {
             "enemy": "Sky Overseer",
-            "tip": "Mitsuru or a fire Persona drops it. Electricity and wind heal it, so single attacks are safer than Mazionga or Magarula."
+            "tip": "Mitsuru or a fire Persona knocks it down. Electricity and wind heal it, so single attacks are safer than Mazionga or Magarula."
           }
         ],
         "loot": [
@@ -1175,7 +1175,7 @@
           "The second person waits on 84F from 8/3 to 8/5.",
           "A tougher Jotun of Power with 2,100 HP can appear on these floors. It drops Black Quartz.",
           "Dogmatic Tower raises Makarakarn, which throws magic back. Use Strike on it.",
-          "Avenger Knight from 85F gives the best EXP of the normal Shadows. Fire or light drops it."
+          "Avenger Knight from 85F gives the best EXP of the normal Shadows. Fire or light knocks it down."
         ],
         "fights": [
           {
@@ -1253,7 +1253,7 @@
         "fights": [
           {
             "enemy": "Dependent Partner",
-            "tip": "Pierce from Yukari and Aigis drops it every turn. All magic fails, and it raises Makarakarn. Kill this one first, it heals and protects the other."
+            "tip": "Pierce from Yukari and Aigis knocks it down every turn. All magic fails, and it raises Makarakarn. Kill this one first, it heals and protects the other."
           },
           {
             "enemy": "Controlling Partner",
@@ -1317,7 +1317,7 @@
           98
         ],
         "do": [
-          "Koromaru joins on 8/8, Ken on 8/28. Koromaru's dark magic drops half of the Shadows up here.",
+          "Koromaru joins on 8/8, Ken on 8/28. Koromaru's dark magic knocks down half of the Shadows up here.",
           "Some Shadows now walk around with an ailment. An angry one attacks harder, a confused or poisoned one is an easy fight.",
           "Invaluable Hand, the gold hand from 93F to 117F, gives over 6,000 EXP. It raises Tetrakarn and Makarakarn, so test it with a weak attack first.",
           "A tougher Champion Knight can appear from 93F to 104F. It drops Black Quartz."
@@ -1325,7 +1325,7 @@
         "fights": [
           {
             "enemy": "Champion Knight B",
-            "tip": "Koromaru's dark magic drops it. Never use electricity, it heals. It resists all physical attacks and hits with strong Pierce attacks."
+            "tip": "Koromaru's dark magic knocks it down. Never use electricity, it heals. It resists all physical attacks and hits with strong Pierce attacks."
           },
           {
             "enemy": "Invaluable Hand",
@@ -1389,11 +1389,11 @@
         "fights": [
           {
             "enemy": "Venomous Magus",
-            "tip": "Akihiko drops it with electricity. Poison Mist hits everyone and its poison sticks easily: cure it at once. Fire and wind do nothing, its own fire is strong."
+            "tip": "Akihiko knocks it down with electricity. Poison Mist hits everyone and its poison sticks easily: cure it at once. Fire and wind do nothing, its own fire is strong."
           },
           {
             "enemy": "Five Fingers of Blight",
-            "tip": "Two of them. Koromaru's Maeiga drops both. They lower your attack and defense, so finish them before the magus."
+            "tip": "Two of them. Koromaru's Maeiga knocks both down. They lower your attack and defense, so finish them before the magus."
           }
         ],
         "loot": [
@@ -1480,7 +1480,7 @@
         "fights": [
           {
             "enemy": "Bloody Maria",
-            "tip": "Pierce drops her, all magic fails. Evil Smile puts Fear on the whole party. Cure it before anything else, or the crown kills everyone who is afraid."
+            "tip": "Pierce knocks her down, all magic fails. Evil Smile puts Fear on the whole party. Cure it before anything else, or the crown kills everyone who is afraid."
           },
           {
             "enemy": "Executioner's Crown",
@@ -1524,7 +1524,7 @@
         "fights": [
           {
             "enemy": "Elegant Mother B",
-            "tip": "Electricity drops it. Do not use dark, it heals. Cure Fear the same turn, because Ghastly Wail follows."
+            "tip": "Electricity knocks it down. Do not use dark, it heals. Cure Fear the same turn, because Ghastly Wail follows."
           },
           {
             "enemy": "Phantom Lord",
@@ -1716,7 +1716,7 @@
           "Greedy Shadows start here too. Fuuka announces a giant gold hand that has taken every chest of the floor.",
           "Follow it and choose left or right three times. If all three are right, you fight it and get its loot and huge EXP. If not, you still keep a few items.",
           "Fuuka learns Tartarus Search at level 64. It always finds the right way.",
-          "A tougher Hakurou Musha can appear from 119F to 131F. Light or dark drops it."
+          "A tougher Hakurou Musha can appear from 119F to 131F. Light or dark knocks it down."
         ],
         "fights": [
           {
@@ -1774,11 +1774,11 @@
         "fights": [
           {
             "enemy": "Rampaging Sand",
-            "tip": "Two of them, and every element does little. Strike drops both. They cause Fear and Confuse, so clear that first."
+            "tip": "Two of them, and every element does little. Strike knocks both down. They cause Fear and Confuse, so clear that first."
           },
           {
             "enemy": "Heartless Relic",
-            "tip": "Akihiko drops it with electricity. Its Megidola hits everyone hard and nothing blocks it, so finish it within a few turns."
+            "tip": "Akihiko knocks it down with electricity. Its Megidola hits everyone hard and nothing blocks it, so finish it within a few turns."
           },
           {
             "enemy": "Raging Turret",
@@ -1827,8 +1827,8 @@
         ],
         "do": [
           "Champion Knight from 127F heals from electricity, resists physical attacks and has no weakness. Use fire, ice, wind or dark.",
-          "Writhing Tiara throws Pierce back and weakens your party. Dark drops it.",
-          "Opulent Hand, the gold hand from 119F to 142F, gives over 8,000 EXP. Strike drops it.",
+          "Writhing Tiara throws Pierce back and weakens your party. Dark knocks it down.",
+          "Opulent Hand, the gold hand from 119F to 142F, gives over 8,000 EXP. Strike knocks it down.",
           "Request 64 wants one Sumptuous Coin from a gold hand in this block. It pays seven Topaz."
         ],
         "loot": [
@@ -1922,11 +1922,11 @@
         "fights": [
           {
             "enemy": "Elegant Mother",
-            "tip": "First target every time. Light drops it, dark heals it. Mudoon can also kill the protagonist directly."
+            "tip": "First target every time. Light knocks it down, dark heals it. Mudoon can also kill the protagonist directly."
           },
           {
             "enemy": "Order Giant B",
-            "tip": "Only ice from Mitsuru drops it. Physical attacks do little. Keep Akihiko and Yukari on support, their elements come back at them."
+            "tip": "Only ice from Mitsuru knocks it down. Physical attacks do little. Keep Akihiko and Yukari on support, their elements come back at them."
           }
         ],
         "loot": [
@@ -1963,21 +1963,21 @@
           136
         ],
         "do": [
-          "Take Mitsuru, Akihiko and Junpei. Each of them drops one of the three enemies.",
+          "Take Mitsuru, Akihiko and Junpei. Each of them knocks down one of the three enemies.",
           "Use the right order every round and end with an All-Out Attack."
         ],
         "fights": [
           {
             "enemy": "Jotun of Authority",
-            "tip": "Mitsuru's ice drops it. Slash heals it. It only uses heavy Strike attacks, some on everyone."
+            "tip": "Mitsuru's ice knocks it down. Slash heals it. It only uses heavy Strike attacks, some on everyone."
           },
           {
             "enemy": "Purging Right Hand",
-            "tip": "Akihiko's electricity drops it. Never use Strike or dark on it. It causes Poison and Distress, cure Distress at once."
+            "tip": "Akihiko's electricity knocks it down. Never use Strike or dark on it. It causes Poison and Distress, cure Distress at once."
           },
           {
             "enemy": "Subservient Left Hand",
-            "tip": "Junpei's fire drops it. Never use Pierce or light on it. It strengthens the others and weakens you, so kill it first."
+            "tip": "Junpei's fire knocks it down. Never use Pierce or light on it. It strengthens the others and weakens you, so kill it first."
           }
         ],
         "loot": [
@@ -2011,7 +2011,7 @@
         "do": [
           "The third person waits on 140F from 9/22 to 10/3.",
           "Magical Magus uses Concentrate and then Megido. Drop it with Strike before that.",
-          "Arcane Turret from 139F gives the most EXP of the normal Shadows. Electricity drops it, Slash and Pierce do nothing.",
+          "Arcane Turret from 139F gives the most EXP of the normal Shadows. Electricity knocks it down, Slash and Pierce do nothing.",
           "Good floors to reach level 45 before the next gatekeeper."
         ],
         "loot": [
@@ -2110,18 +2110,18 @@
         ],
         "do": [
           "Maiko waits on 146F from 10/21 to 11/2. If you do not bring her back, the Hanged Man link ends for this playthrough.",
-          "Visceral Maya ignores all physical attacks. Fire, ice or wind drops it.",
+          "Visceral Maya ignores all physical attacks. Fire, ice or wind knocks it down.",
           "Liberating Idol from 147F uses Fear and Ghastly Wail and throws ice back. Drop it with electricity first.",
-          "Ethereal Hand, the gold hand from here to 168F, gives over 10,000 EXP. Electricity drops it."
+          "Ethereal Hand, the gold hand from here to 168F, gives over 10,000 EXP. Electricity knocks it down."
         ],
         "fights": [
           {
             "enemy": "Reticent Checkmate",
-            "tip": "The Greedy Shadow of 145F to 168F, worth over 21,000 EXP. Electricity drops it. It uses strong wind, so protect Junpei."
+            "tip": "The Greedy Shadow of 145F to 168F, worth over 21,000 EXP. Electricity knocks it down. It uses strong wind, so protect Junpei."
           },
           {
             "enemy": "Scarlet Turret B",
-            "tip": "It throws Slash back and ignores Strike. Electricity drops it. Guard after Concentrate, its fire on everyone hurts Mitsuru most. It drops Silver Quartz."
+            "tip": "It throws Slash back and ignores Strike. Electricity knocks it down. Guard after Concentrate, its fire on everyone hurts Mitsuru most. It drops Silver Quartz."
           },
           {
             "enemy": "Liberating Idol",
@@ -2155,11 +2155,11 @@
         "fights": [
           {
             "enemy": "Pagoda of Disaster",
-            "tip": "Akihiko's fists drop it with Strike. Electricity and wind heal it. Guard after Concentrate."
+            "tip": "Akihiko's fists knock it down with Strike. Electricity and wind heal it. Guard after Concentrate."
           },
           {
             "enemy": "Tome of Persecution",
-            "tip": "Two of them raise attack, defense and accuracy of the group. Koromaru's Maeiga drops both, so do that first. Ice heals them."
+            "tip": "Two of them raise attack, defense and accuracy of the group. Koromaru's Maeiga knocks both down, so do that first. Ice heals them."
           }
         ],
         "loot": [
@@ -2185,8 +2185,8 @@
           154
         ],
         "do": [
-          "Flowing Sand throws every element back at you. Never use magic on a group with one in it. Any physical attack drops it.",
-          "Order Giant throws electricity and wind back. Ice drops it."
+          "Flowing Sand throws every element back at you. Never use magic on a group with one in it. Any physical attack knocks it down.",
+          "Order Giant throws electricity and wind back. Ice knocks it down."
         ],
         "fights": [
           {
@@ -2229,13 +2229,13 @@
         "do": [
           "The second person waits on 159F from 10/21 to 11/2.",
           "Wondrous Magus from 159F uses Concentrate and Megidola. Burn it first, ice comes back at you.",
-          "Regal Mother charms, confuses and casts Debilitate. Electricity drops it, wind heals it.",
+          "Regal Mother charms, confuses and casts Debilitate. Electricity knocks it down, wind heals it.",
           "A tougher Ruinous Idol can appear from 156F to 168F. It drops Silver Quartz."
         ],
         "fights": [
           {
             "enemy": "Ruinous Idol B",
-            "tip": "Wind drops it. Electricity and dark heal it. Its electricity hits everyone and shocks, so Yukari needs protection while she attacks."
+            "tip": "Wind knocks it down. Electricity and dark heal it. Its electricity hits everyone and shocks, so Yukari needs protection while she attacks."
           },
           {
             "enemy": "Wondrous Magus",
@@ -2263,7 +2263,7 @@
         "fights": [
           {
             "enemy": "Demented Knight",
-            "tip": "Two of them. Magarula drops both. Pierce, fire, light and dark do nothing. Guard after Concentrate, Mazionga follows. If Yukari falls, use a wind Persona yourself."
+            "tip": "Two of them. Magarula knocks both down. Pierce, fire, light and dark do nothing. Guard after Concentrate, Mazionga follows. If Yukari falls, use a wind Persona yourself."
           }
         ],
         "loot": [
@@ -2290,7 +2290,7 @@
         ],
         "do": [
           "The last person waits on 165F from 10/30 to 11/2.",
-          "Minotaur III from 162F throws light back and ignores Strike. Electricity drops it, and it gives the most normal EXP next to Mighty Cyclops.",
+          "Minotaur III from 162F throws light back and ignores Strike. Electricity knocks it down, and it gives the most normal EXP next to Mighty Cyclops.",
           "Mighty Cyclops from 164F has no weakness but only 400 HP. Hit it with your strongest attacks.",
           "Train here to about level 53 before the last two gatekeepers."
         ],
@@ -2317,11 +2317,11 @@
         "fights": [
           {
             "enemy": "Cruel Greatsword",
-            "tip": "Ken's light drops it. Slash and dark do nothing. Guard after Charge, a Slash on everyone follows."
+            "tip": "Ken's light knocks it down. Slash and dark do nothing. Guard after Charge, a Slash on everyone follows."
           },
           {
             "enemy": "Serpent of Absurdity",
-            "tip": "Mitsuru's ice drops them, so do that first. They charm, confuse, poison and steal SP. Fire heals them."
+            "tip": "Mitsuru's ice knocks them down, so do that first. They charm, confuse, poison and steal SP. Fire heals them."
           },
           {
             "enemy": "Invigorated Gigas",
@@ -2448,7 +2448,7 @@
         "fights": [
           {
             "enemy": "Curse Dice B",
-            "tip": "Wind drops it. It frightens the party and then kills everyone who is afraid with Ghastly Wail. Cure Fear in the same turn and keep a Homunculus, it also has Mudoon."
+            "tip": "Wind knocks it down. It frightens the party and then kills everyone who is afraid with Ghastly Wail. Cure Fear in the same turn and keep a Homunculus, it also has Mudoon."
           },
           {
             "enemy": "Principled Checkmate",
@@ -2484,12 +2484,12 @@
         ],
         "do": [
           "Take Koromaru and Yukari. Junpei is weak to wind, leave him out.",
-          "Level 58 is enough for a careful fight, level 62 is comfortable."
+          "Level 62 is comfortable for this fight."
         ],
         "fights": [
           {
             "enemy": "Cultist of the Storm",
-            "tip": "Koromaru drops it with dark magic. Guard after Concentrate, a strong wind attack follows. Strike and light do nothing. It also has Deathbound on everyone, so keep HP up."
+            "tip": "Koromaru knocks it down with dark magic. Guard after Concentrate, a strong wind attack follows. Strike and light do nothing. It also has Deathbound on everyone, so keep HP up."
           }
         ],
         "loot": [
@@ -2509,9 +2509,9 @@
           183
         ],
         "do": [
-          "Scarlet Turret throws Slash back and uses Concentrate before fire on everyone. Electricity drops it.",
-          "Crazy Twins throw electricity back, dark drops them.",
-          "Gracious Cupid from 182F buffs the group and charms. Strike drops it."
+          "Scarlet Turret throws Slash back and uses Concentrate before fire on everyone. Electricity knocks it down.",
+          "Crazy Twins throw electricity back, dark knocks them down.",
+          "Gracious Cupid from 182F buffs the group and charms. Strike knocks it down."
         ]
       },
       {
@@ -2527,11 +2527,11 @@
         "fights": [
           {
             "enemy": "Executive Greatsword",
-            "tip": "Junpei's fire drops it every round. Electricity heals it, light comes back at you. Kill it first."
+            "tip": "Junpei's fire knocks it down every round. Electricity heals it, light comes back at you. Kill it first."
           },
           {
             "enemy": "Merciless Judge",
-            "tip": "Slash, Strike, ice, light and dark do nothing. Pierce, fire and wind work. It freezes the party with ice on everyone and then hits with Slash. It has only 1,200 HP, so two Theurgies end it."
+            "tip": "Slash, Strike, ice, light and dark do nothing. Pierce, fire and wind work. It freezes the party with ice on everyone and then hits with Slash. It has only 1,200 HP, so save Theurgy for it."
           }
         ],
         "loot": [
@@ -2563,7 +2563,7 @@
         "fights": [
           {
             "enemy": "Jotun of Blood B",
-            "tip": "Koromaru's dark magic drops it. It uses Akasha Arts and Deathbound, so raise your defense and heal every turn. It drops Silver Quartz."
+            "tip": "Koromaru's dark magic knocks it down. It uses Akasha Arts and Deathbound, so raise your defense and heal every turn. It drops Silver Quartz."
           }
         ]
       },
@@ -2579,7 +2579,7 @@
         "fights": [
           {
             "enemy": "Resentful Surveillant",
-            "tip": "Two of them. Junpei's Slash or a Slash skill that hits everyone drops both. They use fire and dark on the whole party and lower your defense, so kill them first."
+            "tip": "Two of them. Junpei's Slash or a Slash skill that hits everyone knocks both down. They use fire and dark on the whole party and lower your defense, so kill them first."
           },
           {
             "enemy": "Chaos Panzer",
@@ -2609,7 +2609,7 @@
           192
         ],
         "do": [
-          "Immoral Snake from 189F charms and confuses the whole party. Slash or Pierce drops it, do that before anything else.",
+          "Immoral Snake from 189F charms and confuses the whole party. Slash or Pierce knocks it down, do that before anything else.",
           "Hell Knight from 191F throws electricity back and falls to wind."
         ],
         "fights": [
@@ -2658,7 +2658,7 @@
         ],
         "do": [
           "The second person waits on 196F from 11/28 to 12/1.",
-          "Power Castle from 194F gives the most EXP of the normal Shadows. Ice drops it, wind comes back.",
+          "Power Castle from 194F gives the most EXP of the normal Shadows. Ice knocks it down, wind comes back.",
           "The fifth Monad Passage is on 197F. It needs the Star card from 171F."
         ],
         "loot": [
@@ -2715,7 +2715,7 @@
           },
           {
             "enemy": "Daring Gigas B",
-            "tip": "Yukari's wind drops it. It buffs itself with Heat Riser and then uses Charge. Guard on the next turn."
+            "tip": "Yukari's wind knocks it down. It buffs itself with Heat Riser and then uses Charge. Guard on the next turn."
           }
         ]
       },
@@ -2731,11 +2731,11 @@
         "fights": [
           {
             "enemy": "Luckless Cupid",
-            "tip": "Akihiko drops it with electricity. Fire heals it. It charms your party, so cure that first."
+            "tip": "Akihiko knocks it down with electricity. Fire heals it. It charms your party, so cure that first."
           },
           {
             "enemy": "Icebreaker Lion",
-            "tip": "Junpei's fire drops it, but only use attacks on one target while the cupid lives. It freezes everyone with ice, and Akihiko is weak to that. Remove its Heat Riser with Dekaja."
+            "tip": "Junpei's fire knocks it down, but only use attacks on one target while the cupid lives. It freezes everyone with ice, and Akihiko is weak to that. Remove its Heat Riser with Dekaja."
           }
         ],
         "loot": [
@@ -2762,7 +2762,7 @@
         ],
         "do": [
           "This person waits on 209F from 12/22 to 12/30.",
-          "Curse Dice uses Fear and Ghastly Wail together. Electricity drops it, and it must be first.",
+          "Curse Dice uses Fear and Ghastly Wail together. Electricity knocks it down, and it must be first.",
           "Angry Table raises mirrors against physical attacks and magic. Test it with a weak attack.",
           "Perpetual Sand from 208F ignores all magic and falls to any physical attack. It drops Opal."
         ],
@@ -2801,11 +2801,11 @@
         "fights": [
           {
             "enemy": "Blazing Middle Sibling",
-            "tip": "Mitsuru's ice drops it. Fire comes back at you."
+            "tip": "Mitsuru's ice knocks it down. Fire comes back at you."
           },
           {
             "enemy": "Voltaic Youngest Sibling",
-            "tip": "Yukari's wind drops it. Electricity comes back at you, so Akihiko only supports here."
+            "tip": "Yukari's wind knocks it down. Electricity comes back at you, so Akihiko only supports here."
           },
           {
             "enemy": "Deadly Eldest Sibling",
@@ -2835,7 +2835,7 @@
         "fights": [
           {
             "enemy": "Jotun of Evil B",
-            "tip": "Never use magic, all of it comes back at you. Slash, Strike and Pierce drop it. It can raise Tetrakarn, so start each round with a weak attack. After Concentrate everybody guards."
+            "tip": "Never use magic, all of it comes back at you. Slash, Strike and Pierce knock it down. It can raise Tetrakarn, so start each round with a weak attack. After Concentrate everybody guards."
           }
         ],
         "loot": [
@@ -2886,7 +2886,7 @@
         ],
         "do": [
           "The last person of the year waits on 221F from 12/22 to 12/30.",
-          "Slaughter Drive from 219F and Mad Cyclops from 221F give the best EXP of the normal Shadows. Electricity and light drop them.",
+          "Slaughter Drive from 219F and Mad Cyclops from 221F give the best EXP of the normal Shadows. Electricity and light knock them down.",
           "Prime Magus uses Concentrate and Megidola. Burn it first.",
           "Good floors to reach level 68 or more before the last gatekeeper."
         ],
@@ -3031,8 +3031,8 @@
         "do": [
           "Glorious Hand, the gold hand from 227F to 261F, gives over 18,000 EXP. Every element and every physical attack comes back at you.",
           "Hit it only with Almighty attacks. It has 342 HP, so four Megido Gems are enough.",
-          "Amenti Raven frightens the party and throws fire back. Pierce or dark drops it.",
-          "Royal Dancer charms everyone. Strike or wind drops it.",
+          "Amenti Raven frightens the party and throws fire back. Pierce or dark knocks it down.",
+          "Royal Dancer charms everyone. Strike or wind knocks it down.",
           "A tougher Divine Mother can appear from 227F to 244F. She drops Gold Quartz for Request 91."
         ],
         "fights": [
@@ -3046,7 +3046,7 @@
           },
           {
             "enemy": "Final Checkmate",
-            "tip": "The Greedy Shadow of this block, worth almost 37,000 EXP. Pierce drops it, so Aigis and Yukari can hold it down. Its only strong attack is Megidolaon."
+            "tip": "The Greedy Shadow of this block, worth almost 37,000 EXP. Pierce knocks it down, so Aigis and Yukari can hold it down. Its only strong attack is Megidolaon."
           }
         ],
         "loot": [
@@ -3103,8 +3103,8 @@
         ],
         "do": [
           "The first person waits on 232F from 1/15 to 1/30.",
-          "Death Dice can kill at once with light or dark. It throws wind back, electricity drops it.",
-          "Light Balance throws light and dark back. Fire or wind drops it."
+          "Death Dice can kill at once with light or dark. It throws wind back, electricity knocks it down.",
+          "Light Balance throws light and dark back. Fire or wind knocks it down."
         ],
         "fights": [
           {
@@ -3133,11 +3133,11 @@
         "fights": [
           {
             "enemy": "Foot Soldier",
-            "tip": "Junpei's fire drops them. Never use Pierce, it comes back. They only hit physically, but very hard."
+            "tip": "Junpei's fire knocks them down. Never use Pierce, it comes back. They only hit physically, but very hard."
           },
           {
             "enemy": "Mage Soldier",
-            "tip": "Aigis' Pierce drops them. Never use fire, it comes back. They cover all four elements."
+            "tip": "Aigis' Pierce knocks them down. Never use fire, it comes back. They cover all four elements."
           },
           {
             "enemy": "Comeback Castle",
@@ -3162,7 +3162,7 @@
         ],
         "do": [
           "Devious Maya falls to dark, Green Sigil to electricity and heals from wind.",
-          "Infinite Sand blocks all magic, but any physical attack drops it. It uses Megidola.",
+          "Infinite Sand blocks all magic, but any physical attack knocks it down. It uses Megidola.",
           "Emperor Beetle from 239F has only 444 HP. Kill it first, because it uses Concentrate and then Megidolaon."
         ],
         "fights": [
@@ -3222,17 +3222,18 @@
           247
         ],
         "do": [
-          "Take Mitsuru and Aigis to 246F.",
-          "For 247F go back and change the party: fire and electricity are what works there. Junpei and Akihiko fit, with protection against ice for Akihiko."
+          "Mitsuru, Akihiko and Junpei cover both floors: ice and Strike for the first fight, fire and electricity for the second.",
+          "The protagonist heals. Protect Akihiko from ice on 247F.",
+          "Heal completely between the two fights, at a teleporter if you find one."
         ],
         "fights": [
           {
             "enemy": "Appropriating Noble",
-            "tip": "Mitsuru's ice drops it. It steals SP, so keep SP items ready. When it raises Tetrakarn, do not use physical attacks on it."
+            "tip": "Mitsuru's ice knocks it down. It steals SP, so keep SP items ready. When it raises Tetrakarn, do not use physical attacks on it."
           },
           {
             "enemy": "Invasive Serpent",
-            "tip": "Two of them. Strike drops both, fire heals them. They poison and lower your stats, so do this first."
+            "tip": "Two of them. Strike knocks both down, fire heals them. They poison and lower your stats, so do this first."
           },
           {
             "enemy": "High Judge of Hell",
@@ -3264,8 +3265,7 @@
             "note": "3 fragments. For the protagonist, attack 330, +100 SP",
             "kind": "locked"
           }
-        ],
-        "rest": "246F and 247F teleporters"
+        ]
       },
       {
         "title": "248F to 252F: missing person on 250F",
@@ -3275,8 +3275,8 @@
         ],
         "do": [
           "The last person of the game waits on 250F from 1/15 to 1/30.",
-          "Jotun of Evil has 2,400 HP and throws all magic back. Any physical attack drops it.",
-          "Noble Seeker casts Debilitate and throws fire and dark back. Light drops it.",
+          "Jotun of Evil has 2,400 HP and throws all magic back. Any physical attack knocks it down.",
+          "Noble Seeker casts Debilitate and throws fire and dark back. Light knocks it down.",
           "A tougher Tenjin Musha can appear from 248F to 261F and drops Gold Quartz.",
           "The best training floors before the end. Fierce Cyclops and Jotun of Evil give over 2,300 EXP each."
         ],
@@ -3306,14 +3306,14 @@
           255
         ],
         "do": [
-          "Heal, save and bring plenty of items. Each floor has a teleporter, so you can go back between the fights.",
+          "Heal, save and bring plenty of items. Go back to the entrance between the fights whenever you find a teleporter.",
           "Yukari is needed on all three floors for healing, wind and Me Patra. Protect her from electricity on 254F.",
           "The last Monad Passage starts on 255F. It needs the Judgement card from 225F."
         ],
         "fights": [
           {
             "enemy": "Cultist of Death",
-            "tip": "Wind drops it every round. Light and dark heal it. It can kill with either, so use Personas that block them. Keep HP high for Megidolaon."
+            "tip": "Wind knocks it down every round. Light and dark heal it. It can kill with either, so use Personas that block them. Keep HP high for Megidolaon."
           },
           {
             "enemy": "Hedonistic Sinner",
@@ -3344,7 +3344,7 @@
             "kind": "chest"
           }
         ],
-        "rest": "253F, 254F and 255F teleporters"
+        "rest": "255F teleporter"
       },
       {
         "title": "256F: barrier",
@@ -3484,7 +3484,7 @@
     ],
     "tips": [
       "Many Shadows here throw attacks back. Scan each new one before you use skills on all enemies.",
-      "Guides reach 256F with a party between level 70 and 80. For the last night, level 80 or more is comfortable."
+      "Level 70 to 80 is enough to reach 256F. For the last night, level 80 or more is comfortable."
     ]
   },
   {
@@ -3546,15 +3546,15 @@
         "fights": [
           {
             "enemy": "Elegant Mother",
-            "tip": "Fire drops her. Dark does nothing. She poisons the party and can halve someone's HP with one dark attack."
+            "tip": "Fire knocks her down. Dark does nothing. She poisons the party and can halve someone's HP with one dark attack."
           },
           {
             "enemy": "Phantom Mage",
-            "tip": "Wind drops it. Never use light, it comes back. It can kill at once with light, so leave Koromaru and light-weak Personas out."
+            "tip": "Wind knocks it down. Never use light, it comes back. It can kill at once with light, so leave Koromaru and light-weak Personas out."
           },
           {
             "enemy": "Red Sigil",
-            "tip": "Ice drops it, fire heals it. It makes the party angry and then burns everyone, so protect Mitsuru while she attacks."
+            "tip": "Ice knocks it down, fire heals it. It makes the party angry and then burns everyone, so protect Mitsuru while she attacks."
           }
         ]
       },
@@ -3566,11 +3566,11 @@
         "fights": [
           {
             "enemy": "Nemean Beast",
-            "tip": "Wind drops it. It upsets the party with Eerie Sound and hits everyone with Strike. Cure Distress first."
+            "tip": "Wind knocks it down. It upsets the party with Eerie Sound and hits everyone with Strike. Cure Distress first."
           },
           {
             "enemy": "Eternal Eagle",
-            "tip": "Pierce from Aigis or Yukari drops it. Slash and Strike do nothing. Remove its Heat Riser."
+            "tip": "Pierce from Aigis or Yukari knocks it down. Slash and Strike do nothing. Remove its Heat Riser."
           },
           {
             "enemy": "Chaos Cyclops",
@@ -3586,15 +3586,15 @@
         "fights": [
           {
             "enemy": "Judgment Sword",
-            "tip": "Wind drops it, electricity heals it. It shocks the whole party, so protect Yukari."
+            "tip": "Wind knocks it down, electricity heals it. It shocks the whole party, so protect Yukari."
           },
           {
             "enemy": "Minotaur III",
-            "tip": "Fire drops it. Strike and Pierce come back at you. Guard after Charge."
+            "tip": "Fire knocks it down. Strike and Pierce come back at you. Guard after Charge."
           },
           {
             "enemy": "Grand Magus",
-            "tip": "Strike drops it before it can use Concentrate and Megidola. Ice and light do nothing."
+            "tip": "Strike knocks it down before it can use Concentrate and Megidola. Ice and light do nothing."
           }
         ]
       },
@@ -3606,15 +3606,15 @@
         "fights": [
           {
             "enemy": "Crazy Twins",
-            "tip": "Slash drops them. Fire and wind do nothing. They use fire and wind on everyone."
+            "tip": "Slash knocks them down. Fire and wind do nothing. They use fire and wind on everyone."
           },
           {
             "enemy": "Emperor Beetle",
-            "tip": "Fire drops it. Slash and Strike do nothing. Deathbound with many critical hits is the danger: raise your defense."
+            "tip": "Fire knocks it down. Slash and Strike do nothing. Deathbound with many critical hits is the danger: raise your defense."
           },
           {
             "enemy": "Death Castle",
-            "tip": "Ice drops it. Dark comes back, Pierce does nothing. Mudoon can kill the protagonist, so carry a Homunculus."
+            "tip": "Ice knocks it down. Dark comes back, Pierce does nothing. Mudoon can kill the protagonist, so carry a Homunculus."
           }
         ]
       },
@@ -3630,11 +3630,11 @@
           },
           {
             "enemy": "Eternal Sand",
-            "tip": "Slash or Strike drops it. Ice and electricity come back. It heals itself with Diarahan, so finish it in one go."
+            "tip": "Slash or Strike knocks it down. Ice and electricity come back. It heals itself with Diarahan, so finish it in one go."
           },
           {
             "enemy": "Void Giant",
-            "tip": "Fire drops it. Ice and wind come back, Slash does nothing. Guard after Charge and Concentrate."
+            "tip": "Fire knocks it down. Ice and wind come back, Slash does nothing. Guard after Charge and Concentrate."
           }
         ]
       },
@@ -3650,11 +3650,11 @@
           },
           {
             "enemy": "Vehement Idol",
-            "tip": "Ice drops it. Pierce, fire and dark come back at you. Protect Mitsuru from its fire."
+            "tip": "Ice knocks it down. Pierce, fire and dark come back at you. Protect Mitsuru from its fire."
           },
           {
             "enemy": "Phantom King",
-            "tip": "Fire drops it. Light and dark come back. It can kill at once with both, so carry two Homunculus."
+            "tip": "Fire knocks it down. Light and dark come back. It can kill at once with both, so carry two Homunculus."
           }
         ]
       },
@@ -3666,7 +3666,7 @@
         "fights": [
           {
             "enemy": "Fanatic Tower",
-            "tip": "Pierce from Aigis drops it, electricity heals it. Guard after Concentrate, it shocks everyone."
+            "tip": "Pierce from Aigis knocks it down, electricity heals it. Guard after Concentrate, it shocks everyone."
           },
           {
             "enemy": "Reckoning Dice",
@@ -3742,7 +3742,7 @@
           },
           {
             "enemy": "Shouting Tiara",
-            "tip": "Strike drops it every turn. It puts up mirrors against magic and physical attacks: test with your weakest attack."
+            "tip": "Strike knocks it down every turn. It puts up mirrors against magic and physical attacks: test with your weakest attack."
           }
         ],
         "loot": [
@@ -3781,19 +3781,19 @@
         "fights": [
           {
             "enemy": "Bronze Dice",
-            "tip": "Akihiko drops it. Slash and dark do nothing. It can kill at once with dark on everyone, so use a Persona that blocks dark."
+            "tip": "Akihiko knocks it down. Slash and dark do nothing. It can kill at once with dark on everyone, so use a Persona that blocks dark."
           },
           {
             "enemy": "Muttering Tiara",
-            "tip": "Dark drops it. It lowers all stats of your party. Take it out first."
+            "tip": "Dark knocks it down. It lowers all stats of your party. Take it out first."
           },
           {
             "enemy": "Iron Dice",
-            "tip": "Ice drops it, electricity and light do nothing. It causes Distress and hits the whole party."
+            "tip": "Ice knocks it down, electricity and light do nothing. It causes Distress and hits the whole party."
           },
           {
             "enemy": "Silent Book",
-            "tip": "Wind drops it. It buffs the dice, so kill it before you turn to the dice."
+            "tip": "Wind knocks it down. It buffs the dice, so kill it before you turn to the dice."
           },
           {
             "enemy": "Platinum Dice",
@@ -3836,11 +3836,11 @@
         "fights": [
           {
             "enemy": "Dogmatic Tower",
-            "tip": "Electricity drops it. It protects itself and the snakes with mirrors against magic, so use your weakest spell first. Pierce and light do nothing."
+            "tip": "Electricity knocks it down. It protects itself and the snakes with mirrors against magic, so use your weakest spell first. Pierce and light do nothing."
           },
           {
             "enemy": "Immoral Snake",
-            "tip": "Two of them. Mitsuru's ice drops both, fire heals them. They poison everyone."
+            "tip": "Two of them. Mitsuru's ice knocks both down, fire heals them. They poison everyone."
           },
           {
             "enemy": "Natural Dancer",
@@ -3891,11 +3891,11 @@
           },
           {
             "enemy": "Haunted Castle",
-            "tip": "Ken's light drops it, dark does nothing. It kills with dark, so give the protagonist a Persona that blocks light and dark. Hamaon can kill it at once."
+            "tip": "Ken's light knocks it down, dark does nothing. It kills with dark, so give the protagonist a Persona that blocks light and dark. Hamaon can kill it at once."
           },
           {
             "enemy": "Spiritual Castle",
-            "tip": "Koromaru's dark drops it, light does nothing. It kills with light. Mudoon can kill it at once. Both castles have 9,999 HP, so do not try to wear them down."
+            "tip": "Koromaru's dark knocks it down, light does nothing. It kills with light. Mudoon can kill it at once. Both castles have 9,999 HP, so do not try to wear them down."
           },
           {
             "enemy": "Intrepid Knight",
@@ -3936,7 +3936,7 @@
         "fights": [
           {
             "enemy": "Amorous Snake",
-            "tip": "Ice drops it, fire heals it, light comes back. Ignore the Mayas and hit only the snake. It charms and poisons the party, so Yukari cures first."
+            "tip": "Ice knocks it down, fire heals it, light comes back. Ignore the Mayas and hit only the snake. It charms and poisons the party, so Yukari cures first."
           },
           {
             "enemy": "Devious Maya",
@@ -3944,11 +3944,11 @@
           },
           {
             "enemy": "Heat Balance",
-            "tip": "Wind or electricity drops it. Fire and ice come back. Kill it first."
+            "tip": "Wind or electricity knocks it down. Fire and ice come back. Kill it first."
           },
           {
             "enemy": "Sky Balance",
-            "tip": "Fire or ice drops it. Wind and electricity come back. Kill it second."
+            "tip": "Fire or ice knocks it down. Wind and electricity come back. Kill it second."
           },
           {
             "enemy": "Light Balance",
@@ -3983,27 +3983,27 @@
         "fights": [
           {
             "enemy": "Morbid Book",
-            "tip": "It spells a word, one letter per turn. After five letters it kills with light. Give the protagonist a Persona that blocks light and end the fight before that. Light comes back at it."
+            "tip": "It spells a word, one letter per turn. After five letters it kills with light. Give the protagonist a Persona that blocks light and end the fight before that. Light comes back at you."
           },
           {
             "enemy": "Phantom Master",
-            "tip": "Two of them. Pierce drops both, ice heals them. Kill them first, they use dark instant kills."
+            "tip": "Two of them. Pierce knocks both down, ice heals them. Kill them first, they use dark instant kills."
           },
           {
             "enemy": "White Hand",
-            "tip": "Fire drops it. It heals from ice, electricity and wind. It buffs the others, so take it first."
+            "tip": "Fire knocks it down. It heals from ice, electricity and wind. It buffs the others, so take it first."
           },
           {
             "enemy": "Pink Hand",
-            "tip": "Ice drops it. It heals from fire, electricity and wind, and causes Charm, Confuse and Distress. Take it second."
+            "tip": "Ice knocks it down. It heals from fire, electricity and wind, and causes Charm, Confuse and Distress. Take it second."
           },
           {
             "enemy": "Black Hand",
-            "tip": "Wind drops it. It heals from fire, ice, electricity and dark. It casts every element on everyone."
+            "tip": "Wind knocks it down. It heals from fire, ice, electricity and dark. It casts every element on everyone."
           },
           {
             "enemy": "Silver Hand",
-            "tip": "Electricity drops it. It heals from fire, ice, wind and light. It hits single members very hard."
+            "tip": "Electricity knocks it down. It heals from fire, ice, wind and light. It hits single members very hard."
           },
           {
             "enemy": "Gold Hand",
@@ -4038,15 +4038,15 @@
           },
           {
             "enemy": "Kaiden Musha",
-            "tip": "Ice drops it. Slash and fire come back. Kill it first."
+            "tip": "Ice knocks it down. Slash and fire come back. Kill it first."
           },
           {
             "enemy": "Hakurou Musha",
-            "tip": "Wind drops it. Slash and electricity come back. It heals and buffs the others, so kill it second at the latest."
+            "tip": "Wind knocks it down. Slash and electricity come back. It heals and buffs the others, so kill it second at the latest."
           },
           {
             "enemy": "Tenjin Musha",
-            "tip": "No weakness. Slash, Strike come back, light heals it. Use fire, ice, wind and electricity. Guard after Charge."
+            "tip": "No weakness. Slash and Strike come back, light heals it. Use fire, ice, wind and electricity. Guard after Charge."
           },
           {
             "enemy": "Onnen Musha",
@@ -4176,9 +4176,9 @@
       {
         "title": "B3 to B6",
         "do": [
-          "Ice drops Corrupt Tower, wind drops Justice Sword, light or dark drops Wild Beast.",
+          "Ice knocks down Corrupt Tower, wind knocks down Justice Sword, light or dark knocks down Wild Beast.",
           "One Twilight Fragment lies on some random floors. Collect them all, bosses guard locked chests from the next door on.",
-          "Wealth Hand, a rare gold Shadow, gives almost 4,000 EXP. Pierce attacks drop it. It runs away after a short time, so use your strongest attacks at once."
+          "Wealth Hand, a rare gold Shadow, gives almost 4,000 EXP. Pierce attacks knock it down. It runs away after a short time, so use your strongest attacks at once."
         ],
         "fights": [
           {
@@ -4258,11 +4258,11 @@
         "fights": [
           {
             "enemy": "Shouting Tiara",
-            "tip": "Ice drops both tiaras. Fire and electricity heal them, so never use those on all enemies. They make the party angry, and angry members ignore your orders. Kill them first."
+            "tip": "Ice knocks down both tiaras. Fire and electricity heal them, so never use those on all enemies. They make the party angry, and angry members ignore your orders. Kill them first."
           },
           {
             "enemy": "Wrathful Book",
-            "tip": "Fire drops it, but it can dodge fire. Ice comes back at you, electricity heals it. It raises Tetrakarn, so do not open with a strong physical attack. Hama can defeat Aigis at once."
+            "tip": "Fire knocks it down, but it can dodge fire. Ice comes back at you, electricity heals it. It raises Tetrakarn, so do not open with a strong physical attack. Hama can defeat Aigis at once."
           }
         ],
         "loot": [
@@ -4284,9 +4284,9 @@
         "title": "B9 to B14",
         "do": [
           "Shadows here reach level 31 and all cast on the whole party.",
-          "Fire drops Magic Hand, ice drops Vicious Raven, which heals from fire.",
-          "Fire or ice drops Sky Balance. Electricity and wind come back at you.",
-          "Strike or Pierce drops Creation Relic from B12 on. It confuses and poisons, so take it first."
+          "Fire knocks down Magic Hand, ice knocks down Vicious Raven, which heals from fire.",
+          "Fire or ice knocks down Sky Balance. Electricity and wind come back at you.",
+          "Strike or Pierce knocks down Creation Relic from B12 on. It confuses and poisons, so take it first."
         ],
         "fights": [
           {
@@ -4338,9 +4338,9 @@
       {
         "title": "B1 to B3",
         "do": [
-          "Shadows start at level 31. Wind drops Muttering Tiara, Slash or dark drops Obsessed Cupid.",
-          "Pierce or ice drops Venus Eagle, light or electricity drops Trance Twins.",
-          "Precious Hand, the gold hand of this door, gives over 6,000 EXP. Fire drops it."
+          "Shadows start at level 31. Wind knocks down Muttering Tiara, Slash or dark knocks down Obsessed Cupid.",
+          "Pierce or ice knocks down Venus Eagle, light or electricity knocks down Trance Twins.",
+          "Precious Hand, the gold hand of this door, gives over 6,000 EXP. Fire knocks it down."
         ],
         "fights": [
           {
@@ -4349,7 +4349,7 @@
           },
           {
             "enemy": "Avenger Knight",
-            "tip": "A tough one with 1,666 HP on B1 to B7, worth almost 5,000 EXP. Fire or light drops it every round. Pierce and ice do nothing."
+            "tip": "A tough one with 1,666 HP on B1 to B7, worth almost 5,000 EXP. Fire or light knocks it down every round. Pierce and ice do nothing."
           }
         ]
       },
@@ -4357,8 +4357,8 @@
         "title": "B4 to B7",
         "do": [
           "Shadows reach level 35.",
-          "Light drops Elegant Mother, dark heals her. She charms the party.",
-          "Wind drops Laughing Table and Tranquil Idol. The idol removes fire resistance and then burns everyone.",
+          "Light knocks down Elegant Mother, dark heals her. She charms the party.",
+          "Wind knocks down Laughing Table and Tranquil Idol. The idol removes fire resistance and then burns everyone.",
           "These are the best floors to reach level 35 before the boss."
         ]
       },
@@ -4372,7 +4372,7 @@
         "fights": [
           {
             "enemy": "Dignified Checkmate",
-            "tip": "It has 5,300 HP and gives over 12,000 EXP. Slash or dark drops it. It hits one member at a time with strong fire, so protect whoever is weak to fire."
+            "tip": "It has 5,300 HP and gives over 12,000 EXP. Slash or dark knocks it down. It hits one member at a time with strong fire, so protect whoever is weak to fire."
           }
         ],
         "loot": [
@@ -4405,11 +4405,11 @@
           },
           {
             "enemy": "Cowardly Maya",
-            "tip": "Electricity drops it. It buffs the attack of all three. Slash and fire work normally, Strike and Pierce do little."
+            "tip": "Electricity knocks it down. It buffs the attack of all three. Slash and fire work normally, Strike and Pierce do little."
           },
           {
             "enemy": "Crying Table",
-            "tip": "Ice drops it. It poisons and burns the party. Electricity does nothing, so aim electricity only at the Maya."
+            "tip": "Ice knocks it down. It poisons and burns the party. Electricity does nothing, so aim electricity only at the Maya."
           }
         ],
         "loot": [
@@ -4457,15 +4457,15 @@
         "fights": [
           {
             "enemy": "Elegant Mother",
-            "tip": "Fire drops her, dark does nothing. She drops the Lady's Stool for Request 30, reward: Moon card."
+            "tip": "Fire knocks her down, dark does nothing. She drops the Lady's Stool for Request 30, reward: Moon card."
           },
           {
             "enemy": "Phantom Mage",
-            "tip": "Wind drops it. Light comes back at you, and it kills with light, so leave Koromaru out."
+            "tip": "Wind knocks it down. Light comes back at you, and it kills with light, so leave Koromaru out."
           },
           {
             "enemy": "Red Sigil",
-            "tip": "Ice drops it, fire heals it. Cure Rage. Protect Mitsuru from its fire."
+            "tip": "Ice knocks it down, fire heals it. Cure Rage. Protect Mitsuru from its fire."
           }
         ],
         "loot": [
@@ -4487,7 +4487,7 @@
         "title": "B10 to B14",
         "do": [
           "Shadows up to level 38, no further boss.",
-          "Fire drops Dancing Hand, electricity Steel Gigas, Slash Blue Sigil, Strike Dogmatic Tower.",
+          "Fire knocks down Dancing Hand, electricity Steel Gigas, Slash Blue Sigil, Strike Dogmatic Tower.",
           "Dogmatic Tower can raise a mirror against magic. Test it with a weak spell.",
           "Heat Balance falls to wind or electricity and shrugs off fire and ice."
         ],
@@ -4537,9 +4537,9 @@
       {
         "title": "B1 to B5",
         "do": [
-          "Shadows at level 36 to 40. Ice drops Jealous Cupid and Constancy Relic.",
-          "Wind drops Soul Dancer, Solid Castle and Royal Dancer.",
-          "Dark drops Furious Gigas and Champion Knight. Light drops Bigoted Maya.",
+          "Shadows at level 36 to 40. Ice knocks down Jealous Cupid and Constancy Relic.",
+          "Wind knocks down Soul Dancer, Solid Castle and Royal Dancer.",
+          "Dark knocks down Furious Gigas and Champion Knight. Light knocks down Bigoted Maya.",
           "Supreme Hand, the gold hand of this door, gives over 8,000 EXP and drops the Odd Coin for Request 27."
         ],
         "fights": [
@@ -4549,7 +4549,7 @@
           },
           {
             "enemy": "Jotun of Power",
-            "tip": "All magic does little. Pierce drops it. It makes you angry and hits hard after Charge, so guard on that turn."
+            "tip": "All magic does little. Pierce knocks it down. It makes you angry and hits hard after Charge, so guard on that turn."
           },
           {
             "enemy": "Supreme Hand",
@@ -4557,7 +4557,7 @@
           },
           {
             "enemy": "Bold Checkmate",
-            "tip": "The Greedy Shadow of this door, worth over 16,000 EXP. Ice drops it every round. It uses single strong light attacks."
+            "tip": "The Greedy Shadow of this door, worth over 16,000 EXP. Ice knocks it down every round. It uses single strong light attacks."
           }
         ],
         "loot": [
@@ -4590,7 +4590,7 @@
         "fights": [
           {
             "enemy": "Natural Dancer",
-            "tip": "Ice drops it, but it can dodge ice. Kill it first. Wind does nothing. Do not use ice on both, because ice heals the other one."
+            "tip": "Ice knocks it down, but it can dodge ice. Kill it first. Wind does nothing. Do not use ice on both, because ice heals the other one."
           },
           {
             "enemy": "Harem Dancer",
@@ -4641,8 +4641,8 @@
         "title": "B8 to B12",
         "do": [
           "B8 and B9 still have the Shadows of the first part. From B10 on they change.",
-          "Ice drops Burning Beetle, Order Giant and Mach Wheel. Wind drops Bronze Dice and Ruinous Idol.",
-          "Dark drops Conviction Sword, electricity Wild Drive and Arcane Turret."
+          "Ice knocks down Burning Beetle, Order Giant and Mach Wheel. Wind knocks down Bronze Dice and Ruinous Idol.",
+          "Dark knocks down Conviction Sword, electricity Wild Drive and Arcane Turret."
         ],
         "fights": [
           {
@@ -4651,11 +4651,11 @@
           },
           {
             "enemy": "Ruinous Idol",
-            "tip": "It removes electricity resistance and then shocks the party. Wind drops it, dark and electricity heal it."
+            "tip": "It removes electricity resistance and then shocks the party. Wind knocks it down, dark and electricity heal it."
           },
           {
             "enemy": "Order Giant",
-            "tip": "Physical attacks do little, electricity and wind come back at you. Only ice drops it."
+            "tip": "Physical attacks do little, electricity and wind come back at you. Only ice knocks it down."
           }
         ]
       },
@@ -4675,7 +4675,7 @@
         "fights": [
           {
             "enemy": "Judgment Sword",
-            "tip": "Kill it first. Wind drops it, but it can dodge wind, so lower its evasion. Slash comes back at you, electricity heals it. It does most of the physical damage."
+            "tip": "Kill it first. Wind knocks it down, but it can dodge wind, so lower its evasion. Slash comes back at you, electricity heals it. It does most of the physical damage."
           },
           {
             "enemy": "Harmony Giant",
@@ -4717,11 +4717,11 @@
         "fights": [
           {
             "enemy": "Nemean Beast",
-            "tip": "Wind drops it. It drops the Divine Fur for Request 31, reward: Judgement card."
+            "tip": "Wind knocks it down. It drops the Divine Fur for Request 31, reward: Judgement card."
           },
           {
             "enemy": "Eternal Eagle",
-            "tip": "Only Pierce drops it, Slash and Strike do nothing. Aigis and Yukari have Pierce."
+            "tip": "Only Pierce knocks it down, Slash and Strike do nothing. Aigis and Yukari have Pierce."
           },
           {
             "enemy": "Chaos Cyclops",
@@ -4740,8 +4740,9 @@
       {
         "title": "B15 to B19",
         "do": [
-          "Last part, no further boss. Fire drops Grave Beetle from B17 on.",
-          "Good floors to reach level 47. The next door starts at level 43 to 48."
+          "Last part, no further boss. Fire knocks down Grave Beetle from B17 on.",
+          "Good floors to reach level 47. The next door starts at level 43 to 48.",
+          "A new Twilight Fragment waits at the Escapade club after B14."
         ]
       },
       {
@@ -4785,31 +4786,31 @@
       {
         "title": "B1 to B4",
         "do": [
-          "Shadows at level 43 to 45. Wind drops Hell Knight and Killing Hand, fire Enslaved Beast, ice Minotaur IV.",
-          "Light drops Black Raven and Killer Twins. Light and dark come back from Light Balance, use fire or wind there."
+          "Shadows at level 43 to 45. Wind knocks down Hell Knight and Killing Hand, fire Enslaved Beast, ice Minotaur IV.",
+          "Light knocks down Black Raven and Killer Twins. Light and dark come back from Light Balance, use fire or wind there."
         ],
         "fights": [
           {
             "enemy": "Affection Relic",
-            "tip": "A tough one with over 1,100 HP. Dark drops it, Pierce heals it. It confuses the whole party and heals itself."
+            "tip": "A tough one with over 1,100 HP. Dark knocks it down, Pierce heals it. It confuses the whole party and heals itself."
           },
           {
             "enemy": "Hell Knight",
-            "tip": "Electricity comes back at you, Slash and Pierce do nothing. Wind drops it. Guard after Charge, its arrows hit everyone."
+            "tip": "Electricity comes back at you, Slash and Pierce do nothing. Wind knocks it down. Guard after Charge, its arrows hit everyone."
           }
         ]
       },
       {
         "title": "B5 to B8",
         "do": [
-          "Shadows up to level 48. Strike or electricity drops Killer Drive.",
-          "Any physical attack drops Flowing Sand. All elements come back at you, and it can kill with light.",
+          "Shadows up to level 48. Strike or electricity knocks down Killer Drive.",
+          "Any physical attack knocks down Flowing Sand. All elements come back at you, and it can kill with light.",
           "Ethereal Hand, the gold hand of this door, gives over 10,000 EXP and drops the Rustic Coin for Request 28."
         ],
         "fights": [
           {
             "enemy": "Liberating Idol",
-            "tip": "It removes ice resistance, frightens the party and kills everyone who is afraid. Electricity drops it. Take it out first."
+            "tip": "It removes ice resistance, frightens the party and kills everyone who is afraid. Electricity knocks it down. Take it out first."
           },
           {
             "enemy": "Flowing Sand",
@@ -4849,7 +4850,7 @@
         "fights": [
           {
             "enemy": "Frivolous Maya",
-            "tip": "No weakness. All physical attacks heal her, light and dark do nothing. Use fire, ice, electricity, wind and Theurgy. Light drops the Jotun she calls, so Ken helps. Calling a new one costs her a turn. Hurt her all the time, or the fight never ends."
+            "tip": "No weakness. All physical attacks heal her, light and dark do nothing. Use fire, ice, electricity, wind and Theurgy. Light knocks down the Jotun she calls, so Ken helps. Calling a new one costs her a turn. Hurt her all the time, or the fight never ends."
           }
         ],
         "loot": [
@@ -4889,23 +4890,23 @@
         "title": "B11 to B15",
         "do": [
           "B11 and B12 still have the Shadows of the first part. From B13 on they change.",
-          "Dark drops Regal Mother, light Phantom Master, Slash or ice Red Sigil, wind Desirous Maya."
+          "Dark knocks down Regal Mother, light Phantom Master, Slash or ice Red Sigil, wind Desirous Maya."
         ],
         "fights": [
           {
             "enemy": "Berserk Turret",
-            "tip": "A tough one with 1,200 HP. All physical attacks do nothing and fire heals it. Electricity drops it."
+            "tip": "A tough one with 1,200 HP. All physical attacks do nothing and fire heals it. Electricity knocks it down."
           },
           {
             "enemy": "Regal Mother",
-            "tip": "She lowers all stats of one member, charms and confuses. Dark drops her. Wind heals her."
+            "tip": "She lowers all stats of one member, charms and confuses. Dark knocks her down. Wind heals her."
           }
         ]
       },
       {
         "title": "B16 to B18",
         "do": [
-          "Fire drops Prime Magus and Grieving Tiara, Pierce Dark Eagle, light Death Seeker."
+          "Fire knocks down Prime Magus and Grieving Tiara, Pierce Dark Eagle, light Death Seeker."
         ],
         "fights": [
           {
@@ -4914,7 +4915,7 @@
           },
           {
             "enemy": "Death Dice",
-            "tip": "It kills with light or dark. Wind comes back at you. Electricity drops it. Keep a Homunculus for Aigis."
+            "tip": "It kills with light or dark. Wind comes back at you. Electricity knocks it down. Keep a Homunculus for Aigis."
           }
         ]
       },
@@ -4964,15 +4965,15 @@
         "fights": [
           {
             "enemy": "Minotaur III",
-            "tip": "Fire drops it. Strike and Pierce come back at you. It drops the Ver. III Restraints for Request 32, reward: Devil card."
+            "tip": "Fire knocks it down. Strike and Pierce come back at you. It drops the Ver. III Restraints for Request 32, reward: Devil card."
           },
           {
             "enemy": "Grand Magus",
-            "tip": "Strike drops it, ice and light do nothing. It drops the Cap of Eminence for Request 37, reward: Book of Samech."
+            "tip": "Strike knocks it down, ice and light do nothing. It drops the Cap of Eminence for Request 37, reward: Book of Samech."
           },
           {
             "enemy": "Judgment Sword",
-            "tip": "Wind drops it. Electricity heals it, Pierce does nothing. It shocks the party."
+            "tip": "Wind knocks it down. Electricity heals it, Pierce does nothing. It shocks the party."
           }
         ],
         "loot": [
@@ -4993,8 +4994,8 @@
       {
         "title": "B21 to B24",
         "do": [
-          "Last part, no further boss. Wind drops Stasis Giant.",
-          "Electricity drops Wicked Turret. Pierce comes back at you, and its Pierce attacks after Charge are dangerous."
+          "Last part, no further boss. Wind knocks down Stasis Giant.",
+          "Electricity knocks down Wicked Turret. Pierce comes back at you, and its Pierce attacks after Charge are dangerous."
         ]
       },
       {
@@ -5038,18 +5039,18 @@
       {
         "title": "B1 to B6",
         "do": [
-          "Shadows from level 51 up. Ice drops Death Twins and Pistil Mother, electricity Devoted Cupid.",
-          "Slash drops Immoral Snake, fire Ardent Dancer.",
+          "Shadows from level 51 up. Ice knocks down Death Twins and Pistil Mother, electricity Devoted Cupid.",
+          "Slash knocks down Immoral Snake, fire Ardent Dancer.",
           "Luxury Hand, the gold hand of this door, gives over 14,000 EXP. It has only 290 HP but blocks all elements. Three Megido Gems are almost enough."
         ],
         "fights": [
           {
             "enemy": "Scarlet Turret",
-            "tip": "A tough one with 1,700 HP, worth over 8,500 EXP. Electricity drops it. Slash comes back at you, Strike does nothing. After Concentrate it burns everyone."
+            "tip": "A tough one with 1,700 HP, worth over 8,500 EXP. Electricity knocks it down. Slash comes back at you, Strike does nothing. After Concentrate it burns everyone."
           },
           {
             "enemy": "Jotun of Evil",
-            "tip": "All magic comes back at you. Pierce drops it, so Aigis and Yukari lead. Guard after Concentrate, Megidola follows."
+            "tip": "All magic comes back at you. Pierce knocks it down, so Aigis and Yukari lead. Guard after Concentrate, Megidola follows."
           },
           {
             "enemy": "Immoral Snake",
@@ -5084,17 +5085,17 @@
       {
         "title": "B8: first boss floor",
         "do": [
-          "Enemies at level 58 to 60. Avoid attacks on all enemies: ice drops one of them and heals the other.",
+          "Enemies at level 58 to 60. Avoid attacks on all enemies: ice knocks down one of them and heals the other.",
           "The locked chests behind the boss cost 7 fragments together."
         ],
         "fights": [
           {
             "enemy": "Slaughter Drive",
-            "tip": "Electricity drops it, fire and ice heal it. It keeps putting mirrors against magic on the turret and confuses with Slash attacks. Kill it whenever it is there: calling a new one costs the turret a turn."
+            "tip": "Electricity knocks it down, fire and ice heal it. It keeps putting mirrors against magic on the turret and confuses with Slash attacks. Kill it whenever it is there: calling a new one costs the turret a turn."
           },
           {
             "enemy": "Spastic Turret",
-            "tip": "Ice drops it, but it can dodge ice. Fire heals it. Break the mirror with a weak spell first, then use your strong attacks. Light and dark do nothing."
+            "tip": "Ice knocks it down, but it can dodge ice. Fire heals it. Break the mirror with a weak spell first, then use your strong attacks. Light and dark do nothing."
           }
         ],
         "loot": [
@@ -5128,7 +5129,7 @@
         "title": "B9 to B12",
         "do": [
           "Still the Shadows of the first part, plus three new ones.",
-          "Fire drops Apostate Tower, which heals the others. Strike drops Magical Magus."
+          "Fire knocks down Apostate Tower, which heals the others. Strike knocks down Magical Magus."
         ],
         "fights": [
           {
@@ -5140,9 +5141,9 @@
       {
         "title": "B13 to B15",
         "do": [
-          "New Shadows from here to the end. Any physical attack drops Perpetual Sand, which ignores all elements.",
-          "Electricity drops Iron Dice, wind Indolent Maya, Slash or fire Silent Book, Strike or ice Writhing Tiara.",
-          "Dark drops Almighty Hand. Strike comes back at you there."
+          "New Shadows from here to the end. Any physical attack knocks down Perpetual Sand, which ignores all elements.",
+          "Electricity knocks down Iron Dice, wind Indolent Maya, Slash or fire Silent Book, Strike or ice Writhing Tiara.",
+          "Dark knocks down Almighty Hand. Strike comes back at you there."
         ],
         "fights": [
           {
@@ -5151,11 +5152,11 @@
           },
           {
             "enemy": "Vehement Idol",
-            "tip": "It removes wind resistance and halves everyone's HP. Fire and dark come back at you. Ice drops it."
+            "tip": "It removes wind resistance and can halve HP. Fire and dark come back at you. Ice knocks it down."
           },
           {
             "enemy": "Mind Dice",
-            "tip": "It knows almost every ailment. Fire drops it. Take it out before it gets a turn."
+            "tip": "It knows almost every ailment. Fire knocks it down. Take it out before it gets a turn."
           }
         ]
       },
@@ -5176,11 +5177,11 @@
         "fights": [
           {
             "enemy": "Acheron Seeker",
-            "tip": "Strike, fire and electricity drop it, but it can dodge fire and electricity. Ice and wind come back at you. It takes up to 100 SP from one member, so keep SP items ready."
+            "tip": "Strike, fire and electricity knock it down, but it can dodge fire and electricity. Ice and wind come back at you. It takes up to 100 SP from one member, so keep SP items ready."
           },
           {
             "enemy": "Ice Raven",
-            "tip": "Slash drops it, but it can dodge Slash. Pierce comes back at you, ice heals it. Slash or fire on both together brings the All-Out Attack closer. It can raise a mirror against physical attacks."
+            "tip": "Slash knocks it down, but it can dodge Slash. Pierce comes back at you, ice heals it. Slash or fire on both together brings the All-Out Attack closer. It can raise a mirror against physical attacks."
           }
         ],
         "loot": [
@@ -5223,15 +5224,15 @@
           },
           {
             "enemy": "Death Castle",
-            "tip": "Ice drops it, dark comes back at you, Pierce does nothing. It drops the Red Wall Fragment for Request 34, reward: Tower card."
+            "tip": "Ice knocks it down, dark comes back at you, Pierce does nothing. It drops the Red Wall Fragment for Request 34, reward: Tower card."
           },
           {
             "enemy": "Crazy Twins",
-            "tip": "Slash drops them, fire and wind do nothing. They drop the Shackles of Madness for Request 38, reward: Book of Ayin."
+            "tip": "Slash knocks them down, fire and wind do nothing. They drop the Shackles of Madness for Request 38, reward: Book of Ayin."
           },
           {
             "enemy": "Emperor Beetle",
-            "tip": "Fire drops it, Slash and Strike do nothing. It drops the Emperor's Horn for Request 39, reward: Book of Pe."
+            "tip": "Fire knocks it down, Slash and Strike do nothing. It drops the Emperor's Horn for Request 39, reward: Book of Pe."
           }
         ],
         "loot": [
@@ -5264,13 +5265,13 @@
       {
         "title": "B18 to B24",
         "do": [
-          "Last part, no further boss. Wind drops Bestial Wheel, Pierce or dark Jupiter Eagle.",
+          "Last part, no further boss. Wind knocks down Bestial Wheel, Pierce or dark Jupiter Eagle.",
           "The tough Minotaur and the many Perpetual Sands make these the best training floors of this door."
         ],
         "fights": [
           {
             "enemy": "Phantom Lord",
-            "tip": "It frightens someone and then kills everyone who is afraid. Light drops it. Dark comes back at you."
+            "tip": "It frightens someone and then kills everyone who is afraid. Light knocks it down. Dark comes back at you."
           }
         ]
       },
@@ -5278,7 +5279,7 @@
         "title": "B25: end of the door",
         "do": [
           "Walk to the end to finish the door. A new Twilight Fragment lies on the landing of the dormitory stairs and one at Game Parade.",
-          "Trade for the Hazakura and hand in Requests 9 and 29 before the next door."
+          "Trade for the Hazakura of Request 8 first, then hand in Requests 9 and 29."
         ]
       }
     ],
@@ -5314,8 +5315,8 @@
       {
         "title": "B1 to B6",
         "do": [
-          "Shadows from level 58 up. Wind drops Haughty Maya and Daring Gigas, ice Minotaur II and Lustful Snake.",
-          "Fire drops Mighty Beast, electricity Noble Seeker, Pierce Growth Relic, Strike Infinite Sand.",
+          "Shadows from level 58 up. Wind knocks down Haughty Maya and Daring Gigas, ice Minotaur II and Lustful Snake.",
+          "Fire knocks down Mighty Beast, electricity Noble Seeker, Pierce Growth Relic, Strike Infinite Sand.",
           "Miracle Hand, the gold hand of this door, gives over 16,000 EXP. Everything but Almighty heals it. Four Megido Gems are enough."
         ],
         "fights": [
@@ -5366,11 +5367,11 @@
         "fights": [
           {
             "enemy": "Red Sigil",
-            "tip": "It does nearly all the damage with fire and electricity, so kill it first. Ice drops it, but it can dodge. Fire and electricity heal it. It raises attack for both: use Dekaja or lower it."
+            "tip": "It does nearly all the damage with fire and electricity, so kill it first. Ice knocks it down, but it can dodge. Fire and electricity heal it. It raises attack for both: use Dekaja or lower it."
           },
           {
             "enemy": "Killer Twins",
-            "tip": "Fire drops them, but they can dodge fire. Pierce heals them, electricity comes back. They poison, confuse and cause Distress: one member should only cure and heal."
+            "tip": "Fire knocks them down, but they can dodge fire. Pierce heals them, electricity comes back. They poison, confuse and cause Distress: one member should only cure and heal."
           }
         ],
         "loot": [
@@ -5409,19 +5410,19 @@
       {
         "title": "B9 to B12",
         "do": [
-          "The Shadows of the first part go on. Slash or Pierce drops Fierce Cyclops, which heals from fire and wind."
+          "The Shadows of the first part go on. Slash or Pierce knocks down Fierce Cyclops, which heals from fire and wind."
         ]
       },
       {
         "title": "B13 to B15",
         "do": [
-          "New Shadows from here to the end. Slash or wind drops Angry Table, Pierce or light Fate Seeker.",
-          "Light or dark drops Silver Dice, dark Golden Beetle, fire Hakurou Musha."
+          "New Shadows from here to the end. Slash or wind knocks down Angry Table, Pierce or light Fate Seeker.",
+          "Light or dark knocks down Silver Dice, dark Golden Beetle, fire Hakurou Musha."
         ],
         "fights": [
           {
             "enemy": "Loss Giant",
-            "tip": "A tough one with 1,650 HP, worth over 6,000 EXP. Ice drops it. Slash does nothing, Pierce heals it."
+            "tip": "A tough one with 1,650 HP, worth over 6,000 EXP. Ice knocks it down. Slash does nothing, Pierce heals it."
           },
           {
             "enemy": "Mythical Gigas",
@@ -5429,7 +5430,7 @@
           },
           {
             "enemy": "Hakurou Musha",
-            "tip": "It frightens the party and hits everyone with Deathbound after Charge. Slash comes back at you. Fire drops it."
+            "tip": "It frightens the party and hits everyone with Deathbound after Charge. Slash comes back at you. Fire knocks it down."
           },
           {
             "enemy": "Angry Table",
@@ -5441,7 +5442,7 @@
         "title": "B16: rest before the boss",
         "do": [
           "No Shadows here. Heal, and bring your best physical attackers with Theurgy ready.",
-          "Counter skills and Slash, Strike or Pierce boosts help Aigis here."
+          "Give Aigis a Persona with strong Slash, Strike or Pierce skills."
         ],
         "rest": "B16 checkpoint"
       },
@@ -5458,7 +5459,7 @@
           },
           {
             "enemy": "Eternal Sand",
-            "tip": "It drains HP and SP and heals itself with them. Wind heals it too. Hit it with everything as soon as the dice is gone. Check for the mirror first."
+            "tip": "It uses drain attacks to heal itself. Wind heals it too. Hit it with everything as soon as the dice is gone. Check for the mirror first."
           }
         ],
         "loot": [
@@ -5496,15 +5497,15 @@
         "fights": [
           {
             "enemy": "Eternal Sand",
-            "tip": "Slash drops it, but it can dodge. Ice and electricity come back. It drops the White Sand for Request 35, reward: Sun card."
+            "tip": "Slash knocks it down, but it can dodge. Ice and electricity come back. It drops the White Sand for Request 35, reward: Sun card."
           },
           {
             "enemy": "Vehement Idol",
-            "tip": "Ice drops it. Pierce, fire and dark come back. It drops the Throne of Mania for Request 36, reward: Star card."
+            "tip": "Ice knocks it down. Pierce, fire and dark come back. It drops the Throne of Mania for Request 36, reward: Star card."
           },
           {
             "enemy": "Void Giant",
-            "tip": "Fire drops it. Wind comes back, Slash does nothing. It drops the Equal Balance for Request 40, reward: Book of Tsadi."
+            "tip": "Fire knocks it down. Wind comes back, Slash does nothing. It drops the Equal Balance for Request 40, reward: Book of Tsadi."
           },
           {
             "enemy": "Rampage Drive",
@@ -5541,8 +5542,8 @@
       {
         "title": "B18 to B24",
         "do": [
-          "Last part, no further boss. Strike or ice drops Carnal Snake, light Phantom Mage, electricity or Slash Green Sigil.",
-          "Dark drops Devious Maya, which revives others. Ice drops Power Castle, and wind comes back from it.",
+          "Last part, no further boss. Strike or ice knocks down Carnal Snake, light Phantom Mage, electricity or Slash Green Sigil.",
+          "Dark knocks down Devious Maya, which revives others. Ice knocks down Power Castle, and wind comes back from it.",
           "Diamonds drop from Carnal Snake. You need five for the Pandemonium of Request 11."
         ],
         "loot": [
@@ -5558,7 +5559,7 @@
         "title": "B25: end of the door",
         "do": [
           "Walk to the end to finish the door. A new Twilight Fragment lies at the karaoke bar.",
-          "Hand in Request 10, then trade for the Pandemonium. For Request 11 you have to give it away, so consider keeping it for Aigis."
+          "Hand in Request 10, then trade for the Pandemonium. It ignores all resistances, so use it before you hand it in for Request 11."
         ]
       }
     ],
@@ -5576,48 +5577,257 @@
     ],
     "aigis": true,
     "summary": "Door 7 of the Abyss of Time in Episode Aigis. Three parts with a fixed boss floor between them.",
+    "plan": "Three visits: break off at B8 and B18, and heal completely before B26. Level 75 to 80 is good for B9, level 85 for B19 and B26.",
+    "bring": [
+      "Theurgy ready for each of the three boss floors",
+      "Homunculus and Me Patra",
+      "Many healing and SP items for B26",
+      "Megido Gems for the gold hands"
+    ],
     "steps": [
       {
-        "title": "B1 to B8",
+        "title": "Before you go in",
         "do": [
-          "Shadows from level 67 up."
+          "This is the last door with ordinary floors, so level up and collect gems here.",
+          "Request 42 needs the Divine Candlestick from a Monad Door."
         ]
       },
       {
-        "title": "B9",
+        "title": "B1 to B4",
         "do": [
-          "First boss floor: three Musha warriors, level 73."
+          "Shadows from level 67 up. Strike knocks down Gracious Cupid, fire Battle Wheel, ice Amorous Snake, electricity Sleeping Table.",
+          "Wind knocks down Amenti Raven, and fire comes back from it.",
+          "Glorious Hand, the gold hand of this door, gives over 22,000 EXP. Everything but Almighty comes back at you. Four Megido Gems are enough."
+        ],
+        "fights": [
+          {
+            "enemy": "Grudge Tower",
+            "tip": "A tough one with 1,750 HP and no weakness, worth over 6,000 EXP. Fire and ice heal it, dark comes back. It uses Megidolaon after Concentrate, so guard on that turn."
+          },
+          {
+            "enemy": "Grand Magus",
+            "tip": "It also combines Concentrate and Megidolaon. Fire knocks it down. Ice, light and dark come back at you."
+          },
+          {
+            "enemy": "Glorious Hand",
+            "tip": "Almighty attacks only. It has 342 HP."
+          },
+          {
+            "enemy": "Final Checkmate",
+            "tip": "The last Greedy Shadow, worth almost 37,000 EXP. Strike keeps it down. It uses Megidolaon on everyone, so heal after every one."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Platinum Medal",
+            "where": "Dropped by the Greedy Shadow",
+            "note": "Only good for selling",
+            "kind": "item"
+          },
+          {
+            "what": "Diamond",
+            "where": "Dropped by Grand Magus and Grudge Tower",
+            "note": "For the best weapons at Mayoido Antiques",
+            "kind": "item"
+          }
         ]
       },
       {
-        "title": "B10 to B18",
+        "title": "B5 to B7",
         "do": [
-          "Second part."
+          "Dark knocks down King Castle, which resists all physical attacks. Slash or wind knocks down White Sigil, ice Void Giant, light Fanatic Tower.",
+          "White Sigil uses Megidolaon, so take it out first."
         ]
       },
       {
-        "title": "B19",
+        "title": "B8: rest before the boss",
         "do": [
-          "Second boss floor: Neo Minotaur and Rebellious Cyclops, level 75."
+          "No Shadows here. Heal and prepare physical attacks, they work on all three enemies of the next floor."
+        ],
+        "rest": "B8 checkpoint"
+      },
+      {
+        "title": "B9: first boss floor",
+        "do": [
+          "Three warriors at level 73, none with a weakness. Light and dark do nothing.",
+          "Use Slash, Strike and Pierce. Attacks with an element on everyone heal one of them.",
+          "Locked chests here hold a weapon for Mitsuru and one for Junpei."
+        ],
+        "fights": [
+          {
+            "enemy": "Tenjin Musha",
+            "tip": "Kill it first. It heals the others and lowers your stats. Fire and electricity do little."
+          },
+          {
+            "enemy": "Onnen Musha",
+            "tip": "It poisons and frightens the party. Fire, ice, electricity and wind heal it. Cure ailments before you attack."
+          },
+          {
+            "enemy": "Kaiden Musha",
+            "tip": "It hits very hard with Slash and often dodges physical attacks. Lower its evasion, and use a mirror against physical attacks on the member it aims at."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Strength Tarot",
+            "where": "Dropped by the boss",
+            "note": "This card can now appear in Shuffle Time",
+            "kind": "item"
+          },
+          {
+            "what": "AS Refined Material",
+            "where": "Dropped by Onnen Musha",
+            "note": "For the Pandemonium of Request 11",
+            "kind": "item"
+          },
+          {
+            "what": "Gold Quartz",
+            "where": "Dropped by Tenjin Musha",
+            "note": "The best weapons at Mayoido Antiques need five",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "B10 to B14",
+        "do": [
+          "B10 to B12 bring Change Relic (Pierce) and Hallowed Turret (dark). From B13 on the Shadows change again.",
+          "Fire knocks down Doom Sword and Nemean Beast, dark Divine Mother, Pierce or ice Eternal Eagle.",
+          "Electricity knocks down Platinum Dice, wind Crazy Twins."
+        ],
+        "fights": [
+          {
+            "enemy": "Mad Cyclops",
+            "tip": "It gives over 21,000 EXP, the best training enemy of the episode. It has 1,700 HP. Light knocks it down, the four elements do little."
+          },
+          {
+            "enemy": "Chaos Cyclops",
+            "tip": "It gives no EXP. All four elements heal it. Physical attacks work."
+          },
+          {
+            "enemy": "Mighty Cyclops",
+            "tip": "It gives no EXP either. All physical attacks heal it. Use magic."
+          },
+          {
+            "enemy": "Indolent Maya B",
+            "tip": "A level 99 Shadow that resists everything and uses Black Viper, a huge Almighty attack. It gives over 30,000 EXP. Fight it only with full Theurgy gauges."
+          }
+        ]
+      },
+      {
+        "title": "B15 to B17",
+        "do": [
+          "Finish Emperor Beetle first. It has only 644 HP, but it uses Concentrate and Megidolaon.",
+          "Minotaur I resists physical attacks and hits back at times. Use magic on it."
+        ]
+      },
+      {
+        "title": "B18: rest before the boss",
+        "do": [
+          "No Shadows here. Heal, then bring Akihiko or a Persona with electricity: it is the only element that works on both enemies."
+        ],
+        "rest": "B18 checkpoint"
+      },
+      {
+        "title": "B19: second boss floor",
+        "do": [
+          "Two enemies at level 75 without a weakness."
+        ],
+        "fights": [
+          {
+            "enemy": "Neo Minotaur",
+            "tip": "Kill it first. It uses Concentrate and then fire or ice on everyone, so guard on that turn. Fire and wind heal it, ice does nothing, physical attacks do little. Electricity and Almighty work. It restores some HP each turn."
+          },
+          {
+            "enemy": "Rebellious Cyclops",
+            "tip": "It only attacks physically, but it can confuse and hit back. Ice and wind heal it, fire does nothing. Electricity and physical attacks work."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Hanged Man Tarot",
+            "where": "Dropped by the boss",
+            "note": "This card can now appear in Shuffle Time",
+            "kind": "item"
+          },
+          {
+            "what": "Gold Quartz",
+            "where": "Dropped by Rebellious Cyclops",
+            "note": "For the best weapons at Mayoido Antiques",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "Monad Doors in Empyrean",
+        "do": [
+          "Phantom King is needed for Request 42. The other three only bring gear and money.",
+          "The right door should always contain Reckoning Dice."
+        ],
+        "fights": [
+          {
+            "enemy": "Phantom King",
+            "tip": "Fire knocks it down. Light and dark come back, and it kills with both. It drops the Divine Candlestick for Request 42, reward: Book of Resh."
+          },
+          {
+            "enemy": "Reckoning Dice",
+            "tip": "All physical attacks heal it. Cure Rage first, use magic and Theurgy. Mitsuru can freeze it."
+          },
+          {
+            "enemy": "Fanatic Tower",
+            "tip": "Pierce knocks it down, electricity heals it, wind does nothing."
+          },
+          {
+            "enemy": "Intrepid Knight",
+            "tip": "No weakness. Ice, light and dark come back, Pierce does nothing. Use fire, wind and electricity."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Divine Candlestick",
+            "where": "Dropped by Phantom King behind a Monad Door",
+            "note": "For Request 42",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "B20 to B25",
         "do": [
-          "Last ordinary floors, Shadows up to level 80."
+          "Last ordinary floors, Shadows up to level 80. After B26 there are no more.",
+          "Ice knocks down Rampage Drive, electricity Reckoning Dice, light Phantom King, any physical attack Eternal Sand.",
+          "Mad Cyclops still appears. Train here until the party is at level 85."
+        ],
+        "fights": [
+          {
+            "enemy": "Jotun of Grief",
+            "tip": "It has 2,400 HP and restores some every turn. Pierce knocks it down. Strike, electricity and dark come back, wind heals it. It confuses and uses Megidolaon after Concentrate."
+          }
         ]
       },
       {
-        "title": "B26",
+        "title": "B26: the strongest fight of this door",
         "do": [
-          "A much stronger boss, around level 90.",
-          "Heal and save first."
+          "Heal and save first. This enemy is at level 90, far above everything before it.",
+          "Bring full Theurgy gauges, SP items and a member who can heal everyone."
+        ],
+        "fights": [
+          {
+            "enemy": "???",
+            "tip": "It changes its Persona, and with it which attacks it uses and what works against it. Scan after each change. Light and dark never work, Pierce does nothing, Slash and Strike do little. Remove Heat Riser with Dekaja. Its spells follow the Persona, for example electricity or ice."
+          }
+        ]
+      },
+      {
+        "title": "After the door",
+        "do": [
+          "The ordinary floors of the story are over. Finish open requests and level up before you go on.",
+          "Hand in the Bloody Button now if you want to open the optional boss rooms."
         ]
       }
     ],
     "tips": [
-      "The Divine Candlestick for Request 42 comes from Phantom King behind a Monad Door here.",
-      "After this door the ordinary floors are over. Finish open requests and level up before you go on."
+      "Scan every new Shadow. Most of them throw back, block or absorb at least one element."
     ]
   },
   {
@@ -5632,29 +5842,99 @@
     "aigis": true,
     "spoiler": true,
     "summary": "The end of Episode Aigis: several boss fights without a maze. Prepare completely before you go in.",
+    "plan": "No maze, only fights. Prepare completely in the Desert of Doors: three fights in a row with a small party, then one last fight behind the big door. Level 85 to 90 is comfortable.",
+    "bring": [
+      "10 or more items that heal everyone, plus SP items such as Precious Egg",
+      "Cures for Fear, Confuse, Charm and Poison, best for everyone",
+      "Homunculus for light and dark instant kills",
+      "Revive items",
+      "Dekaja and Dekunda, as skills or gems"
+    ],
     "steps": [
       {
         "title": "Before you enter",
         "do": [
-          "Use the Desert of Doors one last time: finish requests, buy healing and SP items, fuse, and make a separate save."
+          "Use the Desert of Doors one last time: finish requests, buy healing and SP items, fuse, heal at the clock.",
+          "Make a separate save and keep it. It is your way back to the shops and requests.",
+          "Give Aigis and Metis the best gear first, because only these two fight in the Colosseo. Fill their Theurgy gauges on ordinary floors.",
+          "Aigis needs two or three Personas without a weakness that block different elements."
         ]
       },
       {
-        "title": "Colosseo Purgatorio",
+        "title": "Colosseo Purgatorio: first fight",
         "do": [
-          "Three fights, each against a pair of opponents who block their own element."
+          "Three fights follow, each against a pair at level 90 with 19,000 HP each. They block their own element.",
+          "Light and dark never work here. With only two members on your side, attack one opponent at a time.",
+          "Aigis should heal and revive, so keep at least one Persona with strong healing."
+        ],
+        "fights": [
+          {
+            "enemy": "Ken",
+            "tip": "Defeat him first. He heals both with Mediarahan and raises a mirror against magic. Test it with a weak spell. He can kill with light, so Aigis needs protection from it."
+          },
+          {
+            "enemy": "Akihiko",
+            "tip": "Electricity does nothing. He raises his attack and heals himself. Remove his buffs with Dekaja. Give Aigis a Persona that blocks or absorbs electricity."
+          }
+        ]
+      },
+      {
+        "title": "Colosseo Purgatorio: second fight",
+        "do": [
+          "Heal before you continue. Fire does nothing on either opponent. A Persona that blocks fire makes this fight much safer."
+        ],
+        "fights": [
+          {
+            "enemy": "Koromaru",
+            "tip": "Defeat him first. He lowers all your stats with Debilitate and kills at once with dark. Use Dekunda and a Persona that blocks dark. He can knock out a member in few hits."
+          },
+          {
+            "enemy": "Junpei",
+            "tip": "Slash does little. Both can strike back at physical attacks, which is dangerous for Metis. Use ice, electricity or wind. Lower his attack and heal after Brave Blade."
+          }
+        ]
+      },
+      {
+        "title": "Colosseo Purgatorio: third fight",
+        "do": [
+          "The hardest pair. Do not use mirrors against magic, because then both change to Megidolaon."
+        ],
+        "fights": [
+          {
+            "enemy": "Yukari",
+            "tip": "Defeat her first, she can heal both completely and cures their ailments. Wind does nothing. Fire, ice, electricity and physical attacks work."
+          },
+          {
+            "enemy": "Mitsuru",
+            "tip": "Ice does nothing. She raises her magic and then freezes everyone, so guard on that turn. A Persona that absorbs ice makes this much easier. She also confuses and charms: cure at once."
+          }
+        ]
+      },
+      {
+        "title": "Before the final door",
+        "do": [
+          "Heal at the clock and save again. The big door stands in the middle of the Desert of Doors.",
+          "If the Theurgy gauges are empty, fill them on ordinary floors first. They decide the last fight.",
+          "The whole party is back. Metis, Akihiko and Junpei do the most damage, Aigis heals and cures."
         ]
       },
       {
         "title": "Behind the last door",
         "do": [
-          "The final boss of the episode.",
-          "It has no weakness, so buffs, debuffs and healing matter more than hitting weak points."
+          "The final boss of the episode has no weakness, so buffs, debuffs and healing matter more than weak points.",
+          "Use the first three turns for buffs, and do not spend Theurgy yet.",
+          "After the credits you get a clear save. It puts you back before this fight, so you can still do requests and the optional bosses."
+        ],
+        "fights": [
+          {
+            "enemy": "Erebus",
+            "tip": "Normally use physical attacks. When it charges with Dark Embrace, switch to magic and Theurgy: about 1,200 damage stops the charge and stuns it. If you cannot stop it, everybody guards on the third turn. Heal after Primal Darkness, cure Fear and Confuse, and scan again whenever its resistances change."
+          }
         ]
       }
     ],
     "tips": [
-      "Who you fight is a story spoiler; the boss list shows the details."
+      "Who you fight is a story spoiler. The boss list shows the details."
     ]
   },
   {
@@ -5669,55 +5949,139 @@
     "aigis": true,
     "spoiler": true,
     "summary": "Optional boss gauntlet late in Episode Aigis with the hardest fight of the expansion at the end.",
+    "plan": "Five fights, and you may walk out after each one. Do one room per visit, heal at the clock, and train to level 95 or more before room 5.",
+    "bring": [
+      "Dekunda and Dekaja, as skills or gems",
+      "Full Theurgy gauges for every room",
+      "Cures for Charm and Poison",
+      "20 or more items that heal everyone, SP items and revive items",
+      "The Pandemonium for Aigis, which ignores resistances"
+    ],
     "steps": [
       {
         "title": "How to open it",
         "do": [
-          "Beat the Reaper in the Abyss of Time and give the Bloody Button to Elizabeth for Request 59.",
-          "A new door then appears in the Desert of Doors."
+          "Take Request 59 from Elizabeth. It appears after Antenora.",
+          "Beat the Reaper in the Abyss of Time and give her the Bloody Button. Do not sell the button.",
+          "A new door then appears in the Desert of Doors.",
+          "The best time is after Empyrean. The clear save after the credits also works."
+        ],
+        "loot": [
+          {
+            "what": "Divine Pillar",
+            "where": "Reward for Request 59",
+            "note": "Accessory",
+            "kind": "item"
+          }
+        ]
+      },
+      {
+        "title": "The Reaper",
+        "do": [
+          "Stay on an ordinary floor until Fuuka warns you. He comes sooner in Dark Zones.",
+          "Save before you wait for him. Level 85 or more is a good start."
+        ],
+        "fights": [
+          {
+            "enemy": "The Reaper",
+            "tip": "No weakness. He uses every element, so give Aigis a Persona without one and leave members with an open weak side out. Carry Homunculus for light and dark kills. Remove his buffs, undo Debilitate, and guard after Charge and Concentrate."
+          }
+        ],
+        "loot": [
+          {
+            "what": "Bloody Button",
+            "where": "Dropped by the Reaper",
+            "note": "For Request 59",
+            "kind": "item"
+          }
         ]
       },
       {
         "title": "Room 1",
         "do": [
-          "Visceral Maya with two Immortal Gigas, level 90.",
-          "The Maya is weak to fire."
+          "Enemies at level 90. The big ones have 18,000 HP and throw all physical attacks back."
+        ],
+        "fights": [
+          {
+            "enemy": "Visceral Maya",
+            "tip": "Fire knocks it down. Electricity heals it, dark does nothing. Kill it first, because its buffs make the others dangerous. Use Dekaja on those buffs."
+          },
+          {
+            "enemy": "Immortal Gigas",
+            "tip": "There are two. Slash, Strike and Pierce come back at you, wind does little, light does nothing. Use fire, ice, electricity and Theurgy with magic."
+          }
         ]
       },
       {
         "title": "Room 2",
         "do": [
-          "Primitive Idol with Heat Balance and Sky Balance, level 91.",
-          "Heat Balance is weak to electricity and wind, Sky Balance to fire and ice."
+          "Enemies at level 91. Each one survives the first deadly hit with 1 HP."
+        ],
+        "fights": [
+          {
+            "enemy": "Primitive Idol",
+            "tip": "Top target: it heals all three completely and removes your resistances. Light and dark come back, elements do little. Use physical attacks and Almighty."
+          },
+          {
+            "enemy": "Heat Balance",
+            "tip": "Electricity or wind knocks it down. Fire and ice come back at you."
+          },
+          {
+            "enemy": "Sky Balance",
+            "tip": "Fire or ice knocks it down. Electricity and wind come back. Never use one element on both."
+          }
         ]
       },
       {
         "title": "Room 3",
         "do": [
-          "El Dorado Beast and Amorous Snake, level 93.",
-          "The snake is weak to ice."
+          "Enemies at level 93. Keep the smaller one alive: it does most of the work for you."
+        ],
+        "fights": [
+          {
+            "enemy": "El Dorado Beast",
+            "tip": "It resists everything and heals 800 HP every turn. The snake takes 2,000 HP from it each time it drains. Protect whoever is weak to electricity."
+          },
+          {
+            "enemy": "Amorous Snake",
+            "tip": "Wind knocks it down, fire heals it, light comes back. Bring it down to about a quarter of its HP. It then drains the beast to heal itself. Repeat this and kill the snake last."
+          }
         ]
       },
       {
         "title": "Room 4",
         "do": [
-          "Brilliant Cyclops and Change Relic, level 95.",
-          "The relic is weak to electricity."
+          "Enemies at level 95. Take a healer and avoid attacks on all enemies."
+        ],
+        "fights": [
+          {
+            "enemy": "Change Relic",
+            "tip": "Electricity knocks it down, light and dark do nothing. When it dies, the other one becomes much more dangerous, so weaken both first if you can hold out."
+          },
+          {
+            "enemy": "Brilliant Cyclops",
+            "tip": "It has 20,000 HP and no weakness. Ice, electricity and wind heal it, Strike and Pierce do little. Use Slash, fire and Almighty. It recovers from ailments at once and uses heavy Almighty magic."
+          }
         ]
       },
       {
         "title": "Room 5",
         "do": [
-          "The secret boss, level 99.",
-          "The fight starts at once when you enter, so go back and prepare first.",
-          "Your party may come along."
+          "The secret boss waits at level 99. The fight starts at once when you enter, so go back and prepare first.",
+          "Save right before the room. Your party may come along.",
+          "Let Aigis do most of the damage. With the Pandemonium she gets through every resistance."
+        ],
+        "fights": [
+          {
+            "enemy": "Joker",
+            "tip": "He changes his Persona. One of them blocks all magic, another one all physical attacks, so watch what does nothing and switch. Remove Heat Riser and guard after Concentrate. Heal to full every turn, and keep a Homunculus for light and dark."
+          }
         ]
       }
     ],
     "tips": [
-      "Every room has a chest with a strong accessory.",
-      "You can walk back out after each fight to heal.",
-      "Do not sell the Bloody Button before you hand it in."
+      "Every room has a chest with a strong accessory. Take it before you leave.",
+      "You can walk back out after each fight to heal."
     ]
   }
 ]

@@ -31,7 +31,7 @@ data class Dungeon(
 data class DungeonStep(
     val title: String,
     @SerializedName("do") val actions: List<String>,
-    /** First and last floor, when the enemy data names floors. [zone] tells two parts of a dungeon apart. */
+    /** First and last floor, when the enemy data names floors. [zone] names a part of the dungeon, such as a path of Mementos. */
     val floors: List<Int>? = null,
     val zone: String? = null,
     val fights: List<DungeonFight>? = null,
