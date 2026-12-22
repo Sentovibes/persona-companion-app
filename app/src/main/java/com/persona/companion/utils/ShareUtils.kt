@@ -247,7 +247,7 @@ object ShareUtils {
         context.startActivity(Intent.createChooser(intent, title))
     }
     
-    private fun shareTextWithImage(context: Context, text: String, bitmap: Bitmap, title: String) {
+    fun shareTextWithImage(context: Context, text: String, bitmap: Bitmap, title: String) {
         try {
             // Save bitmap to cache
             val cachePath = File(context.cacheDir, "images")

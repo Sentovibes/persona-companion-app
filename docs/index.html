@@ -38,14 +38,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=694">
+    <link rel="stylesheet" href="styles.css?v=695">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon.webp" type="image/webp">
     <link rel="apple-touch-icon" href="icon.webp">
     <meta name="theme-color" content="#0D0D12">
     <script>
         (function() {
-            var CURRENT_VER = '694';
+            var CURRENT_VER = '695';
             var prev = localStorage.getItem('pc_web_build_ver');
             if (prev !== CURRENT_VER) {
                 localStorage.setItem('pc_web_build_ver', CURRENT_VER);
@@ -144,6 +144,10 @@
                     </button>
                 </div>
                 <div class="series-list" id="seriesList"></div>
+                <button type="button" class="puzzle-home" onclick="openPuzzle()">
+                    <span><strong>Daily fusion puzzle</strong><span id="puzzleHomeLine"></span></span>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
                 <div class="home-footer">Community-driven · Open source · <a href="privacy.html" style="color:var(--text2);text-decoration:none">Privacy</a></div>
             </div>
         </div>
@@ -497,6 +501,17 @@
         </div>
 
         <!-- SAVED FAVORITES & RECENT HISTORY -->
+        <!-- DAILY PUZZLE -->
+        <div id="screen-puzzle" class="screen">
+            <div class="top-bar">
+                <button class="icon-btn back-btn" onclick="navigate('home')">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <span class="top-bar-title" role="heading" aria-level="1" tabindex="-1">Daily fusion puzzle</span>
+            </div>
+            <div class="detail-content" id="puzzleContent" style="padding:14px 16px"></div>
+        </div>
+
         <div id="screen-saved" class="screen">
             <div class="top-bar">
                 <button class="icon-btn back-btn" onclick="navigate('home')">
@@ -592,16 +607,18 @@
     </div>
 
     <!-- LIBS -->
-    <script src="app.js?v=694"></script>
-    <script src="spoilers.js?v=694"></script>
-    <script src="planner.js?v=694"></script>
-    <script src="route-planner.js?v=694"></script>
-    <script src="playthroughs.js?v=694"></script>
-    <script src="skill-planner.js?v=694"></script>
-    <script src="build-planner.js?v=694"></script>
-    <script src="party-planner.js?v=694"></script>
-    <script src="shops.js?v=694"></script>
-    <script src="filters.js?v=694"></script>
-    <script src="a11y.js?v=694"></script>
+    <script src="app.js?v=695"></script>
+    <script src="spoilers.js?v=695"></script>
+    <script src="planner.js?v=695"></script>
+    <script src="route-planner.js?v=695"></script>
+    <script src="playthroughs.js?v=695"></script>
+    <script src="puzzle.js?v=695"></script>
+    <script src="recap.js?v=695"></script>
+    <script src="skill-planner.js?v=695"></script>
+    <script src="build-planner.js?v=695"></script>
+    <script src="party-planner.js?v=695"></script>
+    <script src="shops.js?v=695"></script>
+    <script src="filters.js?v=695"></script>
+    <script src="a11y.js?v=695"></script>
 </body>
 </html>

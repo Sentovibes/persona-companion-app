@@ -37,6 +37,7 @@ import com.persona.companion.ui.screens.DayByDayGuideScreen
 import com.persona.companion.ui.screens.NewsUpdatesScreen
 import com.persona.companion.ui.screens.NegotiationGuideScreen
 import com.persona.companion.ui.screens.GlobalSearchScreen
+import com.persona.companion.ui.screens.PuzzleScreen
 
 // ---------------------------------------------------------------------------
 // Route definitions
@@ -53,6 +54,8 @@ sealed class Screen(val route: String) {
     object RecentlyViewed : Screen("recently_viewed")
 
     object Search : Screen("search")
+
+    object Puzzle : Screen("puzzle")
 
     object Revival : Screen("persona_4_revival")
 
@@ -212,6 +215,13 @@ fun NavGraph(navController: NavHostController) {
         
         composable(Screen.RecentlyViewed.route) {
             RecentlyViewedScreen(navController)
+        }
+
+        composable(Screen.Puzzle.route) {
+            PuzzleScreen(
+                onOpenRecipes = { seriesId, gameId, name -> navController.navigate(Screen.Fusion.createRoute(seriesId, gameId, targetPersona = name)) },
+                onBack = { navController.popBackStack() }
+            )
         }
 
         composable(Screen.Search.route) {

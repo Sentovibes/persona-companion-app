@@ -222,7 +222,7 @@ test('Episode Aigis has the same Personas with its own levels and skills', () =>
 });
 
 test('every function called from markup exists', () => {
-    const files = ['app', 'planner', 'spoilers', 'playthroughs', 'skill-planner', 'a11y'].map(f => text(`docs/${f}.js`)).join('\n');
+    const files = ['app', 'planner', 'spoilers', 'playthroughs', 'puzzle', 'recap', 'skill-planner', 'a11y'].map(f => text(`docs/${f}.js`)).join('\n');
     const defined = new Set([...files.matchAll(/(?:function|const|let|var)\s+([A-Za-z_$][\w$]*)/g)].map(m => m[1]));
     const handlers = (files + text('docs/index.html')).matchAll(/\bon(?:click|input|change|submit|error|keydown)="([^"]*)"/g);
     const called = new Set([...handlers].flatMap(m => [...m[1].matchAll(/(?<![.\w$])([A-Za-z_$][\w$]*)\(/g)].map(c => c[1])));

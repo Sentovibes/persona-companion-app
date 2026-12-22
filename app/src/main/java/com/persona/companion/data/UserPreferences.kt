@@ -224,6 +224,13 @@ class UserPreferences(context: Context) {
         }
     }
 
+    /** The daily fusion puzzle's progress on this device. */
+    fun getPuzzleSave(): com.persona.companion.models.PuzzleSave =
+        runCatching { gson.fromJson(prefs.getString("fusion_puzzle", "{}"), com.persona.companion.models.PuzzleSave::class.java) }.getOrNull()
+            ?: com.persona.companion.models.PuzzleSave()
+
+    fun setPuzzleSave(save: com.persona.companion.models.PuzzleSave) = prefs.edit().putString("fusion_puzzle", gson.toJson(save)).apply()
+
     fun getRoutePrefs(gameId: String): RoutePrefs = getAllRoutePrefs()[getSocialLinkKey(gameId, "route")] ?: RoutePrefs()
 
     fun setRoutePrefs(gameId: String, value: RoutePrefs) {

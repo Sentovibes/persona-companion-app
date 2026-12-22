@@ -1,0 +1,255 @@
+{
+ "days": [
+  {
+   "date": [
+    2026,
+    1,
+    1
+   ],
+   "index": 0
+  },
+  {
+   "date": [
+    2026,
+    3,
+    30
+   ],
+   "index": 88
+  },
+  {
+   "date": [
+    2026,
+    12,
+    22
+   ],
+   "index": 355
+  },
+  {
+   "date": [
+    2025,
+    12,
+    31
+   ],
+   "index": -1
+  },
+  {
+   "date": [
+    2028,
+    2,
+    29
+   ],
+   "index": 789
+  },
+  {
+   "date": [
+    2027,
+    1,
+    1
+   ],
+   "index": 365
+  }
+ ],
+ "streaks": [
+  {
+   "saved": null,
+   "day": 10,
+   "after": {
+    "last": 10,
+    "streak": 1,
+    "best": 1
+   },
+   "live": 0
+  },
+  {
+   "saved": {
+    "last": 9,
+    "streak": 4,
+    "best": 7
+   },
+   "day": 10,
+   "after": {
+    "last": 10,
+    "streak": 5,
+    "best": 7
+   },
+   "live": 4
+  },
+  {
+   "saved": {
+    "last": 10,
+    "streak": 8,
+    "best": 8
+   },
+   "day": 10,
+   "after": {
+    "last": 10,
+    "streak": 8,
+    "best": 8
+   },
+   "live": 8
+  },
+  {
+   "saved": {
+    "last": 7,
+    "streak": 5,
+    "best": 5
+   },
+   "day": 10,
+   "after": {
+    "last": 10,
+    "streak": 1,
+    "best": 5
+   },
+   "live": 0
+  }
+ ],
+ "shares": [
+  {
+   "args": [
+    355,
+    "Persona 5 Royal",
+    2,
+    2
+   ],
+   "text": "Daily fusion puzzle 356, Persona 5 Royal\n★★★ Solved in 2 fusions (best possible: 2)"
+  },
+  {
+   "args": [
+    0,
+    "Persona 4",
+    5,
+    3
+   ],
+   "text": "Daily fusion puzzle 1, Persona 4\n★★☆ Solved in 5 fusions (best possible: 3)"
+  },
+  {
+   "args": [
+    9,
+    "Persona 3 Reload",
+    9,
+    4
+   ],
+   "text": "Daily fusion puzzle 10, Persona 3 Reload\n★☆☆ Solved in 9 fusions (best possible: 4)"
+  }
+ ],
+ "recaps": [
+  {
+   "game": "p5r",
+   "progress": {
+    "ownedPersonas": [
+     "p5r_Arsene",
+     "p5r_Jack Frost",
+     "p5r_Pixie",
+     "p5r_Izanagi",
+     "p5r_Nobody"
+    ],
+    "maxedSocialLinks": [
+     "p5r_Sun"
+    ],
+    "socialLinkRanks": {
+     "p5r_Sun": 10,
+     "p5r_Moon": 10,
+     "p5r_Star": 4
+    },
+    "completedDayTasks": [
+     "p5r|4/12",
+     "p5r|4/13"
+    ],
+    "currentDay": "5/3",
+    "requests": [
+     "Beware the Clingy Ex-boyfriend",
+     "Phantom Thieves VS Burglary Ring"
+    ]
+   },
+   "stats": {
+    "personas": 4,
+    "personasTotal": 208,
+    "strongest": "Izanagi",
+    "arcana": "Fool",
+    "links": 2,
+    "requests": 2,
+    "requestsTotal": 33,
+    "days": 2,
+    "date": "5/3"
+   }
+  },
+  {
+   "game": "p5",
+   "progress": {
+    "ownedPersonas": [
+     "p5_Arsene"
+    ],
+    "maxedSocialLinks": [],
+    "socialLinkRanks": {},
+    "completedDayTasks": [],
+    "currentDay": null,
+    "requests": [
+     "The Bark and Bite of a Bully"
+    ]
+   },
+   "stats": {
+    "personas": 1,
+    "personasTotal": 192,
+    "strongest": "Arsene",
+    "arcana": "Fool",
+    "links": 0,
+    "requests": 1,
+    "requestsTotal": 26,
+    "days": 0,
+    "date": null
+   }
+  },
+  {
+   "game": "p3r",
+   "progress": {
+    "ownedPersonas": [
+     "p3r_Orpheus",
+     "p3r_aigis:Pixie",
+     "p3r_Thor"
+    ],
+    "maxedSocialLinks": [
+     "p3r_Fool"
+    ],
+    "socialLinkRanks": {},
+    "completedDayTasks": [],
+    "currentDay": "1/31",
+    "requests": [
+     "Bring me a Muscle Drink."
+    ]
+   },
+   "stats": {
+    "personas": 2,
+    "personasTotal": 173,
+    "strongest": "Thor",
+    "arcana": "Chariot",
+    "links": 1,
+    "requests": 1,
+    "requestsTotal": 101,
+    "days": 0,
+    "date": "1/31"
+   }
+  },
+  {
+   "game": "p4g",
+   "progress": {
+    "ownedPersonas": [],
+    "maxedSocialLinks": [],
+    "socialLinkRanks": {},
+    "completedDayTasks": [],
+    "currentDay": null,
+    "requests": []
+   },
+   "stats": {
+    "personas": 0,
+    "personasTotal": 205,
+    "strongest": null,
+    "arcana": null,
+    "links": 0,
+    "requests": 0,
+    "requestsTotal": 69,
+    "days": 0,
+    "date": null
+   }
+  }
+ ]
+}

@@ -1,6 +1,12 @@
 package com.persona.companion.ui.components
 
+import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -47,10 +53,15 @@ import com.persona.companion.data.Playthroughs
 import com.persona.companion.models.PlaythroughProgress
 import com.persona.companion.models.PlaythroughSlot
 import com.persona.companion.ui.theme.*
+import com.persona.companion.utils.PlaythroughRecap
+import com.persona.companion.utils.RecapStats
+import com.persona.companion.utils.ShareUtils
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
-private enum class Step { LIST, ADD, RENAME, DELETE, RESET, UNDO }
+private enum class Step { LIST, ADD, RENAME, DELETE, RESET, UNDO, RECAP }
 
 /** Shows the active playthrough of a game and opens the list of its slots. */
 @Composable
@@ -214,6 +225,46 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
             }
         }
 
+        Step.RECAP -> {
+            val progress = if (slot.id == record.active) shown.current else slot.progress ?: PlaythroughProgress()
+            val seriesId = gameId.take(2)
+            val card by produceState<Result<Pair<RecapStats, Bitmap>>?>(null, slot.id) {
+                value = withContext(Dispatchers.IO) {
+                    runCatching {
+                        val stats = PlaythroughRecap.load(context, seriesId, gameId, progress)
+                        stats to PlaythroughRecap.draw(context, seriesId, gameId, gameTitle, slot.name, stats)
+                    }
+                }
+            }
+            val made = card?.getOrNull()
+            AlertDialog(
+                onDismissRequest = back,
+                shape = RoundedCornerShape(8.dp),
+                containerColor = Surface,
+                title = { Text("Recap card", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) },
+                text = {
+                    if (made != null) {
+                        val (s, bitmap) = made
+                        Image(
+                            bitmap = bitmap.asImageBitmap(),
+                            contentDescription = "${slot.name}: ${s.personas} of ${s.personasTotal} Personas registered, ${s.links} maxed, " +
+                                "${s.requests} of ${s.requestsTotal} requests done, ${s.days} days completed",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxWidth().aspectRatio(0.8f)
+                        )
+                    } else if (card != null) ErrorText("The card could not be made.")
+                    else Body("Making the card")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = { made?.let { ShareUtils.shareTextWithImage(context, "My $gameTitle playthrough", it.second, "Share recap") } },
+                        enabled = made != null, modifier = Modifier.heightIn(min = 48.dp)
+                    ) { Text("Share", color = if (made != null) AccentBrass else TextSecondary, fontWeight = FontWeight.SemiBold) }
+                },
+                dismissButton = { TextButton(onClick = back, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back", color = TextPrimary) } }
+            )
+        }
+
         Step.UNDO -> PlaythroughDialog(
             title = "Undo New Game+?",
             confirm = "Undo New Game+",
@@ -310,6 +361,7 @@ private fun SlotRow(
                 } else {
                     SlotButton("Switch", slot.name, onSwitch)
                 }
+                SlotButton("Recap card", slot.name) { onStep(Step.RECAP) }
                 SlotButton("Rename", slot.name) { onStep(Step.RENAME) }
                 if (!active) SlotButton("Delete", slot.name) { onStep(Step.DELETE) }
             }

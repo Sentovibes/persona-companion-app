@@ -204,4 +204,41 @@ class ScreenSmokeTest {
         open(Screen.NegotiationGuide.createRoute("p4", "p4")); waitForText("Classic Shuffle Time")
         open(Screen.NegotiationGuide.createRoute("p5", "p5r")); waitForText("Funny / Vague")
     }
+
+    @Test
+    fun dailyPuzzleCanBeSolved() {
+        start()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        open(Screen.Puzzle.route)
+        waitForText("Your Personas")
+        val day = com.persona.companion.fusion.DailyPuzzle.dayIndex(java.time.LocalDate.now())
+        val list = context.assets.open("data/puzzles/p5r.json").bufferedReader()
+            .use { com.google.gson.Gson().fromJson(it, Array<com.persona.companion.models.FusionPuzzle>::class.java) }.toList()
+        val puzzle = com.persona.companion.fusion.DailyPuzzle.pick(list, day)
+        for (name in puzzle.steps.flatten()) {
+            compose.onNode(androidx.compose.ui.test.hasText(name) and androidx.compose.ui.test.isSelectable()).performScrollTo().performClick()
+            compose.waitForIdle()
+        }
+        waitForText("Solved in ${puzzle.steps.size} fusions")
+        val saved = com.persona.companion.data.UserPreferences(context).getPuzzleSave()
+        org.junit.Assert.assertEquals(1, saved.streak?.streak)
+    }
+
+    @Test
+    fun recapCardIsDrawn() {
+        start()
+        open(Screen.Category.createRoute("p5", "p5r"))
+        waitForText("Playthroughs")
+        // The Today card loads above it and can move the button under a tap, so tap until the dialog is there
+        compose.waitUntil(timeoutMillis = 60_000) {
+            if (compose.onAllNodesWithText("Recap card", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return@waitUntil true
+            compose.onNodeWithText("Playthroughs", useUnmergedTree = true).performScrollTo().performClick()
+            compose.waitForIdle()
+            false
+        }
+        compose.onNodeWithText("Recap card", useUnmergedTree = true).performScrollTo().performClick()
+        compose.waitUntil(timeoutMillis = 60_000) {
+            compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Personas registered", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 }

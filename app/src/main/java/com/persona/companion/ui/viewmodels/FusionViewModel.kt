@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.persona.companion.data.AppPreferences
 import com.persona.companion.data.SeriesData
 import com.persona.companion.fusion.FusionCalculator
+import com.persona.companion.fusion.FusionData
 import com.persona.companion.fusion.FusionRecipe
 import com.persona.companion.fusion.FusionTreeNode
 import com.persona.companion.fusion.SkillInfo
@@ -148,30 +149,7 @@ class FusionViewModel : ViewModel() {
                     val allPersonas = JsonLoader.loadPersonas(context, dataPath)
 
                     // DLC persona names per game (fallback for JSONs without isDlc field)
-                    val dlcNames: Set<String> = when (gameId) {
-                        "p3fes", "p3p" -> emptySet()
-                        "p3r" -> JsonLoader.P3R_DLC
-                        "p4" -> emptySet()
-                        "p4g" -> emptySet()
-                        "p5" -> setOf(
-                            "Izanagi", "Izanagi Picaro", "Orpheus", "Orpheus Picaro",
-                            "Ariadne", "Ariadne Picaro", "Asterius", "Asterius Picaro",
-                            "Thanatos", "Thanatos Picaro", "Magatsu-Izanagi", "Magatsu-Izanagi Picaro",
-                            "Kaguya", "Kaguya Picaro", "Tsukiyomi", "Tsukiyomi Picaro",
-                            "Messiah", "Messiah Picaro"
-                        )
-                        "p5r" -> setOf(
-                            "Orpheus F", "Orpheus F Picaro", "Izanagi", "Izanagi Picaro",
-                            "Orpheus", "Orpheus Picaro", "Raoul",
-                            "Athena", "Athena Picaro", "Ariadne", "Ariadne Picaro",
-                            "Asterius", "Asterius Picaro", "Thanatos", "Thanatos Picaro",
-                            "Magatsu-Izanagi", "Magatsu-Izanagi Picaro",
-                            "Kaguya", "Kaguya Picaro", "Tsukiyomi", "Tsukiyomi Picaro",
-                            "Messiah", "Messiah Picaro",
-                            "Izanagi-no-Okami", "Izanagi-no-Okami Picaro"
-                        )
-                        else -> emptySet()
-                    }
+                    val dlcNames = FusionData.dlcNames(gameId)
 
                     val personas = allPersonas.filter { p ->
                         val isDlc = p.isDlc == true || dlcNames.contains(p.name)
@@ -184,38 +162,19 @@ class FusionViewModel : ViewModel() {
                     }.toSet().sorted()
 
                     // Resolve fusion chart path
-                    val chartPath = when (gameId) {
-                        "p3fes"     -> "data/fusion-charts/p3-fusion-chart.json"
-                        "p3p"       -> "data/fusion-charts/p3p-fusion-chart.json"
-                        "p3r"       -> "data/fusion-charts/p3r-fusion-chart.json"
-                        "p4"        -> "data/fusion-charts/p4-base-fusion-chart.json"
-                        "p4g"       -> "data/fusion-charts/p4-fusion-chart.json"
-                        "p5"        -> "data/fusion-charts/p5-base-fusion-chart.json"
-                        "p5r"       -> "data/fusion-charts/p5-fusion-chart.json"
-                        else        -> null
-                    }
+                    val chartPath = FusionData.chartPath(gameId)
 
                     if (chartPath == null) {
                         return@withContext Triple(personas, null as FusionChart?, Pair(emptyMap<String, List<List<String>>>(), allSkills))
                     }
 
                     // Load fusion chart — fall back to p3 chart if game-specific one is missing
-                    val chart = loadChartOrNull(context, chartPath)
-                        ?: loadChartOrNull(context, "data/fusion-charts/p3-fusion-chart.json")
+                    val chart = FusionData.loadChart(context, chartPath)
+                        ?: FusionData.loadChart(context, "data/fusion-charts/p3-fusion-chart.json")
                         ?: return@withContext Triple(personas, null as FusionChart?, Pair(emptyMap<String, List<List<String>>>(), allSkills))
 
                     // Load special fusions
-                    val specialPath = when (gameId) {
-                        "p3fes", "p3p" -> "data/special-fusions/p3-special.json"
-                        "p3r"          -> "data/special-fusions/p3r-special.json"
-                        "p4", "p4g"    -> "data/special-fusions/p4-special.json"
-                        "p5"           -> "data/special-fusions/p5-special.json"
-                        "p5r"          -> "data/special-fusions/p5r-special.json"
-                        else           -> null
-                    }
-                    val specialFusions: Map<String, List<List<String>>> = if (specialPath != null) {
-                        loadSpecialOrEmpty(context, specialPath)
-                    } else emptyMap()
+                    val specialFusions = FusionData.specialPath(gameId)?.let { FusionData.loadSpecials(context, it) }.orEmpty()
 
                     Triple(personas, chart, Pair(specialFusions, allSkills))
                 }
@@ -233,13 +192,9 @@ class FusionViewModel : ViewModel() {
                 }
 
                 // P3R/P5/P5R use a triangular matrix
-                val isTriangular = gameId in listOf("p3r", "p5", "p5r")
+                val isTriangular = FusionData.isTriangular(gameId)
 
-                val gemChart = if (gameId == "p5" || gameId == "p5r") {
-                    withContext(Dispatchers.IO) {
-                        loadGemChart(context, "data/fusion-charts/$gameId-gem-chart.json")
-                    }
-                } else null
+                val gemChart = withContext(Dispatchers.IO) { FusionData.gemPath(gameId)?.let { FusionData.loadGems(context, it) } }
 
                 val skills = withContext(Dispatchers.IO) {
                     loadSkillInfo(context, SeriesData.findGame(seriesId, gameId)?.skillPath)
@@ -684,40 +639,10 @@ class FusionViewModel : ViewModel() {
 
     // --- helpers ---
 
-    private fun loadChartOrNull(context: Context, path: String): FusionChart? {
-        return try {
-            val json = context.assets.open(path).bufferedReader().use { it.readText() }
-            Gson().fromJson(json, FusionChart::class.java)
-        } catch (e: Exception) {
-            null
-        }
-    }
-
-    private fun loadGemChart(context: Context, path: String): GemChart? {
-        return try {
-            val json = context.assets.open(path).bufferedReader().use { it.readText() }
-            Gson().fromJson(json, GemChart::class.java)
-        } catch (e: Exception) {
-            null
-        }
-    }
-
     private fun loadSkillInfo(context: Context, path: String?): Map<String, SkillInfo> {
         if (path == null) return emptyMap()
         return try {
             SkillRouteRanker.parseSkillInfo(context.assets.open(path).bufferedReader().use { it.readText() })
-        } catch (e: Exception) {
-            emptyMap()
-        }
-    }
-
-    private fun loadSpecialOrEmpty(context: Context, path: String): Map<String, List<List<String>>> {
-        return try {
-            val json = context.assets.open(path).bufferedReader().use { it.readText() }
-            val innerList = TypeToken.getParameterized(List::class.java, String::class.java).type
-            val outerList = TypeToken.getParameterized(List::class.java, innerList).type
-            val mapType = TypeToken.getParameterized(Map::class.java, String::class.java, outerList).type
-            Gson().fromJson(json, mapType) ?: emptyMap()
         } catch (e: Exception) {
             emptyMap()
         }

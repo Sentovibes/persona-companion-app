@@ -221,6 +221,7 @@ function saveLocal(key, value) {
 function currentHash() {
     if (S.screen === 'search') return 'search';
     if (S.screen === 'settings') return 'settings';
+    if (S.screen === 'puzzle') return 'puzzle';
     if (S.screen === 'saved') return S.savedTab === 'recent' ? 'recent' : 'favorites';
     if (!S.series) return '';
     if (S.screen === 'game' || !S.game) return S.series;
@@ -284,6 +285,7 @@ function applyHash(h) {
         const clean = (h||'').replace(/^#/,'').trim();
         if (!clean || clean === 'home' || clean === '/') { navigate('home'); return; }
         if (clean === 'settings') { navigate('settings'); return; }
+        if (clean === 'puzzle') { openPuzzle(); return; }
         if (clean === 'search') { openGlobalSearch(); return; }
         if (clean === 'favorites') { S.savedTab = 'favorites'; navigate('saved'); return; }
         if (clean === 'recent') { S.savedTab = 'recent'; navigate('saved'); return; }
@@ -488,6 +490,7 @@ function navigate(to, payload) {
     if (to==='negotiation') buildNegotiationScreen();
     if (to==='search')      buildGlobalSearchScreen();
     if (to==='saved')       buildSavedScreen();
+    if (to==='puzzle')      buildPuzzleScreen();
     if (to==='settings')    buildSettingsScreen();
     finishNavigation(to);
 }
@@ -579,7 +582,7 @@ function updateRailState(screenName) {
 
     // Map screen → rail item id
     const screenToRail = {
-        home: 'rail-home', game: 'rail-home', saved: 'rail-home', search: 'rail-search',
+        home: 'rail-home', game: 'rail-home', saved: 'rail-home', puzzle: 'rail-home', search: 'rail-search',
         list: S.listMode==='personas'?'rail-personas':S.listMode==='enemies'?'rail-enemies':S.listMode==='classroom'?'rail-class':null,
         items: 'rail-items', skills: 'rail-skills', requests: 'rail-requests',
         detail: S.listMode==='personas'?'rail-personas':S.listMode==='enemies'?'rail-enemies':S.listMode==='items'?'rail-items':S.listMode==='skills'?'rail-skills':null,
@@ -648,6 +651,7 @@ function buildHome() {
         }
     }
     document.getElementById('continueSlot').innerHTML = continueHtml;
+    document.getElementById('puzzleHomeLine').textContent = puzzleHomeLine();
 
     const SERIES_LOGOS = { p3:'assets/p3r_logo.png', p4:'assets/p4g_logo.png', p5:'assets/p5r_logo.png' };
 
@@ -7036,7 +7040,7 @@ async function openGlobalSearchResult(idx) {
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
 const APP_VERSION = '9.5.0';
-const APP_BUILD_VERSION = '694';
+const APP_BUILD_VERSION = '695';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -7185,7 +7189,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./puzzle.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

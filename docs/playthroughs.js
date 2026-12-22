@@ -517,7 +517,7 @@ function ptSlotRow(slot, record) {
         <p>${escHtml(Playthroughs.summary(progress, ptLinkWord(game)))}</p>
         <div class="pt-actions">
             ${active ? '' : button('switch', 'Switch')}${active ? button('reset', 'New Game+') : ''}${active && slot.undo ? button('undo', 'Undo New Game+') : ''}
-            ${button('rename', 'Rename')}${active ? '' : button('delete', 'Delete')}
+            ${button('recap', 'Recap card')}${button('rename', 'Rename')}${active ? '' : button('delete', 'Delete')}
         </div>
     </li>`;
 }
@@ -563,6 +563,9 @@ function renderPlaythroughs() {
         html = ask('Start New Game+?', `<p>This clears the following from ${name} in ${title}:</p>${ptClearedList(game, now)}
             <label class="pt-check"><input type="checkbox" id="ptKeep" checked><span>Keep registered Personas (${now.ownedPersonas.length})</span></label>
             <p>You can undo this until the next reset of this playthrough.${slot.undo ? ' The undo copy from the last reset is replaced.' : ''}</p>`, 'Start New Game+', 'do-reset');
+    } else if (mode === 'recap') {
+        html = `${heading('Recap card')}<p>${name} in ${title}.</p><div id="ptRecap"><p class="hint" role="status">Making the card</p></div>
+            <div class="pt-foot"><button type="button" class="btn-quiet" data-pt="list">Back</button><button type="button" class="${canShareRecap() ? 'btn-quiet' : 'btn-primary'}" data-pt="recap-save" disabled>Save picture</button>${canShareRecap() ? '<button type="button" class="btn-primary" data-pt="recap-share" disabled>Share</button>' : ''}</div>`;
     } else if (mode === 'undo') {
         html = ask('Undo New Game+?', `<p>This brings back: ${sum(slot.undo)}.</p><p>It replaces everything tracked since the reset: ${sum(now)}. That cannot be undone.</p>`, 'Undo New Game+', 'do-undo');
     } else {
@@ -574,6 +577,7 @@ function renderPlaythroughs() {
     dialog.style.setProperty('--game', series.color);
     dialog.style.setProperty('--game-ink', series.id === 'p4' ? '#0D0D12' : '#FFFFFF');
     dialog.innerHTML = `<div class="pt-body">${html}</div>`;
+    if (mode === 'recap') paintRecap(game, slot, slot.id === record.active ? now : slot.progress || Playthroughs.emptyProgress());
     const input = document.getElementById('ptName');
     (input || document.getElementById('ptTitle')).focus();
     if (input) input.select();
@@ -598,6 +602,8 @@ function onPlaythroughClick(e) {
     }
     const { pt, id } = el.dataset, game = ptView.game;
     if (pt === 'close') dialog.close();
+    else if (pt === 'recap-save') saveRecap();
+    else if (pt === 'recap-share') navigator.share({ files: [recapFile()] }).catch(() => {});
     else if (pt === 'switch') ptDo(() => PlaythroughStore.switchTo(game, id));
     else if (pt === 'do-delete') ptDo(() => PlaythroughStore.remove(game, id));
     else if (pt === 'do-undo') ptDo(() => PlaythroughStore.undo(game));

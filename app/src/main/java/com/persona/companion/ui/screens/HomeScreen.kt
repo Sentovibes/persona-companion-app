@@ -298,6 +298,31 @@ fun HomeScreen(navController: NavController) {
                 }
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
+            val puzzleLine = remember(refreshTrigger) {
+                val day = com.persona.companion.fusion.DailyPuzzle.dayIndex(java.time.LocalDate.now())
+                val save = userPrefs.getPuzzleSave()
+                val solved = save.games.orEmpty().values.count { it.day == day && it.done == com.persona.companion.fusion.DailyPuzzle.SOLVED }
+                val streak = com.persona.companion.fusion.DailyPuzzle.liveStreak(save.streak, day)
+                (if (solved > 1) "Solved today in $solved games" else if (solved == 1) "Solved today" else "Can you fuse it in the fewest steps?") +
+                    if (streak > 1) ", $streak day streak" else ""
+            }
+            Surface(
+                onClick = { navController.navigate(Screen.Puzzle.route) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(8.dp),
+                color = SurfaceCard,
+                border = BorderStroke(1.dp, Hairline)
+            ) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Daily fusion puzzle", color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                        Text(puzzleLine, color = TextSecondary, style = MaterialTheme.typography.labelSmall)
+                    }
+                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
+                }
+            }
+
             Spacer(modifier = Modifier.height(if (deviceType == DeviceType.TV) 40.dp else 24.dp))
 
             Text(
