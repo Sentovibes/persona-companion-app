@@ -180,13 +180,6 @@ dependencies {
     // QR Code generation
     implementation 'com.google.zxing:core:3.5.2'
     
-    // Enemy scanner: live camera, and the text reader that Google Play services provides (not bundled, so it adds little)
-    def camerax_version = "1.4.2"
-    implementation "androidx.camera:camera-camera2:$camerax_version"
-    implementation "androidx.camera:camera-lifecycle:$camerax_version"
-    implementation "androidx.camera:camera-view:$camerax_version"
-    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.2'
-
     // Image loading
     implementation 'io.coil-kt:coil-compose:2.5.0'
 

@@ -94,10 +94,6 @@ sealed class Screen(val route: String) {
         fun createRoute(seriesId: String, gameId: String) = "enemy_list/$seriesId/$gameId"
     }
     
-    object EnemyScan : Screen("enemy_scan/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "enemy_scan/$seriesId/$gameId"
-    }
-
     object EnemyDetail : Screen("enemy_detail/{seriesId}/{gameId}/{enemyName}/{enemyArea}") {
         fun createRoute(seriesId: String, gameId: String, name: String, area: String): String {
             val safeName = java.net.URLEncoder.encode(name, "UTF-8")
@@ -342,10 +338,6 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
-            // A TV can't be pointed at itself
-            val context = androidx.compose.ui.platform.LocalContext.current
-            val scans = androidx.compose.runtime.remember { !com.persona.companion.utils.DeviceUtils.isTV(context) }
-            
             SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.ENEMIES) {
                 EnemyListScreen(
                     seriesId = seriesId,
@@ -356,30 +348,9 @@ fun NavGraph(navController: NavHostController) {
                     onBack = { navController.popBackStack() },
                     onEnemyClick = { enemy ->
                         navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area))
-                    },
-                    onScan = if (scans) ({ navController.navigate(Screen.EnemyScan.createRoute(seriesId, gameId)) }) else null
+                    }
                 )
             }
-        }
-
-        composable(
-            route = Screen.EnemyScan.route,
-            arguments = listOf(
-                navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
-            )
-        ) { back ->
-            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
-            val gameId   = back.arguments?.getString("gameId")   ?: return@composable
-            val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
-            com.persona.companion.ui.screens.EnemyScanScreen(
-                seriesId = seriesId,
-                gameId = gameId,
-                enemyPath = game?.enemyPath,
-                aigisEnemyPath = game?.aigisEnemyPath,
-                onBack = { navController.popBackStack() },
-                onEnemyClick = { enemy -> navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area)) }
-            )
         }
 
         composable(
