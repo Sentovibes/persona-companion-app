@@ -12,7 +12,9 @@ data class SearchResultItem(
     val gameTitle: String,
     val destinationRoute: String,
     val isSpoiler: Boolean = false,
-    val extraInfo: String? = null
+    val extraInfo: String? = null,
+    /** Set for a dungeon guide, so No Spoilers Mode can go by the day it opens. */
+    val dungeon: Dungeon? = null
 )
 
 enum class SearchCategory(val label: String) {
@@ -22,5 +24,6 @@ enum class SearchCategory(val label: String) {
     ITEM("Items"),
     SOCIAL_LINK("Social Links"),
     QUEST("Requests"),
+    CLASSROOM("Class Answers"),
     GUIDE("Guides")
 }

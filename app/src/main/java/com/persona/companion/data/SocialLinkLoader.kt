@@ -70,7 +70,8 @@ object SocialLinkLoader {
             val details = arcanaData.optJSONObject("Details")?.takeUnless { storyOnly }?.let { d ->
                 SocialLinkDetails(
                     trigger    = d.optString("Trigger").takeIf { it.isNotEmpty() },
-                    schedule   = d.optString("Schedule").takeIf { it.isNotEmpty() },
+                    schedule   = d.optString("Schedule").takeIf { it.isNotEmpty() }
+                        ?.let { com.persona.companion.utils.LinkAvailability.editionOf(gameId, it) },
                     timeOfDay  = d.optString("Time of Day").takeIf { it.isNotEmpty() },
                     location   = d.optString("Location").takeIf { it.isNotEmpty() }
                 )

@@ -67,11 +67,7 @@ private fun summaryOf(item: Item): String =
     item.effect?.takeIf { it.isNotBlank() } ?: item.description.orEmpty()
 
 private fun matches(item: Item, query: String): Boolean =
-    query.isBlank() ||
-        item.name.contains(query, ignoreCase = true) ||
-        item.effect.orEmpty().contains(query, ignoreCase = true) ||
-        item.description.orEmpty().contains(query, ignoreCase = true) ||
-        item.location.orEmpty().contains(query, ignoreCase = true)
+    com.persona.companion.utils.SearchText.matches(query, item.name, item.category, item.effect, item.description, item.location)
 
 private fun locationLines(item: Item): List<String> =
     item.location.orEmpty().split('\n').map { it.trim() }.filter { it.isNotEmpty() }
@@ -100,6 +96,8 @@ private fun accuracyText(accuracy: String): String =
 fun ItemListScreen(
     seriesId: String,
     gameId: String,
+    /** Opens with this item searched for and shown. */
+    initialSearch: String? = null,
     onBack: () -> Unit
 ) {
     val game = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId) }
@@ -116,11 +114,15 @@ fun ItemListScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val skillsByName by viewModel.skillsByName.collectAsState()
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
+    var opened by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch == null) }
     var showShops by remember(gameId) { mutableStateOf(false) }
     var openItem by remember { mutableStateOf<Item?>(null) }
     var filter by remember(gameId) { mutableStateOf(com.persona.companion.utils.ItemFilter()) }
     var showFilters by remember { mutableStateOf(false) }
+    LaunchedEffect(loadedItems) {
+        if (!opened) loadedItems.firstOrNull { it.name == initialSearch }?.let { openItem = it; opened = true }
+    }
     val hasShops = remember(gameId) { Shops.hasGuide(gameId) }
 
     LaunchedEffect(gameId, game.itemPath, game.aigisItemPath) {

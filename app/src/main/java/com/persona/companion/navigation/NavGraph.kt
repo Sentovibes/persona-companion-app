@@ -44,6 +44,10 @@ import com.persona.companion.ui.screens.DungeonScreen
 // Route definitions
 // ---------------------------------------------------------------------------
 
+/** Optional search text for a list route. */
+private fun searchPart(q: String?) = q?.takeIf { it.isNotBlank() }?.let { "?q=" + android.net.Uri.encode(it) }.orEmpty()
+private val SEARCH_ARG = navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null }
+
 sealed class Screen(val route: String) {
 
     object Home : Screen("home")
@@ -93,6 +97,10 @@ sealed class Screen(val route: String) {
         fun createRoute(seriesId: String, gameId: String) = "enemy_list/$seriesId/$gameId"
     }
     
+    object EnemyScan : Screen("enemy_scan/{seriesId}/{gameId}") {
+        fun createRoute(seriesId: String, gameId: String) = "enemy_scan/$seriesId/$gameId"
+    }
+
     object EnemyDetail : Screen("enemy_detail/{seriesId}/{gameId}/{enemyName}/{enemyArea}") {
         fun createRoute(seriesId: String, gameId: String, name: String, area: String): String {
             val safeName = java.net.URLEncoder.encode(name, "UTF-8")
@@ -112,30 +120,34 @@ sealed class Screen(val route: String) {
         }
     }
     
-    object ClassroomAnswers : Screen("classroom_answers/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "classroom_answers/$seriesId/$gameId"
+    object ClassroomAnswers : Screen("classroom_answers/{seriesId}/{gameId}?q={q}") {
+        /** [q] opens the list with that search. */
+        fun createRoute(seriesId: String, gameId: String, q: String? = null) = "classroom_answers/$seriesId/$gameId" + searchPart(q)
     }
 
-    object SkillList : Screen("skill_list/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "skill_list/$seriesId/$gameId"
+    object SkillList : Screen("skill_list/{seriesId}/{gameId}?q={q}") {
+        /** [q] opens the list with that search. */
+        fun createRoute(seriesId: String, gameId: String, q: String? = null) = "skill_list/$seriesId/$gameId" + searchPart(q)
     }
 
-    object ItemList : Screen("item_list/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "item_list/$seriesId/$gameId"
+    object ItemList : Screen("item_list/{seriesId}/{gameId}?q={q}") {
+        /** [q] opens the list with that search. */
+        fun createRoute(seriesId: String, gameId: String, q: String? = null) = "item_list/$seriesId/$gameId" + searchPart(q)
     }
 
-    object RequestList : Screen("request_list/{seriesId}/{gameId}") {
-        fun createRoute(seriesId: String, gameId: String) = "request_list/$seriesId/$gameId"
+    object RequestList : Screen("request_list/{seriesId}/{gameId}?q={q}") {
+        /** [q] opens the list with that search. */
+        fun createRoute(seriesId: String, gameId: String, q: String? = null) = "request_list/$seriesId/$gameId" + searchPart(q)
     }
 
     object GuidesHub : Screen("guides_hub/{seriesId}/{gameId}") {
         fun createRoute(seriesId: String, gameId: String) = "guides_hub/$seriesId/$gameId"
     }
 
-    object QuestGuide : Screen("quest_guide/{seriesId}/{gameId}/{giver}") {
-        fun createRoute(seriesId: String, gameId: String, giver: String): String {
+    object QuestGuide : Screen("quest_guide/{seriesId}/{gameId}/{giver}?q={q}") {
+        fun createRoute(seriesId: String, gameId: String, giver: String, q: String? = null): String {
             val safeGiver = java.net.URLEncoder.encode(giver, "UTF-8")
-            return "quest_guide/$seriesId/$gameId/$safeGiver"
+            return "quest_guide/$seriesId/$gameId/$safeGiver" + searchPart(q)
         }
     }
 
@@ -342,6 +354,10 @@ fun NavGraph(navController: NavHostController) {
             
             val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
             
+            // A TV can't be pointed at itself
+            val context = androidx.compose.ui.platform.LocalContext.current
+            val scans = androidx.compose.runtime.remember { !com.persona.companion.utils.DeviceUtils.isTV(context) }
+            
             SectionScaffold(navController, seriesId, gameId, GameSection.BATTLE, GameSections.ENEMIES) {
                 EnemyListScreen(
                     seriesId = seriesId,
@@ -352,11 +368,32 @@ fun NavGraph(navController: NavHostController) {
                     onBack = { navController.popBackStack() },
                     onEnemyClick = { enemy ->
                         navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area))
-                    }
+                    },
+                    onScan = if (scans) ({ navController.navigate(Screen.EnemyScan.createRoute(seriesId, gameId)) }) else null
                 )
             }
         }
-        
+
+        composable(
+            route = Screen.EnemyScan.route,
+            arguments = listOf(
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("gameId")   { type = NavType.StringType }
+            )
+        ) { back ->
+            val seriesId = back.arguments?.getString("seriesId") ?: return@composable
+            val gameId   = back.arguments?.getString("gameId")   ?: return@composable
+            val game = com.persona.companion.data.SeriesData.findGame(seriesId, gameId)
+            com.persona.companion.ui.screens.EnemyScanScreen(
+                seriesId = seriesId,
+                gameId = gameId,
+                enemyPath = game?.enemyPath,
+                aigisEnemyPath = game?.aigisEnemyPath,
+                onBack = { navController.popBackStack() },
+                onEnemyClick = { enemy -> navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemy.name, enemy.area)) }
+            )
+        }
+
         composable(
             route = Screen.EnemyDetail.route,
             arguments = listOf(
@@ -431,7 +468,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.ClassroomAnswers.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                SEARCH_ARG
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -443,6 +481,7 @@ fun NavGraph(navController: NavHostController) {
                 ClassroomAnswersScreen(
                     gameId = gameId,
                     gameName = game?.title ?: "",
+                    initialSearch = back.arguments?.getString("q"),
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -452,7 +491,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.SkillList.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                SEARCH_ARG
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -467,6 +507,7 @@ fun NavGraph(navController: NavHostController) {
                     skillPath = game?.skillPath,
                     personaPath = game?.dataPath,
                     itemPath = game?.itemPath,
+                    initialSearch = back.arguments?.getString("q"),
                     onBack = { navController.popBackStack() },
                     onPersonaClick = { personaName ->
                         navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, personaName))
@@ -482,7 +523,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.ItemList.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                SEARCH_ARG
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -492,6 +534,7 @@ fun NavGraph(navController: NavHostController) {
                 ItemListScreen(
                     seriesId = seriesId,
                     gameId = gameId,
+                    initialSearch = back.arguments?.getString("q"),
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -501,7 +544,8 @@ fun NavGraph(navController: NavHostController) {
             route = Screen.RequestList.route,
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
-                navArgument("gameId")   { type = NavType.StringType }
+                navArgument("gameId")   { type = NavType.StringType },
+                SEARCH_ARG
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -516,6 +560,7 @@ fun NavGraph(navController: NavHostController) {
                     gameTitle = game?.title ?: "",
                     requestPath = game?.requestPath,
                     aigisRequestPath = game?.aigisRequestPath,
+                    initialSearch = back.arguments?.getString("q"),
                     onBack = { navController.popBackStack() },
                     onEnemyClick = { enemyName ->
                         navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, enemyName, "Unknown"))
@@ -642,7 +687,8 @@ fun NavGraph(navController: NavHostController) {
             arguments = listOf(
                 navArgument("seriesId") { type = NavType.StringType },
                 navArgument("gameId")   { type = NavType.StringType },
-                navArgument("giver")    { type = NavType.StringType }
+                navArgument("giver")    { type = NavType.StringType },
+                SEARCH_ARG
             )
         ) { back ->
             val seriesId = back.arguments?.getString("seriesId") ?: return@composable
@@ -654,6 +700,7 @@ fun NavGraph(navController: NavHostController) {
                     seriesId = seriesId,
                     gameId = gameId,
                     giver = giver,
+                    initialSearch = back.arguments?.getString("q"),
                     onBack = { navController.popBackStack() }
                 )
             }

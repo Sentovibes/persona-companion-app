@@ -64,9 +64,7 @@ class PersonaRepository(private val context: Context) {
 
     fun searchPersonas(dataPath: String, query: String): List<Persona> {
         if (query.isBlank()) return getPersonas(dataPath)
-        val lower = query.lowercase()
-        return getPersonas(dataPath).filter {
-            it.name.lowercase().contains(lower) || (it.arcana?.lowercase()?.contains(lower) == true)
-        }
+        val q = com.persona.companion.utils.SearchText.Query(query)
+        return getPersonas(dataPath).filter { q.finds(it.name, it.arcana) }
     }
 }

@@ -632,8 +632,7 @@ class FusionViewModel : ViewModel() {
         } else {
             raw.filter { recipe ->
                 recipe.personas.any { p ->
-                    p.name.contains(query, ignoreCase = true) ||
-                    (p.arcana?.contains(query, ignoreCase = true) == true)
+                    com.persona.companion.utils.SearchText.matches(query, p.name, p.arcana)
                 }
             }
         }

@@ -2,7 +2,7 @@ import {
   PERSONA_PATHS, FUSION_CHART_PATHS, SPECIAL_FUSION_PATHS, GEM_CHART_PATHS,
   ENEMY_PATHS, SKILL_PATHS, ITEM_PATHS, CLASSROOM_PATHS, SL_PATHS, REQUEST_PATHS
 } from './constants.js';
-import { DayPlanner } from './planner.js';
+import { DayPlanner, editionOf } from './planner.js';
 
 const P5_TV_QUIZ_QUESTIONS = {
   '6/23': 'Which of these acts is considered a crime of fraud?',
@@ -298,7 +298,11 @@ export function createGameDataFacade(readJson) {
     },
     async getSocialLinks(gameId, { femc = false } = {}) {
       const key = gameId === 'p3p' && femc ? 'p3p_femc' : gameId;
-      const raw = await readJson(SL_PATHS[key]);
+      let raw = await readJson(SL_PATHS[key]);
+      if (gameId === 'p4' || gameId === 'p4g') {
+        raw = Object.fromEntries(Object.entries(raw || {}).map(([arcana, data]) => [arcana, data?.Details?.Schedule
+          ? { ...data, Details: { ...data.Details, Schedule: editionOf(gameId, data.Details.Schedule) } } : data]));
+      }
       if (gameId === 'p4') {
         const out = {};
         for (const [arcana, data] of Object.entries(raw || {})) {

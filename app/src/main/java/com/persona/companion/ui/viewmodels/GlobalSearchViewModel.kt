@@ -96,6 +96,9 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
         isIndexing = true
 
         val settings = appPrefs.getSettings()
+        val bossGuides = JsonLoader.loadBossGuides(getApplication(), "data/guides/boss_guides.json")
+        val questGuides = JsonLoader.loadQuestGuides(getApplication(), "data/guides/quest_guides.json")
+        val femc = userPrefs.getP3PProtagonist() == UserPreferences.P3PProtagonist.FEMC
 
         for (series in SeriesData.allSeries) {
             for (game in series.games) {
@@ -171,7 +174,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                                     seriesId = series.id,
                                     gameId = game.id,
                                     gameTitle = gameTitle,
-                                    destinationRoute = Screen.SkillList.createRoute(series.id, game.id),
+                                    destinationRoute = Screen.SkillList.createRoute(series.id, game.id, s.name),
                                     isSpoiler = false,
                                     extraInfo = s.element
                                 )
@@ -196,7 +199,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                                     seriesId = series.id,
                                     gameId = game.id,
                                     gameTitle = gameTitle,
-                                    destinationRoute = Screen.ItemList.createRoute(series.id, game.id),
+                                    destinationRoute = Screen.ItemList.createRoute(series.id, game.id, itm.name),
                                     isSpoiler = false,
                                     extraInfo = itm.category
                                 )
@@ -220,7 +223,7 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                                 seriesId = series.id,
                                 gameId = game.id,
                                 gameTitle = gameTitle,
-                                destinationRoute = Screen.SocialLinks.createRoute(series.id, game.id),
+                                destinationRoute = Screen.SocialLinkDetail.createRoute(series.id, game.id, sl.arcana),
                                 isSpoiler = isSpoiler,
                                 extraInfo = sl.arcana
                             )
@@ -242,12 +245,36 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
                                     seriesId = series.id,
                                     gameId = game.id,
                                     gameTitle = gameTitle,
-                                    destinationRoute = Screen.RequestList.createRoute(series.id, game.id),
+                                    destinationRoute = Screen.RequestList.createRoute(series.id, game.id, rq.name),
                                     isSpoiler = false
                                 )
                             )
                         }
                     } catch (_: Exception) {}
+                }
+
+                // 7. Class answers and guides
+                fun add(category: SearchCategory, title: String, subtitle: String, route: String, extra: String? = null, dungeon: com.persona.companion.models.Dungeon? = null, spoiler: Boolean = false) {
+                    items.add(SearchResultItem(title, subtitle, category, series.id, game.id, gameTitle, route, spoiler, extra, dungeon))
+                }
+                com.persona.companion.data.ClassroomAnswerLoader.loadClassroomAnswers(getApplication(), game.id)?.questions?.forEach { qa ->
+                    val title = qa.question.ifBlank { qa.date }
+                    add(SearchCategory.CLASSROOM, title, "${qa.date}, answer: ${qa.answer}", Screen.ClassroomAnswers.createRoute(series.id, game.id, title))
+                }
+                bossGuides.find { it.gameId == game.id }?.bosses?.forEach { b ->
+                    add(SearchCategory.GUIDE, b.name, "Boss guide, ${b.location}", Screen.BossDetail.createRoute(series.id, game.id, b.name),
+                        extra = BOSS_GUIDE, spoiler = SpoilerUtils.isSpoilerBoss(b.name))
+                }
+                JsonLoader.loadDungeons(getApplication(), game.id).forEach { d ->
+                    add(SearchCategory.GUIDE, d.name, listOfNotNull("Dungeon guide", d.floors).joinToString(", "),
+                        Screen.Dungeons.createRoute(series.id, game.id, d.name), dungeon = d, spoiler = d.spoiler == true)
+                }
+                com.persona.companion.navigation.GameSections.parts(com.persona.companion.navigation.GameSection.REQUESTS, series.id, game.id, femc).forEach { part ->
+                    questGuides.find { it.gameId == game.id && com.persona.companion.navigation.GameSections.questKey(it.giver) == part.key }?.let { g ->
+                        g.quests.forEach { quest ->
+                            add(SearchCategory.GUIDE, quest.title, "${g.giver}, ${quest.requirement}", Screen.QuestGuide.createRoute(series.id, game.id, g.giver, quest.title))
+                        }
+                    }
                 }
 
                 gameItemsCache[game.id] = items
@@ -265,7 +292,8 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
     }
 
     private suspend fun executeSearch() {
-        val q = _state.value.query.trim().lowercase()
+        val query = com.persona.companion.utils.SearchText.Query(_state.value.query)
+        val q = query.text
         val cat = _state.value.selectedCategory
         val targetGame = _state.value.selectedGameId
 
@@ -284,24 +312,28 @@ class GlobalSearchViewModel(application: Application) : AndroidViewModel(applica
 
         val filtered = candidatePool.filter { item ->
             val matchesCategory = cat == null || item.category == cat
-            val matchesQuery = item.title.lowercase().contains(q) ||
-                    item.subtitle.lowercase().contains(q) ||
-                    (item.extraInfo?.lowercase()?.contains(q) == true)
-            matchesCategory && matchesQuery
+            matchesCategory && query.finds(item.title, item.subtitle, item.extraInfo)
+        }.map { item ->
+            // The exact name first, then names that start with or contain the search, then the rest
+            val title = com.persona.companion.utils.SearchText.fold(item.title)
+            val rank = when {
+                title == q -> 0
+                title.startsWith(q) -> 1
+                query.finds(item.title) -> 2
+                else -> 3
+            }
+            rank to item
         }.sortedWith(
-            compareBy(
-                // Exact prefix match first
-                { !it.title.lowercase().startsWith(q) },
-                // Title contains before subtitle
-                { !it.title.lowercase().contains(q) },
-                // Category grouping
-                { it.category.ordinal },
-                { it.title }
-            )
-        ).take(120) // Limit display count for fast UI rendering
+            compareBy({ it.first }, { it.second.category.ordinal }, { it.second.title })
+        ).map { it.second }.take(120) // Limit display count for fast UI rendering
 
         withContext(Dispatchers.Main) {
             _state.value = _state.value.copy(results = filtered, isLoading = isIndexing)
         }
+    }
+
+    companion object {
+        /** [SearchResultItem.extraInfo] of a boss guide. */
+        const val BOSS_GUIDE = "Boss guide"
     }
 }

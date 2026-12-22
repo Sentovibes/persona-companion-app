@@ -188,7 +188,7 @@ const LinkAvailability = (() => {
 
     /* National holidays on each game's calendar (2009, 2011 and 2016 dates). */
     const HOLIDAYS = {
-        p3: new Set(['4/29', '5/3', '5/4', '5/5', '5/6', '7/20', '9/21', '9/22', '9/23', '10/12', '11/3', '11/23', '12/23', '1/1', '1/11']),
+        p3: new Set(['4/29', '5/3', '5/4', '5/5', '7/20', '9/21', '9/22', '9/23', '10/12', '11/3', '11/23', '12/23', '1/1', '1/11']),
         p4: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '9/19', '9/23', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9']),
         p5: new Set(['4/29', '5/3', '5/4', '5/5', '7/18', '8/11', '9/19', '9/22', '10/10', '11/3', '11/23', '12/23', '1/1', '1/9'])
     };
@@ -215,18 +215,40 @@ const LinkAvailability = (() => {
         return days.size ? days : null;
     }
 
+    /* Persona 4 and Golden share a file: "Mon, Fri. Golden: Mon, Thu" is one schedule for each. */
+    function editionOf(gameId, schedule) {
+        const [original, golden] = String(schedule || '').split('. Golden: ');
+        return golden && gameId === 'p4g' ? golden : original;
+    }
+
+    /* Which part of a schedule counts on a date. Some change with the calendar or the edition, written so people can
+       read them too: "Mon, Fri. From 9/20 to 11/17: Tue, Wed. Also on 6/21. Not on 9/28. Golden: Mon, Thu".
+       `sure` is true or false when the date itself is named. */
+    function scheduleOn(gameId, schedule, date) {
+        const full = editionOf(gameId, schedule);
+        const today = DayPlanner.ordinal(date);
+        const names = pattern => [...full.matchAll(pattern)].some(m => m[1].split(',').some(d => DayPlanner.ordinal(d.trim()) === today));
+        if (today !== null && names(/Not on (\d[\d/, ]*)/g)) return { text: full, sure: false };
+        if (today !== null && names(/Also on (\d[\d/, ]*)/g)) return { text: full, sure: true };
+        let text = full.split(/\. (?:From \d|Also on \d|Not on \d)/)[0];
+        for (const [, from, to, days] of full.matchAll(/From (\d+\/\d+)(?: to (\d+\/\d+))?: ([^.]+)/g)) {
+            if (today !== null && today >= DayPlanner.ordinal(from) && (!to || today <= DayPlanner.ordinal(to))) text = days;
+        }
+        return { text, sure: /^away/i.test(text) ? false : null };
+    }
+
     /* Whether a schedule covers a date: true, false, or null when it has no fixed days.
        Schedules name holidays apart from weekdays, as in "Mon, Thu - Classroom | Sundays & Holidays - Junes". */
     function meetsOn(gameId, schedule, date) {
-        const text = schedule || '';
+        const { text, sure } = scheduleOn(gameId, schedule, date);
+        if (sure !== null) return sure;
         const weekday = DayPlanner.weekday(gameId, date);
         if (HOLIDAYS[gameId.slice(0, 2)]?.has(DayPlanner.normalize(date))) {
             if (/Excluding[^)]*Holidays|During School Days|^Weekdays - [^|]*$/i.test(text)) return false;
             if (/Holidays/i.test(text)) return true;
         }
         if (weekday === 0 && /Sundays? (?:& |and |\(and )?(?:Certain )?Holidays/i.test(text)) return true;
-        if (gameId === 'p4g' && weekday === 2 && /Golden: also Tue/i.test(text)) return true;
-        const days = scheduledDays(schedule, date);
+        const days = scheduledDays(text, date);
         return days ? weekday !== null && days.has(weekday) : null;
     }
 
@@ -245,7 +267,7 @@ const LinkAvailability = (() => {
         const notes = [];
         if (/irregular/i.test(schedule)) notes.push('Irregular days');
         if (/rainy/i.test(`${time} ${schedule}`)) notes.push('Not in the rain');
-        if (/Won't appear after Rank Up/i.test(schedule)) notes.push('Away for 3 days after a rank up');
+        if (/Won't appear after Rank Up/i.test(schedule)) notes.push('Away for 2 days after a rank up');
         if (/Excluding Holidays|During Holidays/i.test(schedule)) notes.push('Not on holidays');
         if (/During School Days/i.test(schedule)) notes.push('School days only');
         return notes.join('. ');
@@ -306,7 +328,7 @@ const LinkAvailability = (() => {
                 group: rank > 0 || pinned ? 'started' : start !== null ? 'canStart' : 'notTracked',
                 time: /^Evening/i.test(time) ? 'Evening' : time.split('(')[0].trim(),
                 location: details.Location || '',
-                note: noteFor(schedule, time),
+                note: noteFor(scheduleOn(gameId, schedule, day.date).text, time),
                 warning: atSchool ? warning : '',
                 requirement: rank === 0 ? details.Trigger || extra?.condition || '' : ''
             });
@@ -326,7 +348,7 @@ const LinkAvailability = (() => {
         }).length;
     }
 
-    return { scheduledDays, meetsOn, startOrdinal, startsFor, exceptOrdinal, schoolWarning, forDay, irregularCount };
+    return { scheduledDays, editionOf, scheduleOn, meetsOn, startOrdinal, startsFor, exceptOrdinal, schoolWarning, forDay, irregularCount };
 })();
 
 /* ── Can a link still be finished? ─────────────────────────────────────────── */
@@ -372,6 +394,8 @@ const LinkForecast = (() => {
                 if (!DayPlanner.slotSuits(d.slots, details['Time of Day'])) return false;
                 return d.weekday === null || LinkAvailability.meetsOn(gameId, details.Schedule, d.date) !== false;
             }).length;
+            // The story finishes a link whose needed rank is reached, such as Councillor after rank 9
+            if (!days && rules.targets.some(t => t.arcana === arcana && rank >= t.rank)) return;
             const needed = goal - rank;
             const status = days < needed ? 'out' : days < needed * 2 ? 'tight' : 'ok';
             if (status === 'ok' && !(target && end - today <= SHOW_TARGET_DAYS)) return;

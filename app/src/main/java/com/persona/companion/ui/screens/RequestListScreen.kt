@@ -42,6 +42,7 @@ fun RequestListScreen(
     gameTitle: String,
     requestPath: String?,
     aigisRequestPath: String? = null,
+    initialSearch: String? = null,
     onBack: () -> Unit,
     onEnemyClick: (String) -> Unit
 ) {
@@ -55,6 +56,11 @@ fun RequestListScreen(
     val hideDone by viewModel.hideDone.collectAsState()
     val progress by viewModel.progress.collectAsState()
 
+    var searched by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(initialSearch) {
+        if (!searched && initialSearch != null) viewModel.onSearchQueryChanged(initialSearch)
+        searched = true
+    }
     LaunchedEffect(gameId, requestPath, aigisRequestPath) {
         viewModel.loadRequests(gameId, requestPath, aigisRequestPath)
     }

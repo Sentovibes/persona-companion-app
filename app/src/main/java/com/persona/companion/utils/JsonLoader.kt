@@ -206,6 +206,21 @@ object JsonLoader {
     }
 
     /** Party member builds by game id. */
+    /** P5 only: Shadow name to "Negotiation: Timid, likes kind answers". Empty for the other games. */
+    fun loadNegotiationTips(context: Context, gameId: String): Map<String, String> {
+        if (!gameId.startsWith("p5")) return emptyMap()
+        return try {
+            val p5 = context.assets.open("data/negotiation/negotiation_data.json").bufferedReader()
+                .use { com.google.gson.JsonParser.parseReader(it).asJsonObject }.getAsJsonObject("p5")
+            p5.getAsJsonArray(if (gameId == "p5") "shadows_p5" else "shadows").map { it.asJsonObject }
+                .filter { it["personality"]?.asString in setOf("Upbeat", "Timid", "Gloomy", "Irritable") && !it["best"]?.asString.isNullOrBlank() }
+                .associate { it["name"].asString to "Negotiation: ${it["personality"].asString}, likes ${it["best"].asString.substringBefore(" /").lowercase()} answers" }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading negotiation tips: ${e.message}", e)
+            emptyMap()
+        }
+    }
+
     fun loadTeammates(context: Context, path: String = "data/guides/teammates.json"): Map<String, com.persona.companion.models.TeammateGuide> {
         return try {
             context.assets.open(path).bufferedReader().use { reader ->

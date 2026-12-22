@@ -423,7 +423,7 @@
             <div class="meta-list">
                 <div class="meta-row">
                     <span class="meta-label">Effective</span>
-                    <span class="meta-value">December 11, 2026</span>
+                    <span class="meta-value">December 22, 2026</span>
                 </div>
                 <div class="meta-row">
                     <span class="meta-label">Applies to</span>
@@ -468,7 +468,7 @@
             <section id="no-collection">
                 <h2>2. Data We Do Not Collect</h2>
                 <p>
-                    Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no user profile. The only data that ever leaves your device for our server is the game progress you choose to sync with <a href="#cloud-sync">Cloud Sync</a>.
+                    Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no user profile. The only data that ever leaves your device for our server is the game progress you choose to sync with <a href="#cloud-sync">Cloud Sync</a>. Pictures from the enemy scanner stay on your device (<a href="#third-party">section 6</a>).
                 </p>
             </section>
 
@@ -512,6 +512,15 @@
                                 </td>
                                 <td>
                                     Prevents the device from suspending the local Wi-Fi Cast server while a casting session is running.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">
+                                    <span class="perm-name">CAMERA</span>
+                                    <span class="perm-sub">Enemy scanner</span>
+                                </td>
+                                <td>
+                                    Used only by the enemy scanner, and only if you allow it when you open the scanner. The camera picture is read on your phone to find an enemy's name. It is never saved or uploaded. You can use the rest of the app, and scan a screenshot you pick yourself, without this permission.
                                 </td>
                             </tr>
                         </tbody>
@@ -619,7 +628,13 @@
                             <tr>
                                 <td class="col-key">Android App</td>
                                 <td>
-                                    No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. Checks the GitHub Releases API (<code>api.github.com</code>) for updates as described in section 3, and contacts Cloudflare only when Cloud Sync is on (section 5).
+                                    No ads, no crash-reporting SDKs, no third-party trackers, and no analytics of our own. Checks the GitHub Releases API (<code>api.github.com</code>) for updates as described in section 3, and contacts Cloudflare only when Cloud Sync is on (section 5).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-key">Android enemy scanner</td>
+                                <td>
+                                    The enemy scanner uses Google's ML Kit text reader, which Google Play services downloads the first time you open the scanner. Pictures and the text in them are processed on your phone and are not sent to Google. ML Kit does send Google usage and performance data over an encrypted connection: device model and Android version, this app's name and version, an identifier for the installation, speed, picture size and error codes. Google uses it to maintain and improve ML Kit. If you never open the scanner, ML Kit does not start.
                                 </td>
                             </tr>
                             <tr>

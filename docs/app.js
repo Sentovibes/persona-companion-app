@@ -1013,7 +1013,7 @@ function renderPersonas(data, q, color, el) {
         </div>`;
 
     let items = allEntries.filter(([name, p]) =>
-        !q || foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q));
+        textMatch(q, name, p.arcana || p.race));
     if (S.arcanaFilter) items = items.filter(([name, p]) => (p.arcana||p.race||'').toLowerCase() === S.arcanaFilter.toLowerCase());
     if (S.favOnly) items = items.filter(([name])=>isFavorite('persona', name));
     items = items.filter(([name, p]) => personaPassesFilters(name, p));
@@ -1144,7 +1144,7 @@ function renderEnemies(data, q, color, el) {
     });
     let pool = S.enemyTab==='enemies'?enemies:S.enemyTab==='mini_bosses'?miniBosses:mainBosses;
     const total = pool.length;
-    if (q) pool = pool.filter(([name,e])=>foldText(name).includes(q)||foldText(e.arcana||'').includes(q)||foldText(e.area||'').includes(q));
+    if (q) pool = pool.filter(([name, e]) => textMatch(q, name, e.arcana, e.area));
     if (S.favOnly) pool = pool.filter(([name])=>isFavorite('enemy', name));
     if (S.aigisOnly) pool = pool.filter(([,e])=>e.episodeAigis);
     pool = pool.filter(([, e]) => enemyPassesFilters(e));
@@ -1315,8 +1315,7 @@ function renderClassroom(data, q, el) {
         const targetM = parseInt(curFilter.slice(2), 10);
         items = items.filter(qa => (qa.Date ? parseInt(qa.Date.split('/')[0], 10) : null) === targetM);
     }
-    const fq = foldText(q);
-    if (q) items = items.filter(qa => [qa.Question, qa.Answer, qa.Date].some(t => foldText(t).includes(fq)));
+    if (q) items = items.filter(qa => textMatch(q, qa.Question, qa.Answer, qa.Date));
     if (!items.length) { el.innerHTML = filterBarHtml + `<div class="empty-state">No answers found</div>`; return; }
 
     let html = filterBarHtml;
@@ -1566,8 +1565,7 @@ function renderSlList(color) {
     let items = S.slData||[];
     if (q) {
         items = items.filter(([arcana]) => {
-            const char = foldText(getSlCharacterName(S.game, arcana));
-            return foldText(arcana).includes(q) || char.includes(q);
+            return textMatch(q, arcana, getSlCharacterName(S.game, arcana));
         });
     }
 
@@ -1697,6 +1695,7 @@ function buildSlDetailScreen() {
     if (data.Details && typeof data.Details === 'object') {
         html += `<div class="section-card">`;
         Object.entries(data.Details).forEach(([k, v]) => {
+            if (k === 'Schedule') v = LinkAvailability.editionOf(S.game, v);
             html += `<div class="info-row"><div class="info-label">${k}</div><div class="info-val" style="text-align:right;max-width:60%">${v}</div></div>`;
         });
         html += `</div>`;
@@ -3386,7 +3385,7 @@ function renderFusionPersonaList(color) {
     let items = S.fusion.personas || [];
     if (q) items = items.filter(name => {
         const p = S.fusion.personaMap[name];
-        return foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q);
+        return textMatch(q, name, p.arcana || p.race);
     });
 
     if (!items.length) { el.innerHTML = `<div class="empty-state">No personas found</div>`; return; }
@@ -3984,9 +3983,7 @@ function renderForwardOutputListHtml(color) {
     const allRecipes = calcForwardFusionsFromWeb(S.fusion.forwardSource);
     const q = foldText(S.fusion.forwardQuery || '');
     const filtered = q ? allRecipes.filter(r =>
-        foldText(r.result.name).includes(q) ||
-        foldText(r.result.data.arcana||'').includes(q) ||
-        foldText(r.other.name).includes(q)
+        textMatch(q, r.result.name, r.result.data.arcana, r.other.name)
     ) : allRecipes;
 
     if (!filtered.length) {
@@ -4019,9 +4016,7 @@ function renderForwardOutputList(color) {
     const allRecipes = calcForwardFusionsFromWeb(S.fusion.forwardSource);
     const q = foldText(S.fusion.forwardQuery || '');
     const filtered = q ? allRecipes.filter(r =>
-        foldText(r.result.name).includes(q) ||
-        foldText(r.result.data.arcana||'').includes(q) ||
-        foldText(r.other.name).includes(q)
+        textMatch(q, r.result.name, r.result.data.arcana, r.other.name)
     ) : allRecipes;
 
     if (countEl) {
@@ -4285,7 +4280,7 @@ function renderPickerModalItems(query, color) {
     const personas = S.fusion.personas || [];
     const filtered = q ? personas.filter(name => {
         const p = S.fusion.personaMap[name];
-        return foldText(name).includes(q) || foldText(p.arcana||p.race||'').includes(q);
+        return textMatch(q, name, p.arcana || p.race);
     }) : personas;
 
     if (!filtered.length) return `<div class="empty-state">No personas match search</div>`;
@@ -4358,9 +4353,7 @@ function renderSkillPickerModalItems(query, color) {
     const q = foldText(query || '');
     const skills = S.rawData[`skills_${S.game}`] || [];
     const filtered = q ? skills.filter(sk =>
-        foldText(sk.name).includes(q) ||
-        foldText(sk.element||sk.type||'').includes(q) ||
-        foldText(sk.effect||'').includes(q)
+        textMatch(q, sk.name, sk.element || sk.type, sk.effect)
     ) : skills;
 
     if (!filtered.length) return `<div class="empty-state">No skills match search</div>`;
@@ -4743,9 +4736,7 @@ function renderNegotiationLookupList(color) {
     }
     if (q) {
         items = items.filter(s =>
-            foldText(s.name).includes(q) ||
-            foldText(s.persona_name).includes(q) ||
-            foldText(s.arcana).includes(q)
+            textMatch(q, s.name, s.persona_name, s.arcana) || textMatch(q, s.persona_name)
         );
     }
 
@@ -5027,10 +5018,7 @@ function renderItems(data, color) {
         el.innerHTML = itemViewToggleHtml(color) + renderShopGuideHtml(data, color);
         return;
     }
-    let items = data.filter(it => foldText(it.name).includes(q)
-        || foldText(it.category||'').includes(q)
-        || foldText(it.effect||'').includes(q)
-        || foldText(it.description||'').includes(q));
+    let items = data.filter(it => textMatch(q, it.name, it.category, it.effect, it.description, it.location));
     items = ItemFilters.apply(items, itemFilter());
 
     if (!items.length) { el.innerHTML = itemViewToggleHtml(color) + `<div class="empty-state">No items found</div>`; return; }
@@ -5131,7 +5119,7 @@ async function buildSkillsScreen() {
 function renderSkills(data, color) {
     const q = foldText(S.skillQuery);
     const el = document.getElementById('skillContent');
-    let items = data.filter(sk => foldText(sk.name).includes(q) || foldText(sk.element||sk.type||'').includes(q));
+    let items = data.filter(sk => textMatch(q, sk.name, sk.element || sk.type, sk.effect));
     
     if (!items.length) { el.innerHTML = `<div class="empty-state">No skills found</div>`; return; }
 
@@ -5302,7 +5290,7 @@ function renderRequests(data, color) {
         </div>`;
     // The name, the reward, and who or what it is about
     const searched = req => [req.name, req.reward, req.giver, req.quest_giver, req.target, req.target_name, req.target_enemy, req.remarks, req.location];
-    let items = q ? data.filter(req => searched(req).some(v => typeof v === 'string' && foldText(v).includes(q))) : data;
+    let items = q ? data.filter(req => textMatch(q, req.name, ...searched(req).filter(v => typeof v === 'string'))) : data;
     if (S.hideCompletedReq) items = items.filter(req => !S.completedRequests.has(requestKey(S.game, req)));
 
     if (!items.length) { el.innerHTML = toggleHtml + progressHtml + `<div class="empty-state">${S.hideCompletedReq?'All matching requests are completed':'No requests found'}</div>`; return; }
@@ -5522,7 +5510,7 @@ async function renderBossGuides(container, color) {
 
     const q = foldText(S.guideQuery || '');
     const filtered = bosses.filter(b => {
-        return !q || foldText(b.name).includes(q) || foldText(b.location || '').includes(q) || foldText(b.strategy || '').includes(q);
+        return textMatch(q, b.name, b.location, b.strategy);
     });
 
     let html = `
@@ -5848,9 +5836,7 @@ async function renderQuestGuides(container, color) {
 
     const query = foldText(S.guideQuery || '');
     let filtered = allQuests.filter(q => {
-        const name = foldText(q.name || q.title), req = foldText(q.requirement || q.target || q.description);
-        const reward = foldText(q.reward), walk = foldText(q.walkthrough);
-        return !query || name.includes(query) || req.includes(query) || reward.includes(query) || walk.includes(query);
+        return textMatch(query, q.name || q.title, q.requirement || q.target || q.description, q.reward, q.walkthrough);
     });
 
     let html = `
@@ -6039,7 +6025,7 @@ function negoShadows() {
 function renderNegoLookup(container, color) {
     const shadows = negoShadows();
     const q = foldText(S.negoQuery || '');
-    const filtered = shadows.filter(s => !q || foldText(s.name).includes(q) || foldText(s.personality || '').includes(q));
+    const filtered = shadows.filter(s => textMatch(q, s.name, s.personality));
 
     let html = `
         <div class="guide-wide-layout">
@@ -7005,6 +6991,22 @@ function foldText(text) {
 }
 function flatText(text) { return foldText(text).replace(/[^\p{L}\p{N}]+/gu, ''); }
 
+/* One search rule for every list, the same as utils/SearchText.kt on Android: spaces, hyphens and apostrophes in the
+   name don't matter ("jack o", "queens"), and several words match in any order, each at the start of a word. */
+function textMatch(query, name, ...others) {
+    const text = foldText(query).trim();
+    if (!text) return true;
+    const folded = foldText(name), rest = others.map(foldText);
+    if (folded.includes(text) || rest.some(t => t.includes(text))) return true;
+    const flat = flatText(text);
+    if (flat.length > 2 && flatText(folded).includes(flat)) return true;
+    const plain = t => t.replace(/'/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
+    const words = plain(text).split(' ').filter(Boolean);
+    if (words.length < 2) return false;
+    const all = ' ' + plain([folded, ...rest].join('\n'));
+    return words.every(w => all.includes(' ' + w));
+}
+
 function renderGlobalSearchResults() {
     const statusEl = document.getElementById('globalSearchStatus');
     const resultsEl = document.getElementById('globalSearchResults');
@@ -7012,6 +7014,7 @@ function renderGlobalSearchResults() {
 
     const q = foldText(S.globalSearch.query).trim();
     const flat = flatText(q);
+    const several = /[^\p{L}\p{N}']/u.test(q);
     const totalIndexed = S.globalSearch.entries.length;
     if (!q) {
         window._searchRenderedResults = [];
@@ -7026,7 +7029,7 @@ function renderGlobalSearchResults() {
     for (const item of S.globalSearch.entries) {
         if (S.globalSearch.game !== 'all' && item.gameId !== S.globalSearch.game) continue;
         if (S.globalSearch.category !== 'all' && item.category !== S.globalSearch.category) continue;
-        if (!item.searchBlob.includes(q) && !(flat.length > 2 && item.flat.includes(flat))) continue;
+        if (!item.searchBlob.includes(q) && !(flat.length > 2 && item.flat.includes(flat)) && !(several && textMatch(q, item.title, item.searchBlob))) continue;
 
         const titleLc = foldText(item.title);
         let score = 5;

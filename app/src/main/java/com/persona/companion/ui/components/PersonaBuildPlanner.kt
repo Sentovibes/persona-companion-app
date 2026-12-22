@@ -256,7 +256,7 @@ private fun AddSkillDialog(
     }
     val shown = remember(options, query) {
         val q = query.trim()
-        if (q.isEmpty()) options else options.filter { it.skill.contains(q, ignoreCase = true) || it.element.contains(q, ignoreCase = true) }
+        if (q.isEmpty()) options else options.filter { com.persona.companion.utils.SearchText.matches(q, it.skill, it.element) }
     }
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -89,6 +89,8 @@ object LinkForecast {
                 DayPlanner.weekday(gameId, day.date) == null || LinkAvailability.meetsOn(gameId, details.schedule, day.date) != false
             }
             when {
+                // The story finishes a link whose needed rank is reached, such as Councillor after rank 9
+                days == 0 && rules.targets.any { it.arcana == link.arcana && rank >= it.rank } -> null
                 days < needed -> item(ForecastStatus.NOT_ENOUGH, days)
                 days < needed * 2 -> item(ForecastStatus.TIGHT, days)
                 target != null && end - today <= SHOW_TARGET_DAYS -> item(ForecastStatus.ON_TRACK, days)

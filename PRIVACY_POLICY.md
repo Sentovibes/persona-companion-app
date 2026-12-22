@@ -1,6 +1,6 @@
 # Privacy Policy for Persona Companion
 
-**Effective Date:** December 11, 2026  
+**Effective Date:** December 22, 2026  
 **Applies to:** Persona Companion (Android App & Web App)  
 **Developer:** Sentovibes  
 **Hosted URL:** [https://sentovibes.github.io/persona-companion-app/privacy.html](https://sentovibes.github.io/persona-companion-app/privacy.html)
@@ -9,7 +9,7 @@
 Persona Companion is an offline reference guide for Persona 3, Persona 4, and Persona 5. This policy covers the Android application and the companion Web App hosted at `sentovibes.github.io/persona-companion-app`. Both work offline without an account or login, and neither collects, stores, sells, or shares personal information. The optional Cloud Sync described in section 5 stores your game progress on a server only if you turn it on.
 
 ## 2. Data We Do Not Collect
-Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no user profile. The only data that ever leaves your device for our server is the game progress you choose to sync with Cloud Sync (section 5).
+Persona Companion does not ask for or gather names, email addresses, phone numbers, account credentials, payment details, GPS location, advertising IDs, or cross-app browsing history. There is no user registration and no user profile. The only data that ever leaves your device for our server is the game progress you choose to sync with Cloud Sync (section 5). Pictures from the enemy scanner stay on your device (section 6).
 
 ## 3. Android Permissions
 All persona and enemy artwork ships inside the app package. The Android build requests only the permissions below:
@@ -19,6 +19,7 @@ All persona and enemy artwork ships inside the app package. The Android build re
 | `INTERNET` | Runs the optional local Wi-Fi Cast server (HTTP/WebSocket on your local network to view guides on a TV or second screen), checks the public GitHub Releases API for a newer version, sends your game progress to the Cloud Sync server if you turn Cloud Sync on (section 5), and opens external links you tap (GitHub or Ko-fi). The update check runs when the app opens, if the last successful check was at least 24 hours ago, and when you tap "Check for Updates" in Settings. The app adds no personal data to the request, but GitHub receives standard connection data such as your IP address. |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` | Keeps the local Wi-Fi Cast server active while the app is backgrounded and shows an ongoing notification so you can see and stop the active session. |
 | `WAKE_LOCK` | Prevents the device from suspending the local Wi-Fi Cast server while a casting session is running. |
+| `CAMERA` | Used only by the enemy scanner, and only if you allow it when you open the scanner. The camera picture is read on your phone to find an enemy's name. It is never saved or uploaded. You can use the rest of the app, and scan a screenshot you pick yourself, without this permission. |
 
 ## 4. Local Storage & Backups
 Saved favorites, compendium checklists, completed requests, Social Link progress, recent history, and settings stay on your device.
@@ -44,7 +45,7 @@ Cloud Sync is **off by default**. It keeps your progress in step between the And
 
 | Platform | Ads, analytics, and external requests |
 | --- | --- |
-| Android App | No ads, no analytics, no crash-reporting SDKs, and no third-party trackers. Checks the GitHub Releases API (`api.github.com`) for updates as described in section 3, and contacts Cloudflare only when Cloud Sync is on (section 5). |
+| Android App | No ads, no crash-reporting SDKs, no third-party trackers, and no analytics of our own. Checks the GitHub Releases API (`api.github.com`) for updates as described in section 3, and contacts Cloudflare only when Cloud Sync is on (section 5). The enemy scanner uses Google's ML Kit text reader, which Google Play services downloads the first time you open the scanner. Pictures and the text in them are processed on your phone and are not sent to Google. ML Kit does send Google usage and performance data over an encrypted connection: device model and Android version, this app's name and version, an identifier for the installation, speed, picture size and error codes. Google uses it to maintain and improve ML Kit. If you never open the scanner, ML Kit does not start. |
 | Web App | No ads. Uses Umami Cloud (`cloud.umami.is`) for cookieless aggregate page-view counts without personal data or cross-site tracking, and loads web fonts from Google Fonts (`fonts.googleapis.com`). Contacts Cloudflare only when you use Cloud Sync (section 5). |
 
 ## 7. Children's Privacy

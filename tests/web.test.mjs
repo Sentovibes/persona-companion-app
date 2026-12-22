@@ -320,6 +320,24 @@ test('whole-game calendar filters and counts match the shared fixtures', () => {
     }
 });
 
+test('schedules follow the calendar and the edition, the same on the web and the server', async () => {
+    // LinkScheduleTest.kt reads the same cases, which come from day-by-day routes and first-hand logs
+    const { LinkAvailability } = await import('../platform/core/src/planner.js');
+    for (const c of json('tests/schedule-cases.json')) {
+        const schedule = json(`docs/data/social-links/${c.file}_social_links.json`)[c.arcana].Details.Schedule;
+        const id = `${c.game} ${c.arcana} ${c.date}`;
+        assert.equal(forecast.LinkAvailability.meetsOn(c.game, schedule, c.date), c.meets, id);
+        assert.equal(LinkAvailability.meetsOn(c.game, schedule, c.date), c.meets, `server ${id}`);
+    }
+    // Persona 4 and Golden share a file, but each game shows only its own days
+    const both = 'Mon, Fri. Golden: Mon, Thu';
+    for (const rules of [forecast.LinkAvailability, LinkAvailability]) {
+        assert.equal(rules.editionOf('p4', both), 'Mon, Fri');
+        assert.equal(rules.editionOf('p4g', both), 'Mon, Thu');
+        assert.equal(rules.editionOf('p5r', 'Tue'), 'Tue');
+    }
+});
+
 test('daytime and evening are kept apart on every guide day, the same on the web, server and Android', async () => {
     // Regenerate after a deliberate change: UPDATE_FIXTURES=1 node --test tests/web.test.mjs
     const { DaySlots } = await import('../platform/core/src/planner.js');
@@ -398,4 +416,17 @@ test('every script on the page can load', () => {
     for (const f of [...files, 'docs/sw.js']) assert.doesNotThrow(() => new vm.Script(text(f), { filename: f }), f);
     // They share one global scope, so the same const in two files stops the second one
     assert.doesNotThrow(() => new vm.Script(files.map(text).join('\n;\n')), 'a name is declared in two files');
+});
+
+// The same cases as SearchTextTest.kt
+test('list searches ignore punctuation, accents and word order', () => {
+    const ctx = vm.createContext({});
+    vm.runInContext(section('function foldText(', 'function renderGlobalSearchResults(') + '\nthis.match = textMatch;', ctx);
+    for (const [query, name, expected] of [
+        ['queens', "Queen's Necklace", true], ['jack o', "Jack-o'-Lantern", true], ['jackfrost', 'Jack Frost', true],
+        ['cu chulainn', 'Cú Chulainn', true], ['queen’s', "Queen's Necklace", true], ['frost black', 'Black Frost', true],
+        ['  Agi ', 'Agidyne', true], ['', 'Agidyne', true], ['frost fire', 'Black Frost', false], ['t o', 'Black Frost', false]
+    ]) assert.equal(ctx.match(query, name), expected, `${query} / ${name}`);
+    assert.equal(ctx.match('agi magician', 'Agidyne', 'Magician'), true);
+    assert.equal(ctx.match('theart', 'Agi', 'the arts'), false);
 });

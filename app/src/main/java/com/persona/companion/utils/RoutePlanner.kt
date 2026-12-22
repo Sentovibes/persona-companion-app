@@ -94,8 +94,10 @@ object RoutePlanner {
         if (schedule.contains("(Auto)")) schedule.replace(BRACKETS, "").replaceFirst('/', ',') else schedule
 
     /** Loose links have no fixed days in the data, so they are planned on any day and marked. */
-    private fun isLoose(schedule: String, date: String): Boolean =
-        schedule.has("irregular") || (!schedule.starts("weekdays") && LinkAvailability.scheduledDays(schedule, date) == null)
+    private fun isLoose(gameId: String, full: String, date: String): Boolean {
+        val schedule = LinkAvailability.scheduleOn(gameId, full, date).text
+        return schedule.has("irregular") || (!schedule.starts("weekdays") && LinkAvailability.scheduledDays(schedule, date) == null)
+    }
 
     private fun meets(gameId: String, schedule: String, date: String): Boolean {
         LinkAvailability.meetsOn(gameId, schedule, date)?.let { return it }
@@ -181,13 +183,13 @@ object RoutePlanner {
                 else NEEDS.findAll("${details.trigger.orEmpty()} ${extra?.condition.orEmpty()}")
                     .map { Need(plain(it.groupValues[1]), it.groupValues[2].toInt()) }.toList(),
                 wholeDay = time.has("entire day"),
-                wait = if (details.schedule.orEmpty().has("Won't appear after Rank Up")) 4 else 0,
+                wait = if (details.schedule.orEmpty().has("Won't appear after Rank Up")) 3 else 0,
                 deadline = deadline, notes = info.notes, gates = info.gates,
                 closed = rules?.closed.orEmpty().filter { it.arcana == arcana }.mapNotNull {
                     val a = DayPlanner.ordinal(it.from); val b = DayPlanner.ordinal(it.to)
                     if (a != null && b != null) a..b else null
                 },
-                pinned = isPinned(arcana), loose = isLoose(schedule, from)
+                pinned = isPinned(arcana), loose = isLoose(gameId, schedule, from)
             )
         }
 

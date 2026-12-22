@@ -269,7 +269,7 @@ fun SkillRoutesView(
     val matchingSkills = remember(skillSearchQuery, state.allAvailableSkills) {
         if (skillSearchQuery.isBlank()) emptyList()
         else state.allAvailableSkills.filter {
-            it.contains(skillSearchQuery, ignoreCase = true) && !state.skillRouteSkills.contains(it)
+            com.persona.companion.utils.SearchText.matches(skillSearchQuery, it) && !state.skillRouteSkills.contains(it)
         }.take(8)
     }
 
@@ -1093,9 +1093,7 @@ fun ForwardFromPersonaTab(
             state.forwardOptions
         } else {
             state.forwardOptions.filter {
-                it.result.name.contains(searchQuery, ignoreCase = true) ||
-                it.result.arcana?.contains(searchQuery, ignoreCase = true) == true ||
-                it.otherIngredient.name.contains(searchQuery, ignoreCase = true)
+                com.persona.companion.utils.SearchText.matches(searchQuery, it.result.name, it.result.arcana, it.otherIngredient.name)
             }
         }
     }
@@ -1389,8 +1387,7 @@ fun PersonaSelectionView(
     val filteredPersonas = remember(personas, searchQuery, selectedArcana) {
         personas.filter { p ->
             val matchesQuery = searchQuery.isBlank() ||
-                p.name.contains(searchQuery, ignoreCase = true) ||
-                p.arcana?.contains(searchQuery, ignoreCase = true) == true
+                com.persona.companion.utils.SearchText.matches(searchQuery, p.name, p.arcana)
             val matchesArcana = selectedArcana == null || selectedArcana == "All" || p.arcana == selectedArcana
             matchesQuery && matchesArcana
         }
@@ -1820,8 +1817,7 @@ fun PersonaPickerDialog(
     val filtered = remember(personas, searchQuery) {
         if (searchQuery.isBlank()) personas
         else personas.filter {
-            it.name.contains(searchQuery, ignoreCase = true) ||
-            it.arcana?.contains(searchQuery, ignoreCase = true) == true
+            com.persona.companion.utils.SearchText.matches(searchQuery, it.name, it.arcana)
         }
     }
 

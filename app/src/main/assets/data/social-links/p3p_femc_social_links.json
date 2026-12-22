@@ -39,7 +39,7 @@
   "Magician": {
     "Details": {
       "Trigger": "Automatic on April 23",
-      "Schedule": "Tue, Wed, Thu",
+      "Schedule": "Tue, Thu (Excluding Holidays; some guides add Wed)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },
@@ -524,7 +524,7 @@
   "Priestess": {
     "Details": {
       "Requirements": "Requires Courage Rank 2 (Ordinary)",
-      "Schedule": "Mon, Thu, Sat",
+      "Schedule": "Mon, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "2nd Floor School Corridor (Next to Classroom 2-E)"
     },
@@ -926,7 +926,7 @@
   "Empress": {
     "Details": {
       "Requirements": "Requires Academics Rank 6 (Genius)",
-      "Schedule": "Tue, Thu, Sat",
+      "Schedule": "Tue, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "1st Floor, Near Faculty Office"
     },
@@ -1326,7 +1326,7 @@
   },
   "Emperor": {
     "Details": {
-      "Schedule": "Mon, Wed, Fri",
+      "Schedule": "Mon, Wed, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Student Council Room (Opposite of Class 2-F)"
     },
@@ -1506,7 +1506,7 @@
   "Hierophant": {
     "Details": {
       "Trigger": "Requires talking to them and going to school to retrieve a persimmon leaf.",
-      "Schedule": "Tue, Wed, Thu, Fri, Sat, Sun",
+      "Schedule": "Tue, Wed, Thu, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Bookworms Used Books at the Iwatodai Strip Mall"
     },
@@ -1838,7 +1838,7 @@
   },
   "Lovers": {
     "Details": {
-      "Schedule": "Tue, Thu, Fri",
+      "Schedule": "Tue, Fri (Excluding Holidays; some guides add Thu)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F",
       "Requirements": "None: no Charm rank needed on this route",
@@ -2171,7 +2171,7 @@
   "Chariot": {
     "Details": {
       "Trigger": "Earliest possible on April 24",
-      "Schedule": "Mon, Wed, Fri",
+      "Schedule": "Mon, Wed, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Corridor Outside Classroom 2-F"
     },
@@ -3242,7 +3242,7 @@
   "Hermit": {
     "Details": {
       "Trigger": "Automatic on May 8",
-      "Schedule": "Tue, Thu",
+      "Schedule": "Tue, Thu (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "2nd Floor School Corridor (2nd Floor Library / 1st Floor Nurse's Office)"
     },
@@ -4100,7 +4100,7 @@
   "Strength": {
     "Details": {
       "Requirements": "Requires Priestess Rank 1",
-      "Schedule": "Mon, Tue, Wed, Thu, Sat, Sun",
+      "Schedule": "Mon, Wed, Thu, Sat (and Holidays; some guides add Tue and Sun). Also on 8/30",
       "Time of Day": "Evening",
       "Location": "Dorm Lounge",
       "Trigger": "Earliest possible on August 15"
@@ -4452,7 +4452,7 @@
   "Hanged-Man": {
     "Details": {
       "Trigger": "Requires giving her Weird Takoyaki & Mad Bull prior",
-      "Schedule": "Mon, Wed, Sat",
+      "Schedule": "Mon, Wed, Sat (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Playground at Naganaki Shrine"
     },
@@ -4705,7 +4705,7 @@
   "Temperance": {
     "Details": {
       "Trigger": "Requires Hierophant Rank 3 and Academic Rank 2 (Average)",
-      "Schedule": "Tue, Wed, Fri",
+      "Schedule": "Tue, Wed, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "In front of Class 2-F or the Home Economics Room in 1F, Laboratory Hallway"
     },
@@ -5065,7 +5065,7 @@
   "Devil": {
     "Details": {
       "Trigger": "Requires Hermit Rank 2, Charm Rank 2, 40000 yen",
-      "Schedule": "Tue, Thu, Sat",
+      "Schedule": "Tue, Thu, Sat (and Holidays)",
       "Time of Day": "Evening",
       "Location": "Paulownia Mall",
       "Requirements": "Requires Charm Rank 2 (Ingenue) & 40,000 Yen donation"
@@ -5235,7 +5235,7 @@
   "Tower": {
     "Details": {
       "Trigger": "Requires Chariot Rank 3, Courage Rank 4, Take orders for bartender",
-      "Schedule": "Thu, Fri, Sat, Sun",
+      "Schedule": "Thu, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Evening",
       "Location": "Club Escapade",
       "Requirements": "Requires Courage Rank 4 (Tough)"
@@ -5452,7 +5452,7 @@
   "Star": {
     "Details": {
       "Trigger": "Requires Charm Rank 4 (Queen Bee)",
-      "Schedule": "Mon, Fri",
+      "Schedule": "Mon, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "1F Laboratory Hallway near Courtyard",
       "Requirements": "Requires Charm Rank 4 (Queen Bee)"
@@ -6383,7 +6383,7 @@
   "Sun": {
     "Details": {
       "Trigger": "Requires Academics Rank 4 (Smart) and meeting Akinari during Hanged-Man Rank 3. Retrieve his fountain pen from Koromaru.",
-      "Schedule": "Sunday",
+      "Schedule": "Sunday (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Naganaki Shrine",
       "Requirements": "Requires Academics Rank 4 (Smart) & Hanged-Man Rank 3"
@@ -6598,7 +6598,7 @@
   },
   "Aeon": {
     "Details": {
-      "Schedule": "Mon, Tue, Wed, Thur, Fri, Sat",
+      "Schedule": "Mon, Wed, Fri, Sat (Excluding Holidays). From 1/26: Mon, Tue, Wed, Thu, Fri, Sat",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },

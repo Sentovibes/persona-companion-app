@@ -176,11 +176,8 @@ class PersonaListViewModel(application: Application) : AndroidViewModel(applicat
         var filtered = if (query.isBlank()) {
             personas
         } else {
-            val lower = query.lowercase()
-            personas.filter {
-                it.name.lowercase().contains(lower) || 
-                (it.arcana?.lowercase()?.contains(lower) == true)
-            }
+            val q = com.persona.companion.utils.SearchText.Query(query)
+            personas.filter { q.finds(it.name, it.arcana) }
         }
         
         // The sort bar decides the order unless the filter sheet picked a stat

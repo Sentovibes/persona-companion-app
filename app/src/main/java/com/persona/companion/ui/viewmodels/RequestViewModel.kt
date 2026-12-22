@@ -42,9 +42,9 @@ class RequestViewModel(application: Application) : AndroidViewModel(application)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0 to 0)
 
     val requests: StateFlow<List<RequestEntity>> = combine(shown, _searchQuery, _hideDone) { requests, query, hideDone ->
-        val q = query.trim()
+        val q = com.persona.companion.utils.SearchText.Query(query)
         requests.filter { r ->
-            !(hideDone && r.isCompleted) && (q.isEmpty() || searchText(r).any { it.contains(q, ignoreCase = true) })
+            !(hideDone && r.isCompleted) && q.finds(r.name, *searchText(r).toTypedArray())
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 

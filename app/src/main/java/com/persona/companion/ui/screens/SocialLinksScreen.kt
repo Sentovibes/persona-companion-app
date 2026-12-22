@@ -183,12 +183,8 @@ fun SocialLinksScreen(
                             if (searchQuery.isBlank()) {
                                 allLinks
                             } else {
-                                val q = searchQuery.trim().lowercase()
-                                allLinks.filter { link ->
-                                    link.arcana.lowercase().contains(q) ||
-                                    (link.characterName?.lowercase()?.contains(q) == true) ||
-                                    (link.details?.location?.lowercase()?.contains(q) == true)
-                                }
+                                val q = com.persona.companion.utils.SearchText.Query(searchQuery)
+                                allLinks.filter { link -> q.finds(link.arcana, link.characterName, link.details?.location) }
                             }
                         }
 

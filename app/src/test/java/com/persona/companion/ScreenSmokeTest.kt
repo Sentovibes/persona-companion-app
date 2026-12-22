@@ -334,6 +334,46 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun enemyScannerOpensWithAndWithoutACamera() {
+        start()
+        open(Screen.EnemyScan.createRoute("p3", "p3r"))
+        compose.onNodeWithText("No camera on this device", substring = true).assertExists()
+        compose.onNodeWithText("Pick a screenshot instead").assertExists()
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        org.robolectric.Shadows.shadowOf(context.packageManager).setSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY, true)
+        open(Screen.EnemyScan.createRoute("p5", "p5r"))
+        compose.onNodeWithText("Use camera").assertExists()
+    }
+
+    @Test
+    fun scannedEnemiesShowTheirWeaknesses() {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val prefs = com.persona.companion.data.UserPreferences(context)
+        prefs.setNoSpoilersMode(true)
+        val p5 = JsonLoader.loadEnemies(context, "data/enemies/p5r_enemies.json")
+        val p3 = JsonLoader.loadEnemies(context, "data/enemies/p3r_enemies.json")
+        val shown = androidx.compose.runtime.mutableStateOf(mapOf("Beguiling Girl" to true))
+        val game = androidx.compose.runtime.mutableStateOf("p5r")
+        val scans = mapOf("p5r" to com.persona.companion.utils.EnemyScan(p5), "p3r" to com.persona.companion.utils.EnemyScan(p3))
+        compose.setContent {
+            PersonaCompanionTheme {
+                com.persona.companion.ui.screens.ScanResults(game.value, scans[game.value], shown.value, JsonLoader.loadNegotiationTips(context, game.value), null, true, {}, {})
+            }
+        }
+        compose.onNodeWithText("Beguiling Girl (Pixie)").assertExists()
+        compose.onNodeWithText("Weak to", substring = true).assertExists()
+        compose.onNodeWithText("Negotiation: Timid, likes kind answers").assertExists()
+        // A boss read in full is on the player's screen; one that was only guessed stays hidden
+        compose.runOnIdle { game.value = "p3r"; shown.value = mapOf("Nyx Avatar" to false) }
+        compose.waitForIdle()
+        compose.onNodeWithText("Concealed Boss (Spoiler)").assertExists()
+        compose.runOnIdle { shown.value = mapOf("Nyx Avatar" to true) }
+        compose.waitForIdle()
+        compose.onNodeWithText("Nyx Avatar").assertExists()
+        assert(prefs.getRevealedSpoilers().any { "nyx avatar" in it })
+    }
+
+    @Test
     fun itemsCanSwitchToEpisodeAigis() {
         start()
         open(Screen.ItemList.createRoute("p3", "p3r"))

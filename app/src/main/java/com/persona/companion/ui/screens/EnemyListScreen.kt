@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -52,6 +53,7 @@ fun EnemyListScreen(
     aigisEnemyPath: String? = null,
     onBack: () -> Unit,
     onEnemyClick: (Enemy) -> Unit,
+    onScan: (() -> Unit)? = null,
     viewModel: EnemyListViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -79,9 +81,7 @@ fun EnemyListScreen(
             byCategory
         } else {
             byCategory.filter { 
-                it.name.contains(searchQuery, ignoreCase = true) ||
-                it.arcana.contains(searchQuery, ignoreCase = true) ||
-                it.area.contains(searchQuery, ignoreCase = true)
+                com.persona.companion.utils.SearchText.matches(searchQuery, it.name, it.arcana, it.area)
             }
         }
     }
@@ -172,6 +172,14 @@ fun EnemyListScreen(
                                     Icon(
                                         imageVector = Icons.Default.Close,
                                         contentDescription = "Clear search",
+                                        tint = TextSecondary
+                                    )
+                                }
+                            } else if (onScan != null) {
+                                IconButton(onClick = onScan) {
+                                    Icon(
+                                        imageVector = Icons.Default.PhotoCamera,
+                                        contentDescription = "Scan an enemy with the camera",
                                         tint = TextSecondary
                                     )
                                 }

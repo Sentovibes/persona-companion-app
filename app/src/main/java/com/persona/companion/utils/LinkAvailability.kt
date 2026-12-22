@@ -58,27 +58,63 @@ object LinkAvailability {
 
     /** National holidays on each game's calendar (2009, 2011 and 2016 dates). */
     private val HOLIDAYS = mapOf(
-        "p3" to setOf("4/29", "5/3", "5/4", "5/5", "5/6", "7/20", "9/21", "9/22", "9/23", "10/12", "11/3", "11/23", "12/23", "1/1", "1/11"),
+        "p3" to setOf("4/29", "5/3", "5/4", "5/5", "7/20", "9/21", "9/22", "9/23", "10/12", "11/3", "11/23", "12/23", "1/1", "1/11"),
         "p4" to setOf("4/29", "5/3", "5/4", "5/5", "7/18", "9/19", "9/23", "10/10", "11/3", "11/23", "12/23", "1/1", "1/9"),
         "p5" to setOf("4/29", "5/3", "5/4", "5/5", "7/18", "8/11", "9/19", "9/22", "10/10", "11/3", "11/23", "12/23", "1/1", "1/9")
     )
     private val CLOSED_ON_HOLIDAYS = Regex("""Excluding[^)]*Holidays|During School Days|^Weekdays - [^|]*$""", RegexOption.IGNORE_CASE)
     private val SUNDAYS_TOO = Regex("""Sundays? (?:& |and |\(and )?(?:Certain )?Holidays""", RegexOption.IGNORE_CASE)
 
+    private val NOT_ON = Regex("""Not on (\d[\d/, ]*)""")
+    private val ALSO_ON = Regex("""Also on (\d[\d/, ]*)""")
+    private val SEASON = Regex("""From (\d+/\d+)(?: to (\d+/\d+))?: ([^.]+)""")
+    private val CHANGES = Regex("""\. (?:From \d|Also on \d|Not on \d)""")
+
+    /** Persona 4 and Golden share a file: "Mon, Fri. Golden: Mon, Thu" is one schedule for each. */
+    fun editionOf(gameId: String, schedule: String): String {
+        val editions = schedule.split(". Golden: ")
+        return if (editions.size > 1 && gameId == "p4g") editions[1] else editions[0]
+    }
+
+    /** What a schedule says for one date. [sure] is true or false when the date itself is named. */
+    class ScheduleOn(val text: String, val sure: Boolean?)
+
+    /**
+     * Which part of a schedule counts on a date. Some change with the calendar or the edition, written so people can
+     * read them too: "Mon, Fri. From 9/20 to 11/17: Tue, Wed. Also on 6/21. Not on 9/28. Golden: Mon, Thu".
+     */
+    fun scheduleOn(gameId: String, schedule: String?, date: String): ScheduleOn {
+        val full = editionOf(gameId, schedule.orEmpty())
+        val today = DayPlanner.ordinal(date)
+        fun names(pattern: Regex) = today != null &&
+            pattern.findAll(full).any { m -> m.groupValues[1].split(',').any { DayPlanner.ordinal(it.trim()) == today } }
+        if (names(NOT_ON)) return ScheduleOn(full, false)
+        if (names(ALSO_ON)) return ScheduleOn(full, true)
+        var text = full.split(CHANGES, 2)[0]
+        SEASON.findAll(full).forEach { m ->
+            val (from, to, days) = m.destructured
+            val start = DayPlanner.ordinal(from)
+            val end = DayPlanner.ordinal(to)
+            if (today != null && start != null && today >= start && (end == null || today <= end)) text = days
+        }
+        return ScheduleOn(text, if (text.startsWith("away", ignoreCase = true)) false else null)
+    }
+
     /**
      * Whether a schedule covers a date: true, false, or null when it has no fixed days.
      * Schedules name holidays apart from weekdays, as in "Mon, Thu - Classroom | Sundays & Holidays - Junes".
      */
     fun meetsOn(gameId: String, schedule: String?, date: String): Boolean? {
-        val text = schedule.orEmpty()
+        val on = scheduleOn(gameId, schedule, date)
+        if (on.sure != null) return on.sure
+        val text = on.text
         val weekday = DayPlanner.weekday(gameId, date)
         if (DayPlanner.normalizeDate(date) in HOLIDAYS[gameId.take(2)].orEmpty()) {
             if (CLOSED_ON_HOLIDAYS.containsMatchIn(text)) return false
             if (text.contains("Holidays", ignoreCase = true)) return true
         }
         if (weekday == DayOfWeek.SUNDAY && SUNDAYS_TOO.containsMatchIn(text)) return true
-        if (gameId == "p4g" && weekday == DayOfWeek.TUESDAY && text.contains("Golden: also Tue", ignoreCase = true)) return true
-        return scheduledDays(schedule, date)?.let { weekday in it }
+        return scheduledDays(text, date)?.let { weekday in it }
     }
 
     /** The one date a schedule rules out ("Except Jan 25"), if any. */
@@ -135,7 +171,7 @@ object LinkAvailability {
                 time = if (details.timeOfDay.orEmpty().startsWith("Evening", ignoreCase = true)) "Evening"
                 else details.timeOfDay.orEmpty().substringBefore('(').trim(),
                 location = details.location?.takeIf { it.isNotBlank() },
-                note = note(schedule.orEmpty(), details.timeOfDay.orEmpty()),
+                note = note(scheduleOn(gameId, schedule, day.date).text, details.timeOfDay.orEmpty()),
                 warning = schoolNote.takeIf { meetsAtSchool },
                 requirement = (details.trigger?.takeIf { it.isNotBlank() } ?: extra?.condition)?.takeIf { rank == 0 }
             )
@@ -165,7 +201,7 @@ object LinkAvailability {
         val notes = mutableListOf<String>()
         if (schedule.contains("irregular", ignoreCase = true)) notes += "Irregular days"
         if ("$time $schedule".contains("rainy", ignoreCase = true)) notes += "Not in the rain"
-        if (schedule.contains("Won't appear after Rank Up", ignoreCase = true)) notes += "Away for 3 days after a rank up"
+        if (schedule.contains("Won't appear after Rank Up", ignoreCase = true)) notes += "Away for 2 days after a rank up"
         if (schedule.contains("Excluding Holidays", ignoreCase = true) ||
             schedule.contains("During Holidays", ignoreCase = true)
         ) notes += "Not on holidays"

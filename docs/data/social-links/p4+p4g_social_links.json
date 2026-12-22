@@ -35,7 +35,7 @@
   "Magician": {
     "Details": {
       "Trigger": "Automatic on April 16",
-      "Schedule": "Mon, Thu, Fri, Sat (Golden: also Tue) - Classroom Building 2F | Sundays & Holidays - Junes | Not on rainy days",
+      "Schedule": "Mon, Thu, Fri, Sat - Classroom Building 2F | Sundays & Holidays - Junes | Not on rainy days. Golden: Mon, Thu, Sat - Classroom Building 2F | Sundays & Holidays - Junes | Not on rainy days. Also on 4/20, 4/22, 5/6, 12/9, 12/14, 12/21, 1/10",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -294,7 +294,7 @@
   "Priestess": {
     "Details": {
       "Trigger": "Automatic on May 17",
-      "Schedule": "Mon, Tue, Wed, Thu - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days",
+      "Schedule": "Mon, Tue, Wed, Thu - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days. Golden: Mon, Tue, Wed, Thu - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days. Also on 12/10",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -685,7 +685,7 @@
   "Emperor": {
     "Details": {
       "Trigger": "Available starting on June 9, go to Classroom Building 2F and talk to the female student standing by the stairwell, then talk to Kanji.",
-      "Schedule": "Wed, Thu, Sat - Practice Building 1F | Sundays & Holidays - Shopping District, North | Not on rainy days",
+      "Schedule": "Wed, Thu, Sat - Practice Building 1F | Sundays & Holidays - Shopping District, North | Not on rainy days. Golden: Wed, Thu, Sat - Practice Building 1F | Sundays & Holidays - Shopping District, North | Not on rainy days. Also on 9/27, 12/9, 1/10",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -1201,7 +1201,7 @@
   "Lovers": {
     "Details": {
       "Trigger": "Automatic on July 23",
-      "Schedule": "Fri, Sat - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days",
+      "Schedule": "Fri, Sat - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days. Golden: Fri, Sat - Classroom Building 1F | Sundays & Holidays - Shopping District, South | Not on rainy days. Also on 8/9, 1/10",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -1455,7 +1455,7 @@
   "Chariot": {
     "Details": {
       "Trigger": "Automatic on April 18",
-      "Schedule": "Weekdays - School Roof | Holidays - Shopping District, South",
+      "Schedule": "Weekdays - School Roof | Holidays - Shopping District, South. Golden: Mon, Tue, Thu, Sat - School Roof | Holidays - Shopping District, South | Not on rainy days. Also on 5/6, 6/5, 7/15, 8/5, 8/28, 9/4, 9/30, 10/2, 10/16",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2140,7 +2140,7 @@
   "Fortune": {
     "Details": {
       "Trigger": "Knowledge - Sage (Lv 5), Courage - Heroic (Lv 5). Available starting on October 21, start by talking to Naoto.",
-      "Schedule": "Mon, Tue, Wed, Sat - Classroom Building 1F",
+      "Schedule": "Mon, Tue, Wed, Sat - Classroom Building 1F. Golden: Mon, Tue, Wed, Sat - Classroom Building 1F. Also on 11/10, 11/17, 11/24, 11/25, 12/9, 12/15",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2493,7 +2493,7 @@
   "Strength (Basketball)": {
     "Details": {
       "Trigger": "Available starting on April 19",
-      "Schedule": "Club days - Classroom Building 1F (emergency exit)",
+      "Schedule": "Club days - Classroom Building 1F (emergency exit). Golden: Tue, Thu, Sat - Classroom Building 1F, emergency exit (Excluding Holidays and the week before exams) | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2776,7 +2776,7 @@
   "Strength (Soccer)": {
     "Details": {
       "Trigger": "Available starting on April 19",
-      "Schedule": "Club days - Classroom Building 1F (emergency exit)",
+      "Schedule": "Club days - Classroom Building 1F (emergency exit). Golden: Tue, Thu, Sat - Classroom Building 1F, emergency exit (Excluding Holidays and the week before exams) | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -2972,7 +2972,7 @@
   "Hanged Man": {
     "Details": {
       "Trigger": "Understanding - Generous (Lv 3). Meet Naoki in a story scene on June 7 (P4: June 8), then talk to him on Classroom Building 1F three more times; the link starts June 20 at the earliest (P4: June 15).",
-      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Holidays - Shopping District, North | Not on rainy days",
+      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Holidays - Shopping District, North | Not on rainy days. Golden: Monday, Tuesday, Wednesday, Thursday, Holidays - Shopping District, North | Not on rainy days. Also on 6/24, 9/16, 10/21, 12/9, 12/16, 1/13",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {
@@ -4153,7 +4153,7 @@
   "Moon": {
     "Details": {
       "Trigger": "Courage - Brave (Lv 3). Reach Strength Rank 4 and talk to Ai after school (possible from April 27); the link can start May 13 at the earliest.",
-      "Schedule": "Wed, Thu, Fri - Classroom Building 1F | Not on rainy days",
+      "Schedule": "Wed, Thu, Fri - Classroom Building 1F | Not on rainy days. Golden: Wed, Thu, Fri - Classroom Building 1F | Not on rainy days. From 12/17: Wed, Thu - Classroom Building 1F | Not on rainy days",
       "Time of Day": "Daytime"
     },
     "Rank Up Progression": {

@@ -39,7 +39,7 @@
   "Magician": {
     "Details": {
       "Trigger": "Automatic on April 23",
-      "Schedule": "Tue, Thu, Fri",
+      "Schedule": "Tue, Thu, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },
@@ -356,7 +356,7 @@
   "Priestess": {
     "Details": {
       "Trigger": "Requires Fortune Rank 1, Requires Courage Rank 6 (Badass)",
-      "Schedule": "Mon, Fri, Sat",
+      "Schedule": "Mon, Fri, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "2nd Floor School Corridor (Next to Classroom 2-E)",
       "Requirements": "Requires Fortune Rank 1 & Courage Rank 6 (Badass)"
@@ -701,7 +701,7 @@
   "Empress": {
     "Details": {
       "Trigger": "Requires Academic Rank 6 (Genius)",
-      "Schedule": "Tue, Thu, Sat",
+      "Schedule": "Tue, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "1st Floor, Near Faculty Office",
       "Requirements": "Requires Academics Rank 6 (Genius)"
@@ -1081,7 +1081,7 @@
   },
   "Emperor": {
     "Details": {
-      "Schedule": "Mon, Wed, Fri (also Tue, Thu after January 25)",
+      "Schedule": "Mon, Wed, Fri (Excluding Holidays). From 1/26: Mon, Tue, Wed, Thu, Fri",
       "Time of Day": "Daytime",
       "Location": "Student Council Room opposite of Class 2-F",
       "Trigger": "Earliest possible on April 27, after Mitsuru signs you up for the Student Council"
@@ -1262,7 +1262,7 @@
   "Hierophant": {
     "Details": {
       "Trigger": "Requires talking to them and going to school to retrieve a persimmon leaf.",
-      "Schedule": "Mon, Tue, Wed, Thu, Fri, Sat",
+      "Schedule": "Tue, Wed, Thu, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Bookworms Used Books at the Iwatodai Strip Mall"
     },
@@ -1649,7 +1649,7 @@
   "Lovers": {
     "Details": {
       "Trigger": "Requires Charm Rank 6 (Charismatic)",
-      "Schedule": "Mon, Wed, Thu, Sat",
+      "Schedule": "Mon, Wed, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F",
       "Requirements": "Requires Charm Rank 6 (Charismatic)"
@@ -1955,7 +1955,7 @@
   "Chariot": {
     "Details": {
       "Trigger": "Earliest possible on April 24. Forced to by May 27",
-      "Schedule": "Mon, Tue, Thu, Fri",
+      "Schedule": "Mon, Tue, Thu, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },
@@ -2307,7 +2307,7 @@
   "Justice": {
     "Details": {
       "Trigger": "Earliest possible on May 7. Requires Emperor Rank 1. Requires having spoken to her 3x (different days) prior.",
-      "Schedule": "Tue, Thu, Sat",
+      "Schedule": "Tue, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Student Council Room (Opposite of Class 2-F)",
       "Requirements": "Requires Emperor Rank 1 & Talk 3x"
@@ -2714,7 +2714,7 @@
   "Hermit": {
     "Details": {
       "Trigger": "Available starting April 29",
-      "Schedule": "Sunday (and Holidays)",
+      "Schedule": "Sunday (and Holidays). From 7/26 to 8/9: Every Day. From 8/16 to 8/31: Every Day",
       "Time of Day": "Daytime (Entire Day)",
       "Location": "Laptop in Protagonist's Room (Play the MMORPG)"
     },
@@ -2939,7 +2939,7 @@
   "Fortune": {
     "Details": {
       "Trigger": "Available starting June 17",
-      "Schedule": "Tue, Wed, Thu",
+      "Schedule": "Tue, Wed, Thu (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "1st Floor Laboratory Hallway, Outside Club Room"
     },
@@ -3255,7 +3255,7 @@
   "Strength": {
     "Details": {
       "Trigger": "Earliest possible on April 28. Ask to walk Yuko home during both the Chariot Rank 2 and Rank 3 events",
-      "Schedule": "Wed, Sat",
+      "Schedule": "Wed, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "Outside Classroom 2-F"
     },
@@ -3637,7 +3637,7 @@
   "Hanged-Man": {
     "Details": {
       "Trigger": "Earliest possible on May 6. Requires having given her Weird Takoyaki & Mad Bull prior.",
-      "Schedule": "Mon, Wed, Sat",
+      "Schedule": "Mon, Wed, Sat (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Playground at Naganaki Shrine"
     },
@@ -3887,7 +3887,7 @@
   "Temperance": {
     "Details": {
       "Trigger": "Earliest possible on May 8. Requires Hierophant Rank 3 and Academic Rank 2 (Average)",
-      "Schedule": "Tue, Wed, Fri",
+      "Schedule": "Tue, Wed, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "In front of Class 2-F or the Home Economics Room in 1F, Laboratory Hallway"
     },
@@ -4176,7 +4176,7 @@
   "Devil": {
     "Details": {
       "Trigger": "Earliest possible on June 23. Requires Hermit Rank 4 and Charm Rank 4 (Smooth). Pay him ¥20,000, then ¥10,000 twice more on separate days, to initiate.",
-      "Schedule": "Tue, Thu, Sat",
+      "Schedule": "Tue, Sat (and Holidays)",
       "Time of Day": "Evening",
       "Location": "Paulownia Mall",
       "Requirements": "Requires Hermit Rank 4, Charm Rank 4 (Smooth) & 40,000 Yen donation"
@@ -4357,7 +4357,7 @@
   "Tower": {
     "Details": {
       "Trigger": "Earliest possible on May 23. Requires Strength Rank 4 (Talk after reaching Rank 4 to learn about Unconventional Monk) and Courage Rank 2 (Ordinary). Speak to bartender at Club Escapade and help take the customers' orders to initiate.",
-      "Schedule": "Thu, Fri, Sat, Sun",
+      "Schedule": "Thu, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Evening",
       "Location": "Club Escapade (Paulownia Mall)",
       "Requirements": "Requires Strength Rank 4 & Courage Rank 4 (Tough)"
@@ -4574,7 +4574,7 @@
   "Star": {
     "Details": {
       "Trigger": "Available starting August 5. Requires Courage Rank 4 (Tough)",
-      "Schedule": "Wed, Fri, Sun",
+      "Schedule": "Wed, Fri, Sun (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Iwatodai Strip Mall",
       "Requirements": "Requires Courage Rank 4 (Tough)"
@@ -4863,7 +4863,7 @@
   "Moon": {
     "Details": {
       "Trigger": "Earliest possible on April 28. Requires Magician Rank 3, Charm Rank 3 (Confident), and Odd Morsel. Correctly answer: Pheromone Coffee, Green, Hagakure Bowl.",
-      "Schedule": "Mon, Tue, Wed, Fri, Sat, Sun",
+      "Schedule": "Mon, Tue, Wed, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Paulownia Mall",
       "Requirements": "Requires Magician Rank 3, Charm Rank 3 (Confident) & Odd Morsel"
@@ -5026,7 +5026,7 @@
   "Sun": {
     "Details": {
       "Trigger": "Earliest possible on August 9. Requires Hanged-Man Rank 3 and Academic Rank 4 (Smart). Retrieve Red Fountain Pen from Koromaru.",
-      "Schedule": "Sunday",
+      "Schedule": "Sunday (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Naganaki Shrine",
       "Requirements": "Requires Academics Rank 4 (Smart) & Hanged-Man Rank 3"
@@ -5242,7 +5242,7 @@
   "Aeon": {
     "Details": {
       "Trigger": "Available starting January 8",
-      "Schedule": "Mon, Tue, Wed, Thur, Fri, Sat (More Available Near the End of January)",
+      "Schedule": "Mon, Wed, Fri, Sat (Excluding Holidays). From 1/26: Mon, Tue, Wed, Thu, Fri, Sat",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },

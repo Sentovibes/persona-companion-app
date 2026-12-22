@@ -3381,7 +3381,7 @@
   "Hermit": {
     "Details": {
       "Trigger": "Available starting April 29",
-      "Schedule": "Sunday (and Certain Holidays)",
+      "Schedule": "Sunday (and Certain Holidays, not summer break weekdays)",
       "Time of Day": "Daytime",
       "Location": "Desk in Protagonist's Room (Play the MMORPG)"
     },
@@ -6197,7 +6197,7 @@
   "Aeon": {
     "Details": {
       "Trigger": "Available starting January 8",
-      "Schedule": "Mon, Tue, Wed, Thur, Fri, Sat (Except Jan 25)",
+      "Schedule": "Mon, Tue, Wed, Thur, Fri, Sat (Excluding Holidays, Except Jan 25)",
       "Time of Day": "Daytime",
       "Location": "Classroom 2-F"
     },

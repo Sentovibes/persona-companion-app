@@ -916,7 +916,7 @@
   "Empress": {
     "Details": {
       "Schedule": "Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday",
-      "Time of Day": "Daytime",
+      "Time of Day": "Daytime (Non-Rainy)",
       "Location": "Shujin Academy, Rooftop"
     },
     "Rank Up Progression": {
@@ -1578,7 +1578,7 @@
   },
   "Emperor": {
     "Details": {
-      "Schedule": "Every Day (Irregular)",
+      "Schedule": "Every Day (Irregular). From 9/19: Monday, Friday, and Sunday (sometimes other days)",
       "Time of Day": "Daytime",
       "Location": "Shibuya Underground Walkway"
     },
@@ -2079,7 +2079,7 @@
   },
   "Hierophant": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Thursday, Friday, Saturday, and Sunday",
+      "Schedule": "Monday, Tuesday, Thursday, Friday, Saturday, and Sunday. From 6/20 to 10/8: Monday, Tuesday, and Thursday. From 12/18: Monday, Tuesday, and Thursday. Also on 4/20, 4/27, 6/8 and some other Wednesdays",
       "Time of Day": "Evening",
       "Location": "Café Leblanc"
     },
@@ -2446,7 +2446,7 @@
   },
   "Lovers": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Wednesday, Friday, and Sunday",
+      "Schedule": "Monday, Tuesday, Wednesday, Friday, and Sunday. From 9/1: Tuesday, Wednesday, and Friday (sometimes Sunday). Also on 5/26, 5/28 and some other days until August",
       "Time of Day": "Daytime",
       "Location": "Weekdays - 2D Classroom | Weekends & Holidays - Shibuya Underground Mall"
     },
@@ -3262,7 +3262,7 @@
   },
   "Chariot": {
     "Details": {
-      "Schedule": "Every Day (Irregular)",
+      "Schedule": "Every Day (Irregular). From 9/19: Tuesday, Wednesday, and Saturday (sometimes other days)",
       "Time of Day": "Daytime",
       "Location": "Weekdays - Outside 2D Classroom | Weekends & Holidays - Shibuya Arcade"
     },
@@ -3892,7 +3892,7 @@
   "Justice": {
     "Details": {
       "P5R Reworked": true,
-      "Schedule": "Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday (Irregular)",
+      "Schedule": "Wednesday and Saturday. From 7/12 to 8/15: Tuesday and Saturday. From 10/31 to 11/17: Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday. From 11/18: away, the story takes over",
       "Time of Day": "Evening",
       "Location": "Kichijoji - Outside the Darts Bar"
     },
@@ -4465,7 +4465,7 @@
   },
   "Hermit": {
     "Details": {
-      "Schedule": "Wednesday, Thursday, Saturday, and Sunday",
+      "Schedule": "Wednesday, Thursday, Saturday, and Sunday. Also on 9/2, 9/5",
       "Time of Day": "Daytime (Non-Rainy)",
       "Location": "Outside Leblanc"
     },
@@ -5056,7 +5056,7 @@
   },
   "Fortune": {
     "Details": {
-      "Schedule": "Tuesday, Thursday, Saturday, and Sunday",
+      "Schedule": "Tuesday, Thursday, Saturday, and Sunday (often away on Saturdays from late October)",
       "Time of Day": "Evening (Non-Rainy)",
       "Location": "Shinjuku, Fortune Telling Booth"
     },
@@ -5656,7 +5656,7 @@
   },
   "Hanged-Man": {
     "Details": {
-      "Schedule": "Thursday, Saturday, and Sunday",
+      "Schedule": "Saturday and Sunday (sometimes Thursday). From 7/25 to 8/31: Every Day (Irregular). Also on 11/8",
       "Time of Day": "Evening",
       "Location": "Shibuya Airsoft Shop"
     },
@@ -6217,7 +6217,7 @@
   },
   "Death": {
     "Details": {
-      "Schedule": "Any Day (Won't appear after Rank Up for the next 3 days)",
+      "Schedule": "Any Day (Won't appear after Rank Up for the next 2 days)",
       "Time of Day": "Daytime",
       "Location": "Takemi Clinic in Yogen-Jaya"
     },
@@ -6810,7 +6810,7 @@
   },
   "Temperance": {
     "Details": {
-      "Schedule": "Friday and Saturday",
+      "Schedule": "Wednesday, Friday, and Saturday (any day to unlock). Also on 7/19, 9/20 and some other Tuesdays",
       "Time of Day": "Evening",
       "Location": "Payphone at Leblanc (¥5,000 per call)"
     },
@@ -7443,7 +7443,7 @@
   },
   "Devil": {
     "Details": {
-      "Schedule": "Every Day",
+      "Schedule": "Monday, Tuesday, Thursday, and Friday (sometimes other days)",
       "Time of Day": "Evening",
       "Location": "Bar Crossroads in Shinjuku"
     },
@@ -8026,7 +8026,7 @@
   },
   "Tower": {
     "Details": {
-      "Schedule": "Monday, Tuesday, Thursday, and Saturday",
+      "Schedule": "Monday, Tuesday, Thursday, and Saturday (often only one of Monday or Tuesday each week). Also on 11/4",
       "Time of Day": "Daytime",
       "Location": "Akihabara Arcade"
     },
@@ -8517,7 +8517,7 @@
   },
   "Star": {
     "Details": {
-      "Schedule": "Monday, Wednesday, Saturday, and Sunday",
+      "Schedule": "Monday, Wednesday, and Saturday (some guides add Sunday). Also on 6/26, 8/16 and other days in summer break",
       "Time of Day": "Evening",
       "Location": "Kanda Church"
     },
@@ -9056,7 +9056,7 @@
   },
   "Moon": {
     "Details": {
-      "Schedule": "Any Day (Won't appear after Rank Up for the next 3 days)",
+      "Schedule": "Any Day (Won't appear after Rank Up for the next 2 days)",
       "Time of Day": "Evening",
       "Location": "Shibuya Central Street | Moves to Shinjuku when it opens | Moves to Akihabara when it opens"
     },
@@ -9125,7 +9125,7 @@
   },
   "Sun": {
     "Details": {
-      "Schedule": "Sunday (Any Day for Rank 1 Only)",
+      "Schedule": "Sundays and Holidays (Any Day for Rank 1). Also on 8/20, 8/25",
       "Time of Day": "Evening (Non-rainy)",
       "Location": "In Front of Shibuya Station Square"
     },
@@ -9235,8 +9235,8 @@
   "Faith": {
     "P5R Exclusive": true,
     "Details": {
-      "Schedule": "Wednesday & Sunday",
-      "Time of Day": "Daytime",
+      "Schedule": "Wednesday. From 7/1 to 8/31: Wednesday, Thursday, and Sunday. From 12/1 to 12/22: Wednesday, Thursday, and Sunday. From 1/13: Monday, Wednesday, Thursday, Saturday, and Sunday. Also on 1/13. Not on 1/26",
+      "Time of Day": "Daytime (Non-Rainy)",
       "Location": "Kichijoji (Near Entrance)"
     },
     "Rank Up Progression": {
@@ -10192,7 +10192,7 @@
   "Councillor": {
     "P5R Exclusive": true,
     "Details": {
-      "Schedule": "Monday & Friday (During School Days)",
+      "Schedule": "Monday and Friday (During School Days). Also on 6/21. From 7/25 to 8/31: away for summer break. From 9/20 to 11/17: Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday (During School Days). From 11/18: away, the story takes over. Not on 9/28, 10/4, 10/6, 11/1, 11/3, 11/8, 11/10, 11/15",
       "Time of Day": "Daytime",
       "Location": "Shujin Practice Building - 1F"
     },

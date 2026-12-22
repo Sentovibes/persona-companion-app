@@ -52,6 +52,8 @@ fun SkillListScreen(
     skillPath: String?,
     personaPath: String?,
     itemPath: String? = null,
+    /** Opens with this skill searched for and shown. */
+    initialSearch: String? = null,
     onBack: () -> Unit,
     onPersonaClick: (String) -> Unit = {},
     onFindRoute: (String) -> Unit = {}
@@ -61,20 +63,20 @@ fun SkillListScreen(
     val cardSources by viewModel.cardSources.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
     var openSkill by remember { mutableStateOf<Skill?>(null) }
+    var opened by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch == null) }
+    LaunchedEffect(skills) {
+        if (!opened) skills.firstOrNull { it.name == initialSearch }?.let { openSkill = it; opened = true }
+    }
 
     LaunchedEffect(gameId) {
         viewModel.loadSkills(skillPath, itemPath)
     }
 
     val groups = remember(skills, searchQuery) {
-        skills.filter {
-            searchQuery.isBlank() ||
-                it.name.contains(searchQuery, ignoreCase = true) ||
-                it.element.contains(searchQuery, ignoreCase = true) ||
-                it.effect.contains(searchQuery, ignoreCase = true)
-        }.groupBy { it.element }
+        val query = com.persona.companion.utils.SearchText.Query(searchQuery)
+        skills.filter { query.finds(it.name, it.element, it.effect) }.groupBy { it.element }
             .toSortedMap(compareBy<String> { elementRank(it) }.thenBy { it })
             .mapValues { (_, list) -> list.sortedBy { it.name } }
     }

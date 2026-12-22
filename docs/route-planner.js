@@ -24,7 +24,8 @@ const RoutePlanner = (() => {
     const bothHalves = schedule => /\(Auto\)/.test(schedule) ? schedule.replace(/\([^)]*\)/g, '').replace('/', ',') : schedule;
 
     /* Loose links have no fixed days in the data, so they are planned on any day and marked. */
-    function isLoose(schedule, date) {
+    function isLoose(gameId, full, date) {
+        const schedule = LinkAvailability.scheduleOn(gameId, full, date).text;
         if (/irregular/i.test(schedule)) return true;
         return !/^weekdays/i.test(schedule) && !LinkAvailability.scheduledDays(schedule, date);
     }
@@ -99,10 +100,10 @@ const RoutePlanner = (() => {
                 condition: saved > 0 ? '' : extra?.condition || details.Trigger || '',
                 needs: saved > 0 || auto !== null ? [] : needsFrom(`${details.Trigger || ''} ${extra?.condition || ''}`),
                 wholeDay: /entire day/i.test(time),
-                wait: /Won't appear after Rank Up/i.test(details.Schedule || '') ? 4 : 0,
+                wait: /Won't appear after Rank Up/i.test(details.Schedule || '') ? 3 : 0,
                 deadline, notes, gates,
                 closed: (rules?.closed || []).filter(c => c.arcana === arcana).map(c => [DayPlanner.ordinal(c.from), DayPlanner.ordinal(c.to)]),
-                pinned: !!isPinned(arcana), loose: isLoose(bothHalves(details.Schedule || ''), from), usable: new Set(), before: []
+                pinned: !!isPinned(arcana), loose: isLoose(gameId, bothHalves(details.Schedule || ''), from), usable: new Set(), before: []
             });
         });
 

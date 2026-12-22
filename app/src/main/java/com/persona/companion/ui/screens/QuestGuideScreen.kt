@@ -36,6 +36,7 @@ fun QuestGuideScreen(
     seriesId: String,
     gameId: String,
     giver: String,
+    initialSearch: String? = null,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -62,12 +63,10 @@ fun QuestGuideScreen(
         }
     }
 
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
     val filteredQuests = remember(searchQuery, quests) {
         quests.filter {
-            it.title.contains(searchQuery, ignoreCase = true) ||
-                    it.requirement.contains(searchQuery, ignoreCase = true) ||
-                    it.walkthrough.contains(searchQuery, ignoreCase = true)
+            com.persona.companion.utils.SearchText.matches(searchQuery, it.title, it.requirement, it.reward, it.walkthrough)
         }
     }
 

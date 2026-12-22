@@ -46,9 +46,7 @@ fun BossGuideScreen(
     var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val filteredBosses = remember(searchQuery, bosses) {
         bosses.filter {
-            it.name.contains(searchQuery, ignoreCase = true) ||
-                    it.location.contains(searchQuery, ignoreCase = true) ||
-                    it.strategy.contains(searchQuery, ignoreCase = true)
+            com.persona.companion.utils.SearchText.matches(searchQuery, it.name, it.location, it.strategy)
         }
     }
 

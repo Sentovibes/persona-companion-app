@@ -45,6 +45,7 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Route Planner**: Suggests who to see on every remaining day, day and evening, from your own ranks, with a relaxed or full pace, dungeon days, and links you want to skip. It knows start dates, deadlines, holidays and ranks that wait for the story, and says which links won't fit. Names only, no answers or story.
 
 **New things to do**
+- **Enemy scanner (Android)**: Point your phone at a fight and see what the enemy is weak to. Open a game, Battle, Enemies, then the camera in the search bar. It reads the enemy's name on your phone, live or from a screenshot, and shows its affinities, where it appears, each form of a boss, and which answers it likes in Persona 5. English games only. Pictures are never saved or uploaded.
 - **Daily fusion puzzle**: A new puzzle every day for each game. You get a few Personas and a target to fuse in as few steps as you can, with stars, a streak and a result to share. The same puzzle for everyone, on Android and the website.
 - **Recap card**: Turn any playthrough into a picture to share, with Personas registered, links maxed, requests, days and your strongest Persona. Open a game, Playthroughs, then Recap card.
 
@@ -63,6 +64,8 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly. Requests can hide what is done, and Settings and Search are one tap away inside a game.
 
 **Fixed**
+- Link schedules follow the calendar: who is around in summer break, on holidays and late in the year was corrected from first-hand day logs (Kawakami on Wednesdays, Yoshida on holidays, Maya on summer weekdays in FES and Portable, Mamoru every day in FES, Akechi, Sumire, Maruki, Yosuke, Chie and more). Today, the Route Planner and AI assistants all use it.
+- Search forgives accents, punctuation and word order, and also finds class answers, boss guides, dungeons and quest guides, opening the exact entry.
 - A crash when a search found several enemies with the same name. Recently viewed enemies now show up. Fusion results show the right resistances in every game. Persona 5 negotiation cards show the right neutral and worst answers. Shuffle Time follows each game's own rules. Linking a second device to Cloud Sync no longer replaces the first one's settings.
 - Persona 5 has its own negotiation list instead of Royal's, and 19 Royal shadows had the wrong personality. Persona 4 Personas no longer show a Light and Dark resistance they don't have.
 - Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.

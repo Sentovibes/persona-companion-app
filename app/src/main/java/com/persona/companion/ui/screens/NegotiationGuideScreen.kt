@@ -309,24 +309,16 @@ fun NegotiationGuideScreen(
     val filteredShadows = remember(searchQuery, shadows) {
         if (searchQuery.isBlank()) shadows
         else {
-            val q = searchQuery.lowercase()
-            shadows.filter {
-                it.name.lowercase().contains(q) ||
-                it.personaName.lowercase().contains(q) ||
-                it.arcana.lowercase().contains(q)
-            }
+            val q = com.persona.companion.utils.SearchText.Query(searchQuery)
+            shadows.filter { q.finds(it.name, it.personaName, it.arcana) || q.finds(it.personaName) }
         }
     }
 
     val filteredMajorCards = remember(searchQuery, majorCards) {
         if (searchQuery.isBlank()) majorCards
         else {
-            val q = searchQuery.lowercase()
-            majorCards.filter {
-                it.name.lowercase().contains(q) ||
-                it.effect.lowercase().contains(q) ||
-                (it.burst ?: "").lowercase().contains(q)
-            }
+            val q = com.persona.companion.utils.SearchText.Query(searchQuery)
+            majorCards.filter { q.finds(it.name, it.effect, it.burst) }
         }
     }
 
@@ -791,10 +783,7 @@ fun NegotiationGuideScreen(
 
                         val filteredPersonas = if (searchQuery.isBlank()) currentDungeon.personas
                         else currentDungeon.personas.filter {
-                            it.name.lowercase().contains(searchQuery.lowercase()) ||
-                            it.arcana.lowercase().contains(searchQuery.lowercase()) ||
-                            it.floor.lowercase().contains(searchQuery.lowercase()) ||
-                            it.note.lowercase().contains(searchQuery.lowercase())
+                            com.persona.companion.utils.SearchText.matches(searchQuery, it.name, it.arcana, it.floor, it.note)
                         }
 
                         items(filteredPersonas) { p ->

@@ -45,6 +45,7 @@ import kotlinx.coroutines.withContext
 fun ClassroomAnswersScreen(
     gameId: String,
     gameName: String,
+    initialSearch: String? = null,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -149,7 +150,8 @@ fun ClassroomAnswersScreen(
                     }
                     classroomData != null -> {
                         ClassroomQuestionsList(
-                            questions = classroomData!!.questions
+                            questions = classroomData!!.questions,
+                            initialSearch = initialSearch
                         )
                     }
                 }
@@ -165,13 +167,7 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
         val q = searchQuery.trim()
         if (q.isEmpty()) puzzles
         else puzzles.filter { p ->
-            p.clue.contains(q, ignoreCase = true) ||
-            p.answer.contains(q, ignoreCase = true) ||
-            p.date.contains(q, ignoreCase = true) ||
-            "#${p.number}".contains(q) ||
-            p.subClues.any { sc ->
-                sc.clue.contains(q, ignoreCase = true) || sc.answer.contains(q, ignoreCase = true)
-            }
+            com.persona.companion.utils.SearchText.matches(q, p.clue, p.answer, p.date, "#${p.number}", *p.subClues.flatMap { listOf(it.clue, it.answer) }.toTypedArray())
         }
     }
 
@@ -357,9 +353,10 @@ private fun matchesMonthFilter(question: ClassroomQuestion, filter: String): Boo
 
 @Composable
 private fun ClassroomQuestionsList(
-    questions: List<ClassroomQuestion>
+    questions: List<ClassroomQuestion>,
+    initialSearch: String? = null
 ) {
-    var searchQuery by remember { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
     var selectedFilter by remember { mutableStateOf("All") }
 
     val availableFilters = remember(questions) {
@@ -375,15 +372,9 @@ private fun ClassroomQuestionsList(
     }
 
     val filteredQuestions = remember(questions, searchQuery, selectedFilter) {
-        val q = searchQuery.trim()
+        val q = com.persona.companion.utils.SearchText.Query(searchQuery)
         questions.filter { item ->
-            matchesMonthFilter(item, selectedFilter) && (
-                q.isEmpty() ||
-                item.question.contains(q, ignoreCase = true) ||
-                item.answer.contains(q, ignoreCase = true) ||
-                item.date.contains(q, ignoreCase = true) ||
-                (item.subject?.contains(q, ignoreCase = true) == true)
-            )
+            matchesMonthFilter(item, selectedFilter) && q.finds(item.question, item.answer, item.date, item.subject)
         }
     }
 

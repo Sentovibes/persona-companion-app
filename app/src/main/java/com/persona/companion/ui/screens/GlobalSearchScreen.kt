@@ -220,7 +220,7 @@ fun GlobalSearchScreen(
                         )
                         Spacer(Modifier.height(12.dp))
                         Text(
-                            text = "Type a search term to find personas, bosses, skills, items & guides",
+                            text = "Type a search term to find Personas, bosses, skills, items, class answers and guides",
                             color = TextSecondary,
                             fontSize = 14.sp,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center
@@ -250,14 +250,19 @@ fun GlobalSearchScreen(
                 ) {
                     // No key: several enemies share a name
                     items(state.results) { item ->
-                        val isHidden = when (item.category) {
-                            SearchCategory.ENEMY -> spoilerGuard.hidesBoss(item.gameId, item.title)
-                            SearchCategory.SOCIAL_LINK -> spoilerGuard.hidesLink(item.gameId, item.extraInfo.orEmpty(), item.title)
+                        val isBossGuide = item.extraInfo == GlobalSearchViewModel.BOSS_GUIDE
+                        val isHidden = when {
+                            item.dungeon != null -> spoilerGuard.hidesDungeon(item.gameId, item.dungeon)
+                            isBossGuide -> spoilerGuard.hidesBossGuide(item.gameId, item.title)
+                            item.category == SearchCategory.ENEMY -> spoilerGuard.hidesBoss(item.gameId, item.title)
+                            item.category == SearchCategory.SOCIAL_LINK -> spoilerGuard.hidesLink(item.gameId, item.extraInfo.orEmpty(), item.title)
                             else -> spoilerGuard.hidesFlagged(item.gameId, item.title, item.isSpoiler)
                         }
-                        val revealKey = when (item.category) {
-                            SearchCategory.ENEMY -> com.persona.companion.utils.SpoilerGuard.bossKey(item.gameId, item.title)
-                            SearchCategory.SOCIAL_LINK -> com.persona.companion.utils.SpoilerGuard.linkKey(item.gameId, item.extraInfo.orEmpty())
+                        val revealKey = when {
+                            item.dungeon != null -> com.persona.companion.utils.SpoilerGuard.dungeonKey(item.gameId, item.title)
+                            isBossGuide -> com.persona.companion.utils.SpoilerGuard.guideKey(item.gameId, item.title)
+                            item.category == SearchCategory.ENEMY -> com.persona.companion.utils.SpoilerGuard.bossKey(item.gameId, item.title)
+                            item.category == SearchCategory.SOCIAL_LINK -> com.persona.companion.utils.SpoilerGuard.linkKey(item.gameId, item.extraInfo.orEmpty())
                             else -> com.persona.companion.utils.SpoilerGuard.itemKey(item.gameId, item.title)
                         }
                         val isConcealed = isHidden && revealedSpoilers[item.title] != true

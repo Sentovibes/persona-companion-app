@@ -27,6 +27,7 @@ private val changes = listOf(
     ChangeGroup(
         "New",
         listOf(
+            Change("Enemy scanner: point your phone at a fight, or pick a screenshot, and see what the enemy is weak to. Open a game, Battle, Enemies, then the camera in the search bar. Reads English names."),
             Change("Dungeon guides: a walkthrough to tick off for every Palace, TV dungeon and Tartarus block, with puzzles, fights and treasure in each area, and who to bring. Open a game, Battle, then Dungeons in the bottom bar."),
             Change("Daily fusion puzzle: fuse the target Persona in as few steps as you can. There is a new one for each game every day, on the home screen."),
             Change("Recap card: a picture of your playthrough to share. Open a game, Playthroughs, then Recap card.")
@@ -49,7 +50,8 @@ private val changes = listOf(
         listOf(
             Change("Almost every day now has its own advice instead of a generic line: class answers, who to see, rainy-day options and deadlines."),
             Change("Daytime and evening are now separate. A story scene by day no longer hides who you can see that evening, and Today says which half is free."),
-            Change("Links you can't start yet no longer show up on Today.")
+            Change("Links you can't start yet no longer show up on Today."),
+            Change("Who is around in summer break, on holidays and late in the year is corrected, so Today and the Route planner send you to people who are really there.")
         )
     ),
     ChangeGroup(
@@ -57,6 +59,7 @@ private val changes = listOf(
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
             Change("Quest guides sit with the request checklist under Requests & Quests."),
+            Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
             Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again. Dungeon bosses unlock when the dungeon opens.")
         )
     ),
