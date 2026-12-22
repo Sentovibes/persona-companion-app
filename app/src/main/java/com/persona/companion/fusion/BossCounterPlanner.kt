@@ -166,11 +166,24 @@ object BossCounterPlanner {
         /** Cheapest recipe the player can make now, or null. Only asked for the few shown. */
         recipeFor: (Persona) -> FusionRecipe?,
         limit: Int = 3
+    ): BossPlan = plan(
+        gameId, fight(gameId, weaknessText, strategyText, enemy, skillElements),
+        personas, skillElements, owned, levelCap, recipeFor, limit
+    )
+
+    fun plan(
+        gameId: String,
+        fight: BossFight,
+        personas: List<Persona>,
+        skillElements: Map<String, String>,
+        owned: Set<String>,
+        levelCap: Int,
+        recipeFor: (Persona) -> FusionRecipe?,
+        limit: Int = 3
     ): BossPlan {
-        val f = fight(gameId, weaknessText, strategyText, enemy, skillElements)
-        val weaknesses = f.weaknesses
-        val attacks = LinkedHashSet(f.attacks)
-        val blocked = f.blocked
+        val weaknesses = fight.weaknesses
+        val attacks = LinkedHashSet(fight.attacks)
+        val blocked = fight.blocked
         val cap = levelCap.coerceIn(1, 99)
         val candidates = personas.mapNotNull { persona ->
             val level = persona.level ?: return@mapNotNull null

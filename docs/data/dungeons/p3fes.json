@@ -13,69 +13,111 @@
     "steps": [
       {
         "title": "Opening",
-        "text": "A fixed story visit with the tutorial comes first on 4/20. From 4/21 you choose the nights yourself."
+        "do": [
+          "A fixed story visit with the tutorial comes first on 4/20.",
+          "From 4/21 you choose the nights yourself."
+        ]
       },
       {
         "title": "2F to 5F",
-        "text": "Climb to 5F for the first guardians, three Venus Eagles. They are weak to Pierce, so Yukari's bow knocks them down. Switch on the transporter on this floor first."
+        "floors": [
+          2,
+          5
+        ],
+        "do": [
+          "Climb to 5F for the first guardians, three Venus Eagles.",
+          "They are weak to Pierce, so Yukari's bow knocks them down.",
+          "Switch on the transporter on this floor first."
+        ]
       },
       {
         "title": "6F to 10F",
-        "text": "Three Dancing Hands wait on 10F. They resist all four elements and only Strike knocks them down, so bring a Persona with a Strike skill."
+        "floors": [
+          6,
+          10
+        ],
+        "do": [
+          "Three Dancing Hands wait on 10F.",
+          "They resist all four elements and only Strike knocks them down, so bring a Persona with a Strike skill."
+        ]
       },
       {
         "title": "11F to 14F",
-        "text": "Rampage Drive is alone on 14F. It blocks or reflects physical attacks, so use magic, but not fire."
+        "floors": [
+          11,
+          14
+        ],
+        "do": [
+          "Rampage Drive is alone on 14F.",
+          "It blocks or reflects physical attacks, so use magic, but not fire."
+        ]
       },
       {
         "title": "15F and 16F",
-        "text": "16F is the barrier floor. Take Old Document 01 from the case there and use the transporter to go back."
+        "floors": [
+          15,
+          16
+        ],
+        "do": [
+          "16F is the barrier floor.",
+          "Take Old Document 01 from the case there and use the transporter to go back."
+        ]
       },
       {
         "title": "Old Document 01: 4/30 to 5/7",
-        "text": "Elizabeth asks for it in Request 2 from 4/30 and the last day to hand it in is 5/7. You can already pick it up before 4/30."
+        "floors": [
+          5,
+          30
+        ],
+        "do": [
+          "Elizabeth asks for it in Request 2 from 4/30 and the last day to hand it in is 5/7.",
+          "You can already pick it up before 4/30."
+        ]
       },
       {
         "title": "Before the full moon on 5/9",
-        "text": "Go as far as 16F and aim for about level 10. The night of 5/8 is best spent asleep so nobody starts the operation Tired."
+        "do": [
+          "Go as far as 16F and aim for about level 10.",
+          "The night of 5/8 is best spent asleep so nobody starts the operation Tired."
+        ]
       }
     ],
-    "safeRooms": [
-      "5F transporter",
-      "10F transporter",
-      "14F transporter",
-      "16F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "5F",
         "what": "Bead Chain",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "10F",
         "what": "Chewing Soul x2",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "14F",
         "what": "Soma and Balm of Life",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "16F",
         "what": "Old Document 01",
-        "note": "For Request 2, due 5/7."
+        "note": "For Request 2, due 5/7.",
+        "kind": "item"
       },
       {
         "where": "4F or 11F",
         "what": "Juzumaru",
-        "note": "Rare gold chest, random. Strong sword for this point and needed for Request 87."
+        "note": "Rare gold chest, random. Strong sword for this point and needed for Request 87.",
+        "kind": "chest"
       },
       {
         "where": "7F or 13F",
         "what": "Shirt of Chivalry",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -106,109 +148,170 @@
     "steps": [
       {
         "title": "First half: 17F to 40F (from 5/10)",
-        "text": "Guardians wait on 25F and 36F. The barrier on 40F stops you until after the 6/8 full moon."
+        "floors": [
+          17,
+          40
+        ],
+        "do": [
+          "Guardians wait on 25F and 36F.",
+          "The barrier on 40F stops you until after the 6/8 full moon."
+        ]
       },
       {
         "title": "25F",
-        "text": "Three Crying Tables. Ice knocks them down, fire heals them and Strike does nothing."
+        "floors": [
+          25,
+          25
+        ],
+        "do": [
+          "Three Crying Tables.",
+          "Ice knocks them down, fire heals them and Strike does nothing."
+        ]
       },
       {
         "title": "36F",
-        "text": "Change Relic is alone, has no weakness and blocks wind."
+        "floors": [
+          36,
+          36
+        ],
+        "do": [
+          "Change Relic is alone, has no weakness and blocks wind."
+        ]
       },
       {
         "title": "Old Document 02: 5/10 to 6/6",
-        "text": "It lies on 40F. Hand it in to Elizabeth by 6/6 for Request 5."
+        "floors": [
+          6,
+          10
+        ],
+        "do": [
+          "It lies on 40F.",
+          "Hand it in to Elizabeth by 6/6 for Request 5."
+        ]
       },
       {
         "title": "Before the full moon on 6/8",
-        "text": "Finish the first half and aim for about level 16."
+        "do": [
+          "Finish the first half and aim for about level 16."
+        ]
       },
       {
         "title": "Second half: 41F to 64F (from 6/13)",
-        "text": "Guardians wait on 47F and 59F. The barrier is on 64F."
+        "floors": [
+          41,
+          64
+        ],
+        "do": [
+          "Guardians wait on 47F and 59F.",
+          "The barrier is on 64F."
+        ]
       },
       {
         "title": "47F",
-        "text": "Three Golden Beetles. Electricity knocks them down, ice does nothing and physical attacks do little."
+        "floors": [
+          47,
+          47
+        ],
+        "do": [
+          "Three Golden Beetles.",
+          "Electricity knocks them down, ice does nothing and physical attacks do little."
+        ]
       },
       {
         "title": "59F",
-        "text": "Intrepid Knight is alone, has no weakness and is healed by wind. It is several levels above everything around it, so come at about level 21 to 26."
+        "floors": [
+          59,
+          59
+        ],
+        "do": [
+          "Intrepid Knight is alone, has no weakness and is healed by wind.",
+          "It is several levels above everything around it, so come at about level 21 to 26."
+        ]
       },
       {
         "title": "Old Document 03: 6/10 to 7/5",
-        "text": "It lies on 64F. Hand it in by 7/5 for Request 11, two days before the full moon on 7/7."
+        "floors": [
+          7,
+          10
+        ],
+        "do": [
+          "It lies on 64F.",
+          "Hand it in by 7/5 for Request 11, two days before the full moon on 7/7."
+        ]
       }
     ],
-    "safeRooms": [
-      "25F transporter",
-      "36F transporter",
-      "40F transporter",
-      "47F transporter",
-      "59F transporter",
-      "64F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "25F",
         "what": "Bead Chain",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "36F",
         "what": "Soma and Traesto Gem x2",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "40F",
         "what": "Old Document 02",
-        "note": "For Request 5, due 6/6."
+        "note": "For Request 5, due 6/6.",
+        "kind": "item"
       },
       {
         "where": "47F",
         "what": "Chewing Soul x2",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "59F",
         "what": "Soma and Megido Gem x2",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "64F",
         "what": "Old Document 03",
-        "note": "For Request 11, due 7/5."
+        "note": "For Request 11, due 7/5.",
+        "kind": "item"
       },
       {
         "where": "17F, 26F or 33F",
         "what": "Warrior's Seal",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "20F or 55F",
         "what": "High-cut Armor",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "24F",
         "what": "Night Falcon",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "44F",
         "what": "Bow of Affection",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "51F",
         "what": "Bladefist",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "54F",
         "what": "Homunculus",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -232,99 +335,156 @@
     "steps": [
       {
         "title": "First half: 65F to 89F (from 7/9)",
-        "text": "Guardians wait on 72F and 85F. The barrier on 89F stops you until after the 8/6 full moon. Exams start on 7/14, so the first relaxed evening is 7/18."
+        "floors": [
+          65,
+          89
+        ],
+        "do": [
+          "Guardians wait on 72F and 85F.",
+          "The barrier on 89F stops you until after the 8/6 full moon.",
+          "Exams start on 7/14, so the first relaxed evening is 7/18."
+        ]
       },
       {
         "title": "72F",
-        "text": "Three Furious Gigas. Wind knocks them down and fire does nothing."
+        "floors": [
+          72,
+          72
+        ],
+        "do": [
+          "Three Furious Gigas.",
+          "Wind knocks them down and fire does nothing."
+        ]
       },
       {
         "title": "85F",
-        "text": "Fanatic Tower is alone and reflects fire, ice and electricity. It has no weakness; Strike, wind and almighty attacks do normal damage."
+        "floors": [
+          85,
+          85
+        ],
+        "do": [
+          "Fanatic Tower is alone and reflects fire, ice and electricity.",
+          "It has no weakness; Strike, wind and almighty attacks do normal damage."
+        ]
       },
       {
         "title": "Old Document 04: 7/8 to 8/4",
-        "text": "It lies on 89F. Hand it in by 8/4 for Request 20."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "It lies on 89F.",
+          "Hand it in by 8/4 for Request 20."
+        ]
       },
       {
         "title": "Before the full moon on 8/6",
-        "text": "Aim for about level 31. Go to bed early on 8/5."
+        "do": [
+          "Aim for about level 31.",
+          "Go to bed early on 8/5."
+        ]
       },
       {
         "title": "Second half: 90F to 114F (from 8/8)",
-        "text": "Guardians wait on 98F and 110F. The barrier is on 114F."
+        "floors": [
+          90,
+          114
+        ],
+        "do": [
+          "Guardians wait on 98F and 110F.",
+          "The barrier is on 114F."
+        ]
       },
       {
         "title": "98F and 110F",
-        "text": "The three Magical Magus on 98F are knocked down by fire and healed by ice. Natural Dancer on 110F has no weakness, blocks wind and uses charm."
+        "floors": [
+          98,
+          110
+        ],
+        "do": [
+          "The three Magical Magus on 98F are knocked down by fire and healed by ice.",
+          "Natural Dancer on 110F has no weakness, blocks wind and uses charm."
+        ]
       },
       {
         "title": "Old Document 05: 8/7 to 9/3",
-        "text": "It lies on 114F. Hand it in by 9/3 for Request 26."
+        "floors": [
+          7,
+          9
+        ],
+        "do": [
+          "It lies on 114F.",
+          "Hand it in by 9/3 for Request 26."
+        ]
       },
       {
         "title": "Before the full moon on 9/5",
-        "text": "Aim for about level 39."
+        "do": [
+          "Aim for about level 39."
+        ]
       }
     ],
-    "safeRooms": [
-      "72F transporter",
-      "85F transporter",
-      "89F transporter",
-      "98F transporter",
-      "110F transporter",
-      "114F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "72F",
         "what": "Precious Egg",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "85F",
         "what": "Homunculus",
-        "note": "Fixed chest after the guardian."
+        "note": "Fixed chest after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "89F",
         "what": "Old Document 04",
-        "note": "For Request 20, due 8/4."
+        "note": "For Request 20, due 8/4.",
+        "kind": "item"
       },
       {
         "where": "110F",
         "what": "Soma and Bead Chain x2",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "114F",
         "what": "Old Document 05",
-        "note": "For Request 26, due 9/3."
+        "note": "For Request 26, due 9/3.",
+        "kind": "item"
       },
       {
         "where": "69F or 82F",
         "what": "Onimaru Kunitsuna",
-        "note": "Rare gold chest, random. For Request 88."
+        "note": "Rare gold chest, random. For Request 88.",
+        "kind": "chest"
       },
       {
         "where": "68F",
         "what": "Pleiades or Tigerhide Belt",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "96F or 103F",
         "what": "Warrior's Boots",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "107F",
         "what": "Aroundight",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "111F",
         "what": "Six-shot",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -347,99 +507,156 @@
     "steps": [
       {
         "title": "First half: 115F to 139F (from 9/10)",
-        "text": "Guardians wait on 122F and 135F. The barrier on 139F stops you until after the 10/4 full moon."
+        "floors": [
+          115,
+          139
+        ],
+        "do": [
+          "Guardians wait on 122F and 135F.",
+          "The barrier on 139F stops you until after the 10/4 full moon."
+        ]
       },
       {
         "title": "122F",
-        "text": "Three Arcane Turrets. Ice knocks them down, fire and electricity do nothing and physical attacks do little."
+        "floors": [
+          122,
+          122
+        ],
+        "do": [
+          "Three Arcane Turrets.",
+          "Ice knocks them down, fire and electricity do nothing and physical attacks do little."
+        ]
       },
       {
         "title": "135F",
-        "text": "Sleeping Table is alone at about level 50, much higher than the floors around it. It has no weakness, Strike does nothing, and it combines fear with very strong magic. Protect the party against fear."
+        "floors": [
+          135,
+          135
+        ],
+        "do": [
+          "Sleeping Table is alone at about level 50, much higher than the floors around it.",
+          "It has no weakness, Strike does nothing, and it combines fear with very strong magic.",
+          "Protect the party against fear."
+        ]
       },
       {
         "title": "Old Document 06: 9/6 to 10/2",
-        "text": "It lies on 139F. Hand it in by 10/2 for Request 35."
+        "floors": [
+          6,
+          10
+        ],
+        "do": [
+          "It lies on 139F.",
+          "Hand it in by 10/2 for Request 35."
+        ]
       },
       {
         "title": "Before the full moon on 10/4",
-        "text": "Aim for about level 46."
+        "do": [
+          "Aim for about level 46."
+        ]
       },
       {
         "title": "Second half: 140F to 164F (from 10/6)",
-        "text": "Guardians wait on 146F and 160F. The barrier is on 164F."
+        "floors": [
+          140,
+          164
+        ],
+        "do": [
+          "Guardians wait on 146F and 160F.",
+          "The barrier is on 164F."
+        ]
       },
       {
         "title": "146F and 160F",
-        "text": "The three Hell Knights on 146F are healed by electricity. Mythical Gigas on 160F reflects Strike, blocks Pierce and is healed by fire, so use the other elements. Neither fight has a weakness to use."
+        "floors": [
+          146,
+          160
+        ],
+        "do": [
+          "The three Hell Knights on 146F are healed by electricity.",
+          "Mythical Gigas on 160F reflects Strike, blocks Pierce and is healed by fire, so use the other elements.",
+          "Neither fight has a weakness to use."
+        ]
       },
       {
         "title": "Old Document 07: 10/5 to 11/1",
-        "text": "It lies on 164F. Hand it in by 11/1 for Request 41."
+        "floors": [
+          5,
+          11
+        ],
+        "do": [
+          "It lies on 164F.",
+          "Hand it in by 11/1 for Request 41."
+        ]
       },
       {
         "title": "Before the full moon on 11/3",
-        "text": "Aim for about level 54."
+        "do": [
+          "Aim for about level 54."
+        ]
       }
     ],
-    "safeRooms": [
-      "122F transporter",
-      "135F transporter",
-      "139F transporter",
-      "146F transporter",
-      "160F transporter",
-      "164F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "122F",
         "what": "Balm of Life x2",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "135F",
         "what": "Balm of Life x2 and Soma",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "139F",
         "what": "Old Document 06",
-        "note": "For Request 35, due 10/2."
+        "note": "For Request 35, due 10/2.",
+        "kind": "item"
       },
       {
         "where": "164F",
         "what": "Old Document 07",
-        "note": "For Request 41, due 11/1."
+        "note": "For Request 41, due 11/1.",
+        "kind": "item"
       },
       {
         "where": "118F, 128F or 132F",
         "what": "Mikazuki Munechika",
-        "note": "Rare gold chest, random. For Request 89."
+        "note": "Rare gold chest, random. For Request 89.",
+        "kind": "chest"
       },
       {
         "where": "142F, 150F or 156F",
         "what": "Outenta Mitsuyo",
-        "note": "Rare gold chest, random. For Request 90."
+        "note": "Rare gold chest, random. For Request 90.",
+        "kind": "chest"
       },
       {
         "where": "145F or 162F",
         "what": "Karasu-maru",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "121F or 130F",
         "what": "Rhongowennan",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "124F or 133F",
         "what": "Night Stalker or Vernal Sandals",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "123F or 137F",
         "what": "Metal Dog Suit",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -462,81 +679,126 @@
     "steps": [
       {
         "title": "165F to 180F",
-        "text": "Guardians wait on 171F (three Judgement Swords, healed by electricity) and 180F (Stasis Giant, Slash does nothing)."
+        "floors": [
+          165,
+          180
+        ],
+        "do": [
+          "Guardians wait on 171F (three Judgement Swords, healed by electricity) and 180F (Stasis Giant, Slash does nothing)."
+        ]
       },
       {
         "title": "181F to 190F",
-        "text": "Phantom King waits on 190F. No weakness, but it uses fear and strong charged attacks."
+        "floors": [
+          181,
+          190
+        ],
+        "do": [
+          "Phantom King waits on 190F.",
+          "No weakness, but it uses fear and strong charged attacks."
+        ]
       },
       {
         "title": "191F to 201F",
-        "text": "Three Royal Dancers wait on 201F. They use charm, poison and panic, so protect the party against charm first."
+        "floors": [
+          191,
+          201
+        ],
+        "do": [
+          "Three Royal Dancers wait on 201F.",
+          "They use charm, poison and panic, so protect the party against charm first."
+        ]
       },
       {
         "title": "202F to 211F",
-        "text": "Reckoning Dice on 211F blocks all four elements. It puts up a shield that reflects physical attacks and answers with strong almighty magic, so attack with care and heal often."
+        "floors": [
+          202,
+          211
+        ],
+        "do": [
+          "Reckoning Dice on 211F blocks all four elements.",
+          "It puts up a shield that reflects physical attacks and answers with strong almighty magic, so attack with care and heal often."
+        ]
       },
       {
         "title": "214F",
-        "text": "The barrier floor, with Old Document 08. The next block opens on 1/1."
+        "floors": [
+          214,
+          214
+        ],
+        "do": [
+          "The barrier floor, with Old Document 08.",
+          "The next block opens on 1/1."
+        ]
       },
       {
         "title": "Requests by 11/30",
-        "text": "Requests 44 (Pink Feathers, 181F to 190F) and 45 (Moon Tablets) end on 11/30. Do at least one visit in November."
+        "do": [
+          "Requests 44 (Pink Feathers, 181F to 190F) and 45 (Moon Tablets) end on 11/30.",
+          "Do at least one visit in November."
+        ]
       },
       {
         "title": "Old Document 08: 11/5 to 12/29",
-        "text": "Hand it in by 12/29 for Request 46. The reward is 650,000 yen. Requests 49 and 50 from this block end on the same day."
+        "floors": [
+          5,
+          12
+        ],
+        "do": [
+          "Hand it in by 12/29 for Request 46.",
+          "The reward is 650,000 yen.",
+          "Requests 49 and 50 from this block end on the same day."
+        ]
       }
     ],
-    "safeRooms": [
-      "171F transporter",
-      "180F transporter",
-      "190F transporter",
-      "201F transporter",
-      "211F transporter",
-      "214F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "171F",
         "what": "Precious Egg",
-        "note": "Fixed chest after the guardian."
+        "note": "Fixed chest after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "180F",
         "what": "Balm of Life",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "190F",
         "what": "Soma and Precious Egg",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "201F",
         "what": "Precious Egg",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "211F",
         "what": "Soma and Attack Mirror x2",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "214F",
         "what": "Old Document 08",
-        "note": "For Request 46, due 12/29."
+        "note": "For Request 46, due 12/29.",
+        "kind": "item"
       },
       {
         "where": "196F or 205F",
         "what": "Charun's Hammer",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "197F or 203F",
         "what": "Ote-gine",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -562,92 +824,131 @@
     "steps": [
       {
         "title": "Before it opens",
-        "text": "On 12/31 you make a choice in your room. Save before it. One choice ends the game early, the other opens this block on 1/1."
+        "do": [
+          "On 12/31 you make a choice in your room.",
+          "Save before it.",
+          "One choice ends the game early, the other opens this block on 1/1."
+        ]
       },
       {
         "title": "215F to 228F",
-        "text": "Guardians wait on 220F (three Noble Seekers, all elements do little) and 228F (three Carnal Snakes, fire, electricity and wind do little)."
+        "floors": [
+          215,
+          228
+        ],
+        "do": [
+          "Guardians wait on 220F (three Noble Seekers, all elements do little) and 228F (three Carnal Snakes, fire, electricity and wind do little)."
+        ]
       },
       {
         "title": "229F to 244F",
-        "text": "World Balance waits on 236F and resists physical attacks. Fierce Cyclops on 244F blocks electricity and resists Slash and fire."
+        "floors": [
+          229,
+          244
+        ],
+        "do": [
+          "World Balance waits on 236F and resists physical attacks.",
+          "Fierce Cyclops on 244F blocks electricity and resists Slash and fire."
+        ]
       },
       {
         "title": "245F to 254F",
-        "text": "Jotun of Grief on 252F is healed by Slash, Strike and all four elements. Only Pierce and almighty attacks hurt it. The barrier is on 254F."
+        "floors": [
+          245,
+          254
+        ],
+        "do": [
+          "Jotun of Grief on 252F is healed by Slash, Strike and all four elements.",
+          "Only Pierce and almighty attacks hurt it.",
+          "The barrier is on 254F."
+        ]
       },
       {
         "title": "Judgement link",
-        "text": "This link grows by climbing. It rises on 215F, 220F, 224F, 228F, 236F, 240F, 244F, 252F and 254F, so it is full when you stand at the barrier."
+        "do": [
+          "This link grows by climbing.",
+          "It rises on 215F, 220F, 224F, 228F, 236F, 240F, 244F, 252F and 254F, so it is full when you stand at the barrier."
+        ]
       },
       {
         "title": "Before 1/31",
-        "text": "Aim for level 70 or higher and stock up on Somas, Precious Eggs and mirrors. Finish all links and requests: after 1/30 there is no free time."
+        "do": [
+          "Aim for level 70 or higher and stock up on Somas, Precious Eggs and mirrors.",
+          "Finish all links and requests: after 1/30 there is no free time."
+        ]
       },
       {
         "title": "1/31: 255F to 263F",
-        "text": "The barrier is gone for one night only. Boss fights wait on 258F and 262F, 263F is empty except for the transporter and the stairs, and the final boss is at the top."
+        "floors": [
+          255,
+          263
+        ],
+        "do": [
+          "The barrier is gone for one night only.",
+          "Boss fights wait on 258F and 262F, 263F is empty except for the transporter and the stairs, and the final boss is at the top."
+        ]
       }
     ],
-    "safeRooms": [
-      "220F transporter",
-      "228F transporter",
-      "236F transporter",
-      "244F transporter",
-      "252F transporter",
-      "254F transporter",
-      "263F transporter"
-    ],
-    "treasure": [
+    "loot": [
       {
         "where": "220F",
         "what": "Precious Egg",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "228F",
         "what": "Precious Egg x2",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "236F",
         "what": "Balm of Life and Precious Egg",
-        "note": "Fixed chests after the guardian."
+        "note": "Fixed chests after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "244F",
         "what": "Soma",
-        "note": "Fixed chest after the guardians."
+        "note": "Fixed chest after the guardians.",
+        "kind": "chest"
       },
       {
         "where": "252F",
         "what": "Soma x2",
-        "note": "Fixed chest after the guardian."
+        "note": "Fixed chest after the guardian.",
+        "kind": "chest"
       },
       {
         "where": "216F or 234F",
         "what": "Brighid's Flame",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "233F",
         "what": "Apocalypse",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "241F, 247F or 255F",
         "what": "Staff of Wrath",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "248F",
         "what": "Golden Gloves",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "250F",
         "what": "Nihon-gou",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -670,79 +971,118 @@
     "steps": [
       {
         "title": "How to open it",
-        "text": "Beat the Reaper for Request 53 (from 1/1) and hand in the Bloody Button. After that a huge door appears next to the stairs on 1F."
+        "do": [
+          "Beat the Reaper for Request 53 (from 1/1) and hand in the Bloody Button.",
+          "After that a huge door appears next to the stairs on 1F."
+        ]
       },
       {
         "title": "Preparation",
-        "text": "Come at level 70 or higher. Equip something that survives a deadly hit, and bring a Persona with Trafuri to run from bad fights."
+        "do": [
+          "Come at level 70 or higher.",
+          "Equip something that survives a deadly hit, and bring a Persona with Trafuri to run from bad fights."
+        ]
       },
       {
         "title": "Floors 1 to 5",
-        "text": "The floors are several times larger than in Tartarus. Avoid ambushes: attack from behind or leave the Shadow alone."
+        "floors": [
+          1,
+          5
+        ],
+        "do": [
+          "The floors are several times larger than in Tartarus.",
+          "Avoid ambushes: attack from behind or leave the Shadow alone."
+        ]
       },
       {
         "title": "Floors 6 to 9",
-        "text": "Enemy groups are mixed from here on, so one element rarely knocks down everybody."
+        "floors": [
+          6,
+          9
+        ],
+        "do": [
+          "Enemy groups are mixed from here on, so one element rarely knocks down everybody."
+        ]
       },
       {
         "title": "Floor 10",
-        "text": "A single chest with 1,000,000 yen and, in New Game Plus, the boss of Request 55. That fight has to be done alone."
+        "floors": [
+          10,
+          10
+        ],
+        "do": [
+          "A single chest with 1,000,000 yen and, in New Game Plus, the boss of Request 55.",
+          "That fight has to be done alone."
+        ]
       },
       {
         "title": "Request 91",
-        "text": "It asks for the Myohou Muramasa from the rare chests in here. The reward is 2 Somas."
+        "do": [
+          "It asks for the Myohou Muramasa from the rare chests in here.",
+          "The reward is 2 Somas."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "Floor 10",
         "what": "1,000,000 yen",
-        "note": "Fixed chest."
+        "note": "Fixed chest.",
+        "kind": "chest"
       },
       {
         "where": "Floor 3 or 8",
         "what": "Myohou Muramasa",
-        "note": "Rare gold chest, random. For Request 91."
+        "note": "Rare gold chest, random. For Request 91.",
+        "kind": "chest"
       },
       {
         "where": "Floor 3",
         "what": "Antimatter Cannon",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 2",
         "what": "Tonbo-kiri",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 2 or 9",
         "what": "Hallowed Plate",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 4 or 7",
         "what": "Golden Crusher or Eternal Plate",
-        "note": "Rare gold chests, random."
+        "note": "Rare gold chests, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 7",
         "what": "Double Ziggurat",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 5",
         "what": "Excalibur",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 6",
         "what": "Hallowed Boots",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       },
       {
         "where": "Floor 9",
         "what": "Mary's Resolve",
-        "note": "Rare gold chest, random."
+        "note": "Rare gold chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
@@ -759,52 +1099,86 @@
     "areaMatch": [
       "The Answer - Malebolge"
     ],
+    "answer": true,
     "summary": "First door of the Abyss of Time. Short, but fights are harder than in the main story from the first floor on.",
     "steps": [
       {
         "title": "Start",
-        "text": "You play Aigis from level 25 with Metis and part of the team. There is no calendar here: no school, no links, no deadlines."
+        "do": [
+          "You play Aigis from level 25 with Metis and part of the team.",
+          "There is no calendar here: no school, no links, no deadlines."
+        ]
       },
       {
         "title": "1F to 7F",
-        "text": "Fight everything until about level 28 to 29. Shadows are faster and dodge more often than in Tartarus."
+        "floors": [
+          1,
+          7
+        ],
+        "do": [
+          "Fight everything until about level 28 to 29.",
+          "Shadows are faster and dodge more often than in Tartarus."
+        ]
       },
       {
         "title": "Boss on 8F",
-        "text": "Three Visceral Mayas and an Immortal Gigas. Fire knocks down the Mayas, wind knocks down the Gigas. Take out the Mayas first."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "Three Visceral Mayas and an Immortal Gigas.",
+          "Fire knocks down the Mayas, wind knocks down the Gigas.",
+          "Take out the Mayas first."
+        ]
       },
       {
         "title": "9F to 14F",
-        "text": "No second boss. Look for rare chests on the way."
+        "floors": [
+          9,
+          14
+        ],
+        "do": [
+          "No second boss.",
+          "Look for rare chests on the way."
+        ]
       },
       {
         "title": "15F",
-        "text": "The door at the end leads to a story scene and finishes this door."
+        "floors": [
+          15,
+          15
+        ],
+        "do": [
+          "The door at the end leads to a story scene and finishes this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "8F",
         "what": "Balm of Life x2 and Bead x3",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "12F",
         "what": "Warrior's Seal",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       },
       {
         "where": "14F",
         "what": "Ice Charm",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       }
     ],
     "tips": [
       "Return to the dorm to refill HP and SP. The floors change on every visit and chests you already opened can be found again.",
       "The Answer is always harder than the main game. Do not skip fights, or the next boss will be too strong.",
       "Put experience into Metis from the start. Late in the story there are fights with only Aigis and Metis."
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Cocytus",
@@ -814,37 +1188,69 @@
     "areaMatch": [
       "The Answer - Cocytus"
     ],
+    "answer": true,
     "summary": "Second door. One boss fight in the middle, then a short second part.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 30. The rest of the team joins at this point."
+        "do": [
+          "Aim for about level 30.",
+          "The rest of the team joins at this point."
+        ]
       },
       {
         "title": "1F to 8F",
-        "text": "Level up to about 33 and look for a Persona that blocks ice."
+        "floors": [
+          1,
+          8
+        ],
+        "do": [
+          "Level up to about 33 and look for a Persona that blocks ice."
+        ]
       },
       {
         "title": "Boss on 9F",
-        "text": "Brilliant Cyclops and two Soul Dancers. The Cyclops absorbs magic, so use physical attacks on it. It calls the Dancers again; ice knocks them down and stops them from healing it. Akihiko is weak to ice and a poor choice here."
+        "floors": [
+          9,
+          9
+        ],
+        "do": [
+          "Brilliant Cyclops and two Soul Dancers.",
+          "The Cyclops absorbs magic, so use physical attacks on it.",
+          "It calls the Dancers again; ice knocks them down and stops them from healing it.",
+          "Akihiko is weak to ice and a poor choice here."
+        ]
       },
       {
         "title": "10F to 14F",
-        "text": "No second boss. Rare chests are on 11F, 12F and 14F."
+        "floors": [
+          10,
+          14
+        ],
+        "do": [
+          "No second boss.",
+          "Rare chests are on 11F, 12F and 14F."
+        ]
       },
       {
         "title": "15F",
-        "text": "The door at the end finishes this door."
+        "floors": [
+          15,
+          15
+        ],
+        "do": [
+          "The door at the end finishes this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "9F",
         "what": "Bead Chain x2 and Homunculus x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       }
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Caina",
@@ -854,47 +1260,81 @@
     "areaMatch": [
       "The Answer - Caina"
     ],
+    "answer": true,
     "summary": "Third door and the first one with two bosses.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 35."
+        "do": [
+          "Aim for about level 35."
+        ]
       },
       {
         "title": "Boss on 7F",
-        "text": "Death Castle and two El Dorado Beasts. The Castle heals the Beasts every turn and is only hurt by electricity among the elements. Ice and physical attacks work on the Beasts."
+        "floors": [
+          7,
+          7
+        ],
+        "do": [
+          "Death Castle and two El Dorado Beasts.",
+          "The Castle heals the Beasts every turn and is only hurt by electricity among the elements.",
+          "Ice and physical attacks work on the Beasts."
+        ]
       },
       {
         "title": "8F to 13F",
-        "text": "Level up to about 40 and prepare a Persona with strong wind magic."
+        "floors": [
+          8,
+          13
+        ],
+        "do": [
+          "Level up to about 40 and prepare a Persona with strong wind magic."
+        ]
       },
       {
         "title": "Boss on 14F",
-        "text": "Harem Dancer and two Merciless Mayas. Knock the Mayas down with wind first, because they put up magic shields. The Dancer uses charm and poison and absorbs ice."
+        "floors": [
+          14,
+          14
+        ],
+        "do": [
+          "Harem Dancer and two Merciless Mayas.",
+          "Knock the Mayas down with wind first, because they put up magic shields.",
+          "The Dancer uses charm and poison and absorbs ice."
+        ]
       },
       {
         "title": "15F to 20F",
-        "text": "No more bosses. The door on 20F ends this door."
+        "floors": [
+          15,
+          20
+        ],
+        "do": [
+          "No more bosses.",
+          "The door on 20F ends this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "7F",
         "what": "Bead Chain x2 and Magic Mirror x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "14F",
         "what": "Precious Egg and Attack Mirror x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "4F",
         "what": "Staff of Guts",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       }
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Antenora",
@@ -904,51 +1344,89 @@
     "areaMatch": [
       "The Answer - Antenora"
     ],
+    "answer": true,
     "summary": "Fourth door. Both bosses are groups of three with different weaknesses.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 40."
+        "do": [
+          "Aim for about level 40."
+        ]
       },
       {
         "title": "1F to 9F",
-        "text": "Level up to about 47 before the first boss."
+        "floors": [
+          1,
+          9
+        ],
+        "do": [
+          "Level up to about 47 before the first boss."
+        ]
       },
       {
         "title": "Boss on 10F",
-        "text": "Judgement Sword (weak to wind), Brave Wheel (weak to ice) and Ice Raven (weak to fire). They dodge their weak element very often, so one strong attack that hits all three works better."
+        "floors": [
+          10,
+          10
+        ],
+        "do": [
+          "Judgement Sword (weak to wind), Brave Wheel (weak to ice) and Ice Raven (weak to fire).",
+          "They dodge their weak element very often, so one strong attack that hits all three works better."
+        ]
       },
       {
         "title": "11F to 19F",
-        "text": "Get protection against confusion and rage for the next boss."
+        "floors": [
+          11,
+          19
+        ],
+        "do": [
+          "Get protection against confusion and rage for the next boss."
+        ]
       },
       {
         "title": "Boss on 20F",
-        "text": "Wrathful Book (weak to fire), Shouting Tiara (weak to ice) and Primitive Idol (weak to electricity). Take out the Book first, because it confuses and enrages the party."
+        "floors": [
+          20,
+          20
+        ],
+        "do": [
+          "Wrathful Book (weak to fire), Shouting Tiara (weak to ice) and Primitive Idol (weak to electricity).",
+          "Take out the Book first, because it confuses and enrages the party."
+        ]
       },
       {
         "title": "21F to 25F",
-        "text": "No more bosses. The door on 25F ends this door."
+        "floors": [
+          21,
+          25
+        ],
+        "do": [
+          "No more bosses.",
+          "The door on 25F ends this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "10F",
         "what": "Precious Egg x2 and Bead Chain x3",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "20F",
         "what": "Soma and Traesto Gem x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "15F",
         "what": "Toy Bow",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       }
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Ptolomea",
@@ -958,45 +1436,78 @@
     "areaMatch": [
       "The Answer - Ptolomea"
     ],
+    "answer": true,
     "summary": "Fifth door. A group of three in the middle and a single heavy hitter later.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 45 to 50."
+        "do": [
+          "Aim for about level 45 to 50."
+        ]
       },
       {
         "title": "Boss on 8F",
-        "text": "Wondrous Magus and Cowardly Maya (both weak to fire) and Crying Table (weak to ice). Electricity and wind work on the Table and the Maya. The Magus mostly weakens the party and reflects or absorbs most magic except fire."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "Wondrous Magus and Cowardly Maya (both weak to fire) and Crying Table (weak to ice).",
+          "Electricity and wind work on the Table and the Maya.",
+          "The Magus mostly weakens the party and reflects or absorbs most magic except fire."
+        ]
       },
       {
         "title": "9F to 16F",
-        "text": "Level up to about 58."
+        "floors": [
+          9,
+          16
+        ],
+        "do": [
+          "Level up to about 58."
+        ]
       },
       {
         "title": "Boss on 17F",
-        "text": "Neo Minotaur, alone. It uses strong wind on everybody and heavy physical hits near the end. Heal every turn while the others attack."
+        "floors": [
+          17,
+          17
+        ],
+        "do": [
+          "Neo Minotaur, alone.",
+          "It uses strong wind on everybody and heavy physical hits near the end.",
+          "Heal every turn while the others attack."
+        ]
       },
       {
         "title": "18F to 25F",
-        "text": "No more bosses. The door on 25F ends this door."
+        "floors": [
+          18,
+          25
+        ],
+        "do": [
+          "No more bosses.",
+          "The door on 25F ends this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "8F",
         "what": "Balm of Life x2 and Homunculus x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "17F",
         "what": "Soma and Magic Mirror x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       }
     ],
     "tips": [
       "This is a good time to bring Metis up to the level of the others."
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Judecca",
@@ -1006,41 +1517,79 @@
     "areaMatch": [
       "The Answer - Judecca"
     ],
+    "answer": true,
     "summary": "Sixth door. Both bosses call helpers during the fight.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 55."
+        "do": [
+          "Aim for about level 55."
+        ]
       },
       {
         "title": "Boss on 8F",
-        "text": "Spastic Turret (weak to ice) and two Slaughter Drives (weak to electricity). The Drives put up shields that reflect magic, so physical attacks are safer."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "Spastic Turret (weak to ice) and two Slaughter Drives (weak to electricity).",
+          "The Drives put up shields that reflect magic, so physical attacks are safer."
+        ]
       },
       {
         "title": "Order on 8F",
-        "text": "Beat one Drive, then the Turret, then the last Drive. The Turret calls a new Drive when none is left."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "Beat one Drive, then the Turret, then the last Drive.",
+          "The Turret calls a new Drive when none is left."
+        ]
       },
       {
         "title": "9F to 16F",
-        "text": "Level up to about 63."
+        "floors": [
+          9,
+          16
+        ],
+        "do": [
+          "Level up to about 63."
+        ]
       },
       {
         "title": "Boss on 17F",
-        "text": "Conceited Maya starts alone. Hurt it with magic as fast as you can. Later it calls two Jotuns of Blood; use physical attacks on those."
+        "floors": [
+          17,
+          17
+        ],
+        "do": [
+          "Conceited Maya starts alone.",
+          "Hurt it with magic as fast as you can.",
+          "Later it calls two Jotuns of Blood; use physical attacks on those."
+        ]
       },
       {
         "title": "18F to 25F",
-        "text": "No more bosses. The door on 25F ends this door."
+        "floors": [
+          18,
+          25
+        ],
+        "do": [
+          "No more bosses.",
+          "The door on 25F ends this door."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "17F",
         "what": "Soma and Precious Egg",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       }
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Empyrean",
@@ -1050,64 +1599,112 @@
     "areaMatch": [
       "The Answer - Empyrean"
     ],
+    "answer": true,
     "summary": "Seventh and last door, with three boss fights and the best equipment of The Answer.",
     "steps": [
       {
         "title": "Before you go in",
-        "text": "Aim for about level 65. Bring Metis to the same level as everybody else before you finish this door."
+        "do": [
+          "Aim for about level 65.",
+          "Bring Metis to the same level as everybody else before you finish this door."
+        ]
       },
       {
         "title": "Boss on 9F",
-        "text": "Rebellious Cyclops and two Acheron Seekers. The Seekers use wind and fire on the whole party, the Cyclops hits hard and may counter physical attacks. Lower their evasion and heal every turn."
+        "floors": [
+          9,
+          9
+        ],
+        "do": [
+          "Rebellious Cyclops and two Acheron Seekers.",
+          "The Seekers use wind and fire on the whole party, the Cyclops hits hard and may counter physical attacks.",
+          "Lower their evasion and heal every turn."
+        ]
       },
       {
         "title": "Boss on 19F",
-        "text": "Tenjin Musha (reflects and supports), Kaiden Musha (blocks physical attacks) and Onnen Musha (absorbs magic). Scan all three and give each one a fitting attacker. An Attack Mirror sends their big Slash attack back."
+        "floors": [
+          19,
+          19
+        ],
+        "do": [
+          "Tenjin Musha (reflects and supports), Kaiden Musha (blocks physical attacks) and Onnen Musha (absorbs magic).",
+          "Scan all three and give each one a fitting attacker.",
+          "An Attack Mirror sends their big Slash attack back."
+        ]
       },
       {
         "title": "20F to 26F",
-        "text": "Collect equipment. 25F has two rare chests with top weapons and armour."
+        "floors": [
+          20,
+          26
+        ],
+        "do": [
+          "Collect equipment.",
+          "25F has two rare chests with top weapons and armour."
+        ]
       },
       {
         "title": "Before 27F",
-        "text": "Go back to the dorm, heal and save. The last floor starts a story scene and a boss fight straight away."
+        "floors": [
+          27,
+          27
+        ],
+        "do": [
+          "Go back to the dorm, heal and save.",
+          "The last floor starts a story scene and a boss fight straight away."
+        ]
       },
       {
         "title": "Boss on 27F",
-        "text": "Level 76 with 7,000 HP. It starts as Pallas Athena, which blocks Pierce, and changes its Persona every 3 turns. It copies the Personas of the members you bring, so leave Ken and Koromaru at home and it never gets Hamaon and Mamudoon. Scan it after every change: each form blocks a different element. Light and Dark never work."
+        "floors": [
+          27,
+          27
+        ],
+        "do": [
+          "Level 76 with 7,000 HP.",
+          "It starts as Pallas Athena, which blocks Pierce, and changes its Persona every 3 turns.",
+          "It copies the Personas of the members you bring, so leave Ken and Koromaru at home and it never gets Hamaon and Mamudoon.",
+          "Scan it after every change: each form blocks a different element.",
+          "Light and Dark never work."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "9F",
         "what": "Soma and Precious Egg x2",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "19F",
         "what": "Soma and Balm of Life x5",
-        "note": "After the boss."
+        "note": "After the boss.",
+        "kind": "item"
       },
       {
         "where": "20F",
         "what": "Omega Drive",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       },
       {
         "where": "24F",
         "what": "Goddess Boots",
-        "note": "Rare chest, random."
+        "note": "Rare chest, random.",
+        "kind": "chest"
       },
       {
         "where": "25F",
         "what": "Double Ziggurat",
-        "note": "Rare chest, random. Other top weapons can be in the same chests."
+        "note": "Rare chest, random. Other top weapons can be in the same chests.",
+        "kind": "chest"
       }
     ],
     "tips": [
       "A walkthrough suggests removing the equipment of your party before the last boss, because it makes later fights easier. Only do this if you are strong enough."
-    ],
-    "answer": true
+    ]
   },
   {
     "name": "The Answer: Colosseo Purgatorio and the final fight",
@@ -1118,41 +1715,68 @@
       "The Answer - Colosseo Purgatorio",
       "Abyss of Time - Core"
     ],
+    "answer": true,
+    "spoiler": true,
     "summary": "Opens after Empyrean. A row of story fights without a dungeon in between, then the last boss.",
     "steps": [
       {
         "title": "Preparation",
-        "text": "Reach level 75 or higher with both Aigis and Metis. For the first three fights you can only use these two. You come back to the dorm after each fight, so save and shop every time."
+        "do": [
+          "Reach level 75 or higher with both Aigis and Metis.",
+          "For the first three fights you can only use these two.",
+          "You come back to the dorm after each fight, so save and shop every time."
+        ]
       },
       {
         "title": "All three fights",
-        "text": "Each one is a pair at level 77 with 2,000 HP per person. Nobody has a weakness, and Light and Dark never work. Do not rely on mirrors or on blocking all their magic: they then switch to Megidolaon."
+        "do": [
+          "Each one is a pair at level 77 with 2,000 HP per person.",
+          "Nobody has a weakness, and Light and Dark never work.",
+          "Do not rely on mirrors or on blocking all their magic: they then switch to Megidolaon."
+        ]
       },
       {
         "title": "First fight: Akihiko and Ken",
-        "text": "Beat Ken first, because he can heal fully. Keep Akihiko above half HP until then. Akihiko blocks Electricity, and he charges up before Gigantic Fist, so reflect it or use a Persona that blocks Strike."
+        "do": [
+          "Beat Ken first, because he can heal fully.",
+          "Keep Akihiko above half HP until then.",
+          "Akihiko blocks Electricity, and he charges up before Gigantic Fist, so reflect it or use a Persona that blocks Strike."
+        ]
       },
       {
         "title": "Second fight: Junpei and Koromaru",
-        "text": "Both block Fire. Beat Koromaru first, Ice works well on him. Protect yourself against Fear and carry a Homunculus: Evil Smile followed by Ghastly Wail kills at once. Finish Junpei with magic, because he often counters physical attacks."
+        "do": [
+          "Both block Fire.",
+          "Beat Koromaru first, Ice works well on him.",
+          "Protect yourself against Fear and carry a Homunculus: Evil Smile followed by Ghastly Wail kills at once.",
+          "Finish Junpei with magic, because he often counters physical attacks."
+        ]
       },
       {
         "title": "Third fight: Yukari and Mitsuru",
-        "text": "Yukari blocks Wind, Mitsuru blocks Ice. Guides disagree on who to beat first. Give Metis protection against Charm, because Mitsuru uses Sexy Dance, and let Aigis block Ice."
+        "do": [
+          "Yukari blocks Wind, Mitsuru blocks Ice.",
+          "Guides disagree on who to beat first.",
+          "Give Metis protection against Charm, because Mitsuru uses Sexy Dance, and let Aigis block Ice."
+        ]
       },
       {
         "title": "The last boss",
-        "text": "The full team is back. The boss has 12,000 HP and no weakness except that light and darkness do nothing."
+        "do": [
+          "The full team is back.",
+          "The boss has 12,000 HP and no weakness except that light and darkness do nothing."
+        ]
       },
       {
         "title": "Dark Embrace",
-        "text": "About halfway through, the boss gathers energy for three turns. Attack with everything during these turns, about 1,000 damage, and the big attack fails."
+        "do": [
+          "About halfway through, the boss gathers energy for three turns.",
+          "Attack with everything during these turns, about 1,000 damage, and the big attack fails."
+        ]
       }
     ],
     "tips": [
       "Raise magic defence before the big attack in case you cannot stop it."
-    ],
-    "answer": true,
-    "spoiler": true
+    ]
   }
 ]

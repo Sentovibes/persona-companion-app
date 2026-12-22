@@ -691,6 +691,7 @@ fun NavGraph(navController: NavHostController) {
                     seriesId = seriesId,
                     gameId = gameId,
                     onEnemyClick = { navController.navigate(Screen.EnemyDetail.createRoute(seriesId, gameId, it.name, it.area)) },
+                    onPersonaClick = { navController.navigate(Screen.PersonaDetail.createRoute(seriesId, gameId, it)) },
                     onBack = { navController.popBackStack() }
                 )
             }

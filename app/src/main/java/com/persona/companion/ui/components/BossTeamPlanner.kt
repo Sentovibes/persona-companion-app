@@ -23,6 +23,7 @@ import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.fusion.BossCounter
 import com.persona.companion.fusion.BossCounterPlanner
+import com.persona.companion.fusion.BossFight
 import com.persona.companion.fusion.BossPlan
 import com.persona.companion.models.BossGuideItem
 import com.persona.companion.ui.theme.*
@@ -31,10 +32,7 @@ import com.persona.companion.utils.JsonLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * "Your team for this fight": the boss's weak points, the registered Personas that
- * counter it, and the best counters to fuse at your level with their cheapest recipe.
- */
+/** "Your team for this fight" on a boss page. */
 @Composable
 fun BossTeamPlanner(
     seriesId: String,
@@ -42,6 +40,57 @@ fun BossTeamPlanner(
     boss: BossGuideItem,
     accentColor: Color,
     onPersonaClick: (String) -> Unit
+) {
+    val context = LocalContext.current
+    val game = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId) }
+    val enemy by produceState<com.persona.companion.models.Enemy?>(null, game?.enemyPath, boss.name) {
+        value = withContext(Dispatchers.IO) {
+            game?.enemyPath?.let { path ->
+                runCatching { BossCounterPlanner.matchEnemy(boss.name, JsonLoader.loadEnemies(context, path)) }.getOrNull()
+            }
+        }
+    }
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
+        modifier = Modifier.fillMaxWidth().dpadStop()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            TeamPlan(
+                seriesId = seriesId,
+                gameId = gameId,
+                title = "Your team for this fight",
+                target = "this boss",
+                targetName = boss.name,
+                targetLevel = boss.level,
+                fightKey = enemy,
+                fightOf = { BossCounterPlanner.fight(gameId, boss.weaknesses, boss.strategy + " " + boss.buildPrep, enemy, it) },
+                accentColor = accentColor,
+                onPersonaClick = onPersonaClick
+            )
+        }
+    }
+}
+
+/**
+ * Weak points, the registered Personas that hit them, and the best ones to fuse at your level with their
+ * cheapest recipe. [fightOf] gets the element of every skill and is asked again when [fightKey] changes.
+ */
+@Composable
+fun TeamPlan(
+    seriesId: String,
+    gameId: String,
+    title: String,
+    target: String,
+    targetName: String,
+    targetLevel: Int,
+    fightKey: Any?,
+    fightOf: (Map<String, String>) -> BossFight,
+    accentColor: Color,
+    onPersonaClick: (String) -> Unit,
+    /** One line for each teammate to bring at this level. */
+    teammatesAt: ((level: Int, fight: BossFight, skillElements: Map<String, String>) -> List<String>)? = null
 ) {
     val context = LocalContext.current
     val game = remember(seriesId, gameId) { SeriesData.findGame(seriesId, gameId) }
@@ -58,93 +107,84 @@ fun BossTeamPlanner(
         ownedIds.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }.toSet()
     }
     val levelKey = EpisodeMode.levelKey(gameId)
-    var level by remember(levelKey, boss.name) {
-        mutableIntStateOf(userPrefs.getSkillPlannerLevel(levelKey).takeIf { it > 0 } ?: boss.level.coerceIn(1, 99))
+    var level by remember(levelKey, targetName) {
+        mutableIntStateOf(userPrefs.getSkillPlannerLevel(levelKey).takeIf { it > 0 } ?: targetLevel.coerceIn(1, 99))
     }
 
-    val enemy by produceState<com.persona.companion.models.Enemy?>(null, game?.enemyPath, boss.name) {
-        value = withContext(Dispatchers.IO) {
-            game?.enemyPath?.let { path ->
-                runCatching { BossCounterPlanner.matchEnemy(boss.name, JsonLoader.loadEnemies(context, path)) }.getOrNull()
-            }
-        }
-    }
     val personas = fusionState.personas
-    val plan by produceState<BossPlan?>(null, personas, enemy, owned, level) {
+    val planned by produceState<Pair<BossPlan, List<String>>?>(null, personas, fightKey, owned, level) {
         if (personas.isEmpty()) return@produceState
         value = withContext(Dispatchers.Default) {
             val skillElements = fusionVm.skillElements()
+            val fight = fightOf(skillElements)
             BossCounterPlanner.plan(
                 gameId = gameId,
-                bossLevel = boss.level,
-                weaknessText = boss.weaknesses,
-                strategyText = boss.strategy + " " + boss.buildPrep,
-                enemy = enemy,
+                fight = fight,
                 personas = personas,
                 skillElements = skillElements,
                 owned = owned,
                 levelCap = level,
                 recipeFor = { fusionVm.cheapestRecipe(it, level) }
-            )
+            ) to teammatesAt?.invoke(level, fight, skillElements).orEmpty()
         }
     }
 
-    Card(
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
-        modifier = Modifier.fillMaxWidth().dpadStop()
-    ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                "Your team for this fight",
-                color = TextPrimary,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.asHeading()
-            )
-            LevelRow(level, boss.level, accentColor) { new ->
-                level = new
-                userPrefs.setSkillPlannerLevel(levelKey, new)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            title,
+            color = TextPrimary,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.asHeading()
+        )
+        LevelRow(level, targetLevel, target, accentColor) { new ->
+            level = new
+            userPrefs.setSkillPlannerLevel(levelKey, new)
+        }
+
+        val current = planned?.first
+        val teammates = planned?.second.orEmpty()
+        // No early return here: returning out of an inline Column corrupts Compose state (crash)
+        if (current == null) {
+            LinearProgressIndicator(color = accentColor, trackColor = SurfaceRaised, modifier = Modifier.fillMaxWidth())
+        } else {
+            if (current.weaknesses.isNotEmpty()) {
+                PlanLine("Hit", current.weaknesses.joinToString(", "), AccentGreen)
+            } else {
+                PlanLine("Hit", "No weakness. Use buffs, debuffs and your strongest attacks", TextSecondary)
+            }
+            if (current.attackElements.isNotEmpty()) {
+                PlanLine("Guard against", current.attackElements.joinToString(", "), AccentRed)
             }
 
-            val current = plan
-            // No early return here: returning out of an inline Column corrupts Compose state (crash)
-            if (current == null) {
-                LinearProgressIndicator(color = accentColor, trackColor = SurfaceRaised, modifier = Modifier.fillMaxWidth())
-            } else {
-                if (current.weaknesses.isNotEmpty()) {
-                    PlanLine("Hit", current.weaknesses.joinToString(", "), AccentGreen)
-                } else {
-                    PlanLine("Hit", "No weakness. Use buffs, debuffs and your strongest attacks", TextSecondary)
-                }
-                if (current.attackElements.isNotEmpty()) {
-                    PlanLine("Guard against", current.attackElements.joinToString(", "), AccentRed)
-                }
-
+            if (teammates.isNotEmpty()) {
                 HorizontalDivider(color = Divider, thickness = 1.dp)
-                Text("Your Personas", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-                if (current.yours.isEmpty()) {
-                    Text(
-                        if (owned.isEmpty()) "Register the Personas you own in the Compendium to see which of yours fit."
-                        else "None of your registered Personas up to level ${current.levelCap} counter this boss. Fuse one below.",
-                        color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
-                    )
-                } else {
-                    current.yours.forEach { CounterRow(it, null, onPersonaClick) }
-                }
+                Text("Teammates", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+                teammates.forEach { Text(it, color = TextPrimary, fontSize = 14.sp, lineHeight = 20.sp) }
+            }
 
-                if (current.toFuse.isNotEmpty()) {
-                    HorizontalDivider(color = Divider, thickness = 1.dp)
-                    Text("Fuse next", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-                    current.toFuse.forEach { counter ->
-                        val recipe = counter.recipe
-                        val text = recipe?.let { r ->
-                            r.personas.joinToString(" + ") { p -> p.name + if (p.name in owned) " (owned)" else "" } +
-                                "  ·  about ¥" + "%,d".format(fusionVm.recipeCost(r))
-                        }
-                        CounterRow(counter, text, onPersonaClick)
+            HorizontalDivider(color = Divider, thickness = 1.dp)
+            Text("Your Personas", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+            if (current.yours.isEmpty()) {
+                Text(
+                    if (owned.isEmpty()) "Register the Personas you own in the Compendium to see which of yours fit."
+                    else "None of your registered Personas up to level ${current.levelCap} fit $target. Fuse one below.",
+                    color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp
+                )
+            } else {
+                current.yours.forEach { CounterRow(it, null, onPersonaClick) }
+            }
+
+            if (current.toFuse.isNotEmpty()) {
+                HorizontalDivider(color = Divider, thickness = 1.dp)
+                Text("Fuse next", color = accentColor.readable(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+                current.toFuse.forEach { counter ->
+                    val recipe = counter.recipe
+                    val text = recipe?.let { r ->
+                        r.personas.joinToString(" + ") { p -> p.name + if (p.name in owned) " (owned)" else "" } +
+                            "  ·  about ¥" + "%,d".format(fusionVm.recipeCost(r))
                     }
+                    CounterRow(counter, text, onPersonaClick)
                 }
             }
         }
@@ -152,16 +192,16 @@ fun BossTeamPlanner(
 }
 
 @Composable
-private fun LevelRow(level: Int, bossLevel: Int, accent: Color, onChange: (Int) -> Unit) {
+private fun LevelRow(level: Int, bossLevel: Int, target: String, accent: Color, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.weight(1f)) {
             Text("Your level: $level", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             val gap = bossLevel - level
             val note = when {
                 bossLevel <= 0 -> "Personas up to your level"
-                gap >= 3 -> "$gap below the boss (Lv $bossLevel). Grind a little or bring more healing"
-                gap <= -5 -> "${-gap} above the boss. This should be comfortable"
-                else -> "About right for this boss (Lv $bossLevel)"
+                gap >= 3 -> "$gap below $target (Lv $bossLevel). Grind a little or bring more healing"
+                gap <= -5 -> "${-gap} above $target. This should be comfortable"
+                else -> "About right for $target (Lv $bossLevel)"
             }
             Text(note, color = if (gap >= 3) AccentRed.readable() else TextSecondary, fontSize = 12.sp)
         }

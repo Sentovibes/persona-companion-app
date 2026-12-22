@@ -54,9 +54,10 @@ const START = {
     pinned_sl: ['p5r_Moon', 'p3p_male_Star'],
     sl_ranks: { p5r_Sun: 10, p5r_Moon: 3, p3p_femc_Star: 4, p5_Moon: 2 },
     completed_days: ['p5r|4/12', 'p5r_April_4/13_Old title', 'p5|4/12'],
+    dungeon_steps: ['p5r|madarame-s-palace|garden', 'p5|madarame-s-palace|garden', 'p3r|thebel|2f'],
     current_days: { p5r: '5/3', p5: '4/12' }
 };
-const LIVE = ['owned_personas', 'completed_requests', 'maxed_sl', 'pinned_sl', 'sl_ranks', 'completed_days', 'current_days'];
+const LIVE = ['owned_personas', 'completed_requests', 'maxed_sl', 'pinned_sl', 'sl_ranks', 'completed_days', 'dungeon_steps', 'current_days'];
 const others = (b, game) => LIVE.map(k => {
     const v = b.get(k);
     const keep = key => !new RegExp(`^(?:p\\d_)?${game}([_|]|$)`).test(key);
@@ -215,7 +216,8 @@ test('old backups and broken slot data are safe', async () => {
                     completedRequests: [{ gameId: 'p5r', name: bad }, null, { name: 'First Request' }],
                     completedQuests: ['p4g_quest_1', 'p5r_quest_2'],
                     socialLinkRanks: { p5r_Sun: 11, p5r_Moon: 4, p4g_Sun: 3, p5r_Star: '<b>' },
-                    completedDayTasks: ['p5r|4/12', 'p5|4/12'], currentDay: '99/99'
+                    completedDayTasks: ['p5r|4/12', 'p5|4/12'], currentDay: '99/99',
+                    dungeonSteps: ['p5r|madarame-s-palace|garden', 'p5|madarame-s-palace|garden', bad, 7]
                 }
             }
         ]
@@ -225,7 +227,7 @@ test('old backups and broken slot data are safe', async () => {
         slots: [{
             id: 'ok1', name: 'Playthrough 1', progress: {
                 ownedPersonas: ['p5r_Arsene'], requestKeys: ['p5r_quest_2', 'p5r_req_1'], pinnedSocialLinks: [], maxedSocialLinks: [],
-                socialLinkRanks: { p5r_Moon: 4 }, completedDayTasks: ['p5r|4/12'], currentDay: null
+                socialLinkRanks: { p5r_Moon: 4 }, completedDayTasks: ['p5r|4/12'], dungeonSteps: ['p5r|madarame-s-palace|garden'], currentDay: null
             }
         }]
     });
@@ -266,6 +268,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
     assert.deepEqual(plain(web.PlaythroughStore.current('p5r').ownedPersonas), old.ownedPersonas);
     assert.deepEqual(plain(web.PlaythroughStore.current('p5r').requestKeys).sort(), [...old.requestKeys].sort());
     assert.equal(web.PlaythroughStore.current('p3p').socialLinkRanks.p3p_femc_Star, 4, 'P3P links sync');
+    assert.deepEqual(plain(web.PlaythroughStore.current('p3r').dungeonSteps), ['p3r|thebel|2f'], 'dungeon ticks sync');
 
     // A second slot starts empty and stays empty
     phone.PlaythroughStore.add('p5r', 'Second run');
@@ -286,6 +289,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
         const now = d.PlaythroughStore.current('p5r');
         assert.equal(now.currentDay, null, name);
         assert.deepEqual(plain(now.socialLinkRanks), {}, name);
+        assert.deepEqual(plain(now.dungeonSteps), [], name);
         assert.deepEqual(plain(now.ownedPersonas), old.ownedPersonas, name);
         assert.equal(d.Playthroughs.slotOf(d.PlaythroughStore.record('p5r'), 'main').undo.currentDay, old.currentDay, name);
     }
@@ -296,6 +300,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
     await sync(phone, vault, vaultId);
     assert.equal(phone.PlaythroughStore.current('p5r').currentDay, old.currentDay);
     assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').socialLinkRanks), old.socialLinkRanks);
+    assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').dungeonSteps), old.dungeonSteps);
 });
 
 test('progress logged on another device before it heard about New Game+ goes into the undo copy', () => {

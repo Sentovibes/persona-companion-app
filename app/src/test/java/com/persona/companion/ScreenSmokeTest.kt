@@ -250,8 +250,21 @@ class ScreenSmokeTest {
             val first = JsonLoader.loadDungeons(context, game).first()
             waitForText(first.name)
             compose.onNodeWithText(first.name, useUnmergedTree = true).performScrollTo().performClick()
-            waitForText("Route")
-            waitForText(first.steps!!.first().title)
+            waitForText("Before you go")
+            // Ticking the first area saves it and opens the next one
+            val list = compose.onNode(androidx.compose.ui.test.hasScrollToIndexAction())
+            list.performScrollToIndex(3)
+            val steps = first.steps!!
+            compose.onNodeWithContentDescription("${steps[0].title} done").performClick()
+            compose.waitForIdle()
+            org.junit.Assert.assertEquals(
+                setOf(com.persona.companion.utils.DungeonGuide.stepKey(game, first, steps[0])),
+                com.persona.companion.data.UserPreferences(context).getDungeonSteps().filter { it.startsWith("$game|") }.toSet()
+            )
+            list.performScrollToIndex(4)
+            waitForText(steps[1].actions.first())
+            list.performScrollToIndex(0)
+            waitForText("1 of ${steps.size} areas done")
         }
     }
 }

@@ -18,6 +18,7 @@ data class LiveProgress(
     val maxedSocialLinks: Set<String> = emptySet(),
     val socialLinkRanks: Map<String, Int> = emptyMap(),
     val completedDayTasks: Set<String> = emptySet(),
+    val dungeonSteps: Set<String> = emptySet(),
     val currentDays: Map<String, String> = emptyMap()
 )
 
@@ -27,7 +28,8 @@ data class PlaythroughCounts(
     val quests: Int,
     val links: Int,
     val pinned: Int,
-    val days: Int
+    val days: Int,
+    val dungeonAreas: Int
 )
 
 /**
@@ -77,6 +79,7 @@ object Playthroughs {
         maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) == gameId }.toSet(),
         socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) == gameId },
         completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) == gameId }.toSet(),
+        dungeonSteps = live.dungeonSteps.filter { gameOfKey(it) == gameId }.toSet(),
         currentDay = live.currentDays[gameId]?.let { DayPlanner.normalizeDate(it) }
     )
 
@@ -90,6 +93,7 @@ object Playthroughs {
             maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) != gameId }.toSet() + progress.maxedSocialLinks,
             socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) != gameId } + progress.socialLinkRanks,
             completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) != gameId }.toSet() + progress.completedDayTasks,
+            dungeonSteps = live.dungeonSteps.filter { gameOfKey(it) != gameId }.toSet() + progress.dungeonSteps,
             currentDays = if (day == null) live.currentDays - gameId else live.currentDays + (gameId to day)
         )
     }
@@ -114,6 +118,7 @@ object Playthroughs {
             maxedSocialLinks = maxed,
             socialLinkRanks = ranks,
             completedDayTasks = a.completedDayTasks + b.completedDayTasks,
+            dungeonSteps = a.dungeonSteps + b.dungeonSteps,
             currentDay = if (dayB > dayA) b.currentDay else a.currentDay
         )
     }
@@ -124,7 +129,8 @@ object Playthroughs {
         quests = progress.completedQuests.size,
         links = (progress.socialLinkRanks.keys + progress.maxedSocialLinks).size,
         pinned = progress.pinnedSocialLinks.size,
-        days = progress.completedDayTasks.size
+        days = progress.completedDayTasks.size,
+        dungeonAreas = progress.dungeonSteps.size
     )
 
     fun linkWord(gameId: String): String = if (gameId.startsWith("p5")) "confidant" else "link"
@@ -136,7 +142,8 @@ object Playthroughs {
             part(c.personas, "Persona registered", "Personas registered"),
             part(c.requests, "request done", "requests done"),
             part(c.links, "$linkWord started", "${linkWord}s started"),
-            part(c.days, "day done", "days done")
+            part(c.days, "day done", "days done"),
+            part(c.dungeonAreas, "dungeon area done", "dungeon areas done")
         ).joinToString(", ").ifEmpty { "No progress yet" }
     }
 
@@ -309,6 +316,7 @@ object Playthroughs {
             socialLinkRanks = ranks,
             completedDayTasks = json.keys("completedDayTasks") { gameOfKey(it) == gameId }
                 .map { DayPlanner.migrateDayKey(it) }.toSet(),
+            dungeonSteps = json.keys("dungeonSteps") { gameOfKey(it) == gameId },
             currentDay = json.text("currentDay")?.let { DayPlanner.normalizeDate(it) }
         )
     }
@@ -353,7 +361,7 @@ object Playthroughs {
             if (root.get(field)?.isJsonArray == true) root.add(field, kept)
         }
         keepOthers("ownedPersonas") { gameOfPersona(it) }
-        listOf("pinnedSocialLinks", "maxedSocialLinks", "completedDayTasks").forEach { keepOthers(it) { key -> gameOfKey(key) } }
+        listOf("pinnedSocialLinks", "maxedSocialLinks", "completedDayTasks", "dungeonSteps").forEach { keepOthers(it) { key -> gameOfKey(key) } }
         keepOthers("completedRequests") { null }
         root.child("currentDays")?.remove(gameId)
         root.child("socialLinkRanks")?.let { ranks ->

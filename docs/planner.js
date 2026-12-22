@@ -399,6 +399,7 @@ const readJson = (key, fallback) => {
 function loadPlannerState() {
     S.slRanks = readJson('sl_ranks', {});
     S.completedDays = new Set(readJson('completed_days', []).map(DayPlanner.migrateDayKey));
+    S.dungeonSteps = plainTextSet(readJson('dungeon_steps', []));
     S.currentDays = readJson('current_days', {});
 }
 loadPlannerState();
@@ -462,6 +463,7 @@ function setDayDone(gameId, date, done) {
 function plannerBackupFields() {
     return {
         completedDayTasks: [...S.completedDays],
+        dungeonSteps: [...S.dungeonSteps],
         currentDays: { ...S.currentDays },
         socialLinkRanks: { ...S.slRanks }
     };
@@ -477,6 +479,12 @@ function restorePlannerBackup(data) {
             restored++;
         });
         saveLocal('completed_days', JSON.stringify([...S.completedDays]));
+    }
+    const steps = plainTextSet(data.dungeonSteps);
+    if (steps.size) {
+        steps.forEach(key => S.dungeonSteps.add(key));
+        restored += steps.size;
+        saveLocal('dungeon_steps', JSON.stringify([...S.dungeonSteps]));
     }
     Object.entries(data.currentDays || {}).forEach(([gameId, date]) => {
         const incoming = DayPlanner.ordinal(String(date));

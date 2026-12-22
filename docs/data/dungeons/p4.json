@@ -13,83 +13,144 @@
     "steps": [
       {
         "title": "First visit, 1F and 2F",
-        "text": "On 4/17 you go in with Yosuke only. The boss on 2F is weak to Wind until it puts up a green wall. The visit ends after that fight."
+        "floors": [
+          1,
+          2
+        ],
+        "do": [
+          "On 4/17 you go in with Yosuke only.",
+          "The boss on 2F is weak to Wind until it puts up a green wall.",
+          "The visit ends after that fight."
+        ],
+        "puzzles": [
+          {
+            "where": "5F, doors that warp you",
+            "answer": [
+              "Some doors warp you away when you walk up to them.",
+              "Let it happen, turn round and go through the door from the other side."
+            ]
+          },
+          {
+            "where": "5F, locked door",
+            "answer": [
+              "Beat the mini-boss Avenger Knight on this floor.",
+              "It drops the Glass Key."
+            ]
+          }
+        ]
       },
       {
         "title": "3F and 4F",
-        "text": "From the second visit Chie comes along. Random floors: open doors until you find the stairs."
+        "floors": [
+          3,
+          4
+        ],
+        "do": [
+          "From the second visit Chie comes along.",
+          "Random floors: open doors until you find the stairs."
+        ]
       },
       {
         "title": "5F: warp doors and the Glass Key",
-        "text": "A simple floor, but walking up to some doors warps you away. Let it warp you, turn round and open the door from the other side. The mini-boss Avenger Knight (level 11) has no weakness and resists physical attacks. It drops the Glass Key for the locked door on this floor."
+        "floors": [
+          5,
+          5
+        ],
+        "do": [
+          "A simple floor, but walking up to some doors warps you away.",
+          "Let it warp you, turn round and open the door from the other side.",
+          "The mini-boss Avenger Knight (level 11) has no weakness and resists physical attacks.",
+          "It drops the Glass Key for the locked door on this floor."
+        ]
       },
       {
         "title": "6F and 7F",
-        "text": "Random floors. Heal up before you go to 8F."
+        "floors": [
+          6,
+          7
+        ],
+        "do": [
+          "Random floors.",
+          "Heal up before you go to 8F."
+        ]
       },
       {
         "title": "8F: boss",
-        "text": "Shadow Yukiko absorbs Fire. She can call the Charming Prince, who heals her and is weak to Ice."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "Shadow Yukiko absorbs Fire.",
+          "She can call the Charming Prince, who heals her and is weak to Ice."
+        ]
       },
       {
         "title": "Come back: optional boss on 8F",
-        "text": "From 5/1 you can return for Contrarian King (level 17). You have to climb from 1F again. Your reward is the Suzaku Feather."
+        "floors": [
+          8,
+          8
+        ],
+        "do": [
+          "From 5/1 you can return for Contrarian King (level 17).",
+          "You have to climb from 1F again.",
+          "Your reward is the Suzaku Feather."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "Teddie, 4/17",
         "what": "5 Peach Seeds, 5 Soul Drops and 1 Revival Bead",
-        "note": "Talk to him before you go in."
+        "note": "Talk to him before you go in.",
+        "kind": "item"
       },
       {
         "where": "Teddie, second visit",
         "what": "Goho-M",
-        "note": "Takes you out of the dungeon."
+        "note": "Takes you out of the dungeon.",
+        "kind": "item"
       },
       {
         "where": "5F, chest",
         "what": "Kevlar Vest",
-        "note": "Armour. It may need a Chest Key, guides disagree."
+        "note": "Armour. It may need a Chest Key, guides disagree.",
+        "kind": "locked"
       },
       {
         "where": "5F, chest",
-        "what": "3 Chest Keys"
+        "what": "3 Chest Keys",
+        "kind": "chest"
       },
       {
         "where": "8F, throne",
         "what": "Suzaku Feather",
-        "note": "Yukiko's weapon, +50 SP. Only after you beat Contrarian King."
+        "note": "Yukiko's weapon, +50 SP. Only after you beat Contrarian King.",
+        "kind": "item"
       },
       {
         "where": "Shopping district in the TV world, liquor shop",
         "what": "Skill Spanner",
-        "note": "Yosuke's weapon, +40 SP. Search the barrels from 5/1."
+        "note": "Yosuke's weapon, +40 SP. Search the barrels from 5/1.",
+        "kind": "item"
       },
       {
         "where": "Locked chests, for example on 7F",
         "what": "Combat Dress",
-        "note": "Armour for the girls, better at dodging Fire. Needs a Chest Key."
+        "note": "Armour for the girls, better at dodging Fire. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Gentleman's Tux",
-        "note": "Armour for the boys, +50 HP. Needs a Chest Key."
+        "note": "Armour for the boys, +50 HP. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example on 6F",
         "what": "Falcon Eye",
-        "note": "Accessory that doubles your chance to dodge physical attacks. Needs a Chest Key."
-      }
-    ],
-    "puzzles": [
-      {
-        "where": "5F, doors that warp you",
-        "answer": "Some doors warp you away when you walk up to them. Let it happen, turn round and go through the door from the other side."
-      },
-      {
-        "where": "5F, locked door",
-        "answer": "Beat the mini-boss Avenger Knight on this floor. It drops the Glass Key."
+        "note": "Accessory that doubles your chance to dodge physical attacks. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
@@ -111,67 +172,117 @@
     "steps": [
       {
         "title": "In town, 5/18",
-        "text": "Talk to the woman of the textile shop in the Shopping District, North."
+        "do": [
+          "Talk to the woman of the textile shop in the Shopping District, North."
+        ]
       },
       {
         "title": "In town, 5/19",
-        "text": "Talk to the small boy with the cap at Junes. The dungeon opens after that."
+        "do": [
+          "Talk to the small boy with the cap at Junes.",
+          "The dungeon opens after that."
+        ]
       },
       {
         "title": "1F to 6F",
-        "text": "Random floors. Find the stairs."
+        "floors": [
+          1,
+          6
+        ],
+        "do": [
+          "Random floors.",
+          "Find the stairs."
+        ]
       },
       {
         "title": "7F: mini-boss",
-        "text": "Thick steam comes from behind one door: Daring Gigas (level 24) waits there. It uses physical attacks and makes itself stronger, so a Persona that resists physical attacks helps a lot. You have to beat it to go on."
+        "floors": [
+          7,
+          7
+        ],
+        "do": [
+          "Thick steam comes from behind one door: Daring Gigas (level 24) waits there.",
+          "It uses physical attacks and makes itself stronger, so a Persona that resists physical attacks helps a lot.",
+          "You have to beat it to go on."
+        ]
       },
       {
         "title": "8F to 10F",
-        "text": "Random floors. Heal up before 11F."
+        "floors": [
+          8,
+          10
+        ],
+        "do": [
+          "Random floors.",
+          "Heal up before 11F."
+        ]
       },
       {
         "title": "11F: boss",
-        "text": "Shadow Kanji (level 25) has two helpers. Take out Nice Guy first; Tough Guy is much less dangerous. The boss uses Electricity, so keep Yosuke safe."
+        "floors": [
+          11,
+          11
+        ],
+        "do": [
+          "Shadow Kanji (level 25) has two helpers.",
+          "Take out Nice Guy first; Tough Guy is much less dangerous.",
+          "The boss uses Electricity, so keep Yosuke safe."
+        ]
       },
       {
         "title": "Come back: optional boss on 11F",
-        "text": "Once Kanji is safe, Intolerant Officer (level 27) appears on 11F. It is weak to Electricity. Your reward is the Iron Plate."
+        "floors": [
+          11,
+          11
+        ],
+        "do": [
+          "Once Kanji is safe, Intolerant Officer (level 27) appears on 11F.",
+          "It is weak to Electricity.",
+          "Your reward is the Iron Plate."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "3F, chest",
         "what": "Battle Camisole",
-        "note": "Armour for the girls. It may need a Chest Key, guides disagree."
+        "note": "Armour for the girls. It may need a Chest Key, guides disagree.",
+        "kind": "locked"
       },
       {
         "where": "3F, chest",
-        "what": "3 Chest Keys"
+        "what": "3 Chest Keys",
+        "kind": "chest"
       },
       {
         "where": "7F, from Daring Gigas",
         "what": "Bathhouse Key",
-        "note": "In Golden it opens a locked door on 3F."
+        "note": "In Golden it opens a locked door on 3F.",
+        "kind": "locked"
       },
       {
         "where": "11F, stage",
         "what": "Iron Plate",
-        "note": "Kanji's weapon, +2 Magic. Only after you beat Intolerant Officer."
+        "note": "Kanji's weapon, +2 Magic. Only after you beat Intolerant Officer.",
+        "kind": "item"
       },
       {
         "where": "Locked chests, for example on 4F",
         "what": "Kintabi Gusoku",
-        "note": "Chie's weapon. Needs a Chest Key."
+        "note": "Chie's weapon. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example on 7F",
         "what": "Jingi Fundoshi",
-        "note": "Armour for the boys, +10 HP. Needs a Chest Key."
+        "note": "Armour for the boys, +10 HP. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example on 6F and 9F",
         "what": "Steel Panier",
-        "note": "Armour for the girls, +20 SP. Needs a Chest Key."
+        "note": "Armour for the girls, +20 SP. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
@@ -193,63 +304,120 @@
     "steps": [
       {
         "title": "In town, 6/24",
-        "text": "Talk to the student on the 2nd floor of the Practice Building, to the grandmother at Marukyu Tofu and to the man on the Samegawa riverbank."
+        "do": [
+          "Talk to the student on the 2nd floor of the Practice Building, to the grandmother at Marukyu Tofu and to the man on the Samegawa riverbank."
+        ],
+        "puzzles": [
+          {
+            "where": "7F, sealed curtain",
+            "answer": [
+              "The lights go out and one curtain is closed.",
+              "Go on through the dark until you meet Amorous Snake.",
+              "Once you beat it the way is open."
+            ]
+          }
+        ]
       },
       {
         "title": "In town, 6/25",
-        "text": "Talk to the photographer on the Samegawa riverbank and swap information with him. The dungeon opens the same day."
+        "do": [
+          "Talk to the photographer on the Samegawa riverbank and swap information with him.",
+          "The dungeon opens the same day."
+        ]
       },
       {
         "title": "1F to 6F",
-        "text": "Random floors. Find the stairs."
+        "floors": [
+          1,
+          6
+        ],
+        "do": [
+          "Random floors.",
+          "Find the stairs."
+        ]
       },
       {
         "title": "7F: mini-boss in the dark",
-        "text": "The lights go out here. Amorous Snake (level 33) is weak to Fire and poisons the party."
+        "floors": [
+          7,
+          7
+        ],
+        "do": [
+          "The lights go out here.",
+          "Amorous Snake (level 33) is weak to Fire and poisons the party."
+        ]
       },
       {
         "title": "8F to 10F",
-        "text": "Random floors. Heal up before 11F: two boss fights follow without a break."
+        "floors": [
+          8,
+          10
+        ],
+        "do": [
+          "Random floors.",
+          "Heal up before 11F: two boss fights follow without a break."
+        ]
       },
       {
         "title": "11F: first boss",
-        "text": "Shadow Rise (level 35) has no weakness. Near the end nothing hits her any more: guard for three turns and the fight is over."
+        "floors": [
+          11,
+          11
+        ],
+        "do": [
+          "Shadow Rise (level 35) has no weakness.",
+          "Near the end nothing hits her any more: guard for three turns and the fight is over."
+        ]
       },
       {
         "title": "11F: second boss",
-        "text": "Shadow Teddie (level 35) follows at once, but your HP is refilled first. He uses Ice and physical attacks. Guard before his big attack."
+        "floors": [
+          11,
+          11
+        ],
+        "do": [
+          "Shadow Teddie (level 35) follows at once, but your HP is refilled first.",
+          "He uses Ice and physical attacks.",
+          "Guard before his big attack."
+        ]
       },
       {
         "title": "Come back: optional boss on 11F",
-        "text": "After the rescue, Momentary Child (level 37) appears on 11F. It is weak to Ice. Your reward is the Bear Claw."
+        "floors": [
+          11,
+          11
+        ],
+        "do": [
+          "After the rescue, Momentary Child (level 37) appears on 11F.",
+          "It is weak to Ice.",
+          "Your reward is the Bear Claw."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "11F, behind the stage",
         "what": "Bear Claw",
-        "note": "Teddie's weapon. Only after you beat Momentary Child."
+        "note": "Teddie's weapon. Only after you beat Momentary Child.",
+        "kind": "item"
       },
       {
         "where": "Locked chests",
         "what": "Harlot's Mercy",
-        "note": "Yukiko's weapon. Needs a Chest Key."
+        "note": "Yukiko's weapon. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Armada Bustier",
-        "note": "Armour for the girls, +5 Magic. Needs a Chest Key."
+        "note": "Armour for the girls, +5 Magic. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Purple Suit",
-        "note": "Armour for the boys that sometimes strikes back at physical attacks. Needs a Chest Key."
-      }
-    ],
-    "puzzles": [
-      {
-        "where": "7F, sealed curtain",
-        "answer": "The lights go out and one curtain is closed. Go on through the dark until you meet Amorous Snake. Once you beat it the way is open."
+        "note": "Armour for the boys that sometimes strikes back at physical attacks. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
@@ -271,85 +439,134 @@
     "steps": [
       {
         "title": "In town, 7/27",
-        "text": "Talk to Kanji at the Samegawa riverbank and to Dojima in the Shopping District."
+        "do": [
+          "Talk to Kanji at the Samegawa riverbank and to Dojima in the Shopping District."
+        ],
+        "puzzles": [
+          {
+            "where": "Chapter 3",
+            "answer": [
+              "It looks like a dead end.",
+              "Some spots on the floor move you to another place, and some of those carry you forward, so keep trying them."
+            ]
+          },
+          {
+            "where": "Chapter 7",
+            "answer": [
+              "The crossroads can turn you round.",
+              "Do not run through the middle, and check your direction after each one."
+            ]
+          },
+          {
+            "where": "Chapter 7, mini-boss",
+            "answer": [
+              "Killing Hand waits at the back behind an ornate door.",
+              "The chest just behind it holds the Orb of Darkness."
+            ]
+          },
+          {
+            "where": "Last chapter, sealed door",
+            "answer": [
+              "The Orb of Darkness opens it."
+            ]
+          }
+        ]
       },
       {
         "title": "In town, 7/28",
-        "text": "Talk to Adachi at Junes and say that you will tell Dojima. Then go to Souzai Daigaku in the Shopping District, North."
+        "do": [
+          "Talk to Adachi at Junes and say that you will tell Dojima.",
+          "Then go to Souzai Daigaku in the Shopping District, North."
+        ]
       },
       {
         "title": "In town, 7/29",
-        "text": "Talk to the person in front of the tofu shop in the Shopping District, South. The dungeon opens after that."
+        "do": [
+          "Talk to the person in front of the tofu shop in the Shopping District, South.",
+          "The dungeon opens after that."
+        ]
       },
       {
         "title": "Chapters 1 to 6",
-        "text": "Find the stairs on each floor. Chapter 3 has a trick, see the answers below."
+        "floors": [
+          1,
+          6
+        ],
+        "do": [
+          "Find the stairs on each floor.",
+          "Chapter 3 has a trick, see the answers below."
+        ]
       },
       {
         "title": "Chapter 7: mini-boss",
-        "text": "Killing Hand (level 42) calls a helper in the first turn. Neither is very strong. Open the chest on this floor: the Orb of Darkness opens the door in the last chapter."
+        "do": [
+          "Killing Hand (level 42) calls a helper in the first turn.",
+          "Neither is very strong.",
+          "Open the chest on this floor: the Orb of Darkness opens the door in the last chapter."
+        ]
       },
       {
         "title": "Chapters 8 and 9",
-        "text": "Random floors. Heal up before the last chapter."
+        "floors": [
+          8,
+          9
+        ],
+        "do": [
+          "Random floors.",
+          "Heal up before the last chapter."
+        ]
       },
       {
         "title": "Last chapter: boss",
-        "text": "The boss (level 45) is protected by a shell that you have to break first, and it can build the shell again."
+        "do": [
+          "The boss (level 45) is protected by a shell that you have to break first, and it can build the shell again."
+        ]
       },
       {
         "title": "Come back: optional boss in the last chapter",
-        "text": "After you clear the dungeon, Escapist Soldier (level 47) appears here. It resists physical attacks, so use magic. Your reward is the Gaia Sword."
+        "do": [
+          "After you clear the dungeon, Escapist Soldier (level 47) appears here.",
+          "It resists physical attacks, so use magic.",
+          "Your reward is the Gaia Sword."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "Chapter 7, chest behind the mini-boss",
         "what": "Orb of Darkness",
-        "note": "Opens the door in the last chapter."
+        "note": "Opens the door in the last chapter.",
+        "kind": "chest"
       },
       {
         "where": "Last chapter, pile of bones",
         "what": "Gaia Sword",
-        "note": "Sword for the protagonist. Only after you beat Escapist Soldier."
+        "note": "Sword for the protagonist. Only after you beat Escapist Soldier.",
+        "kind": "item"
       },
       {
         "where": "Locked chests",
         "what": "Thief Dagger",
-        "note": "Yosuke's weapon. Needs a Chest Key."
+        "note": "Yosuke's weapon. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example in Chapter 2",
         "what": "Paladin Armor",
-        "note": "Armour for the boys. Needs a Chest Key."
+        "note": "Armour for the boys. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example in Chapter 1",
         "what": "Charm Drape",
-        "note": "Armour for the girls, +5 Endurance. Needs a Chest Key."
+        "note": "Armour for the girls, +5 Endurance. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Mage's Mark",
-        "note": "Accessory that restores 3 SP every turn. Needs a Chest Key."
-      }
-    ],
-    "puzzles": [
-      {
-        "where": "Chapter 3",
-        "answer": "It looks like a dead end. Some spots on the floor move you to another place, and some of those carry you forward, so keep trying them."
-      },
-      {
-        "where": "Chapter 7",
-        "answer": "The crossroads can turn you round. Do not run through the middle, and check your direction after each one."
-      },
-      {
-        "where": "Chapter 7, mini-boss",
-        "answer": "Killing Hand waits at the back behind an ornate door. The chest just behind it holds the Orb of Darkness."
-      },
-      {
-        "where": "Last chapter, sealed door",
-        "answer": "The Orb of Darkness opens it."
+        "note": "Accessory that restores 3 SP every turn. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
@@ -371,70 +588,101 @@
     "steps": [
       {
         "title": "In town, 9/16",
-        "text": "Talk to the girls at class 1 on the 1st floor, then to the girl in the Practice Building. Go to the policeman in the Shopping District, North, then to Chie at the Samegawa riverbank, and back to the same policeman."
+        "do": [
+          "Talk to the girls at class 1 on the 1st floor, then to the girl in the Practice Building.",
+          "Go to the policeman in the Shopping District, North, then to Chie at the Samegawa riverbank, and back to the same policeman."
+        ],
+        "puzzles": [
+          {
+            "where": "B4F and B6F",
+            "answer": [
+              "The door on B4F is locked.",
+              "Go down to B6F for the Research Card, back up to B4F for the mini-boss and the Leader Card, then through the door on B6F."
+            ]
+          }
+        ]
       },
       {
         "title": "In town, 9/17",
-        "text": "Talk to the policeman in the Shopping District, South. Choose the answer about an obsession, then the one about being treated like a child. The dungeon opens after that."
+        "do": [
+          "Talk to the policeman in the Shopping District, South.",
+          "Choose the answer about an obsession, then the one about being treated like a child.",
+          "The dungeon opens after that."
+        ]
       },
       {
         "title": "B4F and B6F: two key cards",
-        "text": "Go down to B6F first. The chest there holds the Research Card, which opens the locked door on B4F."
+        "do": [
+          "Go down to B6F first.",
+          "The chest there holds the Research Card, which opens the locked door on B4F."
+        ]
       },
       {
         "title": "B4F: mini-boss",
-        "text": "Dominating Machine (level 53) only uses physical attacks and charges up first. When it stands by, it blows itself up next, so beat it before that. The chest behind it holds the Leader Card for the door on B6F."
+        "do": [
+          "Dominating Machine (level 53) only uses physical attacks and charges up first.",
+          "When it stands by, it blows itself up next, so beat it before that.",
+          "The chest behind it holds the Leader Card for the door on B6F."
+        ]
       },
       {
         "title": "B9F: boss",
-        "text": "Shadow Naoto (level 55) uses all elements and goes for weaknesses. Bring a Persona without any."
+        "do": [
+          "Shadow Naoto (level 55) uses all elements and goes for weaknesses.",
+          "Bring a Persona without any."
+        ]
       },
       {
         "title": "Come back: optional boss",
-        "text": "After the rescue, Extreme Vessel (level 57) appears on the lowest floor. It is weak to Wind. Your reward is Algernon."
+        "do": [
+          "After the rescue, Extreme Vessel (level 57) appears on the lowest floor.",
+          "It is weak to Wind.",
+          "Your reward is Algernon."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "B6F, chest",
         "what": "Research Card",
-        "note": "Opens the door on B4F."
+        "note": "Opens the door on B4F.",
+        "kind": "chest"
       },
       {
         "where": "B4F, chest after the mini-boss",
         "what": "Leader Card",
-        "note": "Opens the door on B6F."
+        "note": "Opens the door on B6F.",
+        "kind": "chest"
       },
       {
         "where": "B9F, operating table",
         "what": "Algernon",
-        "note": "Naoto's weapon, +5 to all stats. Only after you beat Extreme Vessel."
+        "note": "Naoto's weapon, +5 to all stats. Only after you beat Extreme Vessel.",
+        "kind": "item"
       },
       {
         "where": "Locked chests",
         "what": "Death Scudetto",
-        "note": "Kanji's weapon, +2 Luck. Needs a Chest Key."
+        "note": "Kanji's weapon, +2 Luck. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Red Battlesuit",
-        "note": "Armour for the boys, 20% less physical damage. Needs a Chest Key."
+        "note": "Armour for the boys, 20% less physical damage. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Peach Battlesuit",
-        "note": "Armour for the girls. Needs a Chest Key."
+        "note": "Armour for the girls. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Sorcerer's Mark",
-        "note": "Accessory that restores 5 SP every turn. Needs a Chest Key."
-      }
-    ],
-    "puzzles": [
-      {
-        "where": "B4F and B6F",
-        "answer": "The door on B4F is locked. Go down to B6F for the Research Card, back up to B4F for the mini-boss and the Leader Card, then through the door on B6F."
+        "note": "Accessory that restores 5 SP every turn. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
@@ -451,66 +699,110 @@
     "areaMatch": [
       "Heaven"
     ],
+    "spoiler": true,
     "summary": "Opens by itself, but the enemies are a clear step up. One or two visits.",
     "steps": [
       {
         "title": "Before you enter",
-        "text": "The dungeon opens on 11/6. No information is needed."
+        "do": [
+          "The dungeon opens on 11/6.",
+          "No information is needed."
+        ]
       },
       {
         "title": "1F to 6F",
-        "text": "Random floors. Find the way up."
+        "floors": [
+          1,
+          6
+        ],
+        "do": [
+          "Random floors.",
+          "Find the way up."
+        ]
       },
       {
         "title": "7F: mini-boss",
-        "text": "World Balance (level 63) has no weakness. It powers up first and then uses strong magic of one element."
+        "floors": [
+          7,
+          7
+        ],
+        "do": [
+          "World Balance (level 63) has no weakness.",
+          "It powers up first and then uses strong magic of one element."
+        ]
       },
       {
         "title": "8F and 9F",
-        "text": "Random floors. Heal up before 10F."
+        "floors": [
+          8,
+          9
+        ],
+        "do": [
+          "Random floors.",
+          "Heal up before 10F."
+        ]
       },
       {
         "title": "10F: boss",
-        "text": "Kunino-sagiri (level 65) strengthens itself in one element and gets weaker in another. Below half HP it takes control of your party: guard for three turns until they are back."
+        "floors": [
+          10,
+          10
+        ],
+        "do": [
+          "Kunino-sagiri (level 65) strengthens itself in one element and gets weaker in another.",
+          "Below half HP it takes control of your party: guard for three turns until they are back."
+        ]
       },
       {
         "title": "Come back: optional boss on 10F",
-        "text": "After you clear the dungeon, Lost Okina (level 67) appears on 10F. It blocks physical attacks and absorbs Ice, so use Fire, Electricity or Wind. Your reward is the Chakra Ring."
+        "floors": [
+          10,
+          10
+        ],
+        "do": [
+          "After you clear the dungeon, Lost Okina (level 67) appears on 10F.",
+          "It blocks physical attacks and absorbs Ice, so use Fire, Electricity or Wind.",
+          "Your reward is the Chakra Ring."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "10F",
         "what": "Chakra Ring",
-        "note": "Halves the SP cost of magic. Only after you beat Lost Okina."
+        "note": "Halves the SP cost of magic. Only after you beat Lost Okina.",
+        "kind": "item"
       },
       {
         "where": "Locked chests",
         "what": "Strega Claw",
-        "note": "Teddie's weapon. Needs a Chest Key."
+        "note": "Teddie's weapon. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Tsukuyomi Noshi",
-        "note": "Armour for the boys, +5 to all stats. Needs a Chest Key."
+        "note": "Armour for the boys, +5 to all stats. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Amaterasu Hitoe",
-        "note": "Armour for the girls that sometimes strikes back at physical attacks. Needs a Chest Key."
+        "note": "Armour for the girls that sometimes strikes back at physical attacks. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Eagle Eye",
-        "note": "Accessory that triples your chance to dodge physical attacks. Needs a Chest Key."
+        "note": "Accessory that triples your chance to dodge physical attacks. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
       "Missing 11/20 ends the game.",
       "Do not take party members who are weak to each other: under control of the boss they hit each other.",
       "Do not raise the attack of your whole party in the second half of the last fight. The boss keeps the bonus when it takes them over."
-    ],
-    "spoiler": true
+    ]
   },
   {
     "name": "Magatsu Inaba",
@@ -523,75 +815,104 @@
       "Magatsu Inaba",
       "Magatsu Mandala"
     ],
+    "spoiler": true,
     "summary": "A long dungeon in two parts with four bosses. Go in late, but clear it by 12/22 if you want the Christmas date.",
     "steps": [
       {
         "title": "Before you enter",
-        "text": "Finish everything you still want to do in December. Clearing this dungeon jumps to 12/24."
+        "do": [
+          "Finish everything you still want to do in December.",
+          "Clearing this dungeon jumps to 12/24."
+        ],
+        "puzzles": [
+          {
+            "where": "Magatsu Inaba, police tape",
+            "answer": [
+              "The way on is closed.",
+              "Jump into the hole in the middle of the room: it leads to Magatsu Mandala."
+            ]
+          },
+          {
+            "where": "Magatsu Mandala, World 3",
+            "answer": [
+              "Get to the end without letting the Shadows catch you.",
+              "The closed way at the end is a trap: Chaos Fuzz attacks."
+            ]
+          },
+          {
+            "where": "After World 6",
+            "answer": [
+              "Beating Envious Giant opens the closed way in Magatsu Inaba.",
+              "It leads to the last floor."
+            ]
+          }
+        ]
       },
       {
         "title": "Magatsu Mandala, World 3: mini-boss",
-        "text": "Chaos Fuzz (level 70) attacks at the end of World 3 and keeps calling helpers. Beat it and its helper in the same turn."
+        "do": [
+          "Chaos Fuzz (level 70) attacks at the end of World 3 and keeps calling helpers.",
+          "Beat it and its helper in the same turn."
+        ]
       },
       {
         "title": "Magatsu Mandala, World 6: mini-boss",
-        "text": "Envious Giant (level 75) stands in the middle of a spiral path. It uses strong Almighty magic, so keep your HP high. It resists magic: use physical attacks."
+        "do": [
+          "Envious Giant (level 75) stands in the middle of a spiral path.",
+          "It uses strong Almighty magic, so keep your HP high.",
+          "It resists magic: use physical attacks."
+        ]
       },
       {
         "title": "Last floor: two bosses",
-        "text": "Two fights follow each other (levels 73 and 75). For the first one a Persona that blocks physical attacks helps. In the second one, guard when it charges up near the end."
+        "do": [
+          "Two fights follow each other (levels 73 and 75).",
+          "For the first one a Persona that blocks physical attacks helps.",
+          "In the second one, guard when it charges up near the end."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "Locked chests",
         "what": "Magatsu Kiba",
-        "note": "Naoto's weapon, often causes Fear. Needs a Chest Key."
+        "note": "Naoto's weapon, often causes Fear. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Nubatama Suit",
-        "note": "Armour for the boys. Needs a Chest Key."
+        "note": "Armour for the boys. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Angel Skirt",
-        "note": "Armour for the girls, 20% less physical damage. Needs a Chest Key."
+        "note": "Armour for the girls, 20% less physical damage. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Rudra Ring",
-        "note": "Halves the HP cost of physical skills. Needs a Chest Key."
+        "note": "Halves the HP cost of physical skills. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Barbaric Bracers",
-        "note": "Doubles your chance to dodge. Needs a Chest Key."
+        "note": "Doubles your chance to dodge. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Wizard's Mark",
-        "note": "Accessory that restores 7 SP every turn. Needs a Chest Key."
-      }
-    ],
-    "puzzles": [
-      {
-        "where": "Magatsu Inaba, police tape",
-        "answer": "The way on is closed. Jump into the hole in the middle of the room: it leads to Magatsu Mandala."
-      },
-      {
-        "where": "Magatsu Mandala, World 3",
-        "answer": "Get to the end without letting the Shadows catch you. The closed way at the end is a trap: Chaos Fuzz attacks."
-      },
-      {
-        "where": "After World 6",
-        "answer": "Beating Envious Giant opens the closed way in Magatsu Inaba. It leads to the last floor."
+        "note": "Accessory that restores 7 SP every turn. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
       "Clear it by 12/22 to keep the Christmas date. Missing 12/24 ends the game."
-    ],
-    "spoiler": true
+    ]
   },
   {
     "name": "Yomotsu Hirasaka",
@@ -603,69 +924,93 @@
     "areaMatch": [
       "Yomotsu Hirasaka"
     ],
+    "spoiler": true,
     "summary": "The last dungeon, easy to miss: it only opens if you do the right things on 3/20. Everything happens on that one day.",
     "steps": [
       {
         "title": "Say goodbye",
-        "text": "On 3/20 visit everyone whose link you have finished."
+        "do": [
+          "On 3/20 visit everyone whose link you have finished."
+        ]
       },
       {
         "title": "Do not go home",
-        "text": "When the game asks if you want to go home, say no. Go to the food court at Junes, say no when you can leave, and look at the lift."
+        "do": [
+          "When the game asks if you want to go home, say no.",
+          "Go to the food court at Junes, say no when you can leave, and look at the lift."
+        ]
       },
       {
         "title": "Look for the answer",
-        "text": "Talk to Dojima at the Samegawa riverbank, then go to the Velvet Room."
+        "do": [
+          "Talk to Dojima at the Samegawa riverbank, then go to the Velvet Room."
+        ]
       },
       {
         "title": "Shopping District, South",
-        "text": "Talk to the attendant at the gas station and keep asking until you get the truth. You cannot spoil it with a wrong answer. The dungeon opens after that."
+        "do": [
+          "Talk to the attendant at the gas station and keep asking until you get the truth.",
+          "You cannot spoil it with a wrong answer.",
+          "The dungeon opens after that."
+        ]
       },
       {
         "title": "The climb",
-        "text": "Two mini-bosses stand on the way: Neo Minotaur (level 78) behind a door on floor 3 and Sleeping Table (level 82) on floor 6. Neither has a weakness."
+        "do": [
+          "Two mini-bosses stand on the way: Neo Minotaur (level 78) behind a door on floor 3 and Sleeping Table (level 82) on floor 6.",
+          "Neither has a weakness."
+        ]
       },
       {
         "title": "Last floor",
-        "text": "Two fights in a row on floor 9, both level 90. Be around level 85. When the last boss seems to beat you, the story goes on: use the only skill you have left."
+        "do": [
+          "Two fights in a row on floor 9, both level 90.",
+          "Be around level 85.",
+          "When the last boss seems to beat you, the story goes on: use the only skill you have left."
+        ]
       }
     ],
-    "treasure": [
+    "loot": [
       {
         "where": "Locked chests, for example on 5F",
         "what": "Tsubaki-Otoshi",
-        "note": "Sword for the protagonist, more critical hits. Needs a Chest Key."
+        "note": "Sword for the protagonist, more critical hits. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example on 3F and 5F",
         "what": "Sonidori Wear",
-        "note": "Armour for the boys, +100 SP. Needs a Chest Key."
+        "note": "Armour for the boys, +100 SP. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Uzume Robe",
-        "note": "Armour for the girls, +100 HP. Needs a Chest Key."
+        "note": "Armour for the girls, +100 HP. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "Chakra Ring",
-        "note": "Halves the SP cost of magic. Needs a Chest Key."
+        "note": "Halves the SP cost of magic. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests",
         "what": "God's Love",
-        "note": "+10 to all stats. Needs a Chest Key."
+        "note": "+10 to all stats. Needs a Chest Key.",
+        "kind": "locked"
       },
       {
         "where": "Locked chests, for example on 2F",
         "what": "Rudra Ring",
-        "note": "Halves the HP cost of physical skills. Needs a Chest Key."
+        "note": "Halves the HP cost of physical skills. Needs a Chest Key.",
+        "kind": "locked"
       }
     ],
     "tips": [
       "Make a separate save before 3/20. If you go home, the game ends there.",
       "Once inside you can only go back for the weapon shop and the item shop, not for anything else."
-    ],
-    "spoiler": true
+    ]
   }
 ]

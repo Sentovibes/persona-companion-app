@@ -446,6 +446,24 @@ class UserPreferences(context: Context) {
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
+    // Dungeon guides - finished areas
+    fun getDungeonSteps(): Set<String> = prefs.getStringSet("dungeon_steps", emptySet()).orEmpty().toSet()
+
+    fun setDungeonSteps(keys: Collection<String>, done: Boolean) {
+        val current = getDungeonSteps()
+        val next = if (done) current + keys else current - keys.toSet()
+        if (next != current) prefs.edit().putStringSet("dungeon_steps", next).apply()
+    }
+
+    val dungeonStepsFlow: Flow<Set<String>> = callbackFlow {
+        trySend(getDungeonSteps())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "dungeon_steps") trySend(getDungeonSteps())
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
     // Day-by-Day Guide - the in-game date the player is on, per game
     fun getCurrentDays(): Map<String, String> {
         val json = prefs.getString("current_days", "{}") ?: "{}"
@@ -488,6 +506,7 @@ class UserPreferences(context: Context) {
         maxedSocialLinks = getMaxedSocialLinks(),
         socialLinkRanks = getSocialLinkRanks(),
         completedDayTasks = getCompletedDayTasks(),
+        dungeonSteps = getDungeonSteps(),
         currentDays = getCurrentDays()
     )
 
@@ -499,6 +518,7 @@ class UserPreferences(context: Context) {
         .putStringSet("maxed_social_links", progress.maxedSocialLinks)
         .putString("social_link_ranks", gson.toJson(progress.socialLinkRanks))
         .putStringSet("completed_day_tasks", progress.completedDayTasks)
+        .putStringSet("dungeon_steps", progress.dungeonSteps)
         .putString("current_days", gson.toJson(progress.currentDays))
         .commit()
 

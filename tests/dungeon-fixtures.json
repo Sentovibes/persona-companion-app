@@ -24,6 +24,84 @@
    "No weakness"
   ],
   "best": "Wind hits 4 of 8 enemies, Ice 4, Fire 3, Elec 2",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Ice"
+  ],
+  "level": 5,
+  "day": "4/21",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3fes|thebel-block|opening",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|thebel-block|2f-to-5f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara"
+    ]
+   },
+   {
+    "key": "p3fes|thebel-block|6f-to-10f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3fes|thebel-block|11f-to-14f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3fes|thebel-block|15f-and-16f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3fes|thebel-block|old-document-01-4-30-to-5-7",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3fes|thebel-block|before-the-full-moon-on-5-9",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 11 days",
    "4/18": "Opens in 3 days",
@@ -81,6 +159,105 @@
    "No weakness"
   ],
   "best": "Elec hits 8 of 26 enemies, Ice 7, Wind 5, Fire 5",
+  "attacks": [
+   "Pierce",
+   "Strike",
+   "Slash"
+  ],
+  "level": 18,
+  "day": "5/10",
+  "loot": 12,
+  "steps": [
+   {
+    "key": "p3fes|arqa-block|first-half-17f-to-40f-from-5-10",
+    "shadows": [
+     "Treasure Hand",
+     "Black Raven",
+     "Grieving Tiara",
+     "Heat Balance",
+     "Wild Beast",
+     "Frivolous Maya",
+     "Laughing Table",
+     "Soul Dancer",
+     "Phantom Mage",
+     "Dancing Hand",
+     "Venus Eagle",
+     "Bestial Wheel",
+     "Spurious Book",
+     "Vicious Raven"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|25f",
+    "shadows": [
+     "Treasure Hand",
+     "Soul Dancer",
+     "Bestial Wheel"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|36f",
+    "shadows": [
+     "Treasure Hand",
+     "Laughing Table",
+     "Soul Dancer",
+     "Dancing Hand",
+     "Venus Eagle",
+     "Bestial Wheel",
+     "Spurious Book",
+     "Vicious Raven"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|old-document-02-5-10-to-6-6",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|arqa-block|before-the-full-moon-on-6-8",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|arqa-block|second-half-41f-to-64f-from-6-13",
+    "shadows": [
+     "Treasure Hand",
+     "Phantom Master",
+     "Sky Balance",
+     "Bronze Dice",
+     "Adamant Beetle",
+     "Steel Gigas",
+     "Haughty Maya",
+     "Jealous Cupid",
+     "Crying Table",
+     "Maniacal Book",
+     "Killing Hand",
+     "Dark Eagle",
+     "Enslaved Beast"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|47f",
+    "shadows": [
+     "Treasure Hand",
+     "Adamant Beetle"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|59f",
+    "shadows": [
+     "Treasure Hand",
+     "Adamant Beetle",
+     "Crying Table",
+     "Maniacal Book",
+     "Killing Hand",
+     "Dark Eagle",
+     "Enslaved Beast"
+    ]
+   },
+   {
+    "key": "p3fes|arqa-block|old-document-03-6-10-to-7-5",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 30 days",
    "4/18": "Opens in 22 days",
@@ -139,6 +316,106 @@
    "No weakness"
   ],
   "best": "Fire hits 4 of 21 enemies, Ice 4, Wind 4, Elec 3",
+  "attacks": [
+   "Pierce",
+   "Slash",
+   "Strike"
+  ],
+  "level": 33,
+  "day": "7/9",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p3fes|yabbashah-block|first-half-65f-to-89f-from-7-9",
+    "shadows": [
+     "Supreme Hand",
+     "Indolent Maya",
+     "Killer Twins",
+     "Dogmatic Tower",
+     "Lustful Snake",
+     "Silent Book",
+     "Devoted Cupid",
+     "Mach Wheel",
+     "Golden Beetle",
+     "Jupiter Eagle",
+     "Ardent Dancer",
+     "Avenger Knight"
+    ]
+   },
+   {
+    "key": "p3fes|yabbashah-block|72f",
+    "shadows": [
+     "Supreme Hand",
+     "Indolent Maya",
+     "Killer Twins",
+     "Lustful Snake",
+     "Silent Book",
+     "Mach Wheel",
+     "Avenger Knight"
+    ]
+   },
+   {
+    "key": "p3fes|yabbashah-block|85f",
+    "shadows": [
+     "Supreme Hand",
+     "Indolent Maya",
+     "Killer Twins",
+     "Lustful Snake",
+     "Silent Book",
+     "Devoted Cupid",
+     "Mach Wheel",
+     "Golden Beetle",
+     "Jupiter Eagle",
+     "Ardent Dancer",
+     "Avenger Knight"
+    ]
+   },
+   {
+    "key": "p3fes|yabbashah-block|old-document-04-7-8-to-8-4",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|yabbashah-block|before-the-full-moon-on-8-6",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|yabbashah-block|second-half-90f-to-114f-from-8-8",
+    "shadows": [
+     "Supreme Hand",
+     "Insidious Maya",
+     "Justice Sword",
+     "Ice Raven",
+     "Mind Dice",
+     "Almighty Hand",
+     "Shouting Tiara",
+     "Furious Gigas",
+     "Phantom Lord",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p3fes|yabbashah-block|98f-and-110f",
+    "shadows": [
+     "Supreme Hand",
+     "Insidious Maya",
+     "Justice Sword",
+     "Mind Dice",
+     "Almighty Hand",
+     "Shouting Tiara",
+     "Furious Gigas",
+     "Phantom Lord",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p3fes|yabbashah-block|old-document-05-8-7-to-9-3",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|yabbashah-block|before-the-full-moon-on-9-5",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 90 days",
    "4/18": "Opens in 82 days",
@@ -202,6 +479,104 @@
    "Weak to Fire"
   ],
   "best": "Wind hits 5 of 20 enemies, Dark 5, Ice 5, Elec 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Ice"
+  ],
+  "level": 48,
+  "day": "9/20",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p3fes|tziah-block|first-half-115f-to-139f-from-9-10",
+    "shadows": [
+     "Opulent Hand",
+     "Ill-fated Maya",
+     "Blue Sigil",
+     "Champion Knight",
+     "Tranquil Idol",
+     "Death Twins",
+     "Writhing Tiara",
+     "Elegant Mother",
+     "Magical Magus",
+     "Brave Wheel"
+    ]
+   },
+   {
+    "key": "p3fes|tziah-block|122f",
+    "shadows": [
+     "Opulent Hand",
+     "Ill-fated Maya",
+     "Blue Sigil",
+     "Champion Knight",
+     "Tranquil Idol"
+    ]
+   },
+   {
+    "key": "p3fes|tziah-block|135f",
+    "shadows": [
+     "Opulent Hand",
+     "Ill-fated Maya",
+     "Blue Sigil",
+     "Champion Knight",
+     "Tranquil Idol",
+     "Death Twins",
+     "Writhing Tiara",
+     "Elegant Mother",
+     "Magical Magus",
+     "Brave Wheel"
+    ]
+   },
+   {
+    "key": "p3fes|tziah-block|old-document-06-9-6-to-10-2",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|tziah-block|before-the-full-moon-on-10-4",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|tziah-block|second-half-140f-to-164f-from-10-6",
+    "shadows": [
+     "Opulent Hand",
+     "Liberating Idol",
+     "Visceral Maya",
+     "Flowing Sand",
+     "Order Giant",
+     "Death Seeker",
+     "Solid Castle",
+     "Conviction Sword",
+     "Wondrous Magus",
+     "Regal Mother",
+     "Minotaur III"
+    ]
+   },
+   {
+    "key": "p3fes|tziah-block|146f-and-160f",
+    "shadows": [
+     "Opulent Hand",
+     "Liberating Idol",
+     "Visceral Maya",
+     "Flowing Sand",
+     "Order Giant",
+     "Death Seeker",
+     "Solid Castle",
+     "Conviction Sword",
+     "Wondrous Magus",
+     "Regal Mother",
+     "Minotaur III"
+    ]
+   },
+   {
+    "key": "p3fes|tziah-block|old-document-07-10-5-to-11-1",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|tziah-block|before-the-full-moon-on-11-3",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 153 days",
    "4/18": "Opens in 145 days",
@@ -265,6 +640,76 @@
    "Weak to Light"
   ],
   "best": "Ice hits 4 of 22 enemies, Fire 4, Light 4, Wind 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Pierce"
+  ],
+  "level": 60,
+  "day": "11/6",
+  "loot": 8,
+  "steps": [
+   {
+    "key": "p3fes|harabah-block|165f-to-180f",
+    "shadows": [
+     "Luxury Hand",
+     "Imprudent Maya",
+     "Apostate Tower",
+     "Crazy Twins",
+     "Mighty Beast",
+     "Ruinous Idol"
+    ]
+   },
+   {
+    "key": "p3fes|harabah-block|181f-to-190f",
+    "shadows": [
+     "Luxury Hand",
+     "Gracious Cupid",
+     "Battle Wheel",
+     "Immoral Snake",
+     "Hell Knight",
+     "Power Castle",
+     "Red Sigil",
+     "Ruinous Idol"
+    ]
+   },
+   {
+    "key": "p3fes|harabah-block|191f-to-201f",
+    "shadows": [
+     "Luxury Hand",
+     "Angry Table",
+     "Desirous Maya",
+     "Curse Dice",
+     "Fate Seeker",
+     "Pistil Mother"
+    ]
+   },
+   {
+    "key": "p3fes|harabah-block|202f-to-211f",
+    "shadows": [
+     "Luxury Hand",
+     "Iron Dice",
+     "Judgement Sword",
+     "Perpetual Sand",
+     "Prime Magus",
+     "Stasis Giant"
+    ]
+   },
+   {
+    "key": "p3fes|harabah-block|214f",
+    "shadows": [
+     "Luxury Hand"
+    ]
+   },
+   {
+    "key": "p3fes|harabah-block|requests-by-11-30",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|harabah-block|old-document-08-11-5-to-12-29",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 210 days",
    "4/18": "Opens in 202 days",
@@ -338,6 +783,91 @@
    "No weakness"
   ],
   "best": "Fire hits 5 of 23 enemies, Ice 5, Dark 5, Elec 4",
+  "attacks": [
+   "Slash",
+   "Pierce",
+   "Strike"
+  ],
+  "level": 71,
+  "day": "1/1",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p3fes|adamah-block|before-it-opens",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|adamah-block|215f-to-228f",
+    "shadows": [
+     "Glorious Hand",
+     "Amenti Raven",
+     "Bigoted Maya",
+     "Death Dice",
+     "Green Sigil",
+     "Death Castle"
+    ]
+   },
+   {
+    "key": "p3fes|adamah-block|229f-to-244f",
+    "shadows": [
+     "Glorious Hand",
+     "Silver Dice",
+     "Light Balance",
+     "Doom Sword",
+     "Royal Dancer",
+     "Daring Gigas",
+     "Devious Maya",
+     "Infinite Sand",
+     "Minotaur II",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Harmony Giant"
+    ]
+   },
+   {
+    "key": "p3fes|adamah-block|245f-to-254f",
+    "shadows": [
+     "Glorious Hand",
+     "Devious Maya",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Minotaur I",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Noble Seeker",
+     "Harmony Giant"
+    ]
+   },
+   {
+    "key": "p3fes|adamah-block|judgement-link",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|adamah-block|before-1-31",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|adamah-block|1-31-255f-to-263f",
+    "shadows": [
+     "Devious Maya",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Minotaur I",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Noble Seeker",
+     "Harmony Giant"
+    ]
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -377,6 +907,40 @@
    "Weak to Elec"
   ],
   "best": "Fire hits 2 of 11 enemies, Ice 2, Dark 2, Light 1",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Ice"
+  ],
+  "level": 94,
+  "day": "1/1",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p3fes|monad|how-to-open-it",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|monad|preparation",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|monad|floors-1-to-5",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|monad|floors-6-to-9",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|monad|floor-10",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|monad|request-91",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -414,6 +978,47 @@
    "Weak to Wind"
   ],
   "best": "Light hits 3 of 10 enemies, Ice 3, Fire 3, Dark 2",
+  "attacks": [
+   "Pierce",
+   "Ice",
+   "Slash"
+  ],
+  "level": 28,
+  "day": "9/20",
+  "loot": 3,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-malebolge|start",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-malebolge|1f-to-7f",
+    "shadows": [
+     "Spurious Book",
+     "Corrupt Tower",
+     "Insidious Maya",
+     "Justice Sword",
+     "Magic Hand",
+     "Vicious Raven",
+     "Wild Beast",
+     "Sky Balance",
+     "Stoic Snake",
+     "Creation Relic"
+    ]
+   },
+   {
+    "key": "p3fes|the-answer-malebolge|boss-on-8f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-malebolge|9f-to-14f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-malebolge|15f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -457,6 +1062,53 @@
    "No weakness"
   ],
   "best": "Wind hits 4 of 16 enemies, Ice 3, Fire 3, Dark 3",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Ice"
+  ],
+  "level": 35,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-cocytus|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-cocytus|1f-to-8f",
+    "shadows": [
+     "Muttering Tiara",
+     "Obsessed Cupid",
+     "Laughing Table",
+     "Trance Twins",
+     "Venus Eagle",
+     "Curse Dice",
+     "Elegant Mother",
+     "Tranquil Idol",
+     "Imprudent Maya",
+     "Avenger Knight",
+     "Dancing Hand",
+     "Maniacal Book",
+     "Steel Gigas",
+     "Heat Balance",
+     "Dogmatic Tower",
+     "Blue Sigil"
+    ]
+   },
+   {
+    "key": "p3fes|the-answer-cocytus|boss-on-9f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-cocytus|10f-to-14f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-cocytus|15f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -509,6 +1161,36 @@
    "No weakness"
   ],
   "best": "Wind hits 6 of 17 enemies, Ice 4, Fire 2, Light 2",
+  "attacks": [
+   "Pierce",
+   "Slash",
+   "Strike"
+  ],
+  "level": 41,
+  "day": "9/20",
+  "loot": 3,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-caina|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-caina|boss-on-7f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-caina|8f-to-13f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-caina|boss-on-14f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-caina|15f-to-20f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -570,6 +1252,61 @@
    "Weak to Elec"
   ],
   "best": "Ice hits 7 of 20 enemies, Fire 5, Elec 2, Wind 2",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Pierce"
+  ],
+  "level": 46,
+  "day": "9/20",
+  "loot": 3,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-antenora|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-antenora|1f-to-9f",
+    "shadows": [
+     "Enslaved Beast",
+     "Black Raven",
+     "Killing Hand",
+     "Killer Twins",
+     "Light Balance",
+     "Hell Knight",
+     "Killer Drive",
+     "Desirous Maya",
+     "Flowing Sand",
+     "Grieving Tiara",
+     "Liberating Idol",
+     "Minotaur IV",
+     "Dark Eagle",
+     "Phantom Master",
+     "Death Seeker",
+     "Prime Magus",
+     "Death Dice",
+     "Red Sigil",
+     "Regal Mother",
+     "Stasis Giant"
+    ]
+   },
+   {
+    "key": "p3fes|the-answer-antenora|boss-on-10f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-antenora|11f-to-19f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-antenora|boss-on-20f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-antenora|21f-to-25f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -625,6 +1362,36 @@
    "No weakness"
   ],
   "best": "Elec hits 5 of 20 enemies, Ice 3, Dark 3, Fire 3",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Slash"
+  ],
+  "level": 55,
+  "day": "9/20",
+  "loot": 2,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-ptolomea|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-ptolomea|boss-on-8f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-ptolomea|9f-to-16f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-ptolomea|boss-on-17f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-ptolomea|18f-to-25f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -681,6 +1448,40 @@
    "No weakness"
   ],
   "best": "Wind hits 5 of 23 enemies, Ice 5, Light 5, Dark 3",
+  "attacks": [
+   "Slash",
+   "Strike",
+   "Pierce"
+  ],
+  "level": 61,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-judecca|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-judecca|boss-on-8f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-judecca|order-on-8f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-judecca|9f-to-16f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-judecca|boss-on-17f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-judecca|18f-to-25f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -752,6 +1553,40 @@
    "No weakness"
   ],
   "best": "Dark hits 6 of 29 enemies, Fire 5, Elec 3, Strike 3",
+  "attacks": [
+   "Slash",
+   "Pierce",
+   "Strike"
+  ],
+  "level": 81,
+  "day": "9/20",
+  "loot": 5,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-empyrean|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-empyrean|boss-on-9f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-empyrean|boss-on-19f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-empyrean|20f-to-26f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-empyrean|before-27f",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-empyrean|boss-on-27f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -788,6 +1623,40 @@
    "No weakness"
   ],
   "best": "",
+  "attacks": [],
+  "level": 78,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|preparation",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|all-three-fights",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|first-fight-akihiko-and-ken",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|second-fight-junpei-and-koromaru",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|third-fight-yukari-and-mitsuru",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|the-last-boss",
+    "shadows": []
+   },
+   {
+    "key": "p3fes|the-answer-colosseo-purgatorio-and-the-final-fight|dark-embrace",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -825,6 +1694,84 @@
    "No weakness"
   ],
   "best": "Wind hits 4 of 8 enemies, Ice 4, Fire 3, Elec 2",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Ice"
+  ],
+  "level": 5,
+  "day": "4/22",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p3p|thebel-block|opening",
+    "shadows": []
+   },
+   {
+    "key": "p3p|thebel-block|2f-to-5f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara"
+    ]
+   },
+   {
+    "key": "p3p|thebel-block|6f-to-10f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3p|thebel-block|11f-to-14f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3p|thebel-block|15f-and-16f",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3p|thebel-block|old-document-01-4-30-to-5-7",
+    "shadows": [
+     "Wealth Hand",
+     "Cowardly Maya",
+     "Merciful Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p3p|thebel-block|before-the-full-moon-on-5-9",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 12 days",
    "4/18": "Opens in 4 days",
@@ -882,6 +1829,98 @@
    "No weakness"
   ],
   "best": "Elec hits 8 of 26 enemies, Ice 7, Wind 5, Fire 5",
+  "attacks": [
+   "Pierce",
+   "Strike",
+   "Slash"
+  ],
+  "level": 18,
+  "day": "5/10",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3p|arqa-block|first-half-17f-to-40f-from-5-10",
+    "shadows": [
+     "Treasure Hand",
+     "Black Raven",
+     "Grieving Tiara",
+     "Heat Balance",
+     "Wild Beast",
+     "Frivolous Maya",
+     "Laughing Table",
+     "Soul Dancer",
+     "Phantom Mage",
+     "Dancing Hand",
+     "Venus Eagle",
+     "Bestial Wheel",
+     "Spurious Book",
+     "Vicious Raven"
+    ]
+   },
+   {
+    "key": "p3p|arqa-block|25f-and-36f",
+    "shadows": [
+     "Treasure Hand",
+     "Laughing Table",
+     "Soul Dancer",
+     "Dancing Hand",
+     "Venus Eagle",
+     "Bestial Wheel",
+     "Spurious Book",
+     "Vicious Raven"
+    ]
+   },
+   {
+    "key": "p3p|arqa-block|old-document-02-5-10-to-6-6",
+    "shadows": []
+   },
+   {
+    "key": "p3p|arqa-block|before-the-full-moon-on-6-8",
+    "shadows": []
+   },
+   {
+    "key": "p3p|arqa-block|second-half-41f-to-64f-from-6-13",
+    "shadows": [
+     "Treasure Hand",
+     "Phantom Master",
+     "Sky Balance",
+     "Bronze Dice",
+     "Adamant Beetle",
+     "Steel Gigas",
+     "Haughty Maya",
+     "Jealous Cupid",
+     "Crying Table",
+     "Maniacal Book",
+     "Killing Hand",
+     "Dark Eagle",
+     "Enslaved Beast"
+    ]
+   },
+   {
+    "key": "p3p|arqa-block|47f-and-59f",
+    "shadows": [
+     "Treasure Hand",
+     "Adamant Beetle",
+     "Crying Table",
+     "Maniacal Book",
+     "Killing Hand",
+     "Dark Eagle",
+     "Enslaved Beast"
+    ]
+   },
+   {
+    "key": "p3p|arqa-block|old-document-03-6-13-to-7-5",
+    "shadows": []
+   },
+   {
+    "key": "p3p|arqa-block|missing-people-until-7-6",
+    "shadows": []
+   },
+   {
+    "key": "p3p|arqa-block|before-the-full-moon-on-7-7",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 30 days",
    "4/18": "Opens in 22 days",
@@ -940,6 +1979,102 @@
    "No weakness"
   ],
   "best": "Fire hits 4 of 21 enemies, Ice 4, Wind 4, Elec 3",
+  "attacks": [
+   "Pierce",
+   "Slash",
+   "Strike"
+  ],
+  "level": 33,
+  "day": "7/9",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3p|yabbashah-block|first-half-65f-to-89f",
+    "shadows": [
+     "Supreme Hand",
+     "Indolent Maya",
+     "Killer Twins",
+     "Dogmatic Tower",
+     "Lustful Snake",
+     "Silent Book",
+     "Devoted Cupid",
+     "Mach Wheel",
+     "Golden Beetle",
+     "Jupiter Eagle",
+     "Ardent Dancer",
+     "Avenger Knight"
+    ]
+   },
+   {
+    "key": "p3p|yabbashah-block|72f-and-85f",
+    "shadows": [
+     "Supreme Hand",
+     "Indolent Maya",
+     "Killer Twins",
+     "Lustful Snake",
+     "Silent Book",
+     "Devoted Cupid",
+     "Mach Wheel",
+     "Golden Beetle",
+     "Jupiter Eagle",
+     "Ardent Dancer",
+     "Avenger Knight"
+    ]
+   },
+   {
+    "key": "p3p|yabbashah-block|old-document-04-7-8-to-8-4",
+    "shadows": []
+   },
+   {
+    "key": "p3p|yabbashah-block|missing-people-8-3-to-8-5",
+    "shadows": []
+   },
+   {
+    "key": "p3p|yabbashah-block|before-the-full-moon-on-8-6",
+    "shadows": []
+   },
+   {
+    "key": "p3p|yabbashah-block|second-half-90f-to-114f-from-8-8",
+    "shadows": [
+     "Supreme Hand",
+     "Insidious Maya",
+     "Justice Sword",
+     "Ice Raven",
+     "Mind Dice",
+     "Almighty Hand",
+     "Shouting Tiara",
+     "Furious Gigas",
+     "Phantom Lord",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p3p|yabbashah-block|98f-and-110f",
+    "shadows": [
+     "Supreme Hand",
+     "Insidious Maya",
+     "Justice Sword",
+     "Mind Dice",
+     "Almighty Hand",
+     "Shouting Tiara",
+     "Furious Gigas",
+     "Phantom Lord",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p3p|yabbashah-block|old-document-05-8-7-to-9-3",
+    "shadows": []
+   },
+   {
+    "key": "p3p|yabbashah-block|missing-people-until-9-4",
+    "shadows": []
+   },
+   {
+    "key": "p3p|yabbashah-block|before-the-full-moon-on-9-5",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 90 days",
    "4/18": "Opens in 82 days",
@@ -1003,6 +2138,102 @@
    "Weak to Fire"
   ],
   "best": "Wind hits 5 of 20 enemies, Dark 5, Ice 5, Elec 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Ice"
+  ],
+  "level": 48,
+  "day": "9/20",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3p|tziah-block|first-half-115f-to-139f-from-9-10",
+    "shadows": [
+     "Opulent Hand",
+     "Ill-fated Maya",
+     "Blue Sigil",
+     "Champion Knight",
+     "Tranquil Idol",
+     "Death Twins",
+     "Writhing Tiara",
+     "Elegant Mother",
+     "Magical Magus",
+     "Brave Wheel"
+    ]
+   },
+   {
+    "key": "p3p|tziah-block|122f-and-135f",
+    "shadows": [
+     "Opulent Hand",
+     "Ill-fated Maya",
+     "Blue Sigil",
+     "Champion Knight",
+     "Tranquil Idol",
+     "Death Twins",
+     "Writhing Tiara",
+     "Elegant Mother",
+     "Magical Magus",
+     "Brave Wheel"
+    ]
+   },
+   {
+    "key": "p3p|tziah-block|old-document-06-9-6-to-10-2",
+    "shadows": []
+   },
+   {
+    "key": "p3p|tziah-block|missing-people-9-12-to-10-3",
+    "shadows": []
+   },
+   {
+    "key": "p3p|tziah-block|before-the-full-moon-on-10-4",
+    "shadows": []
+   },
+   {
+    "key": "p3p|tziah-block|second-half-140f-to-164f-from-10-6",
+    "shadows": [
+     "Opulent Hand",
+     "Liberating Idol",
+     "Visceral Maya",
+     "Flowing Sand",
+     "Order Giant",
+     "Death Seeker",
+     "Solid Castle",
+     "Conviction Sword",
+     "Wondrous Magus",
+     "Regal Mother",
+     "Minotaur III"
+    ]
+   },
+   {
+    "key": "p3p|tziah-block|146f-and-160f",
+    "shadows": [
+     "Opulent Hand",
+     "Liberating Idol",
+     "Visceral Maya",
+     "Flowing Sand",
+     "Order Giant",
+     "Death Seeker",
+     "Solid Castle",
+     "Conviction Sword",
+     "Wondrous Magus",
+     "Regal Mother",
+     "Minotaur III"
+    ]
+   },
+   {
+    "key": "p3p|tziah-block|old-document-07-10-5-to-11-1",
+    "shadows": []
+   },
+   {
+    "key": "p3p|tziah-block|missing-people-10-21-to-11-2",
+    "shadows": []
+   },
+   {
+    "key": "p3p|tziah-block|before-the-full-moon-on-11-3",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 153 days",
    "4/18": "Opens in 145 days",
@@ -1066,6 +2297,72 @@
    "Weak to Light"
   ],
   "best": "Ice hits 4 of 22 enemies, Fire 4, Light 4, Wind 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Pierce"
+  ],
+  "level": 60,
+  "day": "11/6",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3p|harabah-block|165f-to-180f",
+    "shadows": [
+     "Luxury Hand",
+     "Imprudent Maya",
+     "Apostate Tower",
+     "Crazy Twins",
+     "Mighty Beast",
+     "Ruinous Idol"
+    ]
+   },
+   {
+    "key": "p3p|harabah-block|181f-to-201f",
+    "shadows": [
+     "Luxury Hand",
+     "Gracious Cupid",
+     "Battle Wheel",
+     "Immoral Snake",
+     "Hell Knight",
+     "Angry Table",
+     "Desirous Maya",
+     "Power Castle",
+     "Red Sigil",
+     "Curse Dice",
+     "Fate Seeker",
+     "Pistil Mother",
+     "Ruinous Idol"
+    ]
+   },
+   {
+    "key": "p3p|harabah-block|202f-to-214f",
+    "shadows": [
+     "Luxury Hand",
+     "Iron Dice",
+     "Judgement Sword",
+     "Perpetual Sand",
+     "Prime Magus",
+     "Stasis Giant"
+    ]
+   },
+   {
+    "key": "p3p|harabah-block|missing-people-11-27-or-11-28-to-12-1",
+    "shadows": []
+   },
+   {
+    "key": "p3p|harabah-block|requests-by-11-30",
+    "shadows": []
+   },
+   {
+    "key": "p3p|harabah-block|missing-person-12-22-to-12-30",
+    "shadows": []
+   },
+   {
+    "key": "p3p|harabah-block|old-document-08-11-5-to-12-29",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 210 days",
    "4/18": "Opens in 202 days",
@@ -1139,6 +2436,95 @@
    "No weakness"
   ],
   "best": "Fire hits 5 of 23 enemies, Ice 5, Dark 5, Elec 4",
+  "attacks": [
+   "Slash",
+   "Pierce",
+   "Strike"
+  ],
+  "level": 71,
+  "day": "1/1",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p3p|adamah-block|before-it-opens",
+    "shadows": []
+   },
+   {
+    "key": "p3p|adamah-block|215f-to-228f",
+    "shadows": [
+     "Glorious Hand",
+     "Amenti Raven",
+     "Bigoted Maya",
+     "Death Dice",
+     "Green Sigil",
+     "Death Castle"
+    ]
+   },
+   {
+    "key": "p3p|adamah-block|229f-to-244f",
+    "shadows": [
+     "Glorious Hand",
+     "Silver Dice",
+     "Light Balance",
+     "Doom Sword",
+     "Royal Dancer",
+     "Daring Gigas",
+     "Devious Maya",
+     "Infinite Sand",
+     "Minotaur II",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Harmony Giant"
+    ]
+   },
+   {
+    "key": "p3p|adamah-block|245f-to-254f",
+    "shadows": [
+     "Glorious Hand",
+     "Devious Maya",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Minotaur I",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Noble Seeker",
+     "Harmony Giant"
+    ]
+   },
+   {
+    "key": "p3p|adamah-block|missing-people-1-15-to-1-30",
+    "shadows": []
+   },
+   {
+    "key": "p3p|adamah-block|judgement-link",
+    "shadows": []
+   },
+   {
+    "key": "p3p|adamah-block|before-1-31",
+    "shadows": []
+   },
+   {
+    "key": "p3p|adamah-block|1-31-255f-to-263f",
+    "shadows": [
+     "Devious Maya",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Platinum Dice",
+     "Eternal Eagle",
+     "Minotaur I",
+     "Carnal Snake",
+     "Nemean Beast",
+     "Noble Seeker",
+     "Harmony Giant"
+    ]
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -1176,6 +2562,40 @@
    "No weakness"
   ],
   "best": "Fire hits 2 of 12 enemies, Ice 2, Dark 2, Elec 2",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Slash"
+  ],
+  "level": 94,
+  "day": "1/1",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3p|monad|how-to-open-it",
+    "shadows": []
+   },
+   {
+    "key": "p3p|monad|preparation",
+    "shadows": []
+   },
+   {
+    "key": "p3p|monad|floors-1-to-5",
+    "shadows": []
+   },
+   {
+    "key": "p3p|monad|floors-6-to-9",
+    "shadows": []
+   },
+   {
+    "key": "p3p|monad|floor-10",
+    "shadows": []
+   },
+   {
+    "key": "p3p|monad|request-72",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -1226,6 +2646,48 @@
    "No weakness"
   ],
   "best": "",
+  "attacks": [],
+  "level": 80,
+  "day": "1/1",
+  "loot": 13,
+  "steps": [
+   {
+    "key": "p3p|vision-quest|where-it-is",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|rematch-doors-easy-half",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|rematch-doors-hard-half",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|hermit-door",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|armageddon-from-the-hanged-man-door",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|trial-doors",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|the-last-door-margaret",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|rules-against-margaret",
+    "shadows": []
+   },
+   {
+    "key": "p3p|vision-quest|beating-margaret",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -1265,6 +2727,112 @@
    "Weak to Elec"
   ],
   "best": "Fire hits 2 of 8 enemies, Ice 2, Wind 2, Slash 1",
+  "attacks": [
+   "Strike",
+   "Ice",
+   "Fire"
+  ],
+  "level": 6,
+  "day": "9/20",
+  "loot": 16,
+  "steps": [
+   {
+    "key": "p3r|thebel-block|before-the-first-climb-4-20-and-4-21",
+    "shadows": [
+     "Cowardly Maya",
+     "Merciless Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle",
+     "Wealth Hand"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|1f-entrance",
+    "shadows": []
+   },
+   {
+    "key": "p3r|thebel-block|2f-to-4f",
+    "shadows": [
+     "Cowardly Maya",
+     "Merciless Maya",
+     "Muttering Tiara"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|5f-first-gatekeeper",
+    "shadows": [
+     "Cowardly Maya",
+     "Merciless Maya",
+     "Muttering Tiara"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|6f-to-10f",
+    "shadows": [
+     "Cowardly Maya",
+     "Merciless Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|11f-second-gatekeeper",
+    "shadows": [
+     "Cowardly Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|12f-to-16f",
+    "shadows": [
+     "Cowardly Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle",
+     "Wealth Hand"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|17f-third-gatekeeper",
+    "shadows": [
+     "Cowardly Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle",
+     "Wealth Hand"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|18f-to-21f",
+    "shadows": [
+     "Cowardly Maya",
+     "Muttering Tiara",
+     "Magic Hand",
+     "Obsessed Cupid",
+     "Trance Twins",
+     "Grave Beetle",
+     "Wealth Hand"
+    ]
+   },
+   {
+    "key": "p3r|thebel-block|22f-barrier",
+    "shadows": []
+   },
+   {
+    "key": "p3r|thebel-block|before-the-full-moon-on-5-9",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 11 days",
    "4/18": "Opens in 3 days",
@@ -1346,6 +2914,209 @@
    "No weakness"
   ],
   "best": "Ice hits 7 of 31 enemies, Wind 6, Fire 6, Elec 6",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Ice"
+  ],
+  "level": 18,
+  "day": "5/10",
+  "loot": 47,
+  "steps": [
+   {
+    "key": "p3r|arqa-block|before-you-go-5-10",
+    "shadows": []
+   },
+   {
+    "key": "p3r|arqa-block|23f-to-27f",
+    "shadows": [
+     "Frivolous Maya",
+     "Laughing Table",
+     "Grieving Tiara",
+     "Heat Balance",
+     "Black Raven",
+     "Treasure Hand"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|28f-first-gatekeeper",
+    "shadows": [
+     "Frivolous Maya",
+     "Laughing Table",
+     "Grieving Tiara",
+     "Heat Balance",
+     "Black Raven",
+     "Treasure Hand"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|29f-to-34f",
+    "shadows": [
+     "Frivolous Maya",
+     "Laughing Table",
+     "Grieving Tiara",
+     "Heat Balance",
+     "Black Raven",
+     "Corrupt Tower",
+     "Spurious Book",
+     "Treasure Hand",
+     "Wild Beast",
+     "Steel Gigas B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|35f-and-36f-two-gatekeepers-in-a-row",
+    "shadows": [
+     "Frivolous Maya",
+     "Grieving Tiara",
+     "Black Raven",
+     "Corrupt Tower",
+     "Spurious Book",
+     "Treasure Hand",
+     "Wild Beast"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|37f-to-41f",
+    "shadows": [
+     "Frivolous Maya",
+     "Grieving Tiara",
+     "Black Raven",
+     "Corrupt Tower",
+     "Spurious Book",
+     "Treasure Hand",
+     "Wild Beast",
+     "Dancing Hand",
+     "Phantom Mage",
+     "Soul Dancer",
+     "Venus Eagle",
+     "Enslaved Beast B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|42f-fourth-gatekeeper",
+    "shadows": []
+   },
+   {
+    "key": "p3r|arqa-block|43f-first-barrier",
+    "shadows": []
+   },
+   {
+    "key": "p3r|arqa-block|full-moon-on-6-8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|arqa-block|44f-to-46f-from-6-13",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Precious Hand",
+     "Bestial Wheel B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|47f-fifth-gatekeeper",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Precious Hand",
+     "Bestial Wheel B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|48f-to-53f-missing-person-on-50f",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Crying Table",
+     "Maniacal Book",
+     "Precious Hand",
+     "Steel Gigas",
+     "Bestial Wheel B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|54f-sixth-gatekeeper",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Crying Table",
+     "Maniacal Book",
+     "Precious Hand",
+     "Steel Gigas"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|55f-to-59f-missing-person-on-56f",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Crying Table",
+     "Maniacal Book",
+     "Precious Hand",
+     "Steel Gigas",
+     "Dark Eagle",
+     "Jealous Cupid",
+     "Adamant Beetle",
+     "Lustful Snake B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|60f-last-gatekeeper-of-the-block",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Crying Table",
+     "Maniacal Book",
+     "Precious Hand",
+     "Steel Gigas",
+     "Dark Eagle",
+     "Jealous Cupid",
+     "Adamant Beetle",
+     "Lustful Snake B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|61f-to-68f-missing-person-on-64f",
+    "shadows": [
+     "Bronze Dice",
+     "Haughty Maya",
+     "Vicious Raven",
+     "Sky Balance",
+     "Crying Table",
+     "Maniacal Book",
+     "Precious Hand",
+     "Steel Gigas",
+     "Dark Eagle",
+     "Jealous Cupid",
+     "Adamant Beetle",
+     "Killing Hand",
+     "Phantom Master",
+     "Enslaved Beast",
+     "Lustful Snake B"
+    ]
+   },
+   {
+    "key": "p3r|arqa-block|69f-second-barrier",
+    "shadows": []
+   },
+   {
+    "key": "p3r|arqa-block|last-night-7-6",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 30 days",
    "4/18": "Opens in 22 days",
@@ -1424,6 +3195,84 @@
    "No weakness"
   ],
   "best": "Dark hits 6 of 29 enemies, Pierce 5, Fire 5, Elec 5",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Ice"
+  ],
+  "level": 33,
+  "day": "7/18",
+  "loot": 2,
+  "steps": [
+   {
+    "key": "p3r|yabbashah-block|first-half-70f-to-92f",
+    "shadows": [
+     "Creation Relic",
+     "Indolent Maya",
+     "Killer Twins",
+     "Ardent Dancer",
+     "Lustful Snake",
+     "Golden Beetle",
+     "Devoted Cupid",
+     "Mach Wheel",
+     "Silent Book",
+     "Supreme Hand",
+     "Dogmatic Tower",
+     "Jupiter Eagle",
+     "Wild Drive B",
+     "Avenger Knight",
+     "Jotun of Power B"
+    ]
+   },
+   {
+    "key": "p3r|yabbashah-block|77f",
+    "shadows": [
+     "Creation Relic",
+     "Indolent Maya",
+     "Killer Twins",
+     "Ardent Dancer",
+     "Lustful Snake",
+     "Golden Beetle",
+     "Supreme Hand",
+     "Wild Drive B"
+    ]
+   },
+   {
+    "key": "p3r|yabbashah-block|90f-and-91f",
+    "shadows": []
+   },
+   {
+    "key": "p3r|yabbashah-block|missing-people-8-3-to-8-5",
+    "shadows": []
+   },
+   {
+    "key": "p3r|yabbashah-block|second-half-93f-to-118f-from-8-8",
+    "shadows": [
+     "Insidious Maya",
+     "Justice Sword",
+     "Ice Raven",
+     "Mind Dice",
+     "Wild Drive",
+     "Furious Gigas",
+     "Invaluable Hand",
+     "Shouting Tiara",
+     "Almighty Hand",
+     "Champion Knight B",
+     "Minotaur IV",
+     "Phantom Lord",
+     "Jotun of Power",
+     "Elegant Mother B"
+    ]
+   },
+   {
+    "key": "p3r|yabbashah-block|missing-people-8-19-to-9-4",
+    "shadows": []
+   },
+   {
+    "key": "p3r|yabbashah-block|before-the-full-moons-on-8-6-and-9-5",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 99 days",
    "4/18": "Opens in 91 days",
@@ -1510,6 +3359,92 @@
    "No weakness"
   ],
   "best": "Elec hits 8 of 33 enemies, Strike 7, Ice 5, Wind 4",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Slash"
+  ],
+  "level": 48,
+  "day": "9/20",
+  "loot": 3,
+  "steps": [
+   {
+    "key": "p3r|tziah-block|first-half-119f-to-144f",
+    "shadows": [
+     "Blue Sigil",
+     "Ill-Fated Maya",
+     "Death Twins",
+     "Constancy Relic",
+     "Champion Knight",
+     "Tranquil Idol",
+     "Killer Drive",
+     "Writhing Tiara",
+     "Brave Wheel",
+     "Elegant Mother",
+     "Arcane Turret",
+     "Magical Magus",
+     "Opulent Hand",
+     "Bold Checkmate",
+     "Hakurou Musha B",
+     "Order Giant B"
+    ]
+   },
+   {
+    "key": "p3r|tziah-block|125f-and-126f",
+    "shadows": [
+     "Blue Sigil",
+     "Ill-Fated Maya",
+     "Death Twins",
+     "Constancy Relic",
+     "Tranquil Idol",
+     "Opulent Hand",
+     "Bold Checkmate",
+     "Hakurou Musha B"
+    ]
+   },
+   {
+    "key": "p3r|tziah-block|missing-people-9-12-to-10-3",
+    "shadows": []
+   },
+   {
+    "key": "p3r|tziah-block|hierophant-link",
+    "shadows": []
+   },
+   {
+    "key": "p3r|tziah-block|second-half-145f-to-172f-from-10-6",
+    "shadows": [
+     "Death Seeker",
+     "Visceral Maya",
+     "Growth Relic",
+     "Liberating Idol",
+     "Flowing Sand",
+     "Hakurou Musha",
+     "Order Giant",
+     "Regal Mother",
+     "Solid Castle",
+     "Conviction Sword",
+     "Wondrous Magus",
+     "Ethereal Hand",
+     "Minotaur III",
+     "Mighty Cyclops",
+     "Reticent Checkmate",
+     "Scarlet Turret B",
+     "Ruinous Idol B"
+    ]
+   },
+   {
+    "key": "p3r|tziah-block|missing-people-10-21-to-11-2",
+    "shadows": []
+   },
+   {
+    "key": "p3r|tziah-block|hanged-man-link",
+    "shadows": []
+   },
+   {
+    "key": "p3r|tziah-block|before-the-full-moons-on-10-4-and-11-3",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 153 days",
    "4/18": "Opens in 145 days",
@@ -1595,6 +3530,102 @@
    "No weakness"
   ],
   "best": "Wind hits 7 of 36 enemies, Pierce 5, Elec 5, Fire 5",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Elec"
+  ],
+  "level": 64,
+  "day": "11/6",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p3r|harabah-block|first-half-173f-to-198f",
+    "shadows": [
+     "Crazy Twins",
+     "Imprudent Maya",
+     "Kaiden Musha",
+     "Apostate Tower",
+     "Ruinous Idol",
+     "Mighty Beast",
+     "Scarlet Turret",
+     "Gracious Cupid",
+     "Battle Wheel",
+     "Hell Knight",
+     "Immoral Snake",
+     "Luxury Hand",
+     "Power Castle",
+     "Principled Checkmate",
+     "Curse Dice B",
+     "Jotun of Blood B"
+    ]
+   },
+   {
+    "key": "p3r|harabah-block|missing-people-11-27-to-12-1",
+    "shadows": []
+   },
+   {
+    "key": "p3r|harabah-block|198f",
+    "shadows": []
+   },
+   {
+    "key": "p3r|harabah-block|second-half-199f-to-226f-from-12-10",
+    "shadows": [
+     "Desirous Maya",
+     "Red Sigil",
+     "Angry Table",
+     "Fate Seeker",
+     "Curse Dice",
+     "Pistil Mother",
+     "Judgment Sword",
+     "Perpetual Sand",
+     "Wrathful Book",
+     "Jotun of Blood",
+     "Iron Dice",
+     "Minotaur II",
+     "Prime Magus",
+     "Stasis Giant",
+     "Mad Cyclops",
+     "Miracle Hand",
+     "Slaughter Drive",
+     "Dutiful Checkmate",
+     "Daring Gigas B",
+     "Jotun of Evil B"
+    ]
+   },
+   {
+    "key": "p3r|harabah-block|218f",
+    "shadows": [
+     "Desirous Maya",
+     "Angry Table",
+     "Fate Seeker",
+     "Curse Dice",
+     "Pistil Mother",
+     "Judgment Sword",
+     "Perpetual Sand",
+     "Wrathful Book",
+     "Jotun of Blood",
+     "Iron Dice",
+     "Minotaur II",
+     "Stasis Giant",
+     "Miracle Hand",
+     "Dutiful Checkmate",
+     "Jotun of Evil B"
+    ]
+   },
+   {
+    "key": "p3r|harabah-block|missing-people-12-22-to-12-30",
+    "shadows": []
+   },
+   {
+    "key": "p3r|harabah-block|226f",
+    "shadows": []
+   },
+   {
+    "key": "p3r|harabah-block|before-12-2-and-12-31",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 210 days",
    "4/18": "Opens in 202 days",
@@ -1674,6 +3705,76 @@
    "No weakness"
   ],
   "best": "Pierce hits 6 of 27 enemies, Strike 5, Dark 4, Elec 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Fire"
+  ],
+  "level": 75,
+  "day": "1/1",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|adamah-block|227f-to-247f",
+    "shadows": [
+     "Amenti Raven",
+     "Bigoted Maya",
+     "Doom Sword",
+     "Royal Dancer",
+     "Carnal Snake",
+     "Death Dice",
+     "Light Balance",
+     "Onnen Musha",
+     "Devious Maya",
+     "Green Sigil",
+     "Infinite Sand",
+     "Death Castle",
+     "Emperor Beetle",
+     "Eternal Eagle",
+     "Glorious Hand",
+     "Divine Mother B",
+     "Final Checkmate"
+    ]
+   },
+   {
+    "key": "p3r|adamah-block|253f-to-255f",
+    "shadows": [
+     "Glorious Hand",
+     "Final Checkmate",
+     "Tenjin Musha C"
+    ]
+   },
+   {
+    "key": "p3r|adamah-block|256f",
+    "shadows": [
+     "Glorious Hand",
+     "Final Checkmate",
+     "Tenjin Musha C"
+    ]
+   },
+   {
+    "key": "p3r|adamah-block|judgement-link",
+    "shadows": []
+   },
+   {
+    "key": "p3r|adamah-block|missing-people-1-15-to-1-30",
+    "shadows": []
+   },
+   {
+    "key": "p3r|adamah-block|before-1-31",
+    "shadows": []
+   },
+   {
+    "key": "p3r|adamah-block|1-31-257f-to-the-top",
+    "shadows": [
+     "Glorious Hand",
+     "Final Checkmate",
+     "Grand Magus",
+     "Wicked Turret",
+     "Tenjin Musha C"
+    ]
+   }
+  ],
   "status": {
    "4/10": "Opens in 266 days",
    "4/18": "Opens in 258 days",
@@ -1738,6 +3839,28 @@
    "No weakness"
   ],
   "best": "",
+  "attacks": [],
+  "level": 53,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|monad-doors|how-a-door-works",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-doors|the-first-door",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-doors|do-not-leave-the-floor-first",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-doors|rewards",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 99 days",
    "4/18": "Opens in 91 days",
@@ -1841,6 +3964,44 @@
    "No weakness"
   ],
   "best": "",
+  "attacks": [],
+  "level": 66,
+  "day": "9/20",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p3r|monad-passages-and-monad-depths|91f-yabbashah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|117f-yabbashah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|143f-tziah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|171f-tziah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|197f-harabah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|225f-harabah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|255f-adamah",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-passages-and-monad-depths|deepest-room-on-255f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 99 days",
    "4/18": "Opens in 91 days",
@@ -1879,6 +4040,32 @@
    "Weak to Fire"
   ],
   "best": "Ice hits 3 of 11 enemies, Fire 3, Pierce 2, Light 2",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Wind"
+  ],
+  "level": 28,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|malebolge|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p3r|malebolge|b1-to-b7",
+    "shadows": []
+   },
+   {
+    "key": "p3r|malebolge|b8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|malebolge|b9-to-the-last-floor",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -1932,6 +4119,32 @@
    "Weak to Ice"
   ],
   "best": "Wind hits 5 of 18 enemies, Elec 4, Light 4, Slash 3",
+  "attacks": [
+   "Strike",
+   "Ice",
+   "Fire"
+  ],
+  "level": 35,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3r|cocytus|b1-to-b8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|cocytus|b9",
+    "shadows": []
+   },
+   {
+    "key": "p3r|cocytus|b10-to-b15",
+    "shadows": []
+   },
+   {
+    "key": "p3r|cocytus|monad-doors",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -1990,6 +4203,36 @@
    "No weakness"
   ],
   "best": "Ice hits 6 of 21 enemies, Wind 5, Dark 3, Fire 2",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Elec"
+  ],
+  "level": 42,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3r|caina|b1-to-b6",
+    "shadows": []
+   },
+   {
+    "key": "p3r|caina|b7",
+    "shadows": []
+   },
+   {
+    "key": "p3r|caina|b8-to-b13",
+    "shadows": []
+   },
+   {
+    "key": "p3r|caina|b14",
+    "shadows": []
+   },
+   {
+    "key": "p3r|caina|b15-to-b20",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2050,6 +4293,36 @@
    "No weakness"
   ],
   "best": "Light hits 5 of 25 enemies, Wind 5, Elec 5, Fire 4",
+  "attacks": [
+   "Strike",
+   "Dark",
+   "Slash"
+  ],
+  "level": 49,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3r|antenora|b1-to-b9",
+    "shadows": []
+   },
+   {
+    "key": "p3r|antenora|b10",
+    "shadows": []
+   },
+   {
+    "key": "p3r|antenora|b11-to-b19",
+    "shadows": []
+   },
+   {
+    "key": "p3r|antenora|b20",
+    "shadows": []
+   },
+   {
+    "key": "p3r|antenora|b21-to-b25",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2113,6 +4386,36 @@
    "Weak to Strike, Fire, Elec"
   ],
   "best": "Ice hits 4 of 24 enemies, Elec 4, Fire 4, Pierce 3",
+  "attacks": [
+   "Strike",
+   "Pierce",
+   "Fire"
+  ],
+  "level": 57,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3r|ptolomea|b1-to-b7",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b9-to-b16",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b17",
+    "shadows": []
+   },
+   {
+    "key": "p3r|ptolomea|b18-to-b25",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2178,6 +4481,36 @@
    "No weakness"
   ],
   "best": "Ice hits 5 of 26 enemies, Wind 4, Slash 3, Pierce 3",
+  "attacks": [
+   "Strike",
+   "Fire",
+   "Slash"
+  ],
+  "level": 65,
+  "day": "9/20",
+  "loot": 1,
+  "steps": [
+   {
+    "key": "p3r|judecca|b1-to-b7",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b9-to-b16",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b17",
+    "shadows": []
+   },
+   {
+    "key": "p3r|judecca|b18-to-b25",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2256,6 +4589,40 @@
    "No weakness"
   ],
   "best": "Ice hits 4 of 34 enemies, Elec 4, Fire 4, Pierce 4",
+  "attacks": [
+   "Strike",
+   "Slash",
+   "Pierce"
+  ],
+  "level": 74,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|empyrean|b1-to-b8",
+    "shadows": []
+   },
+   {
+    "key": "p3r|empyrean|b9",
+    "shadows": []
+   },
+   {
+    "key": "p3r|empyrean|b10-to-b18",
+    "shadows": []
+   },
+   {
+    "key": "p3r|empyrean|b19",
+    "shadows": []
+   },
+   {
+    "key": "p3r|empyrean|b20-to-b25",
+    "shadows": []
+   },
+   {
+    "key": "p3r|empyrean|b26",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2292,6 +4659,24 @@
    "No weakness"
   ],
   "best": "",
+  "attacks": [],
+  "level": 88,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|colosseo-purgatorio-and-the-final-door|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p3r|colosseo-purgatorio-and-the-final-door|colosseo-purgatorio",
+    "shadows": []
+   },
+   {
+    "key": "p3r|colosseo-purgatorio-and-the-final-door|behind-the-last-door",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2335,6 +4720,36 @@
    "Weak to Elec"
   ],
   "best": "",
+  "attacks": [],
+  "level": 95,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p3r|monad-chambers|how-to-open-it",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-chambers|room-1",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-chambers|room-2",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-chambers|room-3",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-chambers|room-4",
+    "shadows": []
+   },
+   {
+    "key": "p3r|monad-chambers|room-5",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "",
    "4/18": "",
@@ -2381,6 +4796,65 @@
    "No weakness"
   ],
   "best": "Elec hits 4 of 14 enemies, Ice 3, Wind 3, Fire 3",
+  "attacks": [
+   "Ice",
+   "Fire",
+   "Elec"
+  ],
+  "level": 12,
+  "day": "4/18",
+  "loot": 9,
+  "steps": [
+   {
+    "key": "p4|yukiko-s-castle|first-visit-1f-and-2f",
+    "shadows": [
+     "Lying Hablerie",
+     "Calm Pesce"
+    ]
+   },
+   {
+    "key": "p4|yukiko-s-castle|3f-and-4f",
+    "shadows": [
+     "Black Raven",
+     "Trance Twins",
+     "Magic Hand",
+     "Secret Bambino",
+     "Positive King"
+    ]
+   },
+   {
+    "key": "p4|yukiko-s-castle|5f-warp-doors-and-the-glass-key",
+    "shadows": [
+     "Black Raven",
+     "Trance Twins",
+     "Magic Hand",
+     "Bronze Dice",
+     "Secret Bambino",
+     "Positive King"
+    ]
+   },
+   {
+    "key": "p4|yukiko-s-castle|6f-and-7f",
+    "shadows": [
+     "Black Raven",
+     "Bronze Dice",
+     "Laughing Table",
+     "Burning Beetle",
+     "Phantom Mage",
+     "Magical Magus",
+     "Avenger Knight",
+     "Heat Balance"
+    ]
+   },
+   {
+    "key": "p4|yukiko-s-castle|8f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|yukiko-s-castle|come-back-optional-boss-on-8f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 8 days",
    "4/18": "Open now, 11 days left",
@@ -2432,6 +4906,82 @@
    "Weak to Elec"
   ],
   "best": "Wind hits 5 of 21 enemies, Ice 5, Elec 5, Dark 3",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 27,
+  "day": "5/19",
+  "loot": 7,
+  "steps": [
+   {
+    "key": "p4|steamy-bathhouse|in-town-5-18",
+    "shadows": []
+   },
+   {
+    "key": "p4|steamy-bathhouse|in-town-5-19",
+    "shadows": []
+   },
+   {
+    "key": "p4|steamy-bathhouse|1f-to-6f",
+    "shadows": [
+     "Autonomic Basalt",
+     "Rainy Brother 4",
+     "Bribed Fuzz",
+     "Cloudgirl Pot",
+     "Monopolizing Cupid",
+     "Nizam Beast",
+     "Pursuing Pesce",
+     "Daring Gigas",
+     "Dancing Hand",
+     "Phantom Master",
+     "Vicious Raven",
+     "Wealth Hand",
+     "Iron Dice"
+    ]
+   },
+   {
+    "key": "p4|steamy-bathhouse|7f-mini-boss",
+    "shadows": [
+     "Monopolizing Cupid",
+     "Daring Gigas",
+     "Dancing Hand",
+     "Wealth Hand",
+     "Iron Dice",
+     "Rainy Sister 4",
+     "Selfish Basalt",
+     "Tranquil Idol",
+     "Egotistical King",
+     "Wondrous Magus"
+    ]
+   },
+   {
+    "key": "p4|steamy-bathhouse|8f-to-10f",
+    "shadows": [
+     "Monopolizing Cupid",
+     "Daring Gigas",
+     "Dancing Hand",
+     "Wealth Hand",
+     "Rainy Sister 4",
+     "Selfish Basalt",
+     "Tranquil Idol",
+     "Egotistical King",
+     "Crying Table",
+     "Killer Twins",
+     "Wondrous Magus",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p4|steamy-bathhouse|11f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|steamy-bathhouse|come-back-optional-boss-on-11f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 39 days",
    "4/18": "Opens in 31 days",
@@ -2489,6 +5039,93 @@
    "Weak to Ice"
   ],
   "best": "Elec hits 5 of 25 enemies, Fire 5, Ice 4, Wind 2",
+  "attacks": [
+   "Elec",
+   "Phys",
+   "Fire"
+  ],
+  "level": 36,
+  "day": "6/25",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p4|marukyu-striptease|in-town-6-24",
+    "shadows": []
+   },
+   {
+    "key": "p4|marukyu-striptease|in-town-6-25",
+    "shadows": []
+   },
+   {
+    "key": "p4|marukyu-striptease|1f-to-6f",
+    "shadows": [
+     "Creation Relic",
+     "Miss Gene",
+     "Death Seeker",
+     "Rainy Sister 3",
+     "Soul Dancer",
+     "Idle Basalt",
+     "Persistent Fuzz",
+     "Sonic Raven",
+     "Rain Wheel",
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Rainy Brother 3"
+    ]
+   },
+   {
+    "key": "p4|marukyu-striptease|7f-mini-boss-in-the-dark",
+    "shadows": [
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Silver Dice",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Adamant Beetle",
+     "Blooming Bambino",
+     "Large Basalt",
+     "Rain Leg Musha"
+    ]
+   },
+   {
+    "key": "p4|marukyu-striptease|8f-to-10f",
+    "shadows": [
+     "Sky Balance",
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Silver Dice",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Adamant Beetle",
+     "Blooming Bambino",
+     "Large Basalt",
+     "Champion Knight",
+     "Rain Leg Musha",
+     "Arcane Turret",
+     "Mighty Cyclops"
+    ]
+   },
+   {
+    "key": "p4|marukyu-striptease|11f-first-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|marukyu-striptease|11f-second-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|marukyu-striptease|come-back-optional-boss-on-11f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 76 days",
    "4/18": "Opens in 68 days",
@@ -2548,6 +5185,80 @@
    "No weakness"
   ],
   "best": "Ice hits 6 of 29 enemies, Fire 5, Elec 5, Wind 5",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 46,
+  "day": "7/29",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p4|void-quest|in-town-7-27",
+    "shadows": []
+   },
+   {
+    "key": "p4|void-quest|in-town-7-28",
+    "shadows": []
+   },
+   {
+    "key": "p4|void-quest|in-town-7-29",
+    "shadows": []
+   },
+   {
+    "key": "p4|void-quest|chapters-1-to-6",
+    "shadows": [
+     "Corrupt Tower",
+     "Dependent Basalt",
+     "Justice Sword",
+     "Lustful Snake",
+     "Rainy Castle",
+     "Blind Cupid",
+     "Mad Cyclops",
+     "Amenti Raven",
+     "Spurious Book",
+     "Almighty Hand",
+     "Fate Seeker",
+     "Rainy Sister 2",
+     "Strength Beetle",
+     "Supreme Hand",
+     "Whimsical Papillon",
+     "Anguish Basalt",
+     "Rainy Pot",
+     "Blue Sigil",
+     "Rain End Musha"
+    ]
+   },
+   {
+    "key": "p4|void-quest|chapter-7-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|void-quest|chapters-8-and-9",
+    "shadows": [
+     "Supreme Hand",
+     "Avarice Bambino",
+     "Leading Idol",
+     "Platinum Dice",
+     "Rainy Brother 2",
+     "Ardent Dancer",
+     "Monomaniac Fuzz",
+     "Beastly Gigas",
+     "Steel Machine",
+     "Protective Lexy",
+     "Scarlet Turret"
+    ]
+   },
+   {
+    "key": "p4|void-quest|last-chapter-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|void-quest|come-back-optional-boss-in-the-last-chapter",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 110 days",
    "4/18": "Opens in 102 days",
@@ -2612,6 +5323,40 @@
    "Weak to Wind"
   ],
   "best": "Elec hits 7 of 34 enemies, Light 6, Ice 6, Fire 5",
+  "attacks": [
+   "Phys",
+   "Wind",
+   "Fire"
+  ],
+  "level": 56,
+  "day": "9/20",
+  "loot": 7,
+  "steps": [
+   {
+    "key": "p4|secret-laboratory|in-town-9-16",
+    "shadows": []
+   },
+   {
+    "key": "p4|secret-laboratory|in-town-9-17",
+    "shadows": []
+   },
+   {
+    "key": "p4|secret-laboratory|b4f-and-b6f-two-key-cards",
+    "shadows": []
+   },
+   {
+    "key": "p4|secret-laboratory|b4f-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|secret-laboratory|b9f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|secret-laboratory|come-back-optional-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 160 days",
    "4/18": "Opens in 152 days",
@@ -2678,6 +5423,87 @@
    "No weakness"
   ],
   "best": "Wind hits 7 of 34 enemies, Light 6, Ice 5, Dark 4",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Light"
+  ],
+  "level": 65,
+  "day": "11/6",
+  "loot": 5,
+  "steps": [
+   {
+    "key": "p4|heaven|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p4|heaven|1f-to-6f",
+    "shadows": [
+     "Perpetual Sand",
+     "Finicky Papillon",
+     "Growth Relic",
+     "Prime Magus",
+     "Brave Wheel",
+     "Dark Eagle",
+     "Mythical Gigas",
+     "Maniacal Book",
+     "Raindrop Castle",
+     "Rash Panzer",
+     "Apostate Tower",
+     "Carnal Snake",
+     "Killer Drive",
+     "Curse Dice",
+     "Luxury Hand",
+     "Regal Mother",
+     "Dry Dexy",
+     "Phantom Lord",
+     "Reckless Okina",
+     "Angry Table",
+     "Devoted Cupid",
+     "Light Balance",
+     "Blossom Nyogo",
+     "Chaos Cyclops",
+     "Green Sigil",
+     "Revelation Pesce",
+     "Stasis Giant"
+    ]
+   },
+   {
+    "key": "p4|heaven|7f-mini-boss",
+    "shadows": [
+     "Luxury Hand",
+     "Angry Table",
+     "Devoted Cupid",
+     "Light Balance",
+     "Blossom Nyogo",
+     "Chaos Cyclops",
+     "Green Sigil",
+     "Revelation Pesce",
+     "Stasis Giant"
+    ]
+   },
+   {
+    "key": "p4|heaven|8f-and-9f",
+    "shadows": [
+     "Luxury Hand",
+     "Conviction Sword",
+     "Natural Dancer",
+     "Intrepid Knight",
+     "Jotun of Blood",
+     "Rain Wind Musha",
+     "Hallowed Turret",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p4|heaven|10f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|heaven|come-back-optional-boss-on-10f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 210 days",
    "4/18": "Opens in 202 days",
@@ -2749,6 +5575,32 @@
    "No weakness"
   ],
   "best": "Elec hits 8 of 39 enemies, Dark 8, Fire 7, Light 5",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 73,
+  "day": "12/8",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p4|magatsu-inaba|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p4|magatsu-inaba|magatsu-mandala-world-3-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|magatsu-inaba|magatsu-mandala-world-6-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4|magatsu-inaba|last-floor-two-bosses",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 242 days",
    "4/18": "Opens in 234 days",
@@ -2810,6 +5662,40 @@
    "No weakness"
   ],
   "best": "Elec hits 7 of 31 enemies, Ice 7, Fire 6, Wind 5",
+  "attacks": [
+   "Phys",
+   "Elec",
+   "Ice"
+  ],
+  "level": 82,
+  "day": "3/20",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p4|yomotsu-hirasaka|say-goodbye",
+    "shadows": []
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|do-not-go-home",
+    "shadows": []
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|look-for-the-answer",
+    "shadows": []
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|shopping-district-south",
+    "shadows": []
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|the-climb",
+    "shadows": []
+   },
+   {
+    "key": "p4|yomotsu-hirasaka|last-floor",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 344 days",
    "4/18": "Opens in 336 days",
@@ -2857,6 +5743,84 @@
    "No weakness"
   ],
   "best": "Elec hits 5 of 15 enemies, Ice 4, Light 4, Wind 3",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Ice"
+  ],
+  "level": 12,
+  "day": "4/18",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p4g|yukiko-s-castle|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yukiko-s-castle|first-visit-1f-and-2f",
+    "shadows": [
+     "Lying Hablerie",
+     "Calm Pesce",
+     "Heat Balance"
+    ]
+   },
+   {
+    "key": "p4g|yukiko-s-castle|second-visit-entrance",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yukiko-s-castle|3f-and-4f",
+    "shadows": [
+     "Lying Hablerie",
+     "Calm Pesce",
+     "Black Raven",
+     "Trance Twins",
+     "Magic Hand",
+     "Bronze Dice",
+     "Happiness Hand",
+     "Laughing Table",
+     "Positive King",
+     "Burning Beetle",
+     "Phantom Mage"
+    ]
+   },
+   {
+    "key": "p4g|yukiko-s-castle|5f-warp-doors-and-the-glass-key",
+    "shadows": [
+     "Black Raven",
+     "Bronze Dice",
+     "Happiness Hand",
+     "Laughing Table",
+     "Positive King",
+     "Burning Beetle",
+     "Phantom Mage",
+     "Magical Magus"
+    ]
+   },
+   {
+    "key": "p4g|yukiko-s-castle|6f-and-7f",
+    "shadows": [
+     "Trance Twins",
+     "Bronze Dice",
+     "Happiness Hand",
+     "Laughing Table",
+     "Positive King",
+     "Burning Beetle",
+     "Phantom Mage",
+     "Magical Magus",
+     "Avenger Knight",
+     "Heat Balance"
+    ]
+   },
+   {
+    "key": "p4g|yukiko-s-castle|8f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yukiko-s-castle|come-back-optional-boss-on-8f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 8 days",
    "4/18": "Open now, 11 days left",
@@ -2908,6 +5872,80 @@
    "Weak to Elec"
   ],
   "best": "Ice hits 5 of 21 enemies, Light 5, Fire 4, Dark 4",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 26,
+  "day": "5/19",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p4g|steamy-bathhouse|in-town-5-18",
+    "shadows": []
+   },
+   {
+    "key": "p4g|steamy-bathhouse|in-town-5-19",
+    "shadows": []
+   },
+   {
+    "key": "p4g|steamy-bathhouse|baths-1-to-6",
+    "shadows": [
+     "Autonomic Basalt",
+     "Rainy Brother 4",
+     "Bribed Fuzz",
+     "Cloudgirl Pot",
+     "Monopolizing Cupid",
+     "Nizam Beast",
+     "Pursuing Pesce",
+     "Daring Gigas",
+     "Dancing Hand",
+     "Phantom Master",
+     "Vicious Raven",
+     "Wealth Hand",
+     "Iron Dice",
+     "Rainy Sister 4",
+     "Selfish Basalt",
+     "Tranquil Idol",
+     "Egotistical King",
+     "Wondrous Magus"
+    ]
+   },
+   {
+    "key": "p4g|steamy-bathhouse|bath-7-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|steamy-bathhouse|baths-8-to-10",
+    "shadows": [
+     "Rainy Brother 4",
+     "Cloudgirl Pot",
+     "Pursuing Pesce",
+     "Daring Gigas",
+     "Dancing Hand",
+     "Phantom Master",
+     "Vicious Raven",
+     "Wealth Hand",
+     "Iron Dice",
+     "Rainy Sister 4",
+     "Tranquil Idol",
+     "Egotistical King",
+     "Crying Table",
+     "Killer Twins",
+     "Wondrous Magus",
+     "Grave Beetle"
+    ]
+   },
+   {
+    "key": "p4g|steamy-bathhouse|bath-11-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|steamy-bathhouse|come-back-optional-boss-on-bath-11",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 39 days",
    "4/18": "Opens in 31 days",
@@ -2964,6 +6002,103 @@
    "Weak to Ice"
   ],
   "best": "Elec hits 6 of 24 enemies, Light 3, Ice 3, Fire 2",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 36,
+  "day": "6/25",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p4g|marukyu-striptease|in-town-6-24",
+    "shadows": []
+   },
+   {
+    "key": "p4g|marukyu-striptease|in-town-6-25",
+    "shadows": []
+   },
+   {
+    "key": "p4g|marukyu-striptease|1f-to-6f",
+    "shadows": [
+     "Creation Relic",
+     "Miss Gene",
+     "Death Seeker",
+     "Rainy Sister 3",
+     "Soul Dancer",
+     "Idle Basalt",
+     "Persistent Fuzz",
+     "Sonic Raven",
+     "Rain Wheel",
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Silver Dice",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Blooming Bambino",
+     "Large Basalt",
+     "Champion Knight",
+     "Rain Leg Musha"
+    ]
+   },
+   {
+    "key": "p4g|marukyu-striptease|7f-mini-boss-in-the-dark",
+    "shadows": [
+     "Rainy Sister 3",
+     "Rain Wheel",
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Silver Dice",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Adamant Beetle",
+     "Blooming Bambino",
+     "Large Basalt",
+     "Champion Knight",
+     "Arcane Turret",
+     "Mighty Cyclops"
+    ]
+   },
+   {
+    "key": "p4g|marukyu-striptease|8f-to-10f",
+    "shadows": [
+     "Rainy Sister 3",
+     "Rain Wheel",
+     "Sky Balance",
+     "Treasure Hand",
+     "Forgotten Hablerie",
+     "Liberating Idol",
+     "Silver Dice",
+     "Venus Eagle",
+     "Enslaved Beast",
+     "Killing Hand",
+     "Adamant Beetle",
+     "Blooming Bambino",
+     "Large Basalt",
+     "Champion Knight",
+     "Rain Leg Musha",
+     "Arcane Turret",
+     "Mighty Cyclops"
+    ]
+   },
+   {
+    "key": "p4g|marukyu-striptease|11f-first-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|marukyu-striptease|11f-second-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|marukyu-striptease|come-back-optional-boss-on-11f",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 76 days",
    "4/18": "Opens in 68 days",
@@ -3023,6 +6158,112 @@
    "No weakness"
   ],
   "best": "Ice hits 9 of 29 enemies, Elec 6, Fire 5, Dark 3",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Ice"
+  ],
+  "level": 46,
+  "day": "7/29",
+  "loot": 5,
+  "steps": [
+   {
+    "key": "p4g|void-quest|in-town-7-27",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|in-town-7-28",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|in-town-7-29",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|chapters-1-and-2",
+    "shadows": [
+     "Corrupt Tower",
+     "Dependent Basalt",
+     "Justice Sword",
+     "Lustful Snake",
+     "Rainy Castle",
+     "Blind Cupid",
+     "Mad Cyclops",
+     "Amenti Raven",
+     "Spurious Book",
+     "Fate Seeker",
+     "Supreme Hand",
+     "Blue Sigil"
+    ]
+   },
+   {
+    "key": "p4g|void-quest|chapter-3-broken-corridors",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|chapters-4-to-6",
+    "shadows": [
+     "Corrupt Tower",
+     "Dependent Basalt",
+     "Justice Sword",
+     "Lustful Snake",
+     "Blind Cupid",
+     "Mad Cyclops",
+     "Amenti Raven",
+     "Spurious Book",
+     "Almighty Hand",
+     "Fate Seeker",
+     "Rainy Sister 2",
+     "Strength Beetle",
+     "Supreme Hand",
+     "Whimsical Papillon",
+     "Anguish Basalt",
+     "Rainy Pot",
+     "Avarice Bambino",
+     "Blue Sigil",
+     "Rain End Musha",
+     "Leading Idol",
+     "Rainy Brother 2",
+     "Ardent Dancer",
+     "Monomaniac Fuzz",
+     "Protective Lexy",
+     "Scarlet Turret"
+    ]
+   },
+   {
+    "key": "p4g|void-quest|chapter-7-turning-crossroads",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|chapters-8-and-9",
+    "shadows": [
+     "Rainy Castle",
+     "Almighty Hand",
+     "Rainy Sister 2",
+     "Strength Beetle",
+     "Supreme Hand",
+     "Rainy Pot",
+     "Blue Sigil",
+     "Rain End Musha",
+     "Leading Idol",
+     "Rainy Brother 2",
+     "Ardent Dancer",
+     "Monomaniac Fuzz",
+     "Beastly Gigas",
+     "Steel Machine",
+     "Protective Lexy",
+     "Scarlet Turret"
+    ]
+   },
+   {
+    "key": "p4g|void-quest|chapter-10-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|void-quest|come-back-optional-boss-in-chapter-10",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 110 days",
    "4/18": "Opens in 102 days",
@@ -3087,6 +6328,52 @@
    "Weak to Wind"
   ],
   "best": "Fire hits 7 of 34 enemies, Elec 6, Ice 6, Light 6",
+  "attacks": [
+   "Phys",
+   "Wind",
+   "Ice"
+  ],
+  "level": 54,
+  "day": "9/20",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p4g|secret-laboratory|in-town-9-16",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|in-town-9-17",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|b1f-to-b3f",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|b4f-locked-door",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|b6f-research-card",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|back-up-to-b4f-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|b6f-again-then-b7f-and-b8f",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|b9f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|secret-laboratory|come-back-optional-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 160 days",
    "4/18": "Opens in 152 days",
@@ -3153,6 +6440,106 @@
    "No weakness"
   ],
   "best": "Dark hits 7 of 34 enemies, Elec 6, Ice 6, Light 6",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Wind"
+  ],
+  "level": 65,
+  "day": "11/6",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p4g|heaven|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p4g|heaven|1f-to-6f",
+    "shadows": [
+     "Perpetual Sand",
+     "Finicky Papillon",
+     "Growth Relic",
+     "Prime Magus",
+     "Brave Wheel",
+     "Dark Eagle",
+     "Mythical Gigas",
+     "Maniacal Book",
+     "Raindrop Castle",
+     "Rash Panzer",
+     "Apostate Tower",
+     "Carnal Snake",
+     "Killer Drive",
+     "Curse Dice",
+     "Luxury Hand",
+     "Regal Mother",
+     "Dry Dexy",
+     "Phantom Lord",
+     "Reckless Okina",
+     "Angry Table",
+     "Devoted Cupid",
+     "Light Balance",
+     "Blossom Nyogo",
+     "Chaos Cyclops",
+     "Green Sigil",
+     "Revelation Pesce",
+     "Stasis Giant",
+     "Intrepid Knight",
+     "Rain Wind Musha",
+     "Hallowed Turret",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p4g|heaven|7f-mini-boss",
+    "shadows": [
+     "Luxury Hand",
+     "Dry Dexy",
+     "Phantom Lord",
+     "Reckless Okina",
+     "Angry Table",
+     "Devoted Cupid",
+     "Light Balance",
+     "Blossom Nyogo",
+     "Chaos Cyclops",
+     "Green Sigil",
+     "Revelation Pesce",
+     "Stasis Giant",
+     "Rain Wind Musha",
+     "Hallowed Turret",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p4g|heaven|8f-and-9f",
+    "shadows": [
+     "Raindrop Castle",
+     "Luxury Hand",
+     "Blossom Nyogo",
+     "Chaos Cyclops",
+     "Revelation Pesce",
+     "Stasis Giant",
+     "Conviction Sword",
+     "Natural Dancer",
+     "Intrepid Knight",
+     "Jotun of Blood",
+     "Rain Wind Musha",
+     "Hallowed Turret",
+     "Minotaur IV"
+    ]
+   },
+   {
+    "key": "p4g|heaven|10f-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|heaven|come-back-optional-boss-on-10f",
+    "shadows": []
+   },
+   {
+    "key": "p4g|heaven|new-game-plus",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 210 days",
    "4/18": "Opens in 202 days",
@@ -3224,6 +6611,99 @@
    "No weakness"
   ],
   "best": "Dark hits 8 of 39 enemies, Fire 7, Ice 7, Elec 6",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Ice"
+  ],
+  "level": 73,
+  "day": "12/8",
+  "loot": 5,
+  "steps": [
+   {
+    "key": "p4g|magatsu-inaba|before-you-enter",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|magatsu-inaba-1",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|magatsu-inaba-2-the-hole",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|mandala-worlds-1-and-2",
+    "shadows": [
+     "Agitating Hablerie",
+     "Fickle Papillon",
+     "Infinite Sand",
+     "Jupiter Eagle",
+     "Great King",
+     "Vehement Idol",
+     "Amorous Snake",
+     "Fanatic Tower",
+     "King Castle",
+     "Pistil Mother",
+     "Glorious Hand",
+     "Nemean Beast",
+     "Yearning Pot",
+     "Purple Sigil",
+     "Sleeping Table",
+     "Battle Wheel",
+     "Judgement Sword",
+     "Silent Book",
+     "Valuing Nyogo",
+     "Harem Dancer",
+     "Jotun of Evil",
+     "Minotaur III",
+     "Minotaur II",
+     "Minotaur I"
+    ]
+   },
+   {
+    "key": "p4g|magatsu-inaba|mandala-world-3-do-not-touch-anything",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|end-of-world-3-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|mandala-worlds-4-and-5",
+    "shadows": [
+     "Glorious Hand",
+     "Brilliant Cyclops",
+     "Death Dice",
+     "Happy Gene",
+     "Immortal Gigas",
+     "Reformed Okina",
+     "Change Relic",
+     "Earnest Calocy",
+     "Noble Seeker",
+     "Slaughter Drive",
+     "Conceited Panzer",
+     "Minotaur III",
+     "Phantom King",
+     "Spastic Turret",
+     "Minotaur II",
+     "Harmony Giant",
+     "Minotaur I"
+    ]
+   },
+   {
+    "key": "p4g|magatsu-inaba|mandala-world-6-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|back-to-magatsu-inaba-2",
+    "shadows": []
+   },
+   {
+    "key": "p4g|magatsu-inaba|last-floor-two-bosses",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 242 days",
    "4/18": "Opens in 234 days",
@@ -3276,6 +6756,103 @@
    "No weakness"
   ],
   "best": "Wind hits 10 of 20 enemies, Elec 9, Fire 7, Ice 7",
+  "attacks": [
+   "Phys",
+   "Elec",
+   "Fire"
+  ],
+  "level": 78,
+  "day": "2/13",
+  "loot": 3,
+  "steps": [
+   {
+    "key": "p4g|hollow-forest|unlock-it-in-december",
+    "shadows": []
+   },
+   {
+    "key": "p4g|hollow-forest|unlock-it-on-1-2",
+    "shadows": []
+   },
+   {
+    "key": "p4g|hollow-forest|the-rules",
+    "shadows": []
+   },
+   {
+    "key": "p4g|hollow-forest|entrance",
+    "shadows": []
+   },
+   {
+    "key": "p4g|hollow-forest|floors-1-to-3",
+    "shadows": [
+     "Lying Hablerie A",
+     "Snowfall Musha",
+     "Reverent Table",
+     "Spectral Raven",
+     "Praying Nyogo",
+     "Wheeled Bambino",
+     "Calm Machine"
+    ]
+   },
+   {
+    "key": "p4g|hollow-forest|floor-4-first-mini-boss",
+    "shadows": [
+     "Lying Hablerie A",
+     "Snowfall Musha",
+     "Spectral Raven",
+     "Superstitious Okina",
+     "Gauntlet Hand",
+     "Praying Nyogo"
+    ]
+   },
+   {
+    "key": "p4g|hollow-forest|floors-5-and-6",
+    "shadows": [
+     "Lying Hablerie A",
+     "Praying Papillon",
+     "Snowfall Musha",
+     "Lawless Fuzz",
+     "Reverent Table",
+     "Spectral Raven",
+     "Superstitious Okina",
+     "Gauntlet Hand",
+     "Praying Nyogo",
+     "Stone Panzer",
+     "Wheeled Bambino",
+     "Calm Machine"
+    ]
+   },
+   {
+    "key": "p4g|hollow-forest|floor-7-second-mini-boss",
+    "shadows": [
+     "Praying Papillon",
+     "Snowfall Musha",
+     "Stupendous Relic",
+     "Emaciated Garcy",
+     "Lawless Fuzz",
+     "Stone Panzer",
+     "Calm Machine"
+    ]
+   },
+   {
+    "key": "p4g|hollow-forest|floors-8-and-9",
+    "shadows": [
+     "Praying Papillon",
+     "Snowfall Musha",
+     "Stupendous Relic",
+     "Emaciated Garcy",
+     "Clear Sky Musha",
+     "Execution Sword",
+     "Gauntlet Hand",
+     "Calm Machine",
+     "Harmonious Giant",
+     "Indignant Machine"
+    ]
+   },
+   {
+    "key": "p4g|hollow-forest|floor-10-two-bosses",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 309 days",
    "4/18": "Opens in 301 days",
@@ -3337,6 +6914,103 @@
    "No weakness"
   ],
   "best": "Fire hits 7 of 31 enemies, Ice 6, Dark 6, Elec 6",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Fire"
+  ],
+  "level": 82,
+  "day": "3/20",
+  "loot": 7,
+  "steps": [
+   {
+    "key": "p4g|yomotsu-hirasaka|say-goodbye",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|do-not-go-home",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|look-for-the-answer",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|shopping-district-south",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|paths-1-and-2",
+    "shadows": [
+     "Crazy Twins",
+     "Divine Mother",
+     "Pure Papillon",
+     "Wrathful Book",
+     "Emperor Beetle",
+     "Eternal Sand",
+     "Primitive Idol",
+     "Silent Nyogo",
+     "Mistress Pot",
+     "Phantom Hero",
+     "Grand Magus"
+    ]
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|path-3-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|paths-4-and-5",
+    "shadows": [
+     "Grudge Tower",
+     "Acheron Seeker",
+     "Doom Sword",
+     "Eternal Eagle",
+     "Gracious Cupid",
+     "Grand Magus",
+     "Berserk Turret",
+     "Jotun of Grief",
+     "Moon Okina",
+     "Next Gene",
+     "Ptarmigan Panzer",
+     "Rampage Drive",
+     "El Dorado Beast",
+     "Neo Minotaur",
+     "Reckoning Dice",
+     "Successful Junecy",
+     "Void Giant",
+     "Heartless Machine"
+    ]
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|path-6-mini-boss",
+    "shadows": []
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|paths-7-and-8",
+    "shadows": [
+     "Acheron Seeker",
+     "Doom Sword",
+     "Berserk Turret",
+     "Jotun of Grief",
+     "Brilliant King",
+     "Ptarmigan Panzer",
+     "Rampage Drive",
+     "Rebellious Cyclops",
+     "Stoic Snake",
+     "El Dorado Beast",
+     "Neo Minotaur",
+     "Reckoning Dice",
+     "Successful Junecy",
+     "Void Giant",
+     "Heartless Machine"
+    ]
+   },
+   {
+    "key": "p4g|yomotsu-hirasaka|path-9-last-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 344 days",
    "4/18": "Opens in 336 days",
@@ -3384,6 +7058,96 @@
    "No weakness"
   ],
   "best": "Gun hits 5 of 13 enemies, Elec 5, Ice 3, Fire 3",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Fire"
+  ],
+  "level": 9,
+  "day": "4/18",
+  "loot": 26,
+  "steps": [
+   {
+    "key": "p5|kamoshida-s-palace|story-visits-4-11-4-12-4-15",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|west-building-1f-kitchen",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|west-building-2f-barred-map-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|central-hall-2f-over-the-chandeliers",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|east-building-2f-dining-hall",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|east-building-2f-vent-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|east-building-3f-the-three-side-rooms",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|east-building-3f-library",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|east-building-annex-before-the-chapel",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|chapel",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|annex-corridor-to-the-roof-stairs",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|old-castle-roof",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|central-tower-lower-level",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|hidden-passage-and-central-hall",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|central-tower-middle-level",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|swinging-blades-find-the-two-eyes",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|central-tower-upper-level",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|central-tower-slave-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|throne-room-floor-secure-the-route",
+    "shadows": []
+   },
+   {
+    "key": "p5|kamoshida-s-palace|boss-day",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 8 days",
    "4/18": "Open now, 13 days left",
@@ -3429,6 +7193,52 @@
    "Weak to Nuke"
   ],
   "best": "Ice hits 3 of 13 enemies, Fire 3, Gun 2, Wind 2",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Curse"
+  ],
+  "level": 15,
+  "day": "5/18",
+  "loot": 8,
+  "steps": [
+   {
+    "key": "p5|madarame-s-palace|museum-entrance-and-sp-exhibition-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|1st-exhibition-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|2nd-exhibition-room-gold-vase",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|2nd-exhibition-room-trapped-gallery",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|second-visit-joker-and-ryuji",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|treasure-hall-lounge",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|treasure-hall-gallery",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|golden-stairs",
+    "shadows": []
+   },
+   {
+    "key": "p5|madarame-s-palace|main-treasure-hall",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 38 days",
    "4/18": "Opens in 30 days",
@@ -3479,6 +7289,52 @@
    "Weak to Psy"
   ],
   "best": "Nuke hits 3 of 14 enemies, Gun 2, Elec 2, Bless 2",
+  "attacks": [
+   "Phys",
+   "Wind",
+   "Fire"
+  ],
+  "level": 22,
+  "day": "6/21",
+  "loot": 7,
+  "steps": [
+   {
+    "key": "p5|kaneshiro-s-palace|way-in",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|front-hall",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|banker-passageway-cameras",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|banker-passageway-two-keys",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|laundering-office",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|three-guards-at-the-bottom",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|underground-vault-first-ring",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|underground-vault-second-ring",
+    "shadows": []
+   },
+   {
+    "key": "p5|kaneshiro-s-palace|underground-vault-third-ring",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 72 days",
    "4/18": "Opens in 64 days",
@@ -3517,6 +7373,52 @@
    "Weak to Wind"
   ],
   "best": "Psy hits 2 of 8 enemies, Curse 1, Wind 1, Elec 1",
+  "attacks": [
+   "Phys",
+   "Elec",
+   "Wind"
+  ],
+  "level": 31,
+  "day": "7/26",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p5|futaba-s-palace|pyramid-entrance-and-desert-town",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|underground-cavern",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|underground-passage",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|chamber-of-sarcophagi",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|chamber-of-rejection",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|chamber-of-guilt",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|chamber-of-sanctuary-lower-part",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|chamber-of-sanctuary-altar",
+    "shadows": []
+   },
+   {
+    "key": "p5|futaba-s-palace|great-corridor-top-and-chamber-of-emptiness",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 107 days",
    "4/18": "Opens in 99 days",
@@ -3564,6 +7466,60 @@
    "Weak to Psy, Curse"
   ],
   "best": "Psy hits 3 of 11 enemies, Bless 3, Gun 2, Nuke 2",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Ice"
+  ],
+  "level": 39,
+  "day": "9/20",
+  "loot": 10,
+  "steps": [
+   {
+    "key": "p5|okumura-s-palace|facility-passageway",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|barracks-three-id-cards",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|facility-surroundings",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|export-line",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|production-line",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|disposal-line",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|fifteen-robots",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|central-factory-and-transfer-line-first-part",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|transfer-line-second-part",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|weapon-production",
+    "shadows": []
+   },
+   {
+    "key": "p5|okumura-s-palace|after-the-calling-card",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 162 days",
    "4/18": "Opens in 154 days",
@@ -3613,6 +7569,52 @@
    "No weakness"
   ],
   "best": "Curse hits 2 of 13 enemies, Bless 2, Fire 1, Gun 1",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Elec"
+  ],
+  "level": 49,
+  "day": "10/30",
+  "loot": 11,
+  "steps": [
+   {
+    "key": "p5|niijima-s-palace|roof-and-main-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|staff-passageway",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|members-floor-dice-game",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|slot-room",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|high-limit-card",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|high-limit-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|house-of-darkness",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|battle-arena",
+    "shadows": []
+   },
+   {
+    "key": "p5|niijima-s-palace|bridge-to-the-treasure",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 203 days",
    "4/18": "Opens in 195 days",
@@ -3668,6 +7670,60 @@
    "No weakness"
   ],
   "best": "Ice hits 3 of 15 enemies, Nuke 2, Curse 2, Fire 1",
+  "attacks": [
+   "Phys",
+   "Elec",
+   "Wind"
+  ],
+  "level": 57,
+  "day": "11/25",
+  "loot": 11,
+  "steps": [
+   {
+    "key": "p5|shido-s-palace|entrance-hall-story-visit-on-11-24",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|restaurant-first-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|mid-starboard-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|pool-deck-second-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|upper-starboard-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|back-deck-and-entertainment-hall-third-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|lower-port-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|side-deck-and-mid-port-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|side-deck-fourth-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|engine-room-fifth-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5|shido-s-palace|before-you-leave-the-engine-room",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 229 days",
    "4/18": "Opens in 221 days",
@@ -3711,6 +7767,56 @@
    "Weak to Psy, Nuke"
   ],
   "best": "Fire hits 2 of 11 enemies, Bless 2, Wind 1, Ice 1",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Curse"
+  ],
+  "level": 68,
+  "day": "12/24",
+  "loot": 2,
+  "steps": [
+   {
+    "key": "p5|depths-of-mementos|before-you-go-in",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|prison-entrance",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-1",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-2",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-3",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-4",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-5",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-6",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|passageway-7",
+    "shadows": []
+   },
+   {
+    "key": "p5|depths-of-mementos|temple",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 258 days",
    "4/18": "Opens in 250 days",
@@ -3753,6 +7859,44 @@
    "No weakness"
   ],
   "best": "Ice hits 1 of 6 enemies, Elec 1, Bless 1, Gun 1",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Bless"
+  ],
+  "level": 69,
+  "day": "12/24",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p5|qliphoth-world|shibuya-station-square",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|path-1",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|path-2",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|path-3",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|path-4",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|before-the-end",
+    "shadows": []
+   },
+   {
+    "key": "p5|qliphoth-world|holy-grail-and-the-last-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 258 days",
    "4/18": "Opens in 250 days",
@@ -3933,6 +8077,48 @@
    "Weak to Nuke"
   ],
   "best": "Bless hits 15 of 96 enemies, Gun 14, Elec 14, Ice 13",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Wind"
+  ],
+  "level": 37,
+  "day": "9/20",
+  "loot": 8,
+  "steps": [
+   {
+    "key": "p5|mementos|path-of-qimranut",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-aiyatsbus",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-chemdah",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-kaitul",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-akzeriyyuth",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-adyeshach",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-sheriruth",
+    "shadows": []
+   },
+   {
+    "key": "p5|mementos|path-of-iweleth",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 27 days",
    "4/18": "Opens in 19 days",
@@ -3981,6 +8167,100 @@
    "No weakness"
   ],
   "best": "Elec hits 5 of 14 enemies, Wind 4, Ice 3, Curse 3",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Elec"
+  ],
+  "level": 9,
+  "day": "4/18",
+  "loot": 38,
+  "steps": [
+   {
+    "key": "p5r|kamoshida-s-palace|story-visits-4-11-4-12-4-15",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|west-building-1f-kitchen",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|west-building-2f-barred-map-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|central-hall-2f-over-the-chandeliers",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-2f-dining-hall-gates",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-2f-kitchen-to-the-stairs",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-3f-safe-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-3f-the-three-side-rooms",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-3f-library",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|east-building-annex-before-the-chapel",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|chapel",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|annex-corridor-and-red-will-seed",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|old-castle-roof",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|tower-window-and-green-will-seed",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|central-tower-lower-level",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|hidden-passage-and-blue-will-seed",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|central-tower-middle-level",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|swinging-blades-find-the-two-eyes",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|central-tower-upper-level",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|throne-room-floor-secure-the-route",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kamoshida-s-palace|boss-day",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 8 days",
    "4/18": "Open now, 13 days left",
@@ -4029,6 +8309,52 @@
    "Weak to Wind, Nuke"
   ],
   "best": "Fire hits 4 of 14 enemies, Ice 3, Wind 2, Nuke 2",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Curse"
+  ],
+  "level": 16,
+  "day": "5/18",
+  "loot": 12,
+  "steps": [
+   {
+    "key": "p5r|madarame-s-palace|museum-entrance-and-sp-exhibition-room-1f",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|1st-exhibition-room-1f",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|2nd-exhibition-room-2f-gold-vase",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|2nd-exhibition-room-trapped-gallery",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|second-visit-joker-and-ryuji",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|treasure-hall-lounge",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|treasure-hall-gallery",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|area-marked",
+    "shadows": []
+   },
+   {
+    "key": "p5r|madarame-s-palace|main-treasure-hall",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 38 days",
    "4/18": "Opens in 30 days",
@@ -4078,6 +8404,52 @@
    "Weak to Bless"
   ],
   "best": "Psy hits 3 of 11 enemies, Nuke 2, Elec 2, Ice 2",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Wind"
+  ],
+  "level": 23,
+  "day": "6/21",
+  "loot": 11,
+  "steps": [
+   {
+    "key": "p5r|kaneshiro-s-palace|front-hall-1f-and-2f",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|elevator-control-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|banker-passageway",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|the-two-start-keys",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|laundering-office",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|lift-to-the-vault",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|underground-vault-first-and-second-block",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|vault-switches",
+    "shadows": []
+   },
+   {
+    "key": "p5r|kaneshiro-s-palace|underground-vault-third-block",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 72 days",
    "4/18": "Opens in 64 days",
@@ -4119,6 +8491,52 @@
    "Weak to Wind"
   ],
   "best": "Fire hits 3 of 9 enemies, Nuke 2, Psy 2, Elec 1",
+  "attacks": [
+   "Phys",
+   "Bless",
+   "Curse"
+  ],
+  "level": 32,
+  "day": "7/26",
+  "loot": 11,
+  "steps": [
+   {
+    "key": "p5r|futaba-s-palace|pyramid-entrance-and-desert-town",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|underground-cavern",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|underground-passage",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|great-corridor-lower-level",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|chamber-of-rejection",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|chamber-of-guilt",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|chamber-of-sanctuary-lower-part",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|chamber-of-sanctuary-altar",
+    "shadows": []
+   },
+   {
+    "key": "p5r|futaba-s-palace|great-corridor-top-and-chamber-of-emptiness",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 107 days",
    "4/18": "Opens in 99 days",
@@ -4168,6 +8586,60 @@
    "Weak to Psy, Curse"
   ],
   "best": "Psy hits 4 of 11 enemies, Gun 2, Bless 2, Nuke 2",
+  "attacks": [
+   "Phys",
+   "Fire",
+   "Ice"
+  ],
+  "level": 40,
+  "day": "9/20",
+  "loot": 12,
+  "steps": [
+   {
+    "key": "p5r|okumura-s-palace|facility-passageway",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|barracks-three-id-cards",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|facility-surroundings",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|export-line",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|production-line",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|disposal-line",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|fifteen-robots",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|central-factory-and-transfer-line-first-part",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|transfer-line-second-part",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|weapon-production",
+    "shadows": []
+   },
+   {
+    "key": "p5r|okumura-s-palace|after-the-calling-card",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 162 days",
    "4/18": "Opens in 154 days",
@@ -4221,6 +8693,52 @@
    "No weakness"
   ],
   "best": "Curse hits 3 of 13 enemies, Fire 2, Bless 2, Nuke 2",
+  "attacks": [
+   "Phys",
+   "Bless",
+   "Elec"
+  ],
+  "level": 50,
+  "day": "10/30",
+  "loot": 13,
+  "steps": [
+   {
+    "key": "p5r|niijima-s-palace|roof-and-main-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|staff-only-area",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|members-floor-dice-game",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|slot-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|high-limit-card",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|high-limit-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|house-of-darkness",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|battle-arena",
+    "shadows": []
+   },
+   {
+    "key": "p5r|niijima-s-palace|bridge-to-the-manager-s-area",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 203 days",
    "4/18": "Opens in 195 days",
@@ -4279,6 +8797,100 @@
    "No weakness"
   ],
   "best": "Elec hits 2 of 16 enemies, Nuke 2, Curse 2, Ice 2",
+  "attacks": [
+   "Phys",
+   "Elec",
+   "Fire"
+  ],
+  "level": 61,
+  "day": "11/25",
+  "loot": 30,
+  "steps": [
+   {
+    "key": "p5r|shido-s-palace|entrance-hall",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|central-passage",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|central-hall-member-s-card",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|restaurant-first-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|mid-starboard-hallway-to-the-switch",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|mid-starboard-hallway-red-seed-and-lift",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|pool-deck-second-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|upper-starboard-hallway-west-side",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|upper-starboard-hallway-east-side",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|back-deck",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|entertainment-hall-third-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|lower-port-hallway-lower-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|lower-port-hallway-upper-floor",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|side-deck-safe-room-and-west-end",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|mid-port-hallway",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|central-hall-ask-about-the-it-president",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|side-deck-climb-and-blue-seed",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|side-deck-suites-fourth-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|engine-room-fifth-letter",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|engine-room-way-out",
+    "shadows": []
+   },
+   {
+    "key": "p5r|shido-s-palace|calling-card-and-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 229 days",
    "4/18": "Opens in 221 days",
@@ -4319,6 +8931,52 @@
    "Weak to Nuke"
   ],
   "best": "Ice hits 2 of 8 enemies, Fire 2, Wind 1, Bless 1",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Bless"
+  ],
+  "level": 72,
+  "day": "12/24",
+  "loot": 4,
+  "steps": [
+   {
+    "key": "p5r|depths-of-mementos|prison-entrance",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-1",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-2",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-3",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-4",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-5",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-6",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|passageway-7",
+    "shadows": []
+   },
+   {
+    "key": "p5r|depths-of-mementos|path-to-the-shrine",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 258 days",
    "4/18": "Opens in 250 days",
@@ -4361,6 +9019,44 @@
    "No weakness"
   ],
   "best": "Wind hits 2 of 6 enemies, Elec 2, Ice 1, Psy 1",
+  "attacks": [
+   "Phys",
+   "Bless",
+   "Curse"
+  ],
+  "level": 74,
+  "day": "12/24",
+  "loot": 6,
+  "steps": [
+   {
+    "key": "p5r|qliphoth-world|shibuya-station-square",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|path-1",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|path-2",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|path-3",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|path-4",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|before-the-end",
+    "shadows": []
+   },
+   {
+    "key": "p5r|qliphoth-world|holy-grail-and-the-last-boss",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 258 days",
    "4/18": "Opens in 250 days",
@@ -4424,6 +9120,52 @@
    "No weakness"
   ],
   "best": "Bless hits 4 of 15 enemies, Fire 2, Nuke 2, Curse 2",
+  "attacks": [
+   "Phys",
+   "Ice",
+   "Curse"
+  ],
+  "level": 82,
+  "day": "1/13",
+  "loot": 15,
+  "steps": [
+   {
+    "key": "p5r|maruki-s-palace|story-visits-1-2-1-9-1-12",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|mementos-first",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|monitoring-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|research-ward",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|exam-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|treatment-room",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|twilight-corridor",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|last-password-door",
+    "shadows": []
+   },
+   {
+    "key": "p5r|maruki-s-palace|2-2-and-2-3",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 278 days",
    "4/18": "Opens in 270 days",
@@ -4538,6 +9280,52 @@
    "Weak to Nuke"
   ],
   "best": "Fire hits 3 of 12 enemies, Bless 3, Elec 2, Ice 2",
+  "attacks": [
+   "Phys",
+   "Wind",
+   "Ice"
+  ],
+  "level": 45,
+  "day": "9/20",
+  "loot": 0,
+  "steps": [
+   {
+    "key": "p5r|mementos|path-of-qimranut",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-aiyatsbus",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-chemdah",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-kaitul",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-akzeriyyuth",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-adyeshach",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-sheriruth",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-iweleth",
+    "shadows": []
+   },
+   {
+    "key": "p5r|mementos|path-of-da-at",
+    "shadows": []
+   }
+  ],
   "status": {
    "4/10": "Opens in 27 days",
    "4/18": "Opens in 19 days",

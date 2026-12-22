@@ -1,6 +1,11 @@
 package com.persona.companion.utils
 
+import com.persona.companion.fusion.BossCounterPlanner
+import com.persona.companion.fusion.BossFight
+import com.persona.companion.fusion.FightMember
 import com.persona.companion.models.Dungeon
+import com.persona.companion.models.DungeonLoot
+import com.persona.companion.models.DungeonStep
 import com.persona.companion.models.Enemy
 
 class DungeonFoes(val bosses: List<Enemy>, val minis: List<Enemy>, val shadows: List<Enemy>)
@@ -49,6 +54,58 @@ object DungeonGuide {
         if (at > ends) return "Deadline passed"
         return if (at == ends) "Open now, last day" else "Open now, ${days(ends - at)} left"
     }
+
+    /** Elements the most enemies attack with. */
+    fun attackElements(gameId: String, shadows: List<Enemy>, skillElements: Map<String, String>): List<String> =
+        shadows.flatMap { e -> (e.skills as List<String>?).orEmpty().mapNotNull { BossCounterPlanner.normalizeElement(gameId, skillElements[it]) }.distinct() }
+            .groupingBy { it }.eachCount().toList().sortedByDescending { it.second }.take(3).map { it.first }
+
+    /** What to plan a team for: the elements that hit most enemies, and the two they use most. */
+    fun fight(best: List<Pair<String, Int>>, attacks: List<String>) = BossFight(best.map { it.first }, attacks.take(2), emptyMap())
+
+    /** "Ryuji Sakamoto hits Elec, but is weak to Wind" */
+    fun mateText(m: FightMember): String = m.name +
+        (if (m.hits.isEmpty()) "" else " hits ${m.hits.joinToString(", ")}") +
+        (if (m.weakTo.isEmpty()) "" else "${if (m.hits.isEmpty()) "" else ", but"} is weak to ${m.weakTo.joinToString(", ")}")
+
+    /** The day to plan the team for: the saved day while the dungeon is open, else the day it opens. */
+    fun planDay(dungeon: Dungeon, today: String?): String? {
+        val at = DayPlanner.ordinal(today.orEmpty()) ?: return dungeon.opens
+        val opens = DayPlanner.ordinal(dungeon.opens.orEmpty()) ?: return today
+        val ends = DayPlanner.ordinal(dungeon.deadline.orEmpty())
+        return if (at >= opens && (ends == null || at <= ends)) today else dungeon.opens
+    }
+
+    /** A level in the middle of the dungeon, for players who have not saved theirs. */
+    fun middleLevel(dungeon: Dungeon): Int = ((dungeon.levelMin ?: 99) + (dungeon.levelMax ?: 99) + 1) / 2
+
+    private val NOT_SLUG = Regex("[^a-z0-9]+")
+    fun slug(text: String): String = text.lowercase().replace(NOT_SLUG, "-").removePrefix("-").removeSuffix("-")
+
+    /** How a finished area is saved, the same on the web: p5r|kamoshida-s-palace|central-hall-2f */
+    fun stepKey(gameId: String, dungeon: Dungeon, step: DungeonStep): String = "$gameId|${slug(dungeon.name)}|${slug(step.title)}"
+
+    private val ZONES = Regex(",\\s*(?=[A-Z][a-z]{2,})")
+    private val FLOORS = Regex("(\\d+)(?:-(\\d+))?")
+
+    /** Which enemies live on the floors of one step. Empty for steps without floors. */
+    fun stepShadows(dungeon: Dungeon, step: DungeonStep, shadows: List<Enemy>): List<Enemy> {
+        val from = step.floors?.firstOrNull() ?: return emptyList()
+        val to = step.floors.last()
+        fun onFloors(part: String) = part.split(ZONES).any { zone ->
+            (step.zone == null || zone.startsWith(step.zone)) && FLOORS.findAll(zone).any { m ->
+                val first = m.groupValues[1].toInt()
+                first <= to && (m.groupValues[2].toIntOrNull() ?: first) >= from
+            }
+        }
+        return shadows.filter { e ->
+            (e.area as String?).orEmpty().split(" / ").any { part -> dungeon.areaMatch.orEmpty().any { part.startsWith(it) } && onFloors(part) }
+        }
+    }
+
+    /** Everything to pick up, with the area it is in. */
+    fun allLoot(dungeon: Dungeon): List<Pair<DungeonLoot, String?>> =
+        dungeon.steps.orEmpty().flatMap { s -> s.loot.orEmpty().map { it to s.title } } + dungeon.loot.orEmpty().map { it to null }
 
     fun facts(d: Dungeon): String = listOfNotNull(
         d.opens?.let { if (d.deadline == it) "$it only" else if (d.deadline != null) "$it to ${d.deadline}" else "From $it" },

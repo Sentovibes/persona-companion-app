@@ -1,5 +1,7 @@
 package com.persona.companion.models
 
+import com.google.gson.annotations.SerializedName
+
 /** One Palace, TV dungeon or Tartarus block (assets/data/dungeons). */
 data class Dungeon(
     val name: String,
@@ -12,18 +14,34 @@ data class Dungeon(
     val areaMatch: List<String>? = null,
     val areaExcept: List<String>? = null,
     val summary: String? = null,
+    /** How to split it into visits. */
+    val plan: String? = null,
+    /** What to buy, craft or fuse first. */
+    val bring: List<String>? = null,
     val steps: List<DungeonStep>? = null,
-    val safeRooms: List<String>? = null,
-    val treasure: List<DungeonTreasure>? = null,
-    val puzzles: List<DungeonPuzzle>? = null,
-    val seeds: List<DungeonSeed>? = null,
+    /** Only what has no fixed place; the rest is in its step. */
+    val loot: List<DungeonLoot>? = null,
     val tips: List<String>? = null,
     val aigis: Boolean? = null,
     val answer: Boolean? = null,
     val spoiler: Boolean? = null
 )
 
-data class DungeonStep(val title: String, val text: String)
-data class DungeonTreasure(val where: String, val what: String, val note: String? = null)
-data class DungeonPuzzle(val where: String, val answer: String)
-data class DungeonSeed(val where: String, val color: String)
+/** One area of the walkthrough, with everything the player meets there. */
+data class DungeonStep(
+    val title: String,
+    @SerializedName("do") val actions: List<String>,
+    /** First and last floor, when the enemy data names floors. [zone] tells two parts of a dungeon apart. */
+    val floors: List<Int>? = null,
+    val zone: String? = null,
+    val fights: List<DungeonFight>? = null,
+    val puzzles: List<DungeonPuzzle>? = null,
+    val loot: List<DungeonLoot>? = null,
+    val rest: String? = null
+)
+
+data class DungeonFight(val enemy: String, val tip: String? = null)
+data class DungeonPuzzle(val where: String, val answer: List<String>)
+
+/** [kind] is chest, locked, seed, key or item. */
+data class DungeonLoot(val what: String, val where: String, val note: String? = null, val kind: String? = null)

@@ -36,6 +36,7 @@ data class BackupPayload(
     @SerializedName("maxedSocialLinks") val maxedSocialLinks: Set<String> = emptySet(),
     @SerializedName("ownedPersonas") val ownedPersonas: Set<String> = emptySet(),
     @SerializedName("completedDayTasks") val completedDayTasks: Set<String> = emptySet(),
+    @SerializedName("dungeonSteps") val dungeonSteps: Set<String> = emptySet(),
     @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
     @SerializedName("playthroughs") val playthroughs: Map<String, PlaythroughRecord> = emptyMap(),
@@ -104,6 +105,7 @@ object UserDataBackupManager {
             maxedSocialLinks = userPrefs.getMaxedSocialLinks(),
             ownedPersonas = userPrefs.getOwnedPersonas(),
             completedDayTasks = userPrefs.getCompletedDayTasks(),
+            dungeonSteps = userPrefs.getDungeonSteps(),
             currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
             playthroughs = PlaythroughStore(context).backup(),
@@ -130,6 +132,7 @@ object UserDataBackupManager {
                     payload.maxedSocialLinks.size +
                     payload.ownedPersonas.size +
                     payload.completedDayTasks.size +
+                    payload.dungeonSteps.size +
                     payload.currentDays.size +
                     payload.socialLinkRanks.size
             )
@@ -214,6 +217,12 @@ object UserDataBackupManager {
                     restoredCount++
                 }
             }
+
+            val dungeonSteps = rootObj.get("dungeonSteps")?.takeIf { it.isJsonArray }?.asJsonArray?.toList().orEmpty()
+                .mapNotNull { elem -> elem.takeIf { it.isJsonPrimitive }?.asString }
+                .filter { Playthroughs.gameOfKey(it) != null }
+            userPrefs.setDungeonSteps(dungeonSteps, done = true)
+            restoredCount += dungeonSteps.size
 
             rootObj.getAsJsonObject("currentDays")?.entrySet()?.forEach { (gameId, value) ->
                 if (gameId.isNotBlank() && value.isJsonPrimitive && value.asString.isNotBlank()) {

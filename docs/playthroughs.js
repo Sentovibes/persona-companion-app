@@ -11,7 +11,7 @@ const Playthroughs = (() => {
     const GAMES = ['p3fes', 'p3p', 'p3r', 'p4', 'p4g', 'p5', 'p5r'];
     const SLOT_ID = /^[a-z0-9]{1,24}$/;
     const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
-    const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
+    const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'];
     const uniq = list => [...new Set(list)];
     const arr = v => Array.isArray(v) ? v : [];
     const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
@@ -26,11 +26,11 @@ const Playthroughs = (() => {
 
     const OWNER = {
         ownedPersonas: gameOfPersona, requestKeys: gameOfKey, pinnedSocialLinks: gameOfKey,
-        maxedSocialLinks: gameOfKey, completedDayTasks: gameOfKey
+        maxedSocialLinks: gameOfKey, completedDayTasks: gameOfKey, dungeonSteps: gameOfKey
     };
 
     function emptyProgress() {
-        return { ownedPersonas: [], requestKeys: [], pinnedSocialLinks: [], maxedSocialLinks: [], socialLinkRanks: {}, completedDayTasks: [], currentDay: null };
+        return { ownedPersonas: [], requestKeys: [], pinnedSocialLinks: [], maxedSocialLinks: [], socialLinkRanks: {}, completedDayTasks: [], dungeonSteps: [], currentDay: null };
     }
 
     /* Keeps only plain values that belong to this game. */
@@ -99,7 +99,8 @@ const Playthroughs = (() => {
             quests: p.requestKeys.length - requests,
             links: new Set([...Object.keys(p.socialLinkRanks), ...p.maxedSocialLinks]).size,
             pinned: p.pinnedSocialLinks.length,
-            days: p.completedDayTasks.length
+            days: p.completedDayTasks.length,
+            dungeonAreas: p.dungeonSteps.length
         };
     }
 
@@ -110,7 +111,8 @@ const Playthroughs = (() => {
             ...part(c.personas, 'Persona registered', 'Personas registered'),
             ...part(c.requests, 'request done', 'requests done'),
             ...part(c.links, `${linkWord} started`, `${linkWord}s started`),
-            ...part(c.days, 'day done', 'days done')
+            ...part(c.days, 'day done', 'days done'),
+            ...part(c.dungeonAreas, 'dungeon area done', 'dungeon areas done')
         ].join(', ') || 'No progress yet';
     }
 
@@ -307,7 +309,7 @@ const Playthroughs = (() => {
     /* The backup's top-level fields without one game's progress. */
     function withoutGame(data, game) {
         const out = { ...data };
-        ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'].forEach(f => {
+        ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'].forEach(f => {
             if (Array.isArray(data[f])) out[f] = data[f].filter(v => (v && typeof v === 'object' ? v.gameId : OWNER[f](String(v))) !== game);
         });
         if (Array.isArray(data.completedRequests)) out.completedRequests = data.completedRequests.filter(r => !r || (r.gameId || 'p5r') !== game);
@@ -329,7 +331,7 @@ const PlaythroughStore = (() => {
     const KEY = 'playthroughs';
     const LIVE_LISTS = {
         ownedPersonas: 'owned_personas', requestKeys: 'completed_requests', pinnedSocialLinks: 'pinned_sl',
-        maxedSocialLinks: 'maxed_sl', completedDayTasks: 'completed_days'
+        maxedSocialLinks: 'maxed_sl', completedDayTasks: 'completed_days', dungeonSteps: 'dungeon_steps'
     };
     const LIVE_MAPS = { socialLinkRanks: 'sl_ranks', currentDays: 'current_days' };
 
@@ -377,6 +379,7 @@ const PlaythroughStore = (() => {
         S.maxedSl = plainTextSet(data.maxedSocialLinks);
         S.slRanks = data.socialLinkRanks;
         S.completedDays = new Set(data.completedDayTasks);
+        S.dungeonSteps = plainTextSet(data.dungeonSteps);
         S.currentDays = data.currentDays;
         S.plan.date = null;
         S.plan.month = null;
@@ -529,6 +532,7 @@ function ptClearedList(game, progress) {
         <li>Requests done: ${c.requests}${game === 'p3r' ? ', including Episode Aigis' : ''}</li>
         <li>Quest guide ticks: ${c.quests}</li>
         <li>Days done: ${c.days}</li>
+        <li>Dungeon areas done: ${c.dungeonAreas}</li>
         <li>Current date: ${escHtml(ptDate(progress.currentDay))}</li>
         <li>Ranked or maxed ${word}s: ${c.links}${both}</li>
         <li>Pinned ${word}s: ${c.pinned}${both}</li>

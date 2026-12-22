@@ -2,6 +2,8 @@ package com.persona.companion.utils
 
 import com.google.gson.Gson
 import com.google.gson.JsonParser
+import com.persona.companion.data.SeriesData
+import com.persona.companion.fusion.SkillRouteRanker
 import com.persona.companion.models.Dungeon
 import com.persona.companion.models.Enemy
 import com.persona.companion.models.SpoilerDates
@@ -25,6 +27,8 @@ class DungeonGuideTest {
             val enemies = gson.fromJson(asset("enemies/${game}_enemies.json"), Array<Enemy>::class.java).sortedBy { it.level }
             val dungeons = gson.fromJson(asset("dungeons/$game.json"), Array<Dungeon>::class.java).toList()
             assertEquals(wanted.map { it.get("name").asString }, dungeons.map { it.name })
+            val skillPath = SeriesData.findGame(game.take(2), game)!!.skillPath!!.removePrefix("data/")
+            val elements = SkillRouteRanker.parseSkillInfo(asset(skillPath)).mapValues { it.value.element }
             dungeons.zip(wanted).forEach { (d, want) ->
                 val foes = DungeonGuide.foes(d, enemies)
                 fun names(key: String) = want.getAsJsonArray(key).map { it.asString }
@@ -34,6 +38,16 @@ class DungeonGuideTest {
                 assertEquals("$game ${d.name}", names("weak"), (foes.bosses + foes.minis).map { DungeonGuide.weakText(game, it) })
                 val best = DungeonGuide.bestElements(game, foes.shadows)
                 assertEquals("$game ${d.name}", want.get("best").asString, if (best.isEmpty()) "" else DungeonGuide.bestText(best, foes.shadows.size))
+                assertEquals("$game ${d.name}", names("attacks"), DungeonGuide.attackElements(game, foes.shadows, elements))
+                assertEquals(want.get("level").asInt, DungeonGuide.middleLevel(d))
+                assertEquals(want.get("day").takeIf { !it.isJsonNull }?.asString, DungeonGuide.planDay(d, "9/20"))
+                assertEquals(want.get("loot").asInt, DungeonGuide.allLoot(d).size)
+                val steps = want.getAsJsonArray("steps").map { it.asJsonObject }
+                assertEquals(steps.map { it.get("key").asString }, d.steps!!.map { DungeonGuide.stepKey(game, d, it) })
+                d.steps!!.zip(steps).forEach { (step, w) ->
+                    assertTrue(step.actions.isNotEmpty())
+                    assertEquals("$game ${step.title}", w.getAsJsonArray("shadows").map { it.asString }, DungeonGuide.stepShadows(d, step, foes.shadows).map { it.name })
+                }
                 for ((day, text) in want.getAsJsonObject("status").entrySet()) {
                     assertEquals("$game ${d.name} $day", text.asString, DungeonGuide.status(d, day.takeIf { it != "none" }))
                 }

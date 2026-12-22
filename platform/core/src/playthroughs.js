@@ -10,7 +10,7 @@ const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
 const MAX_RUN = 9999;
 const MAX_BUILDS = 400;
 const BUILD_ROLES = ['damage', 'healer', 'support', 'balanced'];
-const LISTS = ['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks'];
+const LISTS = ['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'];
 const VALID_LINK_ARCANAS = new Set([
   'fool', 'magician', 'priestess', 'empress', 'emperor', 'hierophant', 'lovers',
   'chariot', 'justice', 'hermit', 'fortune', 'strength', 'hanged', 'hanged man',
@@ -53,7 +53,8 @@ const OWNER = {
   completedQuests: gameOfKey,
   pinnedSocialLinks: gameOfKey,
   maxedSocialLinks: gameOfKey,
-  completedDayTasks: gameOfKey
+  completedDayTasks: gameOfKey,
+  dungeonSteps: gameOfKey
 };
 
 const requestId = r => `${r.episodeAigis ? 1 : 0}|${r.name}`;
@@ -68,6 +69,7 @@ export function emptyProgress() {
     maxedSocialLinks: [],
     socialLinkRanks: {},
     completedDayTasks: [],
+    dungeonSteps: [],
     currentDay: null
   };
 }
@@ -141,6 +143,7 @@ export function emptyBackupPayload() {
     maxedSocialLinks: [],
     ownedPersonas: [],
     completedDayTasks: [],
+    dungeonSteps: [],
     currentDays: {},
     socialLinkRanks: {},
     playthroughs: {},
@@ -266,7 +269,7 @@ export function mergeBackups(base, incoming) {
     if (!record) continue;
     out.playthroughs[g] = record;
     const now = record.slots.find(s => s.id === record.active).progress;
-    for (const f of ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'completedRequests']) {
+    for (const f of ['ownedPersonas', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps', 'completedRequests']) {
       out[f].push(...now[f]);
     }
     Object.assign(out.socialLinkRanks, now.socialLinkRanks);

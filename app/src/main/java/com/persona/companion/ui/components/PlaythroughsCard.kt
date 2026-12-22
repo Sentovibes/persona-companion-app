@@ -391,6 +391,7 @@ private fun ClearedList(gameId: String, progress: PlaythroughProgress, linkWord:
             "Requests done: ${counts.requests}$aigis",
             "Quest guide ticks: ${counts.quests}",
             "Days done: ${counts.days}",
+            "Dungeon areas done: ${counts.dungeonAreas}",
             "Current date: ${Playthroughs.dateLabel(progress.currentDay)}",
             "Ranked or maxed ${linkWord}s: ${counts.links}$both",
             "Pinned ${linkWord}s: ${counts.pinned}$both"

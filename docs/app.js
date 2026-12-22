@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
 });
 
-const SAVED_KEYS = ['favs', 'owned_personas', 'completed_requests', 'pinned_sl', 'maxed_sl', 'recent_items', 'settings', 'sl_ranks', 'completed_days', 'current_days'];
+const SAVED_KEYS = ['favs', 'owned_personas', 'completed_requests', 'pinned_sl', 'maxed_sl', 'recent_items', 'settings', 'sl_ranks', 'completed_days', 'dungeon_steps', 'current_days'];
 
 function loadSavedState() {
     const readStore = key => {
@@ -5359,17 +5359,22 @@ async function buildGuidesScreen() {
 }
 
 /* ── Party members (mirrors Android PartyScreen) ───────────────────────────── */
+async function loadTeammates() {
+    if (!S.guidesData.party) {
+        const r = await fetch('./data/guides/teammates.json');
+        if (!r.ok) throw new Error(r.statusText);
+        S.guidesData.party = await r.json();
+    }
+    return S.guidesData.party;
+}
+
 async function renderPartyGuide(container, color) {
     const gameId = S.game;
-    if (!S.guidesData.party) {
-        try {
-            const r = await fetch('./data/guides/teammates.json');
-            if (!r.ok) throw new Error(r.statusText);
-            S.guidesData.party = await r.json();
-        } catch (e) {
-            container.innerHTML = `<div class="empty-state">Failed to load the party guide: ${escHtml(e.message)}</div>`;
-            return;
-        }
+    try {
+        await loadTeammates();
+    } catch (e) {
+        container.innerHTML = `<div class="empty-state">Failed to load the party guide: ${escHtml(e.message)}</div>`;
+        return;
     }
     await ensureSkillsLoaded();
     if (S.game !== gameId || S.guideTab !== 'party') return;
@@ -5557,8 +5562,8 @@ function bossPersonaAffinities(p, gameId) {
     return out;
 }
 
-function planBossTeam(gameId, boss, enemy, personaMap, skillEl, levelCap, limit = 3) {
-    const { weaknesses, attacks: attackList, blocked } = bossFight(gameId, boss, enemy, skillEl);
+function planBossTeam(gameId, fight, personaMap, skillEl, levelCap, limit = 3) {
+    const { weaknesses, attacks: attackList, blocked } = fight;
     const attacks = new Set(attackList);
     const hasBlocked = Object.keys(blocked).length > 0;
     const cap = Math.min(99, Math.max(1, levelCap));
@@ -5612,6 +5617,16 @@ function planBossTeam(gameId, boss, enemy, personaMap, skillEl, levelCap, limit 
     return { weaknesses, attacks: [...attacks], cap, yours: out.filter(c => c.owned).slice(0, limit), toFuse };
 }
 
+function bossPlanRow(gameId, c, fuse) {
+    return `
+        <button class="boss-plan-row" type="button" onclick="jumpToPersona('${esc(c.name)}')">
+            <span class="boss-plan-name">${escHtml(c.name)} <span class="boss-plan-lvl">Lv. ${c.level}</span></span>
+            ${c.hits.length ? `<span class="boss-plan-detail">Hits: ${escHtml(c.hits.join(', '))}</span>` : ''}
+            ${c.guards.length ? `<span class="boss-plan-detail">Guards: ${escHtml(c.guards.join(', '))}</span>` : ''}
+            ${fuse ? `<span class="boss-plan-detail">Fuse: ${c.recipe.map(n => escHtml(n) + (isPersonaOwned(gameId, n) ? ' (owned)' : '')).join(' + ')} · about ¥${Math.round(c.cost).toLocaleString()}</span>` : ''}
+        </button>`;
+}
+
 async function bossSkillElements(gameId) {
     const key = `bossSkillEl_${gameId}`;
     if (S.rawData[key]) return S.rawData[key];
@@ -5663,19 +5678,12 @@ async function renderBossPlan(idx) {
     const bossLevel = Number(boss.level || enemy?.level) || 0;
     const saved = skillPlannerLevel(gameId);
     const level = saved || bossLevel || 99;
-    const plan = planBossTeam(gameId, boss, enemy, S.fusion.personaMap, skillEl, level);
+    const plan = planBossTeam(gameId, bossFight(gameId, boss, enemy, skillEl), S.fusion.personaMap, skillEl, level);
 
     const check = !bossLevel || !saved ? ''
         : saved < bossLevel - 3 ? `<div class="boss-plan-note" style="color:#E57373">You're ${bossLevel - saved} levels under this boss. Grind or fuse stronger Personas first.</div>`
         : saved > bossLevel + 5 ? `<div class="boss-plan-note" style="color:#81C784">You're over-levelled for this fight.</div>`
         : `<div class="boss-plan-note">Your level is about right for this fight.</div>`;
-    const row = (c, fuse) => `
-        <button class="boss-plan-row" type="button" onclick="jumpToPersona('${esc(c.name)}')">
-            <span class="boss-plan-name">${escHtml(c.name)} <span class="boss-plan-lvl">Lv. ${c.level}</span></span>
-            ${c.hits.length ? `<span class="boss-plan-detail">Hits: ${escHtml(c.hits.join(', '))}</span>` : ''}
-            ${c.guards.length ? `<span class="boss-plan-detail">Guards: ${escHtml(c.guards.join(', '))}</span>` : ''}
-            ${fuse ? `<span class="boss-plan-detail">Fuse: ${c.recipe.map(n => escHtml(n) + (isPersonaOwned(gameId, n) ? ' (owned)' : '')).join(' + ')} · about ¥${Math.round(c.cost).toLocaleString()}</span>` : ''}
-        </button>`;
 
     box.innerHTML = `
         <div class="boss-plan-level">
@@ -5688,9 +5696,9 @@ async function renderBossPlan(idx) {
         <div class="boss-plan-line"><strong style="color:#81C784">Hit:</strong> ${plan.weaknesses.length ? escHtml(plan.weaknesses.join(', ')) : 'No known weakness. Use your strongest attacks.'}</div>
         ${plan.attacks.length ? `<div class="boss-plan-line"><strong style="color:#FFB74D">Guard against:</strong> ${escHtml(plan.attacks.join(', '))}</div>` : ''}
         <div class="boss-section-label" style="color:${color};margin-top:8px">Your Personas</div>
-        ${plan.yours.length ? plan.yours.map(c => row(c, false)).join('') : `<div class="boss-plan-empty">None of your registered Personas fit yet. Mark Personas you own in the compendium.</div>`}
+        ${plan.yours.length ? plan.yours.map(c => bossPlanRow(gameId, c, false)).join('') : `<div class="boss-plan-empty">None of your registered Personas fit yet. Mark Personas you own in the compendium.</div>`}
         <div class="boss-section-label" style="color:${color};margin-top:8px">Fuse next</div>
-        ${plan.toFuse.length ? plan.toFuse.map(c => row(c, true)).join('') : `<div class="boss-plan-empty">Nothing better to fuse at this level.</div>`}
+        ${plan.toFuse.length ? plan.toFuse.map(c => bossPlanRow(gameId, c, true)).join('') : `<div class="boss-plan-empty">Nothing better to fuse at this level.</div>`}
     `;
 }
 

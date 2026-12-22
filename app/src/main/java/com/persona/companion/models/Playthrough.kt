@@ -10,6 +10,8 @@ data class PlaythroughProgress(
     val maxedSocialLinks: Set<String> = emptySet(),
     val socialLinkRanks: Map<String, Int> = emptyMap(),
     val completedDayTasks: Set<String> = emptySet(),
+    /** Finished areas of the dungeon guides, see DungeonGuide.stepKey. */
+    val dungeonSteps: Set<String> = emptySet(),
     val currentDay: String? = null
 )
 

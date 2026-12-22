@@ -48,7 +48,7 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Recap card**: Turn any playthrough into a picture to share, with Personas registered, links maxed, requests, days and your strongest Persona. Open a game, Playthroughs, then Recap card.
 
 **Guides**
-- **Dungeon guides**: Every Palace, Mementos, TV dungeon and Tartarus block, with the route, puzzle answers, safe rooms, treasure and Will Seeds, plus the bosses and enemies there and which elements hit most of them. Late dungeons stay hidden in No Spoilers Mode until they open.
+- **Dungeon guides**: A walkthrough to follow and tick off for every Palace, Mementos, TV dungeon and Tartarus block. Each area lists what to do, its puzzles, fights, treasure and rest points. Before you go, see what to bring and which Personas and teammates fit. Late dungeons stay hidden in No Spoilers Mode until they open.
 - **Day-by-day guide rewritten**: Almost every day in all seven games now has its own advice (class answers, who to see, weather and rainy-day options, deadlines) instead of a generic line. Links you can't start yet no longer show on Today.
 - **Daytime and evening kept apart**: A story scene by day no longer hides everyone you could see that evening, and the other way round. Today says which half is free, and the Calendar's free days count both.
 - **Boss guides rechecked**: Over 300 corrections, 87 missing fights added (Black Mask Akechi, Chidori, the missing P3 guardians, P4G Hollow Forest and more), fake fights removed, and every guide has a prep checklist.

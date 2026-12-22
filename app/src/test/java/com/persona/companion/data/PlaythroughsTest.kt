@@ -23,6 +23,7 @@ class PlaythroughsTest {
         maxedSocialLinks = setOf("p5r_Sun", "p3p_male_Moon", "p3p_femc_Sun"),
         socialLinkRanks = mapOf("p5r_Sun" to 10, "p5r_Moon" to 3, "p3p_femc_Star" to 4, "p5_Moon" to 2),
         completedDayTasks = setOf("p5r|4/12", "p5|4/12"),
+        dungeonSteps = setOf("p5r|madarame-s-palace|garden", "p5|madarame-s-palace|garden"),
         currentDays = mapOf("p5r" to "5/3", "p5" to "4/12")
     )
     private val requests = setOf(PlaythroughRequest("p5r", "First Request"))
@@ -36,6 +37,7 @@ class PlaythroughsTest {
         assertEquals(setOf("p5r_quest_1"), p5r.completedQuests)
         assertEquals(mapOf("p5r_Sun" to 10, "p5r_Moon" to 3), p5r.socialLinkRanks)
         assertEquals("5/3", p5r.currentDay)
+        assertEquals(setOf("p5r|madarame-s-palace|garden"), p5r.dungeonSteps)
         val p3p = Playthroughs.capture(live, emptySet(), "p3p")
         assertEquals(setOf("p3p_male_Moon", "p3p_femc_Sun"), p3p.maxedSocialLinks)
         assertEquals(mapOf("p3p_femc_Star" to 4), p3p.socialLinkRanks)
@@ -163,7 +165,7 @@ class PlaythroughsTest {
             "completedRequests":[{"gameId":"p5r","name":"<b>"},null,{"name":"First Request"},{"name":"Undone","isCompleted":false}],
             "completedQuests":["p4g_quest_1","p5r_quest_2"],
             "socialLinkRanks":{"p5r_Sun":11,"p5r_Moon":4,"p4g_Sun":3,"p5r_Star":"<b>"},
-            "completedDayTasks":["p5r|4/12","p5|4/12"],"currentDay":"99/99"}}]}"""
+            "completedDayTasks":["p5r|4/12","p5|4/12"],"dungeonSteps":["p5r|a|b","p5|a|b","<b>",7],"currentDay":"99/99"}}]}"""
         val record = Playthroughs.readRecord(JsonParser.parseString(json), "p5r")!!
         assertEquals("ok1", record.active)
         assertEquals("Playthrough 1", record.slots.single().name)
@@ -173,7 +175,8 @@ class PlaythroughsTest {
                 completedRequests = setOf(PlaythroughRequest("p5r", "First Request")),
                 completedQuests = setOf("p5r_quest_2"),
                 socialLinkRanks = mapOf("p5r_Moon" to 4),
-                completedDayTasks = setOf("p5r|4/12")
+                completedDayTasks = setOf("p5r|4/12"),
+                dungeonSteps = setOf("p5r|a|b")
             ),
             record.slots.single().progress
         )
@@ -186,14 +189,14 @@ class PlaythroughsTest {
         val root = JsonParser.parseString(
             """{"ownedPersonas":["p5_p5r_Alice","p5_p5_Alice",{"gameId":"p5r","personaName":"Pixie"}],
             "completedRequests":[{"gameId":"p5r","name":"a"},{"gameId":"p5","name":"a"}],
-            "completedDayTasks":["p5r|4/12","p5|4/12"],"currentDays":{"p5r":"6/1","p5":"4/12"},
+            "completedDayTasks":["p5r|4/12","p5|4/12"],"dungeonSteps":["p5r|a|b","p5|a|b"],"currentDays":{"p5r":"6/1","p5":"4/12"},
             "socialLinkRanks":{"p5r_Sun":2,"p5_Sun":3},"favoritePersonas":["p5_p5r_Alice"]}"""
         ).asJsonObject
         Playthroughs.stripGame(root, "p5r")
         assertEquals(
             JsonParser.parseString(
                 """{"ownedPersonas":["p5_p5_Alice"],"completedRequests":[{"gameId":"p5","name":"a"}],
-                "completedDayTasks":["p5|4/12"],"currentDays":{"p5":"4/12"},
+                "completedDayTasks":["p5|4/12"],"dungeonSteps":["p5|a|b"],"currentDays":{"p5":"4/12"},
                 "socialLinkRanks":{"p5_Sun":3},"favoritePersonas":["p5_p5r_Alice"]}"""
             ),
             root
