@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.persona.companion",
     "vendor": "sentovibes",
-    "versionCode": 1000090,
-    "versionName": "9.0.0",
+    "versionCode": 1000095,
+    "versionName": "9.5.0",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

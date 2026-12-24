@@ -19,6 +19,7 @@ android {
             systemProperty 'robolectric.dependency.dir', "${rootDir}/.robolectric"
             if (!file("${rootDir}/.robolectric").listFiles()?.any { it.name.endsWith('.jar') && it.length() > 1_000_000 }) {
                 exclude '**/ScreenSmokeTest*'
+                exclude '**/BackupRestoreTest*'
             }
         }
     }
@@ -27,7 +28,7 @@ android {
         applicationId "com.persona.companion"
         minSdk 26
         targetSdk 36
-        versionCode 95
+        versionCode 96
         versionName "9.5.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

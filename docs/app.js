@@ -2809,7 +2809,7 @@ async function buildWebBackupData() {
     const backupData = {
         schemaVersion: 1,
         appVersion: APP_VERSION,
-        versionCode: 95,
+        versionCode: 96,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -7052,7 +7052,7 @@ async function openGlobalSearchResult(idx) {
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
 const APP_VERSION = '9.5.0';
-const APP_BUILD_VERSION = '695';
+const APP_BUILD_VERSION = '696';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

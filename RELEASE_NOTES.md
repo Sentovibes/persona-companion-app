@@ -1,3 +1,30 @@
+# Release Notes: v9.5.0 (Dungeon Guides, Route Planner, Cloud Sync & Rechecked Data)
+
+Version: **9.5.0**
+Phone Version Code: **96**
+Release Type: **Major Feature & Accuracy Release**
+
+---
+
+## Highlights & New Features
+
+### New Tools
+- **Dungeon Guides**: Checkable walkthroughs for every Palace, Mementos area, TV dungeon, and Tartarus block with puzzles, fights, treasure, rest points, and party prep.
+- **Route Planner & Whole-Game Calendar**: Day-by-day and evening link scheduling built from your own ranks (respecting start dates, deadlines, holidays, and story gates), plus a full-game calendar with filters and remaining free-day counts.
+- **Persona Build Planner & Party Guide**: Plan 8-skill Persona builds by role and level (linked straight to the Skill Planner), and check teammate Personas, weaknesses, builds, boost methods, and boss party picks.
+- **Boss Team Planner & Prep Checklists**: Researched prep checklists across all boss guides plus a "Plan my team" solver showing what to hit, what to guard against, your best registered Personas, and cheapest counter fusions.
+- **Daily Fusion Puzzle & Recap Card**: A daily step-count fusion puzzle for every game with streaks and sharing, plus a shareable playthrough recap card.
+- **Cloud Sync & Five-Section Menu**: Optional `pc_...` Sync Key in Settings to sync playthroughs, NG+ runs, P3P links, saved builds, and progress with the web app and AI assistants (off by default, delete-anytime), paired with a streamlined 5-section game menu and bottom bar.
+- **Persona 5 TV Quiz & Episode Aigis Shops**: All 11 Leblanc TV quiz answers for P5/P5R alongside classroom answers and Today, plus confirmed Episode Aigis Mayoido Antiques trades and Police Station stock in P3R.
+
+### Corrected Data & Fixes
+- **Day Guide & Spoilers**: Rewrote day-by-day advice across all seven games, separated daytime and evening availability, kept tapped spoilers revealed across sessions (with a Settings reset), and unlocked dungeon bosses when their dungeon opens.
+- **Bosses, Enemies & Skills**: Applied 300+ boss guide corrections, added 87 missing fights, and verified skills, enemies, items, skill cards, link rewards, negotiation, Shuffle Time, requests, and teammates against game data across all seven games.
+- **P4 & P5 Fixes**: Fixed Persona 4 Margaret fusion requests, split vanilla Persona 5 Twins requests from Royal, and fixed P5 negotiation cards and Shuffle Time rules.
+- **Navigation, Search & Sync**: Fixed search crashes on duplicate enemy names, preserved search and filters when returning to lists, restored recently viewed enemies, fixed fusion resistances, and stopped Cloud Sync from overwriting settings when linking a second device.
+
+---
+
 # Release Notes: v9.0.0 (Playthroughs, Skill Planner & Corrected Data)
 
 Version: **9.0.0**

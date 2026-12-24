@@ -1,4 +1,4 @@
-const CACHE_NAME = 'persona-companion-v695';
+const CACHE_NAME = 'persona-companion-v696';
 
 // Filled by the Download for offline button, kept across app updates
 const OFFLINE_CACHE = 'persona-offline';
@@ -6,22 +6,22 @@ const OFFLINE_CACHE = 'persona-offline';
 const PRECACHE_URLS = [
     './',
     './index.html',
-    './styles.css?v=695',
-    './app.js?v=695',
-    './spoilers.js?v=695',
+    './styles.css?v=696',
+    './app.js?v=696',
+    './spoilers.js?v=696',
     './data/guides/spoiler_dates.json',
-    './planner.js?v=695',
-    './route-planner.js?v=695',
-    './playthroughs.js?v=695',
-    './dungeons.js?v=695',
-        './puzzle.js?v=695',
-    './recap.js?v=695',
-    './skill-planner.js?v=695',
-    './build-planner.js?v=695',
-    './party-planner.js?v=695',
-    './shops.js?v=695',
-    './filters.js?v=695',
-    './a11y.js?v=695',
+    './planner.js?v=696',
+    './route-planner.js?v=696',
+    './playthroughs.js?v=696',
+    './dungeons.js?v=696',
+        './puzzle.js?v=696',
+    './recap.js?v=696',
+    './skill-planner.js?v=696',
+    './build-planner.js?v=696',
+    './party-planner.js?v=696',
+    './shops.js?v=696',
+    './filters.js?v=696',
+    './a11y.js?v=696',
     './manifest.json',
     './icon.webp'
 ];

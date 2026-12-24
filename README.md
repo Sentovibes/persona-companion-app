@@ -2,11 +2,11 @@
   <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWlpYTNqYzZra2cwc3oxM2czMjMxaXoyajY1YXkxcG45OHRkdDluOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/raGZMvPBIKclfNP4t0/giphy.gif" width="800" alt="Persona Series Transition" />
 </p>
 
-# Persona Companion App v9.0.0
+# Persona Companion App v9.5.0
 
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 [![Google Play](https://img.shields.io/badge/Google_Play-Persona_Companion-green?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.persona.companion)
-[![Version](https://img.shields.io/badge/Version-9.0.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-9.5.0-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![Support](https://img.shields.io/badge/Support-Ko--fi-red.svg)](https://ko-fi.com/sentovibes)
 
@@ -32,7 +32,7 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
-## v9.5.0 (Coming Soon): Planners, Cloud Sync, a Simpler Menu & Rechecked Data
+## v9.5.0: Planners, Cloud Sync, a Simpler Menu & Rechecked Data
 
 Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 
@@ -228,14 +228,12 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 - [x] **Skill Planner** (v9.0.0): Fusion routes for up to four skills, ranked by the Personas you own.
 - [x] **Mayoido Antiques for Persona 3 Reload** (v9.0.0): Every trade with its materials, plus weapon fusion lookups for AI assistants.
 - [x] **AI Assistant Platform**: MCP server, Open API and Cloud Progress Vault.
-
-**Coming in v9.5.0**
-- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner**.
-- [x] **Dungeon guides**, a **daily fusion puzzle** and a **playthrough recap card**.
-- [x] **Cloud Sync on Android**, with delete-anytime cloud data.
-- [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
-- [x] **Mayoido Antiques for Episode Aigis** (partial list).
-- [x] **Boss Helper** for AI assistants (`prepare_for_boss`).
+- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner** (v9.5.0).
+- [x] **Dungeon guides**, a **daily fusion puzzle** and a **playthrough recap card** (v9.5.0).
+- [x] **Cloud Sync on Android** (v9.5.0), with delete-anytime cloud data.
+- [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed** (v9.5.0).
+- [x] **Mayoido Antiques for Episode Aigis** (v9.5.0, partial list).
+- [x] **Boss Helper** for AI assistants (`prepare_for_boss`) (v9.5.0).
 
 **Next**
 - [ ] **Persona 4 Revival compendium**: Personas, fusion and Shadow weaknesses once the game is out and the data is published.
