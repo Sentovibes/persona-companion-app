@@ -205,6 +205,16 @@ object JsonLoader {
         }
     }
 
+    /** The questions and answers on the Help page. */
+    fun loadHelp(context: Context, path: String = "data/guides/faq.json"): com.persona.companion.models.HelpPage {
+        return try {
+            context.assets.open(path).bufferedReader().use { gson.fromJson(it, com.persona.companion.models.HelpPage::class.java) }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading help from '$path': ${e.message}", e)
+            com.persona.companion.models.HelpPage()
+        }
+    }
+
     /** Party member builds by game id. */
     fun loadTeammates(context: Context, path: String = "data/guides/teammates.json"): Map<String, com.persona.companion.models.TeammateGuide> {
         return try {

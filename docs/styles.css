@@ -2588,6 +2588,11 @@ button.category-row { width: 100%; }
 .pt-slot.is-active { border-color: var(--brass); }
 .pt-slot-head { display: flex; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
 .pt-slot-head span { flex: 0 0 auto; font-size: .8125rem; font-weight: 600; color: var(--brass); }
+.help-group h3 { font-size: 1rem; margin-bottom: 4px; }
+.help-group details { border-bottom: 1px solid var(--hairline-strong); }
+.help-group summary { padding: 12px 0; min-height: 44px; font-size: .9rem; font-weight: 600; color: var(--text); cursor: pointer; }
+.help-group details p { margin-bottom: 12px; color: var(--text); }
+.help-group strong { color: var(--brass); }
 .pt-actions, .pt-foot { display: flex; flex-wrap: wrap; gap: 8px; }
 .pt-actions { margin-top: 8px; }
 .pt-foot { justify-content: flex-end; }

@@ -25,7 +25,27 @@ private data class ChangeGroup(val heading: String, val changes: List<Change>)
 // Written for people who play the games: say what changed and where to find it.
 private val changes = listOf(
     ChangeGroup(
-        "New",
+        "New in this update",
+        listOf(
+            Change("Help & questions: answers to common questions at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game."),
+            Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
+            Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),
+            Change("Cloud Sync: un-ticking something on one device now un-ticks it on the others. Every device needs this version.")
+        )
+    ),
+    ChangeGroup(
+        "Better and fixed",
+        listOf(
+            Change("Who is around in summer break, on holidays and late in the year is corrected, so Today and the Route planner send you to people who are really there."),
+            Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
+            Change("Requests can hide what is done, and a quest you tick in its guide is ticked in the checklist too."),
+            Change("The Route planner moved into the Calendar, and the daily fusion puzzle is gone."),
+            Change("The original Persona 5 has its own negotiation list, and 19 Royal shadows have the right personality.", Persona5Red),
+            Change("Personas in Persona 4 no longer show a Light and Dark resistance they don't have.", Persona4Yellow)
+        )
+    ),
+    ChangeGroup(
+        "From 9.5.0: guides and recap card",
         listOf(
             Change("Dungeon guides: a walkthrough to tick off for every Palace, TV dungeon and Tartarus block, with puzzles, fights and treasure in each area, and who to bring. Open a game, Battle, then Dungeons in the bottom bar."),
             Change("Recap card: a picture of your playthrough to share. Open a game, Playthroughs, then Recap card.")
@@ -37,7 +57,6 @@ private val changes = listOf(
             Change("Calendar: every month of the game on one screen, with filters for deadlines, exams, unlocks and story days, and how many free days you have left. Open a game, Today & Links, then Calendar in the bottom bar."),
             Change("Route planner: who to see on each day you have left, worked out from your own ranks. Open Calendar, then the Route tab."),
             Change("Build planner: plan a Persona's 8 skills for damage, healing or support at your level, and see where each skill comes from. Open any Persona and tap Plan a build."),
-            Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
             Change("Boss team plan: for any boss, your best Personas for the fight and what to fuse next. Open a boss in Battle, Bosses."),
             Change("Party guide: each teammate's Personas, weaknesses, builds and ways to make them stronger. Pick any boss to see who to bring and the 8 skills each teammate has by then. Open a game, Personas & Fusion, then Party."),
             Change("Episode Aigis trades: in Persona 3 Reload with Episode Aigis on, Items shows the Mayoido Antiques trades confirmed for that story so far.")
@@ -48,24 +67,21 @@ private val changes = listOf(
         listOf(
             Change("Almost every day now has its own advice instead of a generic line: class answers, who to see, rainy-day options and deadlines."),
             Change("Daytime and evening are now separate. A story scene by day no longer hides who you can see that evening, and Today says which half is free."),
-            Change("Links you can't start yet no longer show up on Today."),
-            Change("Who is around in summer break, on holidays and late in the year is corrected, so Today and the Route planner send you to people who are really there.")
+            Change("Links you can't start yet no longer show up on Today.")
         )
     ),
     ChangeGroup(
         "Getting around",
         listOf(
             Change("Each game now opens on five sections instead of eleven buttons. A bar at the bottom moves between the pages inside a section, and Back takes you to the game menu."),
-            Change("Quest guides sit with the request checklist under Requests & Quests, and a quest you tick in one is done in the other."),
-            Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
-            Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),
+            Change("Quest guides sit with the request checklist under Requests & Quests."),
             Change("No Spoilers Mode: anything you tap to reveal now stays revealed. Settings has a button to hide them again. Dungeon bosses unlock when the dungeon opens.")
         )
     ),
     ChangeGroup(
         "Cloud Sync",
         listOf(
-            Change("Back up your progress and continue on the website or another phone. Un-ticking something on one device un-ticks it on the others. It stays off until you turn it on in Settings, and you can delete your cloud copy there at any time.")
+            Change("Back up your progress and continue on the website. It stays off until you turn it on in Settings, and you can delete your cloud copy there at any time.")
         )
     ),
     ChangeGroup(
@@ -80,8 +96,6 @@ private val changes = listOf(
         listOf(
             Change("Search no longer crashes when several enemies share a name, and lists keep your search when you go back."),
             Change("Negotiation cards, fusion resistances and Shuffle Time tips are right for each game."),
-            Change("The original Persona 5 has its own negotiation list, and 19 Royal shadows have the right personality.", Persona5Red),
-            Change("Personas in Persona 4 no longer show a Light and Dark resistance they don't have.", Persona4Yellow),
             Change("Margaret's requests in Persona 4 had fusions that could not work. They are corrected.", Persona4Yellow),
             Change("Boss guides were rechecked, with over 300 corrections and 87 missing fights added."),
             Change("Skills, enemies, link rewards, skill cards, negotiation, Shuffle Time, requests and teammates were checked against game data in every game, with hundreds of fixes.")

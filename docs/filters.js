@@ -102,8 +102,8 @@ function openListFilters() {
         document.body.appendChild(dialog);
     }
     renderListFilterDialog();
-    if (!dialog.open) dialog.showModal();
     A11y.openDialog(dialog);
+    if (!dialog.open) dialog.showModal();
     if (mode === 'personas' && !S.rawData[`skills_${S.game}`] && SKILL_PATHS[S.game]) {
         fetch(SKILL_PATHS[S.game]).then(r => r.ok ? r.json() : null).then(raw => {
             if (!raw) return;

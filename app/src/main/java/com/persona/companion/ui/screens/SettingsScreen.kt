@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
@@ -32,6 +33,7 @@ import com.persona.companion.BuildConfig
 import com.persona.companion.ui.components.WhatsNewDialog
 import androidx.compose.material.icons.filled.NewReleases
 import com.persona.companion.data.UserPreferences
+import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.choice
 import com.persona.companion.ui.components.isLargeText
@@ -114,6 +116,15 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            item {
+                SettingItem(
+                    icon = Icons.AutoMirrored.Filled.HelpOutline,
+                    title = "Help & questions",
+                    description = "How to set your day, save ranks, raise stats and more",
+                    onClick = { navController.navigate(Screen.Help.route) }
+                )
+            }
+
             item {
                 Text(
                     text = "Persona 3 Portable",

@@ -2,11 +2,11 @@
   <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWlpYTNqYzZra2cwc3oxM2czMjMxaXoyajY1YXkxcG45OHRkdDluOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/raGZMvPBIKclfNP4t0/giphy.gif" width="800" alt="Persona Series Transition" />
 </p>
 
-# Persona Companion App v9.0.0
+# Persona Companion App v9.5.0
 
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 [![Google Play](https://img.shields.io/badge/Google_Play-Persona_Companion-green?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.persona.companion)
-[![Version](https://img.shields.io/badge/Version-9.0.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-9.5.0-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![Support](https://img.shields.io/badge/Support-Ko--fi-red.svg)](https://ko-fi.com/sentovibes)
 
@@ -32,7 +32,31 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
-## v9.5.0 (Coming Soon): Planners, Cloud Sync, a Simpler Menu & Rechecked Data
+## v9.5.1 (Coming Soon): Fusion Shopping List, Help Page & Fixes
+
+**New**
+- **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.
+- **Help & questions**: Answers to common questions at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game. Thanks to the Play Store reviewer who asked for it.
+- **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
+
+**Changed**
+- **Cloud Sync carries un-ticks**: Un-ticks, lowered ranks and a date you set back reach your other devices too. Only the settings you changed are sent, so a device you haven't used for a while no longer puts old settings back.
+- The Route Planner sits inside the Calendar. Requests can hide what is done, and Settings and Search are one tap away inside a game.
+- The daily fusion puzzle is removed.
+
+**Fixed**
+- Link schedules follow the calendar: who is around in summer break, on holidays and late in the year was corrected from first-hand day logs (Kawakami on Wednesdays, Yoshida on holidays, Maya on summer weekdays in FES and Portable, Mamoru every day in FES, Akechi, Sumire, Maruki, Yosuke, Chie and more). Today, the Route Planner and AI assistants all use it.
+- Quest guides and the request checklist share their ticks: tick Elizabeth's, Inaba's or a Mementos quest in one and it is done in the other. Android's quest guides can now be ticked too.
+- All 59 Mementos targets have their own fight tip (level, HP, weakness, what it blocks, what it attacks with), and 107 of Elizabeth's and Theodore's quests say where to find the item or what the target is weak to. Android's request list shows a target's weakness, and the website no longer says every target can be confused for money.
+- Search forgives accents, punctuation and word order, and also finds class answers, boss guides, dungeons and quest guides, opening the exact entry.
+- Persona 5 has its own negotiation list instead of Royal's, and 19 Royal shadows had the wrong personality. Persona 4 Personas no longer show a Light and Dark resistance they don't have.
+- Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.
+- Lists on Android no longer flash "nothing found" while they load.
+- Website: the Escape key closes the filter and Cloud Sync windows.
+
+---
+
+## v9.5.0: Planners, Cloud Sync, a Simpler Menu & Rechecked Data
 
 Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 
@@ -40,11 +64,11 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Persona Build Planner**: Plan a Persona's 8 skills for damage, healing or support at your level, see where each skill comes from (level-up, inheritance or skill card), and send the inherited ones to the Skill Planner.
 - **Party guide**: Each teammate's Personas, weaknesses, a suggested 8-skill build and ways to boost them (bike rides in P4G, Theurgies and incense in P3R, Jazz Jin in P5R, and more). Pick any boss or dungeon to see who to bring and the skills each teammate has by then.
 - **Boss Team Planner**: Every boss guide gets a "Plan my team" section: set your level and see what to hit, what to guard against, your best registered Personas for the fight, and what to fuse next with the cheapest recipe you can make.
-- **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.
 - **Whole-game Calendar**: Every month at once, filtered by deadlines, exams, unlocks, story days or answers, with what is left from your current day.
-- **Route Planner**: Suggests who to see on every remaining day, day and evening, from your own ranks, with a relaxed or full pace, dungeon days, and links you want to skip. It knows start dates, deadlines, holidays and ranks that wait for the story, and says which links won't fit. Names only, no answers or story. It sits inside the Calendar.
+- **Route Planner**: Suggests who to see on every remaining day, day and evening, from your own ranks, with a relaxed or full pace, dungeon days, and links you want to skip. It knows start dates, deadlines, holidays and ranks that wait for the story, and says which links won't fit. Names only, no answers or story.
 
-**Share a playthrough**
+**New things to do**
+- **Daily fusion puzzle**: A new puzzle every day for each game. You get a few Personas and a target to fuse in as few steps as you can, with stars, a streak and a result to share. The same puzzle for everyone, on Android and the website.
 - **Recap card**: Turn any playthrough into a picture to share, with Personas registered, links maxed, requests, days and your strongest Persona. Open a game, Playthroughs, then Recap card.
 
 **Guides**
@@ -59,22 +83,13 @@ Everything since v9.0.0 (the planned v9.1.0 is folded into this release).
 - **Five buttons instead of ten**: Each game's menu groups screens under Today & Links, Personas & Fusion, Requests & Quests, Battle and Items, with a bar to switch between them. The web app uses the same groups.
 - **Spoilers stay revealed**: In No Spoilers Mode, a boss, link or answer you tap to reveal stays revealed. Settings has "Hide revealed spoilers again" to undo it. Thanks to the Play Store reviewer who suggested it. Dungeon bosses now unlock when the dungeon opens, not on its deadline.
 
-- **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
-
-- **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly. Requests can hide what is done, and Settings and Search are one tap away inside a game.
+- **Back and search**: Lists keep your search and filters when you come back, and on the website the phone's Back button returns to the list. Website addresses open any enemy, skill, item or link directly.
 
 **Fixed**
-- Link schedules follow the calendar: who is around in summer break, on holidays and late in the year was corrected from first-hand day logs (Kawakami on Wednesdays, Yoshida on holidays, Maya on summer weekdays in FES and Portable, Mamoru every day in FES, Akechi, Sumire, Maruki, Yosuke, Chie and more). Today, the Route Planner and AI assistants all use it.
-- Quest guides and the request checklist share their ticks: tick Elizabeth's, Inaba's or a Mementos quest in one and it is done in the other. Android's quest guides can now be ticked too.
-- All 59 Mementos targets have their own fight tip (level, HP, weakness, what it blocks, what it attacks with), and 107 of Elizabeth's and Theodore's quests say where to find the item or what the target is weak to. Android's request list shows a target's weakness, and the website no longer says every target can be confused for money.
-- Cloud Sync sends only the settings you changed, so a device you haven't used for a while no longer puts old settings back. Lists on Android no longer flash "nothing found" while they load.
-- Search forgives accents, punctuation and word order, and also finds class answers, boss guides, dungeons and quest guides, opening the exact entry.
 - A crash when a search found several enemies with the same name. Recently viewed enemies now show up. Fusion results show the right resistances in every game. Persona 5 negotiation cards show the right neutral and worst answers. Shuffle Time follows each game's own rules. Linking a second device to Cloud Sync no longer replaces the first one's settings.
-- Persona 5 has its own negotiation list instead of Royal's, and 19 Royal shadows had the wrong personality. Persona 4 Personas no longer show a Light and Dark resistance they don't have.
-- Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.
 
 **Cloud Sync**
-- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Un-ticks, lowered ranks and a date you set back reach your other devices too. It can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
+- **Cloud Sync on Android**: Keep progress in step with the web app, other devices and AI assistants through one private `pc_...` Sync Key. Merges both ways, can be turned off, and you can delete your cloud data at any time. Separate playthroughs, New Game+ runs, saved builds and both Persona 3 Portable routes stay separate. Off by default; see the [Privacy Policy](PRIVACY_POLICY.md).
 
 **Corrected data**
 - Every game's skills (costs, power, hit and ailment rates, unique skills), enemies, social link rewards, skill cards, negotiation answers, Shuffle Time, requests and teammate data were checked against game data and guide sites, with hundreds of fixes. Vanilla Persona 5 now shows its own Twins requests instead of Royal's.
@@ -237,14 +252,12 @@ node platform/mcp/scripts/pack-data.mjs && node --test platform/core/test/*.test
 - [x] **Skill Planner** (v9.0.0): Fusion routes for up to four skills, ranked by the Personas you own.
 - [x] **Mayoido Antiques for Persona 3 Reload** (v9.0.0): Every trade with its materials, plus weapon fusion lookups for AI assistants.
 - [x] **AI Assistant Platform**: MCP server, Open API and Cloud Progress Vault.
-
-**Coming in v9.5.0**
-- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner**.
-- [x] **Dungeon guides** and a **playthrough recap card**.
-- [x] **Cloud Sync on Android**, with delete-anytime cloud data.
-- [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed**.
-- [x] **Mayoido Antiques for Episode Aigis** (partial list).
-- [x] **Boss Helper** for AI assistants (`prepare_for_boss`).
+- [x] **Persona Build Planner**, **Party guide**, **Boss Team Planner**, **Whole-game Calendar** and **Route Planner** (v9.5.0).
+- [x] **Dungeon guides**, a **daily fusion puzzle** and a **playthrough recap card** (v9.5.0).
+- [x] **Cloud Sync on Android** (v9.5.0), with delete-anytime cloud data.
+- [x] **Persona 5 TV Quiz**, **five-button game menu** and **spoilers that stay revealed** (v9.5.0).
+- [x] **Mayoido Antiques for Episode Aigis** (v9.5.0, partial list).
+- [x] **Boss Helper** for AI assistants (`prepare_for_boss`) (v9.5.0).
 
 **Next**
 - [ ] **Persona 4 Revival compendium**: Personas, fusion and Shadow weaknesses once the game is out and the data is published.

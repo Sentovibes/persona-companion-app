@@ -2412,6 +2412,14 @@ async function toggleInlineSkillDetail(wrapEl, skillName) {
 function buildSettingsScreen() {
     document.getElementById('settingsContent').innerHTML = `
     <div class="section-card">
+        <div class="setting-row" role="button" tabindex="0" onclick="openHelp()">
+            <div class="setting-info">
+                <div class="setting-label">Help &amp; questions</div>
+                <div class="setting-desc">How to set your day, save ranks, raise stats and more</div>
+            </div>
+        </div>
+    </div>
+    <div class="section-card" style="margin-top:12px">
         <div class="section-title">Persona 3 Portable</div>
         <div class="setting-row" role="button" tabindex="0" onclick="setP3PProtagonist('MALE')">
             <div class="setting-info"><div class="setting-label">Male MC</div></div>
@@ -2543,6 +2551,38 @@ function buildSettingsScreen() {
     </div>`;
     updateSwStatusLabel();
     showOfflineStatus();
+}
+
+/* Common questions. The answers are shared with the Android app; "web" holds the ones that differ here. */
+async function openHelp() {
+    let dialog = document.getElementById('helpDialog');
+    if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'helpDialog';
+        dialog.className = 'pt-dialog';
+        dialog.setAttribute('aria-labelledby', 'helpTitle');
+        dialog.addEventListener('close', () => { if (typeof A11y !== 'undefined') A11y.closeDialog(dialog); });
+        document.body.appendChild(dialog);
+    }
+    let groups = [];
+    try {
+        const res = await fetch('./data/guides/faq.json');
+        if (res.ok) groups = (await res.json()).groups;
+    } catch { /* offline and not saved yet */ }
+    dialog.innerHTML = `<div class="pt-body">
+        <h2 id="helpTitle" tabindex="-1">Help &amp; questions</h2>
+        ${groups.length ? groups.map(g => `<section class="help-group">
+            <h3>${escHtml(g.title)}</h3>
+            ${g.questions.map(q => `<details>
+                <summary>${escHtml(q.q)}</summary>
+                ${(q.rows || []).map(([name, text]) => `<p><strong>${escHtml(name)}</strong><br>${escHtml(text)}</p>`).join('')}
+                ${(q.web || q.a).map(p => `<p>${escHtml(p)}</p>`).join('')}
+            </details>`).join('')}
+        </section>`).join('') : '<p>The answers could not be loaded. Check your connection and try again.</p>'}
+        <div class="pt-foot"><button type="button" class="btn-quiet" onclick="document.getElementById('helpDialog').close()">Close</button></div>
+    </div>`;
+    if (typeof A11y !== 'undefined') A11y.openDialog(dialog);
+    if (!dialog.open) dialog.showModal();
 }
 
 /* P3R has two compendiums: the main story and Episode Aigis */
@@ -2861,7 +2901,7 @@ async function buildWebBackupData() {
     const backupData = {
         schemaVersion: 1,
         appVersion: APP_VERSION,
-        versionCode: 95,
+        versionCode: 97,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -3081,8 +3121,8 @@ function openCloudSyncDialog() {
             <button type="button" class="btn-quiet" onclick="document.getElementById('cloudSyncDialog').close()">Close</button>
         </div>
     </div>`;
-    if (!dialog.open) dialog.showModal();
     if (typeof A11y !== 'undefined') A11y.openDialog(dialog);
+    if (!dialog.open) dialog.showModal();
 }
 
 const SYNCED_SETTINGS = ['preferences', 'personaBuilds', 'plannerLevels'];
@@ -7245,8 +7285,8 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_VERSION = '9.5.0';
-const APP_BUILD_VERSION = '696';
+const APP_VERSION = '9.5.1';
+const APP_BUILD_VERSION = '697';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

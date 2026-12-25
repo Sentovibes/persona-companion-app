@@ -374,6 +374,21 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun helpAnswersTheStatsQuestion() {
+        start()
+        open(Screen.Settings.route)
+        waitForText("Help & questions")
+        compose.onNodeWithText("Help & questions").performClick()
+        val question = "How do I change my stats, like Charm or Courage?"
+        waitForText(question)
+        compose.onNodeWithText("keep track of them", substring = true).assertDoesNotExist()
+        compose.onNodeWithText(question).performClick()
+        waitForText("Stats only go up inside the Persona game")
+        compose.onNodeWithText("How do I raise stats in Persona 5?").performScrollTo().performClick()
+        waitForText("Big Bang Burger")
+    }
+
+    @Test
     fun dungeonGuidesOpen() {
         start()
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()

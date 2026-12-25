@@ -179,8 +179,8 @@ function openItemFilters() {
         document.body.appendChild(dialog);
     }
     renderItemFilterDialog();
-    if (!dialog.open) dialog.showModal();
     A11y.openDialog(dialog);
+    if (!dialog.open) dialog.showModal();
 }
 
 function renderItemFilterDialog() {

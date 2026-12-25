@@ -270,7 +270,7 @@ const A11y = (() => {
     function openDialog(el, close, firstFocus) {
         const opener = currentDialog ? currentDialog.opener : document.activeElement;
         const sig = opener && opener !== document.body ? signature(opener) : null;
-        currentDialog = { el, close, opener, sig };
+        currentDialog = { el, close: close || (() => el.close()), opener, sig };
         setBackground(true);
         (firstFocus || el.querySelector(FOCUSABLE))?.focus({ preventScroll: true });
     }

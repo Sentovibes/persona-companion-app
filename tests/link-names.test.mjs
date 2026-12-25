@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { LINK_CHARACTERS } from '../platform/core/src/link-characters.js';
 
-const app = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/app.js'), 'utf8');
+const app = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/app.js'), 'utf8').replace(/\r\n/g, '\n');
 const at = app.indexOf('function getSlCharacterName');
 const ctx = vm.createContext({ S: { settings: { p3pProtagonist: 'MALE' } } });
 vm.runInContext(app.slice(at, app.indexOf('\n}\n', at) + 2), ctx);

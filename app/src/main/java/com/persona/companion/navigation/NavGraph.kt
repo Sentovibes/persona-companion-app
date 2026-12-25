@@ -24,6 +24,7 @@ import com.persona.companion.ui.screens.PersonaDetailScreen
 import com.persona.companion.ui.screens.PersonaListScreen
 import com.persona.companion.ui.screens.RecentlyViewedScreen
 import com.persona.companion.ui.screens.RevivalScreen
+import com.persona.companion.ui.screens.HelpScreen
 import com.persona.companion.ui.screens.SettingsScreen
 import com.persona.companion.ui.screens.SocialLinkDetailScreen
 import com.persona.companion.ui.screens.SocialLinksScreen
@@ -52,6 +53,7 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     
     object Settings : Screen("settings")
+    object Help : Screen("help")
     
     object Favorites : Screen("favorites")
     
@@ -215,6 +217,10 @@ fun NavGraph(navController: NavHostController) {
             HomeScreen(navController)
         }
         
+        composable(Screen.Help.route) {
+            HelpScreen(navController)
+        }
+
         composable(Screen.Settings.route) {
             SettingsScreen(navController)
         }
