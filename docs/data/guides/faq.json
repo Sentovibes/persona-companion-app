@@ -1,159 +1,291 @@
 {
-  "groups": [
+ "groups": [
+  {
+   "title": "Getting started",
+   "questions": [
     {
-      "title": "Stats: Charm, Courage, Guts and the rest",
-      "questions": [
-        {
-          "q": "How do I change my stats, like Charm or Courage?",
-          "a": [
-            "Stats only go up inside the Persona game you are playing. The app doesn't keep track of them, so there is nothing to set here.",
-            "To see what someone asks for, open their Social Link or Confidant. The stat and level are listed under the rank that needs them. Compare that with the status screen in your game."
-          ]
-        },
-        {
-          "q": "How do I raise stats in Persona 3?",
-          "rows": [
-            [
-              "Academics",
-              "Study at your desk or eat at Wakatsu. In Reload you can also pray at the shrine."
-            ],
-            [
-              "Charm",
-              "Have a coffee at Chagall Café, eat ramen at Hagakure, answer class questions right, or come top in exams."
-            ],
-            [
-              "Courage",
-              "Sing karaoke at Mandragora, eat the Mystery Burger at Wild Duck Burger, or drink the nurse's medicine when it is offered."
-            ]
-          ],
-          "a": [
-            "In Reload and Portable, part-time jobs raise two at once: Be Blue V (Academics and Charm), Chagall Café (Charm and Courage) and Screen Shot (Academics and Courage)."
-          ]
-        },
-        {
-          "q": "How do I raise stats in Persona 4?",
-          "rows": [
-            [
-              "Knowledge",
-              "Study in the library after school or at your desk at night, and answer class questions right. Rainy days give more."
-            ],
-            [
-              "Courage",
-              "Eat the odd food in the fridge, or work at the hospital. In Golden, long scooter rides help too."
-            ],
-            [
-              "Diligence",
-              "Fold envelopes at home, or go to a sports club."
-            ],
-            [
-              "Understanding",
-              "Fold origami cranes at home, or take the babysitting job once it opens."
-            ],
-            [
-              "Expression",
-              "Do the translating or tutoring job, or go to the band or drama club."
-            ]
-          ],
-          "a": []
-        },
-        {
-          "q": "How do I raise stats in Persona 5?",
-          "rows": [
-            [
-              "Knowledge",
-              "Answer class questions right, study at school or the Shibuya diner, and solve the Leblanc crosswords."
-            ],
-            [
-              "Guts",
-              "Take the Big Bang Burger challenge, order coffee at the Shibuya diner, or spend time with Takemi."
-            ],
-            [
-              "Proficiency",
-              "Make infiltration tools at your desk, go to the batting cages, or work at the beef bowl shop."
-            ],
-            [
-              "Kindness",
-              "Feed the plant in your room, work at the flower shop, or spend time with Sojiro."
-            ],
-            [
-              "Charm",
-              "Go to the bathhouse (more on Mondays, Thursdays and rainy days), or finish near the top in exams."
-            ]
-          ],
-          "a": []
-        }
-      ]
+     "q": "Which games are covered?",
+     "a": [
+      "Persona 3 FES, Persona 3 Portable (both protagonists), Persona 3 Reload with Episode Aigis, Persona 4, Persona 4 Golden, Persona 5 and Persona 5 Royal."
+     ]
     },
     {
-      "title": "Using the app",
-      "questions": [
-        {
-          "q": "How do I set the day I'm on?",
-          "a": [
-            "Open your game, then “Today & Links”. Go to your date with the arrows or the list of months and tap “I'm on this day”. After that, “End day” moves you to the next one."
-          ]
-        },
-        {
-          "q": "How do I save my Social Link or Confidant ranks?",
-          "a": [
-            "Open the link and use the minus and plus buttons beside its rank. Today and the Route planner use the ranks you save."
-          ]
-        },
-        {
-          "q": "How do I say which Personas I have?",
-          "a": [
-            "Open a Persona and tap the check mark at the top. The fusion tools and boss team plans then know what you can use."
-          ],
-          "web": [
-            "Open a Persona and tap “Register”. The fusion tools and boss team plans then know what you can use."
-          ]
-        },
-        {
-          "q": "How do I start a new playthrough or New Game+?",
-          "a": [
-            "Open your game and tap “Playthroughs”. “Add” starts a fresh one beside the one you have. “New Game+” clears your progress, and you can keep your registered Personas."
-          ]
-        },
-        {
-          "q": "How do I play as the girl in Persona 3 Portable?",
-          "a": [
-            "In Settings, under “Persona 3 Portable”, choose “FeMC”. Social Links and requests then follow her route."
-          ]
-        },
-        {
-          "q": "How do I hide spoilers?",
-          "a": [
-            "Turn on “No Spoilers Mode” in Settings. Set your in-game day too, so things appear as you reach them."
-          ]
-        },
-        {
-          "q": "How do I get my progress on another device?",
-          "a": [
-            "In Settings, go to “Cloud Sync” and tap “Turn on”. On the other device, use the same key. Keep the key to yourself: anyone who has it can see and change your progress."
-          ],
-          "web": [
-            "In Settings, open “Cloud Sync Code”. Make a key on one device and use the same key on the other. Keep the key to yourself: anyone who has it can see and change your progress."
-          ]
-        },
-        {
-          "q": "Does it work without internet?",
-          "a": [
-            "Yes. Everything is inside the app. Only Cloud Sync and checking for updates need a connection."
-          ],
-          "web": [
-            "Yes, after you download it. In Settings, use the button under “Offline use”."
-          ]
-        },
-        {
-          "q": "I found a mistake or have an idea. Where do I send it?",
-          "a": [
-            "Write a review on Google Play, or open an issue at github.com/Sentovibes/persona-companion-app."
-          ],
-          "web": [
-            "Open an issue at github.com/Sentovibes/persona-companion-app."
-          ]
-        }
-      ]
+     "q": "Is it free? Are there ads?",
+     "a": [
+      "Yes, it is free, and there are no ads. It is a fan project made by one person, not an official app. Persona belongs to ATLUS and SEGA."
+     ]
+    },
+    {
+     "q": "Is there an iPhone app?",
+     "a": [
+      "No, but the website works on iPhone, iPad and computers: sentovibes.github.io/persona-companion-app. Cloud Sync carries your progress over."
+     ],
+     "web": [
+      "No, but this website works on iPhone and iPad too. To use it there without internet, use the button under “Offline use” in Settings."
+     ]
+    },
+    {
+     "q": "How do I find something quickly?",
+     "a": [
+      "Tap the magnifying glass at the top. It searches the Personas, skills, enemies, items, requests, links and class answers of every game at once."
+     ],
+     "web": [
+      "Tap “Search All” on the home page. It searches the Personas, skills, enemies, items, requests, links and class answers of every game at once."
+     ]
+    },
+    {
+     "q": "How do I hide spoilers?",
+     "a": [
+      "Turn on “No Spoilers Mode” in Settings. Set your in-game day too, so things appear as you reach them."
+     ]
+    },
+    {
+     "q": "Does it work without internet?",
+     "a": [
+      "Yes. Everything is inside the app. Only Cloud Sync and checking for updates need a connection."
+     ],
+     "web": [
+      "Yes, after you download it. In Settings, use the button under “Offline use”."
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "title": "Stats: Charm, Courage, Guts and the rest",
+   "questions": [
+    {
+     "q": "How do I change my stats, like Charm or Courage?",
+     "a": [
+      "Open your game, then “Today & Links”, then the Links or Confidants tab. “Your stats” is at the top. Set each one to what the status screen in your game shows. Every link then tells you what it still needs and what you have.",
+      "This only tells the app where you are. To raise a stat, do one of the things below in your game."
+     ],
+     "web": [
+      "Open your game, then “Today & Links”, then Social Links or Confidants. “Your stats” is at the top. Set each one to what the status screen in your game shows. Every link then tells you what it still needs and what you have.",
+      "This only tells the site where you are. To raise a stat, do one of the things below in your game."
+     ]
+    },
+    {
+     "q": "How do I raise stats in Persona 3?",
+     "rows": [
+      [
+       "Academics",
+       "Study at your desk or eat at Wakatsu. In Reload you can also pray at the shrine."
+      ],
+      [
+       "Charm",
+       "Have a coffee at Chagall Café, eat ramen at Hagakure, answer class questions right, or come top in exams."
+      ],
+      [
+       "Courage",
+       "Sing karaoke at Mandragora, eat the Mystery Burger at Wild Duck Burger, or drink the nurse's medicine when it is offered."
+      ]
+     ],
+     "a": [
+      "In Reload and Portable, part-time jobs raise two at once: Be Blue V (Academics and Charm), Chagall Café (Charm and Courage) and Screen Shot (Academics and Courage)."
+     ]
+    },
+    {
+     "q": "How do I raise stats in Persona 4?",
+     "rows": [
+      [
+       "Knowledge",
+       "Study in the library after school or at your desk at night, and answer class questions right. Rainy days give more."
+      ],
+      [
+       "Courage",
+       "Eat the odd food in the fridge, or work at the hospital. In Golden, long scooter rides help too."
+      ],
+      [
+       "Diligence",
+       "Fold envelopes at home, or go to a sports club."
+      ],
+      [
+       "Understanding",
+       "Fold origami cranes at home, or take the babysitting job once it opens."
+      ],
+      [
+       "Expression",
+       "Do the translating or tutoring job, or go to the band or drama club."
+      ]
+     ],
+     "a": []
+    },
+    {
+     "q": "How do I raise stats in Persona 5?",
+     "rows": [
+      [
+       "Knowledge",
+       "Answer class questions right, study at school or the Shibuya diner, and solve the Leblanc crosswords."
+      ],
+      [
+       "Guts",
+       "Take the Big Bang Burger challenge, order coffee at the Shibuya diner, or spend time with Takemi."
+      ],
+      [
+       "Proficiency",
+       "Make infiltration tools at your desk, go to the batting cages, or work at the beef bowl shop."
+      ],
+      [
+       "Kindness",
+       "Feed the plant in your room, work at the flower shop, or spend time with Sojiro."
+      ],
+      [
+       "Charm",
+       "Go to the bathhouse (more on Mondays, Thursdays and rainy days), or finish near the top in exams."
+      ]
+     ],
+     "a": []
+    }
+   ]
+  },
+  {
+   "title": "Days, links and classes",
+   "questions": [
+    {
+     "q": "How do I set the day I'm on?",
+     "a": [
+      "Open your game, then “Today & Links”. Go to your date with the arrows or the list of months and tap “I'm on this day”. After that, “End day” moves you to the next one."
+     ]
+    },
+    {
+     "q": "Which answers are best for a Social Link or Confidant?",
+     "a": [
+      "Open the link. Each rank lists the choices and how many points they give."
+     ]
+    },
+    {
+     "q": "How do I save my Social Link or Confidant ranks?",
+     "a": [
+      "Open the link and use the minus and plus buttons beside its rank. Today and the Route planner use the ranks you save."
+     ]
+    },
+    {
+     "q": "Can the app plan the days I have left?",
+     "a": [
+      "Yes. Set your day and your ranks first. Then open “Today & Links”, go to “Calendar” and pick “Route”. It suggests who to see each day and evening, and tells you which links no longer fit."
+     ]
+    },
+    {
+     "q": "Where are the class and exam answers?",
+     "a": [
+      "In “Today & Links”, on the class tab. The answer for the day you are on also shows on Today. Persona 5 has the TV quiz answers there too."
+     ]
+    },
+    {
+     "q": "How do I play as the girl in Persona 3 Portable?",
+     "a": [
+      "In Settings, under “Persona 3 Portable”, choose “FeMC”. Social Links and requests then follow her route."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Personas, fusion and bosses",
+   "questions": [
+    {
+     "q": "How do I fuse a Persona I want?",
+     "a": [
+      "Open it under “Personas & Fusion” and tap “Fuse”. You get every recipe, cheapest first."
+     ]
+    },
+    {
+     "q": "How do I say which Personas I have?",
+     "a": [
+      "Open a Persona and tap the check mark at the top. The fusion tools and boss team plans then know what you can use."
+     ],
+     "web": [
+      "Open a Persona and tap “Register”. The fusion tools and boss team plans then know what you can use."
+     ]
+    },
+    {
+     "q": "How do I hide DLC Personas?",
+     "a": [
+      "Turn off “Show DLC Personas” in Settings."
+     ]
+    },
+    {
+     "q": "Who should I bring to a boss?",
+     "a": [
+      "Open the boss in the “Bosses” tab under “Battle” and set your level. You see what to hit, what to guard against, and which Personas to use or fuse."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Saving and moving your progress",
+   "questions": [
+    {
+     "q": "How do I start a new playthrough or New Game+?",
+     "a": [
+      "Open your game and tap “Playthroughs”. “Add” starts a fresh one beside the one you have. “New Game+” clears your progress but keeps your stats, and you can keep your registered Personas too."
+     ]
+    },
+    {
+     "q": "How do I get my progress on another device?",
+     "a": [
+      "In Settings, go to “Cloud Sync” and tap “Turn on”. On the other device, use the same key. Keep the key to yourself: anyone who has it can see and change your progress."
+     ],
+     "web": [
+      "In Settings, open “Cloud Sync Code”. Make a key on one device and use the same key on the other. Keep the key to yourself: anyone who has it can see and change your progress."
+     ]
+    },
+    {
+     "q": "I lost my Sync Key, or someone else has it. What now?",
+     "a": [
+      "If a device is still connected, use “Copy key” there. If someone else has your key, tap “New key”: the old one stops working everywhere. If no device has the key any more, it can't be brought back. Turn Cloud Sync on again to start a new one. Your progress on this device stays."
+     ],
+     "web": [
+      "If a device is still connected, copy the key from there. If someone else has it, use “Delete cloud data” there and make a new key. The Android app can also swap the key and keep the cloud copy. If no device has the key any more, it can't be brought back, but a new key starts from the progress in this browser."
+     ]
+    },
+    {
+     "q": "Can I move my progress without Cloud Sync?",
+     "a": [
+      "Yes. In Settings, under “Backup file”, use “Export” on the old device and “Restore” on the new one. The file also works on the website."
+     ],
+     "web": [
+      "Yes. In Settings, use “Export Backup (JSON)” on the old device and “Restore Backup (JSON)” on the new one. The file also works in the Android app."
+     ]
+    },
+    {
+     "q": "Can ChatGPT, Gemini or Claude see my progress?",
+     "a": [
+      "Only if you give it your Sync Key. It can then read and change your progress, so only do that with an assistant you trust. The address to connect it to is persona-companion-api.sentovibes.workers.dev/mcp."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Privacy and problems",
+   "questions": [
+    {
+     "q": "What does the app know about me?",
+     "a": [
+      "Nothing you don't send it. There is no account, no ads and no tracking. Your progress stays on your phone unless you turn on Cloud Sync, and “Delete cloud data” in Settings erases it from the server."
+     ],
+     "web": [
+      "There is no account and no ads. The site counts page visits without cookies or personal data. Your progress stays in this browser unless you use Cloud Sync, and “Delete cloud data” in its window erases it from the server."
+     ]
+    },
+    {
+     "q": "Pictures are missing, or the app crashes. What can I do?",
+     "a": [
+      "Update the app first. Older versions had both problems. If it still happens, open an issue at github.com/Sentovibes/persona-companion-app/issues with your phone model, Android version and app version."
+     ],
+     "web": [
+      "Reload the page first. If it still happens, open an issue at github.com/Sentovibes/persona-companion-app/issues and say which browser and device you use."
+     ]
+    },
+    {
+     "q": "I found a mistake or have an idea. Where do I send it?",
+     "a": [
+      "Write a review on Google Play, or open an issue at github.com/Sentovibes/persona-companion-app/issues. Say which game it is and what it should be. Never post your Sync Key."
+     ],
+     "web": [
+      "Open an issue at github.com/Sentovibes/persona-companion-app/issues. Say which game it is and what it should be. Never post your Sync Key."
+     ]
+    }
+   ]
+  }
+ ]
 }
