@@ -330,6 +330,7 @@ export function createVaultService(store, { canCreate = null } = {}) {
         requestsCompleted: p.completedRequests.length
       },
       socialLinkRanks: ranks,
+      ...(Object.keys(p.socialStats).length ? { socialStats: Object.fromEntries(Object.entries(p.socialStats).map(([k, v]) => [k.slice(gameId.length + 1), v])) } : {}),
       ownedPersonas,
       ...(episodeAigisPersonas.length ? { episodeAigisPersonas } : {}),
       completedDays

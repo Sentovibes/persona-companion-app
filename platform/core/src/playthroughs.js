@@ -79,6 +79,15 @@ const TICK_NAME = {
   completedDayTasks: k => DayPlanner.migrateDayKey(k)
 };
 
+const STATS = {
+  p3: ['Academics', 'Charm', 'Courage'],
+  p4: ['Knowledge', 'Courage', 'Diligence', 'Understanding', 'Expression'],
+  p5: ['Knowledge', 'Guts', 'Proficiency', 'Kindness', 'Charm']
+};
+/** "p5r_Charm": 3. Everyone starts at level 1, so only higher levels are kept. */
+const isSocialStat = (key, v, game) => Number.isInteger(v) && v >= 2 && v <= (game.startsWith('p3') ? 6 : 5)
+  && gameOfKey(key) === game && STATS[seriesOf(game)].includes(key.slice(game.length + 1));
+
 const requestId = r => `${r.episodeAigis ? 1 : 0}|${r.name}`;
 const uniqRequests = list => [...new Map(list.map(r => [requestId(r), r])).values()];
 
@@ -90,6 +99,7 @@ export function emptyProgress() {
     pinnedSocialLinks: [],
     maxedSocialLinks: [],
     socialLinkRanks: {},
+    socialStats: {},
     completedDayTasks: [],
     dungeonSteps: [],
     currentDay: null
@@ -121,12 +131,15 @@ export function cleanProgress(raw, game, { femc = false } = {}) {
       out.socialLinkRanks[key] = Math.max(v, out.socialLinkRanks[key] || 0);
     }
   }
+  for (const [key, v] of Object.entries(obj(src.socialStats))) {
+    if (isSocialStat(key, v, game)) out.socialStats[key] = v;
+  }
   out.completedDayTasks = uniq(out.completedDayTasks.map(DayPlanner.migrateDayKey));
   out.currentDay = typeof src.currentDay === 'string' ? DayPlanner.normalize(src.currentDay) : null;
   return out;
 }
 
-const hasProgress = p => Boolean(p.currentDay || Object.keys(p.socialLinkRanks).length || p.completedRequests.length
+const hasProgress = p => Boolean(p.currentDay || Object.keys(p.socialLinkRanks).length || Object.keys(p.socialStats).length || p.completedRequests.length
   || LISTS.some(f => p[f].length));
 
 /** Monotonic merge: never lowers link ranks, never un-maxes links, never drops owned personas or completed days. */
@@ -140,6 +153,9 @@ export function mergeProgress(a, b) {
         out.socialLinkRanks[k] = Math.max(v, out.socialLinkRanks[k] || 0);
       }
     }
+  }
+  for (const p of [a, b]) {
+    for (const [k, v] of Object.entries(obj(p?.socialStats))) out.socialStats[k] = Math.max(v, out.socialStats[k] || 0);
   }
   const topRanks = Object.keys(out.socialLinkRanks).filter(k => out.socialLinkRanks[k] === 10);
   out.maxedSocialLinks = uniq([...out.maxedSocialLinks, ...topRanks]);
@@ -168,6 +184,7 @@ export function emptyBackupPayload() {
     dungeonSteps: [],
     currentDays: {},
     socialLinkRanks: {},
+    socialStats: {},
     playthroughs: {},
     personaBuilds: {},
     plannerLevels: {},
@@ -235,7 +252,9 @@ function retract(slots, game, removed) {
     for (const f of [...LISTS, 'completedRequests']) {
       p[f] = p[f].filter(v => !gone(f, TICK_NAME[f] ? TICK_NAME[f](v) : v, '1'));
     }
-    for (const [k, v] of Object.entries(p.socialLinkRanks)) if (gone('socialLinkRanks', k, v)) delete p.socialLinkRanks[k];
+    for (const f of ['socialLinkRanks', 'socialStats']) {
+      for (const [k, v] of Object.entries(p[f])) if (gone(f, k, v)) delete p[f][k];
+    }
     if (p.currentDay && gone('currentDay', '', p.currentDay)) p.currentDay = null;
   }
 }
@@ -381,6 +400,7 @@ export function mergeBackups(base, incoming) {
       out[f].push(...now[f]);
     }
     Object.assign(out.socialLinkRanks, now.socialLinkRanks);
+    Object.assign(out.socialStats, now.socialStats);
     if (now.currentDay) out.currentDays[g] = now.currentDay;
   }
   return out;

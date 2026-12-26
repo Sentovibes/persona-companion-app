@@ -9,6 +9,8 @@ data class PlaythroughProgress(
     val pinnedSocialLinks: Set<String> = emptySet(),
     val maxedSocialLinks: Set<String> = emptySet(),
     val socialLinkRanks: Map<String, Int> = emptyMap(),
+    /** "p5r_Charm" to 3. Everyone starts at level 1, so only higher levels are kept. */
+    val socialStats: Map<String, Int> = emptyMap(),
     val completedDayTasks: Set<String> = emptySet(),
     /** Finished areas of the dungeon guides, see DungeonGuide.stepKey. */
     val dungeonSteps: Set<String> = emptySet(),

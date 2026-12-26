@@ -370,8 +370,10 @@ class UserPreferences(context: Context) {
     }
 
     // Social Links / Confidants - Rank 1..10 tracking
-    fun getSocialLinkRanks(): Map<String, Int> {
-        val json = prefs.getString("social_link_ranks", "{}") ?: "{}"
+    fun getSocialLinkRanks(): Map<String, Int> = levels("social_link_ranks")
+
+    private fun levels(name: String): Map<String, Int> {
+        val json = prefs.getString(name, "{}") ?: "{}"
         val type = TypeToken.getParameterized(Map::class.java, String::class.java, Integer::class.java).type
         return try {
             gson.fromJson<Map<String, Int>>(json, type) ?: emptyMap()
@@ -412,6 +414,30 @@ class UserPreferences(context: Context) {
     /** Restores a backed-up rank without lowering current progress. */
     fun restoreSocialLinkRank(key: String, rank: Int) {
         if (rank > getSocialLinkRank(key)) setSocialLinkRank(key, rank)
+    }
+
+    // Social stats, such as "p5r_Charm" to 3. Level 1 is where everyone starts and is not saved.
+    fun getSocialStats(): Map<String, Int> = levels("social_stats")
+
+    fun setSocialStat(key: String, level: Int) {
+        val stats = getSocialStats().toMutableMap()
+        if (level < 2) stats.remove(key) else stats[key] = level
+        prefs.edit().putString("social_stats", gson.toJson(stats)).apply()
+    }
+
+    /** Restores backed-up stats without lowering current ones. */
+    fun restoreSocialStats(stats: Map<String, Int>) {
+        val now = getSocialStats()
+        stats.forEach { (key, level) -> if (level > (now[key] ?: 1)) setSocialStat(key, level) }
+    }
+
+    val socialStatsFlow: Flow<Map<String, Int>> = callbackFlow {
+        trySend(getSocialStats())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == "social_stats") trySend(getSocialStats())
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
     val socialLinkRanksFlow: Flow<Map<String, Int>> = callbackFlow {
@@ -521,6 +547,7 @@ class UserPreferences(context: Context) {
         pinnedSocialLinks = getPinnedSocialLinks(),
         maxedSocialLinks = getMaxedSocialLinks(),
         socialLinkRanks = getSocialLinkRanks(),
+        socialStats = getSocialStats(),
         completedDayTasks = getCompletedDayTasks(),
         dungeonSteps = getDungeonSteps(),
         currentDays = getCurrentDays()
@@ -533,6 +560,7 @@ class UserPreferences(context: Context) {
         .putStringSet("pinned_social_links", progress.pinnedSocialLinks)
         .putStringSet("maxed_social_links", progress.maxedSocialLinks)
         .putString("social_link_ranks", gson.toJson(progress.socialLinkRanks))
+        .putString("social_stats", gson.toJson(progress.socialStats))
         .putStringSet("completed_day_tasks", progress.completedDayTasks)
         .putStringSet("dungeon_steps", progress.dungeonSteps)
         .putString("current_days", gson.toJson(progress.currentDays))

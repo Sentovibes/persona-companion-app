@@ -46,7 +46,7 @@ class CloudUntickTest {
 
     private fun progress(owned: String, sun: Int, day: String, requests: String = "[]", hearts: String = "[]") = JsonParser.parseString(
         """{"favoritePersonas":$hearts,"playthroughs":{"p5r":{"active":"main","slots":[{"id":"main","name":"Playthrough 1","run":0,"progress":{
-            "ownedPersonas":$owned,"completedRequests":$requests,"socialLinkRanks":{"p5r_Sun":$sun},"maxedSocialLinks":${if (sun == 10) "[\"p5r_Sun\"]" else "[]"},
+            "ownedPersonas":$owned,"completedRequests":$requests,"socialLinkRanks":{"p5r_Sun":$sun},"socialStats":{"p5r_Charm":${sun / 2}},"maxedSocialLinks":${if (sun == 10) "[\"p5r_Sun\"]" else "[]"},
             "currentDay":"$day"}}]}}}"""
     ).asJsonObject
 
@@ -74,6 +74,7 @@ class CloudUntickTest {
         assertEquals(listOf("Two"), doneRequests())
         assertEquals(emptySet<String>(), prefs.getMaxedSocialLinks())
         assertEquals(mapOf("p5r_Sun" to 9), prefs.getSocialLinkRanks())
+        assertEquals("a stat that was set back", mapOf("p5r_Charm" to 4), prefs.getSocialStats())
         assertEquals("7/10", prefs.getCurrentDays()["p5r"])
         assertEquals(null, sent.get("removed"))
     }

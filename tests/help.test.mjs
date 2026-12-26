@@ -32,7 +32,7 @@ test('every stat of every game is explained', () => {
 
 test('buttons named in an answer exist under that name', () => {
     const app = files('app/src/main/java', '.kt');
-    const web = ['app.js', 'planner.js', 'playthroughs.js', 'index.html'].map(f => text(`docs/${f}`)).join('\n').replaceAll('&amp;', '&');
+    const web = ['app.js', 'planner.js', 'playthroughs.js', 'social-stats.js', 'index.html'].map(f => text(`docs/${f}`)).join('\n').replaceAll('&amp;', '&');
     const named = list => list.flatMap(a => [...a.matchAll(/“([^”]+)”/g)].map(m => m[1]));
     for (const q of questions) {
         named(q.a).forEach(n => assert.ok(app.includes(`"${n}"`), `${q.q}: no “${n}” in the app`));

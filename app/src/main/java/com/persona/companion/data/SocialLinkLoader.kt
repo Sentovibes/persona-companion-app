@@ -48,6 +48,11 @@ object SocialLinkLoader {
         }
     }
 
+    /** Akechi can only be met in Royal. In the original his ranks come from the story. */
+    private fun storyAkechi(royal: JSONObject) = JSONObject()
+        .put("Rank 1 to 10: Auto", JSONObject().put("Requirements", "The story raises these ranks, starting on 6/10. Meeting Akechi yourself is only in Royal."))
+        .put("UltimatePersona", royal.opt("UltimatePersona"))
+
     private fun parseSocialLinksJson(gameId: String, jsonString: String): SocialLinksData {
         val socialLinks = mutableListOf<SocialLink>()
         val root = JSONObject(jsonString)
@@ -57,7 +62,9 @@ object SocialLinkLoader {
             val arcana = arcanaIter.next()
             // Reload's file ends with "EXTRA:" blocks (phone invitations, film festival, Koromaru walks). They are not links.
             if (arcana.startsWith("EXTRA:")) continue
-            val arcanaData = root.optJSONObject(arcana) ?: continue
+            val arcanaData = root.optJSONObject(arcana)?.let {
+                if (gameId == "p5" && it.optJSONObject("Details")?.optBoolean("P5R Reworked") == true) storyAkechi(it) else it
+            } ?: continue
 
             val isP4GExclusive = arcanaData.optBoolean("P4G Exclusive", false)
             val isP5RExclusive = arcanaData.optBoolean("P5R Exclusive", false)
@@ -65,9 +72,7 @@ object SocialLinkLoader {
             if (isP5RExclusive && gameId == "p5") continue
 
             // Parse Details block
-            // Akechi can only be met in Royal; in the original his ranks come from the story
-            val storyOnly = gameId == "p5" && arcanaData.optBoolean("P5R Reworked", false)
-            val details = arcanaData.optJSONObject("Details")?.takeUnless { storyOnly }?.let { d ->
+            val details = arcanaData.optJSONObject("Details")?.let { d ->
                 SocialLinkDetails(
                     trigger    = d.optString("Trigger").takeIf { it.isNotEmpty() },
                     schedule   = d.optString("Schedule").takeIf { it.isNotEmpty() }
@@ -115,7 +120,7 @@ object SocialLinkLoader {
                     val rankKey = rankIter.next()
                     val rankData = progression.optJSONObject(rankKey) ?: continue
 
-                    // Vanilla P5 shares the P5R file; its own Twins requests are stored as "P5 Task" / "P5 Guide".
+                    // Vanilla P5 shares the P5R file; its own Twins requests are stored as "P5 Task" / "P5 Guide" / "P5 Requirements".
                     val isVanillaP5  = gameId == "p5"
                     val task         = (if (isVanillaP5) rankData.optString("P5 Task") else "")
                         .ifEmpty { rankData.optString("Task") }.takeIf { it.isNotEmpty() }
@@ -123,7 +128,8 @@ object SocialLinkLoader {
                         .ifEmpty { rankData.optString("Guide") }.takeIf { it.isNotEmpty() }
                     val statBonus    = rankData.optString("Stat Bonus").takeIf { it.isNotEmpty() }
                     val nextPts      = rankData.optInt("Next Pts", 0)
-                    val requirements = rankData.optString("Requirements").takeIf { it.isNotEmpty() }
+                    val requirements = (if (isVanillaP5 && rankData.has("P5 Requirements")) rankData.optString("P5 Requirements")
+                        else rankData.optString("Requirements")).takeIf { it.isNotEmpty() }
                     val dialogues    = parseDialogues(rankData.optJSONArray("Dialogues"))
                     val benefit      = rankData.optJSONObject("Benefit")?.let { b ->
                         com.persona.companion.models.SocialLinkBenefit(

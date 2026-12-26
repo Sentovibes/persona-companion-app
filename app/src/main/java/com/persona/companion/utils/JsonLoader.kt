@@ -205,6 +205,19 @@ object JsonLoader {
         }
     }
 
+    @Volatile private var socialStats: com.persona.companion.models.SocialStatsData? = null
+
+    /** Which stats each link asks for. Read once: the Links list, every link and Today use it. */
+    fun loadSocialStats(context: Context, path: String = "data/guides/social_stats.json"): com.persona.companion.models.SocialStatsData =
+        socialStats ?: try {
+            context.assets.open(path).bufferedReader()
+                .use { gson.fromJson(it, com.persona.companion.models.SocialStatsData::class.java) }
+                .also { socialStats = it }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading social stats from '$path': ${e.message}", e)
+            com.persona.companion.models.SocialStatsData()
+        }
+
     /** The questions and answers on the Help page. */
     fun loadHelp(context: Context, path: String = "data/guides/faq.json"): com.persona.companion.models.HelpPage {
         return try {

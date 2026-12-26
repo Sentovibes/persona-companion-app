@@ -17,6 +17,7 @@ data class LiveProgress(
     val pinnedSocialLinks: Set<String> = emptySet(),
     val maxedSocialLinks: Set<String> = emptySet(),
     val socialLinkRanks: Map<String, Int> = emptyMap(),
+    val socialStats: Map<String, Int> = emptyMap(),
     val completedDayTasks: Set<String> = emptySet(),
     val dungeonSteps: Set<String> = emptySet(),
     val currentDays: Map<String, String> = emptyMap()
@@ -29,7 +30,8 @@ data class PlaythroughCounts(
     val links: Int,
     val pinned: Int,
     val days: Int,
-    val dungeonAreas: Int
+    val dungeonAreas: Int,
+    val stats: Int
 )
 
 /**
@@ -55,6 +57,19 @@ object Playthroughs {
 
     val GAMES = listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r")
 
+    /** Each series' social stats, in the order its status screen shows them. */
+    val STATS = mapOf(
+        "p3" to listOf("Academics", "Charm", "Courage"),
+        "p4" to listOf("Knowledge", "Courage", "Diligence", "Understanding", "Expression"),
+        "p5" to listOf("Knowledge", "Guts", "Proficiency", "Kindness", "Charm")
+    )
+
+    fun topLevel(gameId: String) = if (gameId.startsWith("p3")) 6 else 5
+
+    /** True for a stat of [gameId] above the level everyone starts at. */
+    fun isSocialStat(key: String, level: Int, gameId: String) = level in 2..topLevel(gameId) &&
+        gameOfKey(key) == gameId && key.drop(gameId.length + 1) in STATS[gameId.take(2)].orEmpty()
+
     private val KEY_GAME = Regex("""^(p3fes|p3p|p3r|p4g|p4|p5r|p5)[_|]""")
     private val SERIES_PREFIX = Regex("""^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)""")
     private val SLOT_ID = Regex("""[a-z0-9]{1,24}""")
@@ -78,6 +93,7 @@ object Playthroughs {
         pinnedSocialLinks = live.pinnedSocialLinks.filter { gameOfKey(it) == gameId }.toSet(),
         maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) == gameId }.toSet(),
         socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) == gameId },
+        socialStats = live.socialStats.filterKeys { gameOfKey(it) == gameId },
         completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) == gameId }.toSet(),
         dungeonSteps = live.dungeonSteps.filter { gameOfKey(it) == gameId }.toSet(),
         currentDay = live.currentDays[gameId]?.let { DayPlanner.normalizeDate(it) }
@@ -92,21 +108,26 @@ object Playthroughs {
             pinnedSocialLinks = live.pinnedSocialLinks.filter { gameOfKey(it) != gameId }.toSet() + progress.pinnedSocialLinks,
             maxedSocialLinks = live.maxedSocialLinks.filter { gameOfKey(it) != gameId }.toSet() + progress.maxedSocialLinks,
             socialLinkRanks = live.socialLinkRanks.filterKeys { gameOfKey(it) != gameId } + progress.socialLinkRanks,
+            socialStats = live.socialStats.filterKeys { gameOfKey(it) != gameId } + progress.socialStats,
             completedDayTasks = live.completedDayTasks.filter { gameOfKey(it) != gameId }.toSet() + progress.completedDayTasks,
             dungeonSteps = live.dungeonSteps.filter { gameOfKey(it) != gameId }.toSet() + progress.dungeonSteps,
             currentDays = if (day == null) live.currentDays - gameId else live.currentDays + (gameId to day)
         )
     }
 
-    fun cleared(progress: PlaythroughProgress, keepPersonas: Boolean) =
-        PlaythroughProgress(ownedPersonas = if (keepPersonas) progress.ownedPersonas else emptySet())
+    /** Every game carries social stats over into New Game+. */
+    fun cleared(progress: PlaythroughProgress, keepPersonas: Boolean) = PlaythroughProgress(
+        ownedPersonas = if (keepPersonas) progress.ownedPersonas else emptySet(),
+        socialStats = progress.socialStats
+    )
 
     fun isEmpty(progress: PlaythroughProgress): Boolean = progress == PlaythroughProgress()
 
     /** Adds two sets of progress together. Nothing is lowered or removed. */
     fun merge(a: PlaythroughProgress, b: PlaythroughProgress): PlaythroughProgress {
-        val ranks = a.socialLinkRanks.toMutableMap()
-        b.socialLinkRanks.forEach { (key, rank) -> ranks[key] = maxOf(rank, ranks[key] ?: 0) }
+        fun highest(one: Map<String, Int>, two: Map<String, Int>) =
+            (one.keys + two.keys).associateWith { maxOf(one[it] ?: 0, two[it] ?: 0) }
+        val ranks = highest(a.socialLinkRanks, b.socialLinkRanks)
         val maxed = a.maxedSocialLinks + b.maxedSocialLinks + ranks.filterValues { it == 10 }.keys
         val dayA = a.currentDay?.let { DayPlanner.ordinal(it) } ?: -1
         val dayB = b.currentDay?.let { DayPlanner.ordinal(it) } ?: -1
@@ -117,6 +138,7 @@ object Playthroughs {
             pinnedSocialLinks = a.pinnedSocialLinks + b.pinnedSocialLinks - maxed,
             maxedSocialLinks = maxed,
             socialLinkRanks = ranks,
+            socialStats = highest(a.socialStats, b.socialStats),
             completedDayTasks = a.completedDayTasks + b.completedDayTasks,
             dungeonSteps = a.dungeonSteps + b.dungeonSteps,
             currentDay = if (dayB > dayA) b.currentDay else a.currentDay
@@ -130,14 +152,18 @@ object Playthroughs {
             return if (names.isEmpty()) this else filter { name(it) !in names }.toSet()
         }
         val requests = gone("completedRequests")
-        val ranks = gone("socialLinkRanks")
+        fun Map<String, Int>.minusGone(field: String): Map<String, Int> {
+            val names = gone(field)
+            return filter { (key, level) -> names[key] != level.toString() }
+        }
         return PlaythroughProgress(
             ownedPersonas = progress.ownedPersonas.minusGone("ownedPersonas") { SyncTicks.shortName(it) },
             completedRequests = progress.completedRequests.filter { SyncTicks.requestName(it.name, it.episodeAigis) !in requests }.toSet(),
             completedQuests = progress.completedQuests.minusGone("completedQuests"),
             pinnedSocialLinks = progress.pinnedSocialLinks.minusGone("pinnedSocialLinks"),
             maxedSocialLinks = progress.maxedSocialLinks.minusGone("maxedSocialLinks"),
-            socialLinkRanks = progress.socialLinkRanks.filter { (key, rank) -> ranks[key] != rank.toString() },
+            socialLinkRanks = progress.socialLinkRanks.minusGone("socialLinkRanks"),
+            socialStats = progress.socialStats.minusGone("socialStats"),
             completedDayTasks = progress.completedDayTasks.minusGone("completedDayTasks") { DayPlanner.migrateDayKey(it) },
             dungeonSteps = progress.dungeonSteps.minusGone("dungeonSteps"),
             currentDay = progress.currentDay?.takeIf { gone("currentDay")[""] != it }
@@ -151,7 +177,8 @@ object Playthroughs {
         links = (progress.socialLinkRanks.keys + progress.maxedSocialLinks).size,
         pinned = progress.pinnedSocialLinks.size,
         days = progress.completedDayTasks.size,
-        dungeonAreas = progress.dungeonSteps.size
+        dungeonAreas = progress.dungeonSteps.size,
+        stats = progress.socialStats.size
     )
 
     fun linkWord(gameId: String): String = if (gameId.startsWith("p5")) "confidant" else "link"
@@ -164,7 +191,8 @@ object Playthroughs {
             part(c.requests, "request done", "requests done"),
             part(c.links, "$linkWord started", "${linkWord}s started"),
             part(c.days, "day done", "days done"),
-            part(c.dungeonAreas, "dungeon area done", "dungeon areas done")
+            part(c.dungeonAreas, "dungeon area done", "dungeon areas done"),
+            if (c.stats > 0) "social stats set" else null
         ).joinToString(", ").ifEmpty { "No progress yet" }
     }
 
@@ -311,16 +339,25 @@ object Playthroughs {
             .filter { isPlainText(it) && owner(it) }
             .toSet()
 
-    fun readProgress(json: JsonObject, gameId: String): PlaythroughProgress {
-        val seriesPrefix = "${gameId.take(2)}_"
-        val ranks = mutableMapOf<String, Int>()
-        json.child("socialLinkRanks")?.entrySet()?.forEach { (key, value) ->
-            val rank = value.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+    /** Names with a whole number, for the ones [good] accepts. */
+    private fun JsonObject.levels(field: String, good: (String, Int) -> Boolean): Map<String, Int> {
+        val out = mutableMapOf<String, Int>()
+        child(field)?.entrySet()?.forEach { (key, value) ->
+            val level = value.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
                 ?.let { number -> runCatching { number.asDouble }.getOrNull() }
                 ?.takeIf { it % 1.0 == 0.0 && it in 1.0..10.0 }
                 ?.toInt()
-            if (rank != null && isPlainText(key) && gameOfKey(key) == gameId) ranks[key] = rank
+            if (level != null && isPlainText(key) && good(key, level)) out[key] = level
         }
+        return out
+    }
+
+    /** The social stats in a backup's top-level fields, for every game. */
+    fun readSocialStats(root: JsonObject): Map<String, Int> =
+        root.levels("socialStats") { key, level -> gameOfKey(key)?.let { isSocialStat(key, level, it) } == true }
+
+    fun readProgress(json: JsonObject, gameId: String): PlaythroughProgress {
+        val seriesPrefix = "${gameId.take(2)}_"
         val requests = json.list("completedRequests").mapNotNull { e ->
             val request = e.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
             val name = request.text("name")?.trim()?.takeIf { isPlainText(it) } ?: return@mapNotNull null
@@ -334,7 +371,8 @@ object Playthroughs {
             completedQuests = json.keys("completedQuests") { it.startsWith("${gameId}_quest_") },
             pinnedSocialLinks = json.keys("pinnedSocialLinks") { gameOfKey(it) == gameId },
             maxedSocialLinks = json.keys("maxedSocialLinks") { gameOfKey(it) == gameId },
-            socialLinkRanks = ranks,
+            socialLinkRanks = json.levels("socialLinkRanks") { key, rank -> rank in 1..10 && gameOfKey(key) == gameId },
+            socialStats = json.levels("socialStats") { key, level -> isSocialStat(key, level, gameId) },
             completedDayTasks = json.keys("completedDayTasks") { gameOfKey(it) == gameId }
                 .map { DayPlanner.migrateDayKey(it) }.toSet(),
             dungeonSteps = json.keys("dungeonSteps") { gameOfKey(it) == gameId },
@@ -385,8 +423,8 @@ object Playthroughs {
         listOf("pinnedSocialLinks", "maxedSocialLinks", "completedDayTasks", "dungeonSteps").forEach { keepOthers(it) { key -> gameOfKey(key) } }
         keepOthers("completedRequests") { null }
         root.child("currentDays")?.remove(gameId)
-        root.child("socialLinkRanks")?.let { ranks ->
-            ranks.keySet().filter { gameOfKey(it) == gameId }.forEach { ranks.remove(it) }
+        listOf("socialLinkRanks", "socialStats").mapNotNull { root.child(it) }.forEach { levels ->
+            levels.keySet().filter { gameOfKey(it) == gameId }.forEach { levels.remove(it) }
         }
     }
 }

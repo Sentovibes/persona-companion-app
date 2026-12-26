@@ -12,6 +12,18 @@ const Playthroughs = (() => {
     const SLOT_ID = /^[a-z0-9]{1,24}$/;
     const SERIES_PREFIX = /^p[345]_(?=(?:p3fes|p3p|p3r|p4g|p4|p5r|p5)_)/;
     const LISTS = ['ownedPersonas', 'requestKeys', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'];
+    /* Names with a number: link ranks, and social stats by their level. Everyone starts at level 1, so only higher ones are kept. */
+    const MAPS = ['socialLinkRanks', 'socialStats'];
+    const STATS = {
+        p3: ['Academics', 'Charm', 'Courage'],
+        p4: ['Knowledge', 'Courage', 'Diligence', 'Understanding', 'Expression'],
+        p5: ['Knowledge', 'Guts', 'Proficiency', 'Kindness', 'Charm']
+    };
+    const topLevel = game => game.startsWith('p3') ? 6 : 5;
+    const GOOD = {
+        socialLinkRanks: (key, v) => v >= 1 && v <= 10,
+        socialStats: (key, v, game) => v >= 2 && v <= topLevel(game) && STATS[game.slice(0, 2)].includes(key.slice(game.length + 1))
+    };
     const uniq = list => [...new Set(list)];
     const arr = v => Array.isArray(v) ? v : [];
     const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
@@ -30,7 +42,7 @@ const Playthroughs = (() => {
     };
 
     function emptyProgress() {
-        return { ownedPersonas: [], requestKeys: [], pinnedSocialLinks: [], maxedSocialLinks: [], socialLinkRanks: {}, completedDayTasks: [], dungeonSteps: [], currentDay: null };
+        return { ownedPersonas: [], requestKeys: [], pinnedSocialLinks: [], maxedSocialLinks: [], socialLinkRanks: {}, socialStats: {}, completedDayTasks: [], dungeonSteps: [], currentDay: null };
     }
 
     /* Keeps only plain values that belong to this game. */
@@ -38,9 +50,9 @@ const Playthroughs = (() => {
         const src = obj(raw);
         const out = emptyProgress();
         LISTS.forEach(f => { out[f] = uniq(arr(src[f]).filter(v => isPlainText(v) && OWNER[f](v) === game)); });
-        Object.entries(obj(src.socialLinkRanks)).forEach(([key, v]) => {
-            if (isPlainText(key) && gameOfKey(key) === game && Number.isInteger(v) && v >= 1 && v <= 10) out.socialLinkRanks[key] = v;
-        });
+        MAPS.forEach(f => Object.entries(obj(src[f])).forEach(([key, v]) => {
+            if (isPlainText(key) && gameOfKey(key) === game && Number.isInteger(v) && GOOD[f](key, v, game)) out[f][key] = v;
+        }));
         out.completedDayTasks = uniq(out.completedDayTasks.map(DayPlanner.migrateDayKey));
         out.currentDay = typeof src.currentDay === 'string' ? DayPlanner.normalize(src.currentDay) : null;
         return out;
@@ -50,7 +62,7 @@ const Playthroughs = (() => {
     function capture(live, game) {
         const out = emptyProgress();
         LISTS.forEach(f => { out[f] = live[f].filter(v => OWNER[f](v) === game); });
-        Object.entries(live.socialLinkRanks).forEach(([k, v]) => { if (gameOfKey(k) === game) out.socialLinkRanks[k] = v; });
+        MAPS.forEach(f => Object.entries(live[f]).forEach(([k, v]) => { if (gameOfKey(k) === game) out[f][k] = v; }));
         const day = live.currentDays[game];
         out.currentDay = typeof day === 'string' ? DayPlanner.normalize(day) : null;
         return out;
@@ -59,19 +71,19 @@ const Playthroughs = (() => {
     function replace(live, game, progress) {
         const out = {};
         LISTS.forEach(f => { out[f] = uniq([...live[f].filter(v => OWNER[f](v) !== game), ...progress[f]]); });
-        const others = Object.entries(live.socialLinkRanks).filter(([k]) => gameOfKey(k) !== game);
-        out.socialLinkRanks = { ...Object.fromEntries(others), ...progress.socialLinkRanks };
+        MAPS.forEach(f => { out[f] = { ...Object.fromEntries(Object.entries(live[f]).filter(([k]) => gameOfKey(k) !== game)), ...progress[f] }; });
         out.currentDays = { ...live.currentDays };
         if (progress.currentDay) out.currentDays[game] = progress.currentDay; else delete out.currentDays[game];
         return out;
     }
 
+    /* Every game carries social stats over into New Game+. */
     function cleared(progress, keepPersonas) {
-        return { ...emptyProgress(), ownedPersonas: keepPersonas ? [...progress.ownedPersonas] : [] };
+        return { ...emptyProgress(), ownedPersonas: keepPersonas ? [...progress.ownedPersonas] : [], socialStats: { ...progress.socialStats } };
     }
 
     function isEmpty(p) {
-        return LISTS.every(f => !p[f].length) && !Object.keys(p.socialLinkRanks).length && !p.currentDay;
+        return LISTS.every(f => !p[f].length) && MAPS.every(f => !Object.keys(p[f]).length) && !p.currentDay;
     }
 
     /* Adds two sets of progress together. Nothing is lowered or removed. */
@@ -80,9 +92,9 @@ const Playthroughs = (() => {
         LISTS.forEach(f => { out[f] = uniq([...a[f], ...b[f]]); });
         // p5_p5r_Name and p5r_Name are the same Persona
         out.ownedPersonas = uniq(out.ownedPersonas.map(k => k.replace(SERIES_PREFIX, '')));
-        [a, b].forEach(p => Object.entries(p.socialLinkRanks).forEach(([k, v]) => {
-            out.socialLinkRanks[k] = Math.max(v, out.socialLinkRanks[k] || 0);
-        }));
+        MAPS.forEach(f => [a, b].forEach(p => Object.entries(p[f]).forEach(([k, v]) => {
+            out[f][k] = Math.max(v, out[f][k] || 0);
+        })));
         const topRanks = Object.keys(out.socialLinkRanks).filter(k => out.socialLinkRanks[k] === 10);
         out.maxedSocialLinks = uniq([...out.maxedSocialLinks, ...topRanks]);
         out.pinnedSocialLinks = out.pinnedSocialLinks.filter(k => !out.maxedSocialLinks.includes(k));
@@ -100,7 +112,8 @@ const Playthroughs = (() => {
             links: new Set([...Object.keys(p.socialLinkRanks), ...p.maxedSocialLinks]).size,
             pinned: p.pinnedSocialLinks.length,
             days: p.completedDayTasks.length,
-            dungeonAreas: p.dungeonSteps.length
+            dungeonAreas: p.dungeonSteps.length,
+            stats: Object.keys(p.socialStats).length
         };
     }
 
@@ -112,7 +125,8 @@ const Playthroughs = (() => {
             ...part(c.requests, 'request done', 'requests done'),
             ...part(c.links, `${linkWord} started`, `${linkWord}s started`),
             ...part(c.days, 'day done', 'days done'),
-            ...part(c.dungeonAreas, 'dungeon area done', 'dungeon areas done')
+            ...part(c.dungeonAreas, 'dungeon area done', 'dungeon areas done'),
+            ...(c.stats ? ['social stats set'] : [])
         ].join(', ') || 'No progress yet';
     }
 
@@ -256,7 +270,7 @@ const Playthroughs = (() => {
         const out = { ...p };
         LISTS.forEach(f => { out[f] = p[f].filter(v => !gone[f].includes(v)); });
         out.ownedPersonas = p.ownedPersonas.filter(k => !gone.ownedPersonas.includes(k.replace(SERIES_PREFIX, '')));
-        out.socialLinkRanks = Object.fromEntries(Object.entries(p.socialLinkRanks).filter(([k, v]) => gone.socialLinkRanks[k] !== v));
+        MAPS.forEach(f => { out[f] = Object.fromEntries(Object.entries(p[f]).filter(([k, v]) => gone[f][k] !== v)); });
         if (gone.currentDay && gone.currentDay === p.currentDay) out.currentDay = null;
         return out;
     }
@@ -323,14 +337,14 @@ const Playthroughs = (() => {
             if (Array.isArray(data[f])) out[f] = data[f].filter(v => (v && typeof v === 'object' ? v.gameId : OWNER[f](String(v))) !== game);
         });
         if (Array.isArray(data.completedRequests)) out.completedRequests = data.completedRequests.filter(r => !r || (r.gameId || 'p5r') !== game);
-        ['currentDays', 'socialLinkRanks'].forEach(f => {
+        ['currentDays', ...MAPS].forEach(f => {
             out[f] = Object.fromEntries(Object.entries(obj(data[f])).filter(([k]) => (f === 'currentDays' ? k : gameOfKey(k)) !== game));
         });
         return out;
     }
 
     return {
-        MAX_SLOTS, MAX_NAME, MAIN, GAMES, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, without, counts, summary, newRecord,
+        MAX_SLOTS, MAX_NAME, MAIN, GAMES, STATS, topLevel, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, without, counts, summary, newRecord,
         slotOf, cleanName, cleanRecord, nextName, add, rename, remove, beginSwitch, beginReset, beginUndo, finish, mergeBackup,
         toBackup, fromBackup, recordToBackup, recordFromBackup, withoutGame
     };
@@ -380,8 +394,10 @@ const SyncTicks = (() => {
             Object.entries(NAME).forEach(([f, name]) => {
                 if (Array.isArray(src[f])) p[f] = src[f].filter(v => { const at = scopeOf(v); return !at || keep(`${at}/${f}`, name(v), '1'); });
             });
-            if (src.socialLinkRanks) p.socialLinkRanks = Object.fromEntries(Object.entries(src.socialLinkRanks)
-                .filter(([k, v]) => { const at = scopeOf(k); return !at || keep(`${at}/socialLinkRanks`, k, String(v)); }));
+            ['socialLinkRanks', 'socialStats'].forEach(f => {
+                if (src[f]) p[f] = Object.fromEntries(Object.entries(src[f])
+                    .filter(([k, v]) => { const at = scopeOf(k); return !at || keep(`${at}/${f}`, k, String(v)); }));
+            });
             return p;
         };
         const playthroughs = {};
@@ -472,7 +488,7 @@ const PlaythroughStore = (() => {
         ownedPersonas: 'owned_personas', requestKeys: 'completed_requests', pinnedSocialLinks: 'pinned_sl',
         maxedSocialLinks: 'maxed_sl', completedDayTasks: 'completed_days', dungeonSteps: 'dungeon_steps'
     };
-    const LIVE_MAPS = { socialLinkRanks: 'sl_ranks', currentDays: 'current_days' };
+    const LIVE_MAPS = { socialLinkRanks: 'sl_ranks', socialStats: 'social_stats', currentDays: 'current_days' };
 
     function all() {
         const raw = localStorage.getItem(KEY);
@@ -517,6 +533,7 @@ const PlaythroughStore = (() => {
         S.pinnedSl = plainTextSet(data.pinnedSocialLinks);
         S.maxedSl = plainTextSet(data.maxedSocialLinks);
         S.slRanks = data.socialLinkRanks;
+        S.socialStats = data.socialStats;
         S.completedDays = new Set(data.completedDayTasks);
         S.dungeonSteps = plainTextSet(data.dungeonSteps);
         S.currentDays = data.currentDays;
@@ -581,7 +598,7 @@ const PlaythroughStore = (() => {
                     const gone = Playthroughs.fromBackup({
                         ...Object.fromEntries(['ownedPersonas', 'completedQuests', 'pinnedSocialLinks', 'maxedSocialLinks', 'completedDayTasks', 'dungeonSteps'].map(f => [f, names(f)])),
                         completedRequests: names('completedRequests').map(n => n.startsWith('aigis:') ? { name: n.slice(6), episodeAigis: true } : { name: n }),
-                        socialLinkRanks: Object.fromEntries(Object.entries(of('socialLinkRanks')).map(([k, v]) => [k, Number(v)])),
+                        ...Object.fromEntries(['socialLinkRanks', 'socialStats'].map(f => [f, Object.fromEntries(Object.entries(of(f)).map(([k, v]) => [k, Number(v)]))])),
                         currentDay: of('currentDay')['']
                     }, game, pool);
                     const active = s.id === r.active, here = active ? current(game) : mine.progress || Playthroughs.emptyProgress();
@@ -731,6 +748,7 @@ function renderPlaythroughs() {
     } else if (mode === 'reset') {
         html = ask('Start New Game+?', `<p>This clears the following from ${name} in ${title}:</p>${ptClearedList(game, now)}
             <label class="pt-check"><input type="checkbox" id="ptKeep" checked><span>Keep registered Personas (${now.ownedPersonas.length})</span></label>
+            ${Object.keys(now.socialStats).length ? '<p>Your social stats stay, as they do in the game.</p>' : ''}
             <p>You can undo this until the next reset of this playthrough.${slot.undo ? ' The undo copy from the last reset is replaced.' : ''}</p>`, 'Start New Game+', 'do-reset');
     } else if (mode === 'recap') {
         html = `${heading('Recap card')}<p>${name} in ${title}.</p><div id="ptRecap"><p class="hint" role="status">Making the card</p></div>

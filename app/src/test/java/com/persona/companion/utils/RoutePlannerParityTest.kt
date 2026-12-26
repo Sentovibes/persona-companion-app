@@ -28,10 +28,13 @@ class RoutePlannerParityTest {
             val data = value.asJsonObject
             fun flag(key: String) = data.get(key)?.asBoolean == true
             if (arcana.startsWith("EXTRA:") || (flag("P4G Exclusive") && game == "p4") || (flag("P5R Exclusive") && game == "p5")) return@mapNotNull null
+            if (game == "p5" && data.getAsJsonObject("Details")?.get("P5R Reworked")?.asBoolean == true) {
+                return@mapNotNull SocialLink(arcana, null, listOf(SocialLinkRank(1, "Rank 1 to 10: Auto", true)), null)
+            }
             val ranks = (data.entrySet() + data.getAsJsonObject("Rank Up Progression")?.entrySet().orEmpty())
                 .filter { it.key.startsWith("Rank ") && it.key != "Rank Up Progression" && it.value.isJsonObject }
                 .mapIndexed { i, (key, rank) -> SocialLinkRank(i + 1, key, "Auto" in key, requirements = rank.asJsonObject.str("Requirements")) }
-            val details = data.getAsJsonObject("Details")?.takeUnless { game == "p5" && flag("P5R Reworked") }
+            val details = data.getAsJsonObject("Details")
                 ?.let { SocialLinkDetails(it.str("Trigger"), it.str("Schedule"), it.str("Time of Day"), it.str("Location")) }
             SocialLink(arcana, null, ranks, details)
         }

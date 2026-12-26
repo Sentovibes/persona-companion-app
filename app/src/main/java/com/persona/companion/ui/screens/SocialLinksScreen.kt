@@ -72,6 +72,7 @@ fun SocialLinksScreen(
     val pinnedLinks by userPrefs.pinnedSocialLinksFlow.collectAsState(initial = userPrefs.getPinnedSocialLinks())
     val maxedLinks by userPrefs.maxedSocialLinksFlow.collectAsState(initial = userPrefs.getMaxedSocialLinks())
     val socialLinkRanks by userPrefs.socialLinkRanksFlow.collectAsState(initial = userPrefs.getSocialLinkRanks())
+    val statCheck = com.persona.companion.ui.components.rememberStatCheck(gameId)
     val revealedSpoilers = remember { mutableStateMapOf<String, Boolean>() }
     val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
 
@@ -210,6 +211,7 @@ fun SocialLinksScreen(
                                 pinnedLinks = pinnedLinks,
                                 maxedLinks = maxedLinks,
                                 socialLinkRanks = socialLinkRanks,
+                                statCheck = statCheck,
                                 getPrefKey = { arcana -> userPrefs.getSocialLinkKey(gameId, arcana) },
                                 onTogglePin = { arcana ->
                                     userPrefs.togglePinSocialLink(userPrefs.getSocialLinkKey(gameId, arcana))
@@ -240,6 +242,7 @@ private fun SocialLinksList(
     pinnedLinks: Set<String>,
     maxedLinks: Set<String>,
     socialLinkRanks: Map<String, Int>,
+    statCheck: com.persona.companion.utils.StatCheck,
     getPrefKey: (String) -> String,
     onTogglePin: (String) -> Unit,
     onToggleMax: (String) -> Unit,
@@ -272,6 +275,8 @@ private fun SocialLinksList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (!searchActive) item(key = "your_stats") { com.persona.companion.ui.components.YourStatsCard(gameId, statCheck) }
+
         if (pinnedList.isNotEmpty()) {
             item(key = "header_pinned") {
                 SocialLinkSectionHeader(
@@ -291,6 +296,7 @@ private fun SocialLinksList(
                     isPinned = true,
                     isMaxed = maxedLinks.contains(prefKey),
                     currentRank = if (maxedLinks.contains(prefKey)) 10 else (socialLinkRanks[prefKey] ?: 0),
+                    statNeed = if (maxedLinks.contains(prefKey)) null else statCheck.describe(statCheck.nextUnmet(socialLink.arcana, socialLinkRanks[prefKey] ?: 0)),
                     isConcealed = isConcealed,
                     onTogglePin = { onTogglePin(socialLink.arcana) },
                     onToggleMax = { onToggleMax(socialLink.arcana) },
@@ -321,6 +327,7 @@ private fun SocialLinksList(
                     isPinned = false,
                     isMaxed = false,
                     currentRank = socialLinkRanks[prefKey] ?: 0,
+                    statNeed = statCheck.describe(statCheck.nextUnmet(socialLink.arcana, socialLinkRanks[prefKey] ?: 0)),
                     isConcealed = isConcealed,
                     onTogglePin = { onTogglePin(socialLink.arcana) },
                     onToggleMax = { onToggleMax(socialLink.arcana) },
@@ -414,6 +421,7 @@ private fun SocialLinkCard(
     isPinned: Boolean = false,
     isMaxed: Boolean = false,
     currentRank: Int = 0,
+    statNeed: String? = null,
     isConcealed: Boolean = false,
     onTogglePin: () -> Unit = {},
     onToggleMax: () -> Unit = {},
@@ -597,6 +605,10 @@ private fun SocialLinkCard(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                }
+                if (statNeed != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(statNeed, color = AccentBrass, fontSize = 12.sp, lineHeight = 16.sp)
                 }
             }
 

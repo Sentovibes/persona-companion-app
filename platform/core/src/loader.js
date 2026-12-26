@@ -24,15 +24,16 @@ const P4_TEAMMATE_CONTEXT = {
   '12/21': "[Topic: Which Cleopatra was known as one of the world's three great beauties?]"
 };
 
-// The shared P5/P5R confidant file stores vanilla-only text as "P5 Task" / "P5 Guide".
+// The shared P5/P5R confidant file stores vanilla-only text as "P5 Task" / "P5 Guide" / "P5 Requirements".
 function withVanillaP5Ranks(data) {
   const ranks = data?.['Rank Up Progression'];
   if (!ranks || typeof ranks !== 'object') return data;
   const out = {};
   for (const [rank, v] of Object.entries(ranks)) {
     if (!v || typeof v !== 'object') { out[rank] = v; continue; }
-    const { 'P5 Task': task, 'P5 Guide': guide, ...rest } = v;
-    out[rank] = { ...rest, ...(task ? { Task: task } : {}), ...(guide ? { Guide: guide } : {}) };
+    const { 'P5 Task': task, 'P5 Guide': guide, 'P5 Requirements': needs, ...rest } = v;
+    if (needs !== undefined) delete rest.Requirements;
+    out[rank] = { ...rest, ...(needs ? { Requirements: needs } : {}), ...(task ? { Task: task } : {}), ...(guide ? { Guide: guide } : {}) };
   }
   return { ...data, 'Rank Up Progression': out };
 }
@@ -45,7 +46,7 @@ function withoutVanillaP5Fields(raw) {
     const clean = {};
     for (const [rank, v] of Object.entries(ranks)) {
       if (!v || typeof v !== 'object') { clean[rank] = v; continue; }
-      const { 'P5 Task': _t, 'P5 Guide': _g, ...rest } = v;
+      const { 'P5 Task': _t, 'P5 Guide': _g, 'P5 Requirements': _r, ...rest } = v;
       clean[rank] = rest;
     }
     out[arcana] = { ...data, 'Rank Up Progression': clean };

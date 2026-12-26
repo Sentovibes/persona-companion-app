@@ -424,6 +424,7 @@ function loadPlannerState() {
     // A value of the wrong shape counts as no progress, so it cannot stop every screen from loading
     const map = (key, good) => Object.fromEntries(Object.entries(readJson(key, {})).filter(([, v]) => good(v)));
     S.slRanks = map('sl_ranks', v => Number.isFinite(Number(v)));
+    S.socialStats = map('social_stats', v => Number.isInteger(v) && v >= 2 && v <= 6);
     S.completedDays = new Set([...plainTextSet(readJson('completed_days', []))].map(DayPlanner.migrateDayKey));
     S.dungeonSteps = plainTextSet(readJson('dungeon_steps', []));
     S.currentDays = map('current_days', v => typeof v === 'string' && /^\d{1,2}\/\d{1,2}$/.test(v));
@@ -451,6 +452,12 @@ function setSlRankByKey(key, value) {
         S.maxedSl.delete(key);
     }
     saveLocal('maxed_sl', JSON.stringify([...S.maxedSl]));
+}
+
+/* A social stat's level. Level 1 is where everyone starts and is not saved. */
+function setSocialStat(key, level) {
+    if (level < 2) delete S.socialStats[key]; else S.socialStats[key] = level;
+    saveLocal('social_stats', JSON.stringify(S.socialStats));
 }
 
 function stepSlRank(arcana, by) {
@@ -491,7 +498,8 @@ function plannerBackupFields() {
         completedDayTasks: [...S.completedDays],
         dungeonSteps: [...S.dungeonSteps],
         currentDays: { ...S.currentDays },
-        socialLinkRanks: { ...S.slRanks }
+        socialLinkRanks: { ...S.slRanks },
+        socialStats: { ...S.socialStats }
     };
 }
 
@@ -525,6 +533,10 @@ function restorePlannerBackup(data) {
         if (rank > slRankByKey(key)) setSlRankByKey(key, rank);
         restored++;
     });
+    PLANNER_GAMES.forEach(game => Object.entries(Playthroughs.cleanProgress({ socialStats: data.socialStats }, game).socialStats).forEach(([key, level]) => {
+        if (level > (S.socialStats[key] || 1)) setSocialStat(key, level);
+        restored++;
+    }));
     return restored;
 }
 
@@ -583,7 +595,8 @@ async function loadPlan() {
         plannerFetch(REQUEST_PATHS[game]),
         plannerFetch('./data/guides/link_deadlines.json').catch(() => ({})),
         loadTvQuizzes().catch(() => []),
-        loadDungeons(game).catch(() => [])
+        loadDungeons(game).catch(() => []),
+        loadSocialStats()
     ]);
     S.guidesData.day = guides;
     const expanded = game === 'p5r' || game === 'p4g';
@@ -592,10 +605,7 @@ async function loadPlan() {
     const data = {
         months,
         timeline: DayPlanner.buildTimeline(months, questions, crosswords, tvQuizzes),
-        links: Object.entries(links).filter(([arcana, d]) => !arcana.startsWith('EXTRA:') &&
-            !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4'))
-            // Akechi can only be met in Royal; in the original his ranks come from the story
-            .map(([arcana, d]) => game === 'p5' && d['P5R Reworked'] ? [arcana, { ...d, Details: undefined }] : [arcana, d]),
+        links: linkEntries(links, game),
         requests: requestsForGame(normalizeListData(requests, 'requests'), game),
         rules: deadlines[game] || null,
         dungeons
@@ -817,6 +827,7 @@ function renderLinksSection(data, day) {
             ${where ? `<span class="link-line">${escHtml(where)}</span>` : ''}
             ${o.note ? `<span class="link-line">${escHtml(o.note)}</span>` : ''}
             ${o.warning ? `<span class="link-line warn">${escHtml(o.warning)}</span>` : ''}
+            ${blockedByStats(o.arcana, o.rank)}
             ${o.requirement ? `<span class="link-line">${escHtml(o.requirement)}</span>` : ''}
         </button>`;
     };

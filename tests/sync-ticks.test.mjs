@@ -57,14 +57,14 @@ function device() {
             savedPersonaBuilds = () => ({}), skillPlannerLevels = () => ({}), buildSettingsScreen = () => {};
         ${between(planner, 'const DayPlanner', '/* ── Link availability')}
         ${between(planner, 'const readJson', 'function loadPlannerState')}
-        ${take(planner, 'PLANNER_GAMES', 'loadPlannerState', 'slRankByKey', 'setSlRankByKey', 'setCurrentDay', 'plannerBackupFields', 'restorePlannerBackup')}
+        ${take(planner, 'PLANNER_GAMES', 'loadPlannerState', 'slRankByKey', 'setSlRankByKey', 'setSocialStat', 'setCurrentDay', 'plannerBackupFields', 'restorePlannerBackup')}
         const getGameRequestsPool = async game => net.online ? S.rawData['requests_' + game + '_all'] = ${JSON.stringify(POOL)} : [];
         const ensureGamePersonasLoaded = async game => net.online ? S.rawData['personas_' + game] = ${JSON.stringify(PERSONAS)} : null;
         ${source}
         loadPlannerState();
         S.ownedPersonas = new Set(); S.completedRequests = new Set(); S.pinnedSl = new Set(); S.maxedSl = new Set();
         globalThis.out = { S, SyncTicks, Playthroughs, PlaythroughStore, net, cloudBackup, mergeVault, agreedTicks, agreeAfterPush, withoutUnchangedSettings,
-            lastSyncedSettings, setSlRankByKey, setCurrentDay, saveLocal, setFetch: f => { globalThis.fetch = f; } };`, ctx);
+            lastSyncedSettings, setSlRankByKey, setSocialStat, setCurrentDay, saveLocal, setFetch: f => { globalThis.fetch = f; } };`, ctx);
     const d = ctx.out;
     const tick = (set, key) => (name, on = true) => { d.S[set][on ? 'add' : 'delete'](name); d.saveLocal(key, JSON.stringify([...d.S[set]])); };
     return Object.assign(d, {
@@ -72,7 +72,7 @@ function device() {
         step: tick('dungeonSteps', 'dungeon_steps'), heart: tick('favorites', 'favs'), pin: tick('pinnedSl', 'pinned_sl'),
         has: () => plain({
             owned: [...d.S.ownedPersonas].sort(), requests: [...d.S.completedRequests].sort(), days: [...d.S.completedDays].sort(),
-            steps: [...d.S.dungeonSteps].sort(), hearts: [...d.S.favorites].sort(), maxed: [...d.S.maxedSl].sort(), ranks: d.S.slRanks, now: d.S.currentDays
+            steps: [...d.S.dungeonSteps].sort(), hearts: [...d.S.favorites].sort(), maxed: [...d.S.maxedSl].sort(), ranks: d.S.slRanks, stats: d.S.socialStats, now: d.S.currentDays
         })
     });
 }
@@ -114,6 +114,7 @@ test('what was un-ticked on one device is un-ticked on the others', async () => 
     phone.own('p5r_Arsene'); phone.own('p5r_Pixie'); phone.request('p5r_req_1'); phone.request('p5r_req_2'); phone.request('p3r_req_aigis_5');
     phone.request('p5r_quest_1'); phone.day('p5r|4/12'); phone.step('p5r|madarame|garden'); phone.heart('p5r_Arsene'); phone.heart('p5r_enemy:Pixie');
     phone.heart('p5r_Pixie'); phone.setSlRankByKey('p5r_Sun', 10); phone.setSlRankByKey('p5r_Moon', 7); phone.setCurrentDay('p5r', '7/13');
+    phone.setSocialStat('p5r_Charm', 3); phone.setSocialStat('p5r_Guts', 2); phone.setSocialStat('p4g_Courage', 5);
     for (const d of [phone, laptop, tablet]) await c.sync(d);
     assert.deepEqual(laptop.has(), phone.has());
     assert.deepEqual(tablet.has(), phone.has());
@@ -121,8 +122,9 @@ test('what was un-ticked on one device is un-ticked on the others', async () => 
     laptop.own('p5r_Arsene', false); laptop.request('p5r_req_1', false); laptop.request('p3r_req_aigis_5', false); laptop.request('p5r_quest_1', false);
     laptop.day('p5r|4/12', false); laptop.step('p5r|madarame|garden', false); laptop.heart('p5r_Arsene', false); laptop.heart('p5r_enemy:Pixie', false);
     laptop.setSlRankByKey('p5r_Sun', 9); laptop.setSlRankByKey('p5r_Moon', 5); laptop.setCurrentDay('p5r', '7/10');
+    laptop.setSocialStat('p5r_Charm', 2); laptop.setSocialStat('p5r_Guts', 1);
     phone.own('p5r_Jack Frost'); // meanwhile, on the phone
-    const want = { owned: ['p5r_Pixie'], requests: ['p5r_req_2'], days: [], steps: [], hearts: ['p5r_Pixie'], maxed: [], ranks: { p5r_Sun: 9, p5r_Moon: 5 }, now: { p5r: '7/10' } };
+    const want = { owned: ['p5r_Pixie'], requests: ['p5r_req_2'], days: [], steps: [], hearts: ['p5r_Pixie'], maxed: [], ranks: { p5r_Sun: 9, p5r_Moon: 5 }, stats: { p5r_Charm: 2, p4g_Courage: 5 }, now: { p5r: '7/10' } };
     assert.deepEqual(laptop.has(), want);
     await c.sync(laptop);
     assert.deepEqual(laptop.has(), want, 'its own un-ticks stay');
@@ -235,13 +237,13 @@ test('a different Sync Key starts over by adding both sides', async () => {
 
 test('the vault ignores a broken or hostile list of un-ticks', async () => {
     const a = device(), c = cloud();
-    a.own('p5r_Arsene'); a.setSlRankByKey('p5r_Sun', 4);
+    a.own('p5r_Arsene'); a.setSlRankByKey('p5r_Sun', 4); a.setSocialStat('p5r_Charm', 3);
     await c.sync(a);
     for (const removed of [null, [], 'x', 5, { 'p5r/main/0/ownedPersonas': null }, { 'p5r/main/0/ownedPersonas': 'p5r_Arsene' }, { __proto__: { x: 1 } },
-        { 'p5r/main/1/ownedPersonas': { p5r_Arsene: '1' } }, { 'p5r/other/0/ownedPersonas': { p5r_Arsene: '1' } }, { 'p5r/main/0/socialLinkRanks': { p5r_Sun: '3' } }]) {
+        { 'p5r/main/1/ownedPersonas': { p5r_Arsene: '1' } }, { 'p5r/other/0/ownedPersonas': { p5r_Arsene: '1' } }, { 'p5r/main/0/socialLinkRanks': { p5r_Sun: '3' } }, { 'p5r/main/0/socialStats': { p5r_Charm: '4' } }]) {
         await c.import({ removed });
     }
     const vault = await c.read();
-    assert.deepEqual([vault.ownedPersonas, vault.socialLinkRanks], [['p5r_Arsene'], { p5r_Sun: 4 }]);
+    assert.deepEqual([vault.ownedPersonas, vault.socialLinkRanks, vault.socialStats], [['p5r_Arsene'], { p5r_Sun: 4 }, { p5r_Charm: 3 }]);
     assert.equal('removed' in vault, false);
 });

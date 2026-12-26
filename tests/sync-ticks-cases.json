@@ -16,6 +16,7 @@
         "p5r/main/2/completedRequests": { "First Request": "1", "aigis:Aigis task": "1" },
         "p5r/main/2/maxedSocialLinks": { "p5r_Sun": "1" },
         "p5r/main/2/socialLinkRanks": { "p5r_Sun": "10", "p5r_Moon": "3" },
+        "p5r/main/2/socialStats": { "p5r_Charm": "4", "p5r_Guts": "3" },
         "p5r/main/2/completedDayTasks": { "p5r|4/12": "1" },
         "p5r/main/2/currentDay": { "": "7/13" },
         "favoritePersonas": { "p5r_Arsene": "1", "p5r_Pixie": "1" },
@@ -24,24 +25,25 @@
       "mine": {
         "favoritePersonas": ["p5_p5r_Pixie"], "favoriteEnemies": [],
         "ownedPersonas": ["p5_p5r_Pixie", "p5_p5r_Jack Frost", "p5_p5_Arsene"],
-        "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "currentDays": { "p5r": "7/10", "p5": "5/2" },
+        "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "socialStats": { "p5r_Charm": 3, "p5r_Guts": 3 }, "currentDays": { "p5r": "7/10", "p5": "5/2" },
         "completedRequests": [{ "gameId": "p5r", "name": "First Request*", "isCompleted": true }],
         "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {
           "ownedPersonas": ["p5_p5r_Pixie", "p5_p5r_Jack Frost"], "completedRequests": [{ "gameId": "p5r", "name": "First Request*", "isCompleted": true }],
-          "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "completedDayTasks": ["p5r_April_4/12_Old title"], "currentDay": "7/10" } }] } }
+          "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9, "p5r_Moon": 3 }, "socialStats": { "p5r_Charm": 3, "p5r_Guts": 3 }, "completedDayTasks": ["p5r_April_4/12_Old title"], "currentDay": "7/10" } }] } }
       },
       "vault": { "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {} }] } } },
       "sent": {
         "favoritePersonas": [], "favoriteEnemies": [],
         "ownedPersonas": ["p5_p5r_Jack Frost", "p5_p5_Arsene"],
-        "socialLinkRanks": { "p5r_Sun": 9 }, "currentDays": { "p5r": "7/10", "p5": "5/2" }, "completedRequests": [],
+        "socialLinkRanks": { "p5r_Sun": 9 }, "socialStats": { "p5r_Charm": 3 }, "currentDays": { "p5r": "7/10", "p5": "5/2" }, "completedRequests": [],
         "playthroughs": { "p5r": { "active": "main", "slots": [{ "id": "main", "name": "Playthrough 1", "run": 2, "progress": {
-          "ownedPersonas": ["p5_p5r_Jack Frost"], "completedRequests": [], "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9 }, "completedDayTasks": [], "currentDay": "7/10" } }] } },
+          "ownedPersonas": ["p5_p5r_Jack Frost"], "completedRequests": [], "maxedSocialLinks": [], "socialLinkRanks": { "p5r_Sun": 9 }, "socialStats": { "p5r_Charm": 3 }, "completedDayTasks": [], "currentDay": "7/10" } }] } },
         "removed": {
           "p5r/main/2/ownedPersonas": { "p5r_Arsene": "1" },
           "p5r/main/2/completedRequests": { "aigis:Aigis task": "1" },
           "p5r/main/2/maxedSocialLinks": { "p5r_Sun": "1" },
           "p5r/main/2/socialLinkRanks": { "p5r_Sun": "10" },
+          "p5r/main/2/socialStats": { "p5r_Charm": "4" },
           "p5r/main/2/currentDay": { "": "7/13" },
           "favoritePersonas": { "p5r_Arsene": "1" },
           "favoriteEnemies": { "p5r_Mandrake": "1" }
@@ -51,6 +53,7 @@
         "p5r/main/2/ownedPersonas": { "p5r_Pixie": "1" },
         "p5r/main/2/completedRequests": { "First Request": "1" },
         "p5r/main/2/socialLinkRanks": { "p5r_Moon": "3" },
+        "p5r/main/2/socialStats": { "p5r_Guts": "3" },
         "p5r/main/2/completedDayTasks": { "p5r|4/12": "1" },
         "favoritePersonas": { "p5r_Pixie": "1" }
       }

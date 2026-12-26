@@ -1,6 +1,6 @@
 # Privacy Policy for Persona Companion
 
-**Effective Date:** December 11, 2026  
+**Effective Date:** December 26, 2026  
 **Applies to:** Persona Companion (Android App & Web App)  
 **Developer:** Sentovibes  
 **Hosted URL:** [https://sentovibes.github.io/persona-companion-app/privacy.html](https://sentovibes.github.io/persona-companion-app/privacy.html)
@@ -29,11 +29,11 @@ Saved favorites, compendium checklists, completed requests, Social Link progress
 | Web App | Stored in your browser's `localStorage`, with static files cached offline via a Service Worker. Supports JSON backup export and import compatible with the Android app, plus an optional user-configured connection to a local Velvet Hook server on your own machine or LAN. Clearing site data in your browser removes all stored state. |
 
 ## 5. Optional Cloud Sync
-Cloud Sync is **off by default**. It keeps your progress in step between the Android app, the Web App and AI assistants you connect yourself. Nothing is uploaded unless you turn it on (Android: Settings → Sync & Backup; Web App: Settings → Cloud Sync).
+Cloud Sync is **off by default**. It keeps your progress in step between the Android app, the Web App and AI assistants you connect yourself. Nothing is uploaded unless you turn it on (Android: Settings → Sync & Backup → Cloud Sync; Web App: Settings → Cloud Sync Code).
 
 | Topic | Details |
 | --- | --- |
-| What is sent | The same game data as the backup file: favorites, recently viewed entries, completed requests, Social Link ranks and pinned/maxed links, registered Personas, finished days and dungeon areas, current in-game dates, playthrough slots, and app settings (No Spoilers Mode, DLC, default games, P3P protagonist). No name, email address, phone number, device ID, advertising ID or location is sent. |
+| What is sent | The same game data as the backup file: favorites, recently viewed entries, completed requests, Social Link ranks and pinned/maxed links, social stats, registered Personas, finished days and dungeon areas, current in-game dates, playthrough slots, and app settings (No Spoilers Mode, DLC, default games, P3P protagonist). No name, email address, phone number, device ID, advertising ID or location is sent. |
 | Where it is stored | A Cloudflare Worker (`persona-companion-api.sentovibes.workers.dev`) stores it in a Cloudflare D1 database. Cloudflare processes standard connection data such as your IP address to deliver requests and to rate-limit the creation of new vaults; the app does not store your IP address with your progress. |
 | How it is protected | Your vault is opened by a private Sync Key (`pc_...`). The server keeps only a SHA-256 hash of the key, never the key itself. The key is kept in the app's private storage on Android and in `localStorage` in the Web App. Anyone who has your key can read and change your synced progress, so keep it private; you can issue a new key at any time, which stops the old one working everywhere. |
 | When it syncs | When you turn it on, link a key or tap Sync now. On Android it also syncs quietly when the app opens, at most every 6 hours, unless you turn off "Sync automatically". |

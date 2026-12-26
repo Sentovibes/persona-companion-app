@@ -929,6 +929,7 @@
       },
       "Rank 2": {
         "Next Pts": 0,
+        "P5 Requirements": "Requires Proficiency Lv 5 (Transcendent).",
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -1020,6 +1021,7 @@
       "Rank 4": {
         "Next Pts": 28,
         "Requirements": "Requires Proficiency Lv 5 (Transcendent).",
+        "P5 Requirements": "",
         "Benefit": {
           "Name": "Celeb Talk",
           "Description": "Chance to step in after a failed negotiation with a wealthy-type Shadow."

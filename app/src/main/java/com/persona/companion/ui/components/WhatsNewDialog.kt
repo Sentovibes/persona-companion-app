@@ -27,7 +27,8 @@ private val changes = listOf(
     ChangeGroup(
         "New in this update",
         listOf(
-            Change("Help & questions: answers to common questions at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game."),
+            Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have. New Game+ keeps them."),
+            Change("Help & questions: 28 answers at the top of Settings, including how to raise every stat in each game."),
             Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
             Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),
             Change("Cloud Sync: un-ticking something on one device now un-ticks it on the others. Every device needs this version.")
@@ -37,6 +38,7 @@ private val changes = listOf(
         "Better and fixed",
         listOf(
             Change("Who is around in summer break, on holidays and late in the year is corrected, so Today and the Route planner send you to people who are really there."),
+            Change("The original Persona 5 no longer plans hangouts with Akechi, which are only in Royal. Stat requirements for Haru, Dojima and Nozomi are corrected."),
             Change("Search forgives accents, punctuation and word order. It also finds class answers, boss guides and dungeons, and opens the exact entry."),
             Change("Requests can hide what is done, and a quest you tick in its guide is ticked in the checklist too."),
             Change("The Route planner moved into the Calendar, and the daily fusion puzzle is gone."),

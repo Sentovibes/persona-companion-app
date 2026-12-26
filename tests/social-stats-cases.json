@@ -1,0 +1,20 @@
+{
+  "about": "Which stat a link still needs. Shared by docs/social-stats.js and StatCheck.kt. 'list' is the line in the Links list, 'today' the one on Today.",
+  "cases": [
+    { "guide": "p3r", "game": "p3r", "link": "Lovers", "rank": 0, "saved": {}, "list": "Needs Charm 6", "today": null },
+    { "guide": "p3r", "game": "p3r", "link": "Lovers", "rank": 0, "saved": { "p3r_Charm": 3 }, "list": "Needs Charm 6, you have 3", "today": "Needs Charm 6, you have 3" },
+    { "guide": "p3r", "game": "p3r", "link": "Lovers", "rank": 0, "saved": { "p3r_Charm": 6 }, "list": null, "today": null },
+    { "guide": "p3r", "game": "p3r", "link": "Lovers", "rank": 0, "saved": { "p3r_Courage": 2, "p3p_Charm": 6 }, "list": "Needs Charm 6, you have 1", "today": "Needs Charm 6, you have 1" },
+    { "guide": "p3p_femc", "game": "p3p", "link": "Priestess", "rank": 0, "saved": { "p3p_Charm": 2 }, "list": "Needs Courage 2, you have 1", "today": "Needs Courage 2, you have 1" },
+    { "guide": "p3p", "game": "p3p", "link": "Priestess", "rank": 0, "saved": { "p3p_Courage": 5 }, "list": "Needs Courage 6, you have 5", "today": "Needs Courage 6, you have 5" },
+    { "guide": "p4g", "game": "p4g", "link": "Fortune", "rank": 0, "saved": { "p4g_Knowledge": 4, "p4g_Courage": 2 }, "list": "Needs Knowledge 5 and Courage 5, you have 4 and 2", "today": "Needs Knowledge 5 and Courage 5, you have 4 and 2" },
+    { "guide": "p4g", "game": "p4g", "link": "Fortune", "rank": 0, "saved": { "p4g_Knowledge": 5, "p4g_Courage": 2 }, "list": "Needs Courage 5, you have 2", "today": "Needs Courage 5, you have 2" },
+    { "guide": "p5r", "game": "p5r", "link": "Hanged-Man", "rank": 3, "saved": { "p5r_Guts": 4 }, "list": "Needs Guts 5 for rank 8, you have 4", "today": null },
+    { "guide": "p5r", "game": "p5r", "link": "Hanged-Man", "rank": 7, "saved": { "p5r_Guts": 4 }, "list": "Needs Guts 5 for rank 8, you have 4", "today": "Needs Guts 5 for rank 8, you have 4" },
+    { "guide": "p5r", "game": "p5r", "link": "Hanged-Man", "rank": 7, "saved": {}, "list": "Needs Guts 5 for rank 8", "today": "Needs Guts 5 for rank 8" },
+    { "guide": "p5r", "game": "p5r", "link": "Hanged-Man", "rank": 10, "saved": {}, "list": null, "today": null },
+    { "guide": "p5", "game": "p5", "link": "Empress", "rank": 1, "saved": { "p5_Guts": 2 }, "list": "Needs Proficiency 5 for rank 2, you have 1", "today": "Needs Proficiency 5 for rank 2, you have 1" },
+    { "guide": "p5r", "game": "p5r", "link": "Empress", "rank": 1, "saved": { "p5r_Guts": 2 }, "list": "Needs Proficiency 5 for rank 4, you have 1", "today": null },
+    { "guide": "p5r", "game": "p5r", "link": "Sun", "rank": 0, "saved": { "p5r_Guts": 2 }, "list": null, "today": null }
+  ]
+}

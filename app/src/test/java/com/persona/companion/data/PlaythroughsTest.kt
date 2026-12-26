@@ -22,6 +22,7 @@ class PlaythroughsTest {
         pinnedSocialLinks = setOf("p5r_Moon", "p3p_male_Star"),
         maxedSocialLinks = setOf("p5r_Sun", "p3p_male_Moon", "p3p_femc_Sun"),
         socialLinkRanks = mapOf("p5r_Sun" to 10, "p5r_Moon" to 3, "p3p_femc_Star" to 4, "p5_Moon" to 2),
+        socialStats = mapOf("p5r_Charm" to 3, "p5r_Guts" to 5, "p5_Charm" to 2, "p3p_Courage" to 6),
         completedDayTasks = setOf("p5r|4/12", "p5|4/12"),
         dungeonSteps = setOf("p5r|madarame-s-palace|garden", "p5|madarame-s-palace|garden"),
         currentDays = mapOf("p5r" to "5/3", "p5" to "4/12")
@@ -36,6 +37,7 @@ class PlaythroughsTest {
         assertEquals(setOf("p5_p5r_Arsene"), p5r.ownedPersonas)
         assertEquals(setOf("p5r_quest_1"), p5r.completedQuests)
         assertEquals(mapOf("p5r_Sun" to 10, "p5r_Moon" to 3), p5r.socialLinkRanks)
+        assertEquals(mapOf("p5r_Charm" to 3, "p5r_Guts" to 5), p5r.socialStats)
         assertEquals("5/3", p5r.currentDay)
         assertEquals(setOf("p5r|madarame-s-palace|garden"), p5r.dungeonSteps)
         val p3p = Playthroughs.capture(live, emptySet(), "p3p")
@@ -73,9 +75,9 @@ class PlaythroughsTest {
     fun newGamePlusCanBeUndone() {
         val record = Playthroughs.newRecord()
         assertNull(Playthroughs.beginUndo(record))
-        assertTrue(Playthroughs.isEmpty(Playthroughs.beginReset(record, p5r, false).pending!!.progress))
+        assertEquals(PlaythroughProgress(socialStats = p5r.socialStats), Playthroughs.beginReset(record, p5r, false).pending!!.progress)
         val pending = Playthroughs.beginReset(record, p5r, true)
-        assertEquals(PlaythroughProgress(ownedPersonas = p5r.ownedPersonas), pending.pending!!.progress)
+        assertEquals(PlaythroughProgress(ownedPersonas = p5r.ownedPersonas, socialStats = p5r.socialStats), pending.pending!!.progress)
         val undo = Playthroughs.beginUndo(Playthroughs.finish(pending))!!
         assertEquals(p5r, undo.pending!!.progress)
         val undone = Playthroughs.finish(undo)
@@ -128,10 +130,12 @@ class PlaythroughsTest {
         val older = PlaythroughProgress(
             pinnedSocialLinks = setOf("p5r_Sun"),
             socialLinkRanks = mapOf("p5r_Moon" to 1, "p5r_Star" to 10),
+            socialStats = mapOf("p5r_Charm" to 2, "p5r_Kindness" to 4),
             currentDay = "4/20"
         )
         val merged = Playthroughs.merge(p5r, older)
         assertEquals(3, merged.socialLinkRanks["p5r_Moon"])
+        assertEquals(mapOf("p5r_Charm" to 3, "p5r_Guts" to 5, "p5r_Kindness" to 4), merged.socialStats)
         assertEquals(setOf("p5r_Sun", "p5r_Star"), merged.maxedSocialLinks)
         assertEquals(setOf("p5r_Moon"), merged.pinnedSocialLinks)
         assertEquals("5/3", merged.currentDay)
@@ -165,6 +169,7 @@ class PlaythroughsTest {
             "completedRequests":[{"gameId":"p5r","name":"<b>"},null,{"name":"First Request"},{"name":"Undone","isCompleted":false}],
             "completedQuests":["p4g_quest_1","p5r_quest_2"],
             "socialLinkRanks":{"p5r_Sun":11,"p5r_Moon":4,"p4g_Sun":3,"p5r_Star":"<b>"},
+            "socialStats":{"p5r_Charm":3,"p5r_Guts":6,"p5r_Kindness":1,"p5r_Courage":3,"p5_Guts":3,"p5r_Knowledge":"4","p5r_Proficiency":2.5},
             "completedDayTasks":["p5r|4/12","p5|4/12"],"dungeonSteps":["p5r|a|b","p5|a|b","<b>",7],"currentDay":"99/99"}}]}"""
         val record = Playthroughs.readRecord(JsonParser.parseString(json), "p5r")!!
         assertEquals("ok1", record.active)
@@ -175,6 +180,7 @@ class PlaythroughsTest {
                 completedRequests = setOf(PlaythroughRequest("p5r", "First Request")),
                 completedQuests = setOf("p5r_quest_2"),
                 socialLinkRanks = mapOf("p5r_Moon" to 4),
+                socialStats = mapOf("p5r_Charm" to 3),
                 completedDayTasks = setOf("p5r|4/12"),
                 dungeonSteps = setOf("p5r|a|b")
             ),

@@ -24,6 +24,7 @@ import com.persona.companion.navigation.NavGraph
 import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.theme.PersonaCompanionTheme
 import com.persona.companion.utils.JsonLoader
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -374,6 +375,32 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun savedStatsShowWhatALinkStillNeeds() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val prefs = com.persona.companion.data.UserPreferences(context)
+        listOf("p5r_Guts", "p5r_Charm").forEach { prefs.setSocialStat(it, 1) }
+        start()
+        open(Screen.SocialLinks.createRoute("p5", "p5r"))
+        waitForText("Your stats")
+        compose.onNodeWithText("Set them to see which ranks you can reach").performClick()
+        repeat(3) { compose.onNodeWithContentDescription("Raise Guts").performClick(); compose.waitForIdle() }
+        compose.onNodeWithContentDescription("Raise Charm").performClick()
+        compose.waitForIdle()
+        assertEquals(mapOf("p5r_Guts" to 4, "p5r_Charm" to 2), prefs.getSocialStats().filterKeys { it.startsWith("p5r_") })
+        waitForText("Dauntless")
+        compose.onNodeWithContentDescription("Lower Charm").performClick()
+        compose.waitForIdle()
+        assertEquals("level 1 is not saved", mapOf("p5r_Guts" to 4), prefs.getSocialStats().filterKeys { it.startsWith("p5r_") })
+        compose.onNodeWithText("Your stats").performClick()
+        waitForText("Needs Knowledge 3, you have 1")
+        open(Screen.SocialLinkDetail.createRoute("p5", "p5r", "Hanged-Man"))
+        waitForText("Stats needed")
+        waitForText("You have it")
+        waitForText("You have 4")
+        prefs.setSocialStat("p5r_Guts", 1)
+    }
+
+    @Test
     fun helpAnswersTheStatsQuestion() {
         start()
         open(Screen.Settings.route)
@@ -381,9 +408,8 @@ class ScreenSmokeTest {
         compose.onNodeWithText("Help & questions").performClick()
         val question = "How do I change my stats, like Charm or Courage?"
         waitForText(question)
-        compose.onNodeWithText("keep track of them", substring = true).assertDoesNotExist()
-        compose.onNodeWithText(question).performClick()
-        waitForText("Stats only go up inside the Persona game")
+        compose.onNodeWithText(question).performScrollTo().performClick()
+        waitForText("Set each one to what the status screen in your game shows")
         compose.onNodeWithText("How do I raise stats in Persona 5?").performScrollTo().performClick()
         waitForText("Big Bang Burger")
     }

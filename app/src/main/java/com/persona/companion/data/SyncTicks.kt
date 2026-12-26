@@ -25,6 +25,8 @@ object SyncTicks {
         "completedDayTasks", "dungeonSteps"
     )
 
+    private val LEVELS = listOf("socialLinkRanks", "socialStats")
+
     /** A list this long that is suddenly empty was lost (a cleared or damaged storage), not un-ticked one by one. */
     private const val LOST = 10
 
@@ -82,11 +84,13 @@ object SyncTicks {
                 }
                 progress.add(field, kept)
             }
-            val ranks = progress.child("socialLinkRanks") ?: return
-            ranks.keySet().toList().forEach { key ->
-                val scope = scopeOf(JsonPrimitive(key)) ?: return@forEach
-                val rank = ranks.get(key).takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt ?: return@forEach
-                if (!keep("$scope/socialLinkRanks", key, rank.toString())) ranks.remove(key)
+            LEVELS.forEach { field ->
+                val levels = progress.child(field) ?: return@forEach
+                levels.keySet().toList().forEach { key ->
+                    val scope = scopeOf(JsonPrimitive(key)) ?: return@forEach
+                    val level = levels.get(key).takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt ?: return@forEach
+                    if (!keep("$scope/$field", key, level.toString())) levels.remove(key)
+                }
             }
         }
         val active = mutableMapOf<String, String>()

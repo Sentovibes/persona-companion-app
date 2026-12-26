@@ -465,6 +465,7 @@ private fun LinkRow(link: LinkOption, onOpenLink: (String) -> Unit) {
             if (where.isNotEmpty()) Text(where, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
             link.note?.let { Text(it, color = TextSecondary, fontSize = 12.sp) }
             link.warning?.let { Text(it, color = AccentBrass, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+            link.statNeed?.let { Text(it, color = AccentBrass, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
             link.requirement?.let { Text(it, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp) }
         }
     }

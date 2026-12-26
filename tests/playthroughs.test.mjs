@@ -53,11 +53,12 @@ const START = {
     maxed_sl: ['p5r_Sun', 'p3p_male_Moon', 'p3p_femc_Sun'],
     pinned_sl: ['p5r_Moon', 'p3p_male_Star'],
     sl_ranks: { p5r_Sun: 10, p5r_Moon: 3, p3p_femc_Star: 4, p5_Moon: 2 },
+    social_stats: { p5r_Charm: 3, p5r_Guts: 5, p5_Charm: 2, p3p_Courage: 6 },
     completed_days: ['p5r|4/12', 'p5r_April_4/13_Old title', 'p5|4/12'],
     dungeon_steps: ['p5r|madarame-s-palace|garden', 'p5|madarame-s-palace|garden', 'p3r|thebel|2f'],
     current_days: { p5r: '5/3', p5: '4/12' }
 };
-const LIVE = ['owned_personas', 'completed_requests', 'maxed_sl', 'pinned_sl', 'sl_ranks', 'completed_days', 'dungeon_steps', 'current_days'];
+const LIVE = ['owned_personas', 'completed_requests', 'maxed_sl', 'pinned_sl', 'sl_ranks', 'social_stats', 'completed_days', 'dungeon_steps', 'current_days'];
 const others = (b, game) => LIVE.map(k => {
     const v = b.get(k);
     const keep = key => !new RegExp(`^(?:p\\d_)?${game}([_|]|$)`).test(key);
@@ -88,6 +89,7 @@ test('switching there and back restores one game and leaves the others alone', (
     assert.deepEqual(sorted(b.PlaythroughStore.current('p5r')), before);
     assert.deepEqual(others(b, 'p5r'), rest);
     assert.equal(b.S.currentDays.p5r, '5/3');
+    assert.deepEqual(plain(b.S.socialStats), START.social_stats);
 });
 
 test('P3P keeps both protagonists and P3R keeps Episode Aigis ticks', () => {
@@ -98,14 +100,15 @@ test('P3P keeps both protagonists and P3R keeps Episode Aigis ticks', () => {
     assert.deepEqual(plain(b.PlaythroughStore.current('p3r').requestKeys), ['p3r_req_5', 'p3r_req_aigis_5']);
 });
 
-test('New Game+ keeps registered Personas only when asked, and can be undone', () => {
+test('New Game+ keeps social stats, registered Personas only when asked, and can be undone', () => {
     for (const keep of [true, false]) {
         const b = boot(START);
         const before = sorted(b.PlaythroughStore.current('p5r')), rest = others(b, 'p5r');
         b.PlaythroughStore.reset('p5r', keep);
         const after = plain(b.PlaythroughStore.current('p5r'));
         assert.deepEqual(after.ownedPersonas, keep ? ['p5r_Arsene', 'p5_p5r_Pixie'] : []);
-        assert.ok(b.Playthroughs.isEmpty({ ...after, ownedPersonas: [] }));
+        assert.deepEqual(after.socialStats, { p5r_Charm: 3, p5r_Guts: 5 });
+        assert.ok(b.Playthroughs.isEmpty({ ...after, ownedPersonas: [], socialStats: {} }));
         assert.deepEqual(others(b, 'p5r'), rest);
         b.PlaythroughStore.undo('p5r');
         assert.deepEqual(sorted(b.PlaythroughStore.current('p5r')), before);
@@ -216,6 +219,7 @@ test('old backups and broken slot data are safe', async () => {
                     completedRequests: [{ gameId: 'p5r', name: bad }, null, { name: 'First Request' }],
                     completedQuests: ['p4g_quest_1', 'p5r_quest_2'],
                     socialLinkRanks: { p5r_Sun: 11, p5r_Moon: 4, p4g_Sun: 3, p5r_Star: '<b>' },
+                    socialStats: { p5r_Charm: 3, p5r_Guts: 6, p5r_Kindness: 1, p5r_Courage: 3, p5_Guts: 3, p5r_Knowledge: '4', p5r_Proficiency: 2.5 },
                     completedDayTasks: ['p5r|4/12', 'p5|4/12'], currentDay: '99/99',
                     dungeonSteps: ['p5r|madarame-s-palace|garden', 'p5|madarame-s-palace|garden', bad, 7]
                 }
@@ -227,7 +231,7 @@ test('old backups and broken slot data are safe', async () => {
         slots: [{
             id: 'ok1', name: 'Playthrough 1', progress: {
                 ownedPersonas: ['p5r_Arsene'], requestKeys: ['p5r_quest_2', 'p5r_req_1'], pinnedSocialLinks: [], maxedSocialLinks: [],
-                socialLinkRanks: { p5r_Moon: 4 }, completedDayTasks: ['p5r|4/12'], dungeonSteps: ['p5r|madarame-s-palace|garden'], currentDay: null
+                socialLinkRanks: { p5r_Moon: 4 }, socialStats: { p5r_Charm: 3 }, completedDayTasks: ['p5r|4/12'], dungeonSteps: ['p5r|madarame-s-palace|garden'], currentDay: null
             }
         }]
     });
@@ -243,7 +247,7 @@ test('old backups and broken slot data are safe', async () => {
    Only the restore of the slots runs here, so nothing at the top level may be needed for a slot to be right. */
 async function sync(device, vault, id) {
     const top = device.PlaythroughStore, games = device.Playthroughs.GAMES;
-    const backup = { playthroughs: plain(await top.backup()), ownedPersonas: [], socialLinkRanks: {}, currentDays: {}, completedRequests: [] };
+    const backup = { playthroughs: plain(await top.backup()), ownedPersonas: [], socialLinkRanks: {}, socialStats: {}, currentDays: {}, completedRequests: [] };
     for (const g of games) {
         const rec = backup.playthroughs[g];
         if (!rec) continue;
@@ -251,6 +255,7 @@ async function sync(device, vault, id) {
         backup.ownedPersonas.push(...now.ownedPersonas);
         backup.completedRequests.push(...now.completedRequests);
         Object.assign(backup.socialLinkRanks, now.socialLinkRanks);
+        Object.assign(backup.socialStats, now.socialStats);
         if (now.currentDay) backup.currentDays[g] = now.currentDay;
     }
     const { payload } = await vault.importBackup(id, backup);
@@ -269,6 +274,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
     assert.deepEqual(plain(web.PlaythroughStore.current('p5r').requestKeys).sort(), [...old.requestKeys].sort());
     assert.equal(web.PlaythroughStore.current('p3p').socialLinkRanks.p3p_femc_Star, 4, 'P3P links sync');
     assert.deepEqual(plain(web.PlaythroughStore.current('p3r').dungeonSteps), ['p3r|thebel|2f'], 'dungeon ticks sync');
+    assert.deepEqual(plain(web.S.socialStats), START.social_stats, 'social stats sync');
 
     // A second slot starts empty and stays empty
     phone.PlaythroughStore.add('p5r', 'Second run');
@@ -277,6 +283,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
     await sync(phone, vault, vaultId);
     assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').ownedPersonas), []);
     assert.equal(phone.PlaythroughStore.current('p5r').currentDay, null);
+    assert.deepEqual(plain(phone.PlaythroughStore.current('p5r').socialStats), {});
     phone.PlaythroughStore.switchTo('p5r', 'main');
     assert.equal(phone.PlaythroughStore.current('p5r').currentDay, old.currentDay);
 
@@ -290,6 +297,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
         assert.equal(now.currentDay, null, name);
         assert.deepEqual(plain(now.socialLinkRanks), {}, name);
         assert.deepEqual(plain(now.dungeonSteps), [], name);
+        assert.deepEqual(plain(now.socialStats), old.socialStats, name);
         assert.deepEqual(plain(now.ownedPersonas), old.ownedPersonas, name);
         assert.equal(d.Playthroughs.slotOf(d.PlaythroughStore.record('p5r'), 'main').undo.currentDay, old.currentDay, name);
     }

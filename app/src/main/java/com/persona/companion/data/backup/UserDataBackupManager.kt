@@ -39,6 +39,7 @@ data class BackupPayload(
     @SerializedName("dungeonSteps") val dungeonSteps: Set<String> = emptySet(),
     @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
+    @SerializedName("socialStats") val socialStats: Map<String, Int> = emptyMap(),
     @SerializedName("playthroughs") val playthroughs: Map<String, PlaythroughRecord> = emptyMap(),
     @SerializedName("personaBuilds") val personaBuilds: Map<String, UserPreferences.SavedBuild> = emptyMap(),
     @SerializedName("plannerLevels") val plannerLevels: Map<String, Int> = emptyMap(),
@@ -108,6 +109,7 @@ object UserDataBackupManager {
             dungeonSteps = userPrefs.getDungeonSteps(),
             currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
+            socialStats = userPrefs.getSocialStats(),
             playthroughs = PlaythroughStore(context).backup(),
             personaBuilds = userPrefs.getPersonaBuilds(),
             plannerLevels = userPrefs.getSkillPlannerLevels(),
@@ -134,7 +136,8 @@ object UserDataBackupManager {
                     payload.completedDayTasks.size +
                     payload.dungeonSteps.size +
                     payload.currentDays.size +
-                    payload.socialLinkRanks.size
+                    payload.socialLinkRanks.size +
+                    payload.socialStats.size
             )
         } catch (e: Exception) {
             Result.failure(e)
@@ -240,6 +243,10 @@ object UserDataBackupManager {
                     }
                 }
             }
+
+            val stats = Playthroughs.readSocialStats(rootObj)
+            userPrefs.restoreSocialStats(stats)
+            restoredCount += stats.size
 
             val builds = readPersonaBuilds(rootObj.get("personaBuilds"))
             userPrefs.restorePersonaBuilds(builds)

@@ -109,6 +109,7 @@ fun SocialLinkDetailScreen(
     val currentRank = remember(socialLinkRanks, maxedLinks, prefKey) {
         if (isMaxed) 10 else (socialLinkRanks[prefKey] ?: 0).coerceIn(0, 10)
     }
+    val statCheck = com.persona.companion.ui.components.rememberStatCheck(gameId)
     var isManuallyRevealed by remember(arcana) { mutableStateOf(false) }
     val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
@@ -125,6 +126,8 @@ fun SocialLinkDetailScreen(
                             color = TextPrimary,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 17.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                             modifier = Modifier.asHeading()
                         )
                         Text(
@@ -354,6 +357,10 @@ fun SocialLinkDetailScreen(
                                 }
                             }
                         }
+                    }
+
+                    if (statCheck.needsOf(arcana).isNotEmpty()) {
+                        item { com.persona.companion.ui.components.StatNeedsCard(gameId, arcana, statCheck) }
                     }
 
                     // Details card (schedule / location)

@@ -459,6 +459,32 @@ test('a patch leaves preferences alone and P3P ranks land on the right route', a
   assert.deepEqual(vaultService.summarizeGame(payload, 'p3p').socialLinkRanks, { Magician: 6, male_Sun: 3, Star: 4 });
 });
 
+test('social stats merge upwards, follow un-ticks and never take bad values', async () => {
+  const vaultService = createVaultService(createMemoryVaultStore());
+  const stats = { p5r_Charm: 3, p5r_Guts: 6, p5r_Kindness: 1, p5r_Courage: 3, p4g_Expression: 5, p3p_Courage: 6, p5r_Knowledge: '4', bad: 2 };
+  const { vaultId, payload: first } = await vaultService.createVault({ socialStats: stats });
+  const kept = { p5r_Charm: 3, p4g_Expression: 5, p3p_Courage: 6 };
+  assert.deepEqual(first.socialStats, kept);
+  // An older app that does not know stats, then a device with a lower and a new one
+  await vaultService.importBackup(vaultId, { socialLinkRanks: { p5r_Sun: 4 } });
+  let { payload } = await vaultService.importBackup(vaultId, { socialStats: { p5r_Charm: 2, p5r_Guts: 4 } });
+  assert.deepEqual(payload.socialStats, { ...kept, p5r_Guts: 4 });
+  assert.deepEqual(vaultService.summarizeGame(payload, 'p5r').socialStats, { Charm: 3, Guts: 4 });
+  assert.equal(vaultService.summarizeGame(payload, 'p4').socialStats, undefined);
+  // One device lowers Charm from 3 to 2
+  ({ payload } = await vaultService.importBackup(vaultId, { socialStats: { p5r_Charm: 2 }, removed: { 'p5r/main/0/socialStats': { p5r_Charm: '3' } } }));
+  assert.deepEqual(payload.socialStats, { ...kept, p5r_Charm: 2, p5r_Guts: 4 });
+});
+
+test('Haru needs Proficiency at rank 2 in Persona 5 and at rank 4 in Royal', async () => {
+  const needs = async (game, rank) => (await dataLoader.getSocialLinks(game)).Empress['Rank Up Progression'][rank];
+  assert.match((await needs('p5', 'Rank 2')).Requirements, /Proficiency Lv 5/);
+  assert.equal((await needs('p5', 'Rank 4')).Requirements, undefined);
+  assert.equal((await needs('p5r', 'Rank 2')).Requirements, undefined);
+  assert.match((await needs('p5r', 'Rank 4')).Requirements, /Proficiency Lv 5/);
+  for (const game of ['p5', 'p5r']) assert.ok(!JSON.stringify(await dataLoader.getSocialLinks(game)).includes('"P5 Requirements"'));
+});
+
 test('an assistant patch goes to the active playthrough only, and a date can be moved back', async () => {
   const vaultService = createVaultService(createMemoryVaultStore());
   const { vaultId } = await vaultService.createVault({

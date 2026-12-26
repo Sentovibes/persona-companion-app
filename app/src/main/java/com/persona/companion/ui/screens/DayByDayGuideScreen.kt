@@ -177,12 +177,13 @@ fun DayByDayGuideScreen(
     val visibleLinks = remember(content, spoilerGuard, linkRanks, maxedLinks) {
         TodaySummaryBuilder.visibleLinks(gameId, content?.links.orEmpty(), spoilerGuard, rankOf)
     }
-    val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
+    val statCheck = com.persona.companion.ui.components.rememberStatCheck(gameId)
+    val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks, statCheck) {
         viewedDay?.let { day ->
             val starts = content?.linkRules?.startsFor(userPrefs.getP3PProtagonist().name).orEmpty()
             LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf, starts) { arcana ->
                 userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks
-            }
+            }.map { it.copy(statNeed = statCheck.todayLine(it.arcana, it.rank)) }
         }.orEmpty()
     }
     val irregularLinks = remember(viewedDay, visibleLinks, linkRanks, maxedLinks) {

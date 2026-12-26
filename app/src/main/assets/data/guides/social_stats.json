@@ -1,0 +1,270 @@
+{
+ "games": {
+  "p3fes": {
+   "stats": [
+    {
+     "name": "Academics",
+     "levels": ["Slacker", "Average", "Above Average", "Smart", "Intelligent", "Genius"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Plain", "Unpolished", "Confident", "Smooth", "Popular", "Charismatic"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Timid", "Ordinary", "Determined", "Tough", "Fearless", "Badass"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Courage", "level": 6 },
+    { "link": "Empress", "rank": 1, "stat": "Academics", "level": 6 },
+    { "link": "Lovers", "rank": 1, "stat": "Charm", "level": 6 },
+    { "link": "Temperance", "rank": 1, "stat": "Academics", "level": 2 },
+    { "link": "Devil", "rank": 1, "stat": "Charm", "level": 4 },
+    { "link": "Tower", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Star", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Moon", "rank": 1, "stat": "Charm", "level": 2 },
+    { "link": "Sun", "rank": 1, "stat": "Academics", "level": 4 }
+   ]
+  },
+  "p3p": {
+   "stats": [
+    {
+     "name": "Academics",
+     "levels": ["Slacker", "Average", "Above Average", "Smart", "Intelligent", "Genius"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Plain", "Unpolished", "Confident", "Smooth", "Popular", "Charismatic"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Timid", "Ordinary", "Determined", "Tough", "Fearless", "Badass"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Courage", "level": 6 },
+    { "link": "Empress", "rank": 1, "stat": "Academics", "level": 6 },
+    { "link": "Lovers", "rank": 1, "stat": "Charm", "level": 6 },
+    { "link": "Temperance", "rank": 1, "stat": "Academics", "level": 2 },
+    { "link": "Devil", "rank": 1, "stat": "Charm", "level": 4 },
+    { "link": "Tower", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Star", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Moon", "rank": 1, "stat": "Charm", "level": 3 },
+    { "link": "Sun", "rank": 1, "stat": "Academics", "level": 4 }
+   ]
+  },
+  "p3p_femc": {
+   "stats": [
+    {
+     "name": "Academics",
+     "levels": ["Slacker", "Average", "Above Average", "Smart", "Intelligent", "Genius"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Plain", "Ingenue", "Unique", "Queen Bee", "Angelic", "Bewitching"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Timid", "Ordinary", "Determined", "Tough", "Fearless", "Badass"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Courage", "level": 2 },
+    { "link": "Empress", "rank": 1, "stat": "Academics", "level": 6 },
+    { "link": "Justice", "rank": 1, "stat": "Courage", "level": 6 },
+    { "link": "Temperance", "rank": 1, "stat": "Academics", "level": 2 },
+    { "link": "Devil", "rank": 1, "stat": "Charm", "level": 2 },
+    { "link": "Tower", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Star", "rank": 1, "stat": "Charm", "level": 4 },
+    { "link": "Sun", "rank": 1, "stat": "Academics", "level": 4 }
+   ]
+  },
+  "p3r": {
+   "stats": [
+    {
+     "name": "Academics",
+     "levels": ["Slacker", "Average", "Above Average", "Smart", "Intelligent", "Genius"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Plain", "Unpolished", "Confident", "Smooth", "Popular", "Charismatic"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Timid", "Ordinary", "Determined", "Tough", "Fearless", "Badass"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Courage", "level": 6 },
+    { "link": "Empress", "rank": 1, "stat": "Academics", "level": 6 },
+    { "link": "Lovers", "rank": 1, "stat": "Charm", "level": 6 },
+    { "link": "Temperance", "rank": 1, "stat": "Academics", "level": 2 },
+    { "link": "Devil", "rank": 1, "stat": "Charm", "level": 4 },
+    { "link": "Tower", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Star", "rank": 1, "stat": "Courage", "level": 4 },
+    { "link": "Moon", "rank": 1, "stat": "Charm", "level": 2 },
+    { "link": "Sun", "rank": 1, "stat": "Academics", "level": 4 }
+   ]
+  },
+  "p4": {
+   "stats": [
+    {
+     "name": "Knowledge",
+     "levels": ["Aware", "Informed", "Expert", "Professor", "Sage"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Average", "Reliable", "Brave", "Daring", "Heroic"]
+    },
+    {
+     "name": "Diligence",
+     "levels": ["Callow", "Persistent", "Strong", "Thorough", "Rock Solid"]
+    },
+    {
+     "name": "Understanding",
+     "levels": ["Basic", "Kindly", "Generous", "Motherly", "Saintly"]
+    },
+    {
+     "name": "Expression",
+     "levels": ["Rough", "Eloquent", "Persuasive", "Touching", "Enthralling"]
+    }
+   ],
+   "needs": [
+    { "link": "Empress", "rank": 1, "stat": "Knowledge", "level": 3 },
+    { "link": "Hierophant", "rank": 2, "stat": "Expression", "level": 2 },
+    { "link": "Hierophant", "rank": 4, "stat": "Expression", "level": 3 },
+    { "link": "Hierophant", "rank": 5, "stat": "Expression", "level": 4 },
+    { "link": "Justice", "rank": 4, "stat": "Expression", "level": 3 },
+    { "link": "Justice", "rank": 6, "stat": "Expression", "level": 5 },
+    { "link": "Fortune", "rank": 1, "stat": "Knowledge", "level": 5 },
+    { "link": "Fortune", "rank": 1, "stat": "Courage", "level": 5 },
+    { "link": "Hanged Man", "rank": 1, "stat": "Understanding", "level": 3 },
+    { "link": "Devil", "rank": 1, "stat": "Diligence", "level": 3 },
+    { "link": "Tower", "rank": 1, "stat": "Understanding", "level": 5 },
+    { "link": "Moon", "rank": 1, "stat": "Courage", "level": 3 }
+   ]
+  },
+  "p4g": {
+   "stats": [
+    {
+     "name": "Knowledge",
+     "levels": ["Aware", "Informed", "Expert", "Professor", "Sage"]
+    },
+    {
+     "name": "Courage",
+     "levels": ["Average", "Reliable", "Brave", "Daring", "Heroic"]
+    },
+    {
+     "name": "Diligence",
+     "levels": ["Callow", "Persistent", "Strong", "Thorough", "Rock Solid"]
+    },
+    {
+     "name": "Understanding",
+     "levels": ["Basic", "Kindly", "Generous", "Motherly", "Saintly"]
+    },
+    {
+     "name": "Expression",
+     "levels": ["Rough", "Eloquent", "Persuasive", "Touching", "Enthralling"]
+    }
+   ],
+   "needs": [
+    { "link": "Empress", "rank": 1, "stat": "Knowledge", "level": 3 },
+    { "link": "Hierophant", "rank": 2, "stat": "Expression", "level": 2 },
+    { "link": "Hierophant", "rank": 4, "stat": "Expression", "level": 3 },
+    { "link": "Hierophant", "rank": 5, "stat": "Expression", "level": 4 },
+    { "link": "Justice", "rank": 4, "stat": "Expression", "level": 3 },
+    { "link": "Justice", "rank": 6, "stat": "Expression", "level": 5 },
+    { "link": "Fortune", "rank": 1, "stat": "Knowledge", "level": 5 },
+    { "link": "Fortune", "rank": 1, "stat": "Courage", "level": 5 },
+    { "link": "Hanged Man", "rank": 1, "stat": "Understanding", "level": 3 },
+    { "link": "Devil", "rank": 1, "stat": "Diligence", "level": 3 },
+    { "link": "Tower", "rank": 1, "stat": "Understanding", "level": 5 },
+    { "link": "Moon", "rank": 1, "stat": "Courage", "level": 3 }
+   ]
+  },
+  "p5": {
+   "stats": [
+    {
+     "name": "Knowledge",
+     "levels": ["Oblivious", "Learned", "Scholarly", "Encyclopedic", "Erudite"]
+    },
+    {
+     "name": "Guts",
+     "levels": ["Milquetoast", "Bold", "Staunch", "Dauntless", "Lionhearted"]
+    },
+    {
+     "name": "Proficiency",
+     "levels": ["Bumbling", "Decent", "Skilled", "Masterful", "Transcendent"]
+    },
+    {
+     "name": "Kindness",
+     "levels": ["Inoffensive", "Considerate", "Empathetic", "Selfless", "Angelic"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Existent", "Head-turning", "Suave", "Charismatic", "Debonair"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Knowledge", "level": 3 },
+    { "link": "Priestess", "rank": 6, "stat": "Charm", "level": 5 },
+    { "link": "Empress", "rank": 2, "stat": "Proficiency", "level": 5 },
+    { "link": "Emperor", "rank": 6, "stat": "Proficiency", "level": 4 },
+    { "link": "Hierophant", "rank": 7, "stat": "Kindness", "level": 5 },
+    { "link": "Lovers", "rank": 2, "stat": "Kindness", "level": 2 },
+    { "link": "Hermit", "rank": 2, "stat": "Kindness", "level": 4 },
+    { "link": "Hanged-Man", "rank": 1, "stat": "Guts", "level": 4 },
+    { "link": "Hanged-Man", "rank": 8, "stat": "Guts", "level": 5 },
+    { "link": "Death", "rank": 2, "stat": "Guts", "level": 2 },
+    { "link": "Death", "rank": 8, "stat": "Charm", "level": 4 },
+    { "link": "Temperance", "rank": 1, "stat": "Guts", "level": 3 },
+    { "link": "Star", "rank": 1, "stat": "Charm", "level": 3 },
+    { "link": "Star", "rank": 8, "stat": "Knowledge", "level": 5 }
+   ]
+  },
+  "p5r": {
+   "stats": [
+    {
+     "name": "Knowledge",
+     "levels": ["Oblivious", "Learned", "Scholarly", "Encyclopedic", "Erudite"]
+    },
+    {
+     "name": "Guts",
+     "levels": ["Milquetoast", "Bold", "Staunch", "Dauntless", "Lionhearted"]
+    },
+    {
+     "name": "Proficiency",
+     "levels": ["Bumbling", "Decent", "Skilled", "Masterful", "Transcendent"]
+    },
+    {
+     "name": "Kindness",
+     "levels": ["Inoffensive", "Considerate", "Empathetic", "Selfless", "Angelic"]
+    },
+    {
+     "name": "Charm",
+     "levels": ["Existent", "Head-turning", "Suave", "Charismatic", "Debonair"]
+    }
+   ],
+   "needs": [
+    { "link": "Priestess", "rank": 1, "stat": "Knowledge", "level": 3 },
+    { "link": "Priestess", "rank": 6, "stat": "Charm", "level": 5 },
+    { "link": "Empress", "rank": 4, "stat": "Proficiency", "level": 5 },
+    { "link": "Emperor", "rank": 6, "stat": "Proficiency", "level": 4 },
+    { "link": "Hierophant", "rank": 7, "stat": "Kindness", "level": 5 },
+    { "link": "Lovers", "rank": 2, "stat": "Kindness", "level": 2 },
+    { "link": "Justice", "rank": 3, "stat": "Knowledge", "level": 3 },
+    { "link": "Justice", "rank": 3, "stat": "Charm", "level": 3 },
+    { "link": "Justice", "rank": 7, "stat": "Knowledge", "level": 4 },
+    { "link": "Hermit", "rank": 2, "stat": "Kindness", "level": 4 },
+    { "link": "Hanged-Man", "rank": 1, "stat": "Guts", "level": 4 },
+    { "link": "Hanged-Man", "rank": 8, "stat": "Guts", "level": 5 },
+    { "link": "Death", "rank": 2, "stat": "Guts", "level": 2 },
+    { "link": "Death", "rank": 8, "stat": "Charm", "level": 4 },
+    { "link": "Temperance", "rank": 1, "stat": "Guts", "level": 3 },
+    { "link": "Star", "rank": 1, "stat": "Charm", "level": 3 },
+    { "link": "Star", "rank": 8, "stat": "Knowledge", "level": 5 }
+   ]
+  }
+ }
+}

@@ -32,11 +32,12 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
-## v9.5.1 (Coming Soon): Fusion Shopping List, Help Page & Fixes
+## v9.7.0 (Coming Soon): Your Stats, Fusion Shopping List, Help Page & Fixes
 
 **New**
+- **Your stats**: Save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs, such as "Needs Charm 6, you have 3", and so does Today. Each playthrough has its own stats, New Game+ keeps them, and backups and Cloud Sync carry them. Thanks to the Play Store reviewer who asked for it.
 - **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.
-- **Help & questions**: Answers to common questions at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game. Thanks to the Play Store reviewer who asked for it.
+- **Help & questions**: 28 answers at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game, and what to do about a lost Sync Key.
 - **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
 
 **Changed**
@@ -46,6 +47,7 @@ The Persona Companion App is a high-performance, native Android application buil
 
 **Fixed**
 - Link schedules follow the calendar: who is around in summer break, on holidays and late in the year was corrected from first-hand day logs (Kawakami on Wednesdays, Yoshida on holidays, Maya on summer weekdays in FES and Portable, Mamoru every day in FES, Akechi, Sumire, Maruki, Yosuke, Chie and more). Today, the Route Planner and AI assistants all use it.
+- The original Persona 5 no longer shows Akechi's Royal hangouts, or plans days for them. Haru's Proficiency requirement is at rank 2 there and rank 4 in Royal. Dojima's Expression requirement in Persona 4 moved to rank 5, and Nozomi's Charm requirement in FES is level 2.
 - Quest guides and the request checklist share their ticks: tick Elizabeth's, Inaba's or a Mementos quest in one and it is done in the other. Android's quest guides can now be ticked too.
 - All 59 Mementos targets have their own fight tip (level, HP, weakness, what it blocks, what it attacks with), and 107 of Elizabeth's and Theodore's quests say where to find the item or what the target is weak to. Android's request list shows a target's weakness, and the website no longer says every target can be confused for money.
 - Search forgives accents, punctuation and word order, and also finds class answers, boss guides, dungeons and quest guides, opening the exact entry.

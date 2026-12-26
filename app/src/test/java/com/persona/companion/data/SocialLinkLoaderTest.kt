@@ -46,6 +46,19 @@ class SocialLinkLoaderTest {
     }
 
     @Test
+    fun theOriginalPersona5HasItsOwnRequirements() {
+        fun needs(game: String, link: String) = links(game).first { it.arcana == link }.ranks.associate { it.rankName to it.requirements }
+        assertTrue(needs("p5", "Empress")["Rank 2"]!!.contains("Proficiency Lv 5"))
+        assertNull(needs("p5", "Empress")["Rank 4"])
+        assertNull(needs("p5r", "Empress")["Rank 2"])
+        assertTrue(needs("p5r", "Empress")["Rank 4"]!!.contains("Proficiency Lv 5"))
+        val akechi = links("p5").first { it.arcana == "Justice" }
+        assertNull("no hangouts in Kichijoji", akechi.details)
+        assertEquals(listOf("Rank 1 to 10: Auto"), akechi.ranks.map { it.rankName })
+        assertNotNull(links("p5r").first { it.arcana == "Justice" }.details)
+    }
+
+    @Test
     fun thirdAwakeningIsItsOwnCardInGoldenAndRoyalOnly() {
         assertNotNull(links("p4g").first { it.arcana == "Magician" }.thirdAwakening)
         assertNotNull(links("p5r").first { it.arcana == "Priestess" }.thirdAwakening)

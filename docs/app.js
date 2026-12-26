@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
 });
 
-const SAVED_KEYS = ['favs', 'owned_personas', 'completed_requests', 'pinned_sl', 'maxed_sl', 'recent_items', 'settings', 'sl_ranks', 'completed_days', 'dungeon_steps', 'current_days'];
+const SAVED_KEYS = ['favs', 'owned_personas', 'completed_requests', 'pinned_sl', 'maxed_sl', 'recent_items', 'settings', 'sl_ranks', 'social_stats', 'completed_days', 'dungeon_steps', 'current_days'];
 
 function loadSavedState() {
     const readStore = key => {
@@ -1345,6 +1345,21 @@ function renderClassroom(data, q, el) {
 }
 
 /* ── Social Links ──────────────────────────────────────────────────────────── */
+/* A link file's links for one game. Persona 5 shares Royal's file, with its own text in the "P5 ..." fields. */
+function linkEntries(raw, game) {
+    // Akechi can only be met in Royal. In the original his ranks come from the story.
+    const storyAkechi = 'The story raises these ranks, starting on 6/10. Meeting Akechi yourself is only in Royal.';
+    const own = v => v && typeof v === 'object' && 'P5 Requirements' in v ? { ...v, Requirements: v['P5 Requirements'] } : v;
+    return Object.entries(raw)
+        .filter(([arcana, d]) => !arcana.startsWith('EXTRA:') && !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4'))
+        .map(([arcana, d]) => {
+            const ranks = d['Rank Up Progression'];
+            if (game === 'p5' && d.Details?.['P5R Reworked']) return [arcana, { 'Rank 1 to 10: Auto': { Requirements: storyAkechi }, UltimatePersona: d.UltimatePersona }];
+            if (game !== 'p5' || !ranks) return [arcana, d];
+            return [arcana, { ...d, 'Rank Up Progression': Object.fromEntries(Object.entries(ranks).map(([k, v]) => [k, own(v)])) }];
+        });
+}
+
 async function buildSocialLinksScreen() {
     const series = SERIES.find(s=>s.id===S.series);
     const color  = series?.color||'#2196F3';
@@ -1368,19 +1383,14 @@ async function buildSocialLinksScreen() {
             if (!r.ok) throw new Error(r.statusText);
             const raw = await r.json();
             if (!current()) return; // another game was opened while this one loaded
-            // Filter P5/P5R and P4/P4G exclusives
-            S.slData = Object.entries(raw).filter(([arcana, data]) => {
-                if (arcana.startsWith('EXTRA:')) return false;
-                if (data['P5R Exclusive'] && S.game==='p5') return false;
-                if (data['P4G Exclusive'] && S.game==='p4') return false;
-                return true;
-            });
+            S.slData = linkEntries(raw, S.game);
         } catch(e) {
             if (current()) document.getElementById('slContent').innerHTML=`<div class="empty-state">Failed to load: ${e.message}</div>`;
             return;
         }
     }
     renderSlList(color);
+    if (!S.statsData) loadSocialStats().then(refreshStatViews);
 }
 
 function setSlP3PProtagonist(mc) {
@@ -1548,6 +1558,7 @@ function renderSlRowHtml(arcana, data, color) {
                 ${isMaxed ? `<span style="background:rgba(76,175,80,0.16);color:#4CAF50;border:1px solid rgba(76,175,80,0.4);font-size:.65rem;padding:1px 6px;border-radius:4px;font-weight:700">MAX</span>` : slRankByKey(key) > 0 ? `<span class="rank-chip">Rank ${slRankByKey(key)}</span>` : ''}
             </div>
             ${loc ? `<div class="row-sub" style="margin-top:3px"><span style="color:var(--text3)">${escHtml(loc)}</span></div>` : ''}
+            ${isMaxed ? '' : statNeedLine(arcana, slRankByKey(key))}
         </div>
         <div style="display:flex;align-items:center;gap:4px">
             <button class="icon-btn" title="${isPinned ? 'Unpin' : 'Pin to top'}" aria-label="Pinned, ${escHtml(charName || arcana)}" aria-pressed="${isPinned}" onclick="togglePinSl('${esc(arcana)}', event)" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px">${pinSvg}</button>
@@ -1567,7 +1578,7 @@ function renderSlList(color) {
     }
 
     const isP3P = S.game === 'p3p';
-    const p3pHtml = isP3P ? `
+    const topHtml = (isP3P ? `
         <div class="sort-bar" style="margin-bottom:10px">
             <button class="sort-chip ${S.settings.p3pProtagonist !== 'FEMC' ? 'active' : ''}"
                     style="${S.settings.p3pProtagonist !== 'FEMC' ? `color:${color};border-color:${color}` : ''}"
@@ -1579,9 +1590,9 @@ function renderSlList(color) {
                     onclick="setSlP3PProtagonist('FEMC')">
                 Female Protagonist
             </button>
-        </div>` : '';
+        </div>` : '') + statSummaryRow();
 
-    if (!items.length) { document.getElementById('slContent').innerHTML = p3pHtml + `<div class="empty-state">No results</div>`; return; }
+    if (!items.length) { document.getElementById('slContent').innerHTML = topHtml + `<div class="empty-state">No results</div>`; return; }
 
     const pinnedItems = items.filter(([arcana]) => S.pinnedSl.has(getSlPrefKey(S.game, arcana)));
     const maxedItems = items.filter(([arcana]) => {
@@ -1595,7 +1606,7 @@ function renderSlList(color) {
 
     const hasGroups = pinnedItems.length > 0 || maxedItems.length > 0;
     const isP5 = S.series === 'p5';
-    let html = p3pHtml;
+    let html = topHtml;
 
     if (pinnedItems.length > 0) {
         html += `<div class="arcana-header" style="margin-top:4px;margin-bottom:6px"><div class="arcana-bar" style="background:#C9A45C"></div><span style="color:#C9A45C;font-weight:700;font-size:.78rem;letter-spacing:.05em">PINNED (${pinnedItems.length})</span></div>`;
@@ -1686,7 +1697,7 @@ function buildSlDetailScreen() {
         <button class="sort-chip ${isMaxed ? 'active' : ''}" onclick="toggleMaxSl('${esc(arcana)}', event)" style="${isMaxed ? 'color:#4CAF50;border-color:#4CAF50;background:rgba(76,175,80,0.12)' : ''};padding:6px 12px;border-radius:6px;font-weight:600">
             ${isMaxed ? 'Maxed Out' : 'Mark Maxed'}
         </button>
-    </div>` + renderRankStepper(arcana);
+    </div>` + renderRankStepper(arcana) + statNeedsCard(arcana);
 
     // ── Details block (Schedule / Location / Trigger) ──────────────────────
     if (data.Details && typeof data.Details === 'object') {
@@ -7266,14 +7277,7 @@ async function openGlobalSearchResult(idx) {
                 : './data/social-links/p3p_male_social_links.json';
         }
         const raw = await fetchJsonCached(SL_PATHS[it.gameId]);
-        if (raw) {
-            S.slData = Object.entries(raw).filter(([arcana, data]) => {
-                if (arcana.startsWith('EXTRA:')) return false;
-                if (data['P5R Exclusive'] && it.gameId === 'p5') return false;
-                if (data['P4G Exclusive'] && it.gameId === 'p4') return false;
-                return true;
-            });
-        }
+        if (raw) S.slData = linkEntries(raw, it.gameId);
         S.slQuery = '';
         navigate('sociallinks');
         openSlDetail(it.arcana);
@@ -7285,7 +7289,7 @@ async function openGlobalSearchResult(idx) {
 }
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
-const APP_VERSION = '9.5.1';
+const APP_VERSION = '9.7.0';
 const APP_BUILD_VERSION = '697';
 
 function initAutoUpdatingServiceWorker() {
@@ -7435,7 +7439,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./fusion-list.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./social-stats.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./fusion-list.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

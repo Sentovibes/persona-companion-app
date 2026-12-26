@@ -11,10 +11,11 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const text = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^\uFEFF/, '');
 const json = p => JSON.parse(text(p));
 
-const planner = text('docs/planner.js');
+const planner = text('docs/planner.js'), app = text('docs/app.js');
+const entries = app.slice(app.indexOf('function linkEntries'), app.indexOf('async function buildSocialLinksScreen'));
 const ctx = vm.createContext({});
-vm.runInContext(`${planner.slice(0, planner.indexOf('/* ── Saved progress'))}\n${text('docs/route-planner.js').split('/* ── Screen')[0]}\nglobalThis.out = { DayPlanner, LinkAvailability, RoutePlanner };`, ctx);
-const { DayPlanner, RoutePlanner } = ctx.out;
+vm.runInContext(`${planner.slice(0, planner.indexOf('/* ── Saved progress'))}\n${text('docs/route-planner.js').split('/* ── Screen')[0]}\n${entries}\nglobalThis.out = { DayPlanner, LinkAvailability, RoutePlanner, linkEntries };`, ctx);
+const { DayPlanner, RoutePlanner, linkEntries } = ctx.out;
 
 const FILES = { p3fes: 'p3fes', p3p: 'p3p_male', p3p_femc: 'p3p_femc', p3r: 'p3r', p4: 'p4+p4g', p4g: 'p4+p4g', p5: 'p5+p5r', p5r: 'p5+p5r' };
 const guides = json('docs/data/guides/day_guides.json'), rules = json('docs/data/guides/link_deadlines.json');
@@ -22,9 +23,7 @@ const guides = json('docs/data/guides/day_guides.json'), rules = json('docs/data
 function setup(id) {
     const game = id.split('_')[0];
     const timeline = DayPlanner.buildTimeline(guides.find(g => g.gameId === game).months, [], []);
-    const links = Object.entries(json(`docs/data/social-links/${FILES[id]}_social_links.json`))
-        .filter(([a, d]) => !a.startsWith('EXTRA:') && !(d['P5R Exclusive'] && game === 'p5') && !(d['P4G Exclusive'] && game === 'p4'))
-        .map(([a, d]) => game === 'p5' && d['P5R Reworked'] ? [a, { ...d, Details: undefined }] : [a, d]);
+    const links = linkEntries(json(`docs/data/social-links/${FILES[id]}_social_links.json`), game);
     const run = (from, rankOf, options) => RoutePlanner.plan(game, from, timeline, links, rankOf,
         { rules: rules[game], protagonist: id === 'p3p_femc' ? 'FEMC' : 'MALE', ...options });
     return { game, timeline, links, run };

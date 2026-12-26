@@ -16,7 +16,10 @@ A browser-based companion for Persona 3, 4, and 5. No install required.
 - **Social Links / Confidants** — full rank guides with dialogue choices and point values
 - **Classroom Answers** — every exam and quiz answer for P3, P4, and P5
 - **TV Quiz** — all 11 Leblanc TV quiz answers for P5 and P5R (Knowledge +1)
-- **Cloud Sync** — optional private Sync Key to keep progress in step with the Android app (v9.5.0) and AI assistants
+- **Planners** — day by day guide, route planner, dungeon walkthroughs, boss team plans, builds and a fusion shopping list
+- **Your progress** — current day, link ranks, social stats, registered Personas and requests, for up to five playthroughs per game
+- **Offline use** — download everything once from Settings
+- **Cloud Sync** — optional private Sync Key to keep progress in step with the Android app (v9.5.0 or later) and AI assistants
 
 ## How to use
 
@@ -26,11 +29,10 @@ Works on mobile too — the layout adapts to your screen size.
 
 ## Android app
 
-The web version covers the core features. The Android app adds:
-- HD images (1500+ persona and enemy portraits, optional 1.3GB download)
-- Offline support
-- Favorites and recently viewed
-- Tablet / TV layouts
+The Android app has the same guides and planners. It also adds:
+- Everything offline from the start, pictures included
+- A home-screen widget and a daily reminder for the day you are on
+- Tablet and TV layouts
 
 Download the latest APK from the [Releases page](https://github.com/Sentovibes/persona-companion-app/releases/latest).
 

@@ -220,6 +220,7 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
                     Spacer(Modifier.width(12.dp))
                     Text("Keep registered Personas (${shown.current.ownedPersonas.size})", color = TextPrimary, fontSize = 14.sp)
                 }
+                if (shown.current.socialStats.isNotEmpty()) Body("Your social stats stay, as they do in the game.")
                 val replaced = if (slot.undo != null) " The undo copy from the last reset is replaced." else ""
                 Body("You can undo this until the next reset of this playthrough.$replaced")
             }

@@ -1043,6 +1043,7 @@
       },
       "Rank 5": {
         "Next Pts": 30,
+        "Requirements": "Expression - Touching (Lv 4)",
         "Dialogues": [
           {
             "Question": "Dialogue 1",
@@ -1074,7 +1075,6 @@
       },
       "Rank 6": {
         "Next Pts": 25,
-        "Requirements": "Expression - Touching (Lv 4)",
         "Dialogues": [
           {
             "Question": "Dialogue 1",

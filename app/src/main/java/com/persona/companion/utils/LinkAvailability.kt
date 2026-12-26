@@ -15,7 +15,9 @@ data class LinkOption(
     val location: String?,
     val note: String?,
     val warning: String?,
-    val requirement: String?
+    val requirement: String?,
+    /** A social stat that stops the next rank. */
+    val statNeed: String? = null
 )
 
 /**

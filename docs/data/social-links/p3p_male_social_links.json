@@ -700,7 +700,7 @@
   },
   "Empress": {
     "Details": {
-      "Trigger": "Requires Academic Rank 6 (Genius)",
+      "Trigger": "Requires Academics Rank 6 (Genius)",
       "Schedule": "Tue, Thu, Sat (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "1st Floor, Near Faculty Office",
@@ -3886,7 +3886,7 @@
   },
   "Temperance": {
     "Details": {
-      "Trigger": "Earliest possible on May 8. Requires Hierophant Rank 3 and Academic Rank 2 (Average)",
+      "Trigger": "Earliest possible on May 8. Requires Hierophant Rank 3 and Academics Rank 2 (Average)",
       "Schedule": "Tue, Wed, Fri (Excluding Holidays)",
       "Time of Day": "Daytime",
       "Location": "In front of Class 2-F or the Home Economics Room in 1F, Laboratory Hallway"
@@ -4356,7 +4356,7 @@
   },
   "Tower": {
     "Details": {
-      "Trigger": "Earliest possible on May 23. Requires Strength Rank 4 (Talk after reaching Rank 4 to learn about Unconventional Monk) and Courage Rank 2 (Ordinary). Speak to bartender at Club Escapade and help take the customers' orders to initiate.",
+      "Trigger": "Earliest possible on May 23. Requires Strength Rank 4 (Talk after reaching Rank 4 to learn about Unconventional Monk) and Courage: Rank 2 (Ordinary) to get into Club Escapade, Rank 4 (Tough) before he talks to you. Speak to bartender at Club Escapade and help take the customers' orders to initiate.",
       "Schedule": "Thu, Fri, Sat, Sun (and Holidays)",
       "Time of Day": "Evening",
       "Location": "Club Escapade (Paulownia Mall)",
@@ -5025,7 +5025,7 @@
   },
   "Sun": {
     "Details": {
-      "Trigger": "Earliest possible on August 9. Requires Hanged-Man Rank 3 and Academic Rank 4 (Smart). Retrieve Red Fountain Pen from Koromaru.",
+      "Trigger": "Earliest possible on August 9. Requires Hanged-Man Rank 3 and Academics Rank 4 (Smart). Retrieve Red Fountain Pen from Koromaru.",
       "Schedule": "Sunday (and Holidays)",
       "Time of Day": "Daytime",
       "Location": "Naganaki Shrine",
