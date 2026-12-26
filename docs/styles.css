@@ -2599,7 +2599,12 @@ button.category-row { width: 100%; }
 .pt-foot .btn-quiet:disabled { color: var(--text2); cursor: default; }
 .pt-list { padding-left: 20px; font-size: .875rem; line-height: 1.6; }
 .pt-check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: .875rem; cursor: pointer; }
-.pt-check input { width: 20px; height: 20px; accent-color: var(--brass); }
+.pt-carry { border: 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pt-carry[hidden] { display: none; }
+.pt-carry legend { font-size: .875rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.pt-carry small { display: block; font-size: .8125rem; font-weight: 400; line-height: 1.4; color: var(--text2); overflow-wrap: anywhere; }
+.pt-check.is-off { color: var(--text2); cursor: default; }
+.pt-check input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--brass); }
 .pt-body label { font-size: .875rem; font-weight: 600; }
 .pt-body input[type=text] { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hairline-strong); border-radius: var(--r-sm); background: var(--velvet-0); color: var(--text); font: inherit; }
 .pt-dialog :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

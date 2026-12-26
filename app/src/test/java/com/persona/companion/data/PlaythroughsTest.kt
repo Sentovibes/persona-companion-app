@@ -75,14 +75,21 @@ class PlaythroughsTest {
     fun newGamePlusCanBeUndone() {
         val record = Playthroughs.newRecord()
         assertNull(Playthroughs.beginUndo(record))
-        assertEquals(PlaythroughProgress(socialStats = p5r.socialStats), Playthroughs.beginReset(record, p5r, false).pending!!.progress)
-        val pending = Playthroughs.beginReset(record, p5r, true)
+        val pending = Playthroughs.beginReset(record, p5r, Playthroughs.carry(p5r, stats = true, personas = true))
         assertEquals(PlaythroughProgress(ownedPersonas = p5r.ownedPersonas, socialStats = p5r.socialStats), pending.pending!!.progress)
         val undo = Playthroughs.beginUndo(Playthroughs.finish(pending))!!
         assertEquals(p5r, undo.pending!!.progress)
         val undone = Playthroughs.finish(undo)
         assertEquals("a restart and its undo are both newer than the first copy", 2, undone.activeSlot.run)
         assertEquals(record.activeSlot, undone.activeSlot.copy(run = 0))
+    }
+
+    @Test
+    fun onlyWhatIsAskedIsCarriedOver() {
+        assertEquals(PlaythroughProgress(socialStats = p5r.socialStats), Playthroughs.carry(p5r, stats = true, personas = false))
+        assertEquals(PlaythroughProgress(ownedPersonas = p5r.ownedPersonas), Playthroughs.carry(p5r, stats = false, personas = true))
+        assertEquals(PlaythroughProgress(), Playthroughs.carry(p5r, stats = false, personas = false))
+        assertEquals("Guts 5, Charm 3", Playthroughs.statsText(p5r, "p5r"))
     }
 
     @Test

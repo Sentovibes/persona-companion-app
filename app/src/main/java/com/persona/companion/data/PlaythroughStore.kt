@@ -47,9 +47,17 @@ class PlaythroughStore(context: Context) {
         PlaythroughOverview(ready(gameId), liveProgress(gameId))
     }
 
-    suspend fun add(gameId: String, name: String) = change {
+    /** What to carry over into a new run, from the slot [from]. That slot stays as it is. */
+    data class CarryOver(val from: String, val stats: Boolean = true, val personas: Boolean = true)
+
+    private suspend fun carried(gameId: String, record: PlaythroughRecord, what: CarryOver?): PlaythroughProgress =
+        if (what == null) PlaythroughProgress()
+        else Playthroughs.carry(Playthroughs.progressOf(record, what.from, liveProgress(gameId)), what.stats, what.personas)
+
+    suspend fun add(gameId: String, name: String, what: CarryOver? = null) = change {
         val id = UUID.randomUUID().toString().replace("-", "").take(12)
-        Playthroughs.add(ready(gameId), id, name)?.let { save(gameId, it) }
+        val record = ready(gameId)
+        Playthroughs.add(record, id, name, carried(gameId, record, what))?.let { save(gameId, it) }
         Unit
     }
 
@@ -69,9 +77,10 @@ class PlaythroughStore(context: Context) {
         Unit
     }
 
-    suspend fun startNewGamePlus(gameId: String, keepPersonas: Boolean) = change {
+    /** Null carries nothing over. */
+    suspend fun startNewGamePlus(gameId: String, what: CarryOver?) = change {
         val record = ready(gameId)
-        applyPending(gameId, Playthroughs.beginReset(record, liveProgress(gameId), keepPersonas))
+        applyPending(gameId, Playthroughs.beginReset(record, liveProgress(gameId), carried(gameId, record, what)))
     }
 
     suspend fun undoNewGamePlus(gameId: String) = change {

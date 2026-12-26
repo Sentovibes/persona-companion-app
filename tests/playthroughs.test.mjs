@@ -100,20 +100,42 @@ test('P3P keeps both protagonists and P3R keeps Episode Aigis ticks', () => {
     assert.deepEqual(plain(b.PlaythroughStore.current('p3r').requestKeys), ['p3r_req_5', 'p3r_req_aigis_5']);
 });
 
-test('New Game+ keeps social stats, registered Personas only when asked, and can be undone', () => {
-    for (const keep of [true, false]) {
+test('New Game+ carries over only what is asked, and can be undone', () => {
+    for (const stats of [true, false]) for (const personas of [true, false]) {
         const b = boot(START);
         const before = sorted(b.PlaythroughStore.current('p5r')), rest = others(b, 'p5r');
-        b.PlaythroughStore.reset('p5r', keep);
-        const after = plain(b.PlaythroughStore.current('p5r'));
-        assert.deepEqual(after.ownedPersonas, keep ? ['p5r_Arsene', 'p5_p5r_Pixie'] : []);
-        assert.deepEqual(after.socialStats, { p5r_Charm: 3, p5r_Guts: 5 });
+        b.PlaythroughStore.reset('p5r', { stats, personas });
+        const after = sorted(b.PlaythroughStore.current('p5r'));
+        assert.deepEqual(after.ownedPersonas, personas ? before.ownedPersonas : []);
+        assert.deepEqual(after.socialStats, stats ? before.socialStats : {});
         assert.ok(b.Playthroughs.isEmpty({ ...after, ownedPersonas: [], socialStats: {} }));
         assert.deepEqual(others(b, 'p5r'), rest);
         b.PlaythroughStore.undo('p5r');
         assert.deepEqual(sorted(b.PlaythroughStore.current('p5r')), before);
         assert.equal(b.PlaythroughStore.record('p5r').slots[0].undo, undefined);
     }
+});
+
+test('New Game+ can carry over from another playthrough, which stays as it is', () => {
+    const b = boot(START), store = b.PlaythroughStore;
+    const first = sorted(store.current('p5r'));
+    assert.ok(first.ownedPersonas.length && Object.keys(first.socialStats).length);
+    const only = { ownedPersonas: first.ownedPersonas, socialStats: first.socialStats };
+
+    // A new playthrough that starts as the New Game+ of the first one
+    store.add('p5r', 'NG+', { from: 'main', stats: true, personas: true });
+    assert.deepEqual(sorted(store.record('p5r').slots[1].progress), sorted({ ...b.Playthroughs.emptyProgress(), ...only }));
+    assert.deepEqual(sorted(store.current('p5r')), first);
+
+    // An empty one that is restarted with the first one's stats
+    store.add('p5r', 'Empty');
+    const empty = store.record('p5r').slots[2].id;
+    assert.ok(b.Playthroughs.isEmpty(store.record('p5r').slots[2].progress));
+    store.switchTo('p5r', empty);
+    store.reset('p5r', { from: 'main', stats: true, personas: false });
+    assert.deepEqual(sorted(store.current('p5r')), sorted({ ...b.Playthroughs.emptyProgress(), socialStats: first.socialStats }));
+    store.switchTo('p5r', 'main');
+    assert.deepEqual(sorted(store.current('p5r')), first);
 });
 
 test('a switch cut short at any write loses nothing and finishes on the next start', () => {
@@ -159,7 +181,7 @@ test('a backup moves every slot to an empty device', async () => {
     const second = a.PlaythroughStore.record('p5r').slots[1].id;
     const before = plain(await a.PlaythroughStore.backup());
     a.PlaythroughStore.switchTo('p5r', second);
-    a.PlaythroughStore.reset('p3r', false);
+    a.PlaythroughStore.reset('p3r', { stats: true, personas: false });
     const file = plain(await a.PlaythroughStore.backup());
     assert.deepEqual(file.p3r.slots[0].undo, before.p3r.slots[0].progress);
     assert.deepEqual(file.p5r.slots[0].progress, {
@@ -288,7 +310,7 @@ test('cloud sync keeps a new playthrough and a New Game+ separate from the run b
     assert.equal(phone.PlaythroughStore.current('p5r').currentDay, old.currentDay);
 
     // New Game+ in the same slot is not undone by the vault or by the other device
-    phone.PlaythroughStore.reset('p5r', true);
+    phone.PlaythroughStore.reset('p5r', { stats: true, personas: true });
     await sync(phone, vault, vaultId);
     await sync(web, vault, vaultId);
     await sync(phone, vault, vaultId);

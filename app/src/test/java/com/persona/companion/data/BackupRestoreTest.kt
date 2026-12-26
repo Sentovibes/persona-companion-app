@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.persona.companion.data.backup.UserDataBackupManager
+import com.persona.companion.models.PlaythroughProgress
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -45,7 +46,7 @@ class BackupRestoreTest {
     fun anOldCopyDoesNotUndoNewGamePlus() = runBlocking {
         lateGame()
         val old = export()
-        slots.startNewGamePlus("p5r", keepPersonas = true)
+        slots.startNewGamePlus("p5r", PlaythroughStore.CarryOver(Playthroughs.MAIN))
         restore(old)
         assertNull(prefs.getCurrentDays()["p5r"])
         assertEquals(emptyMap<String, Int>(), prefs.getSocialLinkRanks())
@@ -60,7 +61,7 @@ class BackupRestoreTest {
     fun newGamePlusFromAnotherDeviceIsFollowed() = runBlocking {
         lateGame()
         val before = export()
-        slots.startNewGamePlus("p5r", keepPersonas = false)
+        slots.startNewGamePlus("p5r", null)
         prefs.restoreCurrentDay("p5r", "4/12")
         val restarted = export()
         slots.undoNewGamePlus("p5r")
@@ -74,6 +75,27 @@ class BackupRestoreTest {
         assertEquals(emptySet<String>(), prefs.getOwnedPersonas())
         slots.undoNewGamePlus("p5r")
         assertEquals("12/20", prefs.getCurrentDays()["p5r"])
+    }
+
+    @Test
+    fun newGamePlusCanCarryOverFromAnotherPlaythrough() = runBlocking {
+        lateGame()
+        prefs.setSocialStat("p5r_Charm", 4)
+        slots.add("p5r", "NG+", PlaythroughStore.CarryOver(Playthroughs.MAIN, personas = false))
+        slots.add("p5r", "Empty")
+        val (_, carried, empty) = slots.overview("p5r").record.slots
+        assertEquals(PlaythroughProgress(socialStats = mapOf("p5r_Charm" to 4)), carried.progress)
+        assertEquals(PlaythroughProgress(), empty.progress)
+
+        slots.switchTo("p5r", empty.id)
+        slots.startNewGamePlus("p5r", PlaythroughStore.CarryOver(Playthroughs.MAIN))
+        assertEquals(setOf("p5_p5r_Arsene"), prefs.getOwnedPersonas())
+        assertEquals(mapOf("p5r_Charm" to 4), prefs.getSocialStats())
+        assertNull(prefs.getCurrentDays()["p5r"])
+
+        slots.switchTo("p5r", Playthroughs.MAIN)
+        assertEquals("the playthrough it came from is untouched", "12/20", prefs.getCurrentDays()["p5r"])
+        assertEquals(mapOf("p5r_Sun" to 8), prefs.getSocialLinkRanks())
     }
 
     /** One field of the wrong shape used to stop the restore part-way, after the fields before it were applied. */

@@ -115,11 +115,17 @@ object Playthroughs {
         )
     }
 
-    /** Every game carries social stats over into New Game+. */
-    fun cleared(progress: PlaythroughProgress, keepPersonas: Boolean) = PlaythroughProgress(
-        ownedPersonas = if (keepPersonas) progress.ownedPersonas else emptySet(),
-        socialStats = progress.socialStats
+    /** What a new run takes over from an earlier one. */
+    fun carry(progress: PlaythroughProgress, stats: Boolean, personas: Boolean) = PlaythroughProgress(
+        ownedPersonas = if (personas) progress.ownedPersonas else emptySet(),
+        socialStats = if (stats) progress.socialStats else emptyMap()
     )
+
+    fun canCarry(progress: PlaythroughProgress): Boolean = progress.ownedPersonas.isNotEmpty() || progress.socialStats.isNotEmpty()
+
+    /** "Knowledge 3, Guts 4". Stats still at level 1 are left out. */
+    fun statsText(progress: PlaythroughProgress, gameId: String): String = STATS[gameId.take(2)].orEmpty()
+        .mapNotNull { stat -> progress.socialStats["${gameId}_$stat"]?.let { "$stat $it" } }.joinToString(", ")
 
     fun isEmpty(progress: PlaythroughProgress): Boolean = progress == PlaythroughProgress()
 
@@ -193,7 +199,7 @@ object Playthroughs {
             part(c.days, "day done", "days done"),
             part(c.dungeonAreas, "dungeon area done", "dungeon areas done"),
             if (c.stats > 0) "social stats set" else null
-        ).joinToString(", ").ifEmpty { "No progress yet" }
+        ).joinToString(", ").replaceFirstChar(Char::uppercase).ifEmpty { "No progress yet" }
     }
 
     fun dateLabel(day: String?): String {
@@ -218,9 +224,13 @@ object Playthroughs {
     private fun PlaythroughRecord.withSlot(slot: PlaythroughSlot) =
         copy(slots = slots.map { if (it.id == slot.id) slot else it })
 
-    fun add(record: PlaythroughRecord, id: String, name: String): PlaythroughRecord? {
+    /** [current] is the live progress, which the active slot does not hold itself. */
+    fun progressOf(record: PlaythroughRecord, id: String, current: PlaythroughProgress): PlaythroughProgress =
+        if (id == record.active) current else record.slot(id)?.progress ?: PlaythroughProgress()
+
+    fun add(record: PlaythroughRecord, id: String, name: String, progress: PlaythroughProgress = PlaythroughProgress()): PlaythroughRecord? {
         if (record.slots.size >= MAX_SLOTS || record.slot(id) != null) return null
-        return record.copy(slots = record.slots + PlaythroughSlot(id, cleanName(name) ?: nextName(record), PlaythroughProgress()))
+        return record.copy(slots = record.slots + PlaythroughSlot(id, cleanName(name) ?: nextName(record), progress))
     }
 
     fun rename(record: PlaythroughRecord, id: String, name: String): PlaythroughRecord? {
@@ -245,9 +255,10 @@ object Playthroughs {
 
     private fun nextRun(slot: PlaythroughSlot) = (slot.run + 1).coerceAtMost(MAX_RUN)
 
-    fun beginReset(record: PlaythroughRecord, current: PlaythroughProgress, keepPersonas: Boolean): PlaythroughRecord =
+    /** [carried] is what the new run starts with, see [carry]. */
+    fun beginReset(record: PlaythroughRecord, current: PlaythroughProgress, carried: PlaythroughProgress): PlaythroughRecord =
         record.withSlot(record.activeSlot.copy(undo = current, run = nextRun(record.activeSlot)))
-            .copy(pending = PlaythroughPending(record.active, cleared(current, keepPersonas)))
+            .copy(pending = PlaythroughPending(record.active, carried))
 
     fun beginUndo(record: PlaythroughRecord): PlaythroughRecord? {
         val undo = record.activeSlot.undo ?: return null

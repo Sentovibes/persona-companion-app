@@ -217,7 +217,7 @@
     {
      "q": "How do I start a new playthrough or New Game+?",
      "a": [
-      "Open your game and tap “Playthroughs”. “Add” starts a fresh one beside the one you have. “New Game+” clears your progress but keeps your stats, and you can keep your registered Personas too."
+      "Open your game and tap “Playthroughs”. “New Game+” starts the playthrough you are in over, and you can undo it. “Add” makes a new one beside it, so your old save stays. Both ask whether to carry over your social stats and registered Personas, and from which playthrough."
      ]
     },
     {

@@ -127,7 +127,7 @@ test('form fields have a name', () => {
         for (const name of ['input', 'select']) for (const { tag } of tags(source, name)) {
             const id = tag.match(/\bid="([\w-]+)"/)?.[1];
             const named = /aria-label="/.test(tag) || (id && source.includes(`for="${id}"`)) || /class="search-input"[^>]*placeholder="/.test(tag)
-                || tag.includes('id="ptKeep"'); // wrapped by its label
+                || /<label [^>]*>$/.test(source.slice(0, source.indexOf(tag))); // wrapped by its label
             assert.ok(named, `${file}: ${tag.slice(0, 120)}`);
         }
     }

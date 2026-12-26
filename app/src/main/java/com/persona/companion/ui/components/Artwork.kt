@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.persona.companion.data.UserPreferences
 import com.persona.companion.ui.theme.HairlineStrong
 import com.persona.companion.ui.theme.Surface
 import com.persona.companion.ui.theme.SurfaceRaised
@@ -105,6 +106,11 @@ fun LevelAvatar(name: String, isEnemy: Boolean, gameId: String, level: Int?, acc
 @Composable
 fun LinkAvatar(gameId: String, characterName: String?, modifier: Modifier = Modifier, size: Dp = 48.dp) {
     var missing by remember(gameId, characterName) { mutableStateOf(characterName.isNullOrBlank()) }
+    val context = LocalContext.current
+    val path = remember(gameId, characterName) {
+        val femaleLead = gameId == "p3p" && UserPreferences(context).getP3PProtagonist() == UserPreferences.P3PProtagonist.FEMC
+        LinkPictures.path(gameId, characterName.orEmpty(), femaleLead)
+    }
     Box(
         modifier = modifier.size(size).clip(CircleShape).background(SurfaceRaised).border(1.5.dp, HairlineStrong, CircleShape),
         contentAlignment = Alignment.Center
@@ -113,7 +119,7 @@ fun LinkAvatar(gameId: String, characterName: String?, modifier: Modifier = Modi
             Icon(Icons.Default.AccountCircle, null, tint = TextSecondary, modifier = Modifier.size(size / 2))
         } else {
             AsyncImage(
-                model = "file:///android_asset/${LinkPictures.path(gameId, characterName!!)}",
+                model = "file:///android_asset/$path",
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().padding(1.5.dp).clip(CircleShape),
                 contentScale = ContentScale.Crop,

@@ -310,6 +310,28 @@ class ScreenSmokeTest {
     }
 
     @Test
+    fun newGamePlusAsksWhatToCarryOver() {
+        start()
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        prefs.addOwnedPersona("p5_p5r_Arsene")
+        prefs.setSocialStat("p5r_Charm", 4)
+        prefs.setCurrentDay("p5r", "12/20")
+        open(Screen.Category.createRoute("p5", "p5r"))
+        waitForText("Playthroughs")
+        compose.onNode(androidx.compose.ui.test.hasText("Playthroughs", substring = true) and androidx.compose.ui.test.hasClickAction())
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitForText("New Game+")
+        compose.onNodeWithText("New Game+", useUnmergedTree = true).performScrollTo().performClick()
+        waitForText("What to carry over from Playthrough 1")
+        waitForText("Charm 4")
+        compose.onNode(androidx.compose.ui.test.hasText("Registered Personas") and androidx.compose.ui.test.isToggleable()).performScrollTo().performClick()
+        compose.onNodeWithText("Start New Game+").performClick()
+        compose.waitUntil(20_000) { prefs.getCurrentDays()["p5r"] == null }
+        org.junit.Assert.assertEquals(emptySet<String>(), prefs.getOwnedPersonas())
+        org.junit.Assert.assertEquals(mapOf("p5r_Charm" to 4), prefs.getSocialStats())
+    }
+
+    @Test
     fun shoppingListFromPickToTick() {
         start()
         val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())

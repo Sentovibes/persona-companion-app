@@ -9,7 +9,7 @@ import { LINK_CHARACTERS } from '../platform/core/src/link-characters.js';
 
 const app = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/app.js'), 'utf8').replace(/\r\n/g, '\n');
 const at = app.indexOf('function getSlCharacterName');
-const pictureAt = app.indexOf('function getLinkImageFilename');
+const pictureAt = app.indexOf('const TEAM_LINKS');
 const ctx = vm.createContext({ S: { settings: { p3pProtagonist: 'MALE' } } });
 vm.runInContext(app.slice(pictureAt, app.indexOf('\n}\n', pictureAt) + 2), ctx);
 vm.runInContext(app.slice(at, app.indexOf('\n}\n', at) + 2), ctx);
@@ -37,6 +37,9 @@ test('every link has a picture, and every picture is used', () => {
     }
     const all = fs.readdirSync(docs + 'assets/images/links', { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.webp'));
     assert.deepEqual(all.filter(f => !used.has(f)), []);
+    ctx.S.settings.p3pProtagonist = 'FEMC';
+    assert.match(ctx.getLinkImageFilename('p3p', 'SEES'), /p3\/protagonist_female\.webp$/);
+    assert.match(ctx.getLinkImageFilename('p3fes', 'SEES'), /p3\/protagonist\.webp$/);
     // Who "Maya" is stays a secret in Portable
     assert.match(ctx.getLinkImageFilename('p3p', 'Maya'), /links\/p3\/maya\.webp$/);
 });

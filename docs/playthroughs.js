@@ -77,10 +77,15 @@ const Playthroughs = (() => {
         return out;
     }
 
-    /* Every game carries social stats over into New Game+. */
-    function cleared(progress, keepPersonas) {
-        return { ...emptyProgress(), ownedPersonas: keepPersonas ? [...progress.ownedPersonas] : [], socialStats: { ...progress.socialStats } };
+    /* What a new run takes over from an earlier one. */
+    function carry(progress, { stats, personas }) {
+        return { ...emptyProgress(), ownedPersonas: personas ? [...progress.ownedPersonas] : [], socialStats: stats ? { ...progress.socialStats } : {} };
     }
+
+    const canCarry = p => p.ownedPersonas.length > 0 || Object.keys(p.socialStats).length > 0;
+
+    /* "Knowledge 3, Guts 4". Stats still at level 1 are left out. */
+    const statsText = (p, game) => STATS[game.slice(0, 2)].filter(s => p.socialStats[`${game}_${s}`]).map(s => `${s} ${p.socialStats[`${game}_${s}`]}`).join(', ');
 
     function isEmpty(p) {
         return LISTS.every(f => !p[f].length) && MAPS.every(f => !Object.keys(p[f]).length) && !p.currentDay;
@@ -127,7 +132,7 @@ const Playthroughs = (() => {
             ...part(c.days, 'day done', 'days done'),
             ...part(c.dungeonAreas, 'dungeon area done', 'dungeon areas done'),
             ...(c.stats ? ['social stats set'] : [])
-        ].join(', ') || 'No progress yet';
+        ].join(', ').replace(/^s/, 'S') || 'No progress yet';
     }
 
     /* ── Slot records ── */
@@ -165,9 +170,12 @@ const Playthroughs = (() => {
         for (let n = 1; ; n++) if (!record.slots.some(s => s.name === `Playthrough ${n}`)) return `Playthrough ${n}`;
     }
 
-    function add(record, id, name) {
+    /* `current` is the live progress, which the active slot does not hold itself. */
+    const progressOf = (record, id, current) => id === record.active ? current : slotOf(record, id)?.progress || emptyProgress();
+
+    function add(record, id, name, progress = emptyProgress()) {
         if (record.slots.length >= MAX_SLOTS || slotOf(record, id)) return null;
-        return { ...record, slots: [...record.slots, { id, name: cleanName(name) || nextName(record), progress: emptyProgress() }] };
+        return { ...record, slots: [...record.slots, { id, name: cleanName(name) || nextName(record), progress }] };
     }
 
     function rename(record, id, name) {
@@ -189,10 +197,11 @@ const Playthroughs = (() => {
         return { ...saved, pending: { to: id, progress: to.progress || emptyProgress(), clearUndo: false } };
     }
 
-    function beginReset(record, current, keepPersonas) {
+    /* what: { from, stats, personas }. `from` is the slot to carry over from, and that slot stays as it is. */
+    function beginReset(record, current, what) {
         const slot = slotOf(record, record.active);
         const saved = setSlot(record, { ...slot, undo: current, run: cleanRun(runOf(slot) + 1) });
-        return { ...saved, pending: { to: record.active, progress: cleared(current, keepPersonas), clearUndo: false } };
+        return { ...saved, pending: { to: record.active, progress: carry(progressOf(record, what.from || record.active, current), what), clearUndo: false } };
     }
 
     function beginUndo(record) {
@@ -344,7 +353,7 @@ const Playthroughs = (() => {
     }
 
     return {
-        MAX_SLOTS, MAX_NAME, MAIN, GAMES, STATS, topLevel, emptyProgress, cleanProgress, capture, replace, cleared, isEmpty, merge, without, counts, summary, newRecord,
+        MAX_SLOTS, MAX_NAME, MAIN, GAMES, STATS, topLevel, emptyProgress, cleanProgress, capture, replace, carry, canCarry, statsText, progressOf, isEmpty, merge, without, counts, summary, newRecord,
         slotOf, cleanName, cleanRecord, nextName, add, rename, remove, beginSwitch, beginReset, beginUndo, finish, mergeBackup,
         toBackup, fromBackup, recordToBackup, recordFromBackup, withoutGame
     };
@@ -565,11 +574,14 @@ const PlaythroughStore = (() => {
     return {
         KEY, record, current,
         recover: () => Playthroughs.GAMES.forEach(ready),
-        add: (game, name) => saveIf(game, Playthroughs.add(ready(game), newId(), name)),
+        add: (game, name, what) => {
+            const r = ready(game);
+            saveIf(game, Playthroughs.add(r, newId(), name, what ? Playthroughs.carry(Playthroughs.progressOf(r, what.from, current(game)), what) : undefined));
+        },
         rename: (game, id, name) => saveIf(game, Playthroughs.rename(ready(game), id, name)),
         remove: (game, id) => saveIf(game, Playthroughs.remove(ready(game), id)),
         switchTo: (game, id) => { const r = ready(game); run(game, Playthroughs.beginSwitch(r, id, current(game))); },
-        reset: (game, keep) => { const r = ready(game); run(game, Playthroughs.beginReset(r, current(game), keep)); },
+        reset: (game, what) => { const r = ready(game); run(game, Playthroughs.beginReset(r, current(game), what)); },
         undo: game => run(game, Playthroughs.beginUndo(ready(game))),
 
         /* The backup's playthroughs field. */
@@ -673,6 +685,7 @@ function openPlaythroughs() {
         dialog.setAttribute('aria-labelledby', 'ptTitle');
         dialog.addEventListener('click', onPlaythroughClick);
         dialog.addEventListener('submit', onPlaythroughSubmit);
+        dialog.addEventListener('change', onPlaythroughChange);
         dialog.addEventListener('cancel', e => {
             if (ptView.mode === 'list') return;
             e.preventDefault();
@@ -721,6 +734,43 @@ function ptClearedList(game, progress) {
     </ul>`;
 }
 
+/* What to take over into a new run, and from which playthrough. A new playthrough can also start with nothing. */
+function ptCarry(record, now, adding) {
+    const game = ptView.game;
+    const from = record.slots.filter(s => Playthroughs.canCarry(Playthroughs.progressOf(record, s.id, now)));
+    if (!from.length) return '';
+    const first = adding ? '' : (from.find(s => s.id === record.active) || from[0]).id;
+    const option = (id, label, sub) => `<label class="pt-check"><input type="radio" name="ptFrom" value="${id}" ${id === first ? 'checked' : ''}><span>${escHtml(label)}${sub ? `<small>${escHtml(sub)}</small>` : ''}</span></label>`;
+    const choose = adding || from.length > 1 || from[0].id !== record.active;
+    return `${choose ? `<fieldset class="pt-carry"><legend>${adding ? 'New Game+: carry over from' : 'Carry over from'}</legend>
+            ${adding ? option('', 'Nothing, start fresh') : ''}
+            ${from.map(s => option(s.id, s.name + (s.id === record.active ? ' (active)' : ''), Playthroughs.summary(Playthroughs.progressOf(record, s.id, now), ptLinkWord(game)))).join('')}
+        </fieldset>` : ''}<fieldset class="pt-carry" id="ptWhat" data-from="${first}" ${first ? '' : 'hidden'}>${ptWhat(record, now, first, !choose)}</fieldset>`;
+}
+
+function ptWhat(record, now, from, named = false) {
+    if (!from) return '';
+    const p = Playthroughs.progressOf(record, from, now), stats = Playthroughs.statsText(p, ptView.game), n = p.ownedPersonas.length;
+    const box = (id, on, label, sub) => `<label class="pt-check${on ? '' : ' is-off'}"><input type="checkbox" id="${id}" ${on ? 'checked' : 'disabled'}><span>${label}<small>${sub}</small></span></label>`;
+    return `<legend>What to carry over${named ? ` from ${escHtml(Playthroughs.slotOf(record, from).name)}` : ''}</legend>
+        ${box('ptStats', !!stats, 'Social stats', stats ? escHtml(stats) : 'None set in this playthrough')}
+        ${box('ptPersonas', n > 0, 'Registered Personas', n ? `${n} registered` : 'None registered in this playthrough')}`;
+}
+
+/* The answers in the dialog. Null when nothing is carried over. */
+function ptCarryChoice() {
+    const from = document.getElementById('ptWhat')?.dataset.from;
+    return from ? { from, stats: document.getElementById('ptStats').checked, personas: document.getElementById('ptPersonas').checked } : null;
+}
+
+function onPlaythroughChange(e) {
+    if (e.target.name !== 'ptFrom') return;
+    const box = document.getElementById('ptWhat'), from = e.target.value;
+    box.dataset.from = from;
+    box.hidden = !from;
+    box.innerHTML = ptWhat(PlaythroughStore.record(ptView.game), PlaythroughStore.current(ptView.game), from);
+}
+
 function renderPlaythroughs() {
     const dialog = document.getElementById('playthroughDialog');
     const { game, mode, id } = ptView;
@@ -741,14 +791,13 @@ function renderPlaythroughs() {
         html = `<form method="dialog">${heading(adding ? 'Add playthrough' : 'Rename playthrough')}
             <label for="ptName">Name</label>
             <input id="ptName" type="text" maxlength="${Playthroughs.MAX_NAME}" autocomplete="off" required value="${adding ? escHtml(Playthroughs.nextName(record)) : name}">
-            ${error}
+            ${adding ? ptCarry(record, now, true) : ''}${error}
             <div class="pt-foot"><button type="button" class="btn-quiet" data-pt="list">Cancel</button><button type="submit" class="btn-primary">${adding ? 'Add' : 'Save'}</button></div></form>`;
     } else if (mode === 'delete') {
         html = ask(`Delete ${name}?`, `<p>This deletes its saved progress: ${sum(slot.progress)}.${slot.undo ? ' Its New Game+ undo copy is deleted too.' : ''} This cannot be undone.</p>`, 'Delete', 'do-delete');
     } else if (mode === 'reset') {
-        html = ask('Start New Game+?', `<p>This clears the following from ${name} in ${title}:</p>${ptClearedList(game, now)}
-            <label class="pt-check"><input type="checkbox" id="ptKeep" checked><span>Keep registered Personas (${now.ownedPersonas.length})</span></label>
-            ${Object.keys(now.socialStats).length ? '<p>Your social stats stay, as they do in the game.</p>' : ''}
+        html = ask('Start New Game+?', `${ptCarry(record, now, false) || '<p>No stats or registered Personas are saved yet, so there is nothing to carry over.</p>'}
+            <p>${name} in ${title} starts over. This is cleared:</p>${ptClearedList(game, now)}
             <p>You can undo this until the next reset of this playthrough.${slot.undo ? ' The undo copy from the last reset is replaced.' : ''}</p>`, 'Start New Game+', 'do-reset');
     } else if (mode === 'recap') {
         html = `${heading('Recap card')}<p>${name} in ${title}.</p><div id="ptRecap"><p class="hint" role="status">Making the card</p></div>
@@ -795,8 +844,8 @@ function onPlaythroughClick(e) {
     else if (pt === 'do-delete') ptDo(() => PlaythroughStore.remove(game, id));
     else if (pt === 'do-undo') ptDo(() => PlaythroughStore.undo(game));
     else if (pt === 'do-reset') {
-        const keep = document.getElementById('ptKeep').checked;
-        ptDo(() => PlaythroughStore.reset(game, keep));
+        const what = ptCarryChoice() || { stats: false, personas: false };
+        ptDo(() => PlaythroughStore.reset(game, what));
     } else ptShow(pt, id || null);
 }
 
@@ -805,10 +854,12 @@ function onPlaythroughSubmit(e) {
     const { mode, id, game } = ptView;
     const value = document.getElementById('ptName').value;
     if (!Playthroughs.cleanName(value)) {
-        ptView.error = 'Use letters, numbers and simple punctuation';
-        renderPlaythroughs();
-        document.getElementById('ptName').value = value;
+        // Shown in place, so the choices below the name stay
+        e.target.querySelector('.pt-error')?.remove();
+        e.target.querySelector('.pt-foot').insertAdjacentHTML('beforebegin', '<p class="pt-error" role="alert">Use letters, numbers and simple punctuation</p>');
+        document.getElementById('ptName').focus();
         return;
     }
-    ptDo(() => mode === 'add' ? PlaythroughStore.add(game, value) : PlaythroughStore.rename(game, id, value));
+    const what = ptCarryChoice();
+    ptDo(() => mode === 'add' ? PlaythroughStore.add(game, value, what) : PlaythroughStore.rename(game, id, value));
 }

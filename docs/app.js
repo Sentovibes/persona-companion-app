@@ -555,10 +555,13 @@ function getEnemyImageFilename(name, gameId) {
 }
 
 /* Who a link is with. Reload has its own art; Portable shares FES's, Golden shares Persona 4's, Royal shares Persona 5's.
-   The same rule as LinkPictures on Android. */
+   The team links show the player's own character. The same rule as LinkPictures on Android. */
+const TEAM_LINKS = ['SEES', 'Nyx Annihilation Team', 'Investigation Team'];
+
 function getLinkImageFilename(gameId, name) {
     if (!name) return '';
-    const who = name === 'Nyx Annihilation Team' ? 'sees' : name.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '');
+    const lead = gameId === 'p3p' && S.settings.p3pProtagonist === 'FEMC' ? 'protagonist_female' : 'protagonist';
+    const who = TEAM_LINKS.includes(name) ? lead : name.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '');
     return `assets/images/links/${gameId === 'p3r' ? 'p3r' : gameId.slice(0, 2)}/${who}.webp`;
 }
 

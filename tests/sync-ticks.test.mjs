@@ -187,7 +187,7 @@ test('a playthrough that is not active, and New Game+', async () => {
     b.PlaythroughStore.switchTo('p5r', 'main');
     assert.deepEqual(b.has().owned, ['p5r_Pixie']);
     // The new run starts empty everywhere, and the run before it can still be put back whole
-    a.PlaythroughStore.reset('p5r', false);
+    a.PlaythroughStore.reset('p5r', { stats: true, personas: false });
     await c.sync(a); await c.sync(b);
     assert.deepEqual(b.has().owned, []);
     b.PlaythroughStore.undo('p5r');

@@ -53,6 +53,9 @@ class SocialLinkLoaderTest {
                 assertTrue("$game ${link.arcana}: $path", runCatching { context.assets.open(path).close() }.isSuccess)
             }
         }
+        val female = com.persona.companion.utils.LinkPictures.path("p3p", "SEES", femaleLead = true)
+        assertEquals("images/links/p3/protagonist_female.webp", female)
+        context.assets.open(female).close()
     }
 
     @Test

@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,6 +28,8 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -162,12 +166,13 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
             val adding = step == Step.ADD
             var name by remember(step, slot.id) { mutableStateOf(if (adding) Playthroughs.nextName(record) else slot.name) }
             val valid = Playthroughs.cleanName(name) != null
+            var what by remember(step) { mutableStateOf<PlaythroughStore.CarryOver?>(null) }
             PlaythroughDialog(
                 title = if (adding) "Add playthrough" else "Rename playthrough",
                 confirm = if (adding) "Add" else "Save",
                 enabled = valid && !busy,
                 error = error ?: if (valid || name.isBlank()) null else "Use letters, numbers and simple punctuation",
-                onConfirm = { change { if (adding) store.add(gameId, name) else store.rename(gameId, slot.id, name) } },
+                onConfirm = { change { if (adding) store.add(gameId, name, what) else store.rename(gameId, slot.id, name) } },
                 onDismiss = back
             ) {
                 OutlinedTextField(
@@ -178,6 +183,7 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
                     shape = RoundedCornerShape(6.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
+                if (adding) CarryOverChoice(gameId, shown, what, adding = true) { what = it }
             }
         }
 
@@ -194,33 +200,22 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
         }
 
         Step.RESET -> {
-            var keep by remember { mutableStateOf(true) }
+            var what by remember {
+                val from = carrySources(shown).let { slots -> slots.find { it.id == record.active } ?: slots.firstOrNull() }
+                mutableStateOf(from?.let { PlaythroughStore.CarryOver(it.id) })
+            }
             PlaythroughDialog(
                 title = "Start New Game+?",
                 confirm = "Start New Game+",
                 enabled = !busy,
                 error = error,
-                onConfirm = { change { store.startNewGamePlus(gameId, keep) } },
+                onConfirm = { change { store.startNewGamePlus(gameId, what) } },
                 onDismiss = back
             ) {
-                Body("This clears the following from ${slot.name} in $gameTitle:")
+                if (what == null) Body("No stats or registered Personas are saved yet, so there is nothing to carry over.")
+                else CarryOverChoice(gameId, shown, what, adding = false) { what = it }
+                Body("${slot.name} in $gameTitle starts over. This is cleared:")
                 ClearedList(gameId, shown.current, linkWord)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .toggleable(value = keep, role = Role.Checkbox, onValueChange = { keep = it }),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = keep,
-                        onCheckedChange = null,
-                        colors = CheckboxDefaults.colors(checkedColor = AccentBrass, checkmarkColor = Background)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Text("Keep registered Personas (${shown.current.ownedPersonas.size})", color = TextPrimary, fontSize = 14.sp)
-                }
-                if (shown.current.socialStats.isNotEmpty()) Body("Your social stats stay, as they do in the game.")
                 val replaced = if (slot.undo != null) " The undo copy from the last reset is replaced." else ""
                 Body("You can undo this until the next reset of this playthrough.$replaced")
             }
@@ -276,6 +271,86 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
         ) {
             Body("This brings back: ${summaryOf(slot.undo)}.")
             Body("It replaces everything tracked since the reset: ${summaryOf(shown.current)}. That cannot be undone.")
+        }
+    }
+}
+
+/** The playthroughs that have something to carry over. */
+private fun carrySources(overview: PlaythroughOverview): List<PlaythroughSlot> = overview.record.slots.filter {
+    Playthroughs.canCarry(Playthroughs.progressOf(overview.record, it.id, overview.current))
+}
+
+/** Asks which playthrough to carry over from, and what. A new playthrough can also start with nothing (null). */
+@Composable
+private fun CarryOverChoice(
+    gameId: String,
+    overview: PlaythroughOverview,
+    what: PlaythroughStore.CarryOver?,
+    adding: Boolean,
+    onChange: (PlaythroughStore.CarryOver?) -> Unit
+) {
+    val record = overview.record
+    val sources = carrySources(overview)
+    if (sources.isEmpty()) return
+    val progressOf = { id: String -> Playthroughs.progressOf(record, id, overview.current) }
+
+    val choose = adding || sources.size > 1 || sources[0].id != record.active
+    if (choose) {
+        Column(Modifier.selectableGroup()) {
+            Question(if (adding) "New Game+: carry over from" else "Carry over from")
+            if (adding) ChoiceRow("Nothing, start fresh", null, what == null, single = true) { onChange(null) }
+            sources.forEach { slot ->
+                ChoiceRow(
+                    label = slot.name + if (slot.id == record.active) " (active)" else "",
+                    detail = Playthroughs.summary(progressOf(slot.id), Playthroughs.linkWord(gameId)),
+                    checked = what?.from == slot.id,
+                    single = true
+                ) { onChange(PlaythroughStore.CarryOver(slot.id)) }
+            }
+        }
+    }
+    if (what != null) {
+        val from = progressOf(what.from)
+        val stats = Playthroughs.statsText(from, gameId)
+        val personas = from.ownedPersonas.size
+        Column {
+            Question(if (choose) "What to carry over" else "What to carry over from ${record.activeSlot.name}")
+            ChoiceRow("Social stats", stats.ifEmpty { "None set in this playthrough" }, what.stats && stats.isNotEmpty(), enabled = stats.isNotEmpty()) {
+                onChange(what.copy(stats = !what.stats))
+            }
+            ChoiceRow(
+                "Registered Personas", if (personas > 0) "$personas registered" else "None registered in this playthrough",
+                what.personas && personas > 0, enabled = personas > 0
+            ) { onChange(what.copy(personas = !what.personas)) }
+        }
+    }
+}
+
+@Composable
+private fun Question(text: String) {
+    Text(text, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+}
+
+/** A radio button when only one of the rows can be picked ([single]), a checkbox otherwise. */
+@Composable
+private fun ChoiceRow(label: String, detail: String?, checked: Boolean, single: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+    val touch = if (single) Modifier.selectable(selected = checked, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+    else Modifier.toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).then(touch).padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (single) RadioButton(selected = checked, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = AccentBrass))
+        else Checkbox(
+            checked = checked,
+            onCheckedChange = null,
+            enabled = enabled,
+            colors = CheckboxDefaults.colors(checkedColor = AccentBrass, checkmarkColor = Background)
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, color = if (enabled) TextPrimary else TextSecondary, fontSize = 14.sp)
+            if (detail != null) Text(detail, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
         }
     }
 }

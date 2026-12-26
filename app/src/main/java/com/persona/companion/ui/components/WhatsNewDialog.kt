@@ -27,7 +27,8 @@ private val changes = listOf(
     ChangeGroup(
         "New in this update",
         listOf(
-            Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have. New Game+ keeps them."),
+            Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have."),
+            Change("New Game+ asks whether to carry over your stats and registered Personas, and from which playthrough. Add can start a New Game+ too, so your old save stays."),
             Change("Help & questions: 28 answers at the top of Settings, including how to raise every stat in each game."),
             Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
             Change("Pictures of every Confidant and Social Link, in the list, on their page and on Today."),
