@@ -78,4 +78,11 @@ class SocialLinkLoaderTest {
         assertNull(links("p4").first { it.arcana == "Magician" }.thirdAwakening)
         assertNull(links("p5").first { it.arcana == "Priestess" }.thirdAwakening)
     }
+
+    @Test
+    fun whoMayaIsStaysASecret() {
+        for (game in listOf("p3fes", "p3p", "p3r")) {
+            assertEquals("Maya", com.persona.companion.utils.ConfidantHelper.getCharacterName(game, "Hermit"))
+        }
+    }
 }

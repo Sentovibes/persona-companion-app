@@ -100,7 +100,7 @@ object ConfidantHelper {
                 "Lovers" -> "Yukari Takeba"
                 "Chariot" -> "Kazushi Miyamoto"
                 "Justice" -> "Chihiro Fushimi"
-                "Hermit" -> "\"Maya\" (Isako Toriumi)"
+                "Hermit" -> "Maya"
                 "Fortune" -> "Keisuke Hiraga"
                 "Strength" -> "Yuko Nishiwaki"
                 "Hanged-Man", "Hanged Man" -> "Maiko Oohashi"

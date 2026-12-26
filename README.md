@@ -56,6 +56,7 @@ The Persona Companion App is a high-performance, native Android application buil
 - Persona 5 has its own negotiation list instead of Royal's, and 19 Royal shadows had the wrong personality. Persona 4 Personas no longer show a Light and Dark resistance they don't have.
 - Website: the offline download includes Persona 4 and 5 links, short links open the right game, quest ticks no longer tick another giver's quest, and Back closes a Persona on the Fusion page.
 - Lists on Android no longer flash "nothing found" while they load.
+- Persona 3's Maya link is listed as just Maya, so the list no longer gives away who that is.
 - Website: the Escape key closes the filter and Cloud Sync windows.
 
 ---

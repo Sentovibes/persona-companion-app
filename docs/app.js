@@ -1482,7 +1482,7 @@ function getSlCharacterName(gameId, arcana) {
         const map = {
             'Fool': 'SEES', 'Magician': 'Kenji Tomochika', 'Priestess': 'Fuuka Yamagishi', 'Empress': 'Mitsuru Kirijo',
             'Emperor': 'Hidetoshi Odagiri', 'Hierophant': 'Bunkichi & Mitsuko', 'Lovers': 'Yukari Takeba',
-            'Chariot': 'Kazushi Miyamoto', 'Justice': 'Chihiro Fushimi', 'Hermit': '"Maya" (Isako Toriumi)',
+            'Chariot': 'Kazushi Miyamoto', 'Justice': 'Chihiro Fushimi', 'Hermit': 'Maya',
             'Fortune': 'Keisuke Hiraga', 'Strength': 'Yuko Nishiwaki', 'Hanged-Man': 'Maiko Oohashi',
             'Hanged Man': 'Maiko Oohashi', 'Death': 'Pharos', 'Temperance': 'Bebe (Andre)',
             'Devil': 'President Tanaka', 'Tower': 'Mutatsu (Monk)', 'Star': 'Mamoru Hayase',

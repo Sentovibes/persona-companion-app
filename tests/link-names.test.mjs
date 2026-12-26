@@ -40,6 +40,8 @@ test('every link has a picture, and every picture is used', () => {
     ctx.S.settings.p3pProtagonist = 'FEMC';
     assert.match(ctx.getLinkImageFilename('p3p', 'SEES'), /p3\/protagonist_female\.webp$/);
     assert.match(ctx.getLinkImageFilename('p3fes', 'SEES'), /p3\/protagonist\.webp$/);
-    // Who "Maya" is stays a secret in Portable
+    // Who "Maya" is stays a secret
     assert.match(ctx.getLinkImageFilename('p3p', 'Maya'), /links\/p3\/maya\.webp$/);
+    ctx.S.settings.p3pProtagonist = 'MALE';
+    for (const game of ['p3fes', 'p3p', 'p3r']) assert.equal(ctx.getSlCharacterName(game, 'Hermit'), 'Maya');
 });
