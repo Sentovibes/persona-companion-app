@@ -9,7 +9,9 @@ import { LINK_CHARACTERS } from '../platform/core/src/link-characters.js';
 
 const app = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/app.js'), 'utf8').replace(/\r\n/g, '\n');
 const at = app.indexOf('function getSlCharacterName');
+const pictureAt = app.indexOf('function getLinkImageFilename');
 const ctx = vm.createContext({ S: { settings: { p3pProtagonist: 'MALE' } } });
+vm.runInContext(app.slice(pictureAt, app.indexOf('\n}\n', pictureAt) + 2), ctx);
 vm.runInContext(app.slice(at, app.indexOf('\n}\n', at) + 2), ctx);
 
 test('link characters match the website', () => {
@@ -17,4 +19,24 @@ test('link characters match the website', () => {
         assert.ok(Object.keys(links).length > 19, game);
         for (const [arcana, name] of Object.entries(links)) assert.equal(name, ctx.getSlCharacterName(game, arcana), `${game} ${arcana}`);
     }
+});
+
+test('every link has a picture, and every picture is used', () => {
+    const docs = path.join(path.dirname(fileURLToPath(import.meta.url)), '../docs/');
+    const files = { p3fes: 'p3fes', p3p: 'p3p_male', p3p_femc: 'p3p_femc', p3r: 'p3r', p4: 'p4+p4g', p4g: 'p4+p4g', p5: 'p5+p5r', p5r: 'p5+p5r' };
+    const used = new Set();
+    for (const [id, file] of Object.entries(files)) {
+        const game = id.split('_')[0];
+        ctx.S.settings.p3pProtagonist = id === 'p3p_femc' ? 'FEMC' : 'MALE';
+        for (const arcana of Object.keys(JSON.parse(fs.readFileSync(`${docs}data/social-links/${file}_social_links.json`, 'utf8').replace(/^\uFEFF/, '')))) {
+            if (arcana.startsWith('EXTRA:')) continue;
+            const picture = ctx.getLinkImageFilename(game, ctx.getSlCharacterName(game, arcana));
+            assert.ok(fs.existsSync(docs + picture), `${id} ${arcana}: ${picture}`);
+            used.add(picture.replace('assets/images/links/', ''));
+        }
+    }
+    const all = fs.readdirSync(docs + 'assets/images/links', { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.webp'));
+    assert.deepEqual(all.filter(f => !used.has(f)), []);
+    // Who "Maya" is stays a secret in Portable
+    assert.match(ctx.getLinkImageFilename('p3p', 'Maya'), /links\/p3\/maya\.webp$/);
 });

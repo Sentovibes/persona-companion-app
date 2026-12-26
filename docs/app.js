@@ -554,6 +554,22 @@ function getEnemyImageFilename(name, gameId) {
     return `assets/images/enemies/${safe}.webp`;
 }
 
+/* Who a link is with. Reload has its own art; Portable shares FES's, Golden shares Persona 4's, Royal shares Persona 5's.
+   The same rule as LinkPictures on Android. */
+function getLinkImageFilename(gameId, name) {
+    if (!name) return '';
+    const who = name === 'Nyx Annihilation Team' ? 'sees' : name.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '');
+    return `assets/images/links/${gameId === 'p3r' ? 'p3r' : gameId.slice(0, 2)}/${who}.webp`;
+}
+
+/* The round picture of a link. Shows a figure instead when there is no picture. */
+function linkAvatar(arcana, extra = '') {
+    return `<span class="link-avatar ${extra}" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.6-8 4.6V20h16v-1.4c0-3-4.7-4.6-8-4.6z"/></svg>
+        <img src="${getLinkImageFilename(S.game, getSlCharacterName(S.game, arcana))}" alt="" loading="lazy" onerror="this.remove()" onload="this.previousElementSibling.remove()">
+    </span>`;
+}
+
 /* ── Rail / Bottom Navigation ────────────────────────────────────────────── */
 function railNav(section) {
     if (!S.game) {
@@ -1551,6 +1567,7 @@ function renderSlRowHtml(arcana, data, color) {
     const checkSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="${isMaxed ? '#4CAF50' : 'var(--text3)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`;
 
     return `<div class="row-card" style="${borderStyle}" onclick="openSlDetail('${esc(arcana)}')">
+        ${linkAvatar(arcana)}
         <div class="row-main">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <div class="row-name" style="font-size:1.02rem;font-weight:700">${escHtml(charName || arcana)}</div>
@@ -1690,6 +1707,7 @@ function buildSlDetailScreen() {
     const isMaxed = S.maxedSl.has(prefKey);
 
     let html = `
+    <div class="link-hero">${linkAvatar(arcana, 'large')}<div><strong>${escHtml(charName || arcana)}</strong>${charName ? `<span>${escHtml(arcana)}</span>` : ''}</div></div>
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
         <button class="sort-chip ${isPinned ? 'active' : ''}" onclick="togglePinSl('${esc(arcana)}', event)" style="${isPinned ? 'color:#C9A45C;border-color:#C9A45C;background:rgba(201,164,92,0.12)' : ''};padding:6px 12px;border-radius:6px;font-weight:600">
             ${isPinned ? 'Pinned to Top' : 'Pin to Top'}
@@ -2523,7 +2541,7 @@ function buildSettingsScreen() {
             Screens you open are saved automatically. Download everything to use the whole app without a connection. On iPhone, add this page to your Home Screen first.
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-            <span id="offlineStatus" role="status" style="font-size:0.82rem;color:var(--text)">All data and pictures, about 26 MB</span>
+            <span id="offlineStatus" role="status" style="font-size:0.82rem;color:var(--text)">All data and pictures, about 28 MB</span>
             <button type="button" class="action-btn" id="offlineBtn" onclick="toggleOfflineDownload()" style="padding:8px 12px;background:var(--velvet-3);border:1px solid var(--hairline-strong);border-radius:6px;color:var(--text);font-size:0.82rem;cursor:pointer">Download</button>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -7393,7 +7411,7 @@ async function showOfflineStatus() {
     if (offlineDownload || !('caches' in window)) return;
     const saved = (await (await caches.open(OFFLINE_CACHE)).keys()).length;
     const done = saved && localStorage.getItem('offline_total') === String(saved);
-    setOfflineStatus(done ? 'Everything is saved on this device' : saved ? `Partly saved, ${saved} files` : 'All data and pictures, about 26 MB', false);
+    setOfflineStatus(done ? 'Everything is saved on this device' : saved ? `Partly saved, ${saved} files` : 'All data and pictures, about 28 MB', false);
 }
 
 async function toggleOfflineDownload() {

@@ -56,3 +56,4 @@ Item, enemy and skill data draws on these projects. They are not affiliated with
 - [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) and [megaten-database](https://github.com/aqiu384/megaten-database) by aqiu384: fusion, Persona, enemy and skill data.
 - [Amicitia](https://amicitia.miraheze.org/): game file tables for enemies, items and skills.
 - Compendium art: [persona-5-fusions](https://github.com/busydayhuh/persona-5-fusions) by busydayhuh (MIT), [persona3reload_compendium](https://github.com/boundlessend/persona3reload_compendium) by boundlessend, and [persona-4-game-script](https://github.com/jwayn/persona-4-game-script) by jwayn (MIT). The characters and original art belong to Atlus and SEGA.
+- Character pictures of the Social Links and Confidants: cropped from official art hosted on the [Megami Tensei Wiki](https://megamitensei.fandom.com/). The characters and original art belong to Atlus and SEGA.

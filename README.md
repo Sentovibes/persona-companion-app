@@ -38,6 +38,7 @@ The Persona Companion App is a high-performance, native Android application buil
 - **Your stats**: Save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs, such as "Needs Charm 6, you have 3", and so does Today. Each playthrough has its own stats, New Game+ keeps them, and backups and Cloud Sync carry them. Thanks to the Play Store reviewer who asked for it.
 - **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.
 - **Help & questions**: 28 answers at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game, and what to do about a lost Sync Key.
+- **Confidant and Social Link pictures**: See who each link is with, in the list, on their page and on Today, in every game. Links that No Spoilers Mode hides stay hidden.
 - **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
 
 **Changed**
@@ -173,7 +174,7 @@ The v8.0 milestone introduces major utility, visual completion, and privacy tool
 - **Universal Access**: Run the companion on any desktop or mobile browser, backed by 1,392 static reference pages.
 - **Responsive Layout**: Supports adaptive rail navigation and compact views.
 - **Quest Tracking**: Mark requests as completed directly in the web UI with local persistence.
-- **Offline Ready**: Local-first data architecture with one-tap persistent offline download (~26 MB) for all data and artwork.
+- **Offline Ready**: Local-first data architecture with one-tap persistent offline download (~28 MB) for all data and artwork.
 
 ---
 
@@ -281,6 +282,7 @@ Item, enemy and skill data draws on these projects. They are not affiliated with
 - [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) and [megaten-database](https://github.com/aqiu384/megaten-database) by aqiu384: fusion, Persona, enemy and skill data.
 - [Amicitia](https://amicitia.miraheze.org/): game file tables for enemies, items and skills.
 - Compendium art: [persona-5-fusions](https://github.com/busydayhuh/persona-5-fusions) by busydayhuh (MIT), [persona3reload_compendium](https://github.com/boundlessend/persona3reload_compendium) by boundlessend, and [persona-4-game-script](https://github.com/jwayn/persona-4-game-script) by jwayn (MIT). The characters and original art belong to Atlus and SEGA.
+- Character pictures of the Social Links and Confidants: cropped from official art hosted on the [Megami Tensei Wiki](https://megamitensei.fandom.com/). The characters and original art belong to Atlus and SEGA.
 
 ## Legal
 This is a fan-made project and is **not** affiliated with, endorsed by, or connected to **Atlus** or **SEGA**. Made with care for the Persona community.

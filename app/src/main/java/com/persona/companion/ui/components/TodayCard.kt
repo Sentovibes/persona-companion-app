@@ -47,6 +47,7 @@ private const val DUE_SOON_DAYS = 7
 
 @Composable
 fun TodayCard(
+    gameId: String,
     day: PlannedDay,
     timeline: List<PlannedDay>,
     requests: List<RequestEntity>,
@@ -129,6 +130,7 @@ fun TodayCard(
                 label = "day"
             ) { shownDate ->
                 DayContent(
+                    gameId = gameId,
                     day = timeline.find { it.date == shownDate } ?: day,
                     links = if (shownDate == day.date) links else emptyList(),
                     forecast = if (shownDate == day.date) forecast else emptyList(),
@@ -198,6 +200,7 @@ fun TodayCard(
 
 @Composable
 private fun DayContent(
+    gameId: String,
     day: PlannedDay,
     links: List<LinkOption>,
     forecast: List<LinkForecastItem>,
@@ -293,14 +296,14 @@ private fun DayContent(
 
         if (route.isNotEmpty() || dungeonDay) {
             Section("Suggested for this day", "Whole route", onOpenRoute) {
-                route.forEach { RouteVisitRow(it, routeName(it.arcana), showNote = !hideStoryTitles, onOpenLink) }
+                route.forEach { RouteVisitRow(gameId, it, routeName(it.arcana), showNote = !hideStoryTitles, onOpenLink) }
                 if (route.isEmpty()) Text("A good day for the dungeon: few links are around.", color = TextSecondary, fontSize = 12.sp)
             }
         }
 
-        if (forecast.isNotEmpty()) ForecastSection(forecast, hideStoryTitles, onOpenLink)
+        if (forecast.isNotEmpty()) ForecastSection(gameId, forecast, hideStoryTitles, onOpenLink)
 
-        if (links.isNotEmpty()) LinksSection(links, irregularLinks, linkWord, onOpenLink)
+        if (links.isNotEmpty()) LinksSection(gameId, links, irregularLinks, linkWord, onOpenLink)
 
         if (dueSoon.isNotEmpty()) {
             Section("Requests due soon", "All requests", onOpenRequests) {
@@ -325,9 +328,17 @@ private fun DayContent(
     }
 }
 
-/** One visit from the route planner. A null [name] is a link No Spoilers Mode still hides. */
 @Composable
-fun RouteVisitRow(visit: RouteVisit, name: String?, showNote: Boolean, onOpenLink: (String) -> Unit) {
+private fun PictureRow(picture: @Composable () -> Unit, text: @Composable ColumnScope.() -> Unit) {
+    Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        picture()
+        Column(Modifier.weight(1f), content = text)
+    }
+}
+
+/** One visit from the route planner. [name] is "Arcana, character"; null is a link No Spoilers Mode still hides. */
+@Composable
+fun RouteVisitRow(gameId: String, visit: RouteVisit, name: String?, showNote: Boolean, onOpenLink: (String) -> Unit) {
     Surface(
         onClick = { onOpenLink(visit.arcana) },
         enabled = name != null,
@@ -335,7 +346,7 @@ fun RouteVisitRow(visit: RouteVisit, name: String?, showNote: Boolean, onOpenLin
         color = SurfaceRaised,
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        PictureRow({ name?.let { LinkAvatar(gameId, it.substringAfter(", "), size = 40.dp) } }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(name ?: "Hidden link", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 Text(if (visit.up) "To rank ${visit.rank}" else "Build points", color = TextSecondary, fontSize = 12.sp)
@@ -348,7 +359,7 @@ fun RouteVisitRow(visit: RouteVisit, name: String?, showNote: Boolean, onOpenLin
 }
 
 @Composable
-private fun ForecastSection(forecast: List<LinkForecastItem>, hideReasons: Boolean, onOpenLink: (String) -> Unit) {
+private fun ForecastSection(gameId: String, forecast: List<LinkForecastItem>, hideReasons: Boolean, onOpenLink: (String) -> Unit) {
     var showAll by rememberSaveable { mutableStateOf(false) }
     Section("Running out of time") {
         (if (showAll) forecast else forecast.take(MAX_FORECAST)).forEach { item ->
@@ -358,7 +369,7 @@ private fun ForecastSection(forecast: List<LinkForecastItem>, hideReasons: Boole
                 color = SurfaceRaised,
                 modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
             ) {
-                Column(modifier = Modifier.padding(12.dp)) {
+                PictureRow({ LinkAvatar(gameId, item.characterName, size = 40.dp) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = listOfNotNull(item.arcana, item.characterName?.takeIf { it != item.arcana }).joinToString(", "),
@@ -392,6 +403,7 @@ private fun ForecastSection(forecast: List<LinkForecastItem>, hideReasons: Boole
 
 @Composable
 private fun LinksSection(
+    gameId: String,
     links: List<LinkOption>,
     irregularLinks: Int,
     linkWord: String,
@@ -410,7 +422,7 @@ private fun LinksSection(
                 lineHeight = 16.sp
             )
         }
-        started.forEach { LinkRow(it, onOpenLink) }
+        started.forEach { LinkRow(gameId, it, onOpenLink) }
         if (irregularLinks > 0) {
             Text(
                 text = "$irregularLinks more you track ${if (irregularLinks == 1) "has" else "have"} no fixed days. Check in game.",
@@ -429,20 +441,20 @@ private fun LinksSection(
                     .expandable(showOthers) { showOthers = !showOthers }
                     .padding(vertical = 16.dp)
             )
-            if (showOthers) others.forEach { LinkRow(it, onOpenLink) }
+            if (showOthers) others.forEach { LinkRow(gameId, it, onOpenLink) }
         }
     }
 }
 
 @Composable
-private fun LinkRow(link: LinkOption, onOpenLink: (String) -> Unit) {
+private fun LinkRow(gameId: String, link: LinkOption, onOpenLink: (String) -> Unit) {
     Surface(
         onClick = { onOpenLink(link.arcana) },
         shape = RoundedCornerShape(6.dp),
         color = SurfaceRaised,
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        PictureRow({ LinkAvatar(gameId, link.characterName, size = 40.dp) }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = listOfNotNull(link.arcana, link.characterName?.takeIf { it != link.arcana }).joinToString(", "),

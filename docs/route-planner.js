@@ -304,7 +304,8 @@ function routeVisitRow(visit) {
         visit.loose ? 'No fixed days. Check they are around' : '',
         visit.note && !hidden && !S.settings.noSpoilersMode ? visit.note : ''
     ].filter(Boolean);
-    return `<button type="button" class="link-row" ${hidden ? 'disabled' : `data-plan="link" data-v="${escHtml(visit.arcana)}"`} data-k="rv-${visit.date}-${visit.slot}">
+    return `<button type="button" class="link-row${hidden ? '' : ' has-pic'}" ${hidden ? 'disabled' : `data-plan="link" data-v="${escHtml(visit.arcana)}"`} data-k="rv-${visit.date}-${visit.slot}">
+        ${hidden ? '' : linkAvatar(visit.arcana)}
         <span class="link-top"><strong>${escHtml(name)}</strong><span>${visit.up ? `To rank ${visit.rank}` : 'Build points'}</span></span>
         <span class="link-line">${visit.slot === 'daytime' ? 'Daytime' : 'Evening'}</span>
         ${lines.map(l => `<span class="link-line">${escHtml(l)}</span>`).join('')}

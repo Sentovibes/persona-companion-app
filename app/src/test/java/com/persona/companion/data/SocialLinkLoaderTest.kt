@@ -46,6 +46,16 @@ class SocialLinkLoaderTest {
     }
 
     @Test
+    fun everyLinkHasAPicture() {
+        listOf("p3fes", "p3p", "p3r", "p4", "p4g", "p5", "p5r").forEach { game ->
+            links(game).forEach { link ->
+                val path = com.persona.companion.utils.LinkPictures.path(game, link.characterName!!)
+                assertTrue("$game ${link.arcana}: $path", runCatching { context.assets.open(path).close() }.isSuccess)
+            }
+        }
+    }
+
+    @Test
     fun theOriginalPersona5HasItsOwnRequirements() {
         fun needs(game: String, link: String) = links(game).first { it.arcana == link }.ranks.associate { it.rankName to it.requirements }
         assertTrue(needs("p5", "Empress")["Rank 2"]!!.contains("Proficiency Lv 5"))

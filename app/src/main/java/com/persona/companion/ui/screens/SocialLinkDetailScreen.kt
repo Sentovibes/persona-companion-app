@@ -229,70 +229,73 @@ fun SocialLinkDetailScreen(
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = if (!characterName.isNullOrBlank()) characterName else arcana,
-                                        fontSize = 20.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = TextPrimary,
-                                        modifier = Modifier.asHeading()
-                                    )
-                                }
-
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .background(primaryColor.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 8.dp, vertical = 4.dp)
-                                    ) {
+                                    com.persona.companion.ui.components.LinkAvatar(gameId, characterName, size = 88.dp)
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(
-                                            text = arcana,
-                                            fontSize = 11.sp,
+                                            text = if (!characterName.isNullOrBlank()) characterName else arcana,
+                                            fontSize = 20.sp,
                                             fontWeight = FontWeight.SemiBold,
-                                            color = primaryColor.readable()
+                                            color = TextPrimary,
+                                            modifier = Modifier.asHeading()
                                         )
-                                    }
 
-                                    if (socialLink.isP5RExclusive) {
-                                        Box(
-                                            modifier = Modifier
-                                                .background(Persona5Red.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
-                                            Text("P5R exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona5Red.readable())
-                                        }
-                                    } else if (socialLink.isP4GExclusive) {
-                                        Box(
-                                            modifier = Modifier
-                                                .background(Persona4Yellow.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                                        ) {
-                                            Text("P4G exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona4Yellow.readable())
-                                        }
-                                    }
+                                            Box(
+                                                modifier = Modifier
+                                                    .background(primaryColor.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            ) {
+                                                Text(
+                                                    text = arcana,
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = primaryColor.readable()
+                                                )
+                                            }
 
-                                    if (isPinned) {
-                                        Box(
-                                            modifier = Modifier
-                                                .background(AccentBrass.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                                        ) {
-                                            Text("Pinned", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentBrass)
-                                        }
-                                    }
+                                            if (socialLink.isP5RExclusive) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .background(Persona5Red.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                                ) {
+                                                    Text("P5R exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona5Red.readable())
+                                                }
+                                            } else if (socialLink.isP4GExclusive) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .background(Persona4Yellow.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                                ) {
+                                                    Text("P4G exclusive", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = Persona4Yellow.readable())
+                                                }
+                                            }
 
-                                    if (isMaxed) {
-                                        Box(
-                                            modifier = Modifier
-                                                .background(AccentGreen.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
-                                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                                        ) {
-                                            Text("Maxed", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentGreen.readable())
+                                            if (isPinned) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .background(AccentBrass.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
+                                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                                ) {
+                                                    Text("Pinned", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentBrass)
+                                                }
+                                            }
+
+                                            if (isMaxed) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .background(AccentGreen.copy(alpha = 0.18f), RoundedCornerShape(6.dp))
+                                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                                ) {
+                                                    Text("Maxed", fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = AccentGreen.readable())
+                                                }
+                                            }
                                         }
                                     }
                                 }

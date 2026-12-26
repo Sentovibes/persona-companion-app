@@ -222,7 +222,7 @@ fun RouteTab(
                     }
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    visitsByDate[day.date].orEmpty().forEach { RouteVisitRow(it, nameOf(it.arcana), showNote = !noSpoilers, onOpenLink) }
+                    visitsByDate[day.date].orEmpty().forEach { RouteVisitRow(gameId, it, nameOf(it.arcana), showNote = !noSpoilers, onOpenLink) }
                     if (day.date in p.dungeon) Hint(if (seriesId == "p3") "Evening kept for Tartarus" else "Kept for the dungeon")
                     openByDate[day.date]?.let { open ->
                         val time = if (open.size == 2) "Free all day" else if (open[0].evening) "Evening free" else "Daytime free"

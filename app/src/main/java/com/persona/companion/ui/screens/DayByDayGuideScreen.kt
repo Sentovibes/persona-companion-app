@@ -324,6 +324,7 @@ fun DayByDayGuideScreen(
                         item(key = "today") {
                             val key = DayPlanner.dayKey(gameId, day.date)
                             TodayCard(
+                                gameId = gameId,
                                 day = day,
                                 timeline = timeline,
                                 requests = requests,

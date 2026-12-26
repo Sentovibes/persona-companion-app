@@ -28,14 +28,18 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.persona.companion.ui.theme.HairlineStrong
 import com.persona.companion.ui.theme.Surface
+import com.persona.companion.ui.theme.SurfaceRaised
+import com.persona.companion.ui.theme.TextSecondary
 import com.persona.companion.ui.theme.onColor
 import com.persona.companion.ui.theme.readable
+import com.persona.companion.utils.LinkPictures
 import com.persona.companion.utils.enemyImage
 import com.persona.companion.utils.personaImage
 
@@ -94,6 +98,28 @@ fun LevelAvatar(name: String, isEnemy: Boolean, gameId: String, level: Int?, acc
                 .padding(horizontal = 5.dp, vertical = 1.dp)
                 .spokenAs("Level ${level ?: "unknown"}")
         )
+    }
+}
+
+/** The round picture of who a link is with. Decorative: the name is always next to it. */
+@Composable
+fun LinkAvatar(gameId: String, characterName: String?, modifier: Modifier = Modifier, size: Dp = 48.dp) {
+    var missing by remember(gameId, characterName) { mutableStateOf(characterName.isNullOrBlank()) }
+    Box(
+        modifier = modifier.size(size).clip(CircleShape).background(SurfaceRaised).border(1.5.dp, HairlineStrong, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        if (missing) {
+            Icon(Icons.Default.AccountCircle, null, tint = TextSecondary, modifier = Modifier.size(size / 2))
+        } else {
+            AsyncImage(
+                model = "file:///android_asset/${LinkPictures.path(gameId, characterName!!)}",
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize().padding(1.5.dp).clip(CircleShape),
+                contentScale = ContentScale.Crop,
+                onError = { missing = true }
+            )
+        }
     }
 }
 

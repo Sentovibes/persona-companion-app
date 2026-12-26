@@ -30,6 +30,7 @@ private val changes = listOf(
             Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have. New Game+ keeps them."),
             Change("Help & questions: 28 answers at the top of Settings, including how to raise every stat in each game."),
             Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
+            Change("Pictures of every Confidant and Social Link, in the list, on their page and on Today."),
             Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),
             Change("Cloud Sync: un-ticking something on one device now un-ticks it on the others. Every device needs this version.")
         )

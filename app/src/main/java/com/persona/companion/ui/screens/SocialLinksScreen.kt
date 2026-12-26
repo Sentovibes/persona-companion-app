@@ -291,6 +291,7 @@ private fun SocialLinksList(
                 val isConcealed = !isRevealed && spoilerGuard.hidesLink(gameId, socialLink.arcana, socialLink.characterName)
 
                 SocialLinkCard(
+                    gameId = gameId,
                     socialLink = socialLink,
                     themeColor = themeColor,
                     isPinned = true,
@@ -322,6 +323,7 @@ private fun SocialLinksList(
 
                 val prefKey = getPrefKey(socialLink.arcana)
                 SocialLinkCard(
+                    gameId = gameId,
                     socialLink = socialLink,
                     themeColor = themeColor,
                     isPinned = false,
@@ -374,6 +376,7 @@ private fun SocialLinksList(
                     val isConcealed = !isRevealed && spoilerGuard.hidesLink(gameId, socialLink.arcana, socialLink.characterName)
 
                     SocialLinkCard(
+                        gameId = gameId,
                         socialLink = socialLink,
                         themeColor = themeColor,
                         isPinned = false,
@@ -416,6 +419,7 @@ private fun SocialLinkSectionHeader(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SocialLinkCard(
+    gameId: String,
     socialLink: SocialLink,
     themeColor: Color,
     isPinned: Boolean = false,
@@ -511,10 +515,12 @@ private fun SocialLinkCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
+                .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            com.persona.companion.ui.components.LinkAvatar(gameId, charName)
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -2610,6 +2610,15 @@ button.category-row { width: 100%; }
 .rank-track { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; min-width: 60px; }
 .rank-track i { height: 8px; border-radius: 2px; background: var(--velvet-3); }
 .rank-track i.on { background: var(--brass); }
+.link-avatar { position: relative; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--velvet-3); border: 1.5px solid var(--hairline-strong); color: var(--text3); }
+.link-avatar svg { width: 24px; height: 24px; }
+.link-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.link-avatar.large { width: 88px; height: 88px; } .link-avatar.large svg { width: 44px; height: 44px; }
+.link-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.link-hero strong { display: block; font-size: 1.25rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.link-hero div span { font-size: .875rem; color: var(--text2); }
+.link-row.has-pic { position: relative; min-height: 64px; padding-left: 64px; }
+.link-row .link-avatar { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; }
 .social-stat-panel { margin-bottom: 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--hairline); overflow: hidden; }
 .social-stat-head { width: 100%; min-height: 48px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
 .social-stat-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }

@@ -800,7 +800,8 @@ function renderForecastSection(data, day) {
     if (!found.length) return '';
     const row = f => {
         const name = getSlCharacterName(S.game, f.arcana);
-        return `<button type="button" class="link-row" data-plan="link" data-v="${escHtml(f.arcana)}" data-k="f-${escHtml(f.arcana)}">
+        return `<button type="button" class="link-row has-pic" data-plan="link" data-v="${escHtml(f.arcana)}" data-k="f-${escHtml(f.arcana)}">
+            ${linkAvatar(f.arcana)}
             <span class="link-top"><strong>${escHtml(name ? `${name}, ${f.arcana}` : f.arcana)}</strong><span>Rank ${f.rank} of ${f.goal}</span></span>
             <span class="link-line ${f.status === 'ok' || f.status === 'tight' ? '' : 'warn'}">${escHtml(LinkForecast.describe(f))}</span>
             ${f.why && !S.settings.noSpoilersMode ? `<span class="link-line">${escHtml(f.why)}</span>` : ''}
@@ -822,7 +823,8 @@ function renderLinksSection(data, day) {
     const row = o => {
         const name = getSlCharacterName(S.game, o.arcana);
         const where = [o.time, o.location].filter(Boolean).join(', ');
-        return `<button type="button" class="link-row" data-plan="link" data-v="${escHtml(o.arcana)}" data-k="l-${escHtml(o.arcana)}">
+        return `<button type="button" class="link-row has-pic" data-plan="link" data-v="${escHtml(o.arcana)}" data-k="l-${escHtml(o.arcana)}">
+            ${linkAvatar(o.arcana)}
             <span class="link-top"><strong>${escHtml(name ? `${name}, ${o.arcana}` : o.arcana)}</strong><span>${o.rank ? `Rank ${o.rank}` : o.pinned ? 'Pinned' : 'Not started'}</span></span>
             ${where ? `<span class="link-line">${escHtml(where)}</span>` : ''}
             ${o.note ? `<span class="link-line">${escHtml(o.note)}</span>` : ''}
