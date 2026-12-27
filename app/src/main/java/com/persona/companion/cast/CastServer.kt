@@ -311,7 +311,7 @@ class CastServer(private val context: Context, port: Int = 8080) : NanoWSD(port)
         
         <div id="image-panel">
             <div id="image-placeholder">
-                <div class="icon">📱 → 📺</div>
+                <div class="icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8" stroke-linecap="round"/></svg></div>
                 <div>Browse on phone</div>
                 <div style="font-size: 0.7em; margin-top: 1vh; opacity: 0.7;">to display here</div>
             </div>
@@ -332,7 +332,7 @@ class CastServer(private val context: Context, port: Int = 8080) : NanoWSD(port)
             
             ws.onopen = () => {
                 console.log('Connected to cast server');
-                document.getElementById('connection-status').textContent = '✓ Connected';
+                document.getElementById('connection-status').textContent = 'Connected';
                 document.getElementById('connection-status').classList.remove('disconnected');
                 
                 if (reconnectInterval) {
@@ -406,7 +406,7 @@ class CastServer(private val context: Context, port: Int = 8080) : NanoWSD(port)
             ws.onclose = (event) => {
                 console.log('Disconnected from cast server');
                 console.log('Close code:', event.code, 'Reason:', event.reason);
-                document.getElementById('connection-status').textContent = '✗ Disconnected';
+                document.getElementById('connection-status').textContent = 'Disconnected';
                 document.getElementById('connection-status').classList.add('disconnected');
                 
                 // Clear ping interval
@@ -532,7 +532,7 @@ class CastServer(private val context: Context, port: Int = 8080) : NanoWSD(port)
             if (enemy.image) {
                 imagePanel.innerHTML = '<img src="' + enemy.image + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" alt="' + enemy.name + '">';
             } else {
-                imagePanel.innerHTML = '<div id="image-placeholder"><div class="icon">🎭</div><div>' + enemy.name + '</div><div style="font-size: 0.7em; margin-top: 1vh; opacity: 0.7;">No image available</div></div>';
+                imagePanel.innerHTML = '<div id="image-placeholder"><div class="icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="8.8" r="1.4"/></svg></div><div>' + enemy.name + '</div><div style="font-size: 0.7em; margin-top: 1vh; opacity: 0.7;">No image available</div></div>';
             }
         }
         

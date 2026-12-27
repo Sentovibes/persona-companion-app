@@ -1,5 +1,7 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
+import com.persona.companion.ui.components.tapped
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -11,7 +13,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -28,6 +29,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.backup.UserDataBackupManager
 import com.persona.companion.BuildConfig
 import com.persona.companion.ui.components.WhatsNewDialog
@@ -95,25 +100,17 @@ fun SettingsScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Settings", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = { navController.popBackStack() }
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
@@ -158,7 +155,7 @@ fun SettingsScreen(
                     title = "Show DLC Personas",
                     description = "Include downloadable content personas in lists",
                     checked = settings.showDlc,
-                    onCheckedChange = vm::toggleDlc
+                    onCheckedChange = tapped(vm::toggleDlc)
                 )
             }
 
@@ -167,7 +164,7 @@ fun SettingsScreen(
                     title = "Show Episode Aigis Data",
                     description = "Include personas, enemies, items, and requests from Episode Aigis (P3 Reload) and The Answer (P3 FES)",
                     checked = settings.showEpisodeAigis,
-                    onCheckedChange = vm::toggleEpisodeAigis
+                    onCheckedChange = tapped(vm::toggleEpisodeAigis)
                 )
             }
 
@@ -179,7 +176,7 @@ fun SettingsScreen(
                         title = "No Spoilers Mode",
                         description = "Hides story bosses and links until the in-game date you set on Today. Dialogue answers stay hidden until tapped. Anything you tap to reveal stays revealed.",
                         checked = noSpoilers,
-                        onCheckedChange = {
+                        onCheckedChange = tapped {
                             noSpoilers = it
                             userPrefs.setNoSpoilersMode(it)
                         }
@@ -317,8 +314,8 @@ fun SettingsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(SurfaceCard)
+                        .springy()
+                        .frostedCard(12.dp)
                         .clickable(role = Role.Button) {
                             UpdateChecker.openLink(context, "https://ko-fi.com/sentovibes")
                         }
@@ -409,9 +406,8 @@ private fun SettingToggle(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .frostedCard(12.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = tapped(onCheckedChange))
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -450,8 +446,7 @@ private fun SettingItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier.readAsOne())
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -487,8 +482,7 @@ private fun P3PProtagonistSelector(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp)
     ) {
         Text(
@@ -578,8 +572,7 @@ private fun DefaultGameSelector(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

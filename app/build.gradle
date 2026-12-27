@@ -32,6 +32,7 @@ android {
         targetSdk 36
         versionCode 97
         versionName "9.7.0"
+        manifestPlaceholders = [appLabel: "Persona Companion"]
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -86,6 +87,14 @@ android {
             applicationIdSuffix ".preview"
             versionNameSuffix "-preview"
             matchingFallbacks = ['release']
+        }
+        // The glass redesign, to try next to the normal app: ./gradlew assembleGlass
+        glass {
+            initWith preview
+            applicationIdSuffix ".glass"
+            versionNameSuffix "-glass"
+            matchingFallbacks = ['release']
+            manifestPlaceholders = [appLabel: "Persona Glass Test"]
         }
     }
     

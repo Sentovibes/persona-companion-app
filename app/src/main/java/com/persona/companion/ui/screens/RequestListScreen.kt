@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,6 +23,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.RequestEntity
 import com.persona.companion.ui.components.announceChanges
@@ -65,86 +71,50 @@ fun RequestListScreen(
         viewModel.loadRequests(gameId, requestPath, aigisRequestPath)
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Requests - $gameTitle", color = TextPrimary, style = MaterialTheme.typography.titleMedium, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
+            GlassSearchField(searchQuery, { viewModel.onSearchQueryChanged(it) })
+            val (done, total) = progress
+            if (!isLoading) Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            ) {
+                Text(
+                    text = "$done of $total done" + if (requests.size != total) ", showing ${requests.size}" else "",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextSecondary,
+                    modifier = Modifier.weight(1f).announceChanges()
+                )
+                FilterChip(
+                    selected = hideDone,
+                    onClick = { viewModel.setHideDone(!hideDone) },
+                    label = { Text("Hide done", fontSize = 12.sp) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = accentColor.copy(alpha = 0.25f),
+                        selectedLabelColor = TextPrimary,
+                        labelColor = TextSecondary
+                    )
+                )
+            }
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Search Bar
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { viewModel.onSearchQueryChanged(it) },
-                placeholder = { Text("Search", color = TextSecondary) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = accentColor,
-                    unfocusedBorderColor = Divider,
-                    focusedTextColor = TextPrimary,
-                    unfocusedTextColor = TextPrimary,
-                    cursorColor = accentColor
-                ),
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.onSearchQueryChanged("") }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
-                        }
-                    }
-                },
-                shape = RoundedCornerShape(8.dp),
-                singleLine = true
-            )
-
+        Box(Modifier.fillMaxSize()) {
             if (isLoading) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = accentColor)
                 }
             } else {
-                val (done, total) = progress
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                ) {
-                    Text(
-                        text = "$done of $total done" + if (requests.size != total) ", showing ${requests.size}" else "",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = TextSecondary,
-                        modifier = Modifier.weight(1f).announceChanges()
-                    )
-                    FilterChip(
-                        selected = hideDone,
-                        onClick = { viewModel.setHideDone(!hideDone) },
-                        label = { Text("Hide done", fontSize = 12.sp) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = accentColor.copy(alpha = 0.25f),
-                            selectedLabelColor = TextPrimary,
-                            labelColor = TextSecondary
-                        )
-                    )
-                }
                 if (requests.isEmpty()) {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                         Text(
                             when {
                                 searchQuery.isNotBlank() && hideDone -> "Nothing left to do matches \"$searchQuery\""
                                 searchQuery.isNotBlank() -> "No requests found matching \"$searchQuery\""
-                                hideDone && total > 0 -> "Every request is done."
+                                hideDone && progress.second > 0 -> "Every request is done."
                                 // Nothing has arrived yet
                                 else -> ""
                             },
@@ -153,7 +123,7 @@ fun RequestListScreen(
                     }
                 } else LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    contentPadding = pagePadding(top = 8.dp, bottom = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     val hasAigis = requests.any { it.episodeAigis == true }
@@ -195,7 +165,7 @@ private fun RequestCard(
             .fillMaxWidth()
             .expandedState(expanded)
             .dpadEnter(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         shape = RoundedCornerShape(12.dp),
         onClick = { expanded = !expanded }
     ) {
@@ -232,7 +202,7 @@ private fun RequestCard(
 
                 Checkbox(
                     checked = request.isCompleted,
-                    onCheckedChange = { onToggleCompletion(it) },
+                    onCheckedChange = tapped { onToggleCompletion(it) },
                     modifier = Modifier.semantics { contentDescription = "${request.name} done" },
                     colors = CheckboxDefaults.colors(
                         checkedColor = accentColor,

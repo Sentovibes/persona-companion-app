@@ -1,13 +1,12 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,6 +18,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.PersonaRepository
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
@@ -77,34 +82,16 @@ fun RecentlyViewedScreen(navController: NavController) {
         }
     }
     
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Recently Viewed", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = { navController.popBackStack() }
             )
+            GlassTabs(tabs.map { GlassTab(it) }, selectedTab, { selectedTab = it })
         }
     ) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            TabRow(
-                selectedTabIndex = selectedTab,
-                containerColor = Surface,
-                contentColor = TextPrimary
-            ) {
-                tabs.forEachIndexed { index, title ->
-                    Tab(
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index },
-                        text = { Text(title) }
-                    )
-                }
-            }
+        Box(Modifier.fillMaxSize()) {
             
             when (selectedTab) {
                 0 -> {
@@ -113,7 +100,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                         // Still loading, and too quick for a spinner
                     } else if (shown.isEmpty()) {
                         Box(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxSize().padding(padding),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -125,7 +112,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                     } else {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(16.dp),
+                            contentPadding = pagePadding(top = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             items(shown) { (seriesId, gameId, persona) ->
@@ -151,7 +138,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                         // Still loading, and too quick for a spinner
                     } else if (shown.isEmpty()) {
                         Box(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxSize().padding(padding),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -163,7 +150,7 @@ fun RecentlyViewedScreen(navController: NavController) {
                     } else {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(16.dp),
+                            contentPadding = pagePadding(top = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             items(shown) { (seriesId, gameId, enemy) ->
@@ -199,8 +186,8 @@ private fun PersonaRow(persona: Persona, accentColor: androidx.compose.ui.graphi
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCard)
+            .springy()
+            .frostedCard(8.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -243,8 +230,8 @@ private fun EnemyRow(enemy: Enemy, gameId: String = "", isConcealed: Boolean = f
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCard)
+            .springy()
+            .frostedCard(8.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically

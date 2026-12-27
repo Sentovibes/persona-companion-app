@@ -28,8 +28,7 @@ fun ImagesSettingsSection(vm: SettingsViewModel = viewModel()) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp)
     ) {
         if (legacyStatus.exists) {

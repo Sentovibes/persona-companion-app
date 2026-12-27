@@ -1,16 +1,13 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,6 +19,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.models.Enemy
 import com.persona.companion.ui.components.EnemyFilterSheet
 import com.persona.companion.ui.components.asHeading
@@ -84,21 +88,22 @@ fun EnemyListScreen(
     val miniBossCount = state.filtered.count { it.isMiniBoss }
     val mainBossCount = state.filtered.count { it.isBoss }
     
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("$gameTitle - Enemies", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = onBack,
                 actions = {
                     com.persona.companion.ui.components.FilterButton(state.filters.activeCount) { showFilterSheet = true }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
+            if (state.enemies.isNotEmpty()) {
+                GlassSearchField(searchQuery, { searchQuery = it })
+                GlassTabs(
+                    listOf(GlassTab("Enemies", enemyCount), GlassTab("Mini Bosses", miniBossCount), GlassTab("Main Bosses", mainBossCount)),
+                    selectedTab.ordinal, { selectedTab = EnemyTab.values()[it] }
+                )
+            }
         }
     ) { padding ->
         when {
@@ -140,98 +145,13 @@ fun EnemyListScreen(
                 }
             }
             else -> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(padding)
-                ) {
-                    // Search Bar
-                    OutlinedTextField(
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        placeholder = { Text("Search", color = TextDisabled) },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = null,
-                                tint = TextSecondary
-                            )
-                        },
-                        trailingIcon = {
-                            if (searchQuery.isNotEmpty()) {
-                                IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear search",
-                                        tint = TextSecondary
-                                    )
-                                }
-                            }
-                        },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = TextPrimary,
-                            unfocusedTextColor = TextPrimary,
-                            focusedBorderColor = TextSecondary,
-                            unfocusedBorderColor = TextDisabled,
-                            cursorColor = TextPrimary
-                        ),
-                        singleLine = true
-                    )
+                Box(Modifier.fillMaxSize()) {
                     
-                    // Tabs
-                    TabRow(
-                        selectedTabIndex = selectedTab.ordinal,
-                        containerColor = Surface,
-                        contentColor = TextPrimary
-                    ) {
-                        Tab(
-                            selected = selectedTab == EnemyTab.ENEMIES,
-                            onClick = { selectedTab = EnemyTab.ENEMIES },
-                            text = {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("Enemies")
-                                    Text(
-                                        text = "($enemyCount)",
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
-                                }
-                            }
-                        )
-                        Tab(
-                            selected = selectedTab == EnemyTab.MINI_BOSSES,
-                            onClick = { selectedTab = EnemyTab.MINI_BOSSES },
-                            text = {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("Mini Bosses")
-                                    Text(
-                                        text = "($miniBossCount)",
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
-                                }
-                            }
-                        )
-                        Tab(
-                            selected = selectedTab == EnemyTab.MAIN_BOSSES,
-                            onClick = { selectedTab = EnemyTab.MAIN_BOSSES },
-                            text = {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("Main Bosses")
-                                    Text(
-                                        text = "($mainBossCount)",
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
-                                }
-                            }
-                        )
-                    }
                     
                     // Enemy List
                     if (filteredEnemies.isEmpty()) {
                         Box(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxSize().padding(padding),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
@@ -250,7 +170,7 @@ fun EnemyListScreen(
                     } else {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize().imePadding(),
-                            contentPadding = PaddingValues(16.dp),
+                            contentPadding = pagePadding(top = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             items(filteredEnemies, key = { "${it.name}_${it.area ?: ""}" }) { enemy ->
@@ -303,10 +223,10 @@ fun EnemyCard(
     val isConcealed = isSpoiler && !isRevealed
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().springy(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Row(
             modifier = Modifier

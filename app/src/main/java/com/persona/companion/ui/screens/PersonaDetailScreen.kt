@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
@@ -7,7 +8,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -35,6 +35,10 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
 import com.persona.companion.R
 import com.persona.companion.data.PersonaRepository
 import com.persona.companion.data.SeriesData
@@ -110,16 +114,12 @@ fun PersonaDetailScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = series.color,
         topBar = {
-            TopAppBar(
-                title = { Text(persona?.name ?: "Persona", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
+            GlassTopBar(
+                title = { com.persona.companion.ui.components.GlassTitle(persona?.name ?: "Persona") },
+                onBack = { navController.popBackStack() },
                 actions = {
                     val p = persona
                     if (p != null) {
@@ -134,7 +134,7 @@ fun PersonaDetailScreen(
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
-                        IconToggleButton(checked = isOwned, onCheckedChange = {
+                        IconToggleButton(checked = isOwned, onCheckedChange = tapped {
                             if (ownedId.isNotEmpty()) {
                                 isOwned = userPrefs.toggleOwnedPersona(ownedId)
                             }
@@ -158,7 +158,7 @@ fun PersonaDetailScreen(
                                 tint = TextSecondary
                             )
                         }
-                        IconToggleButton(checked = isFavorite, onCheckedChange = {
+                        IconToggleButton(checked = isFavorite, onCheckedChange = tapped {
                             if (isFavorite) {
                                 userPrefs.removeFavoritePersona(personaId)
                             } else {
@@ -173,8 +173,7 @@ fun PersonaDetailScreen(
                             )
                         }
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
         }
     ) { padding ->
@@ -183,11 +182,10 @@ fun PersonaDetailScreen(
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-            return@Scaffold
+            return@GlassScaffold
         }
 
         AdaptiveDetailLayout(
-            modifier = Modifier.padding(padding),
             statsContent = {
                 PersonaStatsContent(
                     persona = p,
@@ -317,8 +315,7 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .then(if (showArtwork) Modifier.drawBehind { drawRect(artworkGlow(accentColor, size)) } else Modifier)
             .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -353,7 +350,7 @@ private fun HeroSection(persona: Persona, accentColor: Color, gameId: String = "
 
 @Composable
 private fun DescriptionSection(description: String) {
-    Box(modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
+    Box(modifier = Modifier.fillMaxWidth().dpadStop().frostedCard(12.dp).padding(16.dp)) {
         Text(text = description, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
     }
 }
@@ -362,7 +359,7 @@ private fun DescriptionSection(description: String) {
 private fun StatsSection(persona: Persona, accentColor: Color) {
     val statsList = persona.stats
     if (statsList == null || statsList.size < 5) return
-    Column(modifier = Modifier.fillMaxWidth().dpadStop().clip(RoundedCornerShape(12.dp)).background(SurfaceCard).padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().dpadStop().frostedCard(12.dp).padding(16.dp)) {
         SectionHeader("Base Stats")
         Spacer(Modifier.height(12.dp))
         val labels = listOf("STR", "MAG", "END", "AGI", "LUK")
@@ -406,8 +403,7 @@ private fun SkillRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCard)
+            .frostedCard(8.dp)
             .let { mod ->
                 if (skillInfo != null) mod.expandable(expanded) { expanded = !expanded } else mod
             }
@@ -511,8 +507,7 @@ private fun AffinitiesSection(persona: Persona, gameId: String) {
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -571,8 +566,8 @@ private fun InheritanceSection(gameId: String, inheritsType: String) {
     Surface(
         modifier = Modifier.fillMaxWidth().dpadStop(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, Hairline)
+        color = CardGlass,
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -588,7 +583,7 @@ private fun InheritanceSection(gameId: String, inheritsType: String) {
                 Surface(
                     shape = RoundedCornerShape(4.dp),
                     color = SurfaceRaised,
-                    border = BorderStroke(1.dp, HairlineSoft)
+                    border = CardRim
                 ) {
                     Text(
                         text = label,

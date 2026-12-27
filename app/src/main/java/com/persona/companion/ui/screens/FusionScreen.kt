@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,10 +29,16 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.ui.components.EpisodeSwitch
 import com.persona.companion.data.EpisodeMode
 import com.persona.companion.data.UserPreferences
@@ -42,7 +49,6 @@ import com.persona.companion.models.Persona
 import com.persona.companion.ui.components.announceChanges
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadEnter
-import com.persona.companion.ui.components.isLargeText
 import com.persona.companion.ui.components.notSpoken
 import com.persona.companion.ui.components.spokenAs
 import com.persona.companion.ui.components.spokenStat
@@ -97,68 +103,28 @@ fun FusionScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
             Column {
-                TopAppBar(
+                GlassTopBar(
                     title = { Text("Fusion Calculator", color = TextPrimary, modifier = Modifier.asHeading()) },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = TextPrimary)
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                    onBack = onBack
                 )
 
-                EpisodeSwitch(gameId, com.persona.companion.data.SeriesData.findSeries(seriesId)?.color ?: AccentBrass)
+                EpisodeSwitch(gameId)
 
-                val tabs: @Composable () -> Unit = {
-                    Tab(
-                        selected = state.calculatorMode == CalculatorMode.REVERSE,
-                        onClick = { viewModel.setCalculatorMode(CalculatorMode.REVERSE) },
-                        text = { Text("Reverse", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    )
-                    Tab(
-                        selected = state.calculatorMode == CalculatorMode.FORWARD,
-                        onClick = { viewModel.setCalculatorMode(CalculatorMode.FORWARD) },
-                        text = { Text("Forward", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    )
-                    Tab(
-                        selected = state.calculatorMode == CalculatorMode.SKILL_ROUTES,
-                        onClick = { viewModel.setCalculatorMode(CalculatorMode.SKILL_ROUTES) },
-                        text = { Text("Skills", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    )
-                    Tab(
-                        selected = state.calculatorMode == CalculatorMode.FUSION_TREE,
-                        onClick = { viewModel.setCalculatorMode(CalculatorMode.FUSION_TREE) },
-                        text = { Text("List", fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    )
-                }
-                if (isLargeText()) {
-                    ScrollableTabRow(
-                        selectedTabIndex = state.calculatorMode.ordinal,
-                        containerColor = Surface,
-                        contentColor = MaterialTheme.colorScheme.primary,
-                        edgePadding = 0.dp,
-                        tabs = tabs
-                    )
-                } else {
-                    TabRow(
-                        selectedTabIndex = state.calculatorMode.ordinal,
-                        containerColor = Surface,
-                        contentColor = MaterialTheme.colorScheme.primary,
-                        tabs = tabs
-                    )
-                }
+                GlassTabs(
+                    listOf(GlassTab("Reverse"), GlassTab("Forward"), GlassTab("Skills"), GlassTab("List")),
+                    state.calculatorMode.ordinal, { viewModel.setCalculatorMode(CalculatorMode.values()[it]) }
+                )
+                if (state.calculatorMode == CalculatorMode.FORWARD && !state.isLoading) GlassTabs(
+                    listOf(GlassTab("Fusion Chamber"), GlassTab("Recipes from Persona")),
+                    state.forwardSubTab.ordinal, { viewModel.setForwardSubTab(ForwardSubTab.values()[it]) }
+                )
             }
         }
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
+        Box(Modifier.fillMaxSize()) {
             when {
                 state.isLoading -> {
                     CircularProgressIndicator(
@@ -274,9 +240,8 @@ fun SkillRoutesView(
     }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // 1. Target Persona (Optional)
@@ -296,8 +261,9 @@ fun SkillRoutesView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .dpadEnter()
+                    .springy()
                     .clickable(onClickLabel = "Choose Persona", role = Role.Button) { showTargetPicker = true },
-                colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                colors = CardDefaults.cardColors(containerColor = CardGlass),
                 shape = RoundedCornerShape(12.dp),
                 border = androidx.compose.foundation.BorderStroke(
                     1.dp,
@@ -408,8 +374,8 @@ fun SkillRoutesView(
                     }
                 },
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SurfaceCard,
-                    unfocusedContainerColor = SurfaceCard,
+                    focusedContainerColor = CardGlass,
+                    unfocusedContainerColor = CardGlass,
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = HairlineStrong
                 ),
@@ -471,7 +437,7 @@ fun SkillRoutesView(
                                 { Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(14.dp)) }
                             } else null,
                             colors = AssistChipDefaults.assistChipColors(
-                                containerColor = if (isAdded) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else SurfaceCard,
+                                containerColor = if (isAdded) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else CardGlass,
                                 labelColor = if (isAdded) MaterialTheme.colorScheme.primary else TextSecondary
                             )
                         )
@@ -485,7 +451,7 @@ fun SkillRoutesView(
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Box(modifier = Modifier.padding(28.dp), contentAlignment = Alignment.Center) {
@@ -531,10 +497,11 @@ fun SkillRoutesView(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .springy()
                             .clickable(role = Role.Button) { onPersonaDetailClick(learner.personaName) },
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                        colors = CardDefaults.cardColors(containerColor = CardGlass),
                         shape = RoundedCornerShape(8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+                        border = CardRim
                     ) {
                         Row(
                             modifier = Modifier
@@ -581,10 +548,11 @@ fun SkillRoutesView(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .springy()
                             .clickable(role = Role.Button) { onPersonaDetailClick(itemizer.personaName) },
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                        colors = CardDefaults.cardColors(containerColor = CardGlass),
                         shape = RoundedCornerShape(8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+                        border = CardRim
                     ) {
                         Row(
                             modifier = Modifier
@@ -645,52 +613,23 @@ fun ForwardFusionView(
     var activePickerSlot by remember { mutableStateOf<Int?>(null) }
     var showSourcePicker by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        // Sub-mode tabs
-        TabRow(
-            selectedTabIndex = state.forwardSubTab.ordinal,
-            containerColor = SurfaceCard,
-            contentColor = MaterialTheme.colorScheme.primary,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-        ) {
-            Tab(
-                selected = state.forwardSubTab == ForwardSubTab.CALCULATOR,
-                onClick = { viewModel.setForwardSubTab(ForwardSubTab.CALCULATOR) },
-                text = { Text("Fusion Chamber", fontWeight = FontWeight.SemiBold) }
-            )
-            Tab(
-                selected = state.forwardSubTab == ForwardSubTab.FROM_PERSONA,
-                onClick = { viewModel.setForwardSubTab(ForwardSubTab.FROM_PERSONA) },
-                text = { Text("Recipes from Persona", fontWeight = FontWeight.SemiBold) }
+    when (state.forwardSubTab) {
+        ForwardSubTab.CALCULATOR -> {
+            ForwardCalculatorTab(
+                gameId = gameId,
+                state = state,
+                viewModel = viewModel,
+                onOpenPicker = { slotIndex -> activePickerSlot = slotIndex },
+                onPersonaDetailClick = onPersonaDetailClick
             )
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        when (state.forwardSubTab) {
-            ForwardSubTab.CALCULATOR -> {
-                ForwardCalculatorTab(
-                    gameId = gameId,
-                    state = state,
-                    viewModel = viewModel,
-                    onOpenPicker = { slotIndex -> activePickerSlot = slotIndex },
-                    onPersonaDetailClick = onPersonaDetailClick
-                )
-            }
-            ForwardSubTab.FROM_PERSONA -> {
-                ForwardFromPersonaTab(
-                    state = state,
-                    viewModel = viewModel,
-                    onOpenPicker = { showSourcePicker = true },
-                    onPersonaDetailClick = onPersonaDetailClick
-                )
-            }
+        ForwardSubTab.FROM_PERSONA -> {
+            ForwardFromPersonaTab(
+                state = state,
+                viewModel = viewModel,
+                onOpenPicker = { showSourcePicker = true },
+                onPersonaDetailClick = onPersonaDetailClick
+            )
         }
     }
 
@@ -736,6 +675,7 @@ fun ForwardCalculatorTab(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -826,7 +766,7 @@ fun ForwardCalculatorTab(
             if (activeCount < 2) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Box(
@@ -848,9 +788,10 @@ fun ForwardCalculatorTab(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .springy()
                             .clickable(onClickLabel = "Open compendium entry", role = Role.Button) { onPersonaDetailClick(result.name) },
                         colors = CardDefaults.cardColors(
-                            containerColor = SurfaceCard
+                            containerColor = CardGlass
                         ),
                         shape = RoundedCornerShape(12.dp),
                         border = androidx.compose.foundation.BorderStroke(
@@ -1055,7 +996,7 @@ fun ForwardCalculatorTab(
                 } else {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Box(
@@ -1100,6 +1041,7 @@ fun ForwardFromPersonaTab(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -1117,8 +1059,9 @@ fun ForwardFromPersonaTab(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .springy()
                         .clickable(onClickLabel = "Choose Persona", role = Role.Button) { onOpenPicker() },
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass),
                     shape = RoundedCornerShape(12.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                 ) {
@@ -1148,7 +1091,7 @@ fun ForwardFromPersonaTab(
             } else {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass),
                     shape = RoundedCornerShape(12.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
                 ) {
@@ -1201,8 +1144,8 @@ fun ForwardFromPersonaTab(
                         }
                     },
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = SurfaceCard,
-                        unfocusedContainerColor = SurfaceCard,
+                        focusedContainerColor = CardGlass,
+                        unfocusedContainerColor = CardGlass,
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
                         unfocusedBorderColor = HairlineStrong
                     ),
@@ -1239,10 +1182,11 @@ fun ForwardOptionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .springy()
             .clickable(role = Role.Button) { onPersonaClick() },
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(8.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+        border = CardRim
     ) {
         Row(
             modifier = Modifier
@@ -1304,8 +1248,9 @@ fun IngredientSlotCard(
         modifier = Modifier
             .fillMaxWidth()
             .dpadEnter()
+            .springy()
             .clickable(onClickLabel = "Choose Persona", role = Role.Button) { onSelectClick() },
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
@@ -1393,41 +1338,16 @@ fun PersonaSelectionView(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
+    val room = pagePadding(0.dp, 4.dp)
+    Column(Modifier.fillMaxSize().padding(top = room.calculateTopPadding())) {
         if (hint != null) {
-            Text(hint, color = TextSecondary, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(bottom = 12.dp))
+            Text(hint, color = TextSecondary, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         }
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Search", color = TextSecondary) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
-            trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
-                    }
-                }
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = SurfaceCard,
-                unfocusedContainerColor = SurfaceCard,
-                focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedBorderColor = HairlineStrong
-            ),
-            shape = RoundedCornerShape(8.dp),
-            singleLine = true
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
+        GlassSearchField(searchQuery, { searchQuery = it })
 
         androidx.compose.foundation.lazy.LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             items(allArcana) { arcana ->
@@ -1440,9 +1360,8 @@ fun PersonaSelectionView(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
-
         LazyColumn(
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = room.calculateBottomPadding()),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxSize()
         ) {
@@ -1450,10 +1369,11 @@ fun PersonaSelectionView(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .springy()
                         .clickable(role = Role.Button) { onPersonaSelected(persona) },
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass),
                     shape = RoundedCornerShape(8.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+                    border = CardRim
                 ) {
                     Row(
                         modifier = Modifier
@@ -1494,7 +1414,7 @@ fun FusionTypeSelectionView(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(pagePadding()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1507,8 +1427,9 @@ fun FusionTypeSelectionView(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
+                .springy()
                 .clickable(role = Role.Button) { onTypeSelected(FusionType.NORMAL) },
-            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+            colors = CardDefaults.cardColors(containerColor = CardGlass),
             shape = RoundedCornerShape(12.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
         ) {
@@ -1521,10 +1442,11 @@ fun FusionTypeSelectionView(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
+                .springy()
                 .clickable(role = Role.Button) { onTypeSelected(FusionType.TRIPLE) },
-            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+            colors = CardDefaults.cardColors(containerColor = CardGlass),
             shape = RoundedCornerShape(12.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+            border = CardRim
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text("Triangle / Triple Fusion", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = TextPrimary)
@@ -1552,9 +1474,8 @@ fun FusionResultsView(
     }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -1669,7 +1590,7 @@ fun FusionResultsView(
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Box(modifier = Modifier.padding(28.dp), contentAlignment = Alignment.Center) {
@@ -1714,7 +1635,7 @@ fun FusionRecipeCard(
 ) {
     val cost = viewModel.getRecipeCost(recipe)
     Card(
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(8.dp),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
@@ -1853,8 +1774,9 @@ fun PersonaPickerDialog(
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .springy()
                                 .clickable(role = Role.Button) { onPersonaSelected(persona) },
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                             shape = RoundedCornerShape(8.dp)
                         ) {
                             Row(
@@ -1938,17 +1860,16 @@ fun FusionTreeView(
     val flattened = remember(root) { root?.let { flattenTree(it) } ?: emptyList() }
 
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(8.dp),
-                color = SurfaceCard,
-                border = BorderStroke(1.dp, Hairline)
+                color = CardGlass,
+                border = CardRim
             ) {
                 Row(
                     modifier = Modifier
@@ -2017,7 +1938,7 @@ fun FusionTreeView(
                         .clickable(role = Role.Button) { onPersonaDetailClick(node.persona.name) }
                         .semantics { if (entry.depth > 0) stateDescription = "Ingredient, step ${entry.depth} below the target" },
                     shape = RoundedCornerShape(8.dp),
-                    color = SurfaceCard,
+                    color = CardGlass,
                     border = BorderStroke(
                         1.dp,
                         when {
@@ -2085,7 +2006,7 @@ fun FusionTreeView(
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
                                 color = SurfaceRaised,
-                                border = BorderStroke(1.dp, Hairline),
+                                border = CardRim,
                                 modifier = Modifier
                                     .minimumInteractiveComponentSize()
                                     .clickable(onClickLabel = "Use another recipe", role = Role.Button) {

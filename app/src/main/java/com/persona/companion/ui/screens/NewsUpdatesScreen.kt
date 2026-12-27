@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Newspaper
@@ -22,6 +21,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.NewsUpdate
 import com.persona.companion.ui.components.asHeading
@@ -49,22 +52,17 @@ fun NewsUpdatesScreen(
             .filter { it.gameId == gameId }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = accentColor,
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text("News & Game Updates", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
         }
     ) { padding ->
@@ -92,10 +90,8 @@ fun NewsUpdatesScreen(
             }
         } else {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = pagePadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
@@ -121,7 +117,7 @@ fun NewsUpdateCard(item: NewsUpdate, accentColor: Color) {
 
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         modifier = Modifier
             .fillMaxWidth()
             .expandable(expanded) { expanded = !expanded }

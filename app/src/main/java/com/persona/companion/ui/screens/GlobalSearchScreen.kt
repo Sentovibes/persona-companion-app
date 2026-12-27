@@ -1,5 +1,7 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
+import com.persona.companion.ui.components.tapped
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,8 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
@@ -29,6 +29,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.SearchCategory
 import com.persona.companion.models.SearchResultItem
@@ -51,21 +56,16 @@ fun GlobalSearchScreen(
     val saveReveal = com.persona.companion.ui.components.rememberSpoilerRevealer()
     val spoilerGuard = rememberSpoilerGuard()
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Search Everything", color = TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = { navController.popBackStack() },
                 actions = {
                     // Anti-spoiler quick switch button
                     IconToggleButton(
                         checked = state.isNoSpoilersMode,
-                        onCheckedChange = { vm.toggleNoSpoilersMode() }
+                        onCheckedChange = tapped { vm.toggleNoSpoilersMode() }
                     ) {
                         Icon(
                             imageVector = if (state.isNoSpoilersMode) Icons.Default.VisibilityOff else Icons.Default.Visibility,
@@ -73,62 +73,9 @@ fun GlobalSearchScreen(
                             tint = if (state.isNoSpoilersMode) Color(0xFFE57373) else TextSecondary
                         )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Search Input Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SurfaceCard)
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = null,
-                    tint = TextSecondary,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                TextField(
-                    value = state.query,
-                    onValueChange = vm::onQueryChange,
-                    placeholder = { Text("Search", color = TextDisabled, fontSize = 14.sp) },
-                    modifier = Modifier.weight(1f),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                        focusedTextColor = TextPrimary,
-                        unfocusedTextColor = TextPrimary
-                    ),
-                    singleLine = true
-                )
-                if (state.query.isNotEmpty()) {
-                    IconButton(
-                        onClick = { vm.onQueryChange("") }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = "Clear search",
-                            tint = TextSecondary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
                 }
-            }
-
+            )
+            GlassSearchField(state.query, vm::onQueryChange)
             // Game Filter Chips
             Row(
                 modifier = Modifier
@@ -202,12 +149,15 @@ fun GlobalSearchScreen(
                     )
                 }
             }
-
+        }
+    ) { padding ->
+        Box(Modifier.fillMaxSize()) {
             // Results List
             if (state.query.isBlank()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .padding(padding)
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -228,13 +178,14 @@ fun GlobalSearchScreen(
                     }
                 }
             } else if (state.results.isEmpty() && state.isLoading) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = AccentBrass)
                 }
             } else if (state.results.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .padding(padding)
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -242,11 +193,9 @@ fun GlobalSearchScreen(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(vertical = 12.dp)
+                    contentPadding = pagePadding(top = 8.dp, bottom = 12.dp)
                 ) {
                     // No key: several enemies share a name
                     items(state.results) { item ->
@@ -300,8 +249,8 @@ private fun SearchResultCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCard)
+            .springy()
+            .frostedCard(8.dp)
             .clickable(onClickLabel = if (isConcealed) "Reveal spoiler" else null, role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -418,7 +367,7 @@ private fun FilterChipTag(
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) TextPrimary.copy(alpha = 0.2f) else SurfaceCard)
+            .background(if (selected) TextPrimary.copy(alpha = 0.2f) else CardGlass)
             .choice(selected, onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {

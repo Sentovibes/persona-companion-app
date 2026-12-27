@@ -1,5 +1,9 @@
 package com.persona.companion.ui.screens
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
+import com.persona.companion.ui.components.springy
+import com.persona.companion.ui.components.tapped
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,15 +12,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.ui.draw.alpha
@@ -33,6 +34,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.models.SocialLink
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadEnter
@@ -86,10 +92,9 @@ fun SocialLinksScreen(
         viewModel.loadSocialLinks(gameId)
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text(
@@ -106,56 +111,12 @@ fun SocialLinksScreen(
                         )
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
+            GlassSearchField(searchQuery, { searchQuery = it })
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Search Bar
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                placeholder = {
-                    Text(
-                        "Search",
-                        color = TextSecondary,
-                        fontSize = 14.sp
-                    )
-                },
-                leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary)
-                },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear search", tint = TextSecondary)
-                        }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(8.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SurfaceCard,
-                    unfocusedContainerColor = SurfaceCard,
-                    focusedBorderColor = themeColor,
-                    unfocusedBorderColor = HairlineStrong,
-                    focusedTextColor = TextPrimary,
-                    unfocusedTextColor = TextPrimary
-                )
-            )
-
+        Box(Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     isLoading -> {
@@ -272,7 +233,7 @@ private fun SocialLinksList(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        contentPadding = pagePadding(top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (!searchActive) item(key = "your_stats") { com.persona.companion.ui.components.YourStatsCard(gameId, statCheck) }
@@ -440,10 +401,11 @@ private fun SocialLinkCard(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
+                .springy()
                 .clickable(onClickLabel = "Reveal spoiler", role = Role.Button, onClick = onReveal),
-            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+            colors = CardDefaults.cardColors(containerColor = CardGlass),
             shape = RoundedCornerShape(8.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+            border = CardRim
         ) {
             Row(
                 modifier = Modifier
@@ -502,13 +464,15 @@ private fun SocialLinkCard(
         else -> HairlineSoft
     }
 
+    val touch = remember { MutableInteractionSource() }
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .alpha(if (isMaxed && !isPinned) 0.82f else 1f)
             .dpadEnter()
-            .clickable(role = Role.Button, onClick = onClick),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+            .springy(touch)
+            .clickable(touch, LocalIndication.current, role = Role.Button, onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(8.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, borderColor)
     ) {
@@ -625,7 +589,7 @@ private fun SocialLinkCard(
             ) {
                 IconToggleButton(
                     checked = isPinned,
-                    onCheckedChange = { onTogglePin() },
+                    onCheckedChange = tapped { onTogglePin() },
                     modifier = Modifier.minimumInteractiveComponentSize().size(36.dp)
                 ) {
                     Icon(
@@ -638,7 +602,7 @@ private fun SocialLinkCard(
 
                 IconToggleButton(
                     checked = isMaxed,
-                    onCheckedChange = { onToggleMax() },
+                    onCheckedChange = tapped { onToggleMax() },
                     modifier = Modifier.minimumInteractiveComponentSize().size(36.dp)
                 ) {
                     Icon(

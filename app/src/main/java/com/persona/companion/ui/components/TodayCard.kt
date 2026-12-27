@@ -82,7 +82,7 @@ fun TodayCard(
 
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
+        color = CardGlass,
         border = BorderStroke(1.dp, if (isSavedDay) accentColor else HairlineStrong),
         modifier = Modifier.fillMaxWidth()
     ) {

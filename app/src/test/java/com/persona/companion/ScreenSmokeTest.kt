@@ -266,7 +266,9 @@ class ScreenSmokeTest {
         waitForText("1 of 101 done")
         open(Screen.RequestList.createRoute("p3", "p3r"))
         compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription(first).fetchSemanticsNodes().isNotEmpty() }
-        // Episode Aigis has a request with the same name, which stays open
+        // Episode Aigis has a request with the same name, further down the list, which stays open
+        compose.onNode(hasSetTextAction()).performTextInput("Muscle Drink")
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription(first).fetchSemanticsNodes().size == 2 }
         compose.onAllNodesWithContentDescription(first)[0].assertIsOn()
         compose.onAllNodesWithContentDescription(first)[1].assertIsOff()
         // Margaret's are ranks of her link

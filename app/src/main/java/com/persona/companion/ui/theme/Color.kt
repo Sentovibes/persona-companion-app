@@ -17,12 +17,13 @@ val Background   = Color(0xFF0D0D12)
 val Surface      = Color(0xFF14141B)
 val SurfaceCard  = Color(0xFF1B1B24)
 val SurfaceRaised = Color(0xFF23232E)
+val CardGlass    = Color(0x8C2C2C3A)  // Frosted: the page light shows through
 val Divider      = Color(0xFF262632)
 
 // ── Text ─────────────────────────────────────────────────────────────────────
 val TextPrimary   = Color(0xFFECECF1)
-val TextSecondary = Color(0xFF9C9CAD)
-val TextDisabled  = Color(0xFF8A8A9B)
+val TextSecondary = Color(0xFFABABBB)
+val TextDisabled  = Color(0xFF9E9EAE)
 
 // ── Semantic ─────────────────────────────────────────────────────────────────
 val TagFire      = Color(0xFFE64A19)

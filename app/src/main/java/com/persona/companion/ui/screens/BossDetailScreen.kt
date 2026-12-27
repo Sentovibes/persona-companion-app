@@ -1,12 +1,10 @@
 package com.persona.companion.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MilitaryTech
 import androidx.compose.material.icons.filled.Shield
@@ -20,6 +18,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.BossGuideItem
 import com.persona.companion.ui.components.AffinityTextChips
@@ -48,25 +49,12 @@ fun BossDetailScreen(
             ?.find { it.name.equals(bossName, ignoreCase = true) }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = accentColor,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = bossName,
-                        color = TextPrimary,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.asHeading()
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+            GlassTopBar(
+                title = { com.persona.companion.ui.components.GlassTitle(bossName) },
+                onBack = onBack
             )
         }
     ) { padding ->
@@ -84,16 +72,15 @@ fun BossDetailScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(padding)
-                    .background(Background)
                     .verticalScroll(scrollState)
+                    .padding(padding)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 // Main Header Info Card
                 Card(
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     modifier = Modifier.fillMaxWidth().dpadStop()
                     ) {
                     Column(
@@ -148,7 +135,7 @@ fun BossDetailScreen(
                     Card(
                         modifier = Modifier.weight(1f).dpadStop(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard)
+                        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -173,7 +160,7 @@ fun BossDetailScreen(
                     Card(
                         modifier = Modifier.weight(1f).dpadStop(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard)
+                        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -207,7 +194,7 @@ fun BossDetailScreen(
                 // Recommended Party Card
                 Card(
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     modifier = Modifier.fillMaxWidth().dpadStop()
                     ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -237,7 +224,7 @@ fun BossDetailScreen(
                 // Strategy Card (The Article Content)
                 Card(
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     modifier = Modifier.fillMaxWidth().dpadStop()
                     ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -263,7 +250,7 @@ fun BossDetailScreen(
                 // Build Preparation Card
                 Card(
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                    colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                     modifier = Modifier.fillMaxWidth().dpadStop()
                     ) {
                     Column(modifier = Modifier.padding(16.dp)) {

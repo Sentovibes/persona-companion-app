@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -26,6 +25,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.choice
@@ -322,30 +325,22 @@ fun NegotiationGuideScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text(pageTitle, color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (seriesId == "p5") {
@@ -380,7 +375,7 @@ fun NegotiationGuideScreen(
                     }
                     item {
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.border(1.dp, AccentBrass.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                         ) {
@@ -436,8 +431,8 @@ fun NegotiationGuideScreen(
                             }
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = SurfaceCard,
-                            unfocusedContainerColor = SurfaceCard,
+                            focusedContainerColor = CardGlass,
+                            unfocusedContainerColor = CardGlass,
                             focusedBorderColor = accentColor,
                             unfocusedBorderColor = HairlineStrong
                         ),
@@ -448,7 +443,7 @@ fun NegotiationGuideScreen(
 
                 items(filteredShadows) { shadow ->
                     Card(
-                        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -494,7 +489,7 @@ fun NegotiationGuideScreen(
                     item { Text(title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading()) }
                     items(rows) { (name, text) ->
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier.fillMaxWidth().dpadStop().readAsOne()
                         ) {
@@ -524,7 +519,7 @@ fun NegotiationGuideScreen(
                                 selectedContainerColor = accentColor,
                                 selectedLabelColor = accentColor.onColor(),
                                 selectedLeadingIconColor = accentColor.onColor(),
-                                containerColor = SurfaceCard,
+                                containerColor = CardGlass,
                                 labelColor = TextSecondary
                             )
                         )
@@ -537,7 +532,7 @@ fun NegotiationGuideScreen(
                                 selectedContainerColor = accentColor,
                                 selectedLabelColor = accentColor.onColor(),
                                 selectedLeadingIconColor = accentColor.onColor(),
-                                containerColor = SurfaceCard,
+                                containerColor = CardGlass,
                                 labelColor = TextSecondary
                             )
                         )
@@ -550,7 +545,7 @@ fun NegotiationGuideScreen(
                                 selectedContainerColor = accentColor,
                                 selectedLabelColor = accentColor.onColor(),
                                 selectedLeadingIconColor = accentColor.onColor(),
-                                containerColor = SurfaceCard,
+                                containerColor = CardGlass,
                                 labelColor = TextSecondary
                             )
                         )
@@ -573,8 +568,8 @@ fun NegotiationGuideScreen(
                             }
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = SurfaceCard,
-                            unfocusedContainerColor = SurfaceCard,
+                            focusedContainerColor = CardGlass,
+                            unfocusedContainerColor = CardGlass,
                             focusedBorderColor = accentColor,
                             unfocusedBorderColor = HairlineStrong
                         ),
@@ -612,7 +607,7 @@ fun NegotiationGuideScreen(
                                             if (isSelected) accentColor else Hairline,
                                             RoundedCornerShape(8.dp)
                                         ),
-                                    color = if (isSelected) accentColor else SurfaceCard
+                                    color = if (isSelected) accentColor else CardGlass
                                 ) {
                                     val rankText = when (r.rank) {
                                         11 -> "Rank J"
@@ -636,7 +631,7 @@ fun NegotiationGuideScreen(
                     if (currentRankDetail != null) {
                         item {
                             Card(
-                                colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                                colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -754,7 +749,7 @@ fun NegotiationGuideScreen(
                                             if (isSelected) accentColor else Hairline,
                                             RoundedCornerShape(8.dp)
                                         ),
-                                    color = if (isSelected) accentColor else SurfaceCard
+                                    color = if (isSelected) accentColor else CardGlass
                                 ) {
                                     Text(
                                         text = dg.dungeon.substringBefore("(").trim(),
@@ -788,7 +783,7 @@ fun NegotiationGuideScreen(
 
                         items(filteredPersonas) { p ->
                             Card(
-                                colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                                colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -857,7 +852,7 @@ fun NegotiationGuideScreen(
                     // TAB 2: Major Arcana Cards
                     items(filteredMajorCards) { card ->
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -897,7 +892,7 @@ private fun PersonalityCard(
     color: Color
 ) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()

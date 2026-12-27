@@ -86,8 +86,7 @@ fun TodayWidgetSettings() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .background(SurfaceCard)
+                .frostedCard(8.dp)
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -115,8 +114,7 @@ fun TodayWidgetSettings() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .background(SurfaceCard)
+                .frostedCard(8.dp)
         ) {
             Row(
                 modifier = Modifier

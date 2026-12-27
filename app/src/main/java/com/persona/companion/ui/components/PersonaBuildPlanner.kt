@@ -61,7 +61,7 @@ fun PersonaBuildPlanner(
 
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth().dpadStop()
     ) {

@@ -46,8 +46,8 @@ fun MonthCalendar(
 ) {
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, Hairline),
+        color = CardGlass,
+        border = CardRim,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -150,7 +150,7 @@ private fun DayCell(
         color = when {
             isToday -> accentColor.copy(alpha = 0.22f)
             cell.planned != null && !isDimmed -> SurfaceRaised
-            else -> SurfaceCard
+            else -> Color.Transparent
         },
         border = when {
             isToday -> BorderStroke(2.dp, accentColor)

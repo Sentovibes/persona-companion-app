@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -7,10 +8,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,6 +23,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.QuestGuideItem
 import com.persona.companion.ui.components.asHeading
@@ -85,10 +89,9 @@ fun QuestGuideScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text(headerTitle, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
@@ -96,45 +99,15 @@ fun QuestGuideScreen(
                         Text(if (requestOf.isEmpty()) title else "$title, $done of ${quests.size} done", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
+            GlassSearchField(searchQuery, { searchQuery = it })
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Search Bar
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                placeholder = { Text("Search", color = TextSecondary) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
-                singleLine = true,
-                shape = RoundedCornerShape(8.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = accentColor,
-                    unfocusedBorderColor = Divider,
-                    focusedTextColor = TextPrimary,
-                    unfocusedTextColor = TextPrimary,
-                    cursorColor = accentColor
-                )
-            )
-
+        Box(Modifier.fillMaxSize()) {
             if (filteredQuests.isEmpty()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .weight(1f),
+                    modifier = Modifier.fillMaxSize().padding(padding),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -145,10 +118,8 @@ fun QuestGuideScreen(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .weight(1f)
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = pagePadding(top = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(filteredQuests, key = { "${it.id}_${it.title}" }) { quest ->
@@ -173,7 +144,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color, done: Boolean? = n
 
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         modifier = Modifier
             .fillMaxWidth()
             .expandable(expanded) { expanded = !expanded }
@@ -213,7 +184,7 @@ fun QuestGuideCard(quest: QuestGuideItem, accentColor: Color, done: Boolean? = n
 
                 if (done != null) Checkbox(
                     checked = done,
-                    onCheckedChange = onDone,
+                    onCheckedChange = tapped(onDone),
                     modifier = Modifier.semantics { contentDescription = "${quest.title} done" },
                     colors = CheckboxDefaults.colors(checkedColor = accentColor, uncheckedColor = TextSecondary, checkmarkColor = accentColor.onColor())
                 )

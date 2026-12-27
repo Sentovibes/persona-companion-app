@@ -52,7 +52,7 @@ fun BossTeamPlanner(
     }
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth().dpadStop()
     ) {
@@ -138,7 +138,7 @@ fun TeamPlan(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.asHeading()
         )
-        EpisodeSwitch(gameId, accentColor)
+        EpisodeSwitch(gameId, inset = 0.dp)
         LevelRow(level, targetLevel, target, accentColor) { new ->
             level = new
             userPrefs.setSkillPlannerLevel(levelKey, new)

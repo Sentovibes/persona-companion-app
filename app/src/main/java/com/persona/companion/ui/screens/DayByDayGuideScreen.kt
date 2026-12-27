@@ -1,5 +1,7 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
+import com.persona.companion.ui.components.tapped
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -11,7 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
@@ -37,6 +38,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.models.DayGuideDay
@@ -214,55 +219,18 @@ fun DayByDayGuideScreen(
         pickedMonth = null
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text("Day-by-Day Guide", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(SeriesData.findGame(seriesId, gameId)?.title ?: "", color = TextSecondary, fontSize = 12.sp)
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
-        }
-    ) { padding ->
-        if (content == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = accentColor)
-            }
-            return@Scaffold
-        }
-        if (months.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("No calendar guide available for this game yet", color = TextSecondary, fontSize = 15.sp)
-            }
-            return@Scaffold
-        }
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Month selector
-            Row(
+            if (content != null && months.isNotEmpty()) Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .horizontalScroll(rememberScrollState())
@@ -274,7 +242,7 @@ fun DayByDayGuideScreen(
                     val selected = index == selectedMonthIndex
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = if (selected) accentColor.copy(alpha = 0.2f) else SurfaceCard,
+                        color = if (selected) accentColor.copy(alpha = 0.2f) else CardGlass,
                         border = BorderStroke(1.dp, if (selected) accentColor else HairlineSoft),
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
@@ -293,7 +261,32 @@ fun DayByDayGuideScreen(
                     }
                 }
             }
+        }
+    ) { padding ->
+        if (content == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = accentColor)
+            }
+            return@GlassScaffold
+        }
+        if (months.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("No calendar guide available for this game yet", color = TextSecondary, fontSize = 15.sp)
+            }
+            return@GlassScaffold
+        }
 
+        Box(Modifier.fillMaxSize()) {
             selectedMonth?.let { month ->
                 val dayKeys = remember(gameId, month) {
                     month.days.associateWith { d -> DayPlanner.dayKey(gameId, d.date) }
@@ -315,9 +308,8 @@ fun DayByDayGuideScreen(
 
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = pagePadding(top = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     viewedDay?.let { day ->
@@ -375,8 +367,8 @@ fun DayByDayGuideScreen(
                     item {
                         Card(
                             shape = RoundedCornerShape(8.dp),
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-                            border = BorderStroke(1.dp, Hairline),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass),
+                            border = CardRim,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
@@ -523,7 +515,7 @@ private fun DayGuideCard(
 
     Card(
         shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         border = BorderStroke(
             1.dp,
             when {
@@ -536,6 +528,7 @@ private fun DayGuideCard(
             .fillMaxWidth()
             .alpha(if (isCompleted) 0.82f else 1f)
             .dpadEnter()
+            .springy()
             .clickable(onClickLabel = "Open day", role = Role.Button, onClick = onOpen)
     ) {
         Row(
@@ -605,7 +598,7 @@ private fun DayGuideCard(
 
             IconToggleButton(
                 checked = isCompleted,
-                onCheckedChange = { onToggleComplete() },
+                onCheckedChange = tapped { onToggleComplete() },
                 modifier = Modifier.minimumInteractiveComponentSize().size(40.dp)
             ) {
                 Icon(

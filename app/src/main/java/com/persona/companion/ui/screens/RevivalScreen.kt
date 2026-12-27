@@ -5,14 +5,16 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadStop
 import com.persona.companion.ui.components.readAsOne
@@ -71,25 +73,18 @@ private val REVIVAL_SECTIONS = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RevivalScreen(onBack: () -> Unit) {
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = Persona4Yellow,
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Persona 4 Revival", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
@@ -124,8 +119,7 @@ private fun RevivalCard(section: RevivalSection) {
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop()
-            .clip(RoundedCornerShape(8.dp))
-            .background(SurfaceCard)
+            .frostedCard(8.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {

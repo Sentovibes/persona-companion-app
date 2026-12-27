@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -9,10 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +22,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.models.Skill
 import com.persona.companion.ui.components.announceChanges
 import com.persona.companion.ui.components.asHeading
@@ -81,54 +85,26 @@ fun SkillListScreen(
             .mapValues { (_, list) -> list.sortedBy { it.name } }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Skills, $gameName", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
+            GlassSearchField(searchQuery, { searchQuery = it })
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                placeholder = { Text("Search", color = TextSecondary) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = AccentBrass,
-                    unfocusedBorderColor = Divider,
-                    focusedTextColor = TextPrimary,
-                    unfocusedTextColor = TextPrimary,
-                    cursorColor = AccentBrass
-                ),
-                shape = RoundedCornerShape(8.dp),
-                singleLine = true
-            )
-
+        Box(Modifier.fillMaxSize()) {
             when {
-                isLoading -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                isLoading -> Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = AccentBrass)
                 }
-                groups.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                groups.isEmpty() -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     Text("No skills found", color = TextSecondary, modifier = Modifier.announceChanges())
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    contentPadding = pagePadding(top = 0.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     groups.forEach { (element, list) ->
@@ -182,10 +158,10 @@ private fun ElementHeading(element: String) {
 @Composable
 private fun SkillRow(skill: Skill, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().springy(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Row(
             modifier = Modifier
@@ -317,7 +293,7 @@ private fun SkillDetailSheet(
                     onClick = { onFindRoute(skill.name) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(1.dp, Hairline)
+                    border = CardRim
                 ) {
                     Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = AccentBrass, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
@@ -333,8 +309,8 @@ private fun DetailCard(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }

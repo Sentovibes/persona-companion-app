@@ -35,7 +35,10 @@ class RequestViewModel(application: Application) : AndroidViewModel(application)
             else repository.getRequests(gameId)
         },
         prefs.getSettingsFlow()
-    ) { requests, settings -> requests.filter { settings.showEpisodeAigis || it.episodeAigis != true } }
+    ) { requests, settings ->
+        // Both stories number their requests from 1, so without this they come mixed
+        requests.filter { settings.showEpisodeAigis || it.episodeAigis != true }.sortedBy { it.episodeAigis == true }
+    }
 
     /** Done and total, whatever the search says. */
     val progress: StateFlow<Pair<Int, Int>> = shown.map { list -> list.count { it.isCompleted } to list.size }

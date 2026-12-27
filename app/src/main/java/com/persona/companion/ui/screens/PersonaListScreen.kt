@@ -1,5 +1,9 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
+import com.persona.companion.ui.components.tapped
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -8,17 +12,13 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -27,6 +27,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.ui.components.EpisodeSwitch
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.Persona
@@ -67,45 +74,20 @@ fun PersonaListScreen(
         vm.load(game.dataPath, game.aigisDataPath, seriesId, gameId)
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("${game.title} Personas", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = { navController.popBackStack() },
                 actions = {
                     com.persona.companion.ui.components.FilterButton(state.filters.activeCount) { showFilterSheet = true }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
+            GlassSearchField(state.query, vm::onQueryChange)
+            EpisodeSwitch(gameId)
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            // Search bar
-            SearchBar(
-                query         = state.query,
-                onQueryChange = vm::onQueryChange,
-                accentColor   = series.color
-            )
-
-            EpisodeSwitch(gameId, series.color)
-
-            // Sort options
-            SortBar(
-                currentSort = state.sortBy,
-                statSort = state.statSort,
-                onSortChange = vm::setSortOption,
-                accentColor = series.color
-            )
-
+        Box(Modifier.fillMaxSize()) {
             // Compendium registration progress & quick filter
             val totalCount = state.personas.size
             val ownedCount = remember(state.personas, ownedPersonas, seriesId, gameId) {
@@ -141,45 +123,54 @@ fun PersonaListScreen(
                 }
             }
 
-            if (totalCount > 0 && !state.isLoading) {
-                FlowRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "$ownedCount / $totalCount Registered",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (ownedCount == totalCount) AccentGreen.readable() else TextSecondary,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.align(Alignment.CenterVertically).announceChanges()
+            // Sorting and the compendium count scroll away with the list
+            val controls: @Composable () -> Unit = {
+                Column {
+                    val sorts = com.persona.companion.ui.viewmodels.SortOption.values()
+                    GlassTabs(
+                        sorts.map { GlassTab(it.name.lowercase().replaceFirstChar(Char::uppercase)) },
+                        if (state.statSort) -1 else state.sortBy.ordinal, { vm.setSortOption(sorts[it]) }, inset = 0.dp
                     )
-                    FlowRow(
-                        modifier = Modifier.selectableGroup(),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing", "ULTIMATES" to "Ultimates")
-                            .filter { !isAigis || it.first != "ULTIMATES" }.forEach { (key, label) ->
-                            val selected = activeFilter == key
-                            Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = if (selected) series.color.copy(alpha = 0.2f) else SurfaceCard,
-                                border = BorderStroke(
-                                    1.dp,
-                                    if (selected) series.color.copy(alpha = 0.6f) else HairlineSoft
-                                ),
-                                modifier = Modifier
-                                    .minimumInteractiveComponentSize()
-                                    .choice(selected) { ownershipFilter = key }
+                    if (totalCount > 0) {
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = "$ownedCount / $totalCount Registered",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (ownedCount == totalCount) AccentGreen.readable() else TextSecondary,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.align(Alignment.CenterVertically).announceChanges()
+                            )
+                            FlowRow(
+                                modifier = Modifier.selectableGroup(),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(
-                                    text = label,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (selected) series.color.readable() else TextSecondary,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
+                                listOf("ALL" to "All", "OWNED" to "Owned", "MISSING" to "Missing", "ULTIMATES" to "Ultimates")
+                                    .filter { !isAigis || it.first != "ULTIMATES" }.forEach { (key, label) ->
+                                    val selected = activeFilter == key
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = if (selected) series.color.copy(alpha = 0.2f) else CardGlass,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (selected) series.color.copy(alpha = 0.6f) else HairlineSoft
+                                        ),
+                                        modifier = Modifier
+                                            .minimumInteractiveComponentSize()
+                                            .choice(selected) { ownershipFilter = key }
+                                    ) {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (selected) series.color.readable() else TextSecondary,
+                                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -188,40 +179,36 @@ fun PersonaListScreen(
 
             when {
                 state.isLoading -> {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(color = series.color)
-                    }
-                }
-                displayedPersonas.isEmpty() -> {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(16.dp)) {
-                            Text(
-                                text = when {
-                                    state.filtered.isEmpty() -> "No Personas found"
-                                    activeFilter == "OWNED" -> "No Personas registered yet"
-                                    activeFilter == "MISSING" -> "Every Persona here is registered"
-                                    else -> "No Personas found"
-                                },
-                                color = TextSecondary
-                            )
-                            val errorMsg = state.errorMessage
-                            if (errorMsg != null) {
-                                Spacer(Modifier.height(8.dp))
-                                Text(errorMsg, color = AccentRed.readable(), style = MaterialTheme.typography.bodySmall)
-                            }
-                        }
                     }
                 }
                 else -> {
                     // Display personas based on sort option
                     LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .imePadding()
-                            .padding(horizontal = 16.dp),
+                        modifier = Modifier.fillMaxSize().imePadding(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
-                        contentPadding = PaddingValues(vertical = 12.dp)
+                        contentPadding = pagePadding(top = 4.dp, bottom = 12.dp)
                     ) {
+                        item(key = "controls") { controls() }
+                        if (displayedPersonas.isEmpty()) item(key = "none") {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp)) {
+                                Text(
+                                    text = when {
+                                        state.filtered.isEmpty() -> "No Personas found"
+                                        activeFilter == "OWNED" -> "No Personas registered yet"
+                                        activeFilter == "MISSING" -> "Every Persona here is registered"
+                                        else -> "No Personas found"
+                                    },
+                                    color = TextSecondary
+                                )
+                                val errorMsg = state.errorMessage
+                                if (errorMsg != null) {
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(errorMsg, color = AccentRed.readable(), style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
                         when (if (state.statSort) com.persona.companion.ui.viewmodels.SortOption.LEVEL else state.sortBy) {
                             com.persona.companion.ui.viewmodels.SortOption.ARCANA -> {
                                 // Group by arcana
@@ -303,35 +290,6 @@ fun PersonaListScreen(
 }
 
 @Composable
-private fun SearchBar(query: String, onQueryChange: (String) -> Unit, accentColor: Color) {
-    OutlinedTextField(
-        value         = query,
-        onValueChange = onQueryChange,
-        modifier      = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        placeholder   = { Text("Search", color = TextDisabled) },
-        leadingIcon   = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
-        trailingIcon  = {
-            if (query.isNotBlank()) {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
-                }
-            }
-        },
-        singleLine    = true,
-        shape         = RoundedCornerShape(8.dp),
-        colors        = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor   = accentColor,
-            unfocusedBorderColor = Divider,
-            focusedTextColor     = TextPrimary,
-            unfocusedTextColor   = TextPrimary,
-            cursorColor          = accentColor
-        )
-    )
-}
-
-@Composable
 private fun PersonaRow(
     persona: Persona,
     accentColor: Color,
@@ -346,17 +304,18 @@ private fun PersonaRow(
 ) {
     val shouldLoadImages = rememberShouldLoadImages()
     
+    val touch = remember { MutableInteractionSource() }
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().springy(touch),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .dpadEnter()
-                .clickable(role = Role.Button, onClick = onClick)
+                .clickable(touch, LocalIndication.current, role = Role.Button, onClick = onClick)
                 .padding(horizontal = if (isCompact) 12.dp else 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -437,7 +396,7 @@ private fun PersonaRow(
         }
         IconToggleButton(
             checked = isOwned,
-            onCheckedChange = { onToggleOwned() },
+            onCheckedChange = tapped { onToggleOwned() },
             modifier = Modifier.minimumInteractiveComponentSize().size(32.dp)
         ) {
             Icon(
@@ -451,44 +410,3 @@ private fun PersonaRow(
     }
 }
 
-
-@Composable
-private fun SortBar(
-    currentSort: com.persona.companion.ui.viewmodels.SortOption,
-    statSort: Boolean,
-    onSortChange: (com.persona.companion.ui.viewmodels.SortOption) -> Unit,
-    accentColor: Color
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-        com.persona.companion.ui.viewmodels.SortOption.values().forEach { option ->
-            val isSelected = currentSort == option && !statSort
-            Surface(
-                modifier = Modifier
-                    .weight(1f)
-                    .minimumInteractiveComponentSize()
-                    .clip(RoundedCornerShape(8.dp))
-                    .choice(isSelected) { onSortChange(option) },
-                color = if (isSelected) accentColor.copy(alpha = 0.2f) else SurfaceCard,
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Text(
-                    text = when (option) {
-                        com.persona.companion.ui.viewmodels.SortOption.ARCANA -> "Arcana"
-                        com.persona.companion.ui.viewmodels.SortOption.LEVEL -> "Level"
-                        com.persona.companion.ui.viewmodels.SortOption.NAME -> "Name"
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = if (isSelected) accentColor.readable() else TextSecondary,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 12.dp)
-                )
-            }
-        }
-    }
-}

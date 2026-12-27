@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -9,6 +10,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextAlign
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.frostedCard
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
 import com.persona.companion.data.SeriesData
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.dpadStop
@@ -17,7 +22,6 @@ import com.persona.companion.utils.JsonLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Person
@@ -162,23 +166,12 @@ fun EnemyDetailScreen(
         }
     }
     
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = SeriesData.seriesColor(gameId),
         topBar = {
-            TopAppBar(
-                title = { 
-                    Text(
-                        enemy.name, 
-                        color = TextPrimary,
-                        style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.asHeading()
-                    ) 
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
+            GlassTopBar(
+                title = { com.persona.companion.ui.components.GlassTitle(enemy.name) },
+                onBack = onBack,
                 actions = {
                     IconButton(onClick = {
                         val game = com.persona.companion.data.SeriesData.allSeries
@@ -197,7 +190,7 @@ fun EnemyDetailScreen(
                             tint = TextSecondary
                         )
                     }
-                    IconToggleButton(checked = isFavorite, onCheckedChange = {
+                    IconToggleButton(checked = isFavorite, onCheckedChange = tapped {
                         if (isFavorite) {
                             userPrefs.removeFavoriteEnemy(enemyId)
                         } else {
@@ -211,13 +204,11 @@ fun EnemyDetailScreen(
                             tint = if (isFavorite) AccentRed else TextSecondary
                         )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
         }
     ) { padding ->
         AdaptiveDetailLayout(
-            modifier = Modifier.padding(padding),
             statsContent = {
                 EnemyStatsContent(
                     enemy = enemy, 
@@ -285,8 +276,7 @@ private fun BossHero(enemy: Enemy, gameId: String, onImageClick: () -> Unit) {
                     modifier = Modifier
                         .weight(1f)
                         .readAsOne()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(SurfaceCard)
+                        .frostedCard(8.dp)
                         .padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -316,8 +306,7 @@ private fun EnemyStatsContent(
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -364,7 +353,7 @@ private fun EnemyStatsContent(
     if (!enemy.version.isNullOrEmpty()) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = SurfaceCard)
+            colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim
         ) {
             Text(
                 text = enemy.version,
@@ -599,8 +588,7 @@ private fun EnemyImagePlaceholder(enemy: Enemy, gameId: String) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SurfaceCard),
+                    .frostedCard(12.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -635,8 +623,7 @@ fun SectionCard(
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop()
-            .clip(RoundedCornerShape(12.dp))
-            .background(SurfaceCard)
+            .frostedCard(12.dp)
             .padding(16.dp)
     ) {
         Text(

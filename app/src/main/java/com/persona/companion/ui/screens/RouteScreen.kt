@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.SocialLinkLoader
 import com.persona.companion.data.UserPreferences
@@ -79,7 +80,6 @@ fun rememberRoutePlan(
 fun RouteTab(
     seriesId: String,
     gameId: String,
-    modifier: Modifier,
     onOpenDay: (String) -> Unit,
     onOpenLink: (String) -> Unit
 ) {
@@ -127,13 +127,13 @@ fun RouteTab(
     val c = content
     val p = plan
     if (c != null && c.timeline.isEmpty()) {
-        Box(modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Text("No route can be planned for this game yet.", color = TextSecondary)
         }
         return
     }
     if (c == null || p == null || from == null) {
-        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = accent)
         }
         return
@@ -152,15 +152,15 @@ fun RouteTab(
     val finishes = remember(p) { p.links.sortedBy { l -> l.finish?.let { DayPlanner.ordinal(it) } ?: -1 } }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "summary") {
             val done = p.links.count { it.finish != null }
             Card(
                 shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                colors = CardDefaults.cardColors(containerColor = CardGlass),
                 border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
             ) {

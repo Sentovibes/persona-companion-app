@@ -45,8 +45,8 @@ fun YourStatsCard(gameId: String, check: StatCheck) {
     var open by rememberSaveable(gameId) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        border = BorderStroke(1.dp, Hairline),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
+        border = CardRim,
         shape = RoundedCornerShape(12.dp)
     ) {
         Row(
@@ -101,7 +101,7 @@ fun StatNeedsCard(gameId: String, arcana: String, check: StatCheck) {
     if (needs.isEmpty()) return
     Card(
         modifier = Modifier.fillMaxWidth().dpadStop(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

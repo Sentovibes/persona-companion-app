@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
@@ -8,7 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
@@ -30,6 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.notSpoken
 import com.persona.companion.ui.components.readAsOne
@@ -77,16 +81,12 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = series.color,
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text(game.title, color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = { navController.popBackStack() },
                 // The same two as the home screen, so you need not go back for them
                 actions = {
                     IconButton(onClick = { navController.navigate(Screen.Search.route) }) {
@@ -95,16 +95,13 @@ fun CategoryScreen(navController: NavController, seriesId: String, gameId: Strin
                     IconButton(onClick = { navController.navigate(Screen.Settings.route) }) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings", tint = TextPrimary)
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (totalCount > 0) {
@@ -142,10 +139,10 @@ private fun SectionButton(
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().springy(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Row(
             modifier = Modifier
@@ -160,7 +157,7 @@ private fun SectionButton(
                 modifier = Modifier.size(44.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(section.icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(24.dp))
+                    Icon(section.icon, contentDescription = null, tint = accentColor.readable(), modifier = Modifier.size(24.dp))
                 }
             }
             Spacer(Modifier.width(16.dp))
@@ -193,7 +190,7 @@ fun CampaignProgressCard(
 
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 12.dp)

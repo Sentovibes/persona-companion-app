@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Add
@@ -25,6 +24,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.fusion.BossCounterPlanner
 import com.persona.companion.fusion.BossFight
@@ -85,17 +87,11 @@ fun PartyScreen(seriesId: String, gameId: String, onBack: () -> Unit) {
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text(if (seriesId == "p5") "Phantom Thieves" else "Party", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = onBack
             )
         }
     ) { padding ->
@@ -104,7 +100,7 @@ fun PartyScreen(seriesId: String, gameId: String, onBack: () -> Unit) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = accent)
             }
-            return@Scaffold
+            return@GlassScaffold
         }
         val members = c.guide?.members.orEmpty()
         val shown = remember(members, guard) { members.filterNot { guard.hidesTeammate(gameId, it) } }
@@ -137,8 +133,8 @@ fun PartyScreen(seriesId: String, gameId: String, onBack: () -> Unit) {
         }
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (members.isEmpty()) {
@@ -210,7 +206,7 @@ fun PartyScreen(seriesId: String, gameId: String, onBack: () -> Unit) {
 private fun PartyCard(accent: Color, content: @Composable ColumnScope.() -> Unit) {
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {

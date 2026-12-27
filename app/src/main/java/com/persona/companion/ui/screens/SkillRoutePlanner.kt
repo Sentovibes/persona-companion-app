@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.theme.CardGlass
+import com.persona.companion.ui.components.CardRim
 import com.persona.companion.fusion.RankedSkillRoute
 import com.persona.companion.fusion.SkillPlan
 import com.persona.companion.fusion.SkillRoutePart
@@ -203,9 +206,9 @@ private fun noRouteText(plan: SkillPlan): String {
 private fun PlannerNote(text: String, color: Color) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = SurfaceCard,
+        color = CardGlass,
         shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, Hairline)
+        border = CardRim
     ) {
         Text(text, color = color.readable(), fontSize = 13.sp, modifier = Modifier.padding(12.dp))
     }
@@ -215,9 +218,9 @@ private fun PlannerNote(text: String, color: Color) {
 private fun OwnedOnlyEmpty(plan: SkillPlan) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = SurfaceCard,
+        color = CardGlass,
         shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, Hairline)
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("No route uses only your registered Personas", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -247,10 +250,11 @@ private fun SkillRouteCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .springy()
             .clickable(onClickLabel = "Open ${plan.targetName}", role = Role.Button) { onPersonaClick(plan.targetName) },
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.dp, Hairline)
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -1,5 +1,15 @@
 package com.persona.companion.navigation
 
+import com.persona.companion.ui.components.ScreenWaits
+import com.persona.companion.ui.components.ScreenOpens
+import com.persona.companion.ui.components.ScreenCloses
+import com.persona.companion.ui.components.PartOpens
+import androidx.navigation.NavBackStackEntry
+import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.Modifier
+import androidx.compose.animation.EnterTransition
 import com.persona.companion.ui.components.SectionScaffold
 
 import androidx.compose.runtime.Composable
@@ -191,6 +201,28 @@ sealed class Screen(val route: String) {
 // NavHost
 // ---------------------------------------------------------------------------
 
+/** The screens that share one bottom bar. */
+private val SECTIONS = listOf(
+    setOf(Screen.DayGuide.route, Screen.GameCalendar.route, Screen.ClassroomAnswers.route, Screen.SocialLinks.route),
+    setOf(Screen.PersonaList.route, Screen.Fusion.route, Screen.SkillList.route, Screen.Party.route),
+    setOf(Screen.RequestList.route, Screen.QuestGuide.route),
+    setOf(Screen.EnemyList.route, Screen.BossGuide.route, Screen.Dungeons.route, Screen.NegotiationGuide.route)
+)
+
+private fun staysInSection(from: NavBackStackEntry, to: NavBackStackEntry): Boolean =
+    SECTIONS.any { from.destination.route in it && to.destination.route in it }
+
+/** A quick second tap would land on the screen that is leaving: Back twice would close Home and leave nothing. */
+private fun Modifier.ignoreTouchesWhileMoving(navController: NavController): Modifier = pointerInput(navController) {
+    awaitPointerEventScope {
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            val here = navController.currentBackStackEntry?.lifecycle?.currentState ?: continue
+            if (!here.isAtLeast(Lifecycle.State.RESUMED)) event.changes.forEach { it.consume() }
+        }
+    }
+}
+
 @Composable
 fun NavGraph(navController: NavHostController) {
     val focusManager = LocalFocusManager.current
@@ -207,10 +239,11 @@ fun NavGraph(navController: NavHostController) {
     NavHost(
         navController = navController,
         startDestination = Screen.Home.route,
-        enterTransition = { androidx.compose.animation.EnterTransition.None },
-        exitTransition = { androidx.compose.animation.ExitTransition.None },
-        popEnterTransition = { androidx.compose.animation.EnterTransition.None },
-        popExitTransition = { androidx.compose.animation.ExitTransition.None }
+        modifier = Modifier.ignoreTouchesWhileMoving(navController),
+        enterTransition = { if (staysInSection(initialState, targetState)) PartOpens else ScreenOpens },
+        exitTransition = { ScreenWaits },
+        popEnterTransition = { EnterTransition.None },
+        popExitTransition = { ScreenCloses }
     ) {
 
         composable(Screen.Home.route) {

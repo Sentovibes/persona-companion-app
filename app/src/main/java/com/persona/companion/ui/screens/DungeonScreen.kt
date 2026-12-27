@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -10,7 +11,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.*
@@ -31,6 +31,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.AppPreferences
 import com.persona.companion.data.EpisodeMode
 import com.persona.companion.data.SeriesData
@@ -96,32 +100,26 @@ fun DungeonScreen(
     val open = dungeons.find { it.name == openName && !guard.hidesDungeon(gameId, it) }
     BackHandler(enabled = open != null && openName != initialDungeon) { openName = null }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text(open?.name ?: "Dungeons", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
                         Text(game?.title.orEmpty(), color = TextSecondary, fontSize = 12.sp)
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = { if (open != null) close() else onBack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                onBack = { if (open != null) close() else onBack() }
             )
         }
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             when {
-                content == null -> CircularProgressIndicator(color = accent, modifier = Modifier.padding(48.dp))
+                content == null -> CircularProgressIndicator(color = accent, modifier = Modifier.padding(padding).padding(48.dp))
                 open != null -> DungeonDetail(open, seriesId, gameId, content!!, accent, guard, reveal, onEnemyClick, onPersonaClick)
                 else -> LazyColumn(
                     modifier = Modifier.widthIn(max = 720.dp).fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = pagePadding(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     val row: @Composable (Dungeon) -> Unit = { d ->
@@ -223,7 +221,7 @@ private fun DungeonDetail(
     LazyColumn(
         modifier = Modifier.widthIn(max = 720.dp).fillMaxSize(),
         state = listState,
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "top") {
@@ -344,11 +342,11 @@ private fun StepPanel(
         count(step.puzzles.orEmpty().size, "puzzle"), count(step.loot.orEmpty().size, "item"),
         if (step.rest != null) "rest point" else null
     ).joinToString(", ").replaceFirstChar { it.uppercase() }
-    Surface(shape = RoundedCornerShape(8.dp), color = SurfaceCard, border = BorderStroke(1.dp, Hairline), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(8.dp), color = CardGlass, border = CardRim, modifier = Modifier.fillMaxWidth()) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
-                    checked = done, onCheckedChange = { onTick() },
+                    checked = done, onCheckedChange = tapped { onTick() },
                     colors = CheckboxDefaults.colors(checkedColor = accent, uncheckedColor = TextSecondary),
                     modifier = Modifier.padding(start = 4.dp).semantics { contentDescription = "${step.title} done" }
                 )
@@ -455,9 +453,9 @@ private fun <T> LazyListScope.section(title: String, list: List<T>?, content: @C
 private fun Panel(border: Color = Hairline, onClick: (() -> Unit)? = null, expanded: Boolean? = null, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(8.dp)
     val body: @Composable () -> Unit = { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content) }
-    if (onClick == null) Surface(shape = shape, color = SurfaceCard, border = BorderStroke(1.dp, border), modifier = Modifier.fillMaxWidth(), content = body)
+    if (onClick == null) Surface(shape = shape, color = CardGlass, border = BorderStroke(1.dp, border), modifier = Modifier.fillMaxWidth(), content = body)
     else Surface(
-        onClick = onClick, shape = shape, color = SurfaceCard, border = BorderStroke(1.dp, border),
+        onClick = onClick, shape = shape, color = CardGlass, border = BorderStroke(1.dp, border),
         modifier = Modifier.fillMaxWidth().semantics { if (expanded != null) stateDescription = if (expanded) "Expanded" else "Collapsed" },
         content = body
     )

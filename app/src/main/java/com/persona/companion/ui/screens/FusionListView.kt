@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.EpisodeMode
 import com.persona.companion.data.PlaythroughStore
 import com.persona.companion.data.UserPreferences
@@ -261,7 +263,7 @@ fun FusionListView(
         )
     }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pagePadding(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item(key = "top") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -365,10 +367,10 @@ private fun StepRow(
     title: String, facts: String, wanted: Boolean, done: Boolean, lines: List<Triple<String, String, String>>, notes: List<String>,
     onTick: () -> Unit, onOpen: () -> Unit
 ) {
-    Surface(shape = RoundedCornerShape(8.dp), color = SurfaceCard, border = BorderStroke(1.dp, if (wanted) AccentBrass.copy(alpha = 0.5f) else Hairline), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(8.dp), color = CardGlass, border = BorderStroke(1.dp, if (wanted) AccentBrass.copy(alpha = 0.5f) else Hairline), modifier = Modifier.fillMaxWidth()) {
         Row {
             Checkbox(
-                checked = done, onCheckedChange = { onTick() },
+                checked = done, onCheckedChange = tapped { onTick() },
                 colors = CheckboxDefaults.colors(uncheckedColor = TextSecondary),
                 modifier = Modifier.padding(start = 4.dp).semantics { contentDescription = "$title, done" }
             )

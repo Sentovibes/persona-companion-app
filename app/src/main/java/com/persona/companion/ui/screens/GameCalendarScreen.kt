@@ -10,8 +10,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items as rowItems
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -21,6 +19,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.ui.components.CalendarMarker
@@ -77,43 +80,33 @@ fun GameCalendarScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
             Column {
-                TopAppBar(
+                GlassTopBar(
                     title = { Text("Calendar", color = TextPrimary, modifier = Modifier.asHeading()) },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = TextPrimary)
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                    onBack = onBack
                 )
-                if (hasRoute) TabRow(selectedTabIndex = tab, containerColor = Surface, contentColor = accent.readable()) {
-                    listOf("Months", "Route").forEachIndexed { i, label ->
-                        Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label, fontWeight = FontWeight.SemiBold) })
-                    }
-                }
+                if (hasRoute) GlassTabs(listOf(GlassTab("Months"), GlassTab("Route")), tab, { tab = it })
             }
         }
     ) { padding ->
         if (tab == 1) {
-            RouteTab(seriesId, gameId, Modifier.padding(padding), onOpenDay, onOpenLink)
-            return@Scaffold
+            RouteTab(seriesId, gameId, onOpenDay, onOpenLink)
+            return@GlassScaffold
         }
         val c = content
         if (c == null) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = accent)
             }
-            return@Scaffold
+            return@GlassScaffold
         }
         if (c.months.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(padding).padding(24.dp), contentAlignment = Alignment.Center) {
                 Text("No day guide for this game yet.", color = TextSecondary)
             }
-            return@Scaffold
+            return@GlassScaffold
         }
 
         val summary = remember(c, savedDate) { DayPlanner.calendarSummary(c.timeline, savedDate) }
@@ -133,8 +126,8 @@ fun GameCalendarScreen(
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 340.dp),
             state = gridState,
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -202,7 +195,7 @@ private fun SummaryCard(
 ) {
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {

@@ -1,5 +1,8 @@
 package com.persona.companion.ui.screens
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,6 +36,9 @@ import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.navigation.NavController
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
 import com.persona.companion.R
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.PersonaSeries
@@ -115,10 +121,9 @@ fun HomeScreen(navController: NavController) {
         }
     }
     
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { },
                 actions = {
                     IconButton(onClick = { navController.navigate(Screen.Search.route) }) {
@@ -131,16 +136,15 @@ fun HomeScreen(navController: NavController) {
                     IconButton(onClick = { navController.navigate(Screen.Settings.route) }) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings", tint = TextPrimary)
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Background)
+                }
             )
         }
     ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
                 .verticalScroll(rememberScrollState())
+                .padding(padding)
                 .padding(horizontal = contentPadding, vertical = 12.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -197,9 +201,9 @@ fun HomeScreen(navController: NavController) {
                 if (!isEnemy || !enemyArea.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(16.dp))
                     Surface(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().springy(),
                         shape = RoundedCornerShape(8.dp),
-                        color = SurfaceCard,
+                        color = CardGlass,
                         border = BorderStroke(1.dp, seriesColor.copy(alpha = 0.4f))
                     ) {
                         Row(
@@ -342,14 +346,16 @@ private fun SeriesCard(
         else -> null
     }
 
+    val touch = remember { MutableInteractionSource() }
     Box(
         modifier = modifier
             .heightIn(min = cardHeight)
+            .springy(touch)
             .clip(RoundedCornerShape(12.dp))
             .background(seriesFill(series))
-            .border(1.dp, Hairline, RoundedCornerShape(12.dp))
+            .border(CardRim, RoundedCornerShape(12.dp))
             .dpadEnter(if (deviceType == DeviceType.PHONE) Key.DirectionRight else Key.DirectionDown)
-            .clickable(role = Role.Button, onClick = onSeriesClick),
+            .clickable(touch, LocalIndication.current, role = Role.Button, onClick = onSeriesClick),
         contentAlignment = Alignment.CenterStart
     ) {
         // Chevron icon on right edge
@@ -445,10 +451,10 @@ private fun SeriesCard(
 
 /** Quiet, dark versions of the series colors, for the cards only. */
 private fun seriesFill(series: PersonaSeries): Color = when (series.id) {
-    "p3" -> Color(0xFF16324F)
-    "p4" -> Color(0xFF4A3A0C)
-    "p5" -> Color(0xFF4A1216)
-    else -> SurfaceCard
+    "p3" -> Color(0xCC1A3F66)
+    "p4" -> Color(0xCC5C480F)
+    "p5" -> Color(0xCC5E161B)
+    else -> CardGlass
 }
 
 private fun getGameShortTitle(gameId: String): String = when (gameId) {
@@ -473,10 +479,10 @@ private fun QuickAccessButton(
     val textScale = rememberTextScaleFactor()
     
     Surface(
-        modifier = modifier,
+        modifier = modifier.springy(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Box(
             modifier = Modifier

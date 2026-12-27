@@ -123,8 +123,8 @@ fun PlaythroughsCard(gameId: String, gameTitle: String, modifier: Modifier = Mod
             scope.launch { reload() }
         },
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, Hairline),
+        color = CardGlass,
+        border = CardRim,
         modifier = modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
         Row(
@@ -419,7 +419,7 @@ private fun SlotRow(
 ) {
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
+        color = CardGlass,
         border = BorderStroke(1.dp, if (active) AccentBrass else Hairline),
         modifier = Modifier.fillMaxWidth()
     ) {

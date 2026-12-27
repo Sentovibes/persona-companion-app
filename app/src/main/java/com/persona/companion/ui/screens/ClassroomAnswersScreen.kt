@@ -9,11 +9,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +20,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.models.ClassroomQuestion
 import com.persona.companion.models.CrosswordPuzzle
 import com.persona.companion.models.QuestionType
@@ -60,6 +64,22 @@ fun ClassroomAnswersScreen(
     var crosswords by remember(gameId) { mutableStateOf<List<CrosswordPuzzle>>(emptyList()) }
     var tvQuizzes by remember(gameId) { mutableStateOf<List<TvQuiz>>(emptyList()) }
 
+    var crosswordSearch by remember(gameId) { mutableStateOf("") }
+    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
+    var selectedFilter by remember { mutableStateOf("All") }
+    val availableFilters = remember(classroomData) {
+        buildList {
+            val questions = classroomData?.questions.orEmpty()
+            add("All")
+            if (questions.any { it.type != QuestionType.CLASS }) add("Exams")
+            CLASSROOM_MONTHS.forEach { (label, _) ->
+                if (questions.any { matchesMonthFilter(it, label) }) {
+                    add(label)
+                }
+            }
+        }
+    }
+
     LaunchedEffect(gameId) {
         viewModel.loadClassroomAnswers(gameId)
         if (hasQuizzes) {
@@ -72,11 +92,10 @@ fun ClassroomAnswersScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
             Column {
-                TopAppBar(
+                GlassTopBar(
                     title = {
                         Text(
                             if (hasQuizzes) "Classroom & Quizzes - $gameName" else "Classroom Answers - $gameName",
@@ -84,46 +103,47 @@ fun ClassroomAnswersScreen(
                             modifier = Modifier.asHeading()
                         )
                     },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                    onBack = onBack
                 )
                 if (hasQuizzes) {
-                    TabRow(
-                        selectedTabIndex = if (supportsCrosswords) selectedTab else minOf(selectedTab, 1),
-                        containerColor = Surface,
-                        contentColor = Persona5Red.readable()
+                    // The crosswords sit between the two that both games have
+                    val order = if (supportsCrosswords) listOf(0, 1, 2) else listOf(0, 2)
+                    val tabs = listOf(GlassTab("Classroom"), GlassTab("Crosswords", crosswords.size), GlassTab("TV Quiz", tvQuizzes.size))
+                    GlassTabs(order.map { tabs[it] }, order.indexOf(selectedTab), { selectedTab = order[it] })
+                }
+                if (selectedTab == 1) GlassSearchField(crosswordSearch, { crosswordSearch = it })
+                if (selectedTab == 0 && classroomData != null) {
+                    GlassSearchField(searchQuery, { searchQuery = it })
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Tab(
-                            selected = selectedTab == 0,
-                            onClick = { selectedTab = 0 },
-                            text = { Text("Classroom", fontWeight = FontWeight.SemiBold) }
-                        )
-                        if (supportsCrosswords) Tab(
-                            selected = selectedTab == 1,
-                            onClick = { selectedTab = 1 },
-                            text = { Text("Crosswords (${crosswords.size})", fontWeight = FontWeight.SemiBold) }
-                        )
-                        Tab(
-                            selected = selectedTab == 2,
-                            onClick = { selectedTab = 2 },
-                            text = { Text("TV Quiz (${tvQuizzes.size})", fontWeight = FontWeight.SemiBold) }
-                        )
+                        items(availableFilters) { filter ->
+                            val selected = selectedFilter == filter
+                            FilterChip(
+                                selected = selected,
+                                onClick = { selectedFilter = filter },
+                                label = {
+                                    Text(
+                                        text = filter,
+                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                        fontSize = 12.sp
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = AccentBrass.copy(alpha = 0.2f),
+                                    selectedLabelColor = AccentBrass.readable()
+                                )
+                            )
+                        }
                     }
                 }
             }
         }
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
+        Box(Modifier.fillMaxSize()) {
             if (supportsCrosswords && selectedTab == 1) {
-                CrosswordPuzzlesList(puzzles = crosswords)
+                CrosswordPuzzlesList(crosswords, crosswordSearch)
             } else if (hasQuizzes && selectedTab == 2) {
                 TvQuizList(quizzes = tvQuizzes)
             } else {
@@ -151,7 +171,8 @@ fun ClassroomAnswersScreen(
                     classroomData != null -> {
                         ClassroomQuestionsList(
                             questions = classroomData!!.questions,
-                            initialSearch = initialSearch
+                            searchQuery = searchQuery,
+                            selectedFilter = selectedFilter
                         )
                     }
                 }
@@ -161,8 +182,7 @@ fun ClassroomAnswersScreen(
 }
 
 @Composable
-private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
-    var searchQuery by remember { mutableStateOf("") }
+private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>, searchQuery: String) {
     val filtered = remember(puzzles, searchQuery) {
         val q = searchQuery.trim()
         if (q.isEmpty()) puzzles
@@ -171,32 +191,7 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            placeholder = { Text("Search", color = TextSecondary) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
-            trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
-                    }
-                }
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(8.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Persona5Red,
-                unfocusedBorderColor = Divider,
-                focusedTextColor = TextPrimary,
-                unfocusedTextColor = TextPrimary
-            )
-        )
-
+    Box(Modifier.fillMaxSize()) {
         if (filtered.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("No matching crossword puzzles", color = TextSecondary, style = MaterialTheme.typography.bodyMedium)
@@ -204,7 +199,7 @@ private fun CrosswordPuzzlesList(puzzles: List<CrosswordPuzzle>) {
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = pagePadding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filtered, key = { it.number }) { puzzle ->
@@ -223,8 +218,8 @@ private fun CrosswordPuzzleCard(puzzle: CrosswordPuzzle) {
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop(puzzle.subClues.isEmpty()),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        border = BorderStroke(1.dp, HairlineSoft),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
+        border = CardRim,
         shape = RoundedCornerShape(8.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -354,23 +349,9 @@ private fun matchesMonthFilter(question: ClassroomQuestion, filter: String): Boo
 @Composable
 private fun ClassroomQuestionsList(
     questions: List<ClassroomQuestion>,
-    initialSearch: String? = null
+    searchQuery: String,
+    selectedFilter: String
 ) {
-    var searchQuery by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialSearch.orEmpty()) }
-    var selectedFilter by remember { mutableStateOf("All") }
-
-    val availableFilters = remember(questions) {
-        buildList {
-            add("All")
-            if (questions.any { it.type != QuestionType.CLASS }) add("Exams")
-            CLASSROOM_MONTHS.forEach { (label, _) ->
-                if (questions.any { matchesMonthFilter(it, label) }) {
-                    add(label)
-                }
-            }
-        }
-    }
-
     val filteredQuestions = remember(questions, searchQuery, selectedFilter) {
         val q = com.persona.companion.utils.SearchText.Query(searchQuery)
         questions.filter { item ->
@@ -378,56 +359,7 @@ private fun ClassroomQuestionsList(
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            placeholder = { Text("Search", color = TextSecondary) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
-            trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear search", tint = TextSecondary)
-                    }
-                }
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(8.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = AccentBrass,
-                unfocusedBorderColor = Divider,
-                focusedTextColor = TextPrimary,
-                unfocusedTextColor = TextPrimary
-            )
-        )
-
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(availableFilters) { filter ->
-                val selected = selectedFilter == filter
-                FilterChip(
-                    selected = selected,
-                    onClick = { selectedFilter = filter },
-                    label = {
-                        Text(
-                            text = filter,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                            fontSize = 12.sp
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = AccentBrass.copy(alpha = 0.2f),
-                        selectedLabelColor = AccentBrass.readable()
-                    )
-                )
-            }
-        }
-
+    Box(Modifier.fillMaxSize()) {
         if (filteredQuestions.isEmpty()) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -442,7 +374,7 @@ private fun ClassroomQuestionsList(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = pagePadding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filteredQuestions) { question ->
@@ -459,7 +391,7 @@ private fun ClassroomQuestionCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth().dpadStop(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(
@@ -588,7 +520,7 @@ private fun ClassroomQuestionCard(
 private fun TvQuizList(quizzes: List<TvQuiz>) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = pagePadding(top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
@@ -606,8 +538,8 @@ private fun TvQuizList(quizzes: List<TvQuiz>) {
 private fun TvQuizCard(quiz: TvQuiz) {
     Card(
         modifier = Modifier.fillMaxWidth().readAsOne(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
-        border = BorderStroke(1.dp, HairlineSoft),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
+        border = CardRim,
         shape = RoundedCornerShape(8.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {

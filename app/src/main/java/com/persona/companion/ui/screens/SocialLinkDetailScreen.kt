@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.tapped
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,7 +10,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Share
@@ -31,6 +31,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.TextUnit
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.models.DialogueChoice
 import com.persona.companion.models.SocialLinkDetails
 import com.persona.companion.models.SocialLinkDialogue
@@ -115,10 +119,10 @@ fun SocialLinkDetailScreen(
     val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
     val isConcealed = !isManuallyRevealed && spoilerGuard.hidesLink(gameId, arcana, characterName)
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
+        accent = com.persona.companion.data.SeriesData.seriesColor(gameId),
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = {
                     Column {
                         Text(
@@ -137,21 +141,17 @@ fun SocialLinkDetailScreen(
                         )
                     }
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = onBack,
                 actions = {
                     if (socialLink != null && !isConcealed) {
-                        IconToggleButton(checked = isPinned, onCheckedChange = { userPrefs.togglePinSocialLink(prefKey) }) {
+                        IconToggleButton(checked = isPinned, onCheckedChange = tapped { userPrefs.togglePinSocialLink(prefKey) }) {
                             Icon(
                                 imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                                 contentDescription = "Pinned",
                                 tint = if (isPinned) AccentBrass else TextSecondary
                             )
                         }
-                        IconToggleButton(checked = isMaxed, onCheckedChange = { userPrefs.toggleMaxedSocialLink(prefKey) }) {
+                        IconToggleButton(checked = isMaxed, onCheckedChange = tapped { userPrefs.toggleMaxedSocialLink(prefKey) }) {
                             Icon(
                                 imageVector = if (isMaxed) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
                                 contentDescription = "Maxed",
@@ -164,22 +164,21 @@ fun SocialLinkDetailScreen(
                             Icon(Icons.Default.Share, "Share", tint = TextSecondary)
                         }
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
         }
     ) { padding ->
         if (socialLink != null) {
             LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = pagePadding(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (isConcealed) {
                     item {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass),
                             shape = RoundedCornerShape(12.dp),
                             border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE57373).copy(alpha = 0.4f))
                         ) {
@@ -217,9 +216,9 @@ fun SocialLinkDetailScreen(
                     item {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            colors = CardDefaults.cardColors(containerColor = CardGlass),
                             shape = RoundedCornerShape(12.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+                            border = CardRim
                         ) {
                             Column(
                                 modifier = Modifier
@@ -322,8 +321,8 @@ fun SocialLinkDetailScreen(
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
-                                            color = SurfaceCard,
-                                            border = androidx.compose.foundation.BorderStroke(1.dp, Hairline),
+                                            color = CardGlass,
+                                            border = CardRim,
                                             modifier = Modifier
                                                 .minimumInteractiveComponentSize()
                                                 .clickable(enabled = currentRank > 0, role = Role.Button) {
@@ -425,7 +424,7 @@ fun SocialLinkDetailScreen(
 private fun DetailsCard(details: SocialLinkDetails) {
     Card(
         modifier = Modifier.fillMaxWidth().dpadStop(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass), border = CardRim,
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -455,9 +454,9 @@ private fun RouteSelectorCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(12.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -548,14 +547,14 @@ private fun RankCard(
     val cardBorder = when {
         rank.isRomanceRoute -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48).copy(alpha = 0.40f))
         rank.isPlatonicRoute -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF0284C7).copy(alpha = 0.40f))
-        else -> androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+        else -> CardRim
     }
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .dpadStop(rank.dialogues.isEmpty() || !noSpoilersMode || areAnswersRevealed),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(12.dp),
         border = cardBorder
     ) {
@@ -851,7 +850,7 @@ private fun UnlocksCard(unlocks: List<String>, color: androidx.compose.ui.graphi
 private fun UltimatePersonaCard(name: String, color: androidx.compose.ui.graphics.Color) {
     Card(
         modifier = Modifier.fillMaxWidth().dpadStop().readAsOne(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.3f))
     ) {
@@ -892,7 +891,7 @@ private fun DialogueChoiceItem(choice: com.persona.companion.models.DialogueChoi
         choice.isRomanceFlag -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48).copy(alpha = 0.35f))
         choice.isPlatonicFlag -> androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF0284C7).copy(alpha = 0.30f))
         choice.isOptimal -> androidx.compose.foundation.BorderStroke(1.dp, AccentGreen.copy(alpha = 0.40f))
-        else -> androidx.compose.foundation.BorderStroke(1.dp, Hairline)
+        else -> CardRim
     }
 
     Row(
@@ -998,7 +997,7 @@ private fun ThirdAwakeningCard(
     val tagText = if (gameId == "p5r") "Third Semester" else "Winter Event"
     Card(
         modifier = Modifier.fillMaxWidth().dpadStop(),
-        colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+        colors = CardDefaults.cardColors(containerColor = CardGlass),
         shape = RoundedCornerShape(12.dp),
         border = androidx.compose.foundation.BorderStroke(2.dp, color.copy(alpha = 0.5f))
     ) {

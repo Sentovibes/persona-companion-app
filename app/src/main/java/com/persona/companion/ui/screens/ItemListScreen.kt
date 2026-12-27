@@ -1,5 +1,6 @@
 package com.persona.companion.ui.screens
 
+import com.persona.companion.ui.components.springy
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -7,13 +8,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,11 +19,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.persona.companion.ui.components.CardRim
+import com.persona.companion.ui.components.GlassScaffold
+import com.persona.companion.ui.components.GlassTopBar
+import com.persona.companion.ui.components.GlassTabs
+import com.persona.companion.ui.components.GlassTab
+import com.persona.companion.ui.components.GlassSearchField
+import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.models.Item
 import com.persona.companion.models.Skill
@@ -162,63 +166,32 @@ fun ItemListScreen(
         if (hasShops) Shops.uses(gameId, items) else emptyMap()
     }
 
-    Scaffold(
-        containerColor = Background,
+    GlassScaffold(
         topBar = {
-            TopAppBar(
+            GlassTopBar(
                 title = { Text("Items, ${game.title}", color = TextPrimary, modifier = Modifier.asHeading()) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, "Back", tint = TextPrimary)
-                    }
-                },
+                onBack = onBack,
                 actions = {
                     if (!showShops) com.persona.companion.ui.components.FilterButton(filter.activeCount) { showFilters = true }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Surface)
+                }
             )
+            com.persona.companion.ui.components.EpisodeSwitch(gameId)
+            if (hasShops) GlassTabs(listOf(GlassTab("All items"), GlassTab("Shops")), if (showShops) 1 else 0, { showShops = it == 1 })
+            GlassSearchField(searchQuery, { searchQuery = it })
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-            com.persona.companion.ui.components.EpisodeSwitch(gameId, AccentBrass)
-            if (hasShops) {
-                ModeSwitch(showShops = showShops, onChange = { showShops = it })
-            }
-
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                placeholder = { Text("Search", color = TextSecondary) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = TextSecondary) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = AccentBrass,
-                    unfocusedBorderColor = Divider,
-                    focusedTextColor = TextPrimary,
-                    unfocusedTextColor = TextPrimary,
-                    cursorColor = AccentBrass
-                ),
-                shape = RoundedCornerShape(8.dp),
-                singleLine = true
-            )
-
+        Box(Modifier.fillMaxSize()) {
             val empty = if (showShops && hasShops) shownGuides.isEmpty() else groups.isEmpty()
             when {
-                isLoading -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                isLoading -> Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = AccentBrass)
                 }
-                empty -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                empty -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                     Text("No items found", color = TextSecondary, modifier = Modifier.announceChanges())
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    contentPadding = pagePadding(top = 0.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     if (showShops && hasShops) {
@@ -288,45 +261,6 @@ private fun LazyListScope.shopItems(guides: List<ShopGuide>, onOpen: (Item) -> U
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ModeSwitch(showShops: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 8.dp)
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        listOf("All items" to false, "Shops" to true).forEach { (label, value) ->
-            val selected = showShops == value
-            Surface(
-                selected = selected,
-                onClick = { onChange(value) },
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { role = Role.Tab },
-                shape = RoundedCornerShape(8.dp),
-                color = if (selected) SurfaceRaised else SurfaceCard,
-                border = BorderStroke(1.dp, if (selected) AccentBrass else HairlineSoft)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (selected) TextPrimary else TextSecondary
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun GroupHeading(title: String) {
     Row(
         modifier = Modifier
@@ -349,10 +283,10 @@ private fun GroupHeading(title: String) {
 @Composable
 private fun RowCard(label: String, onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().springy(),
         shape = RoundedCornerShape(8.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Row(
             modifier = Modifier
@@ -537,8 +471,8 @@ private fun ItemDetailCard(stop: Boolean = true, content: @Composable ColumnScop
     Surface(
         modifier = Modifier.fillMaxWidth().dpadStop(stop),
         shape = RoundedCornerShape(12.dp),
-        color = SurfaceCard,
-        border = BorderStroke(1.dp, HairlineSoft)
+        color = CardGlass,
+        border = CardRim
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }

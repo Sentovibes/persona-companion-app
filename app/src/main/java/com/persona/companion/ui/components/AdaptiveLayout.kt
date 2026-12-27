@@ -27,7 +27,7 @@ fun AdaptiveDetailLayout(
             // Phone: Vertical layout, stats only (no image)
             LazyColumn(
                 modifier = modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = pagePadding(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
@@ -49,7 +49,7 @@ fun AdaptiveDetailLayout(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight(),
-                    contentPadding = PaddingValues(24.dp),
+                    contentPadding = pagePadding(24.dp, 24.dp, 24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     item {
@@ -64,7 +64,7 @@ fun AdaptiveDetailLayout(
                     modifier = Modifier
                         .weight(0.6f)
                         .fillMaxHeight()
-                        .padding(vertical = 24.dp, horizontal = 24.dp)
+                        .padding(pagePadding(24.dp, 24.dp, 24.dp))
                 ) {
                     imageContent()
                 }
@@ -82,7 +82,7 @@ fun AdaptiveDetailLayout(
                     modifier = Modifier
                         .weight(0.5f)
                         .fillMaxHeight(),
-                    contentPadding = PaddingValues(48.dp),
+                    contentPadding = pagePadding(48.dp, 48.dp, 48.dp),
                     verticalArrangement = Arrangement.spacedBy(24.dp)
                 ) {
                     item {
@@ -97,7 +97,7 @@ fun AdaptiveDetailLayout(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .padding(vertical = 48.dp, horizontal = 48.dp)
+                        .padding(pagePadding(48.dp, 48.dp, 48.dp))
                 ) {
                     imageContent()
                 }

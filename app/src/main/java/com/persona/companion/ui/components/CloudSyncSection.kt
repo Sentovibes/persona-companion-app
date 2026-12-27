@@ -60,7 +60,7 @@ fun CloudSyncSection(
 
     Surface(
         shape = RoundedCornerShape(12.dp),
-        color = SurfaceCard,
+        color = CardGlass,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -207,6 +207,6 @@ fun CloudSyncSection(
 private fun SettingSwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = MaterialTheme.typography.bodyMedium, color = TextPrimary, modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = tapped(onChange))
     }
 }
