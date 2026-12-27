@@ -29,8 +29,10 @@ private val changes = listOf(
         listOf(
             Change("A glass look: see-through bars and cards in each game's color, and a lens on the tabs that you can hold and drag. Settings, Look has three strengths, and Normal if you prefer everything solid."),
             Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have."),
+            Change("Pick an ending to aim for: Today shows the link ranks it needs, the date for each one, and the choices to make on the day. The Route planner works towards it too. Open Today, then Customize Today."),
+            Change("Customize Today: switch off the parts you don't use, and put the links or romance you want first."),
             Change("New Game+ asks whether to carry over your stats and registered Personas, and from which playthrough. Add can start a New Game+ too, so your old save stays."),
-            Change("Help & questions: 28 answers at the top of Settings, including how to raise every stat in each game."),
+            Change("Help & questions: 29 answers at the top of Settings, including how to raise every stat in each game."),
             Change("Fusion shopping list: pick up to 8 Personas and get one plan of what to get, buy and fuse, in order, with the cost. Tick steps off as you go. Open a game, Personas & Fusion, then Fusion and the List tab. The fusion tree is there too: tap a Persona on your list."),
             Change("Pictures of every Confidant and Social Link, in the list, on their page and on Today."),
             Change("Bigger pictures: a Persona's full artwork on its page, a large picture for enemies and bosses, and the level on the corner of each picture in lists."),

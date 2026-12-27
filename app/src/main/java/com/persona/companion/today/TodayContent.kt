@@ -11,6 +11,7 @@ import com.persona.companion.utils.JsonLoader
 import com.persona.companion.utils.SpoilerGuard
 import com.persona.companion.utils.SummaryDeadline
 import com.persona.companion.utils.SummaryLink
+import com.persona.companion.utils.TodayPlan
 import com.persona.companion.utils.TodaySummary
 import com.persona.companion.utils.TodaySummaryBuilder
 
@@ -35,6 +36,9 @@ data class TodayContent(val game: Game?, val summary: TodaySummary?) {
             val maxed = prefs.getMaxedSocialLinks()
             val pinned = prefs.getPinnedSocialLinks()
 
+            val todayPrefs = prefs.getTodayPrefs(game.id)
+            val protagonist = prefs.getP3PProtagonist().name
+
             val summary = TodaySummaryBuilder.build(
                 gameId = game.id,
                 savedDate = savedDate,
@@ -45,7 +49,10 @@ data class TodayContent(val game: Game?, val summary: TodaySummary?) {
                     if (key in maxed) 10 else ranks[key] ?: 0
                 },
                 isPinned = { arcana -> prefs.getSocialLinkKey(game.id, arcana) in pinned },
-                spoilers = SpoilerGuard(prefs.isNoSpoilersMode(), JsonLoader.loadSpoilerDates(context), currentDays)
+                spoilers = SpoilerGuard(prefs.isNoSpoilersMode(), JsonLoader.loadSpoilerDates(context), currentDays),
+                prefs = todayPrefs,
+                ending = TodayPlan.chosenEnding(JsonLoader.loadEndings(context, game.id), todayPrefs, protagonist),
+                protagonist = protagonist
             )
             return TodayContent(game, summary)
         }

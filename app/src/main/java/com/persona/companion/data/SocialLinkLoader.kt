@@ -31,6 +31,10 @@ object SocialLinkLoader {
         }
     }
 
+    /** The game's link file as text, for checks that read the raw data. */
+    fun loadRawJson(context: Context, gameId: String): String? =
+        runCatching { getSocialLinkFilename(context, gameId)?.let { name -> context.assets.open(name).bufferedReader().use { it.readText() } } }.getOrNull()
+
     private fun getSocialLinkFilename(context: Context, gameId: String): String? {
         return when (gameId) {
             "p3fes" -> "data/social-links/p3fes_social_links.json"

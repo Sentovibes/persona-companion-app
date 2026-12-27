@@ -2,11 +2,11 @@
   <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWlpYTNqYzZra2cwc3oxM2czMjMxaXoyajY1YXkxcG45OHRkdDluOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/raGZMvPBIKclfNP4t0/giphy.gif" width="800" alt="Persona Series Transition" />
 </p>
 
-# Persona Companion App v9.5.0
+# Persona Companion App v9.7.0
 
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 [![Google Play](https://img.shields.io/badge/Google_Play-Persona_Companion-green?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.persona.companion)
-[![Version](https://img.shields.io/badge/Version-9.5.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-9.7.0-blue.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![Support](https://img.shields.io/badge/Support-Ko--fi-red.svg)](https://ko-fi.com/sentovibes)
 
@@ -32,14 +32,16 @@ The Persona Companion App is a high-performance, native Android application buil
   <img src="https://media1.tenor.com/m/zsjPmz0e7QwAAAAC/persona-5-take-your-heart.gif" width="600" alt="Take Your Heart" />
 </p>
 
-## v9.7.0 (Coming Soon): Your Stats, Fusion Shopping List, Help Page & Fixes
+## v9.7.0: Your Stats, Endings, Fusion Shopping List, Help Page & Fixes
 
 **New**
 - **Glass look (Android)**: See-through bars and cards in each game's color, and a lens on the tabs that you can hold and drag. Settings has three strengths, and a Normal look with solid bars and cards.
 - **Your stats**: Save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs, such as "Needs Charm 6, you have 3", and so does Today. Each playthrough has its own stats, and backups and Cloud Sync carry them. Thanks to the Play Store reviewer who asked for it.
+- **Pick an ending**: Choose the ending you want and Today shows the link ranks it needs, the date for each one, and the choices to make on the day. The Route Planner and time warnings work towards it too. Names that give the story away stay hidden in No Spoilers Mode.
+- **Customize Today**: Switch off the parts of Today you don't use, and pick links to finish or a romance to put first. Each game has its own settings, and backups include them.
 - **New Game+ asks what to carry over**: Choose whether your social stats and registered Personas come along, and from which playthrough. "Add" can start a New Game+ too, so your old save stays as it is.
 - **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.
-- **Help & questions**: 28 answers at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game, and what to do about a lost Sync Key.
+- **Help & questions**: 29 answers at the top of Settings, including how to raise Charm, Courage, Guts and the other stats in each game, and what to do about a lost Sync Key.
 - **Confidant and Social Link pictures**: See who each link is with, in the list, on their page and on Today, in every game. Links that No Spoilers Mode hides stay hidden.
 - **Pictures like the website's**: On Android, lists show the level on the corner of the round picture, a Persona's page shows its full artwork, and enemies and bosses get a large picture at the top. Persona 5's regular enemies now use their own artwork instead of the Persona's.
 

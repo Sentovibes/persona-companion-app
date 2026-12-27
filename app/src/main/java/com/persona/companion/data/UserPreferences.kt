@@ -254,6 +254,25 @@ class UserPreferences(context: Context) {
         prefs.edit().putString("route_prefs", gson.toJson(all)).apply()
     }
 
+    // Customize Today - sections, goals and ending, per game (and route in P3P)
+    fun getAllTodayPrefs(): Map<String, com.persona.companion.models.TodayPrefs> {
+        val type = TypeToken.getParameterized(Map::class.java, String::class.java, com.persona.companion.models.TodayPrefs::class.java).type
+        return runCatching { gson.fromJson<Map<String, com.persona.companion.models.TodayPrefs>>(prefs.getString("today_prefs", "{}"), type) }
+            .getOrNull().orEmpty().mapValues { (_, value) -> com.persona.companion.utils.TodayPlan.clean(value) }
+    }
+
+    fun getTodayPrefs(gameId: String): com.persona.companion.models.TodayPrefs =
+        getAllTodayPrefs()[getSocialLinkKey(gameId, "today")] ?: com.persona.companion.models.TodayPrefs()
+
+    fun setTodayPrefs(gameId: String, value: com.persona.companion.models.TodayPrefs) = restoreTodayPrefs(mapOf(getSocialLinkKey(gameId, "today") to value))
+
+    /** Adds settings from a backup. A game's settings that are in it replace the saved ones. */
+    fun restoreTodayPrefs(values: Map<String, com.persona.companion.models.TodayPrefs>) {
+        if (values.isEmpty()) return
+        val all = getAllTodayPrefs() + values.mapValues { (_, value) -> com.persona.companion.utils.TodayPlan.clean(value) }
+        prefs.edit().putString("today_prefs", gson.toJson(all)).apply()
+    }
+
     // Persona Build Planner - saved builds by "game/persona": role and chosen skills
     data class SavedBuild(val role: String = "balanced", val skills: List<String>? = null)
 

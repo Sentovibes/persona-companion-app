@@ -1,0 +1,583 @@
+{
+ "romance": {
+  "p3fes p3fes": [],
+  "p3p p3p_male": [],
+  "p3p p3p_femc": [
+   "Justice",
+   "Fortune",
+   "Star"
+  ],
+  "p3r p3r": [
+   "Priestess",
+   "Empress",
+   "Lovers",
+   "Justice",
+   "Strength",
+   "Aeon"
+  ],
+  "p4 p4+p4g": [
+   "Priestess",
+   "Lovers",
+   "Chariot",
+   "Fortune",
+   "Moon",
+   "Sun (Drama)",
+   "Sun (Band)"
+  ],
+  "p4g p4+p4g": [
+   "Priestess",
+   "Lovers",
+   "Chariot",
+   "Fortune",
+   "Moon",
+   "Sun (Drama)",
+   "Sun (Band)",
+   "Aeon"
+  ],
+  "p5 p5+p5r": [
+   "Priestess",
+   "Empress",
+   "Lovers",
+   "Hermit",
+   "Fortune",
+   "Death",
+   "Temperance",
+   "Devil",
+   "Star"
+  ],
+  "p5r p5+p5r": [
+   "Priestess",
+   "Empress",
+   "Lovers",
+   "Hermit",
+   "Fortune",
+   "Death",
+   "Temperance",
+   "Devil",
+   "Star",
+   "Faith"
+  ]
+ },
+ "plannable": {
+  "p3fes p3fes": "Magician | Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Justice | Hermit | Fortune | Strength | Hanged-Man | Temperance | Devil | Tower | Star | Moon | Sun | Aeon",
+  "p3p p3p_male": "Magician | Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Justice | Hermit | Fortune | Strength | Hanged-Man | Temperance | Devil | Tower | Star | Moon | Sun | Aeon",
+  "p3p p3p_femc": "Magician | Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Justice | Hermit | Fortune | Strength | Hanged-Man | Temperance | Devil | Tower | Star | Moon | Sun | Aeon",
+  "p3r p3r": "Magician | Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Justice | Hermit | Fortune | Strength | Hanged-Man | Temperance | Devil | Tower | Star | Moon | Sun | Aeon",
+  "p4 p4+p4g": "Magician | Priestess | Emperor | Hierophant | Lovers | Chariot | Justice | Fortune | Strength (Basketball) | Strength (Soccer) | Hanged Man | Death | Temperance | Devil | Tower | Moon | Sun (Drama) | Sun (Band)",
+  "p4g p4+p4g": "Magician | Priestess | Emperor | Hierophant | Lovers | Chariot | Justice | Fortune | Strength (Basketball) | Strength (Soccer) | Hanged Man | Death | Temperance | Devil | Tower | Moon | Sun (Drama) | Sun (Band) | Jester | Aeon",
+  "p5 p5+p5r": "Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Hermit | Fortune | Hanged-Man | Death | Temperance | Devil | Tower | Star | Moon | Sun",
+  "p5r p5+p5r": "Priestess | Empress | Emperor | Hierophant | Lovers | Chariot | Justice | Hermit | Fortune | Hanged-Man | Death | Temperance | Devil | Tower | Star | Moon | Sun | Faith | Councillor"
+ },
+ "endings": {
+  "p3fes true": {
+   "targets": [],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p3fes bad": {
+   "targets": [],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending",
+    "Bad ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p3p true": {
+   "targets": [
+    "Fortune 9 12/1 Needed for rank 10 on 12/31",
+    "Moon 10 10/3 Last day for this link"
+   ],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p3p bad": {
+   "targets": [
+    "Fortune 9 12/1 Needed for rank 10 on 12/31",
+    "Moon 10 10/3 Last day for this link"
+   ],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending",
+    "Bad ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p3r true": {
+   "targets": [],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p3r bad": {
+   "targets": [],
+   "steps": [
+    "12/31"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending",
+    "Bad ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4 true": {
+   "targets": [
+    "Justice 10 11/3 Last day for this link",
+    "Hierophant 10 11/2 Last day for this link"
+   ],
+   "steps": [
+    "12/3",
+    "12/5",
+    "12/24",
+    "3/20"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4 normal": {
+   "targets": [
+    "Justice 10 11/3 Last day for this link",
+    "Hierophant 10 11/2 Last day for this link"
+   ],
+   "steps": [
+    "12/3",
+    "12/5",
+    "12/24",
+    "3/20"
+   ],
+   "needs": [],
+   "names": [
+    "Normal ending",
+    "Normal ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4 bad_12_3": {
+   "targets": [
+    "Justice 10 11/3 Last day for this link",
+    "Hierophant 10 11/2 Last day for this link"
+   ],
+   "steps": [
+    "12/3"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (hospital)",
+    "Bad ending 1"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4 bad_12_5": {
+   "targets": [
+    "Justice 10 11/3 Last day for this link",
+    "Hierophant 10 11/2 Last day for this link"
+   ],
+   "steps": [
+    "12/5"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (wrong culprit)",
+    "Bad ending 2"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g true": {
+   "targets": [
+    "Jester 6 11/1 Needed for this link to continue",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "12/3",
+    "12/5",
+    "12/24",
+    "3/20"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g golden_epilogue": {
+   "targets": [
+    "Jester 6 11/1 Needed for this link to continue",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "2/13",
+    "3/20"
+   ],
+   "needs": [
+    "Rank 10 by 12/23. You have rank 0",
+    "Rank 10 reached",
+    "Rank 10 was due by 12/23"
+   ],
+   "names": [
+    "True ending with Golden epilogue (Marie)",
+    "True ending with the extra epilogue"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g normal": {
+   "targets": [
+    "Jester 6 11/1 Needed for this link to continue",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "12/3",
+    "12/5",
+    "12/24",
+    "3/20"
+   ],
+   "needs": [],
+   "names": [
+    "Normal ending",
+    "Normal ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g accomplice": {
+   "targets": [
+    "Jester 6 10/31 Needed for your ending",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "12/5",
+    "3/20"
+   ],
+   "needs": [
+    "Rank 6 by 10/31. You have rank 0",
+    "Rank 6 reached",
+    "Rank 6 was due by 10/31"
+   ],
+   "names": [
+    "Accomplice ending",
+    "Extra ending"
+   ],
+   "shown": [
+    "Star",
+    "Jester",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g bad_12_3": {
+   "targets": [
+    "Jester 6 11/1 Needed for this link to continue",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "12/3"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (hospital)",
+    "Bad ending 1"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p4g bad_12_5": {
+   "targets": [
+    "Jester 6 11/1 Needed for this link to continue",
+    "Aeon 10 12/23 Needed for the winter dungeon"
+   ],
+   "steps": [
+    "12/5"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (wrong culprit)",
+    "Bad ending 2"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5 true": {
+   "targets": [],
+   "steps": [
+    "11/20",
+    "12/24"
+   ],
+   "needs": [],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5 bad_sae": {
+   "targets": [],
+   "steps": [
+    "11/20"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (selling out the team)",
+    "Bad ending 1"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5 bad_false_god": {
+   "targets": [],
+   "steps": [
+    "12/24"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (deal with the false god)",
+    "Bad ending 2"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r true": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "11/20",
+    "12/24",
+    "1/9",
+    "2/2"
+   ],
+   "needs": [
+    "Rank 9 by 11/17. You have rank 0",
+    "Rank 9 reached",
+    "Rank 9 was due by 11/17"
+   ],
+   "names": [
+    "True ending",
+    "True ending"
+   ],
+   "shown": [
+    "Star",
+    "Councillor",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r true_akechi": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "11/20",
+    "12/24",
+    "1/9",
+    "2/2"
+   ],
+   "needs": [
+    "Rank 9 by 11/17. You have rank 0",
+    "Rank 9 reached",
+    "Rank 9 was due by 11/17",
+    "Rank 8 by 11/17. You have rank 0",
+    "Rank 8 reached",
+    "Rank 8 was due by 11/17"
+   ],
+   "names": [
+    "True ending with Akechi's extra scene",
+    "True ending with an extra scene"
+   ],
+   "shown": [
+    "Star",
+    "Councillor",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r normal": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "11/20",
+    "12/24"
+   ],
+   "needs": [],
+   "names": [
+    "Normal ending (original Persona 5 ending)",
+    "Normal ending"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r bad_sae": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "11/20"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (selling out the team)",
+    "Bad ending 1"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r bad_false_god": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "12/24"
+   ],
+   "needs": [],
+   "names": [
+    "Bad ending (deal with the false god)",
+    "Bad ending 2"
+   ],
+   "shown": [
+    "Star",
+    "Moon",
+    "Sun"
+   ]
+  },
+  "p5r bad_maruki": {
+   "targets": [
+    "Councillor 9 11/17 Needed for the third semester",
+    "Justice 8 11/17 Needed for his third semester scenes",
+    "Faith 5 12/17 Needed to continue in the third semester +"
+   ],
+   "steps": [
+    "1/9",
+    "2/2"
+   ],
+   "needs": [
+    "Rank 9 by 11/17. You have rank 0",
+    "Rank 9 reached",
+    "Rank 9 was due by 11/17"
+   ],
+   "names": [
+    "Maruki's reality ending",
+    "Bad ending 3"
+   ],
+   "shown": [
+    "Star",
+    "Councillor",
+    "Moon",
+    "Sun"
+   ]
+  }
+ }
+}

@@ -57,9 +57,12 @@ import com.persona.companion.models.Dungeon
 import com.persona.companion.ui.components.rememberSpoilerGuard
 import com.persona.companion.ui.components.CalendarMarker
 import com.persona.companion.ui.components.MonthCalendar
+import com.persona.companion.today.TodayUpdates
 import com.persona.companion.ui.components.TodayCard
+import com.persona.companion.ui.components.TodayPrefsSheet
 import com.persona.companion.ui.viewmodels.RequestViewModel
 import com.persona.companion.data.SocialLinkLoader
+import com.persona.companion.models.EndingGuide
 import com.persona.companion.models.LinkRules
 import com.persona.companion.models.SocialLink
 import com.persona.companion.utils.DayPlanner
@@ -68,6 +71,7 @@ import com.persona.companion.utils.JsonLoader
 import com.persona.companion.utils.LinkAvailability
 import com.persona.companion.utils.LinkForecast
 import com.persona.companion.utils.PlannedDay
+import com.persona.companion.utils.TodayPlan
 import com.persona.companion.utils.TodaySummaryBuilder
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.Dispatchers
@@ -94,7 +98,9 @@ private data class GuideContent(
     val timeline: List<PlannedDay>,
     val links: List<SocialLink>,
     val linkRules: LinkRules?,
-    val dungeons: List<Dungeon>
+    val dungeons: List<Dungeon>,
+    val endings: List<EndingGuide>,
+    val romance: List<String>
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -127,7 +133,9 @@ fun DayByDayGuideScreen(
                 DayPlanner.buildTimeline(loaded, questions, crosswords, JsonLoader.loadTvQuizzes(context, gameId)),
                 links,
                 JsonLoader.loadLinkRules(context, gameId),
-                JsonLoader.loadDungeons(context, gameId)
+                JsonLoader.loadDungeons(context, gameId),
+                JsonLoader.loadEndings(context, gameId),
+                TodayPlan.romanceArcana(SocialLinkLoader.loadRawJson(context, gameId))
             )
         }
     }
@@ -179,28 +187,36 @@ fun DayByDayGuideScreen(
         noSpoilers && todayOrdinal != null && at != null && at > todayOrdinal
     }
     val spoilerGuard = com.persona.companion.ui.components.rememberSpoilerGuard()
-    val visibleLinks = remember(content, spoilerGuard, linkRanks, maxedLinks) {
+    var todayPrefs by remember(gameId) { mutableStateOf(userPrefs.getTodayPrefs(gameId)) }
+    var customizing by rememberSaveable(gameId) { mutableStateOf(false) }
+    val protagonist = userPrefs.getP3PProtagonist().name
+    val ending = remember(content, todayPrefs, protagonist) { TodayPlan.chosenEnding(content?.endings.orEmpty(), todayPrefs, protagonist) }
+    val isPinned: (String) -> Boolean = { arcana -> userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks }
+    val isWanted = TodayPlan.wanted(todayPrefs, ending, protagonist, isPinned)
+    val knownLinks = remember(content, spoilerGuard, linkRanks, maxedLinks) {
         TodaySummaryBuilder.visibleLinks(gameId, content?.links.orEmpty(), spoilerGuard, rankOf)
     }
+    val visibleLinks = remember(knownLinks, todayPrefs, ending, pinnedLinks) {
+        val shown = TodayPlan.visible(knownLinks.map { it.arcana }, todayPrefs, isPinned, ending, protagonist).toSet()
+        knownLinks.filter { it.arcana in shown }
+    }
     val statCheck = com.persona.companion.ui.components.rememberStatCheck(gameId)
-    val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks, statCheck) {
+    val linkOptions = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks, statCheck, todayPrefs, ending) {
         viewedDay?.let { day ->
-            val starts = content?.linkRules?.startsFor(userPrefs.getP3PProtagonist().name).orEmpty()
-            LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf, starts) { arcana ->
-                userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks
-            }.map { it.copy(statNeed = statCheck.todayLine(it.arcana, it.rank)) }
+            val starts = content?.linkRules?.startsFor(protagonist).orEmpty()
+            LinkAvailability.forDay(gameId, day, timeline, visibleLinks, rankOf, starts, isWanted).map { it.copy(statNeed = statCheck.todayLine(it.arcana, it.rank)) }
         }.orEmpty()
     }
     val irregularLinks = remember(viewedDay, visibleLinks, linkRanks, maxedLinks) {
         viewedDay?.let { LinkAvailability.irregularCount(visibleLinks, it.date, rankOf) } ?: 0
     }
 
-    val forecast = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks) {
+    val forecast = remember(viewedDay, timeline, visibleLinks, linkRanks, maxedLinks, pinnedLinks, todayPrefs, ending) {
         viewedDay?.let { day ->
-            LinkForecast.forDay(
-                gameId, day.date, timeline, visibleLinks, rankOf,
-                { arcana -> userPrefs.getSocialLinkKey(gameId, arcana) in pinnedLinks },
-                content?.linkRules, userPrefs.getP3PProtagonist().name
+            val rules = content?.linkRules
+            TodayPlan.warnings(
+                LinkForecast.forDay(gameId, day.date, timeline, visibleLinks, rankOf, isWanted, TodayPlan.rules(rules, ending), protagonist),
+                todayPrefs, rules, ending, protagonist
             )
         }.orEmpty()
     }
@@ -208,10 +224,10 @@ fun DayByDayGuideScreen(
     // Planned from your saved day, so days ahead show what the same route has for them
     val routePrefs = remember(gameId) { userPrefs.getRoutePrefs(gameId) }
     val routePlan by rememberRoutePlan(
-        gameId, savedDate, timeline, content?.links.orEmpty(), content?.linkRules, linkRanks, maxedLinks, pinnedLinks, routePrefs
+        gameId, savedDate, timeline, content?.links.orEmpty(), content?.linkRules, linkRanks, maxedLinks, pinnedLinks, routePrefs, todayPrefs, ending
     )
-    val visibleNames = remember(visibleLinks) {
-        visibleLinks.associate { l -> l.arcana to listOfNotNull(l.arcana, l.characterName?.takeIf { it != l.arcana }).joinToString(", ") }
+    val visibleNames = remember(knownLinks) {
+        knownLinks.associate { l -> l.arcana to listOfNotNull(l.arcana, l.characterName?.takeIf { it != l.arcana }).joinToString(", ") }
     }
 
     fun viewDay(date: String?) {
@@ -339,6 +355,12 @@ fun DayByDayGuideScreen(
                                 isCompleted = completedTasks.contains(key),
                                 isLastDay = viewedIndex == timeline.lastIndex,
                                 hideStoryTitles = noSpoilers,
+                                prefs = todayPrefs,
+                                ending = ending,
+                                endingLinks = TodayPlan.endingLinks(ending, protagonist),
+                                rankOf = rankOf,
+                                isPinned = isPinned,
+                                onCustomize = { customizing = true },
                                 onPrevious = timeline.getOrNull(viewedIndex - 1)?.let { { viewDay(it.date) } },
                                 onNext = timeline.getOrNull(viewedIndex + 1)?.let { { viewDay(it.date) } },
                                 onSetToday = {
@@ -476,6 +498,27 @@ fun DayByDayGuideScreen(
                 }
             }
         }
+    }
+
+    val loaded = content
+    if (customizing && loaded != null) {
+        TodayPrefsSheet(
+            linkWord = if (seriesId == "p5") "Confidant" else "Social Link",
+            prefs = todayPrefs,
+            goals = TodayPlan.plannable(knownLinks).map { it.arcana },
+            romance = loaded.romance.filter { it in visibleNames },
+            targets = loaded.linkRules?.targets.orEmpty().filter { (it.protagonist == null || it.protagonist == protagonist) && it.arcana in visibleNames },
+            endings = TodayPlan.endings(loaded.endings, protagonist),
+            nameOf = { visibleNames[it] ?: it },
+            hideSpoilers = noSpoilers,
+            onSave = { saved ->
+                userPrefs.setTodayPrefs(gameId, saved)
+                todayPrefs = saved
+                customizing = false
+                TodayUpdates.refresh(context)
+            },
+            onDismiss = { customizing = false }
+        )
     }
 }
 

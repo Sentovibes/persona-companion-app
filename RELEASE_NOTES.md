@@ -1,3 +1,34 @@
+# Release Notes: v9.7.0 (Your Stats, Endings, Fusion Shopping List & Help)
+
+Version: **9.7.0**
+Phone Version Code: **98**
+Release Type: **Feature & Accuracy Release**
+
+---
+
+## Highlights & New Features
+
+### New Tools
+- **Pick an Ending**: Choose an ending and Today shows the link ranks it needs, the date for each one, and the choices to make on the day. The Route Planner and time warnings follow it. Story-revealing names stay hidden in No Spoilers Mode.
+- **Customize Today**: Switch off sections you don't use and put chosen links or a romance first, per game and per Persona 3 Portable route. Included in backup files. These settings stay on the device and are not part of Cloud Sync.
+- **Your Stats**: Save your social stats once and every link shows what it still needs and what you have.
+- **New Game+ Choices**: Decide whether stats and registered Personas carry over, and from which playthrough.
+- **Fusion Shopping List**: One plan for up to 8 Personas, with what to get, buy and fuse in order, and the cost.
+- **Help & Questions**: 29 answers at the top of Settings, including how to raise every stat in each game.
+- **Glass Look (Android)**: See-through bars and cards in three strengths, or the normal solid look.
+- **Pictures**: Every Confidant and Social Link, full Persona artwork, and larger enemy and boss pictures.
+
+### Corrected Data & Fixes
+- **Link Schedules**: Summer break, holidays and late-year availability corrected from first-hand day logs.
+- **Persona 5**: No more Royal-only Akechi hangouts in the original game, its own negotiation list, and corrected stat requirements for Haru.
+- **Day Guide**: The Royal third semester tip now names the one rank it depends on (Maruki 9 by 11/17), and separates it from the extra scenes.
+- **Cloud Sync**: Un-ticks, lowered ranks and dates you set back now reach your other devices.
+- **Search**: Forgives accents, punctuation and word order, and opens the exact entry.
+- **Requests**: Quest guides and the request checklist share their ticks, and finished requests can be hidden.
+- **Removed**: The daily fusion puzzle.
+
+---
+
 # Release Notes: v9.5.0 (Dungeon Guides, Route Planner, Cloud Sync & Rechecked Data)
 
 Version: **9.5.0**

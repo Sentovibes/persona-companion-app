@@ -17,6 +17,7 @@ import com.persona.companion.data.UserPreferences
 import com.persona.companion.data.database.AppDatabase
 import com.persona.companion.data.repositories.RequestRepository
 import com.persona.companion.models.PlaythroughRecord
+import com.persona.companion.utils.TodayPlan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.InputStreamReader
@@ -40,6 +41,7 @@ data class BackupPayload(
     @SerializedName("currentDays") val currentDays: Map<String, String> = emptyMap(),
     @SerializedName("socialLinkRanks") val socialLinkRanks: Map<String, Int> = emptyMap(),
     @SerializedName("socialStats") val socialStats: Map<String, Int> = emptyMap(),
+    @SerializedName("todayPrefs") val todayPrefs: Map<String, com.persona.companion.models.TodayPrefs> = emptyMap(),
     @SerializedName("playthroughs") val playthroughs: Map<String, PlaythroughRecord> = emptyMap(),
     @SerializedName("personaBuilds") val personaBuilds: Map<String, UserPreferences.SavedBuild> = emptyMap(),
     @SerializedName("plannerLevels") val plannerLevels: Map<String, Int> = emptyMap(),
@@ -110,6 +112,7 @@ object UserDataBackupManager {
             currentDays = userPrefs.getCurrentDays(),
             socialLinkRanks = userPrefs.getSocialLinkRanks(),
             socialStats = userPrefs.getSocialStats(),
+            todayPrefs = userPrefs.getAllTodayPrefs(),
             playthroughs = PlaythroughStore(context).backup(),
             personaBuilds = userPrefs.getPersonaBuilds(),
             plannerLevels = userPrefs.getSkillPlannerLevels(),
@@ -247,6 +250,13 @@ object UserDataBackupManager {
             val stats = Playthroughs.readSocialStats(rootObj)
             userPrefs.restoreSocialStats(stats)
             restoredCount += stats.size
+
+            val todayPrefs = rootObj.get("todayPrefs")?.takeIf { it.isJsonObject }?.asJsonObject?.entrySet().orEmpty().mapNotNull { (key, value) ->
+                if (!TodayPlan.isSavedKey(key) || !value.isJsonObject) return@mapNotNull null
+                runCatching { gson.fromJson(value, com.persona.companion.models.TodayPrefs::class.java) }.getOrNull()?.let { key to it }
+            }.toMap()
+            userPrefs.restoreTodayPrefs(todayPrefs)
+            restoredCount += todayPrefs.size
 
             val builds = readPersonaBuilds(rootObj.get("personaBuilds"))
             userPrefs.restorePersonaBuilds(builds)

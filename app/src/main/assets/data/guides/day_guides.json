@@ -2599,7 +2599,8 @@
             "date": "8/2",
             "title": "Tournament / camp ends",
             "category": "event",
-            "description": "Daytime is locked (male: tournament; FeMC: camp). Evening is free: male route takes the monk to Tower 9 at Club Escapade (any answers)."
+            "description": "Daytime is locked (male: tournament; FeMC: camp). Evening is free: male route takes the monk to Tower 9 at Club Escapade (any answers).",
+            "free": "evening"
           },
           {
             "date": "8/3",
@@ -12097,7 +12098,7 @@
             "date": "11/12",
             "title": "Royal third-semester prep",
             "category": "tip",
-            "description": "To unlock Royal's third semester, Maruki (Councillor) must reach Rank 9 by 11/17 — miss it and the game ends on the vanilla ending. Also get Akechi (Justice) to Rank 8 by 11/17 and Sumire (Faith) to Rank 5 by about 12/18–12/22 for the full third semester and true ending."
+            "description": "Royal's third semester and true ending need Maruki (Councillor) at Rank 9 by 11/17. Without it, the game ends on the original Persona 5 ending. For extra scenes, also get Akechi (Justice) to Rank 8 by 11/17. Get Sumire (Faith) to Rank 5 by 12/17 if you want to finish her link in the third semester."
           },
           {
             "date": "11/13",

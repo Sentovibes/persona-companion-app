@@ -2933,7 +2933,7 @@ async function buildWebBackupData() {
     const backupData = {
         schemaVersion: 1,
         appVersion: APP_VERSION,
-        versionCode: 97,
+        versionCode: 98,
         exportTimestamp: Date.now(),
         favoritePersonas,
         favoriteEnemies,
@@ -7311,7 +7311,7 @@ async function openGlobalSearchResult(idx) {
 
 /* ── Service Worker & Offline Cache Utilities ─────────────────────────────── */
 const APP_VERSION = '9.7.0';
-const APP_BUILD_VERSION = '697';
+const APP_BUILD_VERSION = '698';
 
 function initAutoUpdatingServiceWorker() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
@@ -7460,7 +7460,7 @@ async function toggleOfflineDownload() {
 }
 
 // Keep in step with PRECACHE_URLS in sw.js
-const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./social-stats.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./fusion-list.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
+const OFFLINE_SHELL = ['./', './index.html', `./styles.css?v=${APP_BUILD_VERSION}`, `./app.js?v=${APP_BUILD_VERSION}`, `./spoilers.js?v=${APP_BUILD_VERSION}`, './data/guides/spoiler_dates.json', `./planner.js?v=${APP_BUILD_VERSION}`, `./today-plan.js?v=${APP_BUILD_VERSION}`, `./route-planner.js?v=${APP_BUILD_VERSION}`, `./playthroughs.js?v=${APP_BUILD_VERSION}`, `./social-stats.js?v=${APP_BUILD_VERSION}`, `./dungeons.js?v=${APP_BUILD_VERSION}`, `./fusion-list.js?v=${APP_BUILD_VERSION}`, `./recap.js?v=${APP_BUILD_VERSION}`, `./skill-planner.js?v=${APP_BUILD_VERSION}`, `./build-planner.js?v=${APP_BUILD_VERSION}`, `./party-planner.js?v=${APP_BUILD_VERSION}`, `./shops.js?v=${APP_BUILD_VERSION}`, `./filters.js?v=${APP_BUILD_VERSION}`, `./a11y.js?v=${APP_BUILD_VERSION}`, './manifest.json', './icon.webp'];
 
 async function refreshOfflineCache() {
     const label = document.getElementById('swStatusLabel');

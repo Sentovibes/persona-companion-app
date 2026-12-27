@@ -40,7 +40,7 @@ fun FilterButton(activeCount: Int, onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FilterSheetFrame(
+internal fun FilterSheetFrame(
     title: String,
     resultLabel: String,
     onReset: () -> Unit,
@@ -88,7 +88,7 @@ private fun FilterSheetFrame(
 }
 
 @Composable
-private fun FilterSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun FilterSection(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, color = TextPrimary, modifier = Modifier.asHeading())
         content()

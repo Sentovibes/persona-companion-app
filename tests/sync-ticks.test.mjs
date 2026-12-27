@@ -10,7 +10,7 @@ import { createMemoryVaultStore, createVaultService } from '../platform/core/src
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const text = p => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
-const app = text('docs/app.js'), planner = text('docs/planner.js'), source = text('docs/playthroughs.js');
+const app = text('docs/app.js'), planner = text('docs/planner.js'), today = text('docs/today-plan.js'), source = text('docs/playthroughs.js');
 const plain = v => JSON.parse(JSON.stringify(v));
 const between = (s, from, to) => {
     const a = s.indexOf(from), b = s.indexOf(to, a);
@@ -58,6 +58,7 @@ function device() {
         ${between(planner, 'const DayPlanner', '/* ── Link availability')}
         ${between(planner, 'const readJson', 'function loadPlannerState')}
         ${take(planner, 'PLANNER_GAMES', 'loadPlannerState', 'slRankByKey', 'setSlRankByKey', 'setSocialStat', 'setCurrentDay', 'plannerBackupFields', 'restorePlannerBackup')}
+        ${today.slice(0, today.indexOf('/* ── Today card'))}
         const getGameRequestsPool = async game => net.online ? S.rawData['requests_' + game + '_all'] = ${JSON.stringify(POOL)} : [];
         const ensureGamePersonasLoaded = async game => net.online ? S.rawData['personas_' + game] = ${JSON.stringify(PERSONAS)} : null;
         ${source}

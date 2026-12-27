@@ -55,6 +55,9 @@ class ScreenSmokeTest {
     @get:Rule
     val compose = createComposeRule()
 
+    @get:Rule
+    val cleanStart = CleanStart()
+
     private lateinit var nav: NavHostController
 
     private fun start() {
@@ -220,6 +223,30 @@ class ScreenSmokeTest {
         compose.onNodeWithText("Months").performClick()
         waitForText("July")
         compose.onNodeWithText("Route from your day", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun todayCanBeCustomized() {
+        val prefs = com.persona.companion.data.UserPreferences(ApplicationProvider.getApplicationContext())
+        prefs.setCurrentDay("p5r", "10/20")
+        prefs.setNoSpoilersMode(false)
+        start()
+        open(Screen.DayGuide.createRoute("p5", "p5r"))
+        waitForText("Customize Today")
+        compose.onNodeWithText("Customize Today").performClick()
+        waitForText("Ending to aim for")
+        compose.onNodeWithText("True ending with Akechi's extra scene").performScrollTo().performClick()
+        compose.onNode(androidx.compose.ui.test.hasText("Requests") and androidx.compose.ui.test.isToggleable()).performScrollTo().performClick()
+        compose.onNodeWithText("Save").performClick()
+        waitForText("Your ending: True ending with Akechi's extra scene")
+        waitForText("Rank 8 by 11/17. You have rank 0")
+        waitForText("Customize Today (2)")
+        assertEquals(com.persona.companion.models.TodayPrefs(hidden = listOf("requests"), ending = "true_akechi"), prefs.getTodayPrefs("p5r"))
+        // No Spoilers Mode says that a choice is coming, and nothing else
+        prefs.setNoSpoilersMode(true)
+        waitForText("Your ending: True ending with an extra scene")
+        waitForText("A choice for this ending. Save before this day.")
+        compose.onAllNodesWithText("Sae", substring = true, useUnmergedTree = true).fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
     }
 
     /** A link saved as left out twice used to crash the Route screen every time its last rows were drawn. */

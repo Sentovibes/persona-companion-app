@@ -27,8 +27,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.models.EndingGuide
+import com.persona.companion.models.EndingLink
 import com.persona.companion.models.QuestionType
 import com.persona.companion.models.RequestEntity
+import com.persona.companion.models.TodayPrefs
 import com.persona.companion.ui.theme.*
 import com.persona.companion.utils.DayPlanner
 import com.persona.companion.utils.DaySlots
@@ -39,11 +42,13 @@ import com.persona.companion.utils.LinkOption
 import com.persona.companion.utils.PlannedDay
 import com.persona.companion.utils.DungeonGuide
 import com.persona.companion.utils.RouteVisit
+import com.persona.companion.utils.TodayPlan
 import java.time.DayOfWeek
 
 private const val MAX_FORECAST = 5
 private const val MAX_REQUESTS = 4
 private const val DUE_SOON_DAYS = 7
+private const val MAX_STEPS = 3
 
 @Composable
 fun TodayCard(
@@ -68,6 +73,12 @@ fun TodayCard(
     isCompleted: Boolean,
     isLastDay: Boolean,
     hideStoryTitles: Boolean,
+    prefs: TodayPrefs,
+    ending: EndingGuide?,
+    endingLinks: List<EndingLink>,
+    rankOf: (String) -> Int,
+    isPinned: (String) -> Boolean,
+    onCustomize: () -> Unit,
     onPrevious: (() -> Unit)?,
     onNext: (() -> Unit)?,
     onSetToday: () -> Unit,
@@ -122,7 +133,10 @@ fun TodayCard(
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
+            val changed = TodayPlan.count(prefs)
+            TextButton(onClick = onCustomize, modifier = Modifier.align(Alignment.End)) {
+                Text(if (changed > 0) "Customize Today ($changed)" else "Customize Today", color = TextSecondary, fontSize = 12.sp)
+            }
 
             AnimatedContent(
                 targetState = day.date,
@@ -146,6 +160,11 @@ fun TodayCard(
                     timeline = timeline,
                     requests = requests,
                     hideStoryTitles = hideStoryTitles,
+                    prefs = prefs,
+                    ending = ending,
+                    endingLinks = endingLinks,
+                    rankOf = rankOf,
+                    isPinned = isPinned,
                     onToggleRequest = onToggleRequest,
                     onOpenClassroom = onOpenClassroom,
                     onOpenRequests = onOpenRequests
@@ -216,10 +235,16 @@ private fun DayContent(
     timeline: List<PlannedDay>,
     requests: List<RequestEntity>,
     hideStoryTitles: Boolean,
+    prefs: TodayPrefs,
+    ending: EndingGuide?,
+    endingLinks: List<EndingLink>,
+    rankOf: (String) -> Int,
+    isPinned: (String) -> Boolean,
     onToggleRequest: (RequestEntity) -> Unit,
     onOpenClassroom: () -> Unit,
     onOpenRequests: () -> Unit
 ) {
+    fun shows(section: String) = TodayPlan.shows(prefs, section)
     val upcoming = remember(timeline, day.date) { DayPlanner.upcoming(timeline, day.date) }
     val opening = remember(requests, day.date) {
         requests.filter { DayPlanner.parseRequestDate(it.available)?.date == day.date }
@@ -232,15 +257,19 @@ private fun DayContent(
     ) {
         day.guide?.let { guide ->
             Column {
-                Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
-                Spacer(Modifier.height(4.dp))
-                Text(guide.description, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
-                Spacer(Modifier.height(6.dp))
+                if (shows("guide")) {
+                    Text(guide.title, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.asHeading())
+                    Spacer(Modifier.height(4.dp))
+                    Text(guide.description, color = TextSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(6.dp))
+                }
                 Text(DaySlots.of(guide).text, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
 
-        if (upcoming.isNotEmpty()) {
+        if (ending != null && shows("ending")) EndingSection(ending, endingLinks, day.date, hideStoryTitles, rankOf, routeName, onOpenLink)
+
+        if (upcoming.isNotEmpty() && shows("upcoming")) {
             Section("Coming up") {
                 upcoming.forEach { event ->
                     val hidden = hideStoryTitles && event.category == "deadline"
@@ -254,20 +283,20 @@ private fun DayContent(
             }
         }
 
-        if (day.questions.isNotEmpty()) {
+        if (day.questions.isNotEmpty() && shows("answers")) {
             val exam = day.questions.any { it.type != QuestionType.CLASS }
             Section(if (exam) "Exam answers" else "Class answer", "All answers", onOpenClassroom) {
                 day.questions.forEach { question -> AnswerBlock(question.question, question.answer) }
             }
         }
 
-        if (day.crosswords.isNotEmpty()) {
+        if (day.crosswords.isNotEmpty() && shows("crosswords")) {
             Section("Crossword", "All puzzles", onOpenClassroom) {
                 day.crosswords.forEach { puzzle -> AnswerBlock(puzzle.clue, puzzle.answer) }
             }
         }
 
-        if (day.tvQuizzes.isNotEmpty()) {
+        if (day.tvQuizzes.isNotEmpty() && shows("answers")) {
             Section("TV quiz tonight", "All quizzes", onOpenClassroom) {
                 day.tvQuizzes.forEach { quiz ->
                     AnswerBlock(
@@ -278,7 +307,7 @@ private fun DayContent(
             }
         }
 
-        dungeon?.let { place ->
+        dungeon?.takeIf { shows("dungeon") }?.let { place ->
             Section("Dungeon", if (place.done > 0) "Go on" else "Open guide", { onOpenDungeon(place.dungeon.name) }) {
                 LabeledRow(
                     label = place.dungeon.name,
@@ -294,18 +323,18 @@ private fun DayContent(
             }
         }
 
-        if (route.isNotEmpty() || dungeonDay) {
+        if ((route.isNotEmpty() || dungeonDay) && shows("route")) {
             Section("Suggested for this day", "Whole route", onOpenRoute) {
                 route.forEach { RouteVisitRow(gameId, it, routeName(it.arcana), showNote = !hideStoryTitles, onOpenLink) }
                 if (route.isEmpty()) Text("A good day for the dungeon: few links are around.", color = TextSecondary, fontSize = 12.sp)
             }
         }
 
-        if (forecast.isNotEmpty()) ForecastSection(gameId, forecast, hideStoryTitles, onOpenLink)
+        if (forecast.isNotEmpty() && shows("forecast")) ForecastSection(gameId, forecast, hideStoryTitles, prefs.romance, onOpenLink)
 
-        if (links.isNotEmpty()) LinksSection(gameId, links, irregularLinks, linkWord, onOpenLink)
+        if (links.isNotEmpty() && shows("links")) LinksSection(gameId, links, irregularLinks, linkWord, { linkStatus(it, prefs, isPinned) }, onOpenLink)
 
-        if (dueSoon.isNotEmpty()) {
+        if (dueSoon.isNotEmpty() && shows("requests")) {
             Section("Requests due soon", "All requests", onOpenRequests) {
                 dueSoon.take(MAX_REQUESTS).forEach { (request, days) ->
                     RequestRow(request, "Due ${request.deadline}, ${daysLabel(days).lowercase()}", onToggleRequest)
@@ -313,7 +342,7 @@ private fun DayContent(
             }
         }
 
-        if (opening.isNotEmpty()) {
+        if (opening.isNotEmpty() && shows("requests")) {
             val title = if (opening.size == 1) "1 request from today" else "${opening.size} requests from today"
             Section(title, "All requests", onOpenRequests) {
                 opening.take(MAX_REQUESTS).forEach { request ->
@@ -359,7 +388,61 @@ fun RouteVisitRow(gameId: String, visit: RouteVisit, name: String?, showNote: Bo
 }
 
 @Composable
-private fun ForecastSection(gameId: String, forecast: List<LinkForecastItem>, hideReasons: Boolean, onOpenLink: (String) -> Unit) {
+private fun EndingSection(
+    ending: EndingGuide,
+    links: List<EndingLink>,
+    date: String,
+    hide: Boolean,
+    rankOf: (String) -> Int,
+    nameOf: (String) -> String?,
+    onOpenLink: (String) -> Unit
+) {
+    val today = DayPlanner.ordinal(date) ?: 0
+    val steps = TodayPlan.endingSteps(ending, date).take(MAX_STEPS)
+    Section("Your ending: ${TodayPlan.endingName(ending, hide)}") {
+        if (!hide) Text(ending.summary, color = TextSecondary, fontSize = 12.sp, lineHeight = 16.sp)
+        links.forEach { link ->
+            val need = TodayPlan.endingNeed(link, rankOf(link.arcana), date)
+            val name = nameOf(link.arcana)
+            Surface(
+                onClick = { onOpenLink(link.arcana) },
+                enabled = name != null,
+                shape = RoundedCornerShape(6.dp),
+                color = SurfaceRaised,
+                modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(name ?: "Hidden link", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(need.text, color = if (need.late) AccentBrass else TextSecondary, fontSize = 12.sp)
+                }
+            }
+        }
+        steps.forEach { step ->
+            val left = (DayPlanner.ordinal(step.date) ?: today) - today
+            LabeledRow(
+                label = step.date,
+                detail = if (hide) "A choice for this ending. Save before this day." else step.text,
+                value = daysLabel(left),
+                valueColor = if (left <= 3) AccentRed else TextPrimary
+            )
+        }
+        if (steps.isEmpty()) Text("No choices left for this ending.", color = TextSecondary, fontSize = 12.sp)
+    }
+}
+
+/** "Rank 3, romance", for a link row */
+private fun linkStatus(link: LinkOption, prefs: TodayPrefs, isPinned: (String) -> Boolean): String {
+    val word = when {
+        link.rank > 0 -> "Rank ${link.rank}"
+        isPinned(link.arcana) -> "Pinned"
+        link.arcana in prefs.goals -> "Goal"
+        else -> "Not started"
+    }
+    return if (link.arcana == prefs.romance) "$word, romance" else word
+}
+
+@Composable
+private fun ForecastSection(gameId: String, forecast: List<LinkForecastItem>, hideReasons: Boolean, romance: String, onOpenLink: (String) -> Unit) {
     var showAll by rememberSaveable { mutableStateOf(false) }
     Section("Running out of time") {
         (if (showAll) forecast else forecast.take(MAX_FORECAST)).forEach { item ->
@@ -378,7 +461,7 @@ private fun ForecastSection(gameId: String, forecast: List<LinkForecastItem>, hi
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.weight(1f)
                         )
-                        Text("Rank ${item.rank} of ${item.goal}", color = TextSecondary, fontSize = 12.sp)
+                        Text("Rank ${item.rank} of ${item.goal}" + if (item.arcana == romance) ", romance" else "", color = TextSecondary, fontSize = 12.sp)
                     }
                     val late = item.status == ForecastStatus.MISSED || item.status == ForecastStatus.NOT_ENOUGH
                     Text(item.description, color = if (late) AccentBrass else TextPrimary, fontSize = 13.sp)
@@ -407,6 +490,7 @@ private fun LinksSection(
     links: List<LinkOption>,
     irregularLinks: Int,
     linkWord: String,
+    statusOf: (LinkOption) -> String,
     onOpenLink: (String) -> Unit
 ) {
     var showOthers by rememberSaveable { mutableStateOf(false) }
@@ -422,7 +506,7 @@ private fun LinksSection(
                 lineHeight = 16.sp
             )
         }
-        started.forEach { LinkRow(gameId, it, onOpenLink) }
+        started.forEach { LinkRow(gameId, it, statusOf(it), onOpenLink) }
         if (irregularLinks > 0) {
             Text(
                 text = "$irregularLinks more you track ${if (irregularLinks == 1) "has" else "have"} no fixed days. Check in game.",
@@ -441,13 +525,13 @@ private fun LinksSection(
                     .expandable(showOthers) { showOthers = !showOthers }
                     .padding(vertical = 16.dp)
             )
-            if (showOthers) others.forEach { LinkRow(gameId, it, onOpenLink) }
+            if (showOthers) others.forEach { LinkRow(gameId, it, statusOf(it), onOpenLink) }
         }
     }
 }
 
 @Composable
-private fun LinkRow(gameId: String, link: LinkOption, onOpenLink: (String) -> Unit) {
+private fun LinkRow(gameId: String, link: LinkOption, status: String, onOpenLink: (String) -> Unit) {
     Surface(
         onClick = { onOpenLink(link.arcana) },
         shape = RoundedCornerShape(6.dp),
@@ -464,11 +548,7 @@ private fun LinkRow(gameId: String, link: LinkOption, onOpenLink: (String) -> Un
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = when {
-                        link.rank > 0 -> "Rank ${link.rank}"
-                        link.isPinned -> "Pinned"
-                        else -> "Not started"
-                    },
+                    text = status,
                     color = TextSecondary,
                     fontSize = 12.sp
                 )

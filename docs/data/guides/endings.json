@@ -1,0 +1,617 @@
+{
+ "p3fes": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "Spare Ryoji on 12/31 and the story goes on into January.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Spare Ryoji. Refuse his offer to kill him. This maxes the Fool Social Link and starts the Judgement Social Link. The game then continues into January."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Ryoji_Mochizuki",
+    "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/50034"
+   ]
+  },
+  {
+   "id": "bad",
+   "name": "Bad ending",
+   "kind": "bad",
+   "summary": "Kill Ryoji on 12/31 and the game ends there.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Accept Ryoji's offer and kill him. The game ends here: memories of the Dark Hour are erased and the story skips to March."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Ryoji_Mochizuki",
+    "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/50034"
+   ]
+  }
+ ],
+ "p3p": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "Spare Ryoji on 12/31 and the story goes on into January.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Spare Ryoji. Refuse his offer to kill him. Fool Social Link maxes and Judgement starts."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Ryoji_Mochizuki",
+    "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/50034"
+   ]
+  },
+  {
+   "id": "bad",
+   "name": "Bad ending",
+   "kind": "bad",
+   "summary": "Kill Ryoji on 12/31 and the game ends there.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Accept Ryoji's offer and kill him. The game ends."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Ryoji_Mochizuki",
+    "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/50034"
+   ]
+  }
+ ],
+ "p3r": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "Spare Ryoji twice on 12/31 and the story goes on into January.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Spare Ryoji when he asks (first option), then spare him again after he takes his true form. The game continues into January and Judgement starts."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://samurai-gamers.com/persona-3-reload/p3re-all-endings-guide/",
+    "https://screenrant.com/persona-3-reload-true-ending-how-to/",
+    "https://www.siliconera.com/what-are-the-persona-3-reload-true-ending-and-normal-ending-requirements/"
+   ]
+  },
+  {
+   "id": "bad",
+   "name": "Bad ending",
+   "kind": "bad",
+   "summary": "Kill Ryoji on 12/31 and the game ends there.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/31",
+     "text": "Choose to kill Ryoji (second option). The game ends right away and the credits use a bad-ending version."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://samurai-gamers.com/persona-3-reload/p3re-all-endings-guide/",
+    "https://www.siliconera.com/what-are-the-persona-3-reload-true-ending-and-normal-ending-requirements/"
+   ]
+  }
+ ],
+ "p4": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "The right answers on 12/3 and 12/5, then the extra steps on 3/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "In the hospital, answer Yosuke in this order: \"Wait a second here...\", \"We're missing something.\", \"Namatame's true feelings.\", \"Something's bothering me.\" (one guide writes \"Something's been bothering me.\"), \"We're missing something...\", \"Calm the hell down!\". Fool maxes and Judgement starts if correct."
+    },
+    {
+     "date": "12/5",
+     "text": "After asking around town, name the culprit: \"Tohru Adachi\"."
+    },
+    {
+     "date": "12/24",
+     "text": "Last day to clear Magatsu Inaba (defeat Adachi). Missing it is a game over."
+    },
+    {
+     "date": "3/20",
+     "text": "Talk to every friend whose Social Link is maxed. When asked if you want to go home, pick \"No\". Go to the Junes food court elevator, pick \"No\" again, then \"I'm not finished yet\". Then see Dojima at the riverbank, visit the Velvet Room, and question the gas station attendant to open Yomotsu Hirasaka. Clear it the same day."
+    }
+   ],
+   "sources": [
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/53550",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/55517",
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Yomotsu_Hirasaka"
+   ]
+  },
+  {
+   "id": "normal",
+   "name": "Normal ending",
+   "kind": "normal",
+   "summary": "Solve the case, then go home on 3/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "Pick the correct answers (same as the true ending)."
+    },
+    {
+     "date": "12/5",
+     "text": "Name \"Tohru Adachi\" as the culprit."
+    },
+    {
+     "date": "12/24",
+     "text": "Clear Magatsu Inaba by this day."
+    },
+    {
+     "date": "3/20",
+     "text": "Choose to go home instead of following the true ending steps."
+    }
+   ],
+   "sources": [
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/53550",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/55517"
+   ]
+  },
+  {
+   "id": "bad_12_3",
+   "name": "Bad ending (hospital)",
+   "safeName": "Bad ending 1",
+   "kind": "bad",
+   "summary": "A wrong answer in the hospital on 12/3.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "Pick any wrong answer in the hospital conversation with Yosuke. The game skips to March and the case stays unsolved."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/53550",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/55517"
+   ]
+  },
+  {
+   "id": "bad_12_5",
+   "name": "Bad ending (wrong culprit)",
+   "safeName": "Bad ending 2",
+   "kind": "bad",
+   "summary": "The wrong culprit on 12/5.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/5",
+     "text": "Fail to name the right culprit within the allowed guesses. The case stays unsolved."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/53550",
+    "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/faqs/55517"
+   ]
+  }
+ ],
+ "p4g": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "The right answers on 12/3 and 12/5, then the extra steps on 3/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "Answer Yosuke: \"Wait a second here...\", \"We're missing something.\", \"Namatame's true feelings.\", \"Something's bothering me.\", \"We're missing something...\", \"Calm the hell down!\"."
+    },
+    {
+     "date": "12/5",
+     "text": "Name \"Tohru Adachi\" as the culprit, then choose to tell your friends (\"Tell them about Adachi\", then confirm \"Tell your friends\")."
+    },
+    {
+     "date": "12/24",
+     "text": "Last day to clear Magatsu Inaba."
+    },
+    {
+     "date": "3/20",
+     "text": "Talk to every friend whose Social Link is maxed. Pick \"No\" when asked to go home, go to the Junes elevator, pick \"No\" again, then \"I'm not finished yet\". See Dojima and Nanako at the riverbank, get the Orb of Clarity in the Velvet Room, then question the gas station attendant to open Yomotsu Hirasaka."
+    }
+   ],
+   "sources": [
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387",
+    "https://gamerant.com/persona-4-golden-unlock-true-ending/",
+    "https://megamitensei.fandom.com/wiki/Social_Link/Tohru_Adachi",
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings"
+   ]
+  },
+  {
+   "id": "golden_epilogue",
+   "name": "True ending with Golden epilogue (Marie)",
+   "safeName": "True ending with the extra epilogue",
+   "kind": "extra",
+   "summary": "The true ending plus the Golden epilogue. Needs Marie at rank 10 by 12/23.",
+   "links": [
+    {
+     "arcana": "Aeon",
+     "rank": 10,
+     "by": "12/23"
+    }
+   ],
+   "steps": [
+    {
+     "date": "2/13",
+     "text": "Clear the Hollow Forest. It is open only on this day (the setup scene plays on 2/12)."
+    },
+    {
+     "date": "3/20",
+     "text": "Then follow every true ending step."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/Social_Link/Marie",
+    "https://megamitensei.fandom.com/wiki/Hollow_Forest",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64630",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387",
+    "https://gamerant.com/persona-4-golden-unlock-true-ending/"
+   ]
+  },
+  {
+   "id": "normal",
+   "name": "Normal ending",
+   "kind": "normal",
+   "summary": "Solve the case, then go home on 3/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "Pick the correct answers."
+    },
+    {
+     "date": "12/5",
+     "text": "Name \"Tohru Adachi\" and tell your friends."
+    },
+    {
+     "date": "12/24",
+     "text": "Clear Magatsu Inaba by this day."
+    },
+    {
+     "date": "3/20",
+     "text": "Go home instead of following the true ending steps."
+    }
+   ],
+   "sources": [
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387",
+    "https://megamitensei.fandom.com/wiki/Social_Link/Tohru_Adachi"
+   ]
+  },
+  {
+   "id": "accomplice",
+   "name": "Accomplice ending",
+   "safeName": "Extra ending",
+   "kind": "bad",
+   "summary": "Protect Adachi on 12/5. Needs Jester at rank 6 by 10/31.",
+   "links": [
+    {
+     "arcana": "Jester",
+     "rank": 6,
+     "by": "10/31"
+    }
+   ],
+   "steps": [
+    {
+     "date": "12/5",
+     "text": "Name \"Tohru Adachi\", then protect him: \"Don't tell friends, protect Adachi\" and confirm \"Protect Adachi\". The game skips to 3/20."
+    },
+    {
+     "date": "3/20",
+     "text": "Choose \"Go see Adachi\", then \"Did you do it?\", \"No.\", \"No.\", \"I'm on your side.\", \"Yes.\", then \"Set fire to the letter\". Jester maxes."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/Social_Link/Tohru_Adachi",
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamerant.com/persona-4-golden-accomplice-ending/",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64630",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387"
+   ]
+  },
+  {
+   "id": "bad_12_3",
+   "name": "Bad ending (hospital)",
+   "safeName": "Bad ending 1",
+   "kind": "bad",
+   "summary": "A wrong answer in the hospital on 12/3.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/3",
+     "text": "Pick any wrong answer in the hospital conversation. The game skips to March."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387",
+    "https://gamerant.com/persona-4-golden-unlock-true-ending/"
+   ]
+  },
+  {
+   "id": "bad_12_5",
+   "name": "Bad ending (wrong culprit)",
+   "safeName": "Bad ending 2",
+   "kind": "bad",
+   "summary": "The wrong culprit on 12/5.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/5",
+     "text": "Fail to name the right culprit within the allowed guesses."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387",
+    "https://gamerant.com/persona-every-bad-ending-franchise-trigger/"
+   ]
+  }
+ ],
+ "p5": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "Hold firm with Sae on 11/20 and refuse the deal on 12/24.",
+   "links": [],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Do not sell anyone out to Sae. Answer \"Never heard of them\" about your teammates and \"There were no such people\" about outside helpers. Judgement maxes if you hold firm."
+    },
+    {
+     "date": "12/24",
+     "text": "Refuse the false god's (Yaldabaoth's) deal: pick \"I refuse\"."
+    }
+   ],
+   "sources": [
+    "https://gamefaqs.gamespot.com/ps4/835628-persona-5/faqs/74653",
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending",
+    "https://gamerant.com/persona-5-royal-how-get-true-ending-maruki-akechi-kasumi/"
+   ]
+  },
+  {
+   "id": "bad_sae",
+   "name": "Bad ending (selling out the team)",
+   "safeName": "Bad ending 1",
+   "kind": "bad",
+   "summary": "Sell out the team to Sae on 11/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Take Sae's deal and give up your teammates or Confidants. Akechi kills the protagonist."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/ps4/835628-persona-5/faqs/74653",
+    "https://gamerant.com/persona-every-bad-ending-franchise-trigger/"
+   ]
+  },
+  {
+   "id": "bad_false_god",
+   "name": "Bad ending (deal with the false god)",
+   "safeName": "Bad ending 2",
+   "kind": "bad",
+   "summary": "Accept the deal on 12/24.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/24",
+     "text": "Accept the false god's deal in the Velvet Room."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://gamefaqs.gamespot.com/ps4/835628-persona-5/faqs/74653",
+    "https://gamerant.com/persona-every-bad-ending-franchise-trigger/"
+   ]
+  }
+ ],
+ "p5r": [
+  {
+   "id": "true",
+   "name": "True ending",
+   "kind": "true",
+   "summary": "The third semester ending. Needs Maruki at rank 9 by 11/17.",
+   "links": [
+    {
+     "arcana": "Councillor",
+     "rank": 9,
+     "by": "11/17"
+    }
+   ],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Hold firm with Sae: \"No.\" or \"Never heard of them.\" for the second question, then \"There were no such people.\""
+    },
+    {
+     "date": "12/24",
+     "text": "Refuse the false god's deal: \"I refuse\"."
+    },
+    {
+     "date": "1/9",
+     "text": "When Maruki asks for your answer in his Palace, pick \"I can't accept this reality.\""
+    },
+    {
+     "date": "2/2",
+     "text": "Secure the route to Maruki's Treasure by this day. Then refuse Maruki's offer. If Akechi's promise is kept, answer Akechi with \"We're stopping Maruki.\""
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/Takuto_Maruki",
+    "https://www.thegamer.com/persona-5-royal-how-to-unlock-the-third-semester-full-true-ending/",
+    "https://www.inverse.com/gaming/persona-5-royal-third-semester-guide-secret-ending",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending",
+    "https://gamerant.com/persona-5-royal-how-get-true-ending-maruki-akechi-kasumi/",
+    "https://gamerant.com/persona-5-royal-unlock-third-semester/",
+    "https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/faqs/78256/january-temporary-text",
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://megamitensei.fandom.com/wiki/Maruki%27s_Palace"
+   ]
+  },
+  {
+   "id": "true_akechi",
+   "name": "True ending with Akechi's extra scene",
+   "safeName": "True ending with an extra scene",
+   "kind": "true",
+   "summary": "The true ending with Akechi's extra scene. Also needs Akechi at rank 8 by 11/17.",
+   "links": [
+    {
+     "arcana": "Councillor",
+     "rank": 9,
+     "by": "11/17"
+    },
+    {
+     "arcana": "Justice",
+     "rank": 8,
+     "by": "11/17"
+    }
+   ],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Hold firm with Sae: \"No.\" or \"Never heard of them.\" for the second question, then \"There were no such people.\""
+    },
+    {
+     "date": "12/24",
+     "text": "Refuse the false god's deal: \"I refuse\"."
+    },
+    {
+     "date": "1/9",
+     "text": "When Maruki asks for your answer in his Palace, pick \"I can't accept this reality.\""
+    },
+    {
+     "date": "2/2",
+     "text": "Secure the route to Maruki's Treasure by this day. Then refuse Maruki's offer. If Akechi's promise is kept, answer Akechi with \"We're stopping Maruki.\""
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/Confidant/Goro_Akechi",
+    "https://www.thegamer.com/persona-5-royal-how-to-unlock-the-third-semester-full-true-ending/",
+    "https://www.inverse.com/gaming/persona-5-royal-third-semester-guide-secret-ending",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending"
+   ]
+  },
+  {
+   "id": "normal",
+   "name": "Normal ending (original Persona 5 ending)",
+   "safeName": "Normal ending",
+   "kind": "normal",
+   "summary": "The original Persona 5 ending, with no third semester.",
+   "links": [],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Still hold firm with Sae."
+    },
+    {
+     "date": "12/24",
+     "text": "Still pick \"I refuse\"."
+    }
+   ],
+   "sources": [
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending",
+    "https://www.thegamer.com/persona-5-royal-how-to-unlock-the-third-semester-full-true-ending/",
+    "https://megamitensei.fandom.com/wiki/Takuto_Maruki"
+   ]
+  },
+  {
+   "id": "bad_sae",
+   "name": "Bad ending (selling out the team)",
+   "safeName": "Bad ending 1",
+   "kind": "bad",
+   "summary": "Sell out the team to Sae on 11/20.",
+   "links": [],
+   "steps": [
+    {
+     "date": "11/20",
+     "text": "Take Sae's deal and give up your teammates or Confidants."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending"
+   ]
+  },
+  {
+   "id": "bad_false_god",
+   "name": "Bad ending (deal with the false god)",
+   "safeName": "Bad ending 2",
+   "kind": "bad",
+   "summary": "Accept the deal on 12/24.",
+   "links": [],
+   "steps": [
+    {
+     "date": "12/24",
+     "text": "Accept the false god's deal in the Velvet Room."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending"
+   ]
+  },
+  {
+   "id": "bad_maruki",
+   "name": "Maruki's reality ending",
+   "safeName": "Bad ending 3",
+   "kind": "bad",
+   "summary": "Accept Maruki's reality in the third semester.",
+   "links": [
+    {
+     "arcana": "Councillor",
+     "rank": 9,
+     "by": "11/17"
+    }
+   ],
+   "steps": [
+    {
+     "date": "1/9",
+     "text": "Accept Maruki's reality, then tell him you are serious (\"I'm serious\")."
+    },
+    {
+     "date": "2/2",
+     "text": "Or accept Maruki's offer on this day (from Maruki, or through Akechi's question if his promise was kept)."
+    }
+   ],
+   "sources": [
+    "https://megamitensei.fandom.com/wiki/List_of_bad_endings",
+    "https://www.rpgsite.net/feature/9612-persona-5-royal-endings-guide-interrogation-answers-how-to-get-the-true-ending",
+    "https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/faqs/78256/january-temporary-text"
+   ]
+  }
+ ]
+}

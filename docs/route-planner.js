@@ -281,11 +281,12 @@ function saveRoutePrefs(change) {
 function currentRoute(data) {
     const from = S.currentDays[S.game] || data.timeline[0]?.date;
     const prefs = routePrefs();
-    const pinned = arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana));
-    const key = JSON.stringify([S.game, S.settings.p3pProtagonist, from, prefs, data.links.map(([a]) => [slRank(a), pinned(a)])]);
+    const ending = planEnding(data);
+    const pinned = wantedLinks(data);
+    const key = JSON.stringify([S.game, S.settings.p3pProtagonist, from, prefs, ending?.id, data.links.map(([a]) => [slRank(a), pinned(a)])]);
     if (S.plan.routeKey !== key) {
         S.plan.routePlan = RoutePlanner.plan(S.game, from, data.timeline, data.links, slRank,
-            { rules: data.rules, protagonist: S.settings.p3pProtagonist, isPinned: pinned, ...prefs });
+            { rules: TodayPlan.rules(data.rules, ending), protagonist: S.settings.p3pProtagonist, isPinned: pinned, ...prefs });
         S.plan.routeKey = key;
     }
     return S.plan.routePlan;

@@ -499,7 +499,8 @@ function plannerBackupFields() {
         dungeonSteps: [...S.dungeonSteps],
         currentDays: { ...S.currentDays },
         socialLinkRanks: { ...S.slRanks },
-        socialStats: { ...S.socialStats }
+        socialStats: { ...S.socialStats },
+        todayPrefs: allTodayPrefs()
     };
 }
 
@@ -537,7 +538,7 @@ function restorePlannerBackup(data) {
         if (level > (S.socialStats[key] || 1)) setSocialStat(key, level);
         restored++;
     }));
-    return restored;
+    return restored + restoreTodayPrefs(data.todayPrefs);
 }
 
 /* ── Icons ─────────────────────────────────────────────────────────────────── */
@@ -587,7 +588,7 @@ async function loadPlan() {
     const game = S.game;
     const protagonist = S.settings.p3pProtagonist;
     if (S.plan.data && S.plan.game === game && S.plan.protagonist === protagonist) return S.plan.data;
-    const [guides, classroom, crosswords, links, requests, deadlines, tvQuizzes, dungeons] = await Promise.all([
+    const [guides, classroom, crosswords, links, requests, deadlines, tvQuizzes, dungeons, endings] = await Promise.all([
         S.guidesData.day || plannerFetch('./data/guides/day_guides.json'),
         S.rawData[`classroom_${game}`] || plannerFetch(CLASSROOM_PATHS[game]),
         loadCrosswords(),
@@ -596,6 +597,7 @@ async function loadPlan() {
         plannerFetch('./data/guides/link_deadlines.json').catch(() => ({})),
         loadTvQuizzes().catch(() => []),
         loadDungeons(game).catch(() => []),
+        plannerFetch('./data/guides/endings.json').catch(() => ({})),
         loadSocialStats()
     ]);
     S.guidesData.day = guides;
@@ -608,7 +610,8 @@ async function loadPlan() {
         links: linkEntries(links, game),
         requests: requestsForGame(normalizeListData(requests, 'requests'), game),
         rules: deadlines[game] || null,
-        dungeons
+        dungeons,
+        endings: endings[game] || []
     };
     if (S.game !== game) return data;
     const sameGame = S.plan.game === game;
@@ -708,8 +711,11 @@ function renderTodayCard(data, day, index) {
     const next = timeline[index + 1];
     const done = S.completedDays.has(DayPlanner.dayKey(S.game, day.date));
     const sections = [];
+    const prefs = todayPrefs();
+    const shows = id => TodayPlan.shows(prefs, id);
 
-    const events = DayPlanner.upcoming(timeline, day.date);
+    if (shows('ending')) sections.push(renderEndingSection(data, day));
+    const events = shows('upcoming') ? DayPlanner.upcoming(timeline, day.date) : [];
     if (events.length) {
         sections.push(plannerSection('Coming up', `<ul class="event-list">${events.map(e => {
             const hidden = S.settings.noSpoilersMode && e.category === 'deadline';
@@ -720,20 +726,20 @@ function renderTodayCard(data, day, index) {
 
     const answer = (question, text) => `<div class="answer"><p>${escHtml(question || 'Question not available')}</p><strong>${escHtml(text)}</strong></div>`;
     const go = (action, label) => `<button type="button" class="link-btn" data-plan="${action}" data-k="${action}">${label}</button>`;
-    if (day.questions.length) {
+    if (day.questions.length && shows('answers')) {
         const exam = day.questions.some(q => (q.Kind || '').toLowerCase() === 'exam');
         sections.push(plannerSection(exam ? 'Exam answers' : 'Class answer', day.questions.map(q => answer(q.Question, q.Answer)).join(''), go('classroom', 'All answers')));
     }
-    if (day.crosswords.length) {
+    if (day.crosswords.length && shows('crosswords')) {
         sections.push(plannerSection('Crossword', day.crosswords.map(c => answer(c.clue, c.answer)).join(''), go('crosswords', 'All puzzles')));
     }
-    if (day.tvQuizzes.length) {
+    if (day.tvQuizzes.length && shows('answers')) {
         sections.push(plannerSection('TV quiz tonight', day.tvQuizzes.map(t => answer(
             t.question || "Leblanc TV quiz show. Watch it at night; it doesn't use your time slot.",
             `${t.choice ? t.choice + ': ' : ''}${t.answer} (${t.reward || 'Knowledge +1'})`)).join(''), go('tvquiz', 'All quizzes')));
     }
 
-    const place = DungeonGuide.current(S.game, data.dungeons.filter(d => !hidesDungeon(S.game, d)), day.date, S.dungeonSteps);
+    const place = shows('dungeon') && DungeonGuide.current(S.game, data.dungeons.filter(d => !hidesDungeon(S.game, d)), day.date, S.dungeonSteps);
     if (place) {
         const left = place.daysLeft === null ? '' : place.daysLeft === 0 ? 'Last day' : `${place.daysLeft} ${place.daysLeft === 1 ? 'day' : 'days'} left`;
         sections.push(plannerSection('Dungeon', `<ul class="event-list"><li><div><strong>${escHtml(place.dungeon.name)}</strong><span>${place.done ? `${place.done} of ${place.total} areas done. Next: ${escHtml(place.next)}` : `${place.total} areas`}</span></div>
@@ -741,9 +747,9 @@ function renderTodayCard(data, day, index) {
             `<button type="button" class="link-btn" data-plan="dungeon" data-v="${escHtml(place.dungeon.name)}" data-k="dungeon">${place.done ? 'Go on' : 'Open guide'}</button>`));
     }
 
-    sections.push(renderRouteToday(data, day));
-    sections.push(renderForecastSection(data, day));
-    sections.push(renderLinksSection(data, day));
+    if (shows('route')) sections.push(renderRouteToday(data, day));
+    if (shows('forecast')) sections.push(renderForecastSection(data, day, prefs));
+    if (shows('links')) sections.push(renderLinksSection(data, day, prefs));
 
     const today = DayPlanner.ordinal(day.date);
     const due = requests.map(r => {
@@ -752,16 +758,17 @@ function renderTodayCard(data, day, index) {
         const left = at === null ? -1 : at - today;
         return open && DayPlanner.ordinal(open.date) <= today && left >= 0 && left <= 7 && !S.completedRequests.has(requestKey(S.game, r)) ? { r, left } : null;
     }).filter(Boolean).sort((a, b) => a.left - b.left);
-    if (due.length) {
+    if (due.length && shows('requests')) {
         sections.push(plannerSection('Requests due soon', due.slice(0, 4).map(({ r, left }) => requestRow(r, `Due ${r.deadline}, ${daysLabel(left).toLowerCase()}`)).join(''), go('requests', 'All requests')));
     }
     const opening = requests.map(r => ({ r, open: DayPlanner.parseRequestDate(r.available) })).filter(x => x.open?.date === day.date);
-    if (opening.length) {
+    if (opening.length && shows('requests')) {
         const more = opening.length > 4 ? `<p class="hint">${opening.length - 4} more in Requests</p>` : '';
         sections.push(plannerSection(`${opening.length} request${opening.length === 1 ? '' : 's'} from today`,
             opening.slice(0, 4).map(({ r, open }) => requestRow(r, open.condition ? `Needs: ${open.condition}` : '')).join('') + more, go('requests', 'All requests')));
     }
 
+    const changed = TodayPlan.count(prefs);
     const finished = !next && done;
     const actions = isToday
         ? `<button type="button" class="btn-primary" data-plan="end" data-k="main" ${finished ? 'disabled' : ''}>${finished ? 'Guide finished' : next ? 'End day' : 'Finish guide'}</button>`
@@ -775,7 +782,8 @@ function renderTodayCard(data, day, index) {
                 <p>${weekday === null ? '' : `${DayPlanner.WEEKDAYS[weekday]}. `}${status}</p></div>
             <button type="button" class="step-btn" data-plan="view" data-v="${next ? next.date : ''}" data-k="next" aria-label="Next day" ${next ? '' : 'disabled'}>${ICONS.next}</button>
         </header>
-        ${day.guide ? `<div class="today-guide"><h3>${escHtml(day.guide.title)}</h3><p>${escHtml(day.guide.description)}</p><p class="today-slots">${escHtml(DayPlanner.slotText(day.guide))}</p></div>` : ''}
+        <div class="today-tools"><button type="button" class="link-btn" data-plan="prefs" data-k="prefs" aria-haspopup="dialog">Customize Today${changed ? ` (${changed})` : ''}</button></div>
+        ${day.guide ? `<div class="today-guide">${shows('guide') ? `<h3>${escHtml(day.guide.title)}</h3><p>${escHtml(day.guide.description)}</p>` : ''}<p class="today-slots">${escHtml(DayPlanner.slotText(day.guide))}</p></div>` : ''}
         ${sections.join('')}
         <div class="today-actions">${actions}</div>
     </article>`;
@@ -791,18 +799,21 @@ function requestRow(request, note) {
 
 /* Uses the saved day, not the day being viewed. */
 function visibleLinks(data) {
-    return data.links.filter(([arcana]) => !(slRank(arcana) === 0 && hidesLink(S.game, arcana)));
+    const links = data.links.filter(([arcana]) => !(slRank(arcana) === 0 && hidesLink(S.game, arcana)));
+    const shown = new Set(TodayPlan.visible(links.map(([a]) => a), todayPrefs(), a => S.pinnedSl.has(getSlPrefKey(S.game, a)), planEnding(data), S.settings.p3pProtagonist));
+    return links.filter(([arcana]) => shown.has(arcana));
 }
 
-function renderForecastSection(data, day) {
-    const pinned = arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana));
-    const found = LinkForecast.forDay(S.game, day.date, data.timeline, visibleLinks(data), slRank, pinned, data.rules, S.settings.p3pProtagonist);
+function renderForecastSection(data, day, prefs) {
+    const ending = planEnding(data), protagonist = S.settings.p3pProtagonist;
+    const all = LinkForecast.forDay(S.game, day.date, data.timeline, visibleLinks(data), slRank, wantedLinks(data), TodayPlan.rules(data.rules, ending), protagonist);
+    const found = TodayPlan.warnings(all, prefs, data.rules, ending, protagonist);
     if (!found.length) return '';
     const row = f => {
         const name = getSlCharacterName(S.game, f.arcana);
         return `<button type="button" class="link-row has-pic" data-plan="link" data-v="${escHtml(f.arcana)}" data-k="f-${escHtml(f.arcana)}">
             ${linkAvatar(f.arcana)}
-            <span class="link-top"><strong>${escHtml(name ? `${name}, ${f.arcana}` : f.arcana)}</strong><span>Rank ${f.rank} of ${f.goal}</span></span>
+            <span class="link-top"><strong>${escHtml(name ? `${name}, ${f.arcana}` : f.arcana)}</strong><span>Rank ${f.rank} of ${f.goal}${prefs.romance === f.arcana ? ', romance' : ''}</span></span>
             <span class="link-line ${f.status === 'ok' || f.status === 'tight' ? '' : 'warn'}">${escHtml(LinkForecast.describe(f))}</span>
             ${f.why && !S.settings.noSpoilersMode ? `<span class="link-line">${escHtml(f.why)}</span>` : ''}
         </button>`;
@@ -811,10 +822,10 @@ function renderForecastSection(data, day) {
     return plannerSection('Running out of time', found.slice(0, S.plan.forecast ? found.length : 5).map(row).join('') + more);
 }
 
-function renderLinksSection(data, day) {
+function renderLinksSection(data, day, prefs) {
     const visible = visibleLinks(data);
     const starts = LinkAvailability.startsFor(data.rules, S.settings.p3pProtagonist);
-    const options = LinkAvailability.forDay(S.game, day, data.timeline, visible, slRank, arcana => S.pinnedSl.has(getSlPrefKey(S.game, arcana)), starts);
+    const options = LinkAvailability.forDay(S.game, day, data.timeline, visible, slRank, wantedLinks(data), starts);
     if (!options.length) return '';
     const word = S.series === 'p5' ? 'Confidant' : 'Social Link';
     const started = options.filter(o => o.group === 'started');
@@ -825,7 +836,7 @@ function renderLinksSection(data, day) {
         const where = [o.time, o.location].filter(Boolean).join(', ');
         return `<button type="button" class="link-row has-pic" data-plan="link" data-v="${escHtml(o.arcana)}" data-k="l-${escHtml(o.arcana)}">
             ${linkAvatar(o.arcana)}
-            <span class="link-top"><strong>${escHtml(name ? `${name}, ${o.arcana}` : o.arcana)}</strong><span>${o.rank ? `Rank ${o.rank}` : o.pinned ? 'Pinned' : 'Not started'}</span></span>
+            <span class="link-top"><strong>${escHtml(name ? `${name}, ${o.arcana}` : o.arcana)}</strong><span>${escHtml(linkStatus(o.arcana, o.rank, prefs))}</span></span>
             ${where ? `<span class="link-line">${escHtml(where)}</span>` : ''}
             ${o.note ? `<span class="link-line">${escHtml(o.note)}</span>` : ''}
             ${o.warning ? `<span class="link-line warn">${escHtml(o.warning)}</span>` : ''}
@@ -959,6 +970,7 @@ document.addEventListener('click', event => {
         case 'filter': S.plan.filter = value; repaintPlanner(); break;
         case 'forecast': S.plan.forecast = !S.plan.forecast; repaintPlanner(); break;
         case 'others': S.plan.others = !S.plan.others; repaintPlanner(); break;
+        case 'prefs': openTodayPrefs(); break;
         case 'view': S.plan.date = value; S.plan.month = null; S.plan.year = S.plan.route = false; repaintPlanner(true); break;
         case 'back': S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;
         case 'set': setCurrentDay(S.game, day.date); S.plan.date = null; S.plan.month = null; repaintPlanner(true); break;

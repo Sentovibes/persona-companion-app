@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.persona.companion.CleanStart
 import com.persona.companion.data.backup.UserDataBackupManager
 import com.persona.companion.models.PlaythroughProgress
 import kotlinx.coroutines.runBlocking
@@ -11,6 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assume.assumeTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -20,6 +22,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class BackupRestoreTest {
+    @get:Rule
+    val cleanStart = CleanStart()
+
     private lateinit var context: Context
     private lateinit var prefs: UserPreferences
     private lateinit var slots: PlaythroughStore
@@ -40,6 +45,24 @@ class BackupRestoreTest {
         prefs.addOwnedPersona("p5_p5r_Arsene")
         prefs.restoreSocialLinkRank("p5r_Sun", 8)
         prefs.restoreCurrentDay("p5r", "12/20")
+    }
+
+    @Test
+    fun todaySettingsComeBackPerGame() {
+        val wanted = com.persona.companion.models.TodayPrefs(goals = listOf("Star"), romance = "Star", ending = "true")
+        prefs.setTodayPrefs("p5r", wanted)
+        val backup = export()
+        backup.getAsJsonObject("todayPrefs").add("p4g_today", JsonParser.parseString("""{"goals":7}"""))
+        backup.getAsJsonObject("todayPrefs").add("nonsense", JsonObject())
+        prefs.setTodayPrefs("p5r", com.persona.companion.models.TodayPrefs())
+        prefs.setTodayPrefs("p4", com.persona.companion.models.TodayPrefs(ending = "normal"))
+        restore(backup)
+        assertEquals(wanted, prefs.getTodayPrefs("p5r"))
+        assertEquals("normal", prefs.getTodayPrefs("p4").ending)
+        assertEquals(setOf("p5r_today", "p4_today"), prefs.getAllTodayPrefs().keys)
+        // A backup from before this setting, or from the cloud, changes nothing
+        restore(JsonObject())
+        assertEquals(wanted, prefs.getTodayPrefs("p5r"))
     }
 
     @Test

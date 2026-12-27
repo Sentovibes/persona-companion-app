@@ -1,7 +1,9 @@
 package com.persona.companion.utils
 
+import com.persona.companion.models.EndingGuide
 import com.persona.companion.models.QuestionType
 import com.persona.companion.models.SocialLink
+import com.persona.companion.models.TodayPrefs
 import java.time.ZonedDateTime
 
 /** [title] is null when No Spoilers Mode hides it. [daysAway] is 0 on the day itself. */
@@ -48,14 +50,19 @@ object TodaySummaryBuilder {
         links: List<SocialLink>,
         rankOf: (String) -> Int,
         isPinned: (String) -> Boolean,
-        spoilers: SpoilerGuard
+        spoilers: SpoilerGuard,
+        prefs: TodayPrefs = TodayPrefs(),
+        ending: EndingGuide? = null,
+        protagonist: String? = null
     ): TodaySummary? {
         if (DayPlanner.ordinal(savedDate.orEmpty()) == null) return null
         val index = dayIndex(timeline, savedDate)
         val day = timeline.getOrNull(index) ?: return null
 
-        val free = LinkAvailability
-            .forDay(gameId, day, timeline, visibleLinks(gameId, links, spoilers, rankOf), rankOf, isPinned = isPinned)
+        val shown = visibleLinks(gameId, links, spoilers, rankOf)
+        val wanted = TodayPlan.visible(shown.map { it.arcana }, prefs, isPinned, ending, protagonist).toSet()
+        val free = if (!TodayPlan.shows(prefs, "links")) emptyList() else LinkAvailability
+            .forDay(gameId, day, timeline, shown.filter { it.arcana in wanted }, rankOf, isPinned = TodayPlan.wanted(prefs, ending, protagonist, isPinned))
             .filter { it.group == LinkGroup.STARTED }
             .sortedBy { it.warning != null }
             .take(MAX_LINKS)
@@ -66,9 +73,9 @@ object TodaySummaryBuilder {
         return TodaySummary(
             dateLabel = "${day.month} ${day.date.substringAfter('/')}",
             weekday = DayPlanner.weekday(gameId, day.date)?.name?.lowercase()?.replaceFirstChar { it.uppercase() },
-            answer = shortAnswer(day.questions.map { it.answer }),
+            answer = if (TodayPlan.shows(prefs, "answers")) shortAnswer(day.questions.map { it.answer }) else null,
             isExam = day.questions.any { it.type != QuestionType.CLASS },
-            deadline = deadline(timeline, index, hideTitle = spoilers.enabled),
+            deadline = if (TodayPlan.shows(prefs, "upcoming")) deadline(timeline, index, hideTitle = spoilers.enabled) else null,
             links = free
         )
     }

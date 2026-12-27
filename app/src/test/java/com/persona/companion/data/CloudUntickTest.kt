@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.persona.companion.CleanStart
 import com.persona.companion.data.cloud.CloudSyncManager
 import com.persona.companion.data.database.AppDatabase
 import com.persona.companion.models.RequestEntity
@@ -12,6 +13,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -21,6 +23,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class CloudUntickTest {
+    @get:Rule
+    val cleanStart = CleanStart()
+
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val prefs = UserPreferences(context)
     private val key = "pc_" + "a".repeat(36)

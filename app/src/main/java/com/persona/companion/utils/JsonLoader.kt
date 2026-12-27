@@ -164,6 +164,20 @@ object JsonLoader {
         }
     }
 
+    /** The game's endings, from data/guides/endings.json */
+    fun loadEndings(context: Context, gameId: String): List<EndingGuide> {
+        return try {
+            context.assets.open("data/guides/endings.json").bufferedReader().use { reader ->
+                val list = TypeToken.getParameterized(List::class.java, EndingGuide::class.java).type
+                val type = TypeToken.getParameterized(Map::class.java, String::class.java, list).type
+                gson.fromJson<Map<String, List<EndingGuide>>>(reader, type)?.get(gameId).orEmpty()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error loading endings: ${e.message}", e)
+            emptyList()
+        }
+    }
+
     fun loadLinkRules(context: Context, gameId: String): LinkRules? {
         return try {
             context.assets.open("data/guides/link_deadlines.json").bufferedReader().use { reader ->

@@ -22,8 +22,10 @@ import com.persona.companion.ui.components.pagePadding
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.SocialLinkLoader
 import com.persona.companion.data.UserPreferences
+import com.persona.companion.models.EndingGuide
 import com.persona.companion.models.LinkRules
 import com.persona.companion.models.SocialLink
+import com.persona.companion.models.TodayPrefs
 import com.persona.companion.ui.components.RouteVisitRow
 import com.persona.companion.ui.components.asHeading
 import com.persona.companion.ui.components.choice
@@ -36,14 +38,18 @@ import com.persona.companion.utils.RouteLink
 import com.persona.companion.utils.RoutePace
 import com.persona.companion.utils.RoutePlan
 import com.persona.companion.utils.RoutePlanner
+import com.persona.companion.utils.TodayPlan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private const val DAYS_AHEAD = 14
 
-private class RouteContent(val timeline: List<PlannedDay>, val links: List<SocialLink>, val rules: LinkRules?)
+private class RouteContent(val timeline: List<PlannedDay>, val links: List<SocialLink>, val rules: LinkRules?, val endings: List<EndingGuide>)
 
-/** A plan, worked out off the main thread again whenever the day, ranks, pins or options change. */
+/**
+ * A plan, worked out off the main thread again whenever the day, ranks, pins or options change.
+ * Customize Today decides who comes first, and its ending adds deadlines.
+ */
 @Composable
 fun rememberRoutePlan(
     gameId: String,
@@ -54,17 +60,20 @@ fun rememberRoutePlan(
     ranks: Map<String, Int>,
     maxed: Set<String>,
     pinned: Set<String>,
-    prefs: UserPreferences.RoutePrefs
+    prefs: UserPreferences.RoutePrefs,
+    today: TodayPrefs,
+    ending: EndingGuide?
 ): State<RoutePlan?> {
     val userPrefs = UserPreferences(LocalContext.current)
-    return produceState<RoutePlan?>(null, gameId, from, timeline, links, ranks, maxed, pinned, prefs) {
+    return produceState<RoutePlan?>(null, gameId, from, timeline, links, ranks, maxed, pinned, prefs, today, ending) {
         value = if (from == null || timeline.isEmpty()) null else withContext(Dispatchers.Default) {
             fun key(arcana: String) = userPrefs.getSocialLinkKey(gameId, arcana)
+            val protagonist = userPrefs.getP3PProtagonist().name
             RoutePlanner.plan(
                 gameId, from, timeline, links,
                 rankOf = { if (key(it) in maxed) 10 else ranks[key(it)] ?: 0 },
-                rules = rules, protagonist = userPrefs.getP3PProtagonist().name,
-                isPinned = { key(it) in pinned }, skip = prefs.skip.toSet(),
+                rules = TodayPlan.rules(rules, ending), protagonist = protagonist,
+                isPinned = TodayPlan.wanted(today, ending, protagonist) { key(it) in pinned }, skip = prefs.skip.toSet(),
                 pace = RoutePace.entries.find { it.key == prefs.pace } ?: RoutePace.BEST,
                 dungeonDays = prefs.dungeonDays
             )
@@ -103,13 +112,18 @@ fun RouteTab(
             RouteContent(
                 DayPlanner.buildTimeline(months, com.persona.companion.data.ClassroomAnswerLoader.loadClassroomAnswers(context, gameId)?.questions.orEmpty(), emptyList()),
                 SocialLinkLoader.loadSocialLinks(context, gameId)?.socialLinks.orEmpty(),
-                JsonLoader.loadLinkRules(context, gameId)
+                JsonLoader.loadLinkRules(context, gameId),
+                JsonLoader.loadEndings(context, gameId)
             )
         }
     }
     val savedDate = currentDays[gameId]
     val from = savedDate ?: content?.timeline?.firstOrNull()?.date
-    val plan by rememberRoutePlan(gameId, from, content?.timeline.orEmpty(), content?.links.orEmpty(), content?.rules, ranks, maxed, pinned, prefs)
+    val today = remember(gameId) { userPrefs.getTodayPrefs(gameId) }
+    val ending = remember(content, today) { TodayPlan.chosenEnding(content?.endings.orEmpty(), today, userPrefs.getP3PProtagonist().name) }
+    val plan by rememberRoutePlan(
+        gameId, from, content?.timeline.orEmpty(), content?.links.orEmpty(), content?.rules, ranks, maxed, pinned, prefs, today, ending
+    )
 
     fun update(change: UserPreferences.RoutePrefs) {
         userPrefs.setRoutePrefs(gameId, change)
