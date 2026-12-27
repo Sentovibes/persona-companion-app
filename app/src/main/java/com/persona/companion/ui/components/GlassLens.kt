@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import com.persona.companion.ui.theme.Look
 import com.persona.companion.ui.theme.readable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -131,11 +132,11 @@ class LensState(start: Float) {
 
     internal suspend fun rise() = lift.animateTo(1f, spring(0.55f, 600f))
 
-    /** Goes over to [to] by itself, as a lens when it is not there yet, and lies down on arrival. */
-    internal suspend fun settle(to: Float) = driver.mutate {
+    /** Goes over to [to] by itself, as a lens when it is not there yet, and lies down on arrival. Stays down if not [asLens]. */
+    internal suspend fun settle(to: Float, asLens: Boolean = true) = driver.mutate {
         target = to
         coroutineScope {
-            val rise = launch { if (abs(place - to) > 0.3f && lift.value < 0.8f) lift.animateTo(0.8f, spring(1f, 1500f)) }
+            val rise = launch { if (asLens && abs(place - to) > 0.3f && lift.value < 0.8f) lift.animateTo(0.8f, spring(1f, 1500f)) }
             var landing = false
             fun land() {
                 if (landing) return
@@ -202,13 +203,14 @@ internal fun GlassChoices(
     val shown by animateFloatAsState(if (selected >= 0 || lens.held) 1f else 0f, label = "chosen")
     val optics = remember { LensOptics(lens, count, mirrored, room, rest) }.also { it.count = count; it.mirrored = mirrored }
 
-    LaunchedEffect(selected) { if (selected >= 0 && !lens.held) lens.settle(selected.toFloat()) }
+    // In the normal look the lighter part only slides over
+    val glassy = Look.glass
+    LaunchedEffect(selected) { if (selected >= 0 && !lens.held) lens.settle(selected.toFloat(), asLens = glassy) }
 
     Box(
         modifier
             .offset { IntOffset(optics.lean(this), 0) }
-            .systemGestureExclusion()
-            .pointerInput(count, mirrored) {
+            .then(if (!glassy) Modifier else Modifier.systemGestureExclusion().pointerInput(count, mirrored) {
                 coroutineScope {
                     val moves = LensMoves(this, lens, view)
                     awaitEachGesture {
@@ -235,11 +237,11 @@ internal fun GlassChoices(
                         if (to != now && to >= 0) choose(to)
                     }
                 }
-            }
+            })
     ) {
         Row(
             Modifier
-                .glass(source, CircleShape, READING_TINT)
+                .glass(source, ControlShape, Look.recipe.words)
                 .drawBehind { with(optics) { glow(Offset.Zero, size); lyingDown(shown) } }
                 .selectableGroup()
         ) {
@@ -250,7 +252,7 @@ internal fun GlassChoices(
                     Modifier
                         .weight(1f)
                         .heightIn(min = height)
-                        .then(if (focused) Modifier.border(1.5.dp, accent.readable(), CircleShape) else Modifier)
+                        .then(if (focused) Modifier.border(1.5.dp, accent.readable(), ControlShape) else Modifier)
                         .selectable(i == selected, touch, indication = null, role = Role.Tab) {
                             if (i != selected) view.tick()
                             onSelect(i)
@@ -275,7 +277,7 @@ internal fun GlassChoices(
                 .padding(horizontal = SIDE, vertical = room)
         ) {
             Row(
-                Modifier.matchParentSize().glass(source, CircleShape, READING_TINT).drawBehind { with(optics) { glow(Offset.Zero, size); film() } }
+                Modifier.matchParentSize().glass(source, ControlShape, Look.recipe.words).drawBehind { with(optics) { glow(Offset.Zero, size); film() } }
             ) {
                 repeat(count) { i -> Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { look(i, true) } }
             }
@@ -375,7 +377,8 @@ private class LensOptics(val lens: LensState, var count: Int, var mirrored: Bool
         val width = lerp(each - 2 * gap, each * lerp(1.02f, 1.42f, sweep), lift)
         val height = lerp(bar.height - 2 * gap, bar.height + room.toPx() * lerp(1.6f, 0.2f, sweep), lift)
         val small = minOf(width, height)
-        val radius = lerp(small / 2, small * lerp(0.42f, 0.5f, sweep), lift.coerceAtMost(1f))
+        val resting = if (Look.glass) small / 2 else 9.dp.toPx()
+        val radius = lerp(resting, small * lerp(0.42f, 0.5f, sweep), lift.coerceAtMost(1f))
         val x = centre(bar).coerceIn(0f, bar.width) + origin.x
         val y = bar.height / 2 + origin.y
         return RoundRect(x - width / 2, y - height / 2, x + width / 2, y + height / 2, CornerRadius(radius))
@@ -483,7 +486,7 @@ private fun magnify(shader: RuntimeShader, lens: RoundRect, zoom: Float, strengt
     shader.setFloatUniform("reach", lens.width / 2, lens.height / 2)
     shader.setFloatUniform("radius", lens.topLeftCornerRadius.x)
     shader.setFloatUniform("band", band)
-    shader.setFloatUniform("shift", band * 1.3f * strength)
+    shader.setFloatUniform("shift", band * 1.3f * strength * Look.recipe.bend)
     shader.setFloatUniform("zoom", zoom)
     return RenderEffect.createRuntimeShaderEffect(shader, "page")
 }

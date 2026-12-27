@@ -27,6 +27,7 @@ private val changes = listOf(
     ChangeGroup(
         "New in this update",
         listOf(
+            Change("A glass look: see-through bars and cards in each game's color, and a lens on the tabs that you can hold and drag. Settings, Look has three strengths, and Normal if you prefer everything solid."),
             Change("Your stats: save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs and what you have."),
             Change("New Game+ asks whether to carry over your stats and registered Personas, and from which playthrough. Add can start a New Game+ too, so your old save stays."),
             Change("Help & questions: 28 answers at the top of Settings, including how to raise every stat in each game."),

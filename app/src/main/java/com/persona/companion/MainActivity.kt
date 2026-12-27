@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         com.persona.companion.data.EpisodeMode.load(this)
+        com.persona.companion.ui.theme.Look.load(this)
         try {
             com.persona.companion.data.PlaythroughStore(this).recover()
         } catch (_: Exception) {

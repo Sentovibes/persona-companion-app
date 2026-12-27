@@ -32,7 +32,6 @@ android {
         targetSdk 36
         versionCode 97
         versionName "9.7.0"
-        manifestPlaceholders = [appLabel: "Persona Companion"]
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -79,22 +78,14 @@ android {
             buildConfigField "boolean", "ENABLE_DEBUG_FEATURES", "false"
             buildConfigField "boolean", "INCLUDE_IMAGES", "true"
         }
-        // Shrunk like release but signed with the debug key, so test builds are small
-        // and install alongside the Play Store app: ./gradlew assemblePreview
+        // Shrunk like release but signed with the debug key, so test builds are small and as smooth as the real
+        // app. Installs over a debug build and beside the Play Store app: ./gradlew assemblePreview
         preview {
             initWith release
             signingConfig signingConfigs.debug
-            applicationIdSuffix ".preview"
+            applicationIdSuffix ".debug"
             versionNameSuffix "-preview"
             matchingFallbacks = ['release']
-        }
-        // The glass redesign, to try next to the normal app: ./gradlew assembleGlass
-        glass {
-            initWith preview
-            applicationIdSuffix ".glass"
-            versionNameSuffix "-glass"
-            matchingFallbacks = ['release']
-            manifestPlaceholders = [appLabel: "Persona Glass Test"]
         }
     }
     

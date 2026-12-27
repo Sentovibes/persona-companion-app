@@ -29,8 +29,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
 import com.persona.companion.ui.theme.AccentBrass
 import com.persona.companion.ui.theme.Background
+import com.persona.companion.ui.theme.Look
 import com.persona.companion.ui.theme.Persona3Blue
 import com.persona.companion.ui.theme.Persona5Red
 import com.persona.companion.ui.theme.TextPrimary
@@ -101,19 +103,20 @@ fun GlassScaffold(
 }
 
 /** Yellow is far brighter than blue or red at the same strength, so it gets less. */
-private fun lightOf(accent: Color): Float = (0.46f - accent.luminance() * 0.55f).coerceIn(0.18f, 0.40f)
+private fun lightOf(accent: Color, factor: Float): Float = (0.46f - accent.luminance() * 0.55f).coerceIn(0.18f, 0.40f) * factor
 
 /** The page colour with a breath of [accent] in two corners. Outside a game it is Persona 3 blue and Persona 5 red. */
-private fun Modifier.pageLight(accent: Color): Modifier = drawWithCache {
+private fun Modifier.pageLight(accent: Color): Modifier = if (!Look.glass) background(Background) else drawWithCache {
+    val light = Look.recipe.pageLight
     val reach = size.maxDimension * 0.62f
     val noGame = accent == AccentBrass
     val first = if (noGame) Persona3Blue else accent
     val second = if (noGame) Persona5Red else accent
     val above = Brush.radialGradient(
-        0f to first.copy(alpha = lightOf(first)), 1f to first.copy(alpha = 0f), center = Offset(size.width * 0.12f, 0f), radius = reach.coerceAtLeast(1f)
+        0f to first.copy(alpha = lightOf(first, light)), 1f to first.copy(alpha = 0f), center = Offset(size.width * 0.12f, 0f), radius = reach.coerceAtLeast(1f)
     )
     val below = Brush.radialGradient(
-        0f to second.copy(alpha = lightOf(second) * 0.8f), 1f to second.copy(alpha = 0f), center = Offset(size.width * 0.95f, size.height), radius = reach.coerceAtLeast(1f)
+        0f to second.copy(alpha = lightOf(second, light) * 0.8f), 1f to second.copy(alpha = 0f), center = Offset(size.width * 0.95f, size.height), radius = reach.coerceAtLeast(1f)
     )
     onDrawBehind {
         drawRect(Background)
@@ -144,7 +147,7 @@ fun GlassTopBar(
             ProvideTextStyle(MaterialTheme.typography.titleLarge.copy(lineHeight = TextUnit.Unspecified), title)
         }
         if (actions != null) Row(
-            Modifier.glassHere(reading = true).heightIn(min = 48.dp),
+            Modifier.glassHere(reading = true, bare = true).heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically,
             content = actions
         )

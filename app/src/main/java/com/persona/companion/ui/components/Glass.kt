@@ -17,6 +17,8 @@ import android.os.PowerManager
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -59,6 +61,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.persona.companion.ui.theme.Background
+import com.persona.companion.ui.theme.GlassRecipe
+import com.persona.companion.ui.theme.Hairline
+import com.persona.companion.ui.theme.Look
+import com.persona.companion.ui.theme.Surface
 import com.persona.companion.ui.theme.SurfaceRaised
 
 /*
@@ -68,6 +74,7 @@ import com.persona.companion.ui.theme.SurfaceRaised
  * The page puts [glassSource] on its content and [glass] on what floats above it. Never put glass inside its own source.
  *
  * Android 13+: blur and bend. Android 12: blur. Older phones, battery saver and low-memory phones: an almost solid bar.
+ * How strong all this is, or whether there is any, is up to [Look].
  */
 
 /** What a piece of glass looks through: everything drawn by the element with [glassSource]. */
@@ -81,7 +88,8 @@ class GlassSource internal constructor(internal val live: Boolean) {
 @Composable
 fun rememberGlassSource(): GlassSource {
     val context = LocalContext.current
-    return remember(context) { GlassSource(canBlur(context)) }
+    val glass = Look.glass
+    return remember(context, glass) { GlassSource(glass && canBlur(context)) }
 }
 
 internal fun canBlur(context: Context): Boolean {
@@ -94,8 +102,9 @@ internal fun canBlur(context: Context): Boolean {
 /** Makes this element what the glass above it shows. It has to paint its whole area, or the glass shows holes. */
 fun Modifier.glassSource(source: GlassSource): Modifier = if (source.live) this then SourceElement(source) else this
 
-/** The body of a glass control. [tint] is how much of the dark page colour is mixed in, for the text on top. */
-fun Modifier.glass(source: GlassSource, shape: Shape = CircleShape, tint: Float = 0.50f): Modifier {
+/** The body of a glass control. [tint] is how much of the dark page colour is mixed in, for the text on top. Flat in the normal look. */
+fun Modifier.glass(source: GlassSource, shape: Shape = CircleShape, tint: Float = Look.recipe.icons): Modifier {
+    if (!Look.glass) return background(SurfaceRaised, shape).border(1.dp, Hairline, shape)
     val lifted = softShadow(shape)
     val backdrop = if (source.live) lifted then BackdropElement(source, shape) else lifted
     return backdrop.glassBody(shape, if (source.live) tint else 0.96f)
@@ -103,10 +112,11 @@ fun Modifier.glass(source: GlassSource, shape: Shape = CircleShape, tint: Float 
 
 /** Where the page slides under the top bar: blurred and dimmed at the screen's edge, clear again [reach] below the bar. */
 fun Modifier.glassEdge(source: GlassSource, reach: Dp = 20.dp): Modifier {
+    if (!Look.glass) return background(Surface)
     val backdrop = if (source.live) this then BackdropElement(source, null, reach) else this
+    val dark = if (source.live) Look.recipe.edge else 0.97f
     return backdrop.drawWithCache {
         val height = size.height + reach.toPx()
-        val dark = if (source.live) 0.84f else 0.97f
         val brush = Brush.verticalGradient(
             0f to Background.copy(alpha = dark),
             (size.height / height) to Background.copy(alpha = dark * 0.84f),
@@ -139,7 +149,7 @@ private fun Modifier.softShadow(shape: Shape): Modifier = drawWithCache {
 }
 
 /** Tint, a soft light from above and the rim: brightest top left, faint along the sides, back again bottom right. */
-private fun Modifier.glassBody(shape: Shape, tint: Float): Modifier = drawWithCache {
+private fun Modifier.glassBody(shape: Shape, tint: Float, light: Float = Look.recipe.rim): Modifier = drawWithCache {
     val outline = shape.createOutline(size, layoutDirection, this)
     val line = 1.dp.toPx()
     val radius = cornerOf(shape, size, layoutDirection, this)
@@ -147,7 +157,7 @@ private fun Modifier.glassBody(shape: Shape, tint: Float): Modifier = drawWithCa
         0f to Color.White.copy(alpha = 0.13f), 0.4f to Color.White.copy(alpha = 0.03f), 1f to Color.White.copy(alpha = 0.05f)
     )
     val rim = Brush.linearGradient(
-        0f to Color.White.copy(alpha = 0.55f), 0.42f to Color.White.copy(alpha = 0.10f), 1f to Color.White.copy(alpha = 0.32f),
+        0f to Color.White.copy(alpha = 0.55f * light), 0.42f to Color.White.copy(alpha = 0.10f * light), 1f to Color.White.copy(alpha = 0.32f * light),
         start = Offset.Zero, end = Offset(size.width, size.height)
     )
     onDrawBehind {
@@ -224,10 +234,11 @@ private class SourceNode(var source: GlassSource) : Modifier.Node(), DrawModifie
 
 /** With a [shape] this is a lens. Without one it is the strip where the page fades out under the top bar, or the page itself if [sharp]. */
 private data class BackdropElement(
-    val source: GlassSource, val shape: Shape?, val reach: Dp = 0.dp, val sharp: Boolean = false
+    val source: GlassSource, val shape: Shape?, val reach: Dp = 0.dp, val sharp: Boolean = false, val recipe: GlassRecipe = Look.recipe
 ) : ModifierNodeElement<BackdropNode>() {
-    override fun create() = BackdropNode(source, shape, reach, sharp)
+    override fun create() = BackdropNode(source, shape, reach, sharp, recipe)
     override fun update(node: BackdropNode) {
+        node.recipe = recipe
         node.source = source; node.shape = shape; node.reach = reach; node.sharp = sharp
         node.stale = true
         node.invalidateDraw()
@@ -235,7 +246,7 @@ private data class BackdropElement(
     override fun InspectorInfo.inspectableProperties() { name = "glass" }
 }
 
-private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach: Dp, var sharp: Boolean) :
+private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach: Dp, var sharp: Boolean, var recipe: GlassRecipe) :
     Modifier.Node(), DrawModifierNode, GlobalPositionAwareModifierNode, CompositionLocalConsumerModifierNode {
 
     private var lens: Any? = null
@@ -284,10 +295,10 @@ private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach
             lensSize = area
             node.setPosition(0, 0, area.width.toInt(), area.height.toInt())
             val shape = shape
-            if (shape == null) node.setRenderEffect(if (sharp) null else softBlur(12.dp.toPx()))
+            if (shape == null) node.setRenderEffect(if (sharp) null else softBlur((recipe.blur + 3f).dp.toPx()))
             else {
                 val radius = cornerOf(shape, area, layoutDirection, this)
-                node.setRenderEffect(lensEffect(area, radius, density))
+                node.setRenderEffect(lensEffect(area, radius, density, recipe))
                 // The shader fades its own edge; without it the outline does the cutting
                 val outline = android.graphics.Outline().apply { setRoundRect(0, 0, area.width.toInt(), area.height.toInt(), radius) }
                 node.setOutline(outline)
@@ -336,24 +347,24 @@ private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach
 private fun softBlur(radius: Float) = RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)
 
 @RequiresApi(Build.VERSION_CODES.S)
-private fun lensEffect(size: Size, radius: Float, density: Float): RenderEffect {
-    val vivid = RenderEffect.createColorFilterEffect(ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(1.5f) }), softBlur(9f * density))
+private fun lensEffect(size: Size, radius: Float, density: Float, recipe: GlassRecipe): RenderEffect {
+    val vivid = RenderEffect.createColorFilterEffect(ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(recipe.vivid) }), softBlur(recipe.blur * density))
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return vivid
     return try {
-        bend(vivid, size, radius, density)
+        bend(vivid, size, radius, density, recipe.bend)
     } catch (_: RuntimeException) {
         vivid // A graphics driver that refuses the shader still gets clean blurred glass
     }
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun bend(picture: RenderEffect, size: Size, radius: Float, density: Float): RenderEffect {
+private fun bend(picture: RenderEffect, size: Size, radius: Float, density: Float, factor: Float): RenderEffect {
     val band = minOf(size.minDimension / 3f, 18f * density)
     val shader = RuntimeShader(BEND).apply {
         setFloatUniform("size", size.width, size.height)
         setFloatUniform("radius", radius)
         setFloatUniform("band", band)
-        setFloatUniform("shift", band * 1.25f)
+        setFloatUniform("shift", band * 1.25f * factor)
     }
     return RenderEffect.createChainEffect(RenderEffect.createRuntimeShaderEffect(shader, "page"), picture)
 }

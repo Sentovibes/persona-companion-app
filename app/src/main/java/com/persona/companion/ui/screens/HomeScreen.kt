@@ -451,9 +451,9 @@ private fun SeriesCard(
 
 /** Quiet, dark versions of the series colors, for the cards only. */
 private fun seriesFill(series: PersonaSeries): Color = when (series.id) {
-    "p3" -> Color(0xCC1A3F66)
-    "p4" -> Color(0xCC5C480F)
-    "p5" -> Color(0xCC5E161B)
+    "p3" -> if (Look.glass) Color(0xCC1A3F66) else Color(0xFF16324F)
+    "p4" -> if (Look.glass) Color(0xCC5C480F) else Color(0xFF4A3A0C)
+    "p5" -> if (Look.glass) Color(0xCC5E161B) else Color(0xFF4A1216)
     else -> CardGlass
 }
 

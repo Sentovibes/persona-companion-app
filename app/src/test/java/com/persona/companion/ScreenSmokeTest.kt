@@ -28,6 +28,8 @@ import com.persona.companion.navigation.GameSection
 import com.persona.companion.navigation.GameSections
 import com.persona.companion.navigation.NavGraph
 import com.persona.companion.navigation.Screen
+import com.persona.companion.ui.theme.Look
+import com.persona.companion.ui.theme.GlassStrength
 import com.persona.companion.ui.theme.PersonaCompanionTheme
 import com.persona.companion.utils.JsonLoader
 import org.junit.Assert.assertEquals
@@ -61,6 +63,7 @@ class ScreenSmokeTest {
             "Robolectric runtime missing; see the class comment",
             dir != null && java.io.File(dir).listFiles().orEmpty().any { it.name.endsWith(".jar") && it.length() > 1_000_000 }
         )
+        Look.load(ApplicationProvider.getApplicationContext())
         compose.setContent {
             PersonaCompanionTheme {
                 nav = rememberNavController()
@@ -510,5 +513,29 @@ class ScreenSmokeTest {
         compose.onRoot().performTouchInput { swipe(middle("Arcana"), middle("Name"), 200) }
         compose.waitForIdle()
         compose.onNodeWithText("Name").assertIsSelected()
+    }
+
+    /** Settings, Look: the open page follows at once, the choice is kept, and the normal look's solid bar opens parts too. */
+    @Test
+    fun theLookIsChosenInSettings() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        start()
+        open(Screen.Settings.route)
+        compose.onNodeWithText("Medium").assertIsSelected()
+        compose.onNodeWithText("Strong").performClick().assertIsSelected()
+        compose.onNodeWithText("Normal").performClick().assertIsSelected()
+        compose.onNodeWithText("Glass strength").assertDoesNotExist()
+        Look.load(context)
+        assertEquals("kept after a restart", false to GlassStrength.STRONG, Look.glass to Look.strength)
+
+        open(Screen.PersonaList.createRoute("p5", "p5r"))
+        compose.onNodeWithText("Skills").performClick()
+        compose.waitForIdle()
+        assertEquals(Screen.SkillList.route, nav.currentDestination?.route)
+        compose.onNodeWithText("Skills").assertIsSelected()
+
+        open(Screen.Settings.route)
+        compose.onNodeWithText("Glass").performClick()
+        compose.onNodeWithText("Strong").assertIsSelected()
     }
 }

@@ -2,6 +2,11 @@ package com.persona.companion.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -10,12 +15,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.persona.companion.data.SeriesData
 import com.persona.companion.data.UserPreferences
 import com.persona.companion.navigation.GameSection
 import com.persona.companion.navigation.GameSections
+import com.persona.companion.navigation.SectionPart
 import com.persona.companion.ui.theme.*
 
 /**
@@ -40,9 +48,20 @@ fun SectionScaffold(
         return
     }
     val accent = SeriesData.findSeries(seriesId)?.color ?: AccentBrass
+    val here = parts.indexOfFirst { it.key == currentKey }.coerceAtLeast(0)
+    fun open(i: Int) {
+        val current = navController.currentBackStackEntry?.destination?.id
+        navController.navigate(parts[i].route) {
+            if (current != null) popUpTo(current) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
+    if (!Look.glass) {
+        PlainSection(parts, here, accent, ::open, content)
+        return
+    }
 
     // Each part is its own screen with its own bar. The new bar takes over the old one's lens, wherever it is just then
-    val here = parts.indexOfFirst { it.key == currentKey }.coerceAtLeast(0)
     val bar = "$gameId/$section"
     val lens = remember {
         val carried = handover?.takeIf { it.first == bar }?.second
@@ -65,11 +84,7 @@ fun SectionScaffold(
             onSelect = { i ->
                 if (i != here) {
                     handover = bar to lens
-                    val current = navController.currentBackStackEntry?.destination?.id
-                    navController.navigate(parts[i].route) {
-                        if (current != null) popUpTo(current) { inclusive = true }
-                        launchSingleTop = true
-                    }
+                    open(i)
                 }
             },
             // The lens may reach exactly as far up and down as the fade does, so both dim the page alike
@@ -81,6 +96,42 @@ fun SectionScaffold(
                 .widthIn(max = 520.dp)
                 .fillMaxWidth()
         ) { i, lit -> BarItemLook(parts[i].label, parts[i].icon, lit, accent) }
+    }
+}
+
+/** The normal look: a solid bar along the bottom edge, with the screen above it. */
+@Composable
+private fun PlainSection(
+    parts: List<SectionPart>, here: Int, accent: Color, onOpen: (Int) -> Unit, content: @Composable () -> Unit
+) {
+    val view = LocalView.current
+    Column(Modifier.fillMaxSize()) {
+        // The bar below already sits above the system navigation bar, so the screen must not pad for it again
+        Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.navigationBars)) {
+            CompositionLocalProvider(LocalPageAccent provides accent, content = content)
+        }
+        NavigationBar(containerColor = Surface) {
+            parts.forEachIndexed { i, part ->
+                NavigationBarItem(
+                    selected = i == here,
+                    onClick = {
+                        if (i != here) {
+                            view.tick()
+                            onOpen(i)
+                        }
+                    },
+                    icon = { Icon(part.icon, contentDescription = null) },
+                    label = { Text(part.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = accent.readable(),
+                        selectedTextColor = accent.readable(),
+                        indicatorColor = accent.copy(alpha = 0.18f),
+                        unselectedIconColor = TextSecondary,
+                        unselectedTextColor = TextSecondary
+                    )
+                )
+            }
+        }
     }
 }
 

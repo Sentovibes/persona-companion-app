@@ -23,7 +23,6 @@ private val DarkColorScheme = darkColorScheme(
     onSecondaryContainer = TextPrimary,
     tertiary           = AccentBrass,
     onTertiary         = Color(0xFF0D0D12),
-    tertiaryContainer   = CardGlass,  // Unlabelled text on a card is secondary text, as on surfaceVariant
     onTertiaryContainer = TextSecondary,
     background         = Background,
     onBackground       = TextPrimary,
@@ -42,7 +41,8 @@ private val AppShapes = Shapes(large = RoundedCornerShape(12.dp), extraLarge = R
 @Composable
 fun PersonaCompanionTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = DarkColorScheme,
+        // Unlabelled text on a frosted card is secondary text, as on surfaceVariant
+        colorScheme = CardGlass.let { card -> remember(card) { DarkColorScheme.copy(tertiaryContainer = card) } },
         shapes      = AppShapes,
         typography  = AppTypography,
         content     = {

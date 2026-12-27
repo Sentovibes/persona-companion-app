@@ -35,6 +35,7 @@ The Persona Companion App is a high-performance, native Android application buil
 ## v9.7.0 (Coming Soon): Your Stats, Fusion Shopping List, Help Page & Fixes
 
 **New**
+- **Glass look (Android)**: See-through bars and cards in each game's color, and a lens on the tabs that you can hold and drag. Settings has three strengths, and a Normal look with solid bars and cards.
 - **Your stats**: Save your Charm, Courage, Guts and the rest at the top of the Social Links or Confidants list. Every link then shows what it still needs, such as "Needs Charm 6, you have 3", and so does Today. Each playthrough has its own stats, and backups and Cloud Sync carry them. Thanks to the Play Store reviewer who asked for it.
 - **New Game+ asks what to carry over**: Choose whether your social stats and registered Personas come along, and from which playthrough. "Add" can start a New Game+ too, so your old save stays as it is.
 - **Fusion shopping list**: Pick up to 8 Personas and get one plan for all of them: what to get first and where, then every fusion in order, using what you already registered. It shows the cost, the level and stock room you need, and you tick steps off as you go. An ingredient two of them share is fused once. In the Fusion Calculator, where the fusion tree was; tap a Persona on the list to see its tree.

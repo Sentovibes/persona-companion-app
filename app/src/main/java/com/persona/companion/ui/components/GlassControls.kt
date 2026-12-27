@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -55,16 +56,21 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.persona.companion.ui.theme.Background
+import com.persona.companion.ui.theme.Look
 import com.persona.companion.ui.theme.TextPrimary
 import com.persona.companion.ui.theme.readable
 
-/** Glass over the current page. [reading] glass carries words and is darker; icons alone get the clearer kind. */
+/**
+ * Glass over the current page. [reading] glass carries words and is darker; icons alone get the clearer kind. Buttons that need
+ * no plate of their own when the bar behind them is solid are [bare] in the normal look.
+ */
 @Composable
-fun Modifier.glassHere(shape: Shape = CircleShape, reading: Boolean = false): Modifier =
-    glass(LocalGlass.current ?: NoGlass, shape, if (reading) READING_TINT else 0.54f)
+fun Modifier.glassHere(shape: Shape = ControlShape, reading: Boolean = false, bare: Boolean = false): Modifier =
+    if (bare && !Look.glass) this else glass(LocalGlass.current ?: NoGlass, shape, if (reading) Look.recipe.words else Look.recipe.icons)
 
-/** Dark enough that words stay readable over a bright badge. */
-internal const val READING_TINT = 0.76f
+/** Capsules on glass, the cards' corners in the normal look. */
+internal val ControlShape: Shape get() = if (Look.glass) CircleShape else PlainShape
+private val PlainShape = RoundedCornerShape(12.dp)
 
 private val NoGlass = GlassSource(live = false)
 
@@ -83,7 +89,7 @@ private fun Modifier.pressed(source: InteractionSource): Modifier {
 fun GlassBackButton(onBack: () -> Unit) {
     val touch = remember { MutableInteractionSource() }
     Box(
-        Modifier.size(48.dp).pressed(touch).glassHere().clip(CircleShape)
+        Modifier.size(48.dp).pressed(touch).glassHere(CircleShape, bare = true).clip(CircleShape)
             .clickable(touch, LocalIndication.current, role = Role.Button, onClick = onBack),
         contentAlignment = Alignment.Center
     ) {
@@ -107,14 +113,14 @@ fun GlassTabs(tabs: List<GlassTab>, selected: Int, onSelect: (Int) -> Unit, modi
     GlassChoices(
         tabs.size, selected, onSelect, glass ?: NoGlass, height = 48.dp, room = 8.dp, rest = 0.14f, modifier = place,
         // Up there the page is already dimmed under the bar
-        veil = if (glass != null) SolidColor(Background.copy(alpha = 0.80f)) else null
+        veil = if (glass != null) SolidColor(Background.copy(alpha = Look.recipe.edge * 0.95f)) else null
     ) { i, lit -> TabWords(tabs[i], lit, small = tabs.size > 2, Modifier.padding(horizontal = 6.dp)) }
 }
 
 @Composable
 private fun ScrollingTabs(tabs: List<GlassTab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier) {
     val view = LocalView.current
-    Row(modifier.glassHere(reading = true).clip(CircleShape).horizontalScroll(rememberScrollState()).selectableGroup()) {
+    Row(modifier.glassHere(reading = true).clip(ControlShape).horizontalScroll(rememberScrollState()).selectableGroup()) {
         tabs.forEachIndexed { i, tab ->
             val on = i == selected
             Box(
@@ -145,7 +151,7 @@ private fun TabWords(tab: GlassTab, lit: Boolean, small: Boolean, modifier: Modi
 private fun DrawScope.raised() {
     val gap = 4.dp.toPx()
     drawRoundRect(
-        Color.White.copy(alpha = 0.14f), Offset(gap, gap), Size(size.width - 2 * gap, size.height - 2 * gap), CornerRadius(size.height / 2 - gap)
+        Color.White.copy(alpha = 0.14f), Offset(gap, gap), Size(size.width - 2 * gap, size.height - 2 * gap), CornerRadius(if (Look.glass) size.height / 2 - gap else 9.dp.toPx())
     )
 }
 
@@ -175,7 +181,7 @@ fun GlassSearchField(
         Row(
             Modifier
                 .glassHere(reading = true)
-                .then(if (focused) Modifier.border(1.5.dp, accent.readable(), CircleShape) else Modifier)
+                .then(if (focused) Modifier.border(1.5.dp, accent.readable(), ControlShape) else Modifier)
                 .heightIn(min = 48.dp)
                 .padding(start = 16.dp),
             verticalAlignment = Alignment.CenterVertically

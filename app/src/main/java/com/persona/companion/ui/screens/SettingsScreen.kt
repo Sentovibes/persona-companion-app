@@ -29,6 +29,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import com.persona.companion.ui.components.canBlur
 import com.persona.companion.ui.components.frostedCard
 import com.persona.companion.ui.components.GlassScaffold
 import com.persona.companion.ui.components.GlassTopBar
@@ -121,6 +122,17 @@ fun SettingsScreen(
                     onClick = { navController.navigate(Screen.Help.route) }
                 )
             }
+
+            item {
+                Text(
+                    text = "Look",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = TextPrimary,
+                    modifier = Modifier.asHeading().padding(vertical = 8.dp)
+                )
+            }
+
+            item { LookSelector() }
 
             item {
                 Text(
@@ -558,6 +570,40 @@ private fun P3PProtagonistSelector(
                 )
             }
         }
+    }
+}
+
+/** Glass or normal, and how strong the glass is. This page changes with every tap, so it is its own preview. */
+@Composable
+private fun LookSelector() {
+    val context = LocalContext.current
+    val choose = tapped<() -> Unit> { it() }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .frostedCard(12.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        GameChoiceRow(
+            label = "Style",
+            options = listOf("normal" to "Normal", "glass" to "Glass"),
+            selected = if (Look.glass) "glass" else "normal",
+            onSelect = { choose { Look.setGlass(context, it == "glass") } }
+        )
+        if (Look.glass) GameChoiceRow(
+            label = "Glass strength",
+            options = GlassStrength.values().map { it.key to it.label },
+            selected = Look.strength.key,
+            onSelect = { key -> choose { Look.setStrength(context, GlassStrength.values().first { it.key == key }) } }
+        )
+        val note = when {
+            !Look.glass -> "Solid bars and cards"
+            android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S -> "See-through cards. The bars stay solid on this phone, because blur needs Android 12"
+            !canBlur(context) -> "See-through cards. The bars stay solid while battery saver is on, or if the phone is short on memory"
+            else -> "See-through bars and cards. Hold a tab and drag to slide between tabs"
+        }
+        Text(text = note, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
     }
 }
 
