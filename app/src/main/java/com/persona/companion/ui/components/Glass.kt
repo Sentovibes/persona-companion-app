@@ -84,7 +84,7 @@ fun rememberGlassSource(): GlassSource {
     return remember(context) { GlassSource(canBlur(context)) }
 }
 
-private fun canBlur(context: Context): Boolean {
+internal fun canBlur(context: Context): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
     val saving = (context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true
     val lowMemory = (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.isLowRamDevice == true
@@ -116,6 +116,10 @@ fun Modifier.glassEdge(source: GlassSource, reach: Dp = 20.dp): Modifier {
         onDrawBehind { drawRect(brush, size = Size(size.width, height)) }
     }
 }
+
+/** The page behind this element as it is, not blurred. */
+internal fun Modifier.sharpPage(source: GlassSource): Modifier =
+    if (source.live) this then BackdropElement(source, null, sharp = true) else this
 
 /** A wide, soft shadow. Cut out under the glass itself, which would otherwise look dirty. */
 private fun Modifier.softShadow(shape: Shape): Modifier = drawWithCache {
@@ -218,20 +222,20 @@ private class SourceNode(var source: GlassSource) : Modifier.Node(), DrawModifie
 
 // ── Drawing the page into the glass ──────────────────────────────────────────
 
-/** With a [shape] this is a lens. Without one it is the strip where the page fades out under the top bar. */
+/** With a [shape] this is a lens. Without one it is the strip where the page fades out under the top bar, or the page itself if [sharp]. */
 private data class BackdropElement(
-    val source: GlassSource, val shape: Shape?, val reach: Dp = 0.dp
+    val source: GlassSource, val shape: Shape?, val reach: Dp = 0.dp, val sharp: Boolean = false
 ) : ModifierNodeElement<BackdropNode>() {
-    override fun create() = BackdropNode(source, shape, reach)
+    override fun create() = BackdropNode(source, shape, reach, sharp)
     override fun update(node: BackdropNode) {
-        node.source = source; node.shape = shape; node.reach = reach
+        node.source = source; node.shape = shape; node.reach = reach; node.sharp = sharp
         node.stale = true
         node.invalidateDraw()
     }
     override fun InspectorInfo.inspectableProperties() { name = "glass" }
 }
 
-private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach: Dp) :
+private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach: Dp, var sharp: Boolean) :
     Modifier.Node(), DrawModifierNode, GlobalPositionAwareModifierNode, CompositionLocalConsumerModifierNode {
 
     private var lens: Any? = null
@@ -280,7 +284,7 @@ private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach
             lensSize = area
             node.setPosition(0, 0, area.width.toInt(), area.height.toInt())
             val shape = shape
-            if (shape == null) node.setRenderEffect(softBlur(12.dp.toPx()))
+            if (shape == null) node.setRenderEffect(if (sharp) null else softBlur(12.dp.toPx()))
             else {
                 val radius = cornerOf(shape, area, layoutDirection, this)
                 node.setRenderEffect(lensEffect(area, radius, density))
@@ -293,7 +297,7 @@ private class BackdropNode(var source: GlassSource, var shape: Shape?, var reach
         showPage()
         if (!node.hasDisplayList()) return
         drawIntoCanvas { canvas ->
-            if (shape != null) {
+            if (shape != null || sharp) {
                 canvas.nativeCanvas.drawRenderNode(node)
                 return@drawIntoCanvas
             }

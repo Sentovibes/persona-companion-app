@@ -46,16 +46,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.persona.companion.ui.theme.Background
 import com.persona.companion.ui.theme.TextPrimary
 import com.persona.companion.ui.theme.readable
 
@@ -95,59 +94,58 @@ fun GlassBackButton(onBack: () -> Unit) {
 /** One of a [GlassTabs] row. */
 data class GlassTab(val label: String, val count: Int? = null)
 
-/** Views of one page side by side in a glass capsule. The lighter part slides to the chosen one, or is away when [selected] is -1. */
+/** Views of one page side by side in a glass capsule, with a lens to drag from one to the next. [selected] is -1 for none. */
 @Composable
 fun GlassTabs(tabs: List<GlassTab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inset: Dp = 16.dp) {
-    // Large text gets as much width as it needs and scrolls sideways
-    val scrolls = isLargeText()
+    val place = modifier.fillMaxWidth().padding(horizontal = inset, vertical = 4.dp)
+    // Large text gets as much width as it needs and scrolls sideways, so there is no lens to drag
+    if (isLargeText()) {
+        ScrollingTabs(tabs, selected, onSelect, place)
+        return
+    }
+    val glass = LocalGlass.current
+    GlassChoices(
+        tabs.size, selected, onSelect, glass ?: NoGlass, height = 48.dp, room = 8.dp, rest = 0.14f, modifier = place,
+        // Up there the page is already dimmed under the bar
+        veil = if (glass != null) SolidColor(Background.copy(alpha = 0.80f)) else null
+    ) { i, lit -> TabWords(tabs[i], lit, small = tabs.size > 2, Modifier.padding(horizontal = 6.dp)) }
+}
+
+@Composable
+private fun ScrollingTabs(tabs: List<GlassTab>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier) {
     val view = LocalView.current
-    val place by animateFloatAsState(selected.toFloat(), spring(dampingRatio = 0.82f, stiffness = 520f), label = "tab")
-    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Row(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = inset, vertical = 4.dp)
-            .glassHere(reading = true)
-            .clip(CircleShape)
-            .then(if (scrolls) Modifier.horizontalScroll(rememberScrollState()) else Modifier.drawBehind {
-                val each = size.width / tabs.size
-                raised(Offset((if (mirrored) tabs.size - 1 - place else place) * each, 0f), Size(each, size.height))
-            })
-            .selectableGroup()
-    ) {
+    Row(modifier.glassHere(reading = true).clip(CircleShape).horizontalScroll(rememberScrollState()).selectableGroup()) {
         tabs.forEachIndexed { i, tab ->
             val on = i == selected
-            Row(
-                Modifier
-                    .then(if (scrolls) Modifier.drawBehind { if (on) raised(Offset.Zero, size) } else Modifier.weight(1f))
-                    .heightIn(min = 48.dp)
-                    .selectable(on, role = Role.Tab) {
-                        if (!on) view.tick()
-                        onSelect(i)
-                    }
-                    .padding(horizontal = if (scrolls) 20.dp else 6.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    tab.label, color = if (on) TextPrimary else QuietOnGlass, fontSize = if (tabs.size > 2) 13.sp else 14.sp,
-                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = if (scrolls) Modifier else Modifier.weight(1f, fill = false)
-                )
-                if (tab.count != null) Text(
-                    "${tab.count}", color = QuietOnGlass, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 5.dp)
-                )
-            }
+            Box(
+                Modifier.drawBehind { if (on) raised() }.heightIn(min = 48.dp).selectable(on, role = Role.Tab) {
+                    if (!on) view.tick()
+                    onSelect(i)
+                },
+                contentAlignment = Alignment.Center
+            ) { TabWords(tab, on, small = tabs.size > 2, Modifier.padding(horizontal = 20.dp)) }
         }
     }
 }
 
-internal fun DrawScope.raised(at: Offset, area: Size, light: Float = 0.14f) {
+@Composable
+private fun TabWords(tab: GlassTab, lit: Boolean, small: Boolean, modifier: Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            tab.label, color = if (lit) TextPrimary else QuietOnGlass, fontSize = if (small) 13.sp else 14.sp,
+            fontWeight = if (lit) FontWeight.SemiBold else FontWeight.Medium,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
+        )
+        if (tab.count != null) Text(
+            "${tab.count}", color = QuietOnGlass, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(start = 5.dp)
+        )
+    }
+}
+
+private fun DrawScope.raised() {
     val gap = 4.dp.toPx()
     drawRoundRect(
-        Color.White.copy(alpha = light), at + Offset(gap, gap), Size(area.width - 2 * gap, area.height - 2 * gap),
-        CornerRadius(area.height / 2 - gap)
+        Color.White.copy(alpha = 0.14f), Offset(gap, gap), Size(size.width - 2 * gap, size.height - 2 * gap), CornerRadius(size.height / 2 - gap)
     )
 }
 
@@ -194,28 +192,21 @@ fun GlassSearchField(
     }
 }
 
-/** A part of the section in the floating bottom bar. */
+/** How a part of the section looks in the floating bottom bar. */
 @Composable
-fun RowScope.GlassBarItem(label: String, icon: ImageVector, selected: Boolean, accent: Color, onClick: () -> Unit) {
-    val touch = remember { MutableInteractionSource() }
-    val colour = if (selected) lerp(accent.readable(), Color.White, 0.40f) else QuietOnGlass
+internal fun BarItemLook(label: String, icon: ImageVector, lit: Boolean, accent: Color) {
+    val colour = if (lit) lerp(accent.readable(), Color.White, 0.40f) else QuietOnGlass
     // Four words share one row, so very large text stops growing here before it would be cut off
     val words = with(LocalDensity.current) { minOf(11.sp.toDp(), 13.dp).toSp() }
     Column(
-        Modifier
-            .weight(1f)
-            .heightIn(min = 64.dp)
-            .clip(CircleShape)
-            .selectable(selected, touch, LocalIndication.current, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 2.dp, vertical = 8.dp)
-            .pressed(touch),
+        Modifier.padding(horizontal = 2.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(icon, contentDescription = null, tint = colour, modifier = Modifier.size(24.dp))
         Text(
             label, color = colour, fontSize = words, lineHeight = words * 1.27f, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+            fontWeight = if (lit) FontWeight.SemiBold else FontWeight.Medium
         )
     }
 }

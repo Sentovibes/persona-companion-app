@@ -1,18 +1,7 @@
 package com.persona.companion.ui.components
 
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -52,16 +41,14 @@ fun SectionScaffold(
     }
     val accent = SeriesData.findSeries(seriesId)?.color ?: AccentBrass
 
-    // Each part is its own screen with its own bar, so the pill starts where the last bar left it and springs over
+    // Each part is its own screen with its own bar. The new bar takes over the old one's lens, wherever it is just then
     val here = parts.indexOfFirst { it.key == currentKey }.coerceAtLeast(0)
     val bar = "$gameId/$section"
-    val pill = remember { Animatable((lastPill.takeIf { it.first == bar }?.second ?: here).toFloat()) }
-    LaunchedEffect(here) {
-        lastPill = bar to here
-        pill.animateTo(here.toFloat(), spring(dampingRatio = 0.78f, stiffness = 420f))
+    val lens = remember {
+        val carried = handover?.takeIf { it.first == bar }?.second
+        handover = null
+        carried ?: LensState(here.toFloat())
     }
-    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val view = LocalView.current
 
     val glass = rememberGlassSource()
     Box(Modifier.fillMaxSize()) {
@@ -69,43 +56,36 @@ fun SectionScaffold(
             LocalGlass provides glass, LocalPageAccent provides accent, LocalBottomBarSpace provides BAR_HEIGHT + BAR_GAP, content = content
         )
         // Rows fade out before the screen's edge instead of being cut off under the bar
+        val fade = Brush.verticalGradient(listOf(Color.Transparent, Background.copy(alpha = 0.80f)))
         Box(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().height(BAR_HEIGHT + BAR_GAP * 2)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, Background.copy(alpha = 0.80f))))
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().height(BAR_HEIGHT + BAR_GAP * 2).background(fade)
         )
-        Row(
-            Modifier
+        GlassChoices(
+            parts.size, here,
+            onSelect = { i ->
+                if (i != here) {
+                    handover = bar to lens
+                    val current = navController.currentBackStackEntry?.destination?.id
+                    navController.navigate(parts[i].route) {
+                        if (current != null) popUpTo(current) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
+            },
+            // The lens may reach exactly as far up and down as the fade does, so both dim the page alike
+            source = glass, height = BAR_HEIGHT, room = BAR_GAP, veil = fade, rest = 0.09f, accent = accent, lens = lens,
+            modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
                 .padding(start = 16.dp, end = 16.dp, bottom = BAR_GAP)
                 .widthIn(max = 520.dp)
                 .fillMaxWidth()
-                .glass(glass, RoundedCornerShape(32.dp), READING_TINT)
-                .drawBehind {
-                    val each = size.width / parts.size
-                    val place = pill.value.coerceIn(0f, parts.size - 1f)
-                    raised(Offset((if (mirrored) parts.size - 1 - place else place) * each, 0f), Size(each, size.height), 0.09f)
-                }
-                .selectableGroup()
-        ) {
-            parts.forEach { part ->
-                val selected = part.key == currentKey
-                GlassBarItem(part.label, part.icon, selected, accent) {
-                    if (selected) return@GlassBarItem
-                    view.tick()
-                    val current = navController.currentBackStackEntry?.destination?.id
-                    navController.navigate(part.route) {
-                        if (current != null) popUpTo(current) { inclusive = true }
-                        launchSingleTop = true
-                    }
-                }
-            }
-        }
+        ) { i, lit -> BarItemLook(parts[i].label, parts[i].icon, lit, accent) }
     }
 }
 
-/** Which bar was on screen last, and the part it had selected. */
-private var lastPill = "" to 0
+/** The lens on its way from one part's bar to the next one's. */
+private var handover: Pair<String, LensState>? = null
 
 private val BAR_HEIGHT = 64.dp
 private val BAR_GAP = 12.dp

@@ -1,5 +1,11 @@
 package com.persona.companion
 
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.assertIsOff
@@ -25,6 +31,7 @@ import com.persona.companion.navigation.Screen
 import com.persona.companion.ui.theme.PersonaCompanionTheme
 import com.persona.companion.utils.JsonLoader
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -463,5 +470,45 @@ class ScreenSmokeTest {
             list.performScrollToIndex(0)
             waitForText("1 of ${steps.size} areas done")
         }
+    }
+
+    /** The bottom bar's lens: let go over another part to open it, over the open one to stay. */
+    @Test
+    fun draggingTheBarOpensThePartUnderTheFinger() {
+        start()
+        val personas = Screen.PersonaList.createRoute("p5", "p5r")
+        open(personas)
+        val from = compose.onNodeWithText("Personas").fetchSemanticsNode().boundsInRoot.center
+        val to = compose.onNodeWithText("Skills").fetchSemanticsNode().boundsInRoot.center
+        fun drag(stops: List<Offset>) = compose.onRoot().performTouchInput {
+            down(from)
+            stops.forEach { stop -> moveTo(stop, delayMillis = 60) }
+            up()
+        }
+        drag(listOf(Offset((from.x + to.x) / 2, from.y), to, from))
+        compose.waitForIdle()
+        assertEquals("back home nothing opens", Screen.PersonaList.route, nav.currentDestination?.route)
+        drag(listOf(Offset((from.x + to.x) / 2, from.y), to))
+        compose.waitForIdle()
+        assertEquals(Screen.SkillList.route, nav.currentDestination?.route)
+        compose.onNodeWithText("Skills").assertIsSelected()
+        compose.onNodeWithText("Personas").assertIsNotSelected()
+    }
+
+    /** Pulling the list up from the sort strip scrolls and leaves the order alone; pulling sideways changes it. */
+    @Test
+    fun theSortStripTellsScrollingFromChoosing() {
+        start()
+        open(Screen.PersonaList.createRoute("p5", "p5r"))
+        waitForText("Registered")
+        fun middle(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().boundsInRoot.center
+        val level = middle("Level")
+        compose.onRoot().performTouchInput { swipe(level, Offset(level.x + 6, level.y - 90), 200) }
+        compose.waitForIdle()
+        assertTrue("the list moved", middle("Level").y < level.y)
+        compose.onNodeWithText("Arcana").assertIsSelected()
+        compose.onRoot().performTouchInput { swipe(middle("Arcana"), middle("Name"), 200) }
+        compose.waitForIdle()
+        compose.onNodeWithText("Name").assertIsSelected()
     }
 }
