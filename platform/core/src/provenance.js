@@ -1,5 +1,6 @@
 import {
   CLASSROOM_PATHS,
+  DUNGEON_PATHS,
   ENEMY_PATHS,
   FUSION_CHART_PATHS,
   GAME_LABELS,
@@ -12,7 +13,7 @@ import {
   SPECIAL_FUSION_PATHS
 } from './constants.js';
 
-export const ENGINE_VERSION = '1.5.0';
+export const ENGINE_VERSION = '1.6.0';
 export const DATASET_VERIFIED_DATE = '2026-12-14';
 export const PUBLIC_DATA_BASE_URL = 'https://sentovibes.github.io/persona-companion-app/data';
 
@@ -37,6 +38,9 @@ function resolveSourcePaths(game, aigis, dataSources = []) {
     } else if (src === 'special_fusions' && SPECIAL_FUSION_PATHS[game]) rels.push(SPECIAL_FUSION_PATHS[game]);
     else if (src === 'boss_guides') rels.push('guides/boss_guides.json');
     else if (src === 'day_guides') rels.push('guides/day_guides.json');
+    else if (src === 'dungeons' && DUNGEON_PATHS[game]) rels.push(DUNGEON_PATHS[game]);
+    else if (src === 'endings') rels.push('guides/endings.json');
+    else if (src === 'social_stats') rels.push('guides/social_stats.json');
     else if (src === 'classroom' && CLASSROOM_PATHS[game]) rels.push(CLASSROOM_PATHS[game]);
     else if (src === 'social_links' && SL_PATHS[game]) rels.push(SL_PATHS[game]);
     else if (src === 'requests' && REQUEST_PATHS[variantKey]) rels.push(REQUEST_PATHS[variantKey]);

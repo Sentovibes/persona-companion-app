@@ -194,11 +194,11 @@ test('Audit 4: Cross-game separation across all 7 games + Episode Aigis', async 
   assert.equal(p4gNoTv.tvQuizzes, undefined, 'P4G must never receive P5R TV Quiz answers');
 });
 
-test('Audit 5: API reliability, invalid inputs, limit clamping, and 20-tool contract check', async () => {
+test('Audit 5: API reliability, invalid inputs, limit clamping, and 21-tool contract check', async () => {
   const { toolkit } = makeToolkit();
 
   // Exact 20 tools with complete MCP annotations
-  assert.equal(toolkit.definitions.length, 20);
+  assert.equal(toolkit.definitions.length, 21);
   for (const def of toolkit.definitions) {
     assert.ok(def.name && def.description && def.inputSchema);
     assert.ok(def.annotations?.title, `${def.name} missing annotations.title`);

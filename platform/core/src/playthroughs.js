@@ -79,7 +79,7 @@ const TICK_NAME = {
   completedDayTasks: k => DayPlanner.migrateDayKey(k)
 };
 
-const STATS = {
+export const STATS = {
   p3: ['Academics', 'Charm', 'Courage'],
   p4: ['Knowledge', 'Courage', 'Diligence', 'Understanding', 'Expression'],
   p5: ['Knowledge', 'Guts', 'Proficiency', 'Kindness', 'Charm']

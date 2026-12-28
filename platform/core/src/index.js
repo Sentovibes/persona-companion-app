@@ -13,3 +13,4 @@ export * from './tools.js';
 export * from './mcp.js';
 export * from './images.js';
 export * from './provenance.js';
+export * from './guides.js';

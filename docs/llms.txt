@@ -12,7 +12,7 @@
 - `p5r` — Persona 5 Royal
 
 ## Zero-Limit Local MCP Server (stdio)
-Run locally with zero rate limits and offline compressed datasets (~0.89 MB `.json.gz`):
+Run locally with zero rate limits and offline compressed datasets (~1.3 MB `.json.gz`):
 ```bash
 npx -y persona-companion-mcp
 ```
@@ -22,6 +22,7 @@ Source: `platform/mcp/`
 - Base URL: `https://persona-companion-api.sentovibes.workers.dev`
 - Stateless Streamable HTTP MCP: `POST https://persona-companion-api.sentovibes.workers.dev/mcp` (optional `x-vault-key: pc_...` header)
 - OpenAPI 3.1 Spec (Gemini / ChatGPT Actions): `GET https://persona-companion-api.sentovibes.workers.dev/openapi.json`
+- Dungeon walkthroughs and endings: `GET /api/v1/{game}/guide?topic=dungeon|ending&name=&area=`
 - Cloud Progress Vault: `POST /api/v1/vault`, `GET/PATCH /api/v1/vault/progress`, `POST /api/v1/vault/rotate-key`, `GET/POST /api/v1/vault/backup`
 Source: `platform/worker/`
 

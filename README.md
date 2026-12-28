@@ -241,7 +241,8 @@ Persona Companion ships a runtime-agnostic open platform under `platform/` so **
 
 - **Live Remote Stateless MCP (Streamable HTTP):** `https://persona-companion-api.sentovibes.workers.dev/mcp`
 - **Live OpenAPI 3.1 Spec (ChatGPT Actions / Gemini / Devs):** `https://persona-companion-api.sentovibes.workers.dev/openapi.json`
-- **Local Zero-Limit stdio MCP (`platform/mcp/`):** Runs 100% offline with compressed `.json.gz` datasets (~0.89 MB) and local vault persistence (`~/.persona-companion/vault.json`).
+- **What assistants can do (server 1.6.0):** 21 tools for fusion, builds, bosses, daily plans, links, answers, shops and requests. New: `get_dungeon_or_ending` walks you through any Palace, TV dungeon or Tartarus block area by area and tells you how to get each ending, and assistants can save your social stats and finished dungeon areas. No Spoilers Mode hides later dungeons and ending choices until you ask for them.
+- **Local Zero-Limit stdio MCP (`platform/mcp/`):** Runs 100% offline with compressed `.json.gz` datasets (~1.3 MB) and local vault persistence (`~/.persona-companion/vault.json`).
 - **Cloud Progress Vault (Cloudflare D1):** Mint a private `pc_...` Sync Key via `POST /api/v1/vault`, **Android → Settings → Cloud Sync** (v9.5.0) or **Web PWA → Settings → Cloud Sync Code** (supports atomic batch updates, merges that carry un-ticks between devices, date-based No Spoilers Mode, instant key rotation via `POST /api/v1/vault/rotate-key`, and permanent deletion via `DELETE /api/v1/vault`).
 
 ```bash

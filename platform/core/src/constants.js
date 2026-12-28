@@ -100,6 +100,16 @@ export const SL_PATHS = {
   p5r: 'social-links/p5+p5r_social_links.json'
 };
 
+export const DUNGEON_PATHS = {
+  p3fes: 'dungeons/p3fes.json',
+  p3p: 'dungeons/p3p.json',
+  p3r: 'dungeons/p3r.json',
+  p4: 'dungeons/p4.json',
+  p4g: 'dungeons/p4g.json',
+  p5: 'dungeons/p5.json',
+  p5r: 'dungeons/p5r.json'
+};
+
 export const REQUEST_PATHS = {
   p3fes: 'requests/p3fes_requests.json',
   p3p: 'requests/p3p_requests.json',

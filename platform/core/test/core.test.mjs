@@ -371,7 +371,7 @@ test('Global hybrid skill-build optimizer (optimalPlans) and verification/tracea
   assert.equal(aliceBuild.verification.kind, 'bounded_optimization');
   assert.equal(aliceBuild.verification.optimality, 'exact_within_depth_and_beam');
   assert.equal(aliceBuild.verification.summonCostModel.type, 'level_formula_estimate');
-  assert.equal(aliceBuild.meta.engineVersion, '1.5.0');
+  assert.equal(aliceBuild.meta.engineVersion, '1.6.0');
   assert.equal(aliceBuild.meta.variant, 'p5r');
 
   // 2. allowAlarm: false excludes any Fusion Alarm skill cards
@@ -469,7 +469,7 @@ test('social stats merge upwards, follow un-ticks and never take bad values', as
   await vaultService.importBackup(vaultId, { socialLinkRanks: { p5r_Sun: 4 } });
   let { payload } = await vaultService.importBackup(vaultId, { socialStats: { p5r_Charm: 2, p5r_Guts: 4 } });
   assert.deepEqual(payload.socialStats, { ...kept, p5r_Guts: 4 });
-  assert.deepEqual(vaultService.summarizeGame(payload, 'p5r').socialStats, { Charm: 3, Guts: 4 });
+  assert.deepEqual(vaultService.summarizeGame(payload, 'p5r').socialStats, { Knowledge: 1, Guts: 4, Proficiency: 1, Kindness: 1, Charm: 3 });
   assert.equal(vaultService.summarizeGame(payload, 'p4').socialStats, undefined);
   // One device lowers Charm from 3 to 2
   ({ payload } = await vaultService.importBackup(vaultId, { socialStats: { p5r_Charm: 2 }, removed: { 'p5r/main/0/socialStats': { p5r_Charm: '3' } } }));

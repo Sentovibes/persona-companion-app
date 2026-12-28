@@ -13,7 +13,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
     openapi: '3.1.0',
     info: {
       title: 'Persona Companion Open API',
-      version: '1.5.0',
+      version: '1.6.0',
       description: 'Open, edge-cached Persona 3/4/5 Compendium, Fusion Calculator, Multi-Step Pathfinder, Skill Planner, Today Planner, and Day-by-Day Cloud Progress Vault for AI assistants (Gemini, ChatGPT) and the Web PWA.'
     },
     servers: [{ url: origin }],
@@ -31,11 +31,11 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
       '/api/v1/{game}/search': {
         get: {
           operationId: 'searchGameData',
-          summary: 'Search Personas, Enemies, Skills, Items, Links, and Requests',
+          summary: 'Search Personas, Enemies, Skills, Items, Links, Requests, and Dungeons',
           parameters: [
             gameParam,
             { name: 'q', in: 'query', required: true, schema: { type: 'string' } },
-            { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'personas', 'enemies', 'skills', 'items', 'links', 'requests'] } },
+            { name: 'category', in: 'query', schema: { type: 'string', enum: ['all', 'personas', 'enemies', 'skills', 'items', 'links', 'requests', 'dungeons'] } },
             { name: 'limit', in: 'query', schema: { type: 'integer', default: 10 } }
           ],
           responses: { '200': { description: 'Compact search results' } }
@@ -99,7 +99,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
       '/api/v1/{game}/links/{arcana}': {
         get: {
           operationId: 'getSocialLink',
-          summary: 'Get Social Link / Confidant dialogue answers and schedule',
+          summary: 'Get Social Link / Confidant dialogue answers, schedule and the social stats each rank needs',
           parameters: [
             gameParam,
             { name: 'arcana', in: 'path', required: true, schema: { type: 'string' } },
@@ -107,6 +107,20 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
             { name: 'femc', in: 'query', schema: { type: 'boolean' } }
           ],
           responses: { '200': { description: 'Social Link guide' } }
+        }
+      },
+      '/api/v1/{game}/guide': {
+        get: {
+          operationId: 'getDungeonOrEnding',
+          summary: 'Dungeon walkthroughs area by area (Palaces, TV world, Tartarus) and how to get each ending',
+          parameters: [
+            gameParam,
+            { name: 'topic', in: 'query', required: true, schema: { type: 'string', enum: ['dungeon', 'ending'] } },
+            { name: 'name', in: 'query', schema: { type: 'string' }, description: 'Dungeon or ending name. Leave out to list them all' },
+            { name: 'area', in: 'query', schema: { type: 'string' }, description: 'Dungeons only: an area title from the overview, a floor such as 47F, or next' },
+            { name: 'revealSpoilers', in: 'query', schema: { type: 'boolean' }, description: 'Only when the player asks for later dungeons or the exact ending choices' }
+          ],
+          responses: { '200': { description: 'Dungeon or ending guide' } }
         }
       },
       '/api/v1/{game}/classroom': {
@@ -177,7 +191,7 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
         },
         patch: {
           operationId: 'updateProgress',
-          summary: 'Save day-by-day progress (advance date, rank up links, register Personas, complete requests)',
+          summary: 'Save day-by-day progress (advance date, rank up links, set social stats, register Personas, complete requests and dungeon areas)',
           security: [{ VaultKey: [] }],
           requestBody: {
             required: true,
@@ -192,8 +206,10 @@ export function buildOpenApiSpec(origin = 'https://persona-companion-api.sentovi
                     completeDay: { type: 'boolean' },
                     advanceDay: { type: 'boolean' },
                     setLinkRanks: { type: 'object', additionalProperties: { type: 'integer' } },
+                    setStats: { type: 'object', additionalProperties: { type: 'integer' }, description: 'Social stat levels, e.g. {"Charm": 4}. P3 goes to 6, P4 and P5 to 5' },
                     addOwnedPersonas: { type: 'array', items: { type: 'string' } },
-                    completeRequests: { type: 'array', items: { type: 'string' } }
+                    completeRequests: { type: 'array', items: { type: 'string' } },
+                    completeDungeonAreas: { type: 'object', additionalProperties: { type: 'array', items: { type: 'string' } }, description: 'Dungeon name to the areas finished, or ["all"]' }
                   }
                 }
               }

@@ -1,6 +1,6 @@
-import { VALID_GAMES, clientError } from './constants.js';
+import { VALID_GAMES, clientError, seriesOf } from './constants.js';
 import { DayPlanner } from './planner.js';
-import { emptyBackupPayload, extractGameProgress, linkKey, mergeBackups, skippedSlots } from './playthroughs.js';
+import { STATS, emptyBackupPayload, extractGameProgress, linkKey, mergeBackups, skippedSlots } from './playthroughs.js';
 
 /**
  * Largest vault document that is saved, in bytes of JSON. D1 refuses a row above 2,000,000 bytes,
@@ -243,6 +243,13 @@ export function createVaultService(store, { canCreate = null } = {}) {
       }
     }
 
+    // Everyone starts at level 1, so the merge drops that and anything out of range
+    if (patch.setStats && typeof patch.setStats === 'object') {
+      for (const [stat, level] of Object.entries(patch.setStats)) delta.socialStats[`${gameId}_${stat}`] = Number(level);
+    }
+
+    if (Array.isArray(patch.dungeonSteps)) delta.dungeonSteps.push(...patch.dungeonSteps.filter(k => typeof k === 'string' && k.startsWith(`${gameId}|`)));
+
     if (Array.isArray(patch.pinLinks)) {
       for (const arcana of patch.pinLinks) {
         if (arcana) delta.pinnedSocialLinks.push(keyOf(arcana));
@@ -327,10 +334,11 @@ export function createVaultService(store, { canCreate = null } = {}) {
         linksStarted: Object.keys(ranks).length,
         linksMaxed: p.maxedSocialLinks.length,
         daysCompleted: completedDays.length,
-        requestsCompleted: p.completedRequests.length
+        requestsCompleted: p.completedRequests.length,
+        ...(p.dungeonSteps.length ? { dungeonAreasCompleted: p.dungeonSteps.length } : {})
       },
       socialLinkRanks: ranks,
-      ...(Object.keys(p.socialStats).length ? { socialStats: Object.fromEntries(Object.entries(p.socialStats).map(([k, v]) => [k.slice(gameId.length + 1), v])) } : {}),
+      ...(Object.keys(p.socialStats).length ? { socialStats: Object.fromEntries(STATS[seriesOf(gameId)].map(stat => [stat, p.socialStats[`${gameId}_${stat}`] || 1])) } : {}),
       ownedPersonas,
       ...(episodeAigisPersonas.length ? { episodeAigisPersonas } : {}),
       completedDays

@@ -22,6 +22,7 @@ import { hiddenRankCutoff, hidesBoss, hidesBossGuide, hidesLink, hidesSpoilerTex
 import { createImageResolver } from './images.js';
 import { LINK_CHARACTERS } from './link-characters.js';
 import { buildTrace } from './provenance.js';
+import { DungeonGuide, EndingGuide, SocialStats } from './guides.js';
 
 const GAME_DESC = `Game ID: ${VALID_GAMES.join(', ')}`;
 const clampLimit = (v, def = 10, max = 30) => Math.max(1, Math.min(max, Number(v) || def));
@@ -507,7 +508,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         game: { type: 'string', description: GAME_DESC },
         query: { type: 'string', description: 'Search keyword (e.g. "Yoshitsune", "Fire", "Kamoshida", "Ryuji")' },
-        category: { type: 'string', enum: ['all', 'personas', 'enemies', 'skills', 'items', 'links', 'requests'], description: 'Optional category filter (default: all)' },
+        category: { type: 'string', enum: ['all', 'personas', 'enemies', 'skills', 'items', 'links', 'requests', 'dungeons'], description: 'Optional category filter (default: all)' },
         aigis: { type: 'boolean', description: 'Use P3R Episode Aigis data' },
         limit: { type: 'integer', description: 'Max results (default 10, max 25)' },
         syncKey: { type: 'string', description: 'Optional Vault Sync Key (pc_...) for spoiler date & owned tags' }
@@ -609,7 +610,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_social_link',
-    description: 'Get Social Link / Confidant dialogue answers, schedule, availability, and rank rewards.',
+    description: 'Get Social Link / Confidant dialogue answers, schedule, availability, rank rewards, and the social stats its ranks ask for (statNeeds, and nextStatNeed compared with the stats saved in the Vault).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -621,6 +622,22 @@ export const TOOL_DEFINITIONS = [
         syncKey: { type: 'string', description: 'Optional Vault Sync Key to show current rank & spoiler date' }
       },
       required: ['game', 'arcanaOrName']
+    }
+  },
+  {
+    name: 'get_dungeon_or_ending',
+    description: 'Dungeon walkthroughs (P5 Palaces and Mementos, P4 TV world, P3 Tartarus and Episode Aigis: route, puzzle answers, fights, loot, rest points, area by area) and how to get each ending (ranks and dates needed, the choices). For a dungeon, call without `area` for the overview, then with `area` for one part of the walkthrough.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        game: { type: 'string', description: GAME_DESC },
+        topic: { type: 'string', enum: ['dungeon', 'ending'], description: 'What to look up' },
+        name: { type: 'string', description: 'Dungeon (e.g. "Kamoshida\'s Palace", "Casino", "Void Quest", "Arqa") or ending (e.g. "true ending"). Leave out to list them all' },
+        area: { type: 'string', description: 'Dungeons only: an area title from the overview, a floor (e.g. "47F"), or "next" for the first area the player has not ticked off' },
+        revealSpoilers: { type: 'boolean', description: 'Show later dungeons and the exact ending choices although No Spoilers Mode is on. Only when the player asks for them' },
+        syncKey: { type: 'string', description: 'Optional Vault Sync Key for the saved date, link ranks, finished areas and spoiler protection' }
+      },
+      required: ['game', 'topic']
     }
   },
   {
@@ -669,7 +686,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_progress',
-    description: 'Read a player’s saved playthrough progress (current in-game date, Confidant/Social Link ranks, owned Personas, completed days & requests).',
+    description: 'Read a player’s saved playthrough progress (current in-game date, Confidant/Social Link ranks, social stats, owned Personas, completed days & requests).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -690,8 +707,10 @@ export const TOOL_DEFINITIONS = [
         completeDay: { type: 'boolean', description: 'Mark currentDay as completed' },
         advanceDay: { oneOf: [{ type: 'boolean' }, { type: 'integer' }], description: 'Mark currentDay done and advance 1 (true) or N days' },
         setLinkRanks: { type: 'object', additionalProperties: { type: 'integer' }, description: 'Map of Arcana name to rank 1-10 (e.g. {"Chariot": 7})' },
+        setStats: { type: 'object', additionalProperties: { oneOf: [{ type: 'integer' }, { type: 'string' }] }, description: 'Map of social stat to its level or level name (e.g. {"Charm": 4, "Guts": "Staunch"}). P3: Academics, Charm, Courage (1-6). P4: Knowledge, Courage, Diligence, Understanding, Expression (1-5). P5: Knowledge, Guts, Proficiency, Kindness, Charm (1-5)' },
         addOwnedPersonas: { type: 'array', items: { type: 'string' }, description: 'Persona names to mark registered/owned' },
         completeRequests: { type: 'array', items: { type: 'string' }, description: 'Request/Quest names to mark done' },
+        completeDungeonAreas: { type: 'object', additionalProperties: { type: 'array', items: { type: 'string' } }, description: 'Map of dungeon to the areas finished, by title from get_dungeon_or_ending (e.g. {"Kaneshiro\'s Palace": ["Front Hall 1F"]}), or ["all"]' },
         pinLinks: { type: 'array', items: { type: 'string' }, description: 'Arcana names of links to pin' },
         p3pProtagonist: { type: 'string', enum: ['MALE', 'FEMC'], description: 'Persona 3 Portable protagonist' },
         batch: {
@@ -843,6 +862,7 @@ const TOOL_ANNOTATIONS = {
   plan_skill_route: { title: 'Plan Skill Inheritance Route', readOnlyHint: true, idempotentHint: true },
   get_enemy_or_boss: { title: 'Get Enemy Weaknesses & Boss Guide', readOnlyHint: true, idempotentHint: true },
   get_social_link: { title: 'Get Social Link / Confidant Guide', readOnlyHint: true, idempotentHint: true },
+  get_dungeon_or_ending: { title: 'Get Dungeon Walkthrough or Ending Guide', readOnlyHint: true, idempotentHint: true },
   get_classroom_answer: { title: 'Get Classroom, Crossword & TV Quiz Answers', readOnlyHint: true, idempotentHint: true },
   get_shop_or_item: { title: 'Get Shop Trades & Item Sources', readOnlyHint: true, idempotentHint: true },
   get_today_plan: { title: 'Get Daily Playthrough Briefing', readOnlyHint: true, idempotentHint: true },
@@ -943,6 +963,184 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
     return { enabled, currentDate };
   }
 
+  /** Dungeons marked as spoilers, and with a saved date also those named after someone the story has not shown yet. */
+  function hidesDungeon(sp, game, dungeon, spoilerDates) {
+    const today = DayPlanner.ordinal(sp.currentDate), opens = DayPlanner.ordinal(dungeon.opens);
+    if (!sp.enabled || (today !== null && opens !== null && opens <= today)) return false;
+    return dungeon.spoiler === true
+      || (today !== null && opens !== null && hidesUpcomingEvent({ enabled: true, gameId: game, title: dungeon.name, currentDate: sp.currentDate, spoilerDates }));
+  }
+
+  /** Rank 0 when a link has not been started. */
+  const savedRankOf = (payload, game, arcana, femc) => {
+    const key = linkKey(game, arcana, femc);
+    return payload?.maxedSocialLinks?.includes(key) ? 10 : payload?.socialLinkRanks?.[key] || 0;
+  };
+
+  function dungeonAnswer({ game, args, sp, payload, dungeons, enemies, spoilerDates }) {
+    const ticks = new Set(payload?.dungeonSteps || []);
+    const isDone = (d, s) => ticks.has(DungeonGuide.stepKey(game, d, s));
+    const shown = dungeons.filter(d => !hidesDungeon(sp, game, d, spoilerDates));
+    const now = DungeonGuide.current(game, shown, sp.currentDate, ticks);
+    const partOf = d => (d.aigis ? 'Episode Aigis' : d.answer ? 'The Answer' : undefined);
+    const facts = d => ({
+      name: d.name,
+      part: partOf(d),
+      opens: d.opens || undefined,
+      deadline: d.deadline || undefined,
+      status: DungeonGuide.status(d, sp.currentDate) || undefined,
+      levels: d.levelMin ? `${d.levelMin} to ${d.levelMax}` : undefined,
+      // Nothing ticked says little: most players never tick, so a past dungeon is not called unfinished
+      areasDone: d.steps.filter(s => isDone(d, s)).length || undefined,
+      areasTotal: d.steps.length
+    });
+    const concealed = `Later dungeons are concealed by No Spoilers Mode (current date: ${sp.currentDate || 'not set'}). Pass revealSpoilers: true to view.`;
+    const area = typeof args.area === 'string' ? args.area.trim() : '';
+    const wantsNext = /^next( area)?$/i.test(area);
+
+    let found;
+    if (args.name) {
+      const all = DungeonGuide.find(dungeons, args.name);
+      found = all.filter(d => shown.includes(d));
+      if (!found.length && all.length) return { game, topic: 'dungeon', spoilerHidden: true, message: concealed };
+      if (!found.length) return { game, error: `No dungeon "${String(args.name).slice(0, 80)}" in ${GAME_LABELS[game]}. Known: ${shown.map(d => d.name).join(', ')}.` };
+    } else if (wantsNext) {
+      if (!now) return { game, error: sp.currentDate ? `No dungeon is open and unfinished on ${sp.currentDate}. Pass name.` : 'No in-game date is saved, so the current dungeon is unknown. Pass name.' };
+      found = [now.dungeon];
+    } else if (area) {
+      // A floor or a room alone is enough when it exists once. The main game comes first in the list
+      found = shown.filter(d => DungeonGuide.findAreas(d, area).length);
+      if (!found.length) return { game, error: `No area "${area.slice(0, 80)}" in ${GAME_LABELS[game]}. Pass name to see a dungeon's areas.` };
+      if (/^\D{0,8}\d+\s*f?$/i.test(area)) found = found.filter(d => partOf(d) === partOf(found[0]));
+    } else {
+      return {
+        game,
+        topic: 'dungeon',
+        currentDate: sp.currentDate || undefined,
+        ...(now ? { current: { name: now.dungeon.name, nextArea: now.next, areasDone: now.done, areasTotal: now.total, daysLeft: now.daysLeft ?? undefined } } : {}),
+        dungeons: shown.map(facts),
+        ...(shown.length < dungeons.length ? { concealed: dungeons.length - shown.length, note: concealed } : {})
+      };
+    }
+    if (found.length > 1) {
+      return { game, topic: 'dungeon', note: `More than one dungeon fits. Ask again with one of these names.`, dungeons: found.map(facts) };
+    }
+
+    const d = found[0];
+    const foes = DungeonGuide.foes(d, enemies);
+    // The same rule as for a boss lookup: a fight the story has not shown keeps its name and its tip to itself
+    const line = (e, tip) => {
+      if ((e.isBoss || e.isMiniBoss) && hidesBoss({ enabled: sp.enabled, gameId: game, name: e.name, currentDate: sp.currentDate, spoilerDates })) return { enemy: '[Spoiler Boss]' };
+      const only = /\(Rain\)/.test(e.area) ? 'Only when it rains' : /\(Rare\)/.test(e.area) ? 'Rare' : undefined;
+      return {
+        enemy: e.name,
+        persona: e.persona_name && e.persona_name !== e.name ? e.persona_name : undefined,
+        level: e.level,
+        weakness: DungeonGuide.weakText(game, e),
+        only,
+        tip
+      };
+    };
+
+    if (!area) {
+      const inAreas = new Set(d.steps.flatMap(s => (s.fights || []).map(f => DungeonGuide.fightEnemy(d, s, f.enemy, enemies))));
+      const others = [...foes.bosses, ...foes.minis].filter(e => !inAreas.has(e)).map(e => line(e));
+      const next = d.steps.find(s => !isDone(d, s));
+      return {
+        game,
+        topic: 'dungeon',
+        ...facts(d),
+        where: d.floors || undefined,
+        summary: d.summary,
+        plan: d.plan || undefined,
+        bring: d.bring?.length ? d.bring : undefined,
+        tips: d.tips?.length ? d.tips : undefined,
+        bestElements: DungeonGuide.bestText(game, foes.shadows) || undefined,
+        nextArea: next?.title,
+        areas: d.steps.map(s => {
+          const fights = (s.fights || []).map(f => DungeonGuide.fightEnemy(d, s, f.enemy, enemies)).filter(Boolean);
+          const has = [
+            fights.some(e => e.isBoss) ? 'boss' : fights.some(e => e.isMiniBoss) ? 'mini-boss' : '',
+            s.puzzles?.length ? 'puzzle' : '', s.loot?.length ? 'loot' : '', s.rest ? 'rest point' : ''
+          ].filter(Boolean).join(', ');
+          return { title: s.title, ...(has ? { has } : {}), ...(isDone(d, s) ? { done: true } : {}) };
+        }),
+        otherFights: others.length ? others : undefined,
+        otherLoot: d.loot?.length ? d.loot : undefined,
+        note: 'Pass area with one of the titles for its walkthrough: route, puzzle answers, fights and loot.'
+      };
+    }
+
+    const areas = wantsNext ? d.steps.filter(s => !isDone(d, s)).slice(0, 1) : DungeonGuide.findAreas(d, area);
+    if (!areas.length) {
+      return {
+        game,
+        error: wantsNext ? `Every area of ${d.name} is ticked off.` : `No area "${area.slice(0, 80)}" in ${d.name}. Its areas: ${d.steps.map(s => s.title).join('; ')}.`
+      };
+    }
+    const s = areas[0], here = DungeonGuide.stepShadows(d, s, foes.shadows);
+    return {
+      game,
+      topic: 'dungeon',
+      name: d.name,
+      part: partOf(d),
+      status: DungeonGuide.status(d, sp.currentDate) || undefined,
+      area: s.title,
+      ...(isDone(d, s) ? { done: true } : {}),
+      route: s.do,
+      puzzles: s.puzzles?.length ? s.puzzles : undefined,
+      fights: s.fights?.length ? s.fights.map(f => {
+        const e = DungeonGuide.fightEnemy(d, s, f.enemy, enemies);
+        return e ? line(e, f.tip) : { enemy: f.enemy, tip: f.tip };
+      }) : undefined,
+      loot: s.loot?.length ? s.loot : undefined,
+      restPoint: s.rest || undefined,
+      enemiesHere: here.length ? here.map(e => line(e)) : undefined,
+      bestElements: here.length ? DungeonGuide.bestText(game, here) || undefined : undefined,
+      nextArea: d.steps[d.steps.indexOf(s) + 1]?.title,
+      ...(areas.length > 1 ? { otherAreas: areas.slice(1, 8).map(x => x.title) } : {}),
+      ...(wantsNext && s === d.steps[0] ? { note: 'No area is ticked off yet, so this is the first one. Ask the player where they are, and save finished areas with update_progress completeDungeonAreas.' } : {})
+    };
+  }
+
+  function endingAnswer({ game, args, sp, payload, endings, spoilerDates }) {
+    const protagonist = payload?.preferences?.p3p_protagonist === 'FEMC' ? 'FEMC' : 'MALE';
+    const femc = game === 'p3p' && protagonist === 'FEMC';
+    const mine = EndingGuide.forPlayer(endings, protagonist);
+    const nameOf = e => EndingGuide.nameOf(e, sp.enabled);
+    const found = args.name ? EndingGuide.find(mine, args.name) : mine;
+    if (!found.length) return { game, error: `No ending "${String(args.name).slice(0, 80)}" in ${GAME_LABELS[game]}. Known: ${mine.map(nameOf).join(', ')}.` };
+    const today = DayPlanner.ordinal(sp.currentDate);
+    return {
+      game,
+      topic: 'ending',
+      currentDate: sp.currentDate || undefined,
+      ...(sp.enabled ? { spoilerNote: 'No Spoilers Mode is on, so the choices are left out. Tell the player the ranks and to save before each date. Pass revealSpoilers: true if they ask what to choose.' } : {}),
+      endings: found.map(e => ({
+        name: nameOf(e),
+        kind: e.kind,
+        ...(sp.enabled ? {} : { summary: e.summary }),
+        needs: (e.links || []).filter(l => !l.protagonist || l.protagonist === protagonist).map(l => {
+          const need = EndingGuide.need(l, savedRankOf(payload, game, l.arcana, femc), sp.currentDate);
+          const hidden = hidesLink({ enabled: sp.enabled, gameId: game, arcana: l.arcana, currentDate: sp.currentDate, spoilerDates, femc });
+          const character = game === 'p3p' ? P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana] : LINK_CHARACTERS[game]?.[l.arcana];
+          return {
+            link: hidden ? '[Spoiler Link]' : l.arcana,
+            ...(character && !hidden ? { character } : {}),
+            rank: l.rank,
+            by: l.by,
+            ...(payload ? { status: need.text, ...(need.late ? { tooLate: true } : {}) } : {})
+          };
+        }),
+        choices: (e.steps || []).map(s => ({
+          date: s.date,
+          ...(today !== null && DayPlanner.ordinal(s.date) < today ? { passed: true } : {}),
+          choose: sp.enabled ? 'A choice for this ending. Save before this day.' : s.text
+        }))
+      }))
+    };
+  }
+
   function requireGame(raw) {
     const id = normalizeGameId(raw);
     if (!id) throw clientError(`Invalid game "${String(raw).slice(0, 40)}". Supported: ${VALID_GAMES.join(', ')}`);
@@ -1039,6 +1237,19 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
       }
 
+      if (category === 'all' || category === 'dungeons') {
+        for (const d of await dataLoader.getDungeons(game)) {
+          // Areas and pick-ups count too, so "Nightwatch Armor" finds the room it is in
+          const areas = d.steps.filter(s => matches(s.title) || (s.loot || []).some(x => matches(x.what))).map(s => s.title);
+          const named = DungeonGuide.find([d], args.query).length > 0;
+          if (Boolean(d.aigis) !== aigis || (!named && !areas.length)) continue;
+          const hidden = hidesDungeon(sp, game, d, spoilerDates);
+          results.push(hidden
+            ? { type: 'dungeon', name: '[Spoiler Dungeon]' }
+            : { type: 'dungeon', name: d.name, ...(d.opens ? { opens: d.opens } : {}), ...(areas.length ? { areas: areas.slice(0, 5) } : {}) });
+        }
+      }
+
       // Names first: exact, then starting with the query, then containing it. Text matches come last.
       const score = r => {
         const name = normText(r.name || r.character || r.arcana);
@@ -1056,7 +1267,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         query: args.query,
         resolvedQuery: resolvedQuery !== args.query ? resolvedQuery : undefined,
         total: results.length,
-        ...(aigisLinksNote ? { note: aigisLinksNote } : {}),
+        ...(aigisLinksNote ? { note: aigisLinksNote } : /\bendings?\b/i.test(args.query) ? { note: 'For how to get an ending, call get_dungeon_or_ending with topic "ending".' } : {}),
         ...(aigisWarn.length ? { warnings: aigisWarn } : {}),
         results: ranked.slice(0, limit)
       };
@@ -1522,6 +1733,13 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
 
       const savedRank = vault?.payload?.socialLinkRanks?.[linkKey(game, arcana, femc)] || 0;
       const rankCutoff = hiddenRankCutoff({ enabled: sp.enabled, gameId: game, arcana, currentDate: sp.currentDate, femc });
+      const stats = await dataLoader.getSocialStats(game, { femc });
+      const shownStats = { needs: SocialStats.needsOf(stats, arcana).filter(n => !rankCutoff || n.rank < rankCutoff.minHiddenRank) };
+      const nextStatNeed = SocialStats.nextNeed(shownStats, vault?.payload?.socialStats, game, arcana, savedRankOf(vault?.payload, game, arcana, femc));
+      const statFields = needs => ({
+        ...(needs.length ? { statNeeds: needs.map(({ rank, stat, level }) => ({ rank, stat, level, levelName: stats.stats.find(s => s.name === stat)?.levels[level - 1] })) } : {}),
+        ...(nextStatNeed ? { nextStatNeed } : {})
+      });
       const rankNumOfKey = k => {
         const m = /^Rank\s*(\d+)\b/i.exec(k);
         return m ? Number(m[1]) : null;
@@ -1594,6 +1812,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
           arcana,
           savedRank,
           requestedRank: reqRank,
+          ...statFields(shownStats.needs.filter(n => n.rank === reqRank)),
           details,
           ...ambiguity,
           ...(femcWarn.length ? { warnings: femcWarn } : {})
@@ -1606,11 +1825,28 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         ...p3pMeta,
         arcana,
         savedRank,
+        ...statFields(shownStats.needs),
         ...ambiguity,
         ...(rankCutoff ? { spoilerNote: `Ranks ${rankCutoff.minHiddenRank}-10 are concealed by No Spoilers Mode until ${rankCutoff.unlockDate}. Pass revealSpoilers: true to view.` } : {}),
         ...(femcWarn.length ? { warnings: femcWarn } : {}),
         ranks: Object.keys(safeData?.['Rank Up Progression'] || safeData || {}),
         data: safeData
+      };
+    },
+
+    async get_dungeon_or_ending(args, ctx) {
+      const game = requireGame(args.game);
+      if (args.topic !== 'dungeon' && args.topic !== 'ending') return { game, error: 'topic must be "dungeon" or "ending".' };
+      const vault = await loadVaultContext(args, ctx);
+      const sp = spoilerSettings(vault?.payload, game, Boolean(args.revealSpoilers));
+      const spoilerDates = sp.enabled ? await dataLoader.getSpoilerDates() : {};
+      const common = { game, args, sp, payload: vault?.payload, spoilerDates };
+      const answer = args.topic === 'ending'
+        ? endingAnswer({ ...common, endings: await dataLoader.getEndings(game) })
+        : dungeonAnswer({ ...common, dungeons: await dataLoader.getDungeons(game), enemies: await dataLoader.getEnemies(game) });
+      return answer.error || answer.spoilerHidden ? answer : {
+        ...answer,
+        ...buildTrace({ game, method: `${args.topic}_guide_lookup`, dataSources: args.topic === 'ending' ? ['endings'] : ['dungeons', 'enemies'] })
       };
     },
 
@@ -1745,7 +1981,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const femc = game === 'p3p'
         ? (typeof args.femc === 'boolean' ? args.femc : vault?.payload?.preferences?.p3p_protagonist === 'FEMC')
         : false;
-      const [months, questions, crosswords, deadlines, links, requests, spoilerDates, tvQuizzes] = await Promise.all([
+      const [months, questions, crosswords, deadlines, links, requests, spoilerDates, tvQuizzes, stats, dungeons] = await Promise.all([
         dataLoader.getDayGuides(game),
         dataLoader.getClassroom(game),
         dataLoader.getCrosswords(game),
@@ -1753,7 +1989,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         dataLoader.getSocialLinks(game, { femc }),
         dataLoader.getRequests(game),
         sp.enabled ? dataLoader.getSpoilerDates() : Promise.resolve({}),
-        dataLoader.getTvQuizzes(game)
+        dataLoader.getTvQuizzes(game),
+        dataLoader.getSocialStats(game, { femc }),
+        dataLoader.getDungeons(game)
       ]);
       const filteredMonths = game === 'p3p'
         ? (months || []).map(m => ({
@@ -1781,14 +2019,12 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         deadlines,
         femc
       });
-      const availableLinks = game === 'p3p'
-        ? rawAvailableLinks.map(l => ({
-          ...l,
-          ...(P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana]
-            ? { character: P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana] }
-            : {})
-        }))
-        : rawAvailableLinks;
+      const availableLinks = rawAvailableLinks.map(l => {
+        const character = game === 'p3p' ? P3P_LINK_CHARACTERS[femc ? 'femc' : 'male'][l.arcana] : null;
+        const statNeed = SocialStats.blockedToday(stats, vault?.payload?.socialStats, game, l.arcana, savedRankOf(vault?.payload, game, l.arcana, femc));
+        return { ...l, ...(character ? { character } : {}), ...(statNeed ? { statNeed } : {}) };
+      });
+      const place = DungeonGuide.current(game, dungeons, date, new Set(vault?.payload?.dungeonSteps || []));
 
       const unlockingRequests = (requests || [])
         .filter(r => DayPlanner.parseRequestDate(r.available)?.date === date)
@@ -1841,6 +2077,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         crosswords: todayEntry.crosswords,
         ...(tvQuizzes.length ? { tvQuiz: tvQuizzes.find(t => DayPlanner.normalize(t.date) === date) || null } : {}),
         availableLinks,
+        ...(place ? { dungeon: { name: place.dungeon.name, nextArea: place.next, areasDone: place.done, areasTotal: place.total, daysLeft: place.daysLeft ?? undefined } } : {}),
         unlockingRequests,
         upcoming,
         deadlineWarnings: warnings,
@@ -1862,7 +2099,7 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
       const games = {};
       for (const g of VALID_GAMES) {
         const summary = vaultService.summarizeGame(vault.payload, g);
-        if (summary.currentDay || summary.counts.ownedPersonas || summary.counts.linksStarted || summary.counts.daysCompleted || summary.counts.requestsCompleted) {
+        if (summary.currentDay || summary.socialStats || summary.counts.ownedPersonas || summary.counts.linksStarted || summary.counts.daysCompleted || summary.counts.requestsCompleted) {
           games[g] = summary;
         }
       }
@@ -1946,7 +2183,36 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
         return out;
       };
-      const sanitize = async (patchObj, targetGame) => sanitizeNames(await sanitizeLinkPatch(patchObj, targetGame), targetGame);
+      // "Charm": 4 or "Charm": "Smooth", saved under the game's own stat names
+      const sanitizeStats = async (patchObj, targetGame) => {
+        if (!patchObj || typeof patchObj !== 'object' || patchObj.setStats === undefined) return patchObj;
+        const femc = targetGame === 'p3p' && (patchObj.p3pProtagonist || vault.payload?.preferences?.p3p_protagonist) === 'FEMC';
+        const { levels, problems } = SocialStats.read(await dataLoader.getSocialStats(targetGame, { femc }), patchObj.setStats);
+        warnings.push(...problems);
+        return { ...patchObj, setStats: levels };
+      };
+      // Saved as the ticks the app and the website use
+      const sanitizeAreas = async (patchObj, targetGame) => {
+        if (!patchObj || typeof patchObj !== 'object') return patchObj;
+        const { completeDungeonAreas: asked, dungeonSteps: _, ...rest } = patchObj;
+        if (!asked || typeof asked !== 'object' || Array.isArray(asked)) return rest;
+        const dungeons = await dataLoader.getDungeons(targetGame), dungeonSteps = [];
+        for (const [name, list] of Object.entries(asked)) {
+          const found = DungeonGuide.find(dungeons, name), d = found[0];
+          if (found.length !== 1) {
+            warnings.push(`Not saved: ${found.length ? `"${name}" fits more than one dungeon` : `no dungeon called "${name}"`} in ${GAME_LABELS[targetGame]}.`);
+            continue;
+          }
+          for (const title of asList(list)) {
+            const areas = normText(title) === 'all' ? d.steps : DungeonGuide.findAreas(d, title);
+            if (areas.length === 1 || areas === d.steps) dungeonSteps.push(...areas.map(s => DungeonGuide.stepKey(targetGame, d, s)));
+            else warnings.push(`Not saved: ${areas.length ? `"${title}" fits several areas (${areas.map(s => s.title).join('; ')})` : `no area called "${title}"`} in ${name}.`);
+          }
+        }
+        return { ...rest, dungeonSteps };
+      };
+      const sanitize = async (patchObj, targetGame) =>
+        sanitizeAreas(await sanitizeStats(await sanitizeNames(await sanitizeLinkPatch(patchObj, targetGame), targetGame), targetGame), targetGame);
 
       const sanitizedArgs = await sanitize(args, game);
       if (Array.isArray(sanitizedArgs.batch)) {
@@ -1967,6 +2233,9 @@ export function createPersonaToolkit({ dataLoader, vaultService, defaultLocalVau
         }
         for (const [arcana, rank] of Object.entries(patch?.setLinkRanks || {})) {
           if (after.socialLinkRanks[arcana] > rank && !Array.isArray(args.batch)) warnings.push(`${arcana} is still rank ${after.socialLinkRanks[arcana]}: ranks can't be lowered here.`);
+        }
+        for (const [stat, level] of Object.entries(patch?.setStats || {})) {
+          if ((after.socialStats?.[stat] || 1) > level && !Array.isArray(args.batch)) warnings.push(`${stat} is still ${after.socialStats[stat]}: stats can't be lowered here. Lower it on the Links page of the app or website.`);
         }
         if ((patch?.completeDay || patch?.advanceDay) && !patch.currentDay && !after.currentDay) {
           warnings.push('No day was completed: no in-game date is saved yet. Pass currentDay too.');

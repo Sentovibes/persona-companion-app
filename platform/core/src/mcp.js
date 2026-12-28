@@ -16,13 +16,15 @@ export const MCP_INSTRUCTIONS = [
   'For "how do I beat this boss" questions, call prepare_for_boss once instead of several lookups.',
   'Results may include image.url: artwork hosted on the public GitHub Pages site. When the user asks to see a Persona, enemy or boss, show it as a markdown image ![name](url). If image is null there is no artwork; say so instead of inventing a link.',
   'When planning skill builds with plan_skill_route, prefer `optimalPlans` (which jointly optimizes fusion inheritance, owned Personas, shared materials, and Electric Chair / Alarm skill cards). Respect `verification.optimality` and `verification.summonCostModel`: do not claim a bounded search or level-formula cost estimate is an exact in-game Compendium minimum.',
+  'For dungeon questions (Palaces, the TV world, Tartarus) call get_dungeon_or_ending with topic "dungeon": first the overview, then one area at a time. For endings use topic "ending"; while No Spoilers Mode is on it leaves the choices out, so pass revealSpoilers only when the user asks what to choose.',
+  'Social stats are saved with update_progress setStats. nextStatNeed and statNeed say which stat stops a link; mention them when planning.',
   'Save everything the user reports doing in one update_progress call, using `batch` for several changes.'
 ].join(' ');
 
 export const MCP_SERVER_INFO = {
   name: 'persona-companion-mcp',
   title: 'Persona Companion',
-  version: '1.5.0',
+  version: '1.6.0',
   websiteUrl: 'https://sentovibes.github.io/persona-companion-app/',
   icons: [
     {

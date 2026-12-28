@@ -1,6 +1,7 @@
 import {
   PERSONA_PATHS, FUSION_CHART_PATHS, SPECIAL_FUSION_PATHS, GEM_CHART_PATHS,
-  ENEMY_PATHS, SKILL_PATHS, ITEM_PATHS, CLASSROOM_PATHS, SL_PATHS, REQUEST_PATHS
+  ENEMY_PATHS, SKILL_PATHS, ITEM_PATHS, CLASSROOM_PATHS,
+  DUNGEON_PATHS, SL_PATHS, REQUEST_PATHS
 } from './constants.js';
 import { DayPlanner, editionOf } from './planner.js';
 
@@ -410,6 +411,18 @@ export function createGameDataFacade(readJson) {
     async getLinkDeadlines(gameId) {
       const all = await readJson('guides/link_deadlines.json');
       return all?.[gameId] || null;
+    },
+    /** { stats: [{ name, levels }], needs: [{ link, rank, stat, level }] } */
+    async getSocialStats(gameId, { femc = false } = {}) {
+      const all = await readJson('guides/social_stats.json');
+      return all?.games?.[gameId === 'p3p' && femc ? 'p3p_femc' : gameId] || null;
+    },
+    async getDungeons(gameId) {
+      return readJson(DUNGEON_PATHS[gameId]);
+    },
+    async getEndings(gameId) {
+      const all = await readJson('guides/endings.json');
+      return all?.[gameId] || [];
     },
     /** Which artwork files exist on the public site; null when the index is missing. */
     async getImageIndex() {

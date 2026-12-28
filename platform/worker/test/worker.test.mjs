@@ -33,7 +33,7 @@ test('Worker uses env.ASSETS.fetch internally, serves OpenAPI 3.1, and edge-cach
   assert.equal(openApiRes.status, 200);
   const spec = await openApiRes.json();
   assert.equal(spec.openapi, '3.1.0');
-  assert.equal(spec.info.version, '1.5.0');
+  assert.equal(spec.info.version, '1.6.0');
   assert.ok(spec.paths['/api/v1/{game}/today']);
   assert.ok(spec.paths['/api/v1/{game}/fusion-path']);
   assert.ok(spec.paths['/api/v1/{game}/skills/{name}']);
@@ -82,6 +82,15 @@ test('Worker serves fusion-path, skills, requests, negotiation, and recommend RE
   assert.equal(recData.includeDlc, false);
   assert.ok(recData.recommendations.length > 0);
 
+  const get = async path => { const r = await handler(new Request(`https://example.workers.dev/api/v1/${path}`), { ASSETS: assets }); return [r.status, await r.json()]; };
+  const [status, room] = await get('p5r/guide?topic=dungeon&name=Kamoshida&area=West%20Building%201F%2C%20kitchen');
+  assert.equal(status, 200);
+  assert.equal(room.area, 'West Building 1F, kitchen');
+  assert.ok(room.route.length > 0);
+  assert.equal((await get('p4g/guide?topic=ending&name=true%20ending'))[1].endings[0].choices[0].choose, 'A choice for this ending. Save before this day.');
+  assert.match((await get('p4g/guide?topic=ending&name=true%20ending&revealSpoilers=true'))[1].endings[0].choices[0].choose, /Yosuke/);
+  assert.equal((await get('p5r/guide'))[0], 404);
+
   // Bot webhook routes must NOT exist on the public Worker
   const publicBot = await handler(new Request('https://example.workers.dev/webhooks/discord', { method: 'POST', body: '{}' }), { ASSETS: assets });
   assert.equal(publicBot.status, 404);
@@ -100,7 +109,7 @@ test('POST /mcp runs completely stateless across separate Worker isolates and ex
     body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'tools/list', params: {} })
   }), { ASSETS: assets });
   const listBody = await listRes.json();
-  assert.equal(listBody.result.tools.length, 20);
+  assert.equal(listBody.result.tools.length, 21);
   const pathTool = listBody.result.tools.find(t => t.name === 'find_fusion_path');
   assert.equal(pathTool.annotations.title, 'Find Multi-Step Fusion Path');
   assert.equal(pathTool.annotations.readOnlyHint, true);

@@ -368,6 +368,11 @@ export function createWorkerHandler({ storeOverride = null, fetcherOverride = nu
             game, arcanaOrName: param, rank: searchParams.get('rank') ? Number(searchParams.get('rank')) : undefined,
             femc: bool('femc'), revealSpoilers: bool('revealSpoilers')
           }, { syncKey });
+        } else if (resource === 'guide') {
+          data = await toolkit.callTool('get_dungeon_or_ending', {
+            game, topic: searchParams.get('topic') || undefined, name: searchParams.get('name') || undefined,
+            area: searchParams.get('area') || undefined, revealSpoilers: bool('revealSpoilers')
+          }, { syncKey });
         } else if (resource === 'classroom') {
           data = await toolkit.callTool('get_classroom_answer', {
             game, date: searchParams.get('date') || undefined, query: searchParams.get('q') || undefined, limit: searchParams.get('limit')
